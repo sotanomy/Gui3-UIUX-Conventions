@@ -14,7 +14,7 @@ Run `git status --short` to review what the change produced. Check in code, mani
 
 ## Release the repository
 
-Start from the commit to be distributed. Review the package catalog, commit the checks and evidence for the changes, and create the next release tag on main. Preserve the previous repository commit in the release history so existing checkouts can fetch and compare tags.
+Start from the commit to be distributed. Review the package catalog, commit the checks and reproducible fixtures for the changes, link the evidence in Dev, and create the next release tag on main. Preserve the previous repository commit in the release history so existing checkouts can fetch and compare tags.
 
 Use the [Git release guide](docs/local-git.md) to export a tracked-tree ZIP and a cloneable Git bundle. The published commit, tree, tag, archive filenames and SHA-256 values identify the release. Test the distributed files from a clean extraction and a fresh bundle clone. Run the offline root checks in both, then verify the package or workflow changed in this release.
 

@@ -1,15 +1,15 @@
 # Use the GUI3 repository release locally
 
-The **bundle** gives you a local Git history you can clone, diff and merge. The **ZIP** contains the files from the same Git commit, with `README.md`, `packages/`, `tools/` and `docs/` at the repository root. The accompanying `.sha256` file identifies both downloads. This section uses PowerShell. The Python tools require Python 3.9+ and Git 2.31+.
+The **bundle** gives you a local Git history you can clone, diff and merge. The **ZIP** contains the files from the same Git commit, with `README.md`, `packages/`, `tools/` and `docs/` at the repository root. The published r4 checksum receipt identifies both source downloads and the companion consumer runtime ZIP. This section uses PowerShell. The Python tools require Python 3.9+ and Git 2.31+.
 
-The published history starts with the repository-relative files extracted from the 30 November 2026 r3 source package, tagged `release/source-2026-11-30-r3`. Tag `release/repo-2026-11-30-r3.1` identifies the developer checkout built on that baseline. This reconstructs the published source history. Your private branch history stays in your own repository. Revision r3.1 changes the source format and keeps the r3 package selections.
+The published history starts with the repository-relative files extracted from the 30 November 2026 r3 source package, tagged `release/source-2026-11-30-r3`. Tag `release/repo-2026-11-30-r3.1` identifies the developer checkout built on that baseline. This reconstructs the published source history. Your private branch history stays in your own repository. Revision r3.1 introduced the native repository format. Tag `release/repo-2026-11-30-r4` adds the current r4 consumer selection, live v6 workflow sources, and a matching source delivery. Existing r3.1 checkouts have a common ancestor and can fast-forward to r4.
 
 ## Start a new checkout
 
 Point `$bundle` to your downloaded `.bundle`. Compare its SHA-256 with the accompanying checksum file before importing.
 
 ```powershell
-$bundle = 'C:\Downloads\GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.bundle'
+$bundle = 'C:\Downloads\GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle'
 Get-FileHash -Algorithm SHA256 $bundle
 git clone $bundle gui3-uiux-conventions
 cd gui3-uiux-conventions
@@ -25,10 +25,10 @@ Extract the repository ZIP **outside** your checkout and open PowerShell in the 
 
 ```powershell
 $repo = 'C:\src\gui3-uiux-conventions'
-$bundle = 'C:\Downloads\GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.bundle'
-$tag = 'release/repo-2026-11-30-r3.1'
-$review = 'C:\src\gui3-review-r3.1'
-$branch = 'review/gui3-r3.1'
+$bundle = 'C:\Downloads\GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle'
+$tag = 'release/repo-2026-11-30-r4'
+$review = 'C:\src\gui3-review-r4'
+$branch = 'review/gui3-r4'
 git -C $repo status --short
 ```
 
@@ -46,7 +46,7 @@ Review the original and proposed trees. `git diff` between the two branches show
 ```powershell
 git -C $repo diff --stat HEAD $branch
 git -C $repo diff --name-status -M HEAD $branch
-git -C $repo diff --stat release/source-2026-11-30-r3 $tag
+git -C $repo diff --stat release/repo-2026-11-30-r3.1 $tag
 git -C $review status --short
 ```
 
@@ -79,7 +79,7 @@ A refusal to fast-forward means the histories need review or local commits diver
 Commit the approved source changes on the published release lineage and tag the commit under `release/`. Future releases should descend from the preceding published tag. Select `--baseline-tag` and `--tag` from this lineage. Supply earlier tags with `--include-tag` when they should also appear by name in a fresh clone. Review the release manifest, restored dependencies and packages before filing the distribution.
 
 ```powershell
-py -3 tools/repository/export-release.py --repo . --baseline-tag release/source-2026-11-30-r3 --tag release/repo-2026-11-30-r3.1 --out C:\releases --name GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1
+py -3 tools/repository/export-release.py --repo . --baseline-tag release/repo-2026-11-30-r3.1 --include-tag release/source-2026-11-30-r3 --tag release/repo-2026-11-30-r4 --out C:\releases --name GUI3-UIUX-Conventions-Repository-2026-11-30-r4
 ```
 
 The exporter runs `git archive` on the tagged commit, checks every ZIP member against its Git blob, verifies the bundle in an empty repository and performs a plain local clone of `main`. It publishes `HEAD`, `main` and the selected release tags. The bundle contains history reachable from the release commit, including committed authorship. Local remote-tracking names, hooks and repository configuration stay on the publishing machine. The ZIP and bundle preserve source at that tag. Restore historical offline fixtures as described in the repository README when a build or replay needs them.

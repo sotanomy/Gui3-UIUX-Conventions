@@ -18,7 +18,7 @@ Historical kit fixtures can embed older controls or a decision chooser, includin
 
 ## Run a locked package check
 
-Each original kit retains the dependency layout it used for release qualification. For example, Table's lockfile refers to local tarballs in `vendor/`. Prepare that layout in a disposable directory from your current Git checkout and the r3 distribution ZIP. Run each line from the repository root or the directory selected by the preceding command.
+Each original kit retains the dependency layout it used for release qualification. For example, Table's lockfile refers to local tarballs in `vendor/`. Prepare that layout in a disposable directory from your current Git checkout and the [archived r3 distribution](https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view), or use the individual developer kit. The r4 runtime is curated for consumers. Run each line from the repository root or the directory selected by the preceding command.
 
     python tools/gui3-dev-kits/prepare.py table --r3 "../GUI3-Latest-Working-Dev-Release-2026-11-30-r3.zip" --out "../table-replay"
     cd ../table-replay/gui3-table

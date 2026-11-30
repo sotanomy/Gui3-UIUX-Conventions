@@ -17,7 +17,7 @@ The 0.4.0 build produced 100 tokens and four outputs. All 14 tests passed, inclu
 
 Edit `packages/gui3-table/src/`. Its lock resolves the entire dependency tree through local `vendor/*.tgz` archives. The 0.1.0-alpha.2 kit pins Containers alpha.3 and includes the TypeScript, lint and TanStack versions used to build the grid.
 
-For a fresh checkout, put the **working Dev distribution** beside the repository under the filename below. Run the first two commands once. They prepare the verified kit outside Git and copy its dependencies into the editable package. Choose a new destination if you already have a prepared kit. If the correct vendor directory is already present, start at `npm ci`.
+For a fresh checkout, put the [archived r3 distribution with the original Dev kits](https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view) beside the repository under the filename below. The r4 consumer release contains selected working files. To use a kit directly, see [the Dev kit guide](../tools/gui3-dev-kits/README.md). Run the first two commands once. They prepare the verified kit outside Git and copy its dependencies into the editable package. Choose a new destination if you already have a prepared kit. If the correct vendor directory is already present, start at `npm ci`.
 
 ```sh
 python tools/gui3-dev-kits/prepare.py table --r3 "../GUI3-Latest-Working-Dev-Release-2026-11-30-r3.zip" --out ../gui3-table-r3-kit

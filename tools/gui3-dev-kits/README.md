@@ -2,7 +2,7 @@
 
 Edit the installable packages under `packages/`. The pinned Containers alpha.3 compatibility source lives under `compatibility/`. The `development/` folders hold companion demos, consumers and test harnesses. These sources come from independently versioned packages, each with its own dependencies and scripts.
 
-To exercise your edits with the original dependency layout, run Python 3.9 or later from the repository root. Supply the full r3 distribution ZIP already downloaded for the release.
+To exercise your edits with the original dependency layout, run Python 3.9 or later from the repository root. Supply the [archived r3 development distribution](https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view) or the exact Dev kit from `kits.json`. The r4 runtime is the consumer download and omits raw development kits.
 
     python tools/gui3-dev-kits/prepare.py table --r3 path/to/GUI3-Latest-Working-Dev-Release-2026-11-30-r3.zip --out ../table-replay
     cd ../table-replay/gui3-table
