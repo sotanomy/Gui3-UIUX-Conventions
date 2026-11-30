@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Container Atlas · GUI3 N07</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --vscode-editor-background: #fff; --vscode-foreground: #1f2328;
+      --vscode-sideBar-background: #f6f8fa; --vscode-descriptionForeground: #53616e;
+      --vscode-widget-border: #d1d9e0; --vscode-textLink-foreground: #075bab;
+      --vscode-focusBorder: #0969da; --active: #e9f2fd;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --vscode-editor-background: #20242b; --vscode-foreground: #dbe0e7;
+        --vscode-sideBar-background: #282c34; --vscode-descriptionForeground: #afb8c5;
+        --vscode-widget-border: #414956; --vscode-textLink-foreground: #8dc5ff;
+        --vscode-focusBorder: #75baff; --active: #28394b; }
+    }
+    * {box-sizing: border-box}
+    body {margin: 0; background: var(--vscode-editor-background); color: var(--vscode-foreground);
+      font: 15px/1.48 "Segoe UI", "Inter", system-ui, sans-serif}
+    .wrap {width: min(100% - 40px, 950px); margin-inline: auto}
+    header {background: var(--vscode-sideBar-background); border-bottom: 1px solid var(--vscode-widget-border)}
+    .bar {min-height: 40px; display: flex; gap: 10px; align-items: center; font-size: 13px}
+    .bar b {letter-spacing: .025em} .separator {color: var(--vscode-descriptionForeground)}
+    .version,.label {font: 12px/1.5 ui-monospace, "Cascadia Mono", monospace}
+    .version {margin-left: auto; color: var(--vscode-descriptionForeground)}
+    main {padding-block: 27px 34px}
+    h1,h2,h3,p {margin: 0} h1 {font-size: clamp(30px,4vw,42px); line-height: 1.12; letter-spacing: -.04em; font-weight: 600}
+    h2 {margin: 28px 0 8px; font-size: 19px; letter-spacing: -.025em; font-weight: 620}
+    .intro {margin-top: 7px; color: var(--vscode-descriptionForeground)}
+    a {color: var(--vscode-textLink-foreground); text-underline-offset: 3px}
+    a:focus-visible {outline: 2px solid var(--vscode-focusBorder); outline-offset: 3px}
+    .feature {display: grid; grid-template-columns: minmax(210px,.86fr) minmax(0,1.14fr); align-items: center;
+      gap: 22px; margin-top: 20px; padding: 20px; border: 1px solid var(--vscode-widget-border); border-inline-start: 3px solid var(--vscode-focusBorder);
+      background: var(--vscode-sideBar-background)}
+    .feature h2 {margin: 4px 0 6px; font-size: 23px}
+    .feature p {max-width: 39ch; color: var(--vscode-descriptionForeground)}
+    .feature .label {color: var(--vscode-textLink-foreground)}
+    .action {display: inline-block; margin-top: 15px; font-weight: 650}
+    .feature img {display: block; width: 100%; height: auto; border: 1px solid var(--vscode-widget-border)}
+    .routes {list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--vscode-widget-border)}
+    .routes li {border-bottom: 1px solid var(--vscode-widget-border)}
+    .routes a {display: grid; grid-template-columns: minmax(155px,.7fr) minmax(0,2fr) 12px; gap: 14px; align-items: center;
+      padding: 10px 8px; color: var(--vscode-foreground); text-decoration: none}
+    .routes a:hover,.routes a:focus-visible {background: var(--active)}
+    .routes strong {color: var(--vscode-textLink-foreground); font-size: 14px; font-weight: 620}
+    .routes span {color: var(--vscode-descriptionForeground); font-size: 13px} .routes i {font-size: 19px; font-style: normal}
+    .downloads {display: flex; gap: 8px 22px; flex-wrap: wrap; font-size: 13px}
+    footer {border-top: 1px solid var(--vscode-widget-border); padding-block: 12px; color: var(--vscode-descriptionForeground);font-size: 12px}
+    @media(max-width: 630px) {
+      .feature {grid-template-columns: 1fr; gap: 15px; padding: 14px}
+      .wrap {width: calc(100% - 28px)} main {padding-block: 21px}
+      .routes a {grid-template-columns: minmax(0,1fr) 14px; row-gap: 2px}
+      .routes span {grid-column: 1; grid-row: 2} .routes i {grid-column: 2; grid-row: 1/3} .bar {gap: 6px}
+    }
+    @media(forced-colors: active) {.feature {border-color: CanvasText} a:focus-visible{outline-color: Highlight}}
+  </style>
+</head>
+<body>
+  <header><div class="bar wrap"><b>GUI3</b><span class="separator" aria-hidden="true">/</span>Workbench standards<span class="version">N07 · alpha.5</span></div></header>
+  <main class="wrap">
+    <h1>Container Atlas</h1>
+    <p class="intro">Seven interactive scenarios for the standalone <code>@gui3/containers</code> package.</p>
+    <section class="feature" aria-labelledby="activity-title">
+      <div><span class="label">Activity Bar</span><h2 id="activity-title">Two levels of navigation</h2>
+        <p>Choose Workspace or Analysis on the vertical rail. Switch views in its horizontal sidebar, pin a view, and return to the group to check what it remembers.</p>
+        <a class="action" href="atlas/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html">Open nested Activity Bar</a>
+      </div>
+      <img src="atlas/activity-bar-preview.png" width="1092" height="488" alt="Workspace rail beside a horizontal view row, with the Explorer, Search and Source Control chooser open.">
+    </section>
+    <section aria-labelledby="scenarios-title"><h2 id="scenarios-title">Container workbench</h2>
+      <ul class="routes">
+        <li><a href="atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html#preview"><strong>Pinned preview</strong><span>Keep capture A open while inspecting capture B.</span><i aria-hidden="true">›</i></a></li>
+        <li><a href="atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html#panes"><strong>Pane resizing</strong><span>Resize the explorer and follow the toolbar through its compact widths.</span><i aria-hidden="true">›</i></a></li>
+        <li><a href="atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html#tabs"><strong>Tabs and sections</strong><span>Collapse a section, switch tabs, and recover an in-progress draft.</span><i aria-hidden="true">›</i></a></li>
+        <li><a href="atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html#commands"><strong>Shared commands</strong><span>Run the same action from the toolbar and command palette.</span><i aria-hidden="true">›</i></a></li>
+        <li><a href="atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html#layers"><strong>Nested overlays</strong><span>Dismiss a palette and drawer in sequence and check where focus returns.</span><i aria-hidden="true">›</i></a></li>
+        <li><a href="atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html#windows"><strong>Window scope</strong><span>Open a companion browser window and change its selection independently.</span><i aria-hidden="true">›</i></a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="package-title"><h2 id="package-title">Package files</h2>
+      <div class="downloads"><a href="vendor/gui3-containers-0.1.0-alpha.5.tgz" download>Installer (.tgz)</a>
+        <a href="containers.registry.json">Component registry</a><a href="README.md">Review guide and package details</a></div>
+    </section>
+  </main>
+  <footer><div class="wrap">Standalone package 0.1.0-alpha.5 · Shared Charts, Tree, Table and Forms workbenches use 0.1.0-alpha.3.</div></footer>
+</body>
+</html>

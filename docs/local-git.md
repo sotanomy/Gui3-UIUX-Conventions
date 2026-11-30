@@ -1,15 +1,15 @@
 # Use the GUI3 repository release locally
 
-The **bundle** gives you a local Git history you can clone, diff and merge. The **ZIP** contains the files from the same Git commit, with `README.md`, `packages/`, `tools/` and `docs/` at the repository root. The repository r4.1 checksum receipt identifies both r4.1 source downloads and the companion r4 consumer runtime ZIP. This section uses PowerShell. The Python tools require Python 3.9+ and Git 2.31+.
+Use the **r5 Git bundle** for a clonable history and the **r5 repository ZIP** for the same editable source tree. The 1 December r5 release includes Containers alpha.5, its seven-scenario Atlas source and the existing release checker. The tagged commit descends from repository r4.1. [Download both source files and the r5 runtime](https://drive.google.com/drive/folders/1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM).
 
-The published history starts with the repository-relative files extracted from the 30 November 2026 r3 source package, tagged `release/source-2026-11-30-r3`. Tag `release/repo-2026-11-30-r3.1` identifies the developer checkout built on that baseline. This reconstructs the published source history. Your private branch history stays in your own repository. Revision r3.1 introduced the native repository format. Tag `release/repo-2026-11-30-r4` adds the current r4 consumer selection, live v6 workflow sources, and a matching source delivery. Repository edition `release/repo-2026-12-01-r4.1` adds the release checker accepted in Iteration 0007. Existing r4 and r3.1 checkouts on the published lineage can fast-forward to r4.1. The r4 runtime and all 13 selected package versions retain their original bytes.
+The published history starts with the repository-relative files extracted from the 30 November 2026 r3 source package, tagged `release/source-2026-11-30-r3`. Tag `release/repo-2026-11-30-r3.1` identifies the developer checkout built on that baseline. This reconstructs the published source history. Your private branch history stays in your own repository. Revision r3.1 introduced the native repository format. Tag `release/repo-2026-11-30-r4` adds the 30 November r4 consumer selection, live v6 workflow sources, and a matching source delivery. Repository edition `release/repo-2026-12-01-r4.1` adds the release checker accepted in Iteration 0007. The r5 tag descends from r4.1 and updates standalone Containers to alpha.5.
 
 ## Check the current downloads
 
 Download the runtime ZIP, source ZIP, Git bundle and checksum file from [Latest Standard/releases](https://drive.google.com/drive/folders/1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM) into the same directory. Open PowerShell in that directory to check the three file digests before importing the source.
 
 ```powershell
-$receipt = 'GUI3-Latest-Standard-2026-12-01-r4.1.sha256'
+$receipt = 'GUI3-Latest-Standard-2026-12-01-r5.sha256'
 Get-Content -LiteralPath $receipt | ForEach-Object {
     $digest, $filename = $_ -split '\s+', 2
     $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $filename -ErrorAction Stop).Hash
@@ -18,11 +18,11 @@ Get-Content -LiteralPath $receipt | ForEach-Object {
 }
 ```
 
-On Linux, run `sha256sum -c GUI3-Latest-Standard-2026-12-01-r4.1.sha256`. The expected result is three successful checks. After cloning the bundle, you can also compare every member of the published source ZIP with its Git blob by running the following command from the checkout. Set `$zip` to the downloaded source ZIP. The command prints the number of tracked files verified and raises an error on a difference.
+On Linux, run `sha256sum -c GUI3-Latest-Standard-2026-12-01-r5.sha256`. The expected result is three successful checks. After cloning the bundle, you can also compare every member of the published source ZIP with its Git blob by running the following command from the checkout. Set `$zip` to the downloaded source ZIP. The command prints the number of tracked files verified and raises an error on a difference.
 
 ```powershell
-$zip = 'C:\Downloads\GUI3-UIUX-Conventions-Repository-2026-12-01-r4.1.zip'
-py -3 -c "import runpy,sys; verify=runpy.run_path('tools/repository/export-release.py')['verify_zip']; print(verify('.', 'release/repo-2026-12-01-r4.1', sys.argv[1]))" $zip
+$zip = 'C:\Downloads\GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip'
+py -3 -c "import runpy,sys; verify=runpy.run_path('tools/repository/export-release.py')['verify_zip']; print(verify('.', 'release/repo-2026-12-01-r5', sys.argv[1]))" $zip
 ```
 
 ## Start a new checkout
@@ -30,7 +30,7 @@ py -3 -c "import runpy,sys; verify=runpy.run_path('tools/repository/export-relea
 Point `$bundle` to your downloaded `.bundle`. Compare its SHA-256 with the accompanying checksum file before importing.
 
 ```powershell
-$bundle = 'C:\Downloads\GUI3-UIUX-Conventions-Repository-2026-12-01-r4.1.bundle'
+$bundle = 'C:\Downloads\GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle'
 Get-FileHash -Algorithm SHA256 $bundle
 git clone $bundle gui3-uiux-conventions
 cd gui3-uiux-conventions
@@ -46,10 +46,10 @@ Extract the repository ZIP **outside** your checkout and open PowerShell in the 
 
 ```powershell
 $repo = 'C:\src\gui3-uiux-conventions'
-$bundle = 'C:\Downloads\GUI3-UIUX-Conventions-Repository-2026-12-01-r4.1.bundle'
-$tag = 'release/repo-2026-12-01-r4.1'
-$review = 'C:\src\gui3-review-r4.1'
-$branch = 'review/gui3-r4.1'
+$bundle = 'C:\Downloads\GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle'
+$tag = 'release/repo-2026-12-01-r5'
+$review = 'C:\src\gui3-review-r5'
+$branch = 'review/gui3-r5'
 git -C $repo status --short
 ```
 
@@ -100,14 +100,14 @@ A refusal to fast-forward means the histories need review or local commits diver
 Commit the approved source changes on the published release lineage and tag the commit under `release/`. Future releases should descend from the preceding published tag. Select `--baseline-tag` and `--tag` from this lineage. Supply earlier tags with `--include-tag` when they should also appear by name in a fresh clone. Review the release manifest, restored dependencies and packages before filing the distribution.
 
 ```powershell
-py -3 tools/repository/export-release.py --repo . --baseline-tag release/repo-2026-11-30-r4 --include-tag release/repo-2026-11-30-r3.1 --include-tag release/source-2026-11-30-r3 --tag release/repo-2026-12-01-r4.1 --out C:\releases --name GUI3-UIUX-Conventions-Repository-2026-12-01-r4.1
+py -3 tools/repository/export-release.py --repo . --baseline-tag release/repo-2026-12-01-r4.1 --include-tag release/repo-2026-11-30-r4 --include-tag release/repo-2026-11-30-r3.1 --include-tag release/source-2026-11-30-r3 --tag release/repo-2026-12-01-r5 --out C:\releases --name GUI3-UIUX-Conventions-Repository-2026-12-01-r5
 ```
 
 The exporter runs `git archive` on the tagged commit, checks every ZIP member against its Git blob, verifies the bundle in an empty repository and performs a plain local clone of `main`. It publishes `HEAD`, `main` and the selected release tags. The bundle contains history reachable from the release commit, including committed authorship. Local remote-tracking names, hooks and repository configuration stay on the publishing machine. The ZIP and bundle preserve source at that tag. Restore historical offline fixtures as described in the repository README when a build or replay needs them.
 
 ## Verify a release candidate offline
 
-The release checker evaluates the specific delivery identified by an independently approved selection and a dated Drive inventory. To test the checker itself from the released r4.1 checkout, run `npm run verify:release:test`. This regression suite builds its own fixtures and runs offline. The original acceptance and repository commands were exercised on Linux. Native Windows execution remains unverified.
+The release checker evaluates the specific delivery identified by an independently approved selection and a dated Drive inventory. To test the checker itself from the released checkout, run `npm run verify:release:test`. This regression suite builds its own fixtures and runs offline. The original acceptance and repository commands were exercised on Linux. Native Windows execution remains unverified.
 
 ### Repeat the accepted Iteration 0007 check
 
@@ -121,7 +121,7 @@ The Iteration 0007 rehearsal checked the original 30 November r4 delivery, befor
 | Three-file checksum receipt | [30 November r4 receipt](https://drive.google.com/file/d/1s1Oci0fCBXqMGAk1MWYf5QhJ8m7KH4Kp/view) |
 | Independent selection and dated observation | Obtain `selection-r4-v2.json` and `drive-inventory-v2.json` from the inventory owner through the approved Control channel. The release archives exclude these internal records. |
 
-The v2 Control pair is scoped to the original source and receipt. It will report a mismatch if given the r4.1 repository files. For current downloads, use the r4.1 receipt above. A complete check of a different delivery requires its own independent selection and dated observation.
+The v2 Control pair is scoped to the original source and receipt. It will report a mismatch if given the r4.1 repository files. For current downloads, use the r5 receipt above. A complete check of a different delivery requires its own independent selection and dated observation.
 
 PowerShell verification, with the downloaded files in the directories described above:
 

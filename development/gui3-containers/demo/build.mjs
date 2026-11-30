@@ -4,10 +4,11 @@ import { fileURLToPath } from "node:url";
 import { join, dirname } from "node:path";
 
 const root = dirname(fileURLToPath(import.meta.url));
+const pkg = JSON.parse(await readFile(join(root, "node_modules/@gui3/containers/package.json"), "utf8"));
 const result = await build({
   absWorkingDir: root, entryPoints: ["src/main.tsx"], bundle: true, write: false,
   format: "iife", target: ["es2022"], jsx: "automatic", outdir: "dist",
-  minify: true, legalComments: "inline", define: { "process.env.NODE_ENV": '"production"' }
+  minify: true, legalComments: "inline", define: { CONTAINER_VERSION: JSON.stringify(pkg.version), "process.env.NODE_ENV": '"production"' }
 });
 const css = result.outputFiles.find(file => file.path.endsWith(".css")).text;
 const js = result.outputFiles.find(file => file.path.endsWith(".js")).text.replace(/<\/script/gi, "<\\/script");

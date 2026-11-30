@@ -13,6 +13,10 @@ npm --prefix packages/gui3-tokens run check
 
 The 0.4.0 build produced 100 tokens and four outputs. All 14 tests passed, including public name compatibility, host color fallbacks, theme contrast and density geometry.
 
+## Containers
+
+The [N07 setup guide](../development/gui3-containers/) locates the editable two-level Activity Bar and capture workbench, the matching offline dependencies and the seven-scenario review. The selected standalone implementation is alpha.5. Shared consumers use alpha.3.
+
 ## Table
 
 Edit `packages/gui3-table/src/`. Its lock resolves the entire dependency tree through local `vendor/*.tgz` archives. The 0.1.0-alpha.2 kit pins Containers alpha.3 and includes the TypeScript, lint and TanStack versions used to build the grid.

@@ -1,0 +1,76 @@
+.gui3-root .gui3-nested-activity {
+  --g3-rail: var(--gui3-activity-bar-width);
+  --g3-side: min(var(--gui3-sidebar-width), max(0em, calc(100% - var(--g3-rail))));
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: var(--g3-rail) minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+  min-inline-size: 0;
+  min-block-size: 0;
+  block-size: 100%;
+  color: var(--gui3-sidebar-fg);
+  font: var(--gui3-font-size)/var(--gui3-line-height) var(--gui3-font-ui);
+}
+.gui3-root .gui3-nested-activity[data-with-editor="true"] { grid-template-columns: var(--g3-rail) var(--g3-side) minmax(0,1fr); }
+.gui3-root .gui3-nested-activity[data-primary-rail="host"] { --g3-rail: 0em; grid-template-columns: minmax(0,1fr); }
+.gui3-root .gui3-nested-activity[data-primary-rail="host"][data-with-editor="true"] { grid-template-columns: var(--g3-side) minmax(0,1fr); }
+.gui3-root .gui3-nested-primary {
+  display:flex; flex-direction:column; align-items:center;
+  overflow:auto; scrollbar-width:thin;
+  background:var(--gui3-activity-bg); color:var(--gui3-activity-inactive-fg);
+}
+.gui3-root .gui3-nested-sidebar { position:relative; display:flex; flex-direction:column; min-width:0; min-height:0; background:var(--gui3-sidebar-bg); }
+.gui3-root .gui3-nested-panel, .gui3-root .gui3-nested-editor { min-width:0; min-height:0; overflow:auto; }
+.gui3-root .gui3-nested-panel { flex:1; }
+.gui3-root .gui3-nested-strip {
+  display:flex; flex:none; align-items:center; gap:var(--gui3-space-1);
+  box-sizing:border-box; min-inline-size:0; padding-inline:var(--gui3-space-1);
+  min-block-size:max(var(--gui3-view-title-height), var(--gui3-control-height));
+  border-block-end:var(--gui3-border-width) solid var(--gui3-border);
+}
+.gui3-root .gui3-nested-action, .gui3-root .gui3-nested-choice, .gui3-root .gui3-nested-pin {
+  appearance:none; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center;
+  flex:none; margin:0; padding:0; min-width:0; min-height:0; border:0; border-radius:var(--gui3-radius-control);
+  color:inherit; background:transparent; box-shadow:none; font:inherit; cursor:pointer;
+}
+.gui3-root .gui3-nested-action:hover, .gui3-root .gui3-nested-choice:hover, .gui3-root .gui3-nested-pin:hover {
+  background:var(--gui3-hover-bg); color:var(--gui3-hover-fg);
+}
+.gui3-root .gui3-nested-action:focus-visible, .gui3-root .gui3-nested-choice:focus-visible,
+.gui3-root .gui3-nested-pin:focus-visible, .gui3-root .gui3-nested-panel:focus-visible {
+  outline:var(--gui3-focus-width) solid var(--gui3-focus-ring); outline-offset:calc(0em - var(--gui3-focus-width));
+}
+.gui3-root .gui3-nested-primary .gui3-nested-action {
+  position:relative; inline-size:100%; block-size:var(--gui3-activity-item-size); border-radius:0;
+}
+.gui3-root .gui3-nested-primary .gui3-nested-action[aria-pressed="true"] { color:var(--gui3-activity-fg); }
+.gui3-root .gui3-nested-primary .gui3-nested-action[aria-pressed="true"]::before {
+  content:""; position:absolute; inset-block:0; inset-inline-start:0; border-inline-start:var(--gui3-activity-indicator-width) solid var(--gui3-activity-active-border);
+}
+.gui3-root .gui3-nested-strip .gui3-nested-action { inline-size:var(--gui3-control-height); block-size:var(--gui3-control-height); }
+.gui3-root .gui3-nested-strip .gui3-nested-action[aria-pressed="true"] {
+  background:var(--gui3-selection-inactive-bg); color:var(--gui3-selection-inactive-fg);
+  border-block-end:var(--gui3-activity-indicator-width) solid currentColor;
+}
+.gui3-root .gui3-nested-glyph, .gui3-root .gui3-nested-choice-icon {
+  display:inline-flex; align-items:center; justify-content:center; inline-size:var(--gui3-icon-size); block-size:var(--gui3-icon-size);
+}
+.gui3-root .gui3-nested-primary .gui3-nested-glyph { inline-size:var(--gui3-activity-icon-size); block-size:var(--gui3-activity-icon-size); }
+.gui3-root .gui3-nested-glyph svg, .gui3-root .gui3-nested-choice-icon svg { inline-size:100%; block-size:100%; }
+.gui3-root .gui3-nested-more[aria-expanded="true"] svg { transform:rotate(180deg); }
+.gui3-root .gui3-nested-chooser {
+  position:fixed; z-index:var(--gui3-z-popover); inset:auto; margin:0;
+  box-sizing:border-box; padding:var(--gui3-space-1); overflow:auto; overscroll-behavior:contain;
+  background:var(--gui3-widget-bg); color:var(--gui3-widget-fg);
+  border:var(--gui3-border-width) solid var(--gui3-widget-border); border-radius:var(--gui3-radius-widget);
+  box-shadow:var(--gui3-elevation-popover); font:var(--gui3-font-size)/var(--gui3-line-height) var(--gui3-font-ui);
+}
+.gui3-root .gui3-nested-choice-row { display:grid; grid-template-columns:minmax(0,1fr) var(--gui3-control-height); align-items:center; }
+.gui3-root .gui3-nested-choice {
+  display:grid; grid-template-columns:var(--gui3-icon-size) minmax(0,1fr) auto; justify-content:stretch;
+  gap:var(--gui3-space-2); padding-inline:var(--gui3-space-1); min-block-size:var(--gui3-control-height); text-align:start;
+}
+.gui3-root .gui3-nested-choice[aria-pressed="true"] { background:var(--gui3-selection-inactive-bg); color:var(--gui3-selection-inactive-fg); }
+.gui3-root .gui3-nested-choice-label { min-width:0; overflow-wrap:anywhere; white-space:normal; }
+.gui3-root .gui3-nested-choice kbd { font:inherit; font-size:var(--gui3-font-size-small); white-space:nowrap; }
+.gui3-root .gui3-nested-pin { width:var(--gui3-control-height); height:var(--gui3-control-height); }

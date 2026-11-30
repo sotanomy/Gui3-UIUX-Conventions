@@ -1,4 +1,4 @@
-# GUI3 Containers 0.1.0-alpha.4
+# GUI3 Containers 0.1.0-alpha.5
 
 N07 supplies the frame, pane layout, grouped content and overlay surfaces inside a GUI3 workbench. The consuming feature owns the selected subject, its data and its commands. The host supplies the available space, theme and density.
 
@@ -9,7 +9,7 @@ Alpha.3 adds eight containers to the three available in alpha.2. Existing sideba
 Download the four tarballs first. Install them together in a React application so npm can resolve the private package graph.
 
 ```sh
-npm install ./gui3-tokens-0.4.0.tgz ./gui3-ux-core-0.1.0.tgz ./gui3-primitives-0.1.0-alpha.2.tgz ./gui3-containers-0.1.0-alpha.4.tgz react@19 react-dom@19
+npm install ./gui3-tokens-0.4.0.tgz ./gui3-ux-core-0.1.0.tgz ./gui3-primitives-0.1.0-alpha.2.tgz ./gui3-containers-0.1.0-alpha.5.tgz react@19 react-dom@19
 ```
 
 ```tsx
@@ -34,6 +34,41 @@ export function SignalWorkspace() {
   </section>;
 }
 ```
+
+### NestedActivityBar
+
+Alpha.5 adds a feature-owned sidebar with a vertical activity rail and a horizontal child-view row. A sibling editor slot stays mounted while users switch tools. Supply stable group and view IDs and descriptive labels. The example uses host-supplied icons and shortcut hints.
+
+```tsx
+import {useState} from 'react';
+import {NestedActivityBar, type ActivityGroup, type NestedActivityState} from '@gui3/containers';
+import {Icon} from '@gui3/ux-core/icons';
+
+const groups: ActivityGroup[] = [
+  {id: 'workspace', label: 'Workspace', icon: <Icon name="inspect"/>, views: [
+    {id: 'files', label: 'Files', icon: <Icon name="inspect"/>},
+    {id: 'search', label: 'Search', icon: <Icon name="search"/>, shortcut: 'Ctrl+Shift+F'}
+  ]},
+  {id: 'analysis', label: 'Analysis', icon: <Icon name="filter"/>, views: [
+    {id: 'signals', label: 'Signals', icon: <Icon name="filter"/>}
+  ]}
+];
+
+export function EngineeringWorkspace() {
+  const [state, setState] = useState<NestedActivityState>();
+  return <section className="gui3-root" style={{height: 420}}>
+    <NestedActivityBar groups={groups} state={state} onStateChange={setState}
+      renderPanel={(group, view) => <h2>{view?.label ?? group.label}</h2>}
+      editor={<textarea aria-label="Editor draft"/>}/>
+  </section>;
+}
+```
+
+The state contains the current group, last selected child per group and pinned view IDs per group. Supply `defaultState` to seed uncontrolled use, or `state` and `onStateChange` for controlled use. Save the returned state per workspace when cross-session persistence is desired. Duplicate IDs within a scope are invalid. A removed selection falls back to the first registered item. An empty group passes an undefined view to the panel renderer. Set `defaultPinned: false` to register a child in the chooser only. Selecting it temporarily reveals its icon without changing its pin.
+
+Arrow keys move focus in each toolbar's orientation. Home and End move to its ends. Enter or Space activates the focused item. The chooser lists every registered child, its optional shortcut hint and a separate pin control. Up/Down move within the choice or pin column. Escape returns to the chooser trigger. Resizing the sidebar preserves state and reserves room for that trigger. The active child takes priority over excess pins. N01 horizontal-strip targets use the compact 28 px control metric in the 35 px header. N03 controls larger content density profiles independently from primary chrome geometry.
+
+Set `--gui3-sidebar-width` on the host to size the sidebar when an editor slot is present. Set `primaryRail="host"` when the Code-OSS host already owns the primary rail, feed its current activity through controlled `state.activeGroupId` and place the existing primary rail outside this container. The host owns actual commands and shortcuts, durable storage, and feature drafts. Slot content can manage several mounted child panels when their local state should survive switching. Code-OSS extension or fork integration requires separate native QA.
 
 ### SplitPane
 

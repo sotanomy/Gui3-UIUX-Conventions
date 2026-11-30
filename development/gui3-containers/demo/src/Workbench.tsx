@@ -15,7 +15,7 @@ const actions: readonly ToolbarAction[] = [
 ];
 
 const widths = ["Full", "736", "735", "531", "530", "320"];
-const host = "https://gui3-ux-core-atlas.duongtu.chatgpt.site";
+declare const CONTAINER_VERSION: string;
 
 export function Workbench() {
   const [selected, setSelected] = useState(captures[0].id);
@@ -72,12 +72,12 @@ export function Workbench() {
     setStatus(secondary ? "Companion window opened" : "Allow pop-ups to open the companion window");
   }
   const style = width === "Full" ? undefined : { "--review-pane-width": width + "px" } as CSSProperties;
-  const indexHref = location.protocol === "file:" ? host + "/" : "./";
-  const packageHref = "./gui3-containers-0.1.0-alpha.4.tgz";
+  const indexHref = "../START-HERE.html";
+  const packageHref = `../vendor/gui3-containers-${CONTAINER_VERSION}.tgz`;
   return <main className="gui3-root review-root" data-gui3-theme={theme} data-gui3-density={density}>
     <header className="site-bar"><div className="page-width site-bar-inner">
-      <a href={indexHref} className="atlas-link"><Icon name="list-tree"/><span>GUI3</span> <span>UX Core Atlas</span></a>
-      <span className="package-tag">containers <span>0.1.0-alpha.4</span></span>
+      <a href={indexHref} className="atlas-link"><Icon name="list-tree"/><span>GUI3</span> <span>Container Atlas</span></a>
+      <span className="package-tag">containers <span>{CONTAINER_VERSION}</span></span>
     </div></header>
     <div className="page-width review-page">
       <header className="page-heading"><div><p className="section-id">N07 <span>/</span> Containers</p><h1>Container workbench</h1>
