@@ -9,6 +9,8 @@
     "packages": "node tools/repository/package-workflow.mjs list",
     "check": "node tools/repository/package-workflow.mjs check",
     "test": "node tools/repository/package-workflow.mjs check && node --test tools/repository/package-workflow.test.mjs",
+    "verify:release": "node tools/repository/run-python.mjs tools/repository/verify-release.py",
+    "verify:release:test": "node --test tools/repository/verify-release.test.mjs",
     "package": "node tools/repository/package-workflow.mjs package"
   }
 }

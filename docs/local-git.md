@@ -83,3 +83,21 @@ py -3 tools/repository/export-release.py --repo . --baseline-tag release/repo-20
 ```
 
 The exporter runs `git archive` on the tagged commit, checks every ZIP member against its Git blob, verifies the bundle in an empty repository and performs a plain local clone of `main`. It publishes `HEAD`, `main` and the selected release tags. The bundle contains history reachable from the release commit, including committed authorship. Local remote-tracking names, hooks and repository configuration stay on the publishing machine. The ZIP and bundle preserve source at that tag. Restore historical offline fixtures as described in the repository README when a build or replay needs them.
+
+## Verify a release candidate offline
+
+Before proposing or filing a release in `Latest Standard/releases`, validate the runtime ZIP, repository source ZIP, Git bundle, external `.sha256` receipt, independent selection file, and read-only Drive inventory snapshot. Extraction and bundle cloning happen inside a temporary scratch directory and leave all input downloads untouched.
+
+PowerShell:
+
+```powershell
+py -3 tools\repository\verify-release.py --release-dir C:\Downloads\gui3-r4 --selection C:\Downloads\gui3-r4\selection-r4.json --drive-inventory C:\Downloads\gui3-r4\drive-inventory.json --json-out $env:TEMP\gui3-r4-report.json
+```
+
+POSIX shell:
+
+```sh
+python3 tools/repository/verify-release.py --release-dir /path/to/gui3-r4 --selection /path/to/gui3-r4/selection-r4.json --drive-inventory /path/to/gui3-r4/drive-inventory.json --json-out /tmp/gui3-r4-report.json
+```
+
+`npm run verify:release -- ...` runs the same command across Windows and POSIX, and `npm run verify:release:test` exercises the offline miniature fixture and negative failure-layer suite without release downloads.

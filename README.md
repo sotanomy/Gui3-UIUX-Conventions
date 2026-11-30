@@ -26,7 +26,7 @@ The root checks run offline without a dependency install. Open [the VS Code work
 | A package demo or cross-package integration | Open the package’s own Atlas or its [development kit](development/). The [shared decision Atlas](atlas/decision-r1/) contains the route chooser and its historical hosts. |
 | Icon artwork, workbench review or separately versioned design references | Open [references/](references/), the [Table Atlas](packages/gui3-table/gui3-table-atlas/) or the [UI Container Atlas](packages/gui3-containers/gui3-ui-container-atlas/). |
 | Specifications or project workflows | [plans-specs/](plans-specs/) contains node plans. Start a new agent assignment with [shared context v6](prompts/shared-context-v6.txt), the matching [planner or executor prompt](prompts/), and the [operating guides](skills/). The v4 and v5 files reproduce prior assignments. |
-| Contribution and release | [Contributing](CONTRIBUTING.md) explains how to choose a package, verify changes, and reproduce a release. |
+| Contribution and release | [Contributing](CONTRIBUTING.md) explains how to choose a package, verify changes, and check a release candidate offline with `npm run verify:release`. |
 
 ## Release and compatibility
 
