@@ -1,0 +1,48 @@
+.ald {
+  --ald-line: var(--vscode-panel-border);
+  --ald-ink: var(--vscode-editor-foreground);
+  --ald-paper: var(--vscode-editor-background);
+  --ald-tint: var(--vscode-editorWidget-background);
+  --ald-accent: var(--vscode-textLink-foreground);
+  container-type: inline-size;
+  min-width: 0; overflow-wrap: anywhere;
+  border: 1px solid var(--ald-line); border-radius: 5px;
+  background: var(--ald-paper); color: var(--ald-ink); font: inherit;
+}
+.ald * { box-sizing: border-box; }
+.ald > header { display: flex; align-items: center; gap: 7px; min-height: 35px; padding: 6px 10px; border-bottom: 1px solid var(--ald-line); font-size: 12px; }
+.ald .codicon { flex: none; font-size: 14px; }
+.ald-split { display: grid; grid-template-columns: minmax(104px, 36%) minmax(0, 1fr); min-height: 174px; }
+.ald-rail { padding: 10px 4px; border-right: 1px solid var(--ald-line); background: var(--ald-tint); }
+.ald-rail strong { display: block; margin: 0 8px 8px; }
+.ald-row { display: flex; gap: 4px; align-items: center; padding: 4px; min-height: 26px; font-size: 12px; }
+.ald-indent { padding-left: 15px; }
+.ald-highlight { background: var(--vscode-list-hoverBackground); }
+.ald-board, .ald-drawsurface { background-image: radial-gradient(var(--ald-line) 1px, transparent 1px); background-size: 12px 12px; }
+.ald-board { display: grid; place-items: center; padding: 10px; }
+.ald-card { width: min(100%, 154px); min-height: 101px; padding: 10px; background: var(--ald-paper); border: 1px solid var(--ald-line); border-radius: 4px; }
+.ald-swatch { height: 42px; margin-bottom: 8px; background: var(--vscode-editor-selectionBackground); border-radius: 2px; }
+.ald-exportview { position: relative; min-height: 175px; display: grid; place-items: center; padding: 40px 12px 12px; background: var(--ald-tint); }
+.ald-docmenu { position: absolute; top: 7px; left: 8px; display: flex; gap: 5px; align-items: center; }
+.ald-payment { display: grid; gap: 5px; padding: 12px; width: min(170px, 85%); border: 1px solid var(--ald-line); background: var(--ald-paper); }
+.ald-payment i { width: 80%; height: 5px; background: var(--ald-line); }
+.ald-payment i:last-child { width: 55%; }
+.ald-flyouts, .ald-drawmenu { position: absolute; inset: 30px auto auto 8px; display: flex; flex-wrap: wrap; align-items: flex-start; max-width: calc(100% - 16px); gap: 2px; }
+.ald-flyouts > div, .ald-drawmenu > div { display: flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid var(--vscode-menu-border); border-radius: 3px; background: var(--vscode-menu-background); color: var(--vscode-menu-foreground); }
+.ald-result { display: grid; grid-template-columns: auto 1fr; gap: 6px 8px; padding: 12px; background: var(--ald-paper); border: 1px solid var(--ald-line); }
+.ald-result span { grid-column: 2; font-size: 12px; }
+.ald-drawsurface { position: relative; min-height: 185px; display: grid; place-items: center; }
+.ald-drawshape { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; width: min(136px, 75%); height: 65px; border: 2px solid var(--ald-accent); background: var(--vscode-editor-selectionBackground); }
+.ald-drawshape.is-locked { border-color: var(--ald-ink); }
+.ald-drawshape > i:not(.codicon) { position: absolute; width: 7px; height: 7px; background: var(--ald-paper); border: 1px solid var(--ald-accent); }
+.ald-drawshape > i:nth-child(1) { left: -4px; top: -4px; }
+.ald-drawshape > i:nth-child(2) { right: -4px; top: -4px; }
+.ald-drawshape > i:nth-child(3) { left: -4px; bottom: -4px; }
+.ald-drawshape > i:nth-child(4) { right: -4px; bottom: -4px; }
+.ald-drawmenu { left: 15%; top: 52%; max-width: 82%; }
+.ald-drawmenu kbd { color: var(--vscode-descriptionForeground); font-size: 11px; }
+@container (max-width: 260px) {
+  .ald-split { grid-template-columns: 1fr; }
+  .ald-rail { border-right: 0; border-bottom: 1px solid var(--ald-line); }
+  .ald-drawmenu { left: 4px; max-width: calc(100% - 8px); }
+}

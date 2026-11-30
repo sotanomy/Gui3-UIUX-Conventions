@@ -1,0 +1,66 @@
+.gui3-root {font: var(--gui3-font-size)/var(--gui3-line-height) var(--gui3-font-ui); color: var(--gui3-editor-fg);}
+.gui3-root.desk, .gui3-root.aux {position:fixed;inset:0;background:var(--gui3-editor-bg);overflow:auto;}
+.gui3-root.desk {display:flex;flex-direction:column;}
+.gui3-root .titlebar, .gui3-root .editor-bar, .gui3-root footer, .gui3-root .object-list {border-color:var(--gui3-border);border-style:solid;border-width:0;}
+.gui3-root .titlebar {display:flex;justify-content:space-between;align-items:center;gap:var(--gui3-space-5);padding:var(--gui3-space-4) var(--gui3-space-6);flex-wrap:wrap;border-bottom-width:var(--gui3-border-width);background:var(--gui3-title-bg);}
+.gui3-root .app-title, .gui3-root .profiles, .gui3-root .profile, .gui3-root .buttons, .gui3-root .editor-bar, .gui3-root .object-list h2 {display:flex;align-items:center;gap:var(--gui3-space-4);flex-wrap:wrap;}
+.gui3-root .app-title svg {color:var(--gui3-link-fg);}
+.gui3-root h1, .gui3-root h2, .gui3-root h3, .gui3-root p, .gui3-root dl, .gui3-root dd {margin:0;}
+.gui3-root .app-title h1 {font-size:1.12em;font-weight:650;}
+.gui3-root .profiles {gap:var(--gui3-space-5);}
+.gui3-root .profile {gap:var(--gui3-space-3);color:var(--gui3-muted-fg);font-size:var(--gui3-font-size-small);}
+.gui3-root button, .gui3-root select, .gui3-root summary {font:inherit;cursor:pointer;}
+.gui3-root button, .gui3-root select {min-height:var(--gui3-control-height);color:var(--gui3-editor-fg);background:var(--gui3-input-bg);border:var(--gui3-border-width) solid var(--gui3-input-border);border-radius:var(--gui3-radius-control);padding:0 var(--gui3-space-4);}
+.gui3-root button {display:inline-flex;align-items:center;justify-content:center;gap:var(--gui3-space-3);}
+.gui3-root button:hover:enabled, .gui3-root summary:hover {color:var(--gui3-hover-fg);background:var(--gui3-hover-bg);}
+.gui3-root button:disabled, .gui3-root button[aria-disabled="true"] {color:var(--gui3-disabled-fg);cursor:default;}
+.gui3-root :focus-visible {outline:var(--gui3-focus-width) solid var(--gui3-focus-ring);outline-offset:var(--gui3-space-1);}
+.gui3-root .workspace {display:flex;flex:1;min-height:0;}
+.gui3-root .object-list {flex:0 0 clamp(var(--gui3-sidebar-min-width),23%,var(--gui3-sidebar-width));background:var(--gui3-sidebar-bg);color:var(--gui3-sidebar-fg);border-right-width:var(--gui3-border-width);overflow:auto;}
+.gui3-root .object-list h2, .gui3-root .editor-bar {min-height:var(--gui3-view-title-height);font-size:1em;padding:0 var(--gui3-space-5);}
+.gui3-root .object-list [role="toolbar"] {display:grid;padding:var(--gui3-space-2);}
+.gui3-root .object-list button {justify-content:flex-start;text-align:start;border:0;border-inline-start:var(--gui3-activity-indicator-width) solid transparent;border-radius:0;background:transparent;min-height:var(--gui3-table-row-height);min-width:0;}
+.gui3-root .object-list button[aria-pressed="true"] {font-weight:650;border-inline-start-color:var(--gui3-focus-ring);background:var(--gui3-selection-bg);color:var(--gui3-selection-fg);}
+.gui3-root .object-list small {margin-inline-start:auto;font-size:var(--gui3-font-size-small);font-weight:400;}
+.gui3-root .list-help,.gui3-root .current {margin:var(--gui3-space-5);font-size:var(--gui3-font-size-small);color:var(--gui3-muted-fg);}
+.gui3-root .current {display:grid;gap:var(--gui3-space-2);padding-top:var(--gui3-space-5);border-top:var(--gui3-border-width) solid var(--gui3-border);}
+.gui3-root .current strong {color:var(--gui3-sidebar-fg);}
+.gui3-root .editor {min-width:0;flex:1;overflow:auto;}
+.gui3-root .editor-bar {border-bottom-width:var(--gui3-border-width);background:var(--gui3-tab-inactive-bg);}
+.gui3-root code {font-family:var(--gui3-font-mono);overflow-wrap:anywhere;}
+.gui3-root .editor-bar code {margin-inline-start:auto;color:var(--gui3-muted-fg);font-size:var(--gui3-font-size-small);}
+.gui3-root .editor-body {padding:var(--gui3-space-8);max-width:65em;}
+.gui3-root .eyebrow,.gui3-root .hint {font-size:var(--gui3-font-size-small);color:var(--gui3-muted-fg);}
+.gui3-root .object-title,.gui3-root .aux-heading h1 {font-weight:620;font-size:2em;letter-spacing:-.025em;line-height:1.2;margin:var(--gui3-space-3) 0;}
+.gui3-root .commands {margin:var(--gui3-space-6) 0 var(--gui3-space-3);}
+.gui3-root .apply:enabled:not([aria-disabled="true"]) {background:var(--gui3-button-bg);color:var(--gui3-button-fg);border-color:var(--gui3-button-bg);}
+.gui3-root .section-title {margin:var(--gui3-space-8) 0 var(--gui3-space-4);font-size:1em;}
+.gui3-root .fields {display:grid;grid-template-columns:minmax(5em,32%) minmax(0,1fr);border-top:var(--gui3-border-width) solid var(--gui3-border);}
+.gui3-root .fields dt,.gui3-root .fields dd {display:flex;align-items:center;min-height:var(--gui3-table-row-height);padding-inline:var(--gui3-space-4);border-bottom:var(--gui3-border-width) solid var(--gui3-border);overflow-wrap:anywhere;}
+.gui3-root .fields dt {color:var(--gui3-muted-fg);background:var(--gui3-sidebar-bg);}
+.gui3-root .guide {margin-top:var(--gui3-space-6);}
+.gui3-root .guide summary {width:fit-content;min-height:var(--gui3-control-height);align-content:center;color:var(--gui3-link-fg);}
+.gui3-root .guide ul,.gui3-root .history {margin:var(--gui3-space-3) 0;padding-left:var(--gui3-space-8);}
+.gui3-root .guide li,.gui3-root .history li {margin-block:var(--gui3-space-2);}
+.gui3-root footer {border-top-width:var(--gui3-border-width);background:var(--gui3-status-bg);color:var(--gui3-status-fg);font-size:var(--gui3-font-size-status);min-height:var(--gui3-status-bar-height);display:flex;align-items:center;justify-content:space-between;gap:var(--gui3-space-4);padding:var(--gui3-space-1) var(--gui3-space-5);}
+.gui3-root .preview, .gui3-root .review-dialog {box-sizing:border-box;border:var(--gui3-border-width) solid var(--gui3-widget-border);background:var(--gui3-widget-bg);color:var(--gui3-widget-fg);border-radius:var(--gui3-radius-widget);overflow:auto;max-height:90vh;}
+.gui3-root .preview {position:fixed;z-index:var(--gui3-z-popover);width:min(var(--gui3-inspector-width),92vw);padding:var(--gui3-space-5);box-shadow:var(--gui3-elevation-popover);}
+.gui3-root .preview h3, .gui3-root .preview p, .gui3-root .preview .buttons {margin-block:var(--gui3-space-3);}
+.gui3-root .review-dialog {width:min(31em,92vw);padding:0;box-shadow:var(--gui3-elevation-dialog);}
+.gui3-root .dialog-content, .gui3-root.aux {padding:var(--gui3-space-6);}
+.gui3-root .dialog-content p, .gui3-root .dialog-content .buttons, .gui3-root.aux .buttons, .gui3-root.aux .fields,.gui3-root.aux .hint {margin-block:var(--gui3-space-5);}
+@media(max-width:45em) {
+  .gui3-root .workspace {display:block;overflow:auto;}
+  .gui3-root .object-list {border-right-width:0;border-bottom-width:var(--gui3-border-width);}
+  .gui3-root .object-list [role="toolbar"] {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .gui3-root .list-help {margin-block:var(--gui3-space-2);}
+  .gui3-root .current {display:flex;gap:var(--gui3-space-4);margin-block:var(--gui3-space-3);}
+  .gui3-root .editor-body {padding:var(--gui3-space-5);}
+  .gui3-root .profiles {flex-wrap:wrap;}
+}
+@media(max-width:25em) {
+  .gui3-root .object-list [role="toolbar"] {grid-template-columns:minmax(0,1fr);}
+}
+
+.gui3-root .connection {display:flex;align-items:center;flex-wrap:wrap;gap:var(--gui3-space-4);margin-top:var(--gui3-space-4);}
+.gui3-root .connection span {font-size:var(--gui3-font-size-small);color:var(--gui3-muted-fg);}

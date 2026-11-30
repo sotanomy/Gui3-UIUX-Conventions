@@ -1,0 +1,84 @@
+{
+  "app": "Craft",
+  "version": "Craft document editor, macOS shortcut demonstrated 2024-08-09. Current Help Center is unversioned.",
+  "sequence": "Select related blocks → press ⌘G to group them into a page → open the page to see the grouped blocks. Card style changes how the entry appears in the parent.",
+  "owner": "Document editor and its nested page block",
+  "entry": "Select blocks in an editable document, then invoke Group.",
+  "exit": "Grouping ends when the child page is created. Clicking its entry navigates inside.",
+  "anchor": "The new page entry is inline within the parent document. Its nested page becomes the active content surface.",
+  "focus": "Selection begins on the source blocks. Post-group keyboard focus and caret destination are unverified.",
+  "escape": "Unverified for grouping and card styling.",
+  "outside": "Unverified for the style controls. Grouping itself is a keyboard command.",
+  "data": "Selected content becomes nested page content. Card is a presentation style for the containing block.",
+  "gaps": "Public editor handlers and tests were not identified. Grouping on Windows, pointer-click count and focus restoration are unverified.",
+  "evidence": "Craft Help Center, Documents, Pages, and Blocks → Understanding Pages. Official tutorials demonstrate Grouping blocks at 00:38 and grouping into a page/creating and styling a card at 00:45/01:20.",
+  "links": [
+    "https://support.craft.do/en/introduction/documents#understanding-pages",
+    "https://www.youtube.com/watch?v=0xJVFSnrdAk&t=38s",
+    "https://www.youtube.com/watch?v=o3hjkdvpnak&t=45s",
+    "https://www.youtube.com/watch?v=o3hjkdvpnak&t=80s",
+    "https://support.craft.do/en/introduction/documents/manage#deleting-documents",
+    "https://support.craft.do/en/introduction/slash-menu#opening-the-slash-menu",
+    "https://support.craft.do/en/write-and-edit/formatting#four-ways-to-format-text",
+    "https://support.craft.do/en/write-and-edit/formatting#highlight-in-any-color",
+    "https://support.craft.do/en/write-and-edit/styling/cards#creating-a-card"
+  ],
+  "id": "craft",
+  "row": 12,
+  "title": "Group blocks into a subpage",
+  "icon": "files",
+  "states": [
+    {
+      "id": "blocks",
+      "label": "Select blocks",
+      "trigger": "Select two document blocks",
+      "description": "The example blocks belong to the parent document.",
+      "context": "Field notes",
+      "items": [
+        "Site map",
+        "Access route",
+        "Weather readings"
+      ],
+      "selected": "Site map + Access route",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "grouped-page",
+      "label": "Group into a page",
+      "trigger": "Press ⌘G",
+      "description": "The selected blocks become nested content in a page. Survey is the example title.",
+      "context": "Field notes",
+      "items": [
+        "Survey",
+        "Weather readings"
+      ],
+      "selected": "Survey",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "inside-page",
+      "label": "Open nested content",
+      "trigger": "Click Survey",
+      "description": "The grouped blocks are now visible inside the child page.",
+      "context": "Field notes / Survey",
+      "items": [
+        "Site map",
+        "Access route"
+      ],
+      "selected": "",
+      "layerTitle": "",
+      "layerItems": []
+    }
+  ],
+  "audit": {
+    "hover": "The formatting guide documents toolbar hover for shortcut discovery on non-Mac platforms. Hover-only actions on a card remain unverified.",
+    "menu": "On macOS, right-clicking a document exposes Star and Delete. Delete moves the document to Recently Deleted.",
+    "submenu": "Within the slash menu, Right opens List, Text Style or Color. Left returns to the parent menu.",
+    "popover": "Selecting text reveals the formatting toolbar above the selection. Its highlight control opens a palette with a custom-color option.",
+    "modal": "Unknown for the documented grouping and card-styling commands.",
+    "inspector": "The top-right Aa button opens Format with title, content and block styles.",
+    "keyboard": "In the slash menu Up/Down highlight commands and Enter executes. Grouping selected blocks with ⌘G is demonstrated on Mac."
+  }
+}

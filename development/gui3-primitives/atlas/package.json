@@ -1,0 +1,30 @@
+{
+  "name": "gui3-n06-scenario-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 verify.mjs",
+    "lint": "gui3-lint --max-warnings 0 src main.tsx",
+    "check": "npm run lint && npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "@gui3/containers": "file:vendor/gui3-containers-0.1.0-alpha.2.tgz",
+    "@gui3/primitives": "file:vendor/gui3-primitives-0.1.0-alpha.2.tgz",
+    "@gui3/tokens": "file:vendor/gui3-tokens-0.4.0.tgz",
+    "@gui3/ux-core": "file:vendor/gui3-ux-core-0.1.0.tgz",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@gui3/lint": "file:vendor/gui3-lint-0.1.0.tgz",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "axe-core": "4.11.0",
+    "esbuild": "^0.27.1",
+    "playwright": "1.58.2",
+    "typescript": "5.9.3"
+  }
+}

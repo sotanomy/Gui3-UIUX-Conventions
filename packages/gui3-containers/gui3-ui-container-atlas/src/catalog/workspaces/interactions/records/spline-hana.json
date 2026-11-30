@@ -1,0 +1,108 @@
+{
+  "app": "Spline / Hana",
+  "version": "Spline 3D editor and Hana 2D design editor, unnumbered web manuals consulted 2026-11-25. Preview describes Hana.",
+  "sequence": "Hana: add 3D Transform to a layer in Effects. Hover the layer to reveal three rotation rings at its pivot. Drag one ring to rotate on that axis. Toggle the eye on the effect row to disable the transform and retain its values.",
+  "owner": "Hana layer in the design canvas and right-hand Effects inspector",
+  "entry": "Layer has a 3D Transform. Hover it or open the transform panel through the effect icon.",
+  "exit": "Turning the effect off removes its visual contribution. Pointer departure alone is insufficient to hide the rings while the panel is open.",
+  "anchor": "Rings surround the layer pivot. The effect row opens the 3D Transform panel.",
+  "focus": "Unverified.",
+  "escape": "Unverified.",
+  "outside": "Unverified.",
+  "data": "Layer rotation is editable. Disabling the effect retains values, and text remains editable.",
+  "links": [
+    "https://docs.spline.design/hana-a-canvas-for-interactivity/interactivity/effects-in-hana#3d-transform",
+    "https://docs.spline.design/interaction-states-events-and-actions/concepts/how-state-based-animation-works#how-to-create-an-object-state",
+    "https://docs.spline.design/hana-a-canvas-for-interactivity/assets-and-export/exporting-in-hana#exporting-videos",
+    "https://docs.spline.design/hana-a-canvas-for-interactivity/basics/command-palette-and-shortcuts-in-hana",
+    "https://docs.spline.design/hana-a-canvas-for-interactivity/basics/vector-tools-in-hana"
+  ],
+  "gaps": "Unverified editor implementation, exact build, keyboard alternative to ring drag, return focus, and dismissal. Export dialog modality unverified.",
+  "evidence": "Manual. Effects in Hana › 3D Transform › Rotating on the canvas. Separate overflow path: selected Hana frame › dots › Export video › Export dialog › Download. Separate product: in Spline 3D, States + retains Base State and selects a new State for object edits. No runtime inference.",
+  "id": "spline-hana",
+  "row": 5,
+  "title": "Rotate a layer in Hana",
+  "icon": "symbol-structure",
+  "states": [
+    {
+      "id": "effect-enabled",
+      "label": "Transform enabled",
+      "trigger": "Select the card layer",
+      "description": "Hana Effects inspector with an active transform.",
+      "context": "Card · Effects",
+      "items": [
+        "3D Shape",
+        "3D Transform"
+      ],
+      "selected": "3D Transform",
+      "layerTitle": "3D Transform",
+      "layerItems": [
+        "Rotation X · 0°",
+        "Rotation Y · 0°",
+        "Rotation Z · 0°"
+      ]
+    },
+    {
+      "id": "pivot-rings",
+      "label": "Rotation rings",
+      "trigger": "Hover the transformed layer",
+      "description": "Three axis rings appear around the layer pivot.",
+      "context": "Card · canvas pivot",
+      "items": [
+        "X ring",
+        "Y ring",
+        "Z ring"
+      ],
+      "selected": "Y ring",
+      "layerTitle": "3D Transform",
+      "layerItems": [
+        "Rotation X · 0°",
+        "Rotation Y · 0°",
+        "Rotation Z · 0°"
+      ]
+    },
+    {
+      "id": "tilted-card",
+      "label": "Layer rotated",
+      "trigger": "Drag the Y ring",
+      "description": "The layer turns around its pivot. The example angle illustrates an authored rotation.",
+      "context": "Card · rotated layer",
+      "items": [
+        "X ring",
+        "Y ring",
+        "Z ring"
+      ],
+      "selected": "Y ring",
+      "layerTitle": "3D Transform",
+      "layerItems": [
+        "Rotation X · 0°",
+        "Rotation Y · 25°",
+        "Rotation Z · 0°"
+      ]
+    },
+    {
+      "id": "effect-disabled",
+      "label": "Values retained",
+      "trigger": "Toggle the eye beside 3D Transform",
+      "description": "Disabling the effect restores the flat rendering while retaining its settings.",
+      "context": "Card · flat rendering",
+      "items": [
+        "3D Transform · off"
+      ],
+      "selected": "3D Transform · off",
+      "layerTitle": "Retained transform",
+      "layerItems": [
+        "Rotation Y · 25°"
+      ]
+    }
+  ],
+  "audit": {
+    "hover": "Hana reveals three rotation rings on hover; keeping the 3D Transform panel open also reveals them.",
+    "menu": "A selected frame’s overflow menu offers Export video. A shape’s context menu offers Offset Path.",
+    "submenu": "Unknown.",
+    "popover": "Unknown. The documentation shows an effect panel but does not establish its anchoring or dismissal.",
+    "modal": "Export video opens the Export dialog’s Video tab; keyboard modality and focus trapping are unknown.",
+    "inspector": "The transform icon opens a panel with per-axis rotation and depth. Its row’s eye disables the effect and preserves values.",
+    "keyboard": "Quick Actions opens with Cmd/Ctrl+K; type a command and press Enter. Escape deselects layers in the selection context; effect-panel dismissal is unknown."
+  }
+}

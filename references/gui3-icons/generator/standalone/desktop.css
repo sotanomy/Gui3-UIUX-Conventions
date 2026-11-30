@@ -1,0 +1,199 @@
+/* The standalone owns its chrome. Editor content and optical-zoom controls retain their own sizes. */
+body.gui3-root {
+  margin: 0;
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+  font: var(--gui3-font-size)/1.4 var(--gui3-font-ui);
+}
+.gui3-root #workbenchEl {
+  --atlas-left: min(var(--gui3-sidebar-width), 23vw);
+  --atlas-right: min(var(--gui3-inspector-width), 25vw);
+  height: 100dvh;
+  min-width: 0;
+  overflow: hidden;
+  grid-template-columns: var(--gui3-activity-bar-width) var(--atlas-left) minmax(0,1fr) var(--atlas-right);
+  grid-template-rows: var(--gui3-title-bar-height) minmax(0,1fr) var(--gui3-status-bar-height);
+  background: var(--gui3-editor-bg);
+}
+#workbenchEl.sidebar-hidden { --atlas-left: 0px; }
+#workbenchEl.inspector-hidden { --atlas-right: 0px; }
+.gui3-root .titlebar {
+  height: var(--gui3-title-bar-height);
+  gap: var(--gui3-space-3);
+  color: var(--gui3-title-fg);
+  background: var(--gui3-title-bg);
+}
+.gui3-root .titlebar-name { min-width: 0; font-size: var(--gui3-font-size); }
+.gui3-root .app-mark { width: var(--gui3-activity-bar-width); height: 100%; color: inherit; }
+.gui3-root .titlebar .icon-button, .gui3-root .editor-actions .icon-button, .gui3-root .inspector-icon-button {
+  width: var(--gui3-action-target-size);
+  height: var(--gui3-action-target-size);
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border-radius: var(--gui3-radius-control);
+}
+.gui3-root .titlebar .icon-button:hover, .gui3-root .editor-actions .icon-button:hover,
+.gui3-root .inspector-icon-button:hover { background: var(--gui3-hover-bg); color: var(--gui3-hover-fg); }
+.gui3-root .titlebar .command-trigger, .gui3-root .color-theme-selector select { height: var(--gui3-control-height); font-size: var(--gui3-font-size-small); }
+.gui3-root .titlebar .font-dl-pill {
+  display: inline-flex; align-items: center;
+  height: var(--gui3-action-target-size);
+  padding: 0 var(--gui3-space-2);
+  border: 0; border-radius: var(--gui3-radius-control);
+  color: var(--gui3-link-fg); background: transparent;
+  font-size: var(--gui3-font-size-small); font-weight: 500;
+}
+.gui3-root .titlebar .font-dl-pill:hover { color: var(--gui3-hover-fg); background: var(--gui3-hover-bg); text-decoration: underline; }
+.gui3-root .activity-rail {
+  background: var(--gui3-activity-bg); color: var(--gui3-activity-fg); color-scheme: inherit;
+  width: var(--gui3-activity-bar-width); border: 0; overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: none; overscroll-behavior: contain;
+}
+.gui3-root .activity-rail > div { flex: none; }
+.gui3-root .activity-rail button {
+  width: var(--gui3-activity-bar-width); height: var(--gui3-activity-item-size); flex: none;
+  box-sizing: border-box; background: transparent; color: var(--gui3-activity-inactive-fg);
+  margin: 0; padding: 0; border: 0; border-radius: 0;
+}
+.gui3-root .activity-rail button:hover, .gui3-root .activity-rail button.active { color: var(--gui3-activity-fg); background: var(--gui3-activity-bg); }
+.gui3-root .activity-rail button.active::before {
+  content: ""; position: absolute; inset-block: 0; inset-inline-start: 0;
+  width: var(--gui3-activity-indicator-width); background: var(--gui3-activity-active-border);
+}
+.gui3-root .activity-rail button > .codicon {
+  font-size: var(--gui3-activity-icon-size); line-height: 1;
+  inline-size: var(--gui3-activity-icon-size); block-size: var(--gui3-activity-icon-size);
+  color: inherit;
+}
+.gui3-root .rail-badge { background: var(--gui3-badge-bg); color: var(--gui3-badge-fg); }
+
+.gui3-root :is(.catalog-sidebar,.element-inspector) {
+  background: var(--gui3-sidebar-bg); color: var(--gui3-sidebar-fg);
+  border-color: var(--gui3-border); font-size: var(--gui3-font-size);
+}
+.gui3-root :is(.sidebar-heading,.inspector-heading) {
+  height: var(--gui3-view-title-height); min-height: var(--gui3-view-title-height);
+  padding-inline: var(--gui3-space-5); font-size: var(--gui3-font-size-small);
+  color: var(--gui3-sidebar-fg); border-color: var(--gui3-border);
+}
+.gui3-root .sidebar-project { padding: var(--gui3-space-2) var(--gui3-space-5); }
+.gui3-root .tree-caption { min-height: var(--gui3-pane-header-height); padding-block: 0; align-items:center; }
+.gui3-root .tree-modes { margin-block-end: var(--gui3-space-2); }
+.gui3-root .tree-modes button {
+  min-width: 0; min-height: var(--gui3-action-target-size);
+  padding: 0 var(--gui3-space-2); color: inherit; border-radius: var(--gui3-radius-control);
+}
+.gui3-root .tree-filter { height: var(--gui3-control-height); margin-block-end: var(--gui3-space-2); border-color: var(--gui3-input-border); background: var(--gui3-input-bg); }
+.gui3-root .tree-filter input { color: var(--gui3-input-fg); height: 100%; }
+.gui3-root .tree-filter .icon-button { width: var(--gui3-action-target-size); height: var(--gui3-action-target-size); }
+.gui3-root :is(.app-tree-row,.category-tree-row,.container-tree-row,.container-tree-row > button:first-child) {
+  min-height: var(--gui3-row-height); padding-block: 0; font-size: var(--gui3-font-size); color: inherit;
+}
+.gui3-root :is(.app-tree-row,.category-tree-row,.container-tree-row):hover { background: var(--gui3-hover-bg); color: var(--gui3-hover-fg); }
+.gui3-root .container-tree-row.selected, .gui3-root .tree-modes button.active {
+  background: var(--gui3-selection-bg); color: var(--gui3-selection-fg);
+}
+/* Legacy container metadata also carries brand swatches. Navigation artwork inherits its row state. */
+.gui3-root :is(.container-tree-row, .app-tree-icon, .category-tree-row) .codicon,
+.gui3-root .page-eyebrow .app-label { color: inherit !important; }
+.gui3-root .app-tree-row > .codicon { font-size: var(--gui3-icon-compact-size); }
+.gui3-root .app-tree-icon .codicon, .gui3-root .container-tree-row > button:first-child > .codicon,
+.gui3-root .sidebar-project > .codicon, .gui3-root .tree-filter > .codicon,
+.gui3-root .titlebar .icon-button .codicon, .gui3-root .editor-actions .codicon { font-size: var(--gui3-icon-size); }
+.gui3-root .editor-area { background: var(--gui3-editor-bg); color: var(--gui3-editor-fg); }
+.gui3-root .editor-tabs { height: var(--gui3-tab-height); background: var(--gui3-tab-inactive-bg); border-color: var(--gui3-border); }
+.gui3-root .editor-tab { background: var(--gui3-tab-inactive-bg); color: var(--gui3-tab-inactive-fg); border-inline-end-color: var(--gui3-border); }
+.gui3-root .editor-tab.active { background: var(--gui3-tab-active-bg); color: var(--gui3-tab-active-fg); border-top-color: var(--gui3-activity-active-border); }
+.gui3-root .editor-tab > button:first-child { padding-inline: var(--gui3-space-4); gap: var(--gui3-space-3); }
+.gui3-root .editor-tab > button:first-child > .codicon { font-size: var(--gui3-icon-size); }
+.gui3-root .tab-close { padding: 0; align-items: center; justify-content: center; height: min(var(--gui3-action-target-size),100%); width: var(--gui3-action-target-size); }
+.gui3-root .tab-close .codicon { font-size: var(--gui3-icon-compact-size); }
+.gui3-root .statusbar { background: var(--gui3-status-bg); color: var(--gui3-status-fg); font-size: var(--gui3-font-size-status); overflow: hidden; }
+.gui3-root .statusbar > div { min-width: 0; gap: var(--gui3-space-3); }
+.gui3-root .statusbar > div:first-child { flex: 1 1 min-content; overflow: hidden; }
+.gui3-root .statusbar > div:last-child { flex: 0 0 auto; max-width: 52%; overflow: hidden; }
+.gui3-root .statusbar > div > :is(button,span) { flex: none; }
+.gui3-root .statusbar #statusGlyphStat { display:block; flex:1 1 0; min-width:0; overflow:hidden; text-overflow:ellipsis; line-height:var(--gui3-status-bar-height); }
+.gui3-root .statusbar #statusActiveSlug { flex:0 1 auto; min-width:0; max-width:16em; overflow:hidden; text-overflow:ellipsis; display:block; line-height:var(--gui3-status-bar-height); }
+.gui3-root .statusbar :is(span,button) { white-space: nowrap; }
+.gui3-root .statusbar .codicon { font-size: var(--gui3-icon-status-size); }
+.gui3-root .statusbar > div:first-child > span:first-child { color: inherit; background: inherit; }
+
+.gui3-root .page-header { padding-block: var(--gui3-space-4); }
+.gui3-root .page-body { padding-block-start: var(--gui3-space-4); }
+.gui3-root .container-page h1 { font-size: 1.35rem; line-height: 1.2; overflow-wrap: anywhere; }
+.gui3-root .page-breadcrumb { min-width: 0; }
+.gui3-root .glyph-specimen-grid { grid-template-columns: repeat(auto-fill,minmax(min(116px,100%),1fr)); background: var(--gui3-border); gap: var(--gui3-border-width); }
+.gui3-root .glyph-specimen-grid.chip-mode { grid-template-columns: repeat(auto-fill,minmax(min(180px,100%),1fr)); }
+.gui3-root .glyph-cell {
+  padding: var(--gui3-space-2) var(--gui3-space-3); gap: var(--gui3-space-2);
+  min-height: var(--gui3-table-row-height); color: var(--gui3-editor-fg); background: var(--gui3-editor-bg);
+}
+.gui3-root .chip-mode .glyph-cell { padding: var(--gui3-space-2) var(--gui3-space-3); gap: var(--gui3-space-3); }
+.gui3-root .glyph-cell:hover { color: var(--gui3-hover-fg); background: var(--gui3-hover-bg); }
+.gui3-root .glyph-cell:is(.is-pinned,.is-active) { background: var(--gui3-selection-bg); color: var(--gui3-selection-fg); }
+.gui3-root .glyph-stage-box { min-width: var(--gui3-action-target-size); min-height: var(--gui3-action-target-size); width:auto; height:auto; color: inherit; }
+.gui3-root .glyph-cell > div { min-width:0; max-width:100%; }
+.gui3-root .glyph-cell { overflow:hidden; }
+.gui3-root .glyph-cell-title { font-family: var(--gui3-font-mono); font-size: var(--gui3-font-size-small); color: inherit; }
+.gui3-root .glyph-cell-slug,.gui3-root .glyph-cell-badge { color: var(--gui3-muted-fg); font-size: var(--gui3-font-size-small); }
+.gui3-root .glyph-cell:is(.is-pinned,.is-active) :is(.glyph-cell-badge,.glyph-cell-slug) { color: inherit; }
+.gui3-root .glyph-cell-badge { position: static; order: 1; border: 0; background: transparent; padding: 0; font: var(--gui3-font-size-small) var(--gui3-font-mono); }
+.gui3-root .chip-mode .glyph-cell-badge { margin-inline-start: auto; }
+.gui3-root .glyph-cell:active { transform: none; }
+.gui3-root .editor-scroll :is(pre,table,.anatomy-microscope-layout) { max-inline-size: 100%; }
+.gui3-root .editor-scroll pre { overflow-x: auto; }
+.gui3-root .inspector-section { padding-block: var(--gui3-space-3); }
+.gui3-root #gui3Placement { padding: var(--gui3-space-3) var(--gui3-space-5); margin: 0; color: var(--gui3-sidebar-fg); border-block: var(--gui3-border-width) solid var(--gui3-border); }
+#gui3Placement h3, #gui3Placement dl, #gui3Placement dd { margin: 0; }
+#gui3Placement h3 { font-size: var(--gui3-font-size); font-weight: 600; }
+#gui3Placement dl > div { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0 var(--gui3-space-2); min-height: var(--gui3-table-row-height); padding-block: var(--gui3-space-1); }
+#gui3Placement dt { display: inline-flex; align-items: center; gap: var(--gui3-space-3); }
+#gui3Placement .gui3-placement-art { inline-size: var(--gui3-activity-icon-size); display: grid; place-items:center; }
+#gui3Placement dd { overflow-wrap: anywhere; font: var(--gui3-font-size-small) var(--gui3-font-mono); }
+#gui3Placement p { margin: var(--gui3-space-2) 0 0; color: var(--gui3-muted-fg); font-size: var(--gui3-font-size-small); }
+.gui3-root :is(button,a,input,select,summary,[tabindex]):focus-visible {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring); outline-offset: -2px;
+}
+.gui3-root .statusbar button:focus-visible { outline-color: var(--gui3-status-focus-ring); }
+.gui3-root :disabled { color: var(--gui3-disabled-fg); }
+
+@media (max-width: 1000px) {
+  .gui3-root #workbenchEl { --atlas-right: 0px; }
+  .gui3-root #workbenchEl:not(.inspector-hidden) .element-inspector {
+    display:flex; top: var(--gui3-title-bar-height); bottom: var(--gui3-status-bar-height);
+    width: min(var(--gui3-inspector-width),calc(100vw - var(--gui3-activity-bar-width)));
+    height:auto; box-shadow: var(--gui3-elevation-popover);
+  }
+  .gui3-root .titlebar .font-dl-pill { display:none; }
+  .gui3-root .statusbar #statusWorkspacesBtn,.gui3-root .statusbar #statusEcoBtn,.gui3-root .statusbar #statusActiveSlug { display:none; }
+}
+@media (max-width: 700px) {
+  .gui3-root #workbenchEl { --atlas-left: 0px; }
+  .gui3-root #workbenchEl:not(.sidebar-hidden) .catalog-sidebar {
+    top: var(--gui3-title-bar-height); bottom: var(--gui3-status-bar-height); left: var(--gui3-activity-bar-width);
+    width: min(var(--gui3-sidebar-width),calc(100vw - var(--gui3-activity-bar-width)));
+    box-shadow: var(--gui3-elevation-popover);
+  }
+  .gui3-root .titlebar { gap:var(--gui3-space-1); padding-inline-end:var(--gui3-space-2); }
+  .gui3-root .titlebar-name { flex:1; }
+  .gui3-root .titlebar-name strong { overflow:hidden; text-overflow:ellipsis; }
+  .gui3-root .titlebar .command-trigger { flex:0 0 var(--gui3-action-target-size); padding:0; justify-content:center; }
+  .gui3-root .titlebar-right { flex:none; }
+  .gui3-root .titlebar .color-theme-selector select { max-width: min(24vw,132px); }
+  .gui3-root .titlebar-right :is(#btnToggleSidebar,#btnTogglePanel,#btnToggleInspector) { display:inline-grid; }
+  .gui3-root .statusbar > div:first-child > span:first-child,.gui3-root .statusbar #statusGlyphStat,.gui3-root .statusbar #statusDlWoff2Btn { display:none; }
+  .gui3-root .statusbar #statusThemeBtn { flex:0 1 auto; min-width:0; }
+  .gui3-root .statusbar #statusThemeLabel { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  .gui3-root .page-tabs { max-width:100%; overflow-x:auto; }
+  .gui3-root .page-tabs button { flex:none; }
+}
+@media (forced-colors:active) {
+  .gui3-root .activity-rail button.active, .gui3-root .glyph-cell:is(.is-pinned,.is-active) { outline:var(--gui3-border-width) solid Highlight; outline-offset:-1px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .gui3-root .glyph-cell.is-jump-flash { animation:none; }
+}

@@ -1,0 +1,85 @@
+{
+  "app": "Graphite",
+  "version": "GraphiteEditor/Graphite editor snapshot 411d9f64b35574580b5693b37b6ad84d902c2b1d",
+  "sequence": "Right-click empty space in the editable node graph. Search for Rectangle in the node catalog. Select it. The menu clears and the graph receives a new node positioned at the original creation point.",
+  "owner": "Graph.svelte NodeCatalog and NodeGraphMessageHandler",
+  "entry": "Editable graph, secondary click on empty background.",
+  "exit": "Selecting a valid type clears context_menu. Clicking elsewhere in the graph dismisses the catalog.",
+  "anchor": "Menu coordinates shift near viewport edges. Creation coordinates independently retain the original graph point.",
+  "focus": "NodeCatalog schedules focus to its search input on mount. Return destination unverified.",
+  "escape": "Unverified.",
+  "outside": "A press elsewhere in the graph clears menu state and terminates an in-progress wire. Outside the graph unverified.",
+  "data": "create_node requests a transaction, inserts the default node template, places the node on the graph grid and sends the updated graph. Opening or dismissing the catalog alone does not insert a node.",
+  "links": [
+    "https://graphite.art/learn/node-catalog/vector-geometry/rectangle/",
+    "https://github.com/GraphiteEditor/Graphite/blob/411d9f64b35574580b5693b37b6ad84d902c2b1d/editor/src/messages/portfolio/document/node_graph/node_graph_message_handler.rs#L976-L1092",
+    "https://github.com/GraphiteEditor/Graphite/blob/411d9f64b35574580b5693b37b6ad84d902c2b1d/frontend/src/components/views/Graph.svelte#L359-L368",
+    "https://github.com/GraphiteEditor/Graphite/blob/411d9f64b35574580b5693b37b6ad84d902c2b1d/frontend/src/components/views/Graph.svelte#L230-L234",
+    "https://github.com/GraphiteEditor/Graphite/blob/411d9f64b35574580b5693b37b6ad84d902c2b1d/frontend/src/components/floating-menus/NodeCatalog.svelte#L92-L112",
+    "https://github.com/GraphiteEditor/Graphite/blob/411d9f64b35574580b5693b37b6ad84d902c2b1d/frontend/wrapper/src/editor_commands.rs#L716-L725",
+    "https://github.com/GraphiteEditor/Graphite/blob/411d9f64b35574580b5693b37b6ad84d902c2b1d/editor/src/messages/portfolio/document/node_graph/node_graph_message_handler.rs#L319-L366",
+    "https://github.com/GraphiteEditor/Graphite/blob/411d9f64b35574580b5693b37b6ad84d902c2b1d/editor/src/messages/portfolio/document/node_graph/node_graph_message_handler.rs#L419-L424",
+    "https://github.com/GraphiteEditor/Graphite/blob/411d9f64b35574580b5693b37b6ad84d902c2b1d/editor/src/messages/portfolio/document/node_graph/node_graph_message_handler.rs#L1111-L1119",
+    "https://github.com/GraphiteEditor/Graphite/blob/411d9f64b35574580b5693b37b6ad84d902c2b1d/editor/src/messages/portfolio/document/utility_types/network_interface/characterization_tests.rs#L1940-L1961",
+    "https://graphite.art/learn/interface/menu-bar/"
+  ],
+  "gaps": "Escape, focus restoration and browser execution unverified. Cited characterization test exercises the distinct wire-drop entry and confirms inserted Rectangle wiring.",
+  "evidence": "Editor source traced; test inspected, not run. Manual › Node catalog › Vector: Geometry › Rectangle describes the chosen node.",
+  "id": "graphite",
+  "row": 8,
+  "title": "Insert a Rectangle node",
+  "icon": "type-hierarchy",
+  "states": [
+    {
+      "id": "graph-ready",
+      "label": "Graph background",
+      "trigger": "Open an editable node graph",
+      "description": "An empty graph area can receive a secondary click.",
+      "context": "Node Graph",
+      "items": [
+        "Graph background"
+      ],
+      "selected": "Graph background",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "node-catalog",
+      "label": "Filter node catalog",
+      "trigger": "Right-click the background and search for Rectangle",
+      "description": "The catalog opens at the pointer or shifts inward near an edge. The search field receives focus.",
+      "context": "Node Graph · insertion point",
+      "items": [
+        "Graph background"
+      ],
+      "selected": "Graph background",
+      "layerTitle": "Node catalog",
+      "layerItems": [
+        "Search · Rectangle",
+        "Rectangle"
+      ]
+    },
+    {
+      "id": "rectangle-inserted",
+      "label": "Node inserted",
+      "trigger": "Choose Rectangle",
+      "description": "The menu disappears and the Rectangle node occupies the original insertion point.",
+      "context": "Node Graph",
+      "items": [
+        "Rectangle"
+      ],
+      "selected": "Rectangle",
+      "layerTitle": "",
+      "layerItems": []
+    }
+  ],
+  "audit": {
+    "hover": "Unknown for the Rectangle insertion path.",
+    "menu": "Right-click an editable unoccupied graph point to show the node catalog; a node hit opens a different menu.",
+    "submenu": "Layer › Arrange › Raise moves the selected layers one step up the stack.",
+    "popover": "The node catalog shifts inwards near viewport boundaries. The original graph click remains the insertion coordinate.",
+    "modal": "File › New opens the New Document dialog. Focus trap and dismissal unverified.",
+    "inspector": "Unknown for the node as inserted; no property-editor focus change established.",
+    "keyboard": "On catalog mount, the search field takes focus. For the distinct Layer › Rotate operation, Enter confirms and Escape cancels."
+  }
+}

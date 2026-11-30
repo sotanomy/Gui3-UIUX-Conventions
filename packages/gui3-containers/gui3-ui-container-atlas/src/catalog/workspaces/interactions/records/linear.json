@@ -1,0 +1,84 @@
+{
+  "app": "Linear",
+  "version": "Linear workspace web/desktop client, Issues manual reviewed 2026-11-25. Client version unspecified.",
+  "sequence": "Press C → type a title in the issue composer → press Escape → save the draft in the confirmation modal → open Drafts in the sidebar. Navigating elsewhere from the composer follows a different retention path.",
+  "owner": "Workspace → issue composer → draft confirmation.",
+  "entry": "C or the upper-left Create new issue icon opens the modal.",
+  "exit": "Escape or the close button prompts to save. Navigation away hides the composer and keeps an implicit draft.",
+  "anchor": "Composer is a modal. Explicit close opens a second modal. How the underlying layers are mounted is unverified.",
+  "focus": "Exact initial focus, trapping and restoration are unverified.",
+  "escape": "From a populated composer, Escape offers to save as a draft. From an issue list with selected issues it clears selection. Escape within the draft prompt is unverified.",
+  "outside": "The manual documents navigation away; whether a backdrop click counts as navigation is unverified.",
+  "data": "Explicitly saved drafts are accessible on other clients and survive logout/reset; documented retention is six months. An implicit draft is local to its client and clears on logout, restart or reset.",
+  "links": [
+    "https://linear.app/docs/creating-issues#creating-issues",
+    "https://linear.app/docs/creating-issues#drafts",
+    "https://linear.app/docs/creating-issues#select-one-or-more-issues",
+    "https://linear.app/docs/creating-issues#convert-an-existing-issue-into-a-recurring-issue",
+    "https://linear.app/docs/creating-issues#select-issues",
+    "https://linear.app/docs/board-layout",
+    "https://linear.app/docs/custom-views#peek-preview"
+  ],
+  "gaps": "Editor implementation/tests, backdrop click, draft-prompt Escape, and focus restoration unverified. Public Linear API/SDK does not establish client behavior.",
+  "evidence": "Official Issues manual, Creating issues and Drafts. Select issues also documents a left-edge hover checkbox, X to select, a selection-scoped context menu, and bottom bulk toolbar. Convert an existing issue documents overflow → Convert into → Recurring issue.",
+  "id": "linear",
+  "row": 18,
+  "title": "Save an issue draft",
+  "icon": "issues",
+  "states": [
+    {
+      "id": "issue-composer",
+      "label": "Issue composer",
+      "trigger": "Press C and type a title",
+      "description": "A new issue remains in the composer until the user creates it or chooses a draft path.",
+      "context": "Workspace · Issues",
+      "items": [
+        "My issues",
+        "Drafts"
+      ],
+      "selected": "My issues",
+      "layerTitle": "New issue",
+      "layerItems": [
+        "Review sampling plan",
+        "Add description…"
+      ]
+    },
+    {
+      "id": "draft-prompt",
+      "label": "Draft confirmation",
+      "trigger": "Press Escape in the populated composer",
+      "description": "The confirmation offers to save the unfinished issue. The manual does not specify which option receives focus.",
+      "context": "Workspace · Issue composer",
+      "items": [
+        "Review sampling plan"
+      ],
+      "selected": "Review sampling plan",
+      "layerTitle": "Save draft?",
+      "layerItems": [
+        "Save draft"
+      ]
+    },
+    {
+      "id": "saved-draft",
+      "label": "Saved draft",
+      "trigger": "Save the draft and open Drafts",
+      "description": "A deliberately saved draft is available across clients. The example title identifies the retained issue content.",
+      "context": "Workspace · Drafts",
+      "items": [
+        "Review sampling plan"
+      ],
+      "selected": "Review sampling plan",
+      "layerTitle": "",
+      "layerItems": []
+    }
+  ],
+  "audit": {
+    "hover": "Hover near an issue row’s left edge to reveal its selection checkbox.",
+    "menu": "Right-click selected issues for their contextual actions. The bottom bulk toolbar also exposes common actions.",
+    "submenu": "For an existing issue, the overflow menu offers Convert into → Recurring issue…; the next step is to choose a first due date and cadence.",
+    "popover": "Unknown whether the board’s Peek surface is anchored to the hovered issue or a viewport edge.",
+    "modal": "C opens the issue composer. Escape or its close control offers to save an explicit draft when writing an issue.",
+    "inspector": "On supported boards, hover an issue card and press Space to peek at its details. Space toggles Peek off. Opening the issue shows its full properties.",
+    "keyboard": "J/K or arrows highlight an issue, X selects it and Escape clears selection. Escape in the populated composer instead offers to save the draft."
+  }
+}

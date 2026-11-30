@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { loadRegistries } from '../src/registry.mjs';
+const json = file => JSON.parse(readFileSync(new URL('../' + file, import.meta.url)));
+const manifest = json('node.graph.json'), pkg = json('package.json');
+assert.equal(manifest.id,'N04');
+assert.equal(manifest.package,pkg.name);
+assert.equal(manifest.repo,'gui3-lint');
+assert.equal(manifest.group,'assets');
+assert.equal(manifest.deliveryIndependent,true);
+assert.equal(manifest.registry,null);
+assert.deepEqual(manifest.gates,['M2']);
+assert.deepEqual(manifest.links,{runtime:['N01','N02','N03'],peer:[],dev:[]});
+const registry=loadRegistries();
+console.log(`N04 manifest and baseline contracts passed: ${registry.tokens.size} tokens, ${registry.icons.size} icons.`);

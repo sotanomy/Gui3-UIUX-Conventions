@@ -1,0 +1,124 @@
+{
+  "name": "@gui3/primitives",
+  "version": "0.1.0-alpha.2",
+  "description": "GUI3 accessible, host-themed atomic controls for workbench surfaces",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./src/styles.css",
+    "./registry": "./registry/primitives.registry.json",
+    "./registry/primitives.registry.json": "./registry/primitives.registry.json",
+    "./package.json": "./package.json",
+    "./Button": {
+      "types": "./dist/Button.d.ts",
+      "import": "./dist/Button.js"
+    },
+    "./IconButton": {
+      "types": "./dist/IconButton.d.ts",
+      "import": "./dist/IconButton.js"
+    },
+    "./CloseButton": {
+      "types": "./dist/CloseButton.d.ts",
+      "import": "./dist/CloseButton.js"
+    },
+    "./ToggleButton": {
+      "types": "./dist/ToggleButton.d.ts",
+      "import": "./dist/ToggleButton.js"
+    },
+    "./ButtonGroup": {
+      "types": "./dist/ButtonGroup.d.ts",
+      "import": "./dist/ButtonGroup.js"
+    },
+    "./Input": {
+      "types": "./dist/Input.d.ts",
+      "import": "./dist/Input.js"
+    },
+    "./Select": {
+      "types": "./dist/Select.d.ts",
+      "import": "./dist/Select.js"
+    },
+    "./Badge": {
+      "types": "./dist/Badge.d.ts",
+      "import": "./dist/Badge.js"
+    },
+    "./Kbd": {
+      "types": "./dist/Kbd.d.ts",
+      "import": "./dist/Kbd.js"
+    },
+    "./Skeleton": {
+      "types": "./dist/Skeleton.d.ts",
+      "import": "./dist/Skeleton.js"
+    },
+    "./CopyButton": {
+      "types": "./dist/CopyButton.d.ts",
+      "import": "./dist/CopyButton.js"
+    },
+    "./SegmentedButton": {
+      "types": "./dist/SegmentedButton.d.ts",
+      "import": "./dist/SegmentedButton.js"
+    },
+    "./DropdownButton": {
+      "types": "./dist/DropdownButton.d.ts",
+      "import": "./dist/DropdownButton.js"
+    },
+    "./SplitButton": {
+      "types": "./dist/SplitButton.d.ts",
+      "import": "./dist/SplitButton.js"
+    },
+    "./Combobox": {
+      "types": "./dist/Combobox.d.ts",
+      "import": "./dist/Combobox.js"
+    },
+    "./Tooltip": {
+      "types": "./dist/Tooltip.d.ts",
+      "import": "./dist/Tooltip.js"
+    },
+    "./HoverCard": {
+      "types": "./dist/HoverCard.d.ts",
+      "import": "./dist/HoverCard.js"
+    },
+    "./Popover": {
+      "types": "./dist/Popover.d.ts",
+      "import": "./dist/Popover.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src/*.css",
+    "registry",
+    "node.graph.json",
+    "README.md",
+    "notices",
+    "AGENTS.md",
+    "docs"
+  ],
+  "peerDependencies": {
+    "@gui3/tokens": "^0.4.0",
+    "@gui3/ux-core": "^0.1.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@gui3/lint": "0.1.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && tsc -p tests/tsconfig.json && node --test tests/*.test.mjs",
+    "lint": "gui3-lint --max-warnings 0 src",
+    "prepack": "npm run build",
+    "check": "node scripts/check-manifest.mjs && npm test && npm run lint"
+  }
+}

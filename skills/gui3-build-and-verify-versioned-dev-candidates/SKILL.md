@@ -1,0 +1,56 @@
+---
+name: gui3-build-and-verify-versioned-dev-candidates
+description: Use when developing, packaging, verifying or publishing a GUI3 alpha candidate in Dev, checking an offline Atlas route, or composing independently delivered package APIs.
+---
+
+# Build and verify a versioned GUI3 Dev candidate
+
+## Select the inputs
+
+Open the [Dev folder](https://drive.google.com/drive/folders/1V2QR-DZICpkcZUn6XgkXxY4Qk_OlccWq) and its [package index](https://docs.google.com/document/d/18cgn64caboUb2zu8BYadJYjww93FGFXfhaoQtLCZZSU/edit). Select the node and package folder. Follow the index to its current version, then cross-check the file listing and package manifest. Use [Latest Standard](https://drive.google.com/drive/folders/1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK) for released foundations and the [master plan](https://docs.google.com/document/d/1VWcmmd-CEQRXLwbeWdtt2qLfy_UHgTQbOfjpDrWNN0w/edit) for the node's dependencies and gate. Record each input version. Resolve disagreements using the archive for installed bytes, the exact demo for demonstrated behavior and the release decision for status.
+
+## Produce one independently reviewable delivery
+
+1. Create new candidate work under the existing `gui3-<package>/<version>` in Dev, or create the version folder when filing the first artifacts. Inspect older flat layouts through their index. Keep prior versions and reports addressable.
+2. Build from the locked source. Inspect the npm tarball's name, version, exports, registry and dependencies. Install the tarball into a clean consumer and exercise the real entry point. Compute SHA-256 for the actual archive. Identify the dependency lock and source used by the test. If correcting published bytes, issue a fresh candidate version.
+3. File the tarball, developer/source kit, dedicated package Atlas and verification report together. Include the declared registry and any referenced evidence. Check that registry entries resolve to real exports and recipes. Open the downloaded demo from disk in a fresh browser with external networking blocked. Exercise the route, keyboard operation and focus restoration. Record runtime requests, console errors and any checks still requiring the native host or manual review.
+4. Use the gate's performance fixture. Record the workload, environment, measured value and budget. Keep a failed result visible even when the other tests pass. Distinguish checks on the packed candidate from checks on a patched review build.
+5. When publication is requested, update the Dev index with direct version, demo, archive and report links. Link the shared Decision Atlas to each dedicated entry. When an assignment includes adding a shared route, update its online chooser and matching offline HTML/source pair. Smoke-test the existing routes and the new deep link. Read the uploaded artifacts back and verify their identity, links and existing access. For a delivery-only watch, leave an absent or partial delivery pending under the watch's own instructions.
+
+## Hand off editable source for the release
+
+Give the release publisher a source directory or kit for the exact candidate with its stable repository-relative destination in `gui3-uiux-conventions`. Include the implementation, package manifest, license notices, authored assets, examples and Atlas source, generators, fixtures, build and test configuration, and lockfiles where applicable. Supply the source commit when known or the originating Drive ID and SHA-256, the matching tarball identity and hash, and reproducible commands. Document missing inputs and any limits on rebuilding the candidate from this delivery. Keep compatibility copies and references identifiable and preserve their relative paths. Verify the handoff from an extracted copy before marking the source ready. The publisher combines the selected versioned inputs into the release source ZIP.
+
+## Stage a dedicated package Atlas before readiness
+
+Every installable GUI3 package, including standards, tokens, lint, QA, frameworks and separately versioned bridges, needs its own version-identified runnable offline Atlas. Put the entry point and all runtime assets beside the demonstrated build in the owning package’s versioned Dev folder. A package’s design-reference Atlas also belongs under its own package in Latest Standard, for example `gui3-table/gui3-table-atlas/`. Link to that reference when handing off design context. Display the packed npm name, version, archive filename and tarball SHA-256. Record the Atlas SHA-256 with its QA evidence. Identify an extra compatibility version separately wherever a consumer or fixture uses it.
+
+Exercise a real package scenario with a named input, an action and observable output. For a token package, let the reader inspect resolved values from the shipped palettes. For lint or QA tooling, include a fixture, its reproducible command, and the diagnostic or report from the installed package. Mark captured output and identify the bytes that generated it. For a bridge, identify the host, renderer and output observed. Explain the demonstrated behavior, known limitations and open gates.
+
+Independent QA downloads the package Atlas, opens its entry point from disk with networking blocked and exercises the scenario. Record the environment, input, expected and observed output, runtime requests, errors and exact file hashes. The producer supplies direct links to the tarball, Atlas and QA evidence. File an available preview for a held build in Dev, prominently marked **HOLD** with the actual defect and next owner. Record an absent preview as outstanding. Prior decisions retain their original version and scope.
+
+Use the [Demo Atlases register](https://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit#gid=378419051) to hand off the versioned Dev link, matching working Latest link, release ZIP receipt and relative archive entry as they become available. The shared Decision Atlas links out to the separate package entries. Verify the frozen, shipped copies when they are filed.
+
+## Exercise an optional table-to-chart integration
+
+For a delivered N11 candidate, verify `@gui3/charts`, its archive, declared registry and standalone demo against the [N10/N11 engine specification](https://docs.google.com/document/d/1FXUV4RRQkq8FYvwYqTQMssxsTK0oftLngSqEIi7hXdM/edit). Inspect the public chart API before wiring it into N10's host-supplied `chartDetail` slot. Put the composition in the host demo. Keep N10's own tests runnable with its declared inputs. Open chart detail by keyboard from row ID 0, close it and assert focus returns to that row's trigger. Record M6-Table and M6-Charts separately.
+
+## Synchronize a candidate handoff across the four project records
+
+Use the [GUI3 reconciliation register](https://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit) to relate [Dev](https://drive.google.com/drive/folders/1V2QR-DZICpkcZUn6XgkXxY4Qk_OlccWq), [Ideas / References](https://drive.google.com/drive/folders/1VFfsKag7QQQ0RI4eru8j1Ku-RpJhQqJr), [Control](https://drive.google.com/drive/folders/1BdvtAZUVinYfcwfTrWFZ-sQI4BWwNCgG), and [Latest Standard](https://drive.google.com/drive/folders/1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK). Dev owns delivered bytes and QA evidence. Ideas / References owns the observed behavior, attribution and proposal. Control owns assignments, decisions and exceptions. Latest Standard identifies each selected working version, the matching package directory, and any formal mature pin.
+
+- Give the planner or designated shared-record writer the packed npm name, version, owning node, version folder, archive ID and SHA-256, source, working scope, known issues, exact peers, current distribution selection and any formal mature pin. Record independently versioned adapters with their own package identity. Record an Atlas or historical fixture by its reference or preview role and identify its embedded version.
+- For a changed candidate, point to the Control assignment, the relevant Ideas / References evidence, and the applicable Latest entry. Mark a relationship as inapplicable when the candidate has no reference dependency. Distinguish author preflight, independent QA acceptance or hold, destination readback, and a release decision. State the scope, evidence and accountable next actor for an open difference.
+- Compare changed inputs with the previous handoff using Drive IDs and revisions or checksums. Identify renamed, moved or missing records and update only affected fields under the writer’s authority. For conflicting claims, keep both revisions and send the field to its owner. The reference curator resolves attribution, the package producer confirms artifact identity, independent QA confirms tested scope, the planner confirms assignment status, and the release publisher confirms the approved pin. Reopen the changed records and give the planner the verified revisions, links and next action.
+- For distribution, select the latest working Dev build per packed npm identity, including working alphas. A documented limitation follows the package with its supported scope. Stage an explicitly QA-held replacement and select the last working predecessor when one exists. If none exists, record the exclusion, evidence, owner and next action. Mirror the selected archive, source, dedicated package Atlas and its verification evidence in the matching Latest package directory. Formal stable promotion uses its own recorded decision.
+- When an assignment includes making a final release ZIP, verify the complete working set against the manifest and follow the [release workflow](https://drive.google.com/file/d/1EDfadUZK2_JfcYtqAIwWwT1wDWt8TXJG/view). Use the [releases folder](https://drive.google.com/drive/folders/1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM) for both the final distribution ZIP and its release-matched source companion. Keep individual candidate kits and source archives in their package delivery locations.
+
+## Match the review to the bytes
+
+Before recording a dependency hold, refresh each producer folder and compare the latest handoff with the actual output files. Name the missing artifact and the owner who resumes when it arrives. Give independent QA the frozen chooser HTML, matching source ZIP, Site output and route manifest with Drive IDs, revisions and SHA-256 values. Record direct-fixture tests, rehearsals, acceptance of that build and production readback separately.
+
+Derive performance summaries from the machine-readable result. Include dataset size, operation, percentile, units, bundle boundary, runtime and comparator. If a handoff disagrees, link both records and publish the reconciled measurement. Test the delivered lockfile in a clean offline consumer. Label any regenerated lock or renderer substitute and retain its input identities.
+
+For series with gaps, inspect the rendered geometry and the accessible values. Include zero and a single valid sample between missing values. Record which fixture and renderer passed; retain a reproducer for a value present in the data table but invisible in the plot.
+
+Return the precise artifact links, archive identity, tests actually run, failures and the next outstanding check. A shared Atlas can embed an earlier version than the current standalone candidate. Label both.

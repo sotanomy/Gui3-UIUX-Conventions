@@ -1,0 +1,51 @@
+import type {Scenario} from "../scenario-types.js";
+import {AcknowledgeCapture, CaptureById, CloseDuringWrite, DismissPreview, InspectGlyph, MirroredCommands,
+  NativeGroupTab, PinSelection, VisibilityToggle, WrappingGroup} from "./pressable-scenes.js";
+import {CopyExactValue, RetryCopy, SingleFlightCopy} from "./clipboard-scenes.js";
+import {RemoveActiveChoice, RtlSegments, SegmentNavigation} from "./selection-scenes.js";
+import {AlternateSplit, AvailableMenu, EmptySplit, ExportMenu, LongMenu} from "./menu-scenes.js";
+
+export const commandScenarios: Scenario[]=[
+  {id:"button-register-zero",title:"Read register zero",group:"Commands",controls:["Button"],tags:["entity ID 0","keyboard","pointer"],
+    task:"Activate Read register with a click, Enter and Space.",expected:"Each activation adds one read to register 0.",Demo:CaptureById},
+  {id:"button-acknowledgement",title:"Wait for capture acknowledgement",group:"Commands",controls:["Button","ToggleButton"],tags:["disabled","pending","acknowledgement"],
+    task:"Select a source, request capture, try the command again while pending, then acknowledge it.",expected:"Capture starts once. The completion count changes only on acknowledgement.",Demo:AcknowledgeCapture},
+  {id:"icon-inspect",title:"Inspect a signal by glyph",group:"Commands",controls:["IconButton"],tags:["accessible name","entity ID 0","keyboard"],
+    task:"Focus the inspect glyph and activate it with Space.",expected:"The named command identifies PLL lock as signal 0.",Demo:InspectGlyph},
+  {id:"icon-mirrored-action",title:"Inspect from two surfaces",group:"Workflows",controls:["IconButton","Button"],tags:["shared command","toolbar","inspector"],
+    task:"Inspect Capture A from the toolbar glyph and from the inspector button.",expected:"Both entry points increment the same count for Capture A.",Demo:MirroredCommands},
+  {id:"close-preview",title:"Dismiss and reopen a preview",group:"Commands",controls:["CloseButton","Button"],tags:["focus return","keyboard","dismissal"],
+    task:"Close the preview and reopen it using only the keyboard.",expected:"Closing moves focus to Open clock preview. Reopening moves focus to the named close button.",Demo:DismissPreview},
+  {id:"close-pending-write",title:"Keep a draft during a write",group:"Commands",controls:["CloseButton","Button"],tags:["disabled","recovery","save"],
+    task:"Try to close the writing calibration draft. Finish the write, then close and reopen it.",expected:"The close command becomes available after the write and the draft can be reopened.",Demo:CloseDuringWrite},
+  {id:"toggle-overlay",title:"Show and hide cursors",group:"Selection",controls:["ToggleButton"],tags:["controlled state","keyboard","repeat"],
+    task:"Toggle Show cursors twice.",expected:"The pressed state and visible cursor readout agree after both activations.",Demo:VisibilityToggle},
+  {id:"toggle-pin-subject",title:"Pin a subject across selection changes",group:"Workflows",controls:["ToggleButton","Button"],tags:["pinning","current vs selected","entity ID 0"],
+    task:"Pin signal 0, select the next signal, then release the pin.",expected:"The inspector holds signal 0 while pinned, then follows the selected signal.",Demo:PinSelection},
+  {id:"group-tab-order",title:"Tab through grouped commands",group:"Commands",controls:["ButtonGroup","Button"],tags:["native Tab order","disabled","keyboard"],
+    task:"Focus Previous event. Try Right arrow, then Tab and Space.",expected:"Right arrow leaves focus in place. Tab skips the disabled Mark event and reaches Next event.",Demo:NativeGroupTab},
+  {id:"group-constrained-width",title:"Wrap long action labels",group:"Commands",controls:["ButtonGroup","ToggleButton","Button"],tags:["narrow width","long labels","reflow"],
+    task:"Use both annotation actions in the constrained group, then switch its width.",expected:"Both names stay readable and actionable as the group wraps.",Demo:WrappingGroup},
+  {id:"copy-literal-values",title:"Copy zero and the empty string",group:"Commands",controls:["CopyButton","ToggleButton"],tags:["clipboard","entity ID 0","empty value"],
+    task:"Copy the register’s value, switch to an empty string, and copy again.",expected:"The test clipboard shows the exact string for each operation and keeps register ID 0.",Demo:CopyExactValue},
+  {id:"copy-retry",title:"Recover a failed clipboard write",group:"Commands",controls:["CopyButton","ToggleButton"],tags:["clipboard","failure","retry"],
+    task:"Copy with access denied, allow the test clipboard, then retry.",expected:"Failure is visible. The second write reports that capture-A was copied.",Demo:RetryCopy},
+  {id:"copy-single-flight",title:"Prevent duplicate pending writes",group:"Commands",controls:["CopyButton","Button"],tags:["clipboard","pending","duplicate suppression"],
+    task:"Start a copy. Activate the pending button again, then complete the clipboard write.",expected:"One write starts and one write completes. Repeated activation while pending adds no work.",Demo:SingleFlightCopy},
+  {id:"segment-manual-selection",title:"Focus a view before selecting it",group:"Selection",controls:["SegmentedButton"],tags:["roving focus","disabled","manual activation"],
+    task:"Focus Trace and use Right arrow to skip Spectrum. Press Space to select Events.",expected:"Focus moves first. The view changes on activation, and Home returns focus to Trace.",Demo:SegmentNavigation},
+  {id:"segment-rtl",title:"Navigate a right-to-left selector",group:"Selection",controls:["SegmentedButton"],tags:["RTL","focus wrap","keyboard"],
+    task:"Focus Hex. Use Left, then Enter. Try Right and End.",expected:"Horizontal arrows follow the visual RTL direction. End focuses Decimal without changing the selected format.",Demo:RtlSegments},
+  {id:"segment-choice-removed",title:"Disconnect the selected channel",group:"Selection",controls:["SegmentedButton","Button"],tags:["dynamic options","empty selection","recovery"],
+    task:"Disconnect channel B, choose A, then reconnect B.",expected:"Removing B clears its selection. Reconnecting B keeps A selected.",Demo:RemoveActiveChoice},
+  {id:"menu-export",title:"Choose a trace export format",group:"Commands",controls:["DropdownButton","Button"],tags:["typeahead","Escape","Tab","entity ID 0"],
+    task:"Open the menu with Up, try Home and type J. Select a format, reopen, then dismiss with Escape or Tab.",expected:"Navigation skips the unavailable format. Selecting a format emits one command for trace 0.",Demo:ExportMenu},
+  {id:"menu-scroll",title:"Reach the last of 48 signals",group:"Commands",controls:["DropdownButton"],tags:["overflow","long menu","keyboard"],
+    task:"Open Bookmark signal. Use End and Enter to bookmark the last item.",expected:"The scrollable menu keeps the focused item in view and reports Signal 48.",Demo:LongMenu},
+  {id:"menu-runtime-availability",title:"Populate a menu at runtime",group:"Commands",controls:["DropdownButton","ToggleButton"],tags:["empty collection","dynamic options","outside dismissal"],
+    task:"Connect the profile source. Open the menu, dismiss outside, reopen and choose Field profile.",expected:"The menu enables when profiles arrive. Dismissing without a choice leaves the active profile unchanged.",Demo:AvailableMenu},
+  {id:"split-default-alternate",title:"Separate default and alternate runs",group:"Commands",controls:["SplitButton"],tags:["two zones","keyboard","entity ID 0"],
+    task:"Run the active channel, then Tab to More run options and choose Run selection.",expected:"The primary and menu zones submit distinct commands for trace 0. The counter advances once per submission.",Demo:AlternateSplit},
+  {id:"split-empty-alternatives",title:"Keep the primary action without presets",group:"Commands",controls:["SplitButton","Button"],tags:["independent zones","empty collection","dynamic options"],
+    task:"Export CSV with no presets. Load presets, choose JSON, then unload presets.",expected:"The primary command stays enabled. The menu zone reflects preset availability.",Demo:EmptySplit}
+];

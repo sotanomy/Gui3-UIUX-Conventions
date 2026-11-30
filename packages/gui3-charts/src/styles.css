@@ -1,0 +1,413 @@
+.gui3-root .gui3-chart-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+  border: var(--gui3-border-width) solid var(--gui3-input-border);
+  border-radius: var(--gui3-radius-widget);
+  font-family: var(--gui3-font-ui);
+  font-size: var(--gui3-font-size);
+  line-height: var(--gui3-line-height);
+  overflow: hidden;
+}
+
+.gui3-root .gui3-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-2);
+  min-height: var(--gui3-toolbar-height);
+  padding: var(--gui3-space-1) var(--gui3-space-3);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-sidebar-fg);
+  border-bottom: var(--gui3-border-width) solid var(--gui3-border);
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+}
+
+.gui3-root .gui3-chart-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--gui3-space-2);
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.gui3-root .gui3-chart-title {
+  margin: 0;
+  font-size: var(--gui3-font-size);
+  font-weight: 600;
+  color: var(--gui3-editor-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gui3-root .gui3-chart-summary {
+  font-size: var(--gui3-font-size-small);
+  color: var(--gui3-muted-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gui3-root .gui3-chart-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--gui3-space-1);
+  flex: 0 0 auto;
+}
+
+.gui3-root .gui3-chart-toolbar-text {
+  display: inline;
+}
+
+@media (max-width: 45.9375em) {
+  .gui3-root .gui3-chart-summary {
+    display: none;
+  }
+}
+
+@media (max-width: 33.125em) {
+  .gui3-root .gui3-chart-toolbar-text {
+    display: none;
+  }
+  .gui3-root .gui3-chart-header {
+    padding: var(--gui3-space-1) var(--gui3-space-2);
+  }
+}
+
+.gui3-root .gui3-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gui3-space-2);
+  padding: var(--gui3-space-1) var(--gui3-space-3);
+  border-bottom: var(--gui3-border-width) solid var(--gui3-border);
+  background: var(--gui3-editor-bg);
+}
+
+.gui3-root .gui3-chart-legend-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75em;
+  height: 0.9em;
+  margin-inline-end: var(--gui3-space-1);
+  vertical-align: middle;
+  flex: 0 0 auto;
+}
+
+.gui3-root .gui3-chart-legend-item-hidden {
+  opacity: 0.62;
+  text-decoration: line-through;
+}
+
+.gui3-root .gui3-chart-meta-pill {
+  margin-inline-start: auto;
+  font-family: var(--gui3-font-mono);
+  font-size: var(--gui3-font-size-status);
+  font-variant-numeric: tabular-nums;
+  color: var(--gui3-muted-fg);
+  white-space: nowrap;
+}
+
+.gui3-root .gui3-chart-stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  outline: none;
+  user-select: none;
+  touch-action: none;
+  background: var(--gui3-editor-bg);
+}
+
+.gui3-root .gui3-chart-stage:focus-visible {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: calc(var(--gui3-focus-width) * -1);
+}
+
+.gui3-root .gui3-chart-stage .uplot {
+  position: relative;
+  width: 100%;
+  font-family: var(--gui3-font-mono);
+  font-size: var(--gui3-font-size-status);
+  line-height: 1.2;
+}
+
+.gui3-root .gui3-chart-stage .u-wrap {
+  position: relative;
+  display: block;
+  user-select: none;
+}
+
+.gui3-root .gui3-chart-stage .u-over,
+.gui3-root .gui3-chart-stage .u-under {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+}
+
+.gui3-root .gui3-chart-stage .uplot canvas {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.gui3-root .gui3-chart-stage .u-legend {
+  display: none;
+}
+
+.gui3-root .gui3-chart-stage .u-select {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+}
+
+.gui3-root .gui3-chart-stage .u-cursor-x,
+.gui3-root .gui3-chart-stage .u-cursor-y {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+}
+
+.gui3-root .gui3-chart-brush-overlay {
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: var(--gui3-focus-width) dashed var(--gui3-focus-ring);
+  background: var(--gui3-selection-bg);
+  opacity: 0.34;
+  z-index: var(--gui3-z-content);
+}
+
+.gui3-root .gui3-chart-brush-badge {
+  position: absolute;
+  inset-block-start: var(--gui3-space-2);
+  inset-inline-end: var(--gui3-space-2);
+  z-index: var(--gui3-z-sticky);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gui3-space-2);
+  padding: var(--gui3-space-1) var(--gui3-space-2);
+  background: var(--gui3-widget-bg);
+  color: var(--gui3-widget-fg);
+  border: var(--gui3-border-width) solid var(--gui3-input-border);
+  border-radius: var(--gui3-radius-control);
+  font-family: var(--gui3-font-mono);
+  font-size: var(--gui3-font-size-status);
+  font-variant-numeric: tabular-nums;
+}
+
+.gui3-root .gui3-chart-state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gui3-space-3);
+  padding: var(--gui3-space-6) var(--gui3-space-4);
+  min-height: 11em;
+  text-align: center;
+  color: var(--gui3-muted-fg);
+}
+
+.gui3-root .gui3-chart-state-error {
+  color: var(--gui3-error-fg);
+}
+
+.gui3-root .gui3-chart-skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gui3-space-2);
+  width: 100%;
+  max-width: 28em;
+}
+
+.gui3-root .gui3-chart-skeleton-bar {
+  height: var(--gui3-data-line-height);
+  width: 100%;
+}
+
+.gui3-root .gui3-chart-sr-only {
+  position: absolute;
+  width: 0.0625em;
+  height: 0.0625em;
+  padding: 0;
+  margin: -0.0625em;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gui3-root .gui3-chart-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-2);
+  padding: var(--gui3-space-1) var(--gui3-space-3);
+  border-top: var(--gui3-border-width) solid var(--gui3-border);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-muted-fg);
+  font-family: var(--gui3-font-mono);
+  font-size: var(--gui3-font-size-status);
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+}
+
+.gui3-root .gui3-chart-table-wrap {
+  max-height: 14em;
+  overflow: auto;
+  border-top: var(--gui3-border-width) solid var(--gui3-input-border);
+  background: var(--gui3-editor-bg);
+}
+
+.gui3-root .gui3-chart-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--gui3-font-mono);
+  font-size: var(--gui3-font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.gui3-root .gui3-chart-data-table th,
+.gui3-root .gui3-chart-data-table td {
+  padding: var(--gui3-space-1) var(--gui3-space-2);
+  border-bottom: var(--gui3-border-width) solid var(--gui3-border);
+  text-align: start;
+  height: var(--gui3-table-row-height);
+  box-sizing: border-box;
+}
+
+.gui3-root .gui3-chart-data-table th {
+  position: sticky;
+  inset-block-start: 0;
+  height: var(--gui3-table-header-height);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-editor-fg);
+  font-family: var(--gui3-font-ui);
+  font-weight: 600;
+  z-index: var(--gui3-z-sticky);
+}
+
+.gui3-root .gui3-chart-data-table tr[data-active='true'] td {
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+}
+
+.gui3-root .gui3-chart-tooltip {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: var(--gui3-z-tooltip);
+  pointer-events: none;
+  min-width: 11em;
+  max-width: 22em;
+  padding: var(--gui3-space-2) var(--gui3-space-3);
+  background: var(--gui3-widget-bg);
+  color: var(--gui3-widget-fg);
+  border: var(--gui3-border-width) solid var(--gui3-input-border);
+  border-radius: var(--gui3-radius-widget);
+  box-shadow: var(--gui3-elevation-popover);
+  font-family: var(--gui3-font-ui);
+  font-size: var(--gui3-font-size-small);
+  line-height: var(--gui3-line-height);
+  box-sizing: border-box;
+  transition: opacity var(--gui3-motion-fast) linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gui3-root .gui3-chart-tooltip {
+    transition: none;
+  }
+}
+
+.gui3-root .gui3-chart-tooltip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gui3-space-2);
+  padding-bottom: var(--gui3-space-1);
+  margin-bottom: var(--gui3-space-1);
+  border-bottom: var(--gui3-border-width) solid var(--gui3-border);
+  font-weight: 600;
+}
+
+.gui3-root .gui3-chart-tooltip-id {
+  font-family: var(--gui3-font-mono);
+  font-size: var(--gui3-font-size-status);
+  color: var(--gui3-muted-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.gui3-root .gui3-chart-tooltip-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gui3-space-1);
+}
+
+.gui3-root .gui3-chart-tooltip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-3);
+}
+
+.gui3-root .gui3-chart-tooltip-series {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gui3-space-1);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gui3-root .gui3-chart-tooltip-val {
+  font-family: var(--gui3-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gui3-root .gui3-chart-tooltip-missing {
+  color: var(--gui3-warning-fg);
+  font-style: italic;
+}
+
+.gui3-root .gui3-sparkline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gui3-space-1);
+  max-width: 100%;
+  vertical-align: middle;
+  outline: none;
+  border-radius: var(--gui3-radius-control);
+  box-sizing: border-box;
+}
+
+.gui3-root .gui3-sparkline:focus-visible {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: var(--gui3-border-width);
+}
+
+.gui3-root .gui3-sparkline-canvas {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.gui3-root .gui3-chart-echarts-mount {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}

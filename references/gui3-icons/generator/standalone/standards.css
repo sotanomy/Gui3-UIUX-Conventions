@@ -1,0 +1,27 @@
+.n01-standards { margin-block:var(--gui3-space-4); color:var(--gui3-editor-fg); }
+.n01-standards h2 { margin:var(--gui3-space-5) 0 var(--gui3-space-3); font-size:var(--gui3-font-size); }
+.n01-standards table { border-collapse:collapse; width:100%; font:var(--gui3-font-size-small)/1.4 var(--gui3-font-ui); }
+.n01-standards :is(th,td) { text-align:start; padding:3px 7px; border-bottom:1px solid var(--gui3-border); }
+.n01-standards tbody th { font-weight:500; }
+.n01-standards thead { height:var(--gui3-table-header-height); background:var(--gui3-sidebar-bg); color:var(--gui3-sidebar-fg); }
+.n01-standards p,.n01-standards li { font-size:var(--gui3-font-size-small); line-height:1.45; }
+.n01-standards p { margin:8px 0; }
+.n01-standards summary { width:fit-content; min-height:var(--gui3-control-height); align-content:center; cursor:pointer; }
+.n01-standards ul { padding-inline-start:1.5em; margin:0; }
+.n01-standards li { padding:2px 0; }
+.n01-slots { min-width:0; width:100%; background:var(--gui3-editor-bg); color:var(--gui3-editor-fg); font-family:var(--gui3-font-ui); }
+.n01-slots p { margin:0; padding:3px 6px; font:var(--gui3-font-size-small)/1.4 var(--gui3-font-mono); overflow-wrap:anywhere; }
+.n01-slot-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr)); }
+.n01-slot { display:grid; gap:3px; align-content:start; padding:4px 6px; min-width:0; border-block-start:1px solid var(--gui3-border); }
+.n01-slot strong,.n01-slot small { display:block; font-size:var(--gui3-font-size-small); line-height:1.3; }
+.n01-slot small { color:var(--gui3-muted-fg); }
+.n01-slot-surface { display:flex; align-items:center; }
+.n01-slot-region { display:inline-flex; align-items:center; gap:4px; height:var(--n01-box); min-width:var(--n01-box); max-width:100%; padding:0 4px; }
+.n01-slot-ink { flex:none; display:inline-grid; place-items:center; width:var(--n01-ink); height:var(--n01-ink); font:normal var(--n01-ink)/1 var(--gui3-font-icon); }
+.n01-slot-slug { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:var(--gui3-font-size-small); }
+.n01-slot[data-slot=activity] .n01-slot-region { width:var(--gui3-activity-bar-width); padding:0; justify-content:center; background:var(--gui3-activity-bg); color:var(--gui3-activity-fg); box-shadow:inset var(--gui3-activity-indicator-width) 0 var(--gui3-activity-active-border); }
+.n01-slot[data-slot=tab] .n01-slot-region { background:var(--gui3-tab-active-bg); color:var(--gui3-tab-active-fg); border-top:var(--gui3-activity-indicator-width) solid var(--gui3-focus-ring); }
+.n01-slot:is([data-slot=tree],[data-slot=table]) .n01-slot-region { background:var(--gui3-selection-inactive-bg); color:var(--gui3-selection-inactive-fg); }
+.n01-slot:is([data-slot=compact],[data-slot=toolbar]) .n01-slot-region { justify-content:center; border:1px solid var(--gui3-input-border); border-radius:var(--gui3-radius-control); }
+.n01-slot[data-slot=toolbar] .n01-slot-surface { min-height:var(--gui3-toolbar-height); }
+.n01-slot[data-slot=status] .n01-slot-region { background:var(--gui3-status-bg); color:var(--gui3-status-fg); }

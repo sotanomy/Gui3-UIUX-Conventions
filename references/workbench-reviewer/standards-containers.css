@@ -1,0 +1,45 @@
+/* Hosted Standards only. The shared shell owns tracks, splitters and responsive drawers. */
+@scope (.gui3-root[data-view=standards]) {
+  .standards-profile {display:flex;align-items:center;gap:var(--gui3-space-4);min-inline-size:0}
+  .standards-profile label {display:inline-flex;align-items:center;gap:var(--gui3-space-2);white-space:nowrap;font-size:var(--gui3-font-size-small)}
+  .standards-profile select {height:var(--gui3-control-height);min-inline-size:0;max-inline-size:12em}
+  .standards-outline {min-inline-size:0;padding-block:var(--gui3-space-2)}
+  .standards-outline .std-branch,.standards-outline .std-leaf,.standards-guide {display:flex;align-items:center;min-inline-size:0;gap:var(--gui3-space-3);min-block-size:var(--gui3-row-height);color:inherit;text-decoration:none;font:inherit;text-align:start;width:100%;white-space:nowrap}
+  .std-branch {cursor:pointer;padding:0 var(--gui3-space-2);user-select:none}
+  .std-branch-label,.std-leaf-label {overflow:hidden;text-overflow:ellipsis}
+  .std-group[aria-expanded=true] > .std-branch .std-chevron {transform:rotate(90deg)}
+  .std-group:focus-visible {outline:none}
+  .std-group:focus-visible > .std-branch,.std-leaf:focus-visible {outline:var(--gui3-focus-width) solid var(--gui3-focus-ring);outline-offset:-2px}
+  .standards-outline .std-leaf {padding:0 var(--gui3-space-3) 0 calc(var(--gui3-space-4) + var(--gui3-icon-compact-size) + var(--gui3-indent-size));border:0;border-inline-start:2px solid transparent;border-radius:0}
+  .std-leaf:hover,.std-branch:hover,.standards-guide:hover {background:var(--gui3-hover-bg)}
+  .standards-outline .std-leaf[aria-selected=true] {color:var(--gui3-selection-fg);background:var(--gui3-selection-bg);border-inline-start-color:currentColor}
+  .std-leaf[aria-selected=true] .std-leaf-label {font-weight:600}
+  .standards-guide {margin-top:var(--gui3-space-2);border-top:1px solid var(--gui3-border);padding:var(--gui3-space-2) var(--gui3-space-4)}
+  .standards-guide small {font:var(--gui3-font-size-small)/1 var(--gui3-font-mono);color:var(--gui3-muted-fg)}
+  .std-chevron,.std-folder {display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .standards-editor {min-inline-size:0;max-inline-size:1080px;padding:var(--gui3-space-6) clamp(10px,2vw,28px) var(--gui3-space-8)}
+  .standards-heading {margin-bottom:var(--gui3-space-5)}
+  .standards-heading h1 {margin:0;font-family:var(--gui3-font-ui);font-size:clamp(18px,1.7vw,25px);line-height:1.15;letter-spacing:-.035em;font-weight:600}
+  .standards-heading p {margin:var(--gui3-space-2) 0 0;color:var(--gui3-muted-fg);max-width:90ch}
+  .standards-editor .plate-bar {min-height:var(--gui3-view-title-height)}
+  .standards-editor .register {margin-top:var(--gui3-space-5)}
+  .register-title {display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--gui3-space-2)}
+  .register-title button,.standards-inspector>.registry-link {display:inline-flex;align-items:center;gap:var(--gui3-space-2);min-height:var(--gui3-action-target-size);color:var(--gui3-link-fg)}
+  .register-title button:hover,.standards-inspector>.registry-link:hover {text-decoration:underline}
+  .standards-inspector {min-width:0;padding:var(--gui3-space-5);overflow-wrap:anywhere}
+  .standards-inspector .inspector-body {display:block;padding:0}
+  .standards-inspector .inspector-body dl {padding:var(--gui3-space-4) 0;margin:var(--gui3-space-4) 0;border-block:1px solid var(--gui3-border)}
+  .standards-inspector>.registry-link,.standards-inspector>.credits,.standards-inspector>.metric-consumers {margin:var(--gui3-space-4) 0 0}
+  .standards-inspector .credits {padding-block-start:var(--gui3-space-4);border-top:1px solid var(--gui3-border)}
+  .standards-editor svg.i[data-slot="compact"] {width:var(--gui3-icon-compact-size);height:var(--gui3-icon-compact-size)}
+  .standards-editor .demo-nav-item svg {width:var(--gui3-activity-icon-size);height:var(--gui3-activity-icon-size)}
+  .standards-editor .mini-status svg {width:var(--gui3-icon-status-size);height:var(--gui3-icon-status-size)}
+  #foot-context,#foot-mode {min-width:0;display:inline-flex;align-items:center;gap:var(--gui3-space-3);white-space:nowrap}
+  @media(max-width:740px){.standards-editor{padding:var(--gui3-space-4)}}
+}
+
+@scope (.gui3-root[data-view=standards]) {
+  .std-chevron svg.i {width:var(--gui3-icon-compact-size);height:var(--gui3-icon-compact-size)}
+  .std-folder svg.i,.std-leaf svg.i {width:var(--gui3-icon-size);height:var(--gui3-icon-size)}
+  .standards-guide+.standards-guide {margin-top:0;border-top:0}
+}

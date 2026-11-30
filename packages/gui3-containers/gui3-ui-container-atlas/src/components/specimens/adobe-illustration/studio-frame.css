@@ -1,0 +1,136 @@
+.il-studio {
+  font: 11px/1.35 system-ui,sans-serif;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: #f2f1ef;
+  background: #333436;
+  text-align: left;
+  --il-line: #58595b;
+  --il-light: #efefef;
+  --il-muted: #bfc0c3;
+  --il-accent: #74bcf4;
+}
+.il-document-bar {
+  height: 31px;
+  flex: 0 0 31px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #27282a;
+  border-bottom: 1px solid #151619;
+}
+.il-product-mark {
+  height: 18px;
+  width: 19px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #7098b4;
+  border-radius: 3px;
+  font: 600 11px/1 system-ui,sans-serif;
+  color: #9cd5ff;
+  background: #1d2d3c;
+}
+.il-vector .il-product-mark {
+  color: #ffb67b;
+  background: #402c24;
+  border-color: #a87756;
+}
+.il-document-bar strong {
+  font-size: 11px;
+  font-weight: 550;
+}
+.il-file-meta {
+  color: #c1c2c5;
+  font: 10px/1 monospace;
+}
+.il-workarea {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+.il-tools {
+  background: #414244;
+  flex: 0 0 33px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-right: 1px solid #26272a;
+  position: relative;
+  z-index: 2;
+}
+.il-tools>.codicon {
+  color: #ddd;
+}
+.il-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #525456;
+  overflow: hidden;
+}
+.il-art {
+  display: block;
+  width: 80%;
+  max-width: 340px;
+  max-height: 80%;
+  filter: drop-shadow(0 3px 5px #10111444);
+}
+.il-tone-filtered {
+  filter: contrast(1.32) saturate(.65) drop-shadow(0 3px 5px #10111444);
+}
+.il-tone-outline {
+  filter: grayscale(1) contrast(1.3);
+}
+.il-panel {
+  flex: 0 0 clamp(138px,32%,205px);
+  min-width: 0;
+  background: #393a3d;
+  border-left: 1px solid #212224;
+  color: #ebebef;
+  overflow: auto;
+}
+.il-panel h4 {
+  font-size: 12px;
+  margin: 0;
+  padding: 10px 9px 8px;
+  border-bottom: 1px solid #545557;
+  background: #343538;
+  color: #f6f6f8;
+}
+@container (max-width:430px) {
+  .il-tools {
+    flex-basis: 24px;
+    gap: 6px;
+  }
+  .il-panel {
+    flex-basis: 47%;
+  }
+  .il-art {
+    width: 89%;
+  }
+  .il-file-meta {
+    font-size: 8px;
+  }
+  .il-panel h4 {
+    padding: 6px 7px;
+  }
+  .il-studio {
+    font-size: 10px;
+  }
+}
+.specimen-compact .il-studio {
+  font-size: 11px;
+}
+.specimen-compact .il-panel {
+  flex-basis: 185px;
+}

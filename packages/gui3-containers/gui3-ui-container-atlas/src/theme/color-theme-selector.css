@@ -1,0 +1,16 @@
+.atlas-appearance {
+  position: fixed;
+  inset: var(--gui3-toolbar-height) var(--gui3-space-8, .5rem) auto auto;
+  margin: 0;
+  width: min(20rem, calc(100vw - 1rem));
+  padding: .75rem;
+  border: var(--gui3-border-width) solid var(--gui3-widget-border);
+  border-radius: var(--gui3-radius-widget);
+  background: var(--gui3-widget-bg);
+  color: var(--gui3-widget-fg);
+  box-shadow: var(--gui3-elevation-dialog);
+  font-size: .8125rem;
+}
+.atlas-appearance:popover-open { display:grid; gap:.6rem }
+.atlas-appearance label { display:grid; grid-template-columns:1fr 2.5fr; align-items:center; gap:.5rem }
+.atlas-appearance select { width:100%; min-height:var(--gui3-control-height) }

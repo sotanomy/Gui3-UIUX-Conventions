@@ -1,0 +1,34 @@
+GUI3 executor prompt template
+The planner supplies a ready-to-copy prompt for each assigned slot. Assemble it in the order below. Replace every bracketed field before dispatch.
+
+Part 1 — Shared execution context
+Paste the entire text of the pinned GUI3 context document, starting with its first line and ending with its end marker. Use identical plain text, line breaks, source URLs and order across slots.
+Shared execution context v4 • https://docs.google.com/document/d/1lEnMXtCpaAVGqfMRSc3-fAIGG69j1Ca_VyGF4f_aT0w/edit
+
+Part 2 — Package context
+Paste the planner’s common package block verbatim. Include the package purpose, exact source document and node URLs, released baseline and relevant design and verification contracts. Keep the same block for all executors working on that package.
+
+Part 3 — Slot assignment
+You are [slot and model]. Your outcome is [observable result]. Read [direct artifact and specification links]. Begin when [entry condition or predecessor evidence]. The planner has assigned [owned artifacts or routes] to you.
+Write working artifacts and evidence to [exact executor folder URL] under [iteration folder URL]. Reuse the folder on retry. If publication is assigned, use [explicit destinations] after [acceptance checks].
+Perform [ordered actions]. Verify [expected UI, API or document behavior] using [entry point and test conditions]. Stop on [specific blocker]. Return [output names and URLs] to [next executor or planner].
+In the handoff, identify input revisions, observed results, remaining gates and the exact next action. Include cache-read usage when the runtime exposes it. Record “unmeasured” otherwise.
+
+Dependency and evidence handoff
+At startup and on resumption, open the predecessor’s actual output folder. Refresh any earlier waiting or hold note against the newest applicable files. If an expected file is missing, name it, record when you checked, and identify who can supply it. When it arrives, verify the bytes and resume the assigned step in the same folder.
+Label results as preflight, staged acceptance or publication readback. For each result identify the file URL or ID, revision or commit, SHA-256 of the tested bytes, fixture, runtime and browser. State any limit on the result, such as a particular sample sequence or a bridge renderer. Link the latest handoff and identify the record it supersedes.
+When staging an integration, send the portable build, source ZIP, hosted files with per-route hashes and final route keys to QA. When reviewing, identify the exact staged revision your publish or hold decision covers. When publishing, stay within your assigned destinations and verify the live revision, downloads, routes and audience. If another session continues the work, hand it the current writer, next action and evidence link.
+
+Package handoff and filing
+For a package or reference change, identify the owning source in Dev, Ideas / References, Control or Latest Standard and link each affected consumer. Record file IDs, revisions, evidence scope, open gate and next owner. For package changes, include the npm name, version, reviewed tarball SHA-256, requested destination and the scoped decision.
+Deliver and verify the package Atlas
+For each assigned installable package, including tokens, lint, QA and bridges, stage a separate runnable offline Atlas beside the exact versioned tarball in Dev. Display the npm name, version, archive filename and SHA-256. Provide a real input and action with inspectable output, tested behavior, known issues and open gates. A tool demo may carry reproducible commands, fixtures and clearly labeled output from the installed tool.
+Hand independent QA the direct Atlas and tarball links, checksums and fixture. Open the downloaded entry point offline, exercise the scenario and record runtime, expected and observed output, requests and errors. When filing a design Atlas, move its existing folder under its owning package, for example gui3-table/gui3-table-atlas. Check the Drive parent and reopen the index link. For a working demo, verify the Latest copy beside its package build and the extracted ZIP entry. The filing owner records direct links in the Demo Atlases register and links the shared Decision Atlas out to the package. Keep an available held preview in Dev marked HOLD, with its defect and next owner.
+The shared filing owner updates the affected register rows after reading back the destination. For each packed npm identity, name the latest working Dev version and link the archive, checksum, demonstrated use and known issues. Include working alpha builds. If QA holds a replacement, keep it staged and use the previous working version where available. Record an explicit exclusion and owner if none exists. Mirror selected files under the matching Latest package folder. Record a formal stable pin in a separate field using its own promotion decision. Publish final release ZIPs in the designated releases folder. Verify the manifest and tarballs against the working selections, then verify the Drive parent, byte count and SHA-256. On resumption, compare the recorded revisions before writing and reuse the existing item when it already matches.
+Hand the release publisher the editable source tree at its intended repository paths, with the tested package version, source revision or Drive ID, hashes, build and test commands, and missing inputs. The filing owner delivers the companion source ZIP for gui3-uiux-conventions beside the runtime ZIP, verifies the pair against the release manifest and records both receipts. Include instructions for reviewing the changes in a clean local worktree.
+Release ZIP destination • https://drive.google.com/drive/folders/1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM
+Package reconciliation register • https://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit
+Worked example
+The worked example shows four sample prompts with a shared prefix and separate output folders. Actual assignments come from a numbered execution plan.
+Sample plan • https://docs.google.com/document/d/1NLo20Q53GZFf5njmD4DB-PQFIixxsbRVY5ygeZjNgdg/edit
+

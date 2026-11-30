@@ -1,0 +1,91 @@
+{
+  "app": "Foxglove",
+  "version": "Current commercial Foxglove, unversioned manual. Implementation comparison is a historical Foxglove Studio 1.x mirror at 56620d2 (2024-03-11). Vendor identifies v1.87.0 as the last open release.",
+  "sequence": "Use a panel toolbar cog or comma → settings sidebar opens and the selected panel gains a purple border → click another panel → the sidebar shows that panel’s settings.",
+  "owner": "Panel top bar and shared panel-settings sidebar",
+  "entry": "A panel with settings is present in the current layout.",
+  "exit": "Click another panel to retarget while the sidebar is open. The historical component clears its selection on unmount.",
+  "anchor": "Persistent left sidebar beside the mosaic. The selected panel is highlighted in the layout.",
+  "focus": "Selection follows panel ID. Keyboard focus destination after opening is unverified.",
+  "escape": "Unverified for the current settings sidebar.",
+  "outside": "Clicking another panel retargets the open sidebar. Empty-space behavior is unverified.",
+  "data": "Opening changes selection and sidebar state. Historical settings tree lookup uses the selected panel ID. Opening alone does not request a field change.",
+  "gaps": "Current commercial handler, keyboard focus and tests are unverified. Historical Storybook examples render selection states. The panel config unit tests do not exercise opening the sidebar.",
+  "evidence": "Panels → Edit settings describes selection border and click retargeting. Historical PanelToolbarControls.openSettings selects the ID and calls openPanelSettings; PanelSettings resolves its settings tree and renders SettingsTreeEditor. Tab panel → Creating tabs also limits multi-select grouping while the inspector is open.",
+  "links": [
+    "https://docs.foxglove.dev/docs/visualization/panels#edit-settings",
+    "https://docs.foxglove.dev/docs/visualization/panels/tab#creating-tabs",
+    "https://foxglove.dev/blog/foxglove-vs-foxglove-studio-two-years-on",
+    "https://github.com/bgromov/foxglove-studio/blob/56620d28a684503a50f6c793b41b11e968b08254/packages/studio-base/src/components/PanelToolbar/PanelToolbarControls.tsx#L57-L74",
+    "https://github.com/bgromov/foxglove-studio/blob/56620d28a684503a50f6c793b41b11e968b08254/packages/studio-base/src/components/PanelSettings/index.tsx#L65-L78",
+    "https://github.com/bgromov/foxglove-studio/blob/56620d28a684503a50f6c793b41b11e968b08254/packages/studio-base/src/components/PanelSettings/index.tsx#L120-L124",
+    "https://github.com/bgromov/foxglove-studio/blob/56620d28a684503a50f6c793b41b11e968b08254/packages/studio-base/src/components/PanelSettings/index.tsx#L173-L180",
+    "https://github.com/bgromov/foxglove-studio/blob/56620d28a684503a50f6c793b41b11e968b08254/packages/studio-base/src/components/PanelSettings/index.stories.tsx#L54-L78",
+    "https://github.com/bgromov/foxglove-studio/blob/56620d28a684503a50f6c793b41b11e968b08254/packages/studio-base/src/components/Panel.test.tsx#L75-L104",
+    "https://github.com/bgromov/foxglove-studio/blob/56620d28a684503a50f6c793b41b11e968b08254/packages/studio-base/src/components/PanelToolbar/PanelActionsDropdown.tsx#L75-L98",
+    "https://github.com/bgromov/foxglove-studio/blob/56620d28a684503a50f6c793b41b11e968b08254/packages/studio-base/src/components/PanelToolbar/PanelActionsDropdown.tsx#L194-L230",
+    "https://github.com/bgromov/foxglove-studio/blob/56620d28a684503a50f6c793b41b11e968b08254/packages/studio-base/src/components/PanelSettings/index.tsx#L90-L109",
+    "https://docs.foxglove.dev/docs/visualization/panels/tab#copying-tabs-between-layouts"
+  ],
+  "id": "foxglove",
+  "row": 15,
+  "title": "Retarget panel settings",
+  "icon": "settings-gear",
+  "states": [
+    {
+      "id": "panel-layout",
+      "label": "Panel layout",
+      "trigger": "Open a two-panel layout",
+      "description": "The example layout has a 3D panel and a Plot panel.",
+      "context": "Layout · Robot run",
+      "items": [
+        "3D",
+        "Plot"
+      ],
+      "selected": "",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "settings-3d",
+      "label": "Inspect 3D",
+      "trigger": "Click the 3D panel cog",
+      "description": "The sidebar targets the 3D panel. The product marks it with a purple border.",
+      "context": "Layout · Robot run",
+      "items": [
+        "3D",
+        "Plot"
+      ],
+      "selected": "3D",
+      "layerTitle": "Panel settings",
+      "layerItems": [
+        "3D"
+      ]
+    },
+    {
+      "id": "settings-plot",
+      "label": "Inspect Plot",
+      "trigger": "Click the Plot panel",
+      "description": "The sidebar stays open and its target switches to Plot.",
+      "context": "Layout · Robot run",
+      "items": [
+        "3D",
+        "Plot"
+      ],
+      "selected": "Plot",
+      "layerTitle": "Panel settings",
+      "layerItems": [
+        "Plot"
+      ]
+    }
+  ],
+  "audit": {
+    "hover": "Current Tab panel docs: hovering a multiselection of panels offers Group in tab or Create x tabs. The open settings sidebar disables multiselection.",
+    "menu": "Right-click a tab to duplicate or copy it. Right-click a target tab or empty tab bar to paste its panels and configurations.",
+    "submenu": "Historical Studio: hovering or clicking Change panel opens its type submenu against the hovered or clicked item. Current implementation unverified.",
+    "popover": "Historical Studio: the overflow anchor is the toolbar button and the primary menu opens from bottom-left. Close clears both anchor references.",
+    "modal": "Historical Studio: ShareJsonModal loads the selected panel configuration. onChange replaces that panel’s config. Current commercial dialog behavior unverified.",
+    "inspector": "The cog opens sidebar settings for one panel. Clicking another panel retargets its content and selection border.",
+    "keyboard": "Comma opens panel settings. The first focused field and focus restoration are unverified."
+  }
+}

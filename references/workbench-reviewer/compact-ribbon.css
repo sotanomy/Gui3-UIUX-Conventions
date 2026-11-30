@@ -1,0 +1,62 @@
+@scope (.gui3-root) {
+  .drawing:has(.ribbon-lab) { display:block; padding:var(--gui3-space-4); }
+  .stage:has(.ribbon-lab) { display:grid; grid-template-columns:minmax(0,1fr); width:100%; gap:var(--gui3-space-3); }
+  .specimen:has(.ribbon-lab) { width:100%; overflow:visible; }
+  .stage:has(.ribbon-lab) .diagram-key { display:flex; align-items:baseline; gap:var(--gui3-space-3); max-width:none; justify-self:start; }
+  .stage:has(.ribbon-lab) .diagram-key::before { content:none; }
+  .stage:has(.ribbon-lab) .diagram-key b { font-size:var(--gui3-font-size); }
+
+  .ribbon-lab {
+    .pane-allocation { display:flex; flex-wrap:wrap; align-items:center; gap:var(--gui3-space-3); margin-bottom:var(--gui3-space-4); font-size:var(--gui3-font-size-small); }
+    .pane-allocation label { font-weight:600; }
+    .pane-presets { display:inline-flex; background:var(--gui3-widget-bg); color:var(--gui3-widget-fg); border:1px solid var(--gui3-border); }
+    .pane-presets button { min-width:var(--gui3-action-target-size); min-height:var(--gui3-action-target-size); padding:0 var(--gui3-space-3); }
+    .pane-presets button + button { border-inline-start:1px solid var(--gui3-border); }
+    .pane-presets button[aria-pressed=true] { background:var(--gui3-selection-bg); color:var(--gui3-selection-fg); }
+    input[type=range] { width:90px; accent-color:var(--gui3-focus-ring); }
+    output { font-family:var(--gui3-font-mono); }
+    .ribbon-scroll { max-width:100%; overflow-x:auto; padding:var(--gui3-space-2); background:var(--gui3-editor-bg); }
+    .ribbon-fixture { container:signal-pane / inline-size; width:var(--sample-pane-width,320px); }
+    .mini-ribbon { width:100%; height:var(--gui3-toolbar-height); gap:var(--gui3-space-1); flex-wrap:nowrap; }
+    .ribbon-identity { flex:none; margin-inline:var(--gui3-space-2); white-space:nowrap; }
+    .short-name { display:none; }
+    .mini-input { flex:1; min-width:0; }
+    input[type=search] { width:100%; min-width:0; height:var(--gui3-control-height); font:inherit; color:inherit; background:transparent; border:0; outline:none; }
+    .mini-input:focus-within { outline:2px solid var(--gui3-focus-ring); outline-offset:-1px; }
+    .ribbon-action-wrap { display:inline-flex; }
+    .mini-action { position:relative; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:var(--gui3-space-2); height:var(--gui3-control-height); min-width:var(--gui3-control-height); width:auto; padding:0 var(--gui3-space-3); font-size:var(--gui3-font-size-small); border-radius:var(--gui3-radius-control); }
+    .mini-action:hover, .command-pop button:hover { background:var(--gui3-hover-bg); }
+    .mini-action[aria-pressed=true] { box-shadow:inset 0 -2px var(--gui3-focus-ring); }
+    .command-count { padding-inline:var(--gui3-space-1); background:var(--gui3-badge-bg,var(--gui3-selection-bg)); color:var(--gui3-badge-fg,var(--gui3-selection-fg)); font-weight:600; line-height:1.1; }
+    .ribbon-table.mini-table { width:100%; border-top:0; }
+    .ribbon-table th:last-child:not(:first-child) { text-align:end; }
+    .ribbon-table .group-caption td { text-align:start; font:600 var(--gui3-font-size-small) var(--gui3-font-ui); background:var(--gui3-sidebar-bg); color:var(--gui3-sidebar-fg); }
+    .command-pop { position:fixed; margin:0; inset:auto; min-width:152px; max-width:min(220px,95vw); border:1px solid var(--gui3-border); box-shadow:var(--gui3-elevation-popover); border-radius:var(--gui3-radius-widget); padding:var(--gui3-space-4); background:var(--gui3-widget-bg); color:var(--gui3-widget-fg); font:var(--gui3-font-size)/1.4 var(--gui3-font-ui); }
+    .command-pop strong, .command-pop legend { display:block; padding:0; margin-bottom:var(--gui3-space-2); font-weight:600; }
+    .command-pop fieldset { border:0; padding:0; margin:0; }
+    .command-pop label, .command-pop button { display:flex; gap:var(--gui3-space-3); min-height:var(--gui3-control-height); align-items:center; }
+    .command-pop button { padding:0 var(--gui3-space-2); width:100%; text-align:start; }
+    .touch-more-actions { display:none; }
+  }
+  :scope[data-gui3-density="touch"] .pane-allocation input[type=range] { min-height:var(--gui3-action-target-size); }
+
+  /* These thresholds measure the allocated pane, even inside a narrow scroller on a wide display. */
+  @container signal-pane (max-width:735px) {
+    .ribbon-identity .long-name { display:none; }
+    .ribbon-identity .short-name { display:inline; }
+  }
+  @container signal-pane (max-width:530px) {
+    .ribbon-fixture .mini-ribbon .command-label { display:none; }
+    .ribbon-fixture .mini-ribbon .mini-action { width:var(--gui3-control-height); padding:0; }
+    .ribbon-fixture .mini-ribbon .command-count { position:absolute; top:0; right:0; font-size:9px; }
+    /* Keep the editable field wide enough at 320 px. Both settings remain available under More. */
+    :scope[data-gui3-density="touch"] .mini-ribbon :is(#ribbon-group,#ribbon-width) { display:none; }
+    :scope[data-gui3-density="touch"] .ribbon-fixture .touch-more-actions { display:block; }
+  }
+  @supports (position-area:bottom span-right) {
+    .ribbon-lab .command-pop { position-area:bottom span-right; position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline; margin:var(--gui3-space-1) 0; }
+  }
+  @media(forced-colors:active) {
+    .ribbon-lab .mini-action[aria-pressed=true],.ribbon-lab .pane-presets [aria-pressed=true] { outline:1px solid Highlight; outline-offset:-1px; }
+  }
+}

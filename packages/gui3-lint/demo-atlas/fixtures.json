@@ -1,0 +1,134 @@
+[
+  {
+    "id": "scope",
+    "label": "CSS scope and tokens",
+    "title": "Scope a panel and use its semantic tokens",
+    "note": "Keep the panel inside its GUI3 mount and let the host choose its colors and spacing.",
+    "filename": "panel.css",
+    "before": ".panel {\n  color: #147ddb;\n  padding: 8px;\n}\n",
+    "after": ".gui3-root .panel {\n  color: var(--gui3-editor-fg);\n  padding: var(--gui3-space-4);\n}\n",
+    "beforeRun": {
+      "exit": 1,
+      "output": {
+        "files": 1,
+        "errors": 3,
+        "warnings": 0,
+        "diagnostics": [
+          {
+            "file": "panel.css",
+            "line": 1,
+            "column": 1,
+            "severity": "error",
+            "rule": "gui3/root-scope",
+            "message": "Selector \".panel\" can reach outside the workbench. Anchor every branch inside .gui3-root. (gui3/root-scope)"
+          },
+          {
+            "file": "panel.css",
+            "line": 2,
+            "column": 10,
+            "severity": "error",
+            "rule": "gui3/no-raw-values",
+            "message": "Replace \"#147ddb\" with an N03 color token using var(--gui3-\u2026). (gui3/no-raw-values)"
+          },
+          {
+            "file": "panel.css",
+            "line": 3,
+            "column": 12,
+            "severity": "error",
+            "rule": "gui3/no-raw-values",
+            "message": "Replace \"8px\" with an N03 dimension token using var(--gui3-\u2026). (gui3/no-raw-values)"
+          }
+        ]
+      }
+    },
+    "afterRun": {
+      "exit": 0,
+      "output": {
+        "files": 1,
+        "errors": 0,
+        "warnings": 0,
+        "diagnostics": []
+      }
+    }
+  },
+  {
+    "id": "action",
+    "label": "Toolbar actions",
+    "title": "Use a registered glyph and a workbench button",
+    "note": "The toolbar action keeps its accessible label while adopting the shared Button and a canonical search glyph.",
+    "filename": "SearchAction.tsx",
+    "before": "import { Icon } from \"@gui3/ux-core\";\n\nexport const SearchAction = () => (\n  <button aria-label=\"Search\"><Icon name=\"missing-gui3-glyph\" /></button>\n);\n",
+    "after": "import { Icon } from \"@gui3/ux-core\";\nimport { Button } from \"@gui3/primitives\";\n\nexport const SearchAction = ({ onSearch }: { onSearch: () => void }) => (\n  <Button onCommand={onSearch} aria-label=\"Search\"><Icon name=\"search\" /></Button>\n);\n",
+    "beforeRun": {
+      "exit": 1,
+      "output": {
+        "files": 1,
+        "errors": 2,
+        "warnings": 0,
+        "diagnostics": [
+          {
+            "file": "SearchAction.tsx",
+            "line": 4,
+            "column": 3,
+            "severity": "error",
+            "rule": "gui3/primitive-button",
+            "message": "Use the @gui3/primitives button. Native buttons belong to the primitive implementation."
+          },
+          {
+            "file": "SearchAction.tsx",
+            "line": 4,
+            "column": 42,
+            "severity": "error",
+            "rule": "gui3/valid-icon",
+            "message": "Unknown icon \"missing-gui3-glyph\". Select a canonical slug from the GUI3 icon registry."
+          }
+        ]
+      }
+    },
+    "afterRun": {
+      "exit": 0,
+      "output": {
+        "files": 1,
+        "errors": 0,
+        "warnings": 0,
+        "diagnostics": []
+      }
+    }
+  },
+  {
+    "id": "portal",
+    "label": "Portal ownership",
+    "title": "Open the overlay in its invoking window",
+    "note": "Use the trigger\u2019s owner document so secondary workbench windows keep the overlay with the invoking control.",
+    "filename": "MenuPortal.tsx",
+    "before": "import { createPortal } from \"react-dom\";\nimport type { ReactNode } from \"react\";\n\nexport function openMenu(menu: ReactNode, trigger: HTMLElement) {\n  return createPortal(menu, document.body);\n}\n",
+    "after": "import { createPortal } from \"react-dom\";\nimport type { ReactNode } from \"react\";\n\nexport function openMenu(menu: ReactNode, trigger: HTMLElement) {\n  return createPortal(menu, trigger.ownerDocument.body);\n}\n",
+    "beforeRun": {
+      "exit": 1,
+      "output": {
+        "files": 1,
+        "errors": 1,
+        "warnings": 0,
+        "diagnostics": [
+          {
+            "file": "MenuPortal.tsx",
+            "line": 5,
+            "column": 29,
+            "severity": "error",
+            "rule": "gui3/owner-document-portal",
+            "message": "Portal through the originating host container. Use trigger.ownerDocument.body when the host requires a body portal."
+          }
+        ]
+      }
+    },
+    "afterRun": {
+      "exit": 0,
+      "output": {
+        "files": 1,
+        "errors": 0,
+        "warnings": 0,
+        "diagnostics": []
+      }
+    }
+  }
+]

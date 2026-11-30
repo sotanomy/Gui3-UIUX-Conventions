@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+html,body,#review{margin:0;min-height:100%}
+.review{min-height:100vh;display:flex;flex-direction:column;color:var(--gui3-editor-fg);background:var(--gui3-editor-bg);font:var(--gui3-font-size)/1.45 var(--gui3-font-ui)}
+.review h1,.review h2,.review p,.review dl{margin:0}
+.page-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--gui3-space-6);padding:var(--gui3-space-8);border-bottom:1px solid var(--gui3-border)}
+.eyebrow{color:var(--gui3-muted-fg);font-size:var(--gui3-font-size-small)}
+.page-head h1{font-size:1.9rem;letter-spacing:-.045em;line-height:1.2;font-weight:620}
+.preferences{display:flex;gap:var(--gui3-space-4);flex-wrap:wrap}
+.review label{display:flex;flex-direction:column;gap:var(--gui3-space-1);color:var(--gui3-editor-fg);font-size:var(--gui3-font-size-small)}
+.workspace{width:100%;flex:1;min-width:0}
+.filter-field,.signal-list{padding:var(--gui3-space-4)}
+.filter-field input{max-width:100%;width:100%}
+.signal-list{display:grid;gap:var(--gui3-space-2)}
+.signal-list button{justify-content:flex-start;text-align:start}
+.detail{min-width:0;overflow-wrap:anywhere;padding:var(--gui3-space-6)}
+.detail h2{margin:var(--gui3-space-1) 0 var(--gui3-space-6);font-size:1.4rem;line-height:1.25}
+.detail dl{display:grid;grid-template-columns:max-content 1fr;gap:var(--gui3-space-3) var(--gui3-space-6);margin-bottom:var(--gui3-space-6)}
+.detail dt{color:var(--gui3-muted-fg)}
+.detail dd{min-width:0;margin:0}
+.detail .selection{margin-top:var(--gui3-space-5)}
+.review footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--gui3-space-2);padding:var(--gui3-space-3) var(--gui3-space-6);border-top:1px solid var(--gui3-border);color:var(--gui3-status-fg);background:var(--gui3-status-bg)}
+.about{padding:var(--gui3-space-3) var(--gui3-space-6);border-top:1px solid var(--gui3-border)}
+.about summary{cursor:pointer}
+.about p{margin-top:var(--gui3-space-3)}
+@media(max-width:36rem){.page-head,.detail{padding:var(--gui3-space-4)}.detail dl{grid-template-columns:minmax(0,1fr);gap:0}.detail dd{margin-bottom:var(--gui3-space-3)}}
+.workspace{display:grid;grid-template-rows:auto minmax(min-content,1fr)}

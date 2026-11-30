@@ -1,0 +1,37 @@
+.atf { min-width:0; overflow-wrap:anywhere; container-type:inline-size; border:1px solid var(--line); border-radius:4px; background:var(--vscode-editor-background); color:var(--vscode-editor-foreground); font:12px/1.5 var(--vscode-font-family,system-ui,sans-serif) }
+.atf * { box-sizing:border-box }
+.atf-context,.atf-dir,.atf-file,.atf-tab,.atf-toolbar,.atf-toolbar span,.atf-composer strong,.atf-saved { display:flex; align-items:center; gap:6px }
+.atf .codicon { flex:none; font-size:14px }
+.atf-context,.atf-toolbar,.atf-tab { border-bottom:1px solid var(--line); padding:6px 9px; background:var(--panel) }
+.atf-panes { display:grid; grid-template-columns:minmax(0,40%) minmax(0,1fr); min-height:150px }
+.atf-tree { min-width:0; padding:7px 4px 12px; background:var(--vscode-sideBar-background); border-right:1px solid var(--line) }
+.atf-dir,.atf-file { padding:2px 4px }
+.atf-file { padding-inline-start:12px }
+.atf-current,.atf-tool-on { color:var(--vscode-list-activeSelectionForeground); background:var(--vscode-list-activeSelectionBackground) }
+.atf-editing,.atf-note { background:var(--vscode-input-background); color:var(--vscode-input-foreground); border:1px solid var(--vscode-focusBorder); padding:0 3px }
+.atf-caret { display:inline-block; height:1em; vertical-align:text-bottom; border-left:1px solid var(--vscode-editorCursor-foreground) }
+.atf-menu,.atf-composer { box-shadow:0 3px 10px var(--vscode-widget-shadow); border:1px solid var(--line); background:var(--vscode-menu-background,var(--panel)); color:var(--vscode-menu-foreground,var(--text)); border-radius:4px }
+.atf-menu { margin:-2px 0 0 15px; padding:4px }
+.atf-menu div { display:flex; justify-content:space-between; gap:4px }
+.atf-editor { min-width:0 }
+.atf-editor pre { background:transparent; white-space:pre-wrap; font:12px/1.7 monospace; padding:8px; margin:0 }
+.atf-editor pre span { color:var(--vscode-editorLineNumber-foreground) }
+.atf-toolbar { justify-content:space-between; flex-wrap:wrap }
+.atf-toolbar span { border:1px solid var(--line); padding:2px 8px; border-radius:4px }
+.atf-paper { position:relative; min-height:150px; padding:18px; background:var(--surface) }
+.atf-heading { display:table; max-width:100%; font:600 clamp(22px,7cqi,36px)/1.15 Georgia,serif; padding:3px 7px }
+.atf-outline { outline:1px solid var(--vscode-focusBorder) }
+.atf-rule { margin:10px 8px 0; width:70%; height:3px; background:var(--line) }
+.atf-short { width:45%; margin-top:5px }
+.atf-composer { position:relative; margin:-14px 0 0 min(22%,75px); padding:8px; max-width:220px }
+.atf-note { padding:5px; margin:6px 0 }
+.atf-ctas { display:flex; flex-wrap:wrap; gap:5px }
+.atf-ctas span { padding:2px 6px; border:1px solid var(--line); border-radius:3px }
+.atf-ctas span:first-child,.atf-pin { color:var(--vscode-button-foreground); background:var(--vscode-button-background) }
+.atf-saved { width:fit-content; margin-top:8px; background:var(--panel); padding:2px 7px; border:1px solid var(--line); border-radius:12px }
+.atf-pin { border-radius:50%; padding:0 6px }
+@container (max-width:260px) {
+  .atf-panes { grid-template-columns:1fr }
+  .atf-tree { border-right:0 }
+  .atf-composer { margin:6px 0 0 }
+}

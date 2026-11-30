@@ -1,0 +1,750 @@
+{
+  "root": "start",
+  "questions": [
+    {
+      "id": "start",
+      "title": "What are you building?",
+      "options": [
+        {
+          "label": "A command, value or piece of feedback",
+          "to": "control"
+        },
+        {
+          "label": "A panel, view or data workflow",
+          "to": "workbench"
+        },
+        {
+          "label": "A shared rule, token or interaction mechanic",
+          "to": "foundation"
+        },
+        {
+          "label": "A package check, catalog or native integration",
+          "to": "delivery"
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "title": "What is the user trying to do?",
+      "options": [
+        {
+          "label": "Invoke or group actions",
+          "to": "command"
+        },
+        {
+          "label": "Enter or choose a value",
+          "to": "value"
+        },
+        {
+          "label": "Inspect contextual information",
+          "to": "overlay"
+        },
+        {
+          "label": "Read status, loading or a shortcut",
+          "to": "feedback"
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "title": "How should the action be invoked?",
+      "options": [
+        {
+          "label": "Run one immediate action",
+          "to": "single-command"
+        },
+        {
+          "label": "Copy a value and report the result",
+          "to": "copy-action"
+        },
+        {
+          "label": "Expose several actions",
+          "to": "multiple-actions"
+        },
+        {
+          "label": "Keep an on/off state",
+          "to": "toggle-state"
+        }
+      ]
+    },
+    {
+      "id": "single-command",
+      "title": "What identifies the immediate action?",
+      "options": [
+        {
+          "label": "A visible verb or label",
+          "to": "text-action"
+        },
+        {
+          "label": "A familiar glyph in a compact toolstrip",
+          "to": "icon-action"
+        },
+        {
+          "label": "A close affordance on a named surface",
+          "to": "close-action"
+        }
+      ]
+    },
+    {
+      "id": "multiple-actions",
+      "title": "How do the alternatives relate?",
+      "options": [
+        {
+          "label": "Several independently reachable actions stay visible",
+          "to": "group-actions"
+        },
+        {
+          "label": "Choose a command each time",
+          "to": "menu-action"
+        },
+        {
+          "label": "Run a default or choose an alternate",
+          "to": "split-action"
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "title": "How is the value entered?",
+      "options": [
+        {
+          "label": "Edit a text or numeric draft",
+          "to": "draft-value"
+        },
+        {
+          "label": "Choose from a fixed list",
+          "to": "fixed-value"
+        },
+        {
+          "label": "Search options by typing",
+          "to": "search-value"
+        },
+        {
+          "label": "Switch between a few visible choices",
+          "to": "segmented-value"
+        }
+      ]
+    },
+    {
+      "id": "overlay",
+      "title": "How will the user inspect the content?",
+      "options": [
+        {
+          "label": "Read a brief noninteractive hint",
+          "to": "hint"
+        },
+        {
+          "label": "Preview richer content on hover or focus",
+          "to": "preview"
+        },
+        {
+          "label": "Open an anchored editor or action panel",
+          "to": "popover"
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "What should the user see?",
+      "options": [
+        {
+          "label": "Persistent status or readback quality",
+          "to": "badge"
+        },
+        {
+          "label": "A waiting state while content loads",
+          "to": "skeleton"
+        },
+        {
+          "label": "The keys for an available action",
+          "to": "key-label"
+        }
+      ]
+    },
+    {
+      "id": "workbench",
+      "title": "What must the owning view manage?",
+      "options": [
+        {
+          "label": "Pane allocation and toolbar space",
+          "to": "layout"
+        },
+        {
+          "label": "Hierarchical or structured records",
+          "to": "records"
+        },
+        {
+          "label": "A plot or cross-view workflow",
+          "to": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "Which part of the workbench changes?",
+      "options": [
+        {
+          "label": "A split or docked panel changes size",
+          "to": "split-layout"
+        },
+        {
+          "label": "A toolbar changes presentation with width",
+          "to": "toolbar-layout"
+        }
+      ]
+    },
+    {
+      "id": "records",
+      "title": "What structure is the user manipulating?",
+      "options": [
+        {
+          "label": "Parent and child rows in a hierarchy",
+          "to": "tree-data"
+        },
+        {
+          "label": "A property inspector with validation",
+          "to": "form-data"
+        },
+        {
+          "label": "A grid with sorting, filtering or bulk actions",
+          "to": "table-data"
+        }
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "What does the workflow own?",
+      "options": [
+        {
+          "label": "A chart viewport, cursor or time range",
+          "to": "chart-data"
+        },
+        {
+          "label": "A reusable interaction across multiple views",
+          "to": "pattern-data"
+        }
+      ]
+    },
+    {
+      "id": "foundation",
+      "title": "Which shared contract needs to change?",
+      "options": [
+        {
+          "label": "Where workbench regions and controls belong",
+          "to": "standard-rules"
+        },
+        {
+          "label": "A semantic color, size or density value",
+          "to": "theme-role"
+        },
+        {
+          "label": "An icon name, glyph or distribution",
+          "to": "icon-source"
+        },
+        {
+          "label": "Focus, pointer intent, portals or command mechanics",
+          "to": "core-mechanic"
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "What do you need to deliver?",
+      "options": [
+        {
+          "label": "Check architecture or enforce source rules",
+          "to": "verification"
+        },
+        {
+          "label": "Publish or validate a reusable example",
+          "to": "review-example"
+        },
+        {
+          "label": "Integrate or build the native Code-OSS host",
+          "to": "native-host"
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "title": "Which check should catch the problem?",
+      "options": [
+        {
+          "label": "A dependency edge, cycle or package identity",
+          "to": "graph-check"
+        },
+        {
+          "label": "An unscoped selector, raw dimension or button",
+          "to": "lint-check"
+        }
+      ]
+    },
+    {
+      "id": "review-example",
+      "title": "What evidence or output is needed?",
+      "options": [
+        {
+          "label": "Reproducible behavioral and visual QA evidence",
+          "to": "qa-check"
+        },
+        {
+          "label": "A navigable package and scenario gallery",
+          "to": "gallery"
+        }
+      ]
+    },
+    {
+      "id": "native-host",
+      "title": "Where does the work run?",
+      "options": [
+        {
+          "label": "Inside a mounted host contribution or auxiliary window",
+          "to": "host-bridge"
+        },
+        {
+          "label": "In the integrated Code-OSS fork and its build",
+          "to": "fork"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "text-action",
+      "title": "Button",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "Button"
+      ],
+      "scenarioId": "button-acknowledgement",
+      "exampleKind": "direct",
+      "reason": "Use one named action. The host receives one command per activation and owns any pending state."
+    },
+    {
+      "id": "icon-action",
+      "title": "IconButton",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "IconButton"
+      ],
+      "scenarioId": "icon-inspect",
+      "exampleKind": "direct",
+      "reason": "Supply an accessible action name and a registered glyph. Keep the target large enough as density changes."
+    },
+    {
+      "id": "close-action",
+      "title": "CloseButton",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "CloseButton"
+      ],
+      "scenarioId": "close-pending-write",
+      "exampleKind": "direct",
+      "reason": "Name the surface being dismissed. The owning panel decides whether pending edits allow dismissal."
+    },
+    {
+      "id": "copy-action",
+      "title": "CopyButton",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "CopyButton"
+      ],
+      "scenarioId": "copy-retry",
+      "exampleKind": "direct",
+      "reason": "Use the clipboard result to show copied or failed status and allow retry after a refusal."
+    },
+    {
+      "id": "toggle-state",
+      "title": "ToggleButton",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "ToggleButton"
+      ],
+      "scenarioId": "toggle-pin-subject",
+      "exampleKind": "direct",
+      "reason": "Use pressed state for an independent Boolean. Preserve it when the active selection changes if the host owns that setting."
+    },
+    {
+      "id": "group-actions",
+      "title": "ButtonGroup",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "ButtonGroup",
+        "Button"
+      ],
+      "scenarioId": "group-tab-order",
+      "exampleKind": "direct",
+      "reason": "Keep actions in reading order and give the group an accessible name. Each button still has its own activation and focus target."
+    },
+    {
+      "id": "menu-action",
+      "title": "DropdownButton",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "DropdownButton"
+      ],
+      "scenarioId": "menu-runtime-availability",
+      "exampleKind": "direct",
+      "reason": "Open a command list when each activation requires choosing an operation. Resolve disabled items from current context."
+    },
+    {
+      "id": "split-action",
+      "title": "SplitButton",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "SplitButton"
+      ],
+      "scenarioId": "split-default-alternate",
+      "exampleKind": "direct",
+      "reason": "Keep the frequent action on the primary zone and put alternatives in the separately named menu zone."
+    },
+    {
+      "id": "draft-value",
+      "title": "Input",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "Input"
+      ],
+      "scenarioId": "fields-live-readback",
+      "exampleKind": "direct",
+      "reason": "Keep editing text, the applied value and incoming readback separate. A live update must preserve an unfinished draft."
+    },
+    {
+      "id": "fixed-value",
+      "title": "Select",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "Select"
+      ],
+      "scenarioId": "fields-dependent-port",
+      "exampleKind": "direct",
+      "reason": "Use a labeled native select for a bounded set. Reconcile the selected ID explicitly if the available set changes."
+    },
+    {
+      "id": "search-value",
+      "title": "Combobox",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "Combobox"
+      ],
+      "scenarioId": "combo-search",
+      "exampleKind": "direct",
+      "reason": "Offer a searchable collection. Moving the active row previews an option, while explicit acceptance commits its ID."
+    },
+    {
+      "id": "segmented-value",
+      "title": "SegmentedButton",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "SegmentedButton"
+      ],
+      "scenarioId": "segment-manual-selection",
+      "exampleKind": "direct",
+      "reason": "Use one mutually exclusive value when a small set fits inline. Keyboard focus can move before the new value is accepted."
+    },
+    {
+      "id": "hint",
+      "title": "Tooltip",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "Tooltip"
+      ],
+      "scenarioId": "tooltip-focus",
+      "exampleKind": "direct",
+      "reason": "Attach a short text description to a named focusable trigger. Give keyboard users the same hint as pointer users."
+    },
+    {
+      "id": "preview",
+      "title": "HoverCard",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "HoverCard"
+      ],
+      "scenarioId": "hovercard-bridge",
+      "exampleKind": "direct",
+      "reason": "Use a preview that people can enter from its trigger. Preserve it across pointer travel and support keyboard inspection."
+    },
+    {
+      "id": "popover",
+      "title": "Popover",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "Popover"
+      ],
+      "scenarioId": "popover-draft",
+      "exampleKind": "direct",
+      "reason": "Use an explicitly opened layer for editable content or contextual actions. Dismiss the top layer first and restore focus within its document."
+    },
+    {
+      "id": "badge",
+      "title": "Badge",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "Badge"
+      ],
+      "scenarioId": "feedback-reading-quality",
+      "exampleKind": "direct",
+      "reason": "Keep the status visible beside its subject. Give an adjacent action its own accessible name when intervention is possible."
+    },
+    {
+      "id": "skeleton",
+      "title": "Skeleton",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "Skeleton"
+      ],
+      "scenarioId": "feedback-loading-retry",
+      "exampleKind": "direct",
+      "reason": "Reserve the loading surface while the host tracks the request. On failure, expose a readable status and an explicit retry."
+    },
+    {
+      "id": "key-label",
+      "title": "Kbd",
+      "packages": [
+        "N06"
+      ],
+      "controls": [
+        "Kbd"
+      ],
+      "scenarioId": "feedback-local-shortcut",
+      "exampleKind": "direct",
+      "reason": "Display a shortcut near its action. The workbench or focused group owns the actual key binding and dispatch."
+    },
+    {
+      "id": "split-layout",
+      "title": "Allocate and resize panes",
+      "packages": [
+        "N07",
+        "N06"
+      ],
+      "controls": [],
+      "scenarioId": "host-split-inspector",
+      "exampleKind": "direct",
+      "reason": "N07 owns minimum widths, divider focus and pane allocation. N06 supplies the controls inside each pane."
+    },
+    {
+      "id": "toolbar-layout",
+      "title": "Adapt a toolbar to its width",
+      "packages": [
+        "N07",
+        "N06"
+      ],
+      "controls": [],
+      "scenarioId": "host-responsive-toolbar",
+      "exampleKind": "direct",
+      "reason": "N07 chooses the presentation for the available width. N06 controls preserve command names and identity when labels collapse."
+    },
+    {
+      "id": "tree-data",
+      "title": "Navigate a hierarchy",
+      "packages": [
+        "N08",
+        "N07",
+        "N06"
+      ],
+      "controls": [],
+      "scenarioId": null,
+      "exampleKind": "acceptance",
+      "reason": "N08 owns expansion, virtualization, selection and focus recovery. N07 provides the pane and N06 supplies row actions."
+    },
+    {
+      "id": "form-data",
+      "title": "Edit and validate related fields",
+      "packages": [
+        "N09",
+        "N07",
+        "N06"
+      ],
+      "controls": [],
+      "scenarioId": "fields-entity-drafts",
+      "exampleKind": "related",
+      "reason": "N09 owns schema, validation and field layout. N06 owns individual field behavior. Exercise draft retention before integrating the complete inspector."
+    },
+    {
+      "id": "table-data",
+      "title": "Operate on records in a grid",
+      "packages": [
+        "N10",
+        "N07",
+        "N06"
+      ],
+      "controls": [],
+      "scenarioId": "wf-selection-actions",
+      "exampleKind": "related",
+      "reason": "N10 owns row identity, focus, sorting, and selection. Use the bulk-command example to review how selected IDs reach a shared action."
+    },
+    {
+      "id": "chart-data",
+      "title": "Synchronize chart state",
+      "packages": [
+        "N11",
+        "N07",
+        "N06"
+      ],
+      "controls": [],
+      "scenarioId": "wf-sync-charts",
+      "exampleKind": "related",
+      "reason": "N11 owns the chart scale, viewport and interaction. Keep cursor and visible range independently linkable in the host."
+    },
+    {
+      "id": "pattern-data",
+      "title": "Coordinate an interaction across views",
+      "packages": [
+        "N12",
+        "N05",
+        "N06"
+      ],
+      "controls": [],
+      "scenarioId": "wf-trace-seek",
+      "exampleKind": "related",
+      "reason": "N12 composes reusable interaction patterns. For linked inspection, define which view previews a time and which event commits the shared playback position."
+    },
+    {
+      "id": "standard-rules",
+      "title": "Specify workbench behavior and placement",
+      "packages": [
+        "N01"
+      ],
+      "controls": [],
+      "scenarioId": "host-responsive-toolbar",
+      "exampleKind": "related",
+      "reason": "Use the standards for region ownership, target geometry and placement decisions. Apply the contract when the toolbar width changes."
+    },
+    {
+      "id": "theme-role",
+      "title": "Resolve a host-owned theme or density role",
+      "packages": [
+        "N03"
+      ],
+      "controls": [],
+      "scenarioId": "host-token-portal",
+      "exampleKind": "direct",
+      "reason": "Choose a public semantic token. Check both its value in an overridden host and its inheritance into a floating surface."
+    },
+    {
+      "id": "icon-source",
+      "title": "Choose a registered icon",
+      "packages": [
+        "N02",
+        "N05"
+      ],
+      "controls": [],
+      "scenarioId": "icon-inspect",
+      "exampleKind": "related",
+      "reason": "Use N02 for canonical artwork and distributions, then render the typed glyph through the released N05 adapter. Check the accessible action name separately."
+    },
+    {
+      "id": "core-mechanic",
+      "title": "Reuse a workbench interaction mechanic",
+      "packages": [
+        "N05"
+      ],
+      "controls": [],
+      "scenarioId": "popover-documents",
+      "exampleKind": "related",
+      "reason": "Use the focus and portal mechanics when building a reusable component. Verify that two documents can maintain independent layer stacks."
+    },
+    {
+      "id": "graph-check",
+      "title": "Check the package graph",
+      "packages": [
+        "N00"
+      ],
+      "controls": [],
+      "scenarioId": null,
+      "exampleKind": "acceptance",
+      "reason": "Validate the canonical node IDs, edge types and gate assignments before changing package links. Use the package graph check to identify cycles."
+    },
+    {
+      "id": "lint-check",
+      "title": "Enforce GUI3 source conventions",
+      "packages": [
+        "N04"
+      ],
+      "controls": [],
+      "scenarioId": null,
+      "exampleKind": "acceptance",
+      "reason": "Run the released lint rules over authored code and styles. Check consumer controls, selectors and dimensions as well as the primitive package."
+    },
+    {
+      "id": "qa-check",
+      "title": "Capture reproducible QA evidence",
+      "packages": [
+        "N13"
+      ],
+      "controls": [],
+      "scenarioId": "host-touch-target",
+      "exampleKind": "related",
+      "reason": "Start with an independently installed consumer and record engine, host, theme, density and scenario. Keep native and browser results distinct."
+    },
+    {
+      "id": "gallery",
+      "title": "Catalog package specimens and scenarios",
+      "packages": [
+        "N14"
+      ],
+      "controls": [],
+      "scenarioId": "popover-reflow",
+      "exampleKind": "related",
+      "reason": "Group specimens by ownership and version and connect them to reviewable states. This standalone Atlas supplies fixtures for a future integrated gallery."
+    },
+    {
+      "id": "host-bridge",
+      "title": "Mount a contribution in the native workbench",
+      "packages": [
+        "N15",
+        "N05"
+      ],
+      "controls": [],
+      "scenarioId": "popover-documents",
+      "exampleKind": "related",
+      "reason": "Use the bridge to resolve the owner window, host services, tokens and disposal. The browser iframe exercises only document isolation."
+    },
+    {
+      "id": "fork",
+      "title": "Build and exercise the integrated fork",
+      "packages": [
+        "N16",
+        "N15"
+      ],
+      "controls": [],
+      "scenarioId": null,
+      "exampleKind": "acceptance",
+      "reason": "Use the fork for end-to-end startup, native window lifecycle and integrated delivery. Verify the packaged build on its target host."
+    }
+  ]
+}

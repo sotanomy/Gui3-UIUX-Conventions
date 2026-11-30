@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import {readFileSync, writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {pathToFileURL, fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+import {createRequire} from 'node:module';
+
+const base = fileURLToPath(new URL('./', import.meta.url));
+const require = createRequire(resolve(base, 'package.json'));
+const {chromium} = require('playwright');
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE});
+const atlas = fileURLToPath(new URL('../GUI3-N08-Tree-Atlas.html',import.meta.url));
+try {
+  const context = await browser.newContext({viewport:{width:1240,height:760}});
+  const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Accessibility.enable');
+  await page.goto(pathToFileURL(atlas).href + '#collapse');
+  const tree = page.getByRole('tree',{name:'Register explorer'});
+  await tree.waitFor();
+  await tree.focus();
+  const row = tree.locator('[data-node-id="0"]');
+  await row.click();
+  const ax = async () => (await cdp.send('Accessibility.getFullAXTree')).nodes.filter(n=>!n.ignored);
+  const role = (n, key) => n.role?.value === key;
+  const property = (n, name) => n.properties?.find(p=>p.name===name)?.value;
+  const label = (n)=>n.name?.value;
+  const nodes = await ax();
+  const composite = nodes.find(n=>role(n,'tree') && label(n)==='Register explorer');
+  const focused = property(composite,'activedescendant')?.relatedNodes?.[0]?.backendDOMNodeId;
+  const selected = nodes.find(n=>role(n,'treeitem') && !!property(n,'selected')?.value && n.backendDOMNodeId===focused);
+  assert.ok(selected, 'Selected CONTROL row is the active descendant in the platform AX tree');
+  assert.equal(property(composite,'multiselectable').value,true);
+  assert.match(label(selected),/CONTROL/i);
+  const selectedName = label(selected);
+  assert.ok(Number(property(selected,'level').value) > 0);
+  await page.keyboard.press('ArrowUp');
+  const moved = await ax();
+  const movedComposite = moved.find(n=>role(n,'tree') && label(n)==='Register explorer');
+  const nextId = property(movedComposite,'activedescendant')?.relatedNodes?.[0]?.backendDOMNodeId;
+  assert.ok(nextId && nextId !== focused);
+  assert.equal(property(moved.find(n=>n.backendDOMNodeId===focused),'selected').value,true);
+  const activeName=label(moved.find(n=>n.backendDOMNodeId===nextId));
+  const hostValues = await tree.evaluate(el=>{
+    const root = el.closest('.gui3-root');
+    root.style.setProperty('--vscode-list-activeSelectionBackground', 'rgb(5, 67, 99)');
+    root.style.setProperty('--vscode-list-activeSelectionForeground', 'rgb(254, 243, 230)');
+    root.style.setProperty('--vscode-list-inactiveSelectionBackground','rgb(32, 39, 64)');
+    root.style.setProperty('--vscode-focusBorder','rgb(64, 100, 232)');
+    const snapshot=()=>{
+      const item=el.querySelector('[aria-selected="true"]');
+      const focused=el.ownerDocument.getElementById(el.getAttribute('aria-activedescendant'));
+      const selected=getComputedStyle(item), active=getComputedStyle(focused);
+      return {background:selected.backgroundColor, color:selected.color,focusColor:active.outlineColor,focusStyle:active.outlineStyle,focusWidth:active.outlineWidth,boxShadow:active.boxShadow};
+    };
+    const focus=snapshot();
+    el.ownerDocument.querySelector('select').focus();
+    const blurred=snapshot();
+    return {focus,blurred};
+  });
+  assert.equal(hostValues.focus.background, 'rgb(5, 67, 99)');
+  assert.equal(hostValues.focus.color, 'rgb(254, 243, 230)');
+  assert.equal(hostValues.blurred.background,'rgb(32, 39, 64)');
+  assert.equal(hostValues.focus.focusColor,'rgb(64, 100, 232)');
+  assert.equal(hostValues.focus.focusStyle,'solid');
+  assert.equal(hostValues.focus.focusWidth,'2px');
+  assert.equal(hostValues.blurred.focusStyle,'none');
+  await page.emulateMedia({forcedColors:'active'});
+  const forcedColors = await tree.evaluate(el=>{
+    const mark = row => {
+      const s = getComputedStyle(row,'::before');
+      return {content:s.content, border:s.borderInlineStartStyle, width:s.borderInlineStartWidth};
+    };
+    return {media:matchMedia('(forced-colors:active)').matches, selected:mark(el.querySelector('[aria-selected=true]')), ordinary:mark(el.querySelector('[aria-selected=false]'))};
+  });
+  assert.equal(forcedColors.media,true);
+  assert.equal(forcedColors.selected.border,'solid');
+  assert.ok(Number.parseFloat(forcedColors.selected.width)>0);
+  assert.equal(forcedColors.ordinary.content,'none');
+  const result = {forcedColors,atlasSha256:createHash('sha256').update(readFileSync(atlas)).digest('hex'),browser:browser.version(),selectedName,activeName,axTreeMultiselectable:true,axLevel:property(selected,'level').value,selectionPersistsAfterArrow:true,hostValues};
+  console.log(JSON.stringify(result,null,2));
+  if(process.argv[2]) writeFileSync(process.argv[2],JSON.stringify(result,null,2)+'\n');
+} finally {await browser.close();}

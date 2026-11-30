@@ -1,0 +1,34 @@
+.gui3-root #workbenchEl {
+  --atlas-left:var(--atlas-explorer-width,var(--gui3-sidebar-width));
+  --atlas-right:var(--atlas-inspector-width,var(--gui3-inspector-width));
+}
+.gui3-root #workbenchEl.sidebar-hidden {--atlas-left:0px}
+.gui3-root #workbenchEl.inspector-hidden {--atlas-right:0px}
+.gui3-root [data-atlas-sash] {
+  align-self:stretch; width:var(--gui3-splitter-hit-size); touch-action:none; cursor:col-resize;
+  z-index:var(--gui3-z-popover); position:relative; background:transparent;
+}
+.gui3-root [data-atlas-sash="explorer"] {grid-area:tree;justify-self:end}
+.gui3-root [data-atlas-sash="inspector"] {grid-area:inspector;justify-self:start}
+.gui3-root [data-atlas-sash]:is(:focus-visible,:hover) {background:var(--gui3-focus-ring)}
+.gui3-root .sidebar-hidden [data-atlas-sash="explorer"],
+.gui3-root .inspector-hidden [data-atlas-sash="inspector"] {display:none}
+.gui3-root .atlas-layout {padding:var(--gui3-space-2) var(--gui3-space-4);border-bottom:var(--gui3-border-width) solid var(--gui3-border);color:var(--gui3-sidebar-fg)}
+.gui3-root .atlas-layout summary {cursor:pointer; min-height:var(--gui3-action-target-size);align-content:center}
+.gui3-root .atlas-layout label {display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,7rem);gap:var(--gui3-space-2);align-items:center;margin-block:var(--gui3-space-2)}
+.gui3-root .atlas-layout :is(select,input,button) {min-width:0;min-height:var(--gui3-control-height);color:var(--gui3-input-fg);background:var(--gui3-input-bg);border:var(--gui3-border-width) solid var(--gui3-border);border-radius:var(--gui3-radius-control);font:inherit}
+.gui3-root .atlas-layout button {padding-inline:var(--gui3-space-3)}
+.gui3-root .glyph-cell.is-pinned:not(.is-active){background:var(--gui3-editor-bg);color:var(--gui3-editor-fg);box-shadow:inset 0 0 0 var(--gui3-border-width) var(--gui3-focus-ring)}
+@media(max-width:1000px){
+  .gui3-root #workbenchEl {--atlas-right:0px}
+  .gui3-root [data-atlas-sash="inspector"],.gui3-root label:has([data-atlas-width="inspector"]) {display:none}
+}
+@media(max-width:700px){
+  .gui3-root #workbenchEl {--atlas-left:0px}
+  .gui3-root [data-atlas-sash="explorer"],.gui3-root label:has([data-atlas-width="explorer"]),.gui3-root [data-atlas-reset-widths] {display:none}
+  .gui3-root .titlebar {min-width:0}
+}
+@media(max-width:480px){
+  .gui3-root[data-gui3-density='touch'] .titlebar-name {display:none}
+  .gui3-root[data-gui3-density='touch'] .titlebar .color-theme-selector select {max-width:18vw}
+}

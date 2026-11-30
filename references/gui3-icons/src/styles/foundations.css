@@ -1,0 +1,243 @@
+@import "./themes/gui3-tokens.css";
+
+
+.gui3-root {
+  font-family: var(--gui3-font-ui);
+  --bg: var(--gui3-editor-bg);
+  --surface: var(--gui3-editor-bg);
+  --panel: var(--gui3-sidebar-bg);
+  --panel-2: var(--gui3-hover-bg);
+  --line: var(--gui3-border);
+  --text: var(--gui3-editor-fg);
+  --muted: var(--gui3-muted-fg);
+  --accent: var(--gui3-link-fg);
+  --hover: var(--gui3-hover-bg);
+  --focus: var(--gui3-focus-ring);
+  --accent-light: var(--gui3-selection-inactive-bg);
+  --radius: var(--gui3-radius-widget);
+  font-size: var(--gui3-font-size);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: none;
+}
+button:disabled {
+  cursor: default;
+  color: var(--gui3-disabled-fg);
+}
+a {
+  color: var(--gui3-link-fg);
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+button:where(:not(.specimen-frame *, :disabled)):hover {
+  background: var(--hover);
+}
+:where(input, textarea, select):where(:not(.specimen-frame *)) {
+  color: var(--gui3-input-fg);
+  background: var(--gui3-input-bg);
+  border: 1px solid var(--gui3-input-border);
+  border-radius: 3px;
+}
+input,
+textarea {
+  outline: none;
+}
+input:focus,
+textarea:focus {
+  border-color: var(--focus);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+h3 {
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+p {
+  line-height: 1.6;
+}
+code,
+pre,
+kbd {
+  font-family: var(--gui3-font-mono);
+}
+code {
+  font-size: 0.8rem;
+}
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gui3-sidebar-fg);
+  background: var(--gui3-sidebar-bg);
+  border: 1px solid var(--gui3-border);
+  border-radius: 3px;
+  font-size: 0.7rem;
+  padding: 1px 4px;
+  white-space: nowrap;
+}
+button .codicon,
+a .codicon {
+  flex-shrink: 0;
+}
+.codicon {
+  font-size: 16px;
+  display: inline-flex;
+  vertical-align: middle;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  padding: 0;
+}
+.icon-button:hover {
+  background: var(--gui3-hover-bg);
+}
+.primary-button,
+.subtle-button,
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 31px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.primary-button {
+  background: var(--gui3-button-bg);
+  color: var(--gui3-button-fg);
+  border: 1px solid var(--gui3-input-border);
+}
+.primary-button:hover {
+  background: var(--gui3-button-hover-bg);
+}
+.subtle-button {
+  border: 1px solid var(--gui3-input-border);
+  color: var(--gui3-sidebar-fg);
+  background: var(--gui3-sidebar-bg);
+}
+.subtle-button.is-on {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+.text-button {
+  color: var(--accent);
+  padding-left: 0;
+}
+.muted {
+  color: var(--muted);
+}
+.helper-text {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.active-tool {
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+
+
+::selection {
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+:where(input, textarea):not(.specimen-frame *):focus {
+  border-color: var(--focus);
+}
+a:where(:not(.specimen-frame *)):hover {
+  color: var(--gui3-link-fg);
+}
+:where(input, textarea):not(.specimen-frame *)::placeholder {
+  color: var(--gui3-muted-fg);
+  opacity: 1;
+}
+.subtle-button:hover {
+  background: var(--gui3-hover-bg);
+}
+.icon-button:active {
+  background: var(--gui3-hover-bg);
+}
+
+
+
+
+/* Modern Web Guidance: standard scrollbar-width: auto + scrollbar-color + prefers-contrast: more */
+* {
+  scrollbar-width: auto;
+  scrollbar-color: var(--gui3-muted-fg) transparent;
+}
+@media (prefers-contrast: more) {
+  * {
+    scrollbar-color: var(--gui3-editor-fg) var(--gui3-editor-bg);
+  }
+}

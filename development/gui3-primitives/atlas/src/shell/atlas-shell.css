@@ -1,0 +1,136 @@
+.atlas-shell:where(.gui3-root),.atlas-shell:where(.gui3-root) *,.atlas-shell:where(.gui3-root) *::before,.atlas-shell:where(.gui3-root) *::after {box-sizing:border-box}
+.atlas-shell:where(.gui3-root) {
+  --atlas-header-height: max(var(--gui3-title-bar-height), calc(var(--gui3-toolbar-height) + var(--gui3-space-4)));
+  min-height:100vh;min-inline-size:0;
+  color:var(--gui3-editor-fg);background:var(--gui3-editor-bg);
+  font:var(--gui3-font-size)/1.45 var(--gui3-font-ui);font-variant-numeric:tabular-nums
+}
+.atlas-shell:where(.gui3-root) :where(h1,h2,h3,h4,h5,p,ul,ol,dl) {margin:0}
+.atlas-shell:where(.gui3-root) a {color:var(--gui3-link-fg)}
+.atlas-shell:where(.gui3-root) :where(button,select,input,textarea) {font:inherit}
+.atlas-shell:where(.gui3-root) button {cursor:pointer}
+.atlas-shell:where(.gui3-root) button:disabled {cursor:default}
+.atlas-shell:where(.gui3-root) :where(button,a,input,select,textarea):focus-visible {outline:var(--gui3-focus-width) solid var(--gui3-focus-ring);outline-offset:calc(-1 * var(--gui3-focus-width))}
+.atlas-shell:where(.gui3-root) .atlas-header {
+  display:flex;align-items:center;gap:clamp(var(--gui3-space-5),3vw,var(--gui3-title-bar-height));min-height:var(--atlas-header-height);
+  padding:var(--gui3-space-2) clamp(var(--gui3-space-4),2vw,var(--gui3-space-8));background:var(--gui3-title-bg);
+  border-bottom:var(--gui3-border-width) solid var(--gui3-border)
+}
+.atlas-shell:where(.gui3-root) .atlas-wordmark,.atlas-shell:where(.gui3-root) .atlas-header nav,.atlas-shell:where(.gui3-root) .atlas-review-tools {display:flex;align-items:center;gap:var(--gui3-space-4)}
+.atlas-shell:where(.gui3-root) .atlas-wordmark {white-space:nowrap;color:var(--gui3-editor-fg)}
+.atlas-shell:where(.gui3-root) .atlas-wordmark svg {color:var(--gui3-link-fg)}
+.atlas-shell:where(.gui3-root) .atlas-wordmark span {font-weight:700;letter-spacing:.025em}
+.atlas-shell:where(.gui3-root) .atlas-wordmark i {color:var(--gui3-muted-fg);font-style:normal}
+.atlas-shell:where(.gui3-root) .atlas-wordmark h1 {font-size:1.25em;letter-spacing:-.035em;font-weight:650}
+.atlas-shell:where(.gui3-root) .atlas-header nav {align-self:stretch;align-items:stretch;gap:var(--gui3-space-1)}
+.atlas-shell:where(.gui3-root) .atlas-header nav button,.atlas-shell:where(.gui3-root) .mobile-browser-toggle {
+  color:var(--gui3-editor-fg);background:transparent;border:0;min-height:var(--gui3-action-target-size);padding:var(--gui3-space-2) var(--gui3-space-4);
+}
+.atlas-shell:where(.gui3-root) .atlas-header nav button[aria-current=page] {color:var(--gui3-editor-fg);font-weight:650;box-shadow:inset 0 calc(-1 * var(--gui3-focus-width)) var(--gui3-focus-ring)}
+.atlas-shell:where(.gui3-root) .atlas-header nav button:hover {background:var(--gui3-hover-bg);color:var(--gui3-hover-fg)}
+.atlas-shell:where(.gui3-root) .atlas-review-tools {margin-inline-start:auto;gap:var(--gui3-space-5)}
+.atlas-shell:where(.gui3-root) .review-progress {display:grid;gap:var(--gui3-space-1);min-inline-size:7.75em;font-size:var(--gui3-font-size-small);color:var(--gui3-muted-fg)}
+.atlas-shell:where(.gui3-root) progress {inline-size:100%;block-size:var(--gui3-activity-indicator-width);accent-color:var(--gui3-link-fg)}
+.atlas-shell:where(.gui3-root) .atlas-workspace {display:grid;grid-template-columns:clamp(max(var(--gui3-sidebar-min-width),18em),24vw,var(--gui3-sidebar-width)) minmax(0,1fr);min-height:calc(100vh - var(--atlas-header-height))}
+.atlas-shell:where(.gui3-root) .scenario-browser {border-inline-end:var(--gui3-border-width) solid var(--gui3-border);background:var(--gui3-sidebar-bg);color:var(--gui3-sidebar-fg);min-width:0}
+.atlas-shell:where(.gui3-root) .browser-inside {position:sticky;top:0;max-height:100dvh;display:flex;flex-direction:column;min-height:0}
+.atlas-shell:where(.gui3-root) .mobile-browser-toggle {display:none}
+.atlas-shell:where(.gui3-root) .browser-head,.atlas-shell:where(.gui3-root) .subsection-title,.atlas-shell:where(.gui3-root) .fixture-caption,.atlas-shell:where(.gui3-root) .apps-title {display:flex;align-items:center;justify-content:space-between;gap:var(--gui3-space-4)}
+.atlas-shell:where(.gui3-root) .browser-head {padding:var(--gui3-space-5) var(--gui3-space-6) var(--gui3-space-3)}
+.atlas-shell:where(.gui3-root) .browser-head h2,.atlas-shell:where(.gui3-root) .subsection-title h3,.atlas-shell:where(.gui3-root) .fixture-caption h3 {font-size:var(--gui3-font-size);font-weight:650}
+.atlas-shell:where(.gui3-root) .browser-head>span,.atlas-shell:where(.gui3-root) .subsection-title>span,.atlas-shell:where(.gui3-root) .app-result-count,.atlas-shell:where(.gui3-root) .control-inventory {color:var(--gui3-muted-fg);font-size:var(--gui3-font-size-small)}
+.atlas-shell:where(.gui3-root) .browser-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gui3-space-3);padding:var(--gui3-space-2) var(--gui3-space-5) var(--gui3-space-5);border-block-end:var(--gui3-border-width) solid var(--gui3-border)}
+.atlas-shell:where(.gui3-root) .browser-filters>label,.atlas-shell:where(.gui3-root) .app-filters>label,.atlas-shell:where(.gui3-root) .review-fields label,.atlas-shell:where(.gui3-root) .fixture-settings label {display:flex;min-width:0;flex-direction:column;gap:var(--gui3-space-1);font-size:var(--gui3-font-size-small);font-weight:550}
+.atlas-shell:where(.gui3-root) .browser-filters select,.atlas-shell:where(.gui3-root) .app-filters select,.atlas-shell:where(.gui3-root) .fixture-settings select,.atlas-shell:where(.gui3-root) textarea {max-width:100%;min-width:0;font-weight:400}
+.atlas-shell:where(.gui3-root) .browser-filters .atlas-search,.atlas-shell:where(.gui3-root) .browser-filters .review-filter {grid-column:1/-1}
+.atlas-shell:where(.gui3-root) .browser-filters .review-filter {display:flex;flex-direction:row;align-items:center;gap:var(--gui3-space-4)}
+.atlas-shell:where(.gui3-root) .review-filter select {flex:1}
+.atlas-shell:where(.gui3-root) .atlas-search {position:relative;display:block;min-width:0}
+.atlas-shell:where(.gui3-root) .atlas-search svg {position:absolute;inset-inline-start:var(--gui3-space-4);top:50%;transform:translateY(-50%);color:var(--gui3-muted-fg);pointer-events:none}
+.atlas-shell:where(.gui3-root) .atlas-search input {width:100%;padding-inline-start:calc(var(--gui3-icon-status-size) + var(--gui3-space-5))}
+.atlas-shell:where(.gui3-root) .scenario-index {min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-block-end:var(--gui3-space-5)}
+.atlas-shell:where(.gui3-root) .index-group h3 {font-size:var(--gui3-font-size-small);font-weight:650;letter-spacing:.03em;padding:var(--gui3-space-5) var(--gui3-space-6) var(--gui3-space-2);color:var(--gui3-muted-fg)}
+.atlas-shell:where(.gui3-root) a.index-item {min-height:max(var(--gui3-row-height),var(--gui3-action-target-size));text-decoration:none;color:var(--gui3-sidebar-fg);display:flex;align-items:center;gap:var(--gui3-space-3);justify-content:space-between;padding:var(--gui3-space-1) var(--gui3-space-6) var(--gui3-space-1) calc(var(--gui3-space-6) + var(--gui3-indent-size));overflow-wrap:anywhere}
+.atlas-shell:where(.gui3-root) a.index-item:hover {color:var(--gui3-hover-fg);background:var(--gui3-hover-bg)}
+.atlas-shell:where(.gui3-root) a.index-item[aria-current=page] {color:var(--gui3-selection-fg);background:var(--gui3-selection-bg);box-shadow:inset var(--gui3-activity-indicator-width) 0 var(--gui3-focus-ring);font-weight:600}
+.atlas-shell:where(.gui3-root) .inline-status {font-size:var(--gui3-font-size-small);border:var(--gui3-border-width) solid currentColor;border-radius:var(--gui3-radius-control);padding-inline:var(--gui3-space-2)}
+.atlas-shell:where(.gui3-root) .empty-search {display:grid;justify-items:start;gap:var(--gui3-space-3);padding:var(--gui3-space-6)}
+.atlas-shell:where(.gui3-root) .empty-search>button,.atlas-shell:where(.gui3-root) .origin-context button {border:0;background:transparent;color:var(--gui3-link-fg);text-decoration:underline;min-height:var(--gui3-action-target-size);padding:0}
+.atlas-shell:where(.gui3-root) .scenario-case,.atlas-shell:where(.gui3-root) .apps-area {min-width:0;padding:clamp(var(--gui3-space-6),2.4vw,calc(2 * var(--gui3-space-6)));overflow-wrap:anywhere}
+.atlas-shell:where(.gui3-root) .scenario-case {max-width:100em;width:100%}
+.atlas-shell:where(.gui3-root) .case-heading {display:flex;justify-content:space-between;align-items:center;gap:var(--gui3-space-4);margin-bottom:var(--gui3-space-5)}
+.atlas-shell:where(.gui3-root) .case-heading h2,.atlas-shell:where(.gui3-root) .apps-title h2 {font-size:clamp(1.75em,3vw,2.6em);line-height:1.14;font-weight:650;letter-spacing:-.045em}
+.atlas-shell:where(.gui3-root) .case-position {display:flex;align-items:center;gap:var(--gui3-space-4);font-size:var(--gui3-font-size-small);margin-bottom:var(--gui3-space-2);color:var(--gui3-muted-fg)}
+.atlas-shell:where(.gui3-root) .case-position span+span {border-inline-start:var(--gui3-border-width) solid var(--gui3-border);padding-inline-start:var(--gui3-space-4)}
+.atlas-shell:where(.gui3-root) .step-controls {display:flex;gap:var(--gui3-space-1);flex-shrink:0}
+.atlas-shell:where(.gui3-root) .step-controls button {min-width:var(--gui3-control-height)}
+.atlas-shell:where(.gui3-root) .case-contract {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gui3-space-8);margin:var(--gui3-space-3) 0 var(--gui3-space-6);line-height:1.45}
+.atlas-shell:where(.gui3-root) .case-contract h3,.atlas-shell:where(.gui3-root) .app-row h5 {font-size:var(--gui3-font-size-small);font-weight:650;color:var(--gui3-muted-fg);margin-bottom:var(--gui3-space-1)}
+.atlas-shell:where(.gui3-root) .live-fixture {border:var(--gui3-border-width) solid var(--gui3-border);min-inline-size:0}
+.atlas-shell:where(.gui3-root) .fixture-caption,.atlas-shell:where(.gui3-root) .subsection-title {padding:var(--gui3-space-3) var(--gui3-space-5);border-block-end:var(--gui3-border-width) solid var(--gui3-border);min-height:var(--gui3-view-title-height)}
+.atlas-shell:where(.gui3-root) .fixture-caption>div {min-width:0;display:flex;align-items:baseline;gap:var(--gui3-space-4);flex-wrap:wrap}
+.atlas-shell:where(.gui3-root) .fixture-caption button {flex-shrink:0}
+.atlas-shell:where(.gui3-root) .fixture-settings {display:flex;flex-wrap:wrap;gap:var(--gui3-space-5);padding:var(--gui3-space-3) var(--gui3-space-5);background:var(--gui3-sidebar-bg);color:var(--gui3-sidebar-fg);border-bottom:var(--gui3-border-width) solid var(--gui3-border)}
+.atlas-shell:where(.gui3-root) .fixture-settings label {flex-direction:row;align-items:center;gap:var(--gui3-space-2)}
+.atlas-shell:where(.gui3-root) .fixture-stage {padding:var(--gui3-space-5);min-inline-size:0}
+.atlas-shell:where(.gui3-root) .atlas-fixture {min-width:0;inline-size:100%;container-type:inline-size;overflow-wrap:anywhere}
+.atlas-shell:where(.gui3-root) .case-below {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border:var(--gui3-border-width) solid var(--gui3-border);margin-top:var(--gui3-space-5);min-width:0}
+.atlas-shell:where(.gui3-root) .event-log,.atlas-shell:where(.gui3-root) .case-review {min-width:0}
+.atlas-shell:where(.gui3-root) .event-log {border-inline-end:var(--gui3-border-width) solid var(--gui3-border)}
+.atlas-shell:where(.gui3-root) .subsection-title {background:var(--gui3-sidebar-bg);color:var(--gui3-sidebar-fg)}
+.atlas-shell:where(.gui3-root) .log-entries {padding:var(--gui3-space-3) var(--gui3-space-5);max-height:12rem;overflow:auto}
+.atlas-shell:where(.gui3-root) .log-entries>div {display:grid;grid-template-columns:2em 1fr;padding:var(--gui3-space-2) 0;border-bottom:var(--gui3-border-width) solid var(--gui3-border)}
+.atlas-shell:where(.gui3-root) .log-entries>div span,.atlas-shell:where(.gui3-root) .log-empty {color:var(--gui3-muted-fg)}
+.atlas-shell:where(.gui3-root) .log-entries>div span {font-family:var(--gui3-font-mono)}
+.atlas-shell:where(.gui3-root) .review-fields {padding:var(--gui3-space-4) var(--gui3-space-5);display:grid;grid-template-columns:minmax(7.75em,.45fr) minmax(0,1fr);gap:var(--gui3-space-4);align-items:start}
+.atlas-shell:where(.gui3-root) textarea {color:var(--gui3-input-fg);background:var(--gui3-input-bg);border:var(--gui3-border-width) solid var(--gui3-input-border);border-radius:var(--gui3-radius-control);font:var(--gui3-font-size)/1.4 var(--gui3-font-ui);padding:var(--gui3-space-2);resize:vertical;min-height:var(--gui3-control-height)}
+.atlas-shell:where(.gui3-root) .origin-context {border-inline-start:var(--gui3-activity-indicator-width) solid var(--gui3-focus-ring);padding:var(--gui3-space-4) var(--gui3-space-5);margin-bottom:var(--gui3-space-5);background:var(--gui3-sidebar-bg);color:var(--gui3-sidebar-fg)}
+.atlas-shell:where(.gui3-root) .origin-context span {color:var(--gui3-muted-fg);font-size:var(--gui3-font-size-small);margin-inline-start:var(--gui3-space-3)}
+.atlas-shell:where(.gui3-root) .apps-area {max-width:115em;margin-inline:auto}
+.atlas-shell:where(.gui3-root) .apps-title p {color:var(--gui3-muted-fg);margin-top:var(--gui3-space-2)}
+.atlas-shell:where(.gui3-root) .app-filters {display:flex;flex-wrap:wrap;align-items:end;gap:var(--gui3-space-5);margin-block:var(--gui3-space-5) var(--gui3-space-6)}
+.atlas-shell:where(.gui3-root) .app-filters .atlas-search {width:clamp(15em,25vw,27em);max-width:100%}
+.atlas-shell:where(.gui3-root) .app-family {border:var(--gui3-border-width) solid var(--gui3-border);margin-bottom:var(--gui3-space-6)}
+.atlas-shell:where(.gui3-root) .app-family>h3 {display:flex;align-items:center;justify-content:space-between;min-height:var(--gui3-view-title-height);padding:var(--gui3-space-3) var(--gui3-space-5);font-size:var(--gui3-font-size);font-weight:650;background:var(--gui3-sidebar-bg);color:var(--gui3-sidebar-fg)}
+.atlas-shell:where(.gui3-root) .app-family>h3 span {font-weight:400}
+.atlas-shell:where(.gui3-root) .app-row {display:grid;grid-template-columns:minmax(7.25em,.45fr) minmax(0,1fr) minmax(0,1fr);gap:var(--gui3-space-6);padding:var(--gui3-space-5);border-block-start:var(--gui3-border-width) solid var(--gui3-border)}
+.atlas-shell:where(.gui3-root) .app-row h4 {font-size:var(--gui3-font-size);font-weight:650}
+.atlas-shell:where(.gui3-root) .app-identity a {display:inline-flex;align-items:center;min-height:var(--gui3-action-target-size);font-size:var(--gui3-font-size-small)}
+.atlas-shell:where(.gui3-root) .app-transfer button {margin-block-start:var(--gui3-space-3);text-align:start}
+@media(max-width:59.375em) {
+  .atlas-shell:where(.gui3-root) .fixture-settings {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gui3-space-3)}
+  .atlas-shell:where(.gui3-root) .fixture-settings label {display:grid;gap:var(--gui3-space-1)}
+  .atlas-shell:where(.gui3-root) .case-below {grid-template-columns:minmax(0,1fr)}
+  .atlas-shell:where(.gui3-root) .event-log {border-inline-end:0;border-bottom:var(--gui3-border-width) solid var(--gui3-border)}
+}
+@media(max-width:45.625em) {
+  .atlas-shell:where(.gui3-root) .atlas-header {gap:var(--gui3-space-4);justify-content:space-between;flex-wrap:wrap}
+  .atlas-shell:where(.gui3-root) .atlas-header nav {order:3;inline-size:100%;min-height:var(--gui3-control-height);border-top:var(--gui3-border-width) solid var(--gui3-border)}
+  .atlas-shell:where(.gui3-root) .atlas-review-tools {margin-inline-start:0}
+  .atlas-shell:where(.gui3-root) .atlas-workspace {display:block}
+  .atlas-shell:where(.gui3-root) .scenario-browser {border-inline-end:0;border-block-end:var(--gui3-border-width) solid var(--gui3-border)}
+  .atlas-shell:where(.gui3-root) .mobile-browser-toggle {display:flex;align-items:center;gap:var(--gui3-space-4);width:100%;min-height:max(var(--gui3-title-bar-height),var(--gui3-control-height));text-align:start}
+  .atlas-shell:where(.gui3-root) .mobile-browser-toggle span {margin-inline-start:auto}
+  .atlas-shell:where(.gui3-root) .browser-inside {display:none;position:static;max-height:none}
+  .atlas-shell:where(.gui3-root) .browser-open .browser-inside {display:flex}
+  .atlas-shell:where(.gui3-root) .browser-open .scenario-index {max-height:45vh}
+  .atlas-shell:where(.gui3-root) .case-contract {gap:var(--gui3-space-5)}
+  .atlas-shell:where(.gui3-root) .app-row {grid-template-columns:minmax(6em,.6fr) minmax(0,1.2fr)}
+  .atlas-shell:where(.gui3-root) .app-transfer {grid-column:2}
+}
+@media(max-width:32.5em) {
+  .atlas-shell:where(.gui3-root) .atlas-header {gap:var(--gui3-space-2)}
+  .atlas-shell:where(.gui3-root) .atlas-review-tools {gap:var(--gui3-space-2)}
+  .atlas-shell:where(.gui3-root) .review-progress {min-inline-size:0;font-size:var(--gui3-font-size-small)}
+  .atlas-shell:where(.gui3-root) .atlas-wordmark {gap:var(--gui3-space-2)}
+  .atlas-shell:where(.gui3-root) .atlas-wordmark h1 {font-size:1.1em}
+  .atlas-shell:where(.gui3-root) .case-contract {grid-template-columns:minmax(0,1fr);gap:var(--gui3-space-3)}
+  .atlas-shell:where(.gui3-root) .fixture-settings {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .atlas-shell:where(.gui3-root) .review-fields {grid-template-columns:minmax(0,1fr)}
+  .atlas-shell:where(.gui3-root) .apps-title {align-items:start;flex-direction:column}
+  .atlas-shell:where(.gui3-root) .app-filters {display:grid;grid-template-columns:minmax(0,1fr)}
+  .atlas-shell:where(.gui3-root) .app-filters .atlas-search {width:100%}
+  .atlas-shell:where(.gui3-root) .app-row {grid-template-columns:minmax(0,1fr);gap:var(--gui3-space-3)}
+  .atlas-shell:where(.gui3-root) .app-identity {display:flex;justify-content:space-between;gap:var(--gui3-space-4);align-items:center}
+  .atlas-shell:where(.gui3-root) .app-transfer {grid-column:auto}
+}

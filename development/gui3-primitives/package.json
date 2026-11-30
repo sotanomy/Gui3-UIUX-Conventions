@@ -1,0 +1,22 @@
+{
+  "name": "gui3-n06-developer-kit",
+  "version": "0.1.0-alpha.2",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "verify:source": "npm --prefix source/gui3-primitives run check && npm --prefix source/gui3-containers run check",
+    "verify:rebuild": "node tools/verify-rebuild.mjs"
+  },
+  "devDependencies": {
+    "@gui3/primitives": "file:packages/gui3-primitives-0.1.0-alpha.2.tgz",
+    "@gui3/lint": "file:packages/gui3-lint-0.1.0.tgz",
+    "@gui3/tokens": "file:packages/gui3-tokens-0.4.0.tgz",
+    "@gui3/ux-core": "file:packages/gui3-ux-core-0.1.0.tgz",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "typescript": "5.9.3"
+  }
+}

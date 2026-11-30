@@ -1,0 +1,94 @@
+{
+  "app": "Obsidian",
+  "version": "Obsidian Canvas core plugin. Help does not name an editor build. JSON Canvas 1.0 is the file schema, dated 2024-03-11.",
+  "sequence": "Hover a card edge → drag the revealed circular handle to a second card → double-click the new edge → type a label → Escape or click the canvas to finish labeling.",
+  "owner": "Canvas core plugin, source card edge, then connection line.",
+  "entry": "Two cards in the same canvas. Hover the source card edge until the handle appears.",
+  "exit": "Release the drag on the target edge. Finish label editing with Escape or a canvas click.",
+  "anchor": "Connection handle sits on the source boundary. Label editing belongs to the connection. Right-clicking the line also offers Edit label.",
+  "focus": "The label editor accepts typing. The precise focus target after completion is unverified.",
+  "escape": "Ends label editing; documented as a way to apply the entered label.",
+  "outside": "Selecting anywhere on the canvas finishes label editing. Behavior for clicks elsewhere in the app is unverified.",
+  "data": "Canvas stores an edge with fromNode/toNode and optional label in its .canvas file. The file-write schedule and undo grouping are unverified.",
+  "links": [
+    "https://obsidian.md/help/plugins/canvas#Connect%20two%20cards",
+    "https://obsidian.md/help/plugins/canvas#Add%20a%20label%20to%20a%20connection",
+    "https://jsoncanvas.org/spec/1.0/#edges",
+    "https://obsidian.md/help/plugins/canvas",
+    "https://obsidian.md/help/Plugins/Page%20preview"
+  ],
+  "gaps": "Core editor handlers and UI tests unavailable in examined sources. JSON Canvas describes stored data. Keyboard-only connection creation and exact focus restoration remain open.",
+  "evidence": "Official Obsidian Help / Canvas / Connect two cards and Add a label to a connection. JSON Canvas / Edges specifies stored edge fields.",
+  "id": "obsidian",
+  "row": 14,
+  "title": "Connect cards and label the edge",
+  "icon": "type-hierarchy",
+  "states": [
+    {
+      "id": "edge-handle",
+      "label": "Edge handle",
+      "trigger": "Hover a card edge",
+      "description": "A filled circle appears at the edge of the source card.",
+      "context": "Canvas · Survey.canvas",
+      "items": [
+        "Estuary survey",
+        "Water samples"
+      ],
+      "selected": "Estuary survey",
+      "layerTitle": "Connection handle",
+      "layerItems": [
+        "●"
+      ]
+    },
+    {
+      "id": "connected-cards",
+      "label": "Directed connection",
+      "trigger": "Drag the handle to the Water samples card",
+      "description": "A directed connection now runs from the survey to the samples.",
+      "context": "Canvas · Survey.canvas",
+      "items": [
+        "Estuary survey → Water samples"
+      ],
+      "selected": "Estuary survey → Water samples",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "editing-label",
+      "label": "Edit connection label",
+      "trigger": "Double-click the connection",
+      "description": "The text editor belongs to this connection. The example label is local specimen content.",
+      "context": "Canvas · Survey.canvas",
+      "items": [
+        "Estuary survey → Water samples"
+      ],
+      "selected": "Estuary survey → Water samples",
+      "layerTitle": "Edit label",
+      "layerItems": [
+        "requires"
+      ]
+    },
+    {
+      "id": "labeled-edge",
+      "label": "Labeled connection",
+      "trigger": "Press Escape or click the canvas",
+      "description": "The connection carries the completed label.",
+      "context": "Canvas · Survey.canvas",
+      "items": [
+        "Estuary survey — requires → Water samples"
+      ],
+      "selected": "Estuary survey — requires → Water samples",
+      "layerTitle": "",
+      "layerItems": []
+    }
+  ],
+  "audit": {
+    "hover": "Hover a card boundary for a connection handle. Hover an existing connection for two endpoint handles.",
+    "menu": "Right-click a connection to edit its label or remove it. Follow connection pans to the opposite endpoint.",
+    "submenu": "Unknown for Canvas submenu opening, focus and dismissal.",
+    "popover": "Page preview, a separate core plugin, previews an internal link under the pointer. In Editing view this requires Ctrl/Cmd. The Canvas connection trace does not establish this behavior for a card or edge.",
+    "modal": "Convert to file… prompts for a note name and Save. The manual does not establish focus containment or modal dismissal.",
+    "inspector": "Above the current Canvas selection, contextual controls expose alignment for multiple cards and direction choices for a selected connection. A persistent inspector pane is unverified.",
+    "keyboard": "Escape finishes connection-label editing. For a group title, Enter saves. Treat these as separate editing contexts."
+  }
+}

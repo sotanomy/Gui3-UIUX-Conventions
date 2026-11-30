@@ -1,0 +1,93 @@
+{
+  "app": "Plasticity",
+  "version": "Plasticity desktop CAD. Manual includes 2026.2; separate historical implementation v0.6.30, commit 5de7620 (2023-10-20).",
+  "sequence": "Select a solid edge → Fillet starts (or press B) → drag the yellow distance handle → confirm with OK or right-click. Positive distance rounds the edge; negative distance chamfers it.",
+  "owner": "Solid viewport → Fillet Shell command dialog and on-edge gizmo",
+  "entry": "One or more solid edges selected; invoke B or default Fillet.",
+  "exit": "OK or right-click confirms the command.",
+  "anchor": "Yellow handle on selected geometry; command dialog controls the same operation.",
+  "focus": "Keyboard focus on opening and after confirmation unknown.",
+  "escape": "Historical viewport keymap binds Escape to command:abort. Current focus-dependent behavior unknown.",
+  "outside": "Ctrl-click toggles another edge while editing. Ordinary outside click unknown.",
+  "data": "Historical FilletSolidCommand.execute calls fillet.update on distance changes, awaits completion, commits the factory and adds result solids to selection.",
+  "links": [
+    "https://doc.plasticity.xyz/solid/fillet-shell#basic-usage",
+    "https://github.com/nkallen/plasticity/blob/5de762059f1dcb836b2d2925d63b14820c721713/package.json#L2-L5",
+    "https://github.com/nkallen/plasticity/blob/5de762059f1dcb836b2d2925d63b14820c721713/src/startup/default-keymap.ts#L264",
+    "https://github.com/nkallen/plasticity/blob/5de762059f1dcb836b2d2925d63b14820c721713/src/commands/fillet/FilletCommand.ts#L19-L36",
+    "https://github.com/nkallen/plasticity/blob/5de762059f1dcb836b2d2925d63b14820c721713/src/commands/fillet/FilletCommand.ts#L46-L64",
+    "https://github.com/nkallen/plasticity/blob/5de762059f1dcb836b2d2925d63b14820c721713/src/commands/fillet/FilletCommand.ts#L125-L128",
+    "https://github.com/nkallen/plasticity/blob/5de762059f1dcb836b2d2925d63b14820c721713/src/startup/default-keymap.ts#L374-L387",
+    "https://github.com/nkallen/plasticity/blob/5de762059f1dcb836b2d2925d63b14820c721713/__tests__/commands/Fillet.test.ts#L44-L64",
+    "https://doc.plasticity.xyz/plasticity-essentials/plasticity-interface/outliner#group-objects",
+    "https://doc.plasticity.xyz/plasticity-essentials/plasticity-interface/outliner#locate-objects-in-the-outliner"
+  ],
+  "gaps": "Historical C3D implementation and factory tests cannot establish current commercial build internals. Tests inspected only; no editor execution.",
+  "evidence": "Official manual, Solid Commands › Fillet Shell › Basic Usage. Historical editor source trace and inspected factory tests distinguish fillet and chamfer by signed distance.",
+  "id": "plasticity",
+  "row": 21,
+  "title": "Fillet a solid edge",
+  "icon": "symbol-structure",
+  "states": [
+    {
+      "id": "edge",
+      "label": "Edge selected",
+      "trigger": "Select an edge",
+      "description": "An edge of the solid is the operation target.",
+      "context": "Solid viewport · selected edge",
+      "items": [
+        "Top face",
+        "Front edge",
+        "Side face"
+      ],
+      "selected": "Front edge",
+      "layerTitle": "Fillet",
+      "layerItems": [
+        "Distance · 0",
+        "OK"
+      ]
+    },
+    {
+      "id": "preview",
+      "label": "Fillet preview",
+      "trigger": "Drag yellow dot outward",
+      "description": "A positive distance previews a rounded edge. Distances and example geometry are illustrative.",
+      "context": "Solid viewport · preview",
+      "items": [
+        "Top face",
+        "Rounded front edge",
+        "Side face"
+      ],
+      "selected": "Rounded front edge",
+      "layerTitle": "Fillet",
+      "layerItems": [
+        "Distance · +2 mm",
+        "OK"
+      ]
+    },
+    {
+      "id": "committed",
+      "label": "Fillet committed",
+      "trigger": "Choose OK",
+      "description": "The model incorporates the resulting geometry.",
+      "context": "Solid viewport · after confirmation",
+      "items": [
+        "Top face",
+        "Rounded front edge",
+        "Side face"
+      ],
+      "selected": "Rounded front edge",
+      "layerTitle": "",
+      "layerItems": []
+    }
+  ],
+  "audit": {
+    "hover": "Unknown for hover-revealed actions. Hovering the Outliner routes / to scroll to the viewport selection.",
+    "menu": "Right-click an Outliner group. Dissolve retains the children; Delete recursively removes them.",
+    "submenu": "Unknown for the fillet and group-menu flows.",
+    "popover": "Unknown for a trigger-anchored popover in the fillet sequence.",
+    "modal": "Fillet has a command dialog. The viewport still accepts edge and handle input, and page-wide modality is unverified.",
+    "inspector": "Fillet Shell exposes parameters specific to the current edge operation in its command dialog.",
+    "keyboard": "B invokes Fillet on selected edges. The historical viewport keymap binds Escape to abort; initial and restored focus are unknown."
+  }
+}

@@ -1,0 +1,89 @@
+/* The host allocates regions. Individual views own the contents of their slots. */
+body.wb-host {
+  margin:0;display:block;height:100vh;height:100dvh;min-width:0;min-height:0;overflow:hidden;
+  color:var(--gui3-editor-fg);background:var(--gui3-editor-bg);font:var(--gui3-font-size)/1.4 var(--gui3-font-ui);
+}
+.wb-window,.wb-window *,.wb-window *::before,.wb-window *::after{box-sizing:border-box}
+.wb-window {--wb-left:min(var(--wb-user-left,var(--gui3-sidebar-width)),39vw);--wb-right:min(var(--wb-user-right,var(--gui3-inspector-width)),36vw);
+  display:grid;height:100%;min-height:0;min-width:0;position:relative;
+  grid-template-columns:var(--gui3-activity-bar-width) var(--wb-left) minmax(0,1fr) var(--wb-right);
+  grid-template-rows:var(--gui3-title-bar-height) minmax(0,1fr) var(--gui3-status-bar-height);
+  grid-template-areas:"title title title title" "rail primary editor auxiliary" "status status status status";
+}
+.wb-window[data-primary=closed],.wb-window[data-primary=overlay]{--wb-left:0px}
+.wb-window[data-auxiliary=closed],.wb-window[data-auxiliary=overlay]{--wb-right:0px}
+.wb-window [hidden]{display:none!important}
+.wb-window :focus-visible{outline:var(--gui3-focus-width) solid var(--gui3-focus-ring);outline-offset:-2px}
+.wb-skip{position:fixed;z-index:100;inset:0 auto auto -100vw;background:var(--gui3-widget-bg);color:var(--gui3-link-fg);padding:6px 12px}
+.wb-skip:focus{left:0}
+.wb-titlebar{grid-area:title;min-width:0;display:grid;grid-template-columns:1fr minmax(12rem,33%) 1fr;align-items:center;gap:12px;padding:0 8px 0 13px;background:var(--gui3-title-bg);color:var(--gui3-title-fg);border-bottom:1px solid var(--gui3-border)}
+.wb-brand,.wb-title-actions,.wb-quick-button,.wb-icon-button,.wb-activity,.wb-tab-link,.wb-settings-button,.wb-quick-input,.wb-quick-row,.wb-status-context,.wb-status-mode,.wb-crumbs{display:flex;align-items:center}
+.wb-brand{gap:8px;white-space:nowrap;min-width:0;font-size:var(--gui3-font-size-small)}
+.wb-brand strong{font:600 var(--gui3-font-size)/1 var(--gui3-font-ui);letter-spacing:.035em}
+.wb-brand-divider{height:13px;width:1px;background:var(--gui3-border)}
+.wb-icon-button,.wb-quick-button,.wb-activity{border:0;border-radius:0;padding:0;background:transparent;color:inherit;cursor:pointer;font:inherit;justify-content:center}
+.wb-icon-button{width:26px;height:26px;border-radius:var(--gui3-radius-control);flex:none}
+.wb-title-actions{justify-self:end;gap:2px}
+.wb-icon-button:hover,.wb-quick-row:hover{background:var(--gui3-hover-bg);color:var(--gui3-hover-fg)}
+.wb-quick-button{font-size:var(--gui3-font-size-small);width:100%;max-height:calc(var(--gui3-title-bar-height) - 6px);height:25px;min-width:0;gap:7px;background:var(--gui3-input-bg);color:var(--gui3-muted-fg);border:1px solid var(--gui3-input-border);border-radius:var(--gui3-radius-widget);padding:0 9px}
+.wb-quick-button:hover{border-color:var(--gui3-focus-ring)}
+.wb-quick-button kbd{margin-left:auto;font:inherit;font-size:.9em;color:var(--gui3-muted-fg)}
+.wb-rail{grid-area:rail;min-height:0;min-width:0;background:var(--gui3-activity-bg);color:var(--gui3-activity-inactive-fg);display:flex;flex-direction:column;align-items:stretch;overflow:auto;scrollbar-width:thin}
+.wb-activity{position:relative;flex:0 0 var(--gui3-activity-item-size);min-height:var(--gui3-activity-item-size);width:100%;text-decoration:none;color:var(--gui3-activity-inactive-fg)}
+.wb-activity:hover,.wb-activity:focus-visible,.wb-activity[aria-current]{color:var(--gui3-activity-fg)}
+.wb-activity[aria-current]::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--gui3-activity-indicator-width);background:var(--gui3-activity-active-border)}
+.wb-settings-button{margin-top:auto}
+.wb-pane{display:flex;flex-direction:column;align-self:stretch;min-height:0;min-width:0;overflow:hidden;margin:0;padding:0;background:var(--gui3-sidebar-bg);color:var(--gui3-sidebar-fg);border:0}
+.wb-primary{grid-area:primary;border-right:1px solid var(--gui3-border)}
+.wb-auxiliary{grid-area:auxiliary;border-left:1px solid var(--gui3-border)}
+.wb-pane-head{height:var(--gui3-view-title-height);min-height:var(--gui3-view-title-height);padding:0 8px 0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--gui3-border);font-size:var(--gui3-font-size-small);text-transform:uppercase;letter-spacing:.055em;font-weight:600}
+.wb-pane-head .wb-icon-button{opacity:0}
+.wb-pane:hover>.wb-pane-head .wb-icon-button,.wb-pane:focus-within>.wb-pane-head .wb-icon-button{opacity:1}
+.wb-pane-inner{flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain}
+.wb-editor{grid-area:editor;min-width:0;min-height:0;height:100%;display:grid;grid-template-rows:var(--gui3-tab-height) auto minmax(0,1fr);overflow:hidden;background:var(--gui3-editor-bg);color:var(--gui3-editor-fg)}
+.wb-tabs{height:var(--gui3-tab-height);min-width:0;display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;background:var(--gui3-tab-inactive-bg);border-bottom:1px solid var(--gui3-border)}
+.wb-tab{display:flex;flex:none;align-items:center;max-width:230px;position:relative;background:var(--gui3-tab-inactive-bg);color:var(--gui3-tab-inactive-fg);border-right:1px solid var(--gui3-border)}
+.wb-tab.wb-current{color:var(--gui3-tab-active-fg);background:var(--gui3-tab-active-bg);box-shadow:inset 0 2px var(--gui3-focus-ring)}
+.wb-tab-link{font-size:var(--gui3-font-size);padding:0 12px;gap:7px;min-width:0;height:100%;color:inherit;text-decoration:none;white-space:nowrap}
+.wb-tab-link span{overflow:hidden;text-overflow:ellipsis}
+.wb-tab-close{margin-right:4px;width:22px;height:20px;opacity:0}
+.wb-tab:hover .wb-tab-close,.wb-tab:focus-within .wb-tab-close,.wb-current .wb-tab-close{opacity:1}
+.wb-crumbs{height:23px;min-width:0;gap:3px;padding:0 14px;overflow:hidden;font-size:var(--gui3-font-size-small);color:var(--gui3-muted-fg);border-bottom:1px solid var(--gui3-border)}
+.wb-crumbs span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.wb-document{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;position:relative}
+.wb-status{grid-area:status;display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:0 10px;background:var(--gui3-status-bg);color:var(--gui3-status-fg);font-size:var(--gui3-font-size-status);line-height:1;overflow:hidden}
+.wb-status-context,.wb-status-mode{height:100%;gap:5px;overflow:hidden;white-space:nowrap}
+.wb-status-context>*:not(svg),.wb-status-mode>*:not(svg){overflow:hidden;text-overflow:ellipsis}
+.wb-status-mode{flex:none;max-width:45%}
+.wb-settings{position:fixed;inset:auto auto calc(var(--gui3-status-bar-height) + 4px) calc(var(--gui3-activity-bar-width) + 4px);margin:0;width:min(275px,calc(100vw - var(--gui3-activity-bar-width) - 10px));background:var(--gui3-widget-bg);color:var(--gui3-widget-fg);border:1px solid var(--gui3-widget-border);box-shadow:var(--gui3-elevation-popover);padding:12px}
+.wb-settings h2{font-size:var(--gui3-font-size);margin:0 0 8px}.wb-settings label{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:5px 0;font:inherit}
+.wb-settings select,.wb-settings input,.wb-quick-input input{font:inherit;color:var(--gui3-input-fg);background:var(--gui3-input-bg);border:1px solid var(--gui3-input-border)}
+.wb-settings select{height:var(--gui3-control-height);max-width:65%;padding:0 3px}
+.wb-launcher{position:fixed;inset:calc(var(--gui3-title-bar-height) + 4px) 0 auto;margin:0 auto;width:min(480px,calc(100vw - 20px));padding:6px;background:var(--gui3-widget-bg);color:var(--gui3-widget-fg);border:1px solid var(--gui3-widget-border);border-radius:var(--gui3-radius-widget);box-shadow:var(--gui3-elevation-dialog)}
+.wb-launcher::backdrop{background:transparent}
+.wb-quick-input{gap:6px;border:1px solid var(--gui3-focus-ring);background:var(--gui3-input-bg);color:var(--gui3-input-fg);padding:0 3px 0 7px}
+.wb-quick-input input{flex:1;min-width:0;height:var(--gui3-control-height);border:0;outline:0!important}
+.wb-quick-results{padding-top:4px}.wb-quick-results p{padding:0 8px}
+.wb-quick-row{gap:9px;text-decoration:none;color:inherit;min-height:var(--gui3-control-height);padding:2px 7px}
+.wb-pane[popover]{position:fixed;inset:var(--gui3-title-bar-height) auto var(--gui3-status-bar-height) var(--gui3-activity-bar-width);margin:0;width:min(320px,calc(100vw - var(--gui3-activity-bar-width)));height:auto;max-height:none;max-width:none;border:1px solid var(--gui3-widget-border);box-shadow:var(--gui3-elevation-popover)}
+.wb-pane[popover]:not(:popover-open){display:none}
+.wb-pane[popover]:popover-open{display:flex}
+.wb-pane.wb-auxiliary[popover]{inset-inline:auto 0;width:min(350px,calc(100vw - var(--gui3-activity-bar-width)))}
+.wb-pane[popover]>.wb-pane-head .wb-icon-button{opacity:1}
+@media(hover:none){.wb-pane-head .wb-icon-button,.wb-tab-close{opacity:1}}
+@media(max-width:740px){.wb-titlebar{grid-template-columns:minmax(0,1fr) auto auto;gap:6px;padding-left:8px}.wb-quick-button{background:transparent;border:0;padding:0;width:26px;color:inherit}.wb-quick-button span,.wb-quick-button kbd{display:none}.wb-brand{gap:6px}.wb-crumbs{padding:0 8px}.wb-title-actions{gap:0}.wb-pane[popover]{min-height:0}.wb-status-mode{max-width:40%}}
+@media(forced-colors:active){.wb-activity[aria-current]::before,.wb-current .wb-tab-link{border-left:2px solid Highlight}.wb-tab.wb-current{border-top:2px solid Highlight}}
+
+.wb-pane{position:relative}
+.wb-sash{position:absolute;inset:0 -1px 0 auto;width:var(--gui3-splitter-hit-size);cursor:ew-resize;touch-action:none}
+.wb-auxiliary>.wb-sash{inset-inline:-1px auto}
+.wb-sash:hover,.wb-sash.dragging,.wb-sash:focus-visible{background:var(--gui3-focus-ring)}
+.wb-pane[popover]>.wb-sash{display:none}
+.wb-settings .standards-profile{display:grid;align-items:stretch;gap:0}
+.wb-settings .standards-profile label{display:flex}
+.wb-window [aria-selected="true"]:focus-visible,.wb-window [aria-pressed="true"]:focus-visible{outline-color:currentColor}
+
+.wb-settings .wb-pane-width {display:grid;grid-template-columns:minmax(0,1fr) 5em auto;align-items:center;gap:var(--gui3-space-4)}
+.wb-settings .wb-pane-width input {width:100%;height:var(--gui3-control-height);font-variant-numeric:tabular-nums}
+.wb-settings .wb-pane-width button {height:var(--gui3-control-height);border:var(--gui3-border-width) solid var(--gui3-input-border);color:var(--gui3-editor-fg);background:var(--gui3-editor-bg);border-radius:var(--gui3-radius-control)}
+.wb-settings .wb-pane-width button:hover {color:var(--gui3-hover-fg);background:var(--gui3-hover-bg)}

@@ -1,0 +1,85 @@
+{
+  "app": "Rive",
+  "version": "Rive Editor, rolling viewport documentation consulted 2026-11-25; build unspecified.",
+  "sequence": "Open a preview tab (italic label) → click or drag the tab to retain it → open another item. An unpinned preview would be replaced. Right-click a tab to choose which neighboring tabs to close.",
+  "owner": "Editor viewport split → tab strip",
+  "entry": "A split contains an italic preview tab.",
+  "exit": "Click or drag retains tab; tab context menu can close tabs on either side, other tabs or all.",
+  "anchor": "Context menu invoked on individual tab; tab options button is a separate split-level control.",
+  "focus": "Clicked tab displays its contents. Keyboard focus destination unknown.",
+  "escape": "Unverified for tab menu.",
+  "outside": "Unverified for tab menu.",
+  "data": "Retention changes tab lifetime. Cross-session persistence and unsaved document behavior unknown. Deselecting everything separately exposes each space’s Design/Animate stage background controls in Inspector; these colors only affect the editor.",
+  "links": [
+    "https://rive.app/docs/editor/interface-overview/stage#viewport-tabs",
+    "https://rive.app/docs/editor/interface-overview/stage#stage-background-colors",
+    "https://rive.app/editor",
+    "https://rive.app/docs/editor/interface-overview/hierarchy#lock-isolate-and-hide-items",
+    "https://rive.app/docs/editor/interface-overview/inspector#selection-properties",
+    "https://rive.app/docs/editor/keyboard-shortcuts"
+  ],
+  "gaps": "No public editor handler or tests established. Open Rive runtimes implement playback and are outside this trace.",
+  "evidence": "Official Editor › Viewport › Splitting the Viewport › Viewport tabs; Stage › Stage background colors.",
+  "id": "rive",
+  "row": 2,
+  "title": "Keep a viewport preview tab",
+  "icon": "split-horizontal",
+  "states": [
+    {
+      "id": "preview",
+      "label": "Preview tab",
+      "trigger": "Open a preview",
+      "description": "An italic tab is replaceable when another item opens. Document names are illustrative.",
+      "context": "Viewport split · preview",
+      "items": [
+        "Stage",
+        "Motion script (preview)"
+      ],
+      "selected": "Motion script (preview)",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "kept",
+      "label": "Tab retained",
+      "trigger": "Click the preview tab",
+      "description": "Clicking or dragging the italic tab keeps it open.",
+      "context": "Viewport split · retained",
+      "items": [
+        "Stage",
+        "Motion script"
+      ],
+      "selected": "Motion script",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "menu",
+      "label": "Tab context menu",
+      "trigger": "Right-click retained tab",
+      "description": "The menu operates on tabs in this strip. Resulting keyboard focus is unspecified.",
+      "context": "Viewport split · tab strip",
+      "items": [
+        "Stage",
+        "Motion script"
+      ],
+      "selected": "Motion script",
+      "layerTitle": "Tab actions",
+      "layerItems": [
+        "Close other tabs",
+        "Close tabs to the left",
+        "Close tabs to the right",
+        "Close all tabs"
+      ]
+    }
+  ],
+  "audit": {
+    "hover": "Hierarchy row hover reveals lock, isolate and hide controls.",
+    "menu": "Right-click a viewport tab to close other tabs, tabs to one side, or all. Agent panel overflow can open it in the viewport.",
+    "submenu": "Unknown for the viewport tab menu.",
+    "popover": "Unknown for an anchored popover in the tab-retention flow.",
+    "modal": "Unknown in the tab-retention flow.",
+    "inspector": "The right Inspector changes with the selection, including artboards, objects and State Machine items. Deselecting all exposes stage-background colors.",
+    "keyboard": "In the hierarchy, Escape selects the parent and Enter selects the first child. Tab-menu focus and Escape dismissal remain unknown."
+  }
+}

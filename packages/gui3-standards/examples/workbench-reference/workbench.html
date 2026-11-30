@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUI3 · Workbench reference</title>
+<style>/* @tokens */</style><style>/* @layout */</style><style>/* @ribbon-css */</style><style>/* @states-css */</style>
+</head>
+<body class="gui3-root" data-gui3-theme="light" data-gui3-density="compact">
+<!-- @symbols -->
+<a class="skip" href="#main">Skip to reference</a>
+<header class="mast">
+  <div class="lockup"><span class="brand">GUI3</span><span class="brand-rule"></span><div><strong>Workbench reference</strong><small>Standalone host specimen</small></div></div>
+  <div class="settings"><label>Theme <select id="theme"><option value="light">GitHub Light Default</option><option value="dark">One Dark Pro</option><option value="auto">Follow system</option><option value="hc-light">HC Light</option><option value="hc-dark">HC Dark</option></select></label>
+  <label>Studio density <select id="density"><option value="compact">Compact</option><option value="comfortable">Comfortable</option><option value="touch">Touch</option></select></label></div>
+</header>
+<div class="shell">
+  <nav class="activity" aria-label="Reference sections" id="rail"></nav>
+  <aside class="outline" aria-label="Workbench outline" id="outline">
+    <div class="pane-title">Outline <button class="outline-close" id="outline-close" aria-label="Close outline"></button></div>
+    <div id="sections"></div>
+  </aside>
+  <main class="editor" id="main" tabindex="-1">
+    <div class="tabbar"><button class="outline-open" id="outline-open" aria-expanded="false" aria-controls="outline" aria-label="Show outline"></button><div class="tabs" id="tabs" role="tablist" aria-label="Reference pages"><button type="button" role="tab" id="geometry-tab" aria-controls="reference-page">Geometry</button><button type="button" role="tab" id="color-tab" aria-controls="reference-page">Color roles</button></div></div>
+    <div id="reference-page" role="tabpanel" class="page" aria-labelledby="geometry-tab">
+      <div class="reader">
+        <div id="breadcrumb" class="breadcrumb"></div>
+        <div class="heading"><h1 id="surface-title"></h1><p id="purpose"></p></div>
+        <section class="plate" aria-labelledby="live-title">
+          <header class="plate-bar"><h2 id="live-title">Live specimen</h2><label class="mode" id="chrome-wrap"><span id="chrome-label">Rail</span> <select id="chrome"><option value="regular">Regular</option><option value="compact">Compact</option></select></label></header>
+          <div class="drawing" id="drawing"></div>
+          <div class="plate-note" id="plate-note"></div>
+        </section>
+        <section class="register" aria-labelledby="register-heading">
+          <h2 id="register-heading">Dimension register</h2>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Role</th><th scope="col">CSS custom property</th><th scope="col">Resolved</th></tr></thead><tbody id="metrics"></tbody></table></div>
+        </section>
+      </div>
+      <aside class="inspector" aria-labelledby="inspector-title">
+        <div class="inspector-head"><span id="inspect-icon"></span><h2 id="inspector-title">Inspector</h2></div>
+        <div id="details" class="inspector-body"></div>
+        <details class="credits"><summary>Icon credits</summary><p>GUI3 App Icon Atlas 6.5.0 supplies the original paths. Microsoft VS Code Codicons use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The register database, address map and SystemRDL specification drawings are by GUI3 App Icon Atlas Contributors, MIT. <a href="https://drive.google.com/file/d/1pUss4WigBN1ZmEEG8g2r_OPljdsKVLKi/view">Atlas source</a> · <a href="https://github.com/microsoft/vscode-codicons">Codicons</a></p></details>
+        <details class="credits theme-credits"><summary>Theme licenses</summary>
+          <h3>GitHub Light Default</h3><pre data-theme-license="GitHub-Light-Default"><!-- @github-license --></pre>
+          <h3>One Dark Pro</h3><pre data-theme-license="One-Dark-Pro"><!-- @one-dark-license --></pre>
+        </details>
+      </aside>
+    </div>
+  </main>
+</div>
+<footer class="status"><span id="foot-context"></span><span id="foot-mode"></span></footer>
+<div class="sr-only" id="announce" role="status" aria-live="polite"></div>
+<script>/* @data */</script><script>/* @ribbon */</script><script>/* @states */</script><script>/* @controller */</script>
+</body></html>

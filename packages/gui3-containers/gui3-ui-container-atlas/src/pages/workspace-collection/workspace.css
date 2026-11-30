@@ -1,0 +1,30 @@
+.ws-page{background:var(--bg);color:var(--text)}
+.ws-inner{margin:0 auto;max-width:1460px;padding:18px clamp(14px,2.5vw,42px) 44px}
+.ws-header{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:17px 0 20px;flex-wrap:wrap}
+.ws-header h1{font-size:clamp(1.65rem,3vw,2.75rem);letter-spacing:-.057em;line-height:1.12;margin:0 0 6px;font-weight:680}
+.ws-header p{color:var(--muted);font-size:.9rem;max-width:615px}
+.ws-stats{display:flex;gap:0;border:1px solid var(--line);border-radius:5px;background:var(--panel);height:34px;align-items:center;font-size:.72rem;white-space:nowrap}
+.ws-stats span{padding:0 9px;color:var(--muted)}.ws-stats span+span{border-left:1px solid var(--line)}.ws-stats b{font-family:Consolas,monospace;font-size:.82rem;color:var(--text)}
+.ws-page .ws-mode{margin:0 0 16px}
+.ws-study-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}
+.ws-study-head button{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:.78rem}
+.ws-study-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));border:1px solid var(--line);border-radius:7px;overflow:hidden;gap:1px;background:var(--line)}
+.ws-study-list>button{display:flex;align-items:center;text-align:left;gap:12px;background:var(--surface);padding:13px 15px;min-width:0}
+.ws-study-list>button:hover,.ws-dir-row:hover{background:var(--hover)}
+.ws-study-list>button>.codicon{margin-left:auto;color:var(--muted)}.ws-study-list b,.ws-study-list small{display:block}.ws-study-list b{font-size:.87rem}.ws-study-list small{font-size:.75rem;color:var(--muted);line-height:1.45;margin-top:3px}
+.ws-study-icon{display:grid;place-items:center;width:30px;height:30px;flex:none;background:var(--accent-light);border-radius:6px;color:var(--accent)}
+.ws-directory-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ws-family-filter{display:flex;flex-wrap:wrap;gap:3px}.ws-family-filter button{font-size:.78rem;padding:6px 8px;border-radius:4px;border:1px solid var(--line)}.ws-family-filter button[aria-pressed="true"]{color:var(--accent);background:var(--accent-light);border-color:var(--accent)}
+.ws-find{display:flex;align-items:center;gap:8px;padding:4px 8px;border:1px solid var(--line);border-radius:4px}.ws-find input{background:none;border:0;max-width:155px;font-size:.8rem}
+.ws-directory-count{font-size:.75rem;color:var(--muted);margin:10px 0}.ws-index-app{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;overflow:hidden}.ws-index-appname{display:flex;align-items:center;gap:9px;background:var(--panel);padding:9px 12px}.ws-index-appname small{font-size:.71rem;color:var(--muted);margin-left:auto}
+.ws-dir-row{display:grid;width:100%;align-items:center;text-align:left;grid-template-columns:minmax(0,1fr) 68px 122px 16px;column-gap:12px;padding:8px 13px;border-top:1px solid var(--line)}.ws-dir-row strong{font-size:.83rem}.ws-dir-row small,.ws-dir-row>span{font-size:.73rem;color:var(--muted)}.ws-dir-row .codicon{color:var(--accent)}
+@media(max-width:700px){.ws-inner{padding:12px 10px 24px}.ws-header{margin:13px 0 14px;gap:9px}.ws-header h1{font-size:1.75rem}.ws-header p{font-size:.8rem}.ws-study-head{align-items:flex-start;flex-wrap:wrap}.ws-mode button{font-size:.73rem!important}.ws-dir-row{grid-template-columns:1fr auto;gap:3px 7px}.ws-dir-row>.codicon{display:none}.ws-dir-row small{grid-row:2}.ws-stats{height:26px}.ws-page .ws-mode{gap:5px}.ws-page .ws-mode button{gap:4px;padding-inline:3px}}
+
+.ws-archived { margin: 5px 12px 8px; color: var(--muted); font-size: 12px; }
+.ws-archived a { color: var(--accent); }
+.ws-coverage { overflow:auto; max-width:100%; }
+.ws-coverage table {width:100%;border-collapse:collapse;color:var(--vscode-editor-foreground)}
+.ws-coverage th,.ws-coverage td {padding:.65rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--vscode-panel-border)}
+.ws-coverage a,.research-evidence a {color:var(--vscode-textLink-foreground)}
+.ws-coverage details,.research-evidence summary {margin:.45rem 0;cursor:pointer}
+.research-evidence dd {overflow-wrap:anywhere}

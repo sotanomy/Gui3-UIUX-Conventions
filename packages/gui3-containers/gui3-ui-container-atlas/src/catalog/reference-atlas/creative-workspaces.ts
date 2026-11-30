@@ -1,0 +1,43 @@
+import { referenceCategory } from "./schema";
+
+export const creativeWorkspaces = referenceCategory("Modular Creative, 3D & Audio", [
+  {
+    id: "blender",
+    example: { containerId: "blender.interaction", stateId: "workspace-menu" },
+    name: "Blender",
+    sourceRow: 20,
+    license: "Open-Source",
+    status: "Active",
+    pattern: "Non-overlapping Tiled Areas",
+    officialUrl: "https://docs.blender.org/manual/en/latest/interface/window_system/areas.html",
+    observation: "A Blender window is divided into rectangular areas that can be split, resized or joined.",
+    decision: "Make the boundary and surviving editor explicit during a split or join operation.",
+    acceptance: "Split an area and assign different editors to the two regions. Preview a join, cancel it, and verify that both editor types and bounds persist.",
+  },
+  {
+    id: "plasticity",
+    example: { containerId: "plasticity.interaction", stateId: "preview" },
+    name: "Plasticity",
+    sourceRow: 21,
+    license: "Commercial",
+    status: "Active",
+    pattern: "Uncluttered Viewport + Direct NURBS Tools",
+    officialUrl: "https://www.plasticity.xyz/",
+    observation: "Plasticity’s direct modeling tools include edge fillets on solid geometry.",
+    decision: "Keep the selected edges and a live numeric radius visible while previewing a fillet.",
+    acceptance: "Select one edge and preview two valid radii. The second preview replaces the first. Cancel and verify the original edge geometry.",
+  },
+  {
+    id: "bitwig-studio",
+    example: { containerId: "bitwig-studio.interaction", stateId: "result" },
+    name: "Bitwig Studio",
+    sourceRow: 22,
+    license: "Commercial",
+    status: "Active",
+    pattern: "Contextual Left Inspector + Embedded Grid",
+    officialUrl: "https://www.bitwig.com/userguide/latest/meet_inspector_panel/",
+    observation: "The Inspector Panel exposes editable properties for the current selection and can be toggled from the footer.",
+    decision: "Use the inspector heading to identify the selected object type as the user moves between tracks and clips.",
+    acceptance: "Select a track, then a clip. Verify that the heading and controls change together. Hide and reopen the inspector and confirm the clip is still selected.",
+  },
+]);

@@ -1,0 +1,120 @@
+{
+  "app": "OpenDesign",
+  "version": "nexu-io/open-design web workspace, package 0.27.3 at 5fdcc3db1e31. The matrix's open-design.ai/official page identifies this project.",
+  "sequence": "Open an HTML artifact in Preview → Comment → pick a heading → type feedback in the element-anchored composer → save → reopen the saved marker.",
+  "owner": "Project workspace › HTML FileViewer › artifact preview toolbar and BoardComposerPopover",
+  "entry": "Preview toolbar calls activateCommentTool; element-pick message sets activeCommentTarget from the preview snapshot.",
+  "exit": "Save closes composer on success, Escape or Close clears its editing state. A saved marker can reopen it.",
+  "anchor": "Nonmodal dialog anchored to element geometry above the preview, optionally portaled into the workspace overlay host.",
+  "focus": "Textarea autofocuses when editable. Plain Enter saves an eligible element comment; Shift+Enter permits a newline. Post-close focus unverified.",
+  "escape": "From the comment composer, Escape calls onClose and clears unsaved draft/attachments. Editing an existing saved comment then cancelling leaves the persisted note intact.",
+  "outside": "Picking another element with unsent work first arms a discard notice. A second pick retargets. Editing the draft disarms the notice. Arbitrary outside chrome clicks unverified.",
+  "data": "Save passes element target, trimmed note, images and optional existing ID to onSavePreviewComment. Save alone does not change the HTML or start an agent task. Upstream test reads edited note back after reload.",
+  "links": [
+    "https://open-design.ai/official/",
+    "https://open-design.ai/help/feedback/#add-a-comment-to-an-element",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/package.json#L1-L5",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/FileViewer.tsx#L17415-L17428",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/FileViewer.tsx#L15450-L15477",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/FileViewer.tsx#L13152-L13180",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/FileViewer.tsx#L9614-L9628",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/FileViewer.tsx#L16980-L17000",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/FileViewer.tsx#L15691-L15718",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/BoardComposerPopover.tsx#L650-L665",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/BoardComposerPopover.tsx#L787-L824",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/e2e/ui/app.test.ts#L579-L627",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/BoardComposerPopover.tsx#L403-L413",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/FileViewer.tsx#L18503-L18519",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/FileViewer.tsx#L17520-L17575",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/WorkingDirPicker.tsx#L192-L233",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/FileViewer.tsx#L18883-L18911",
+    "https://github.com/nexu-io/open-design/blob/5fdcc3db1e31bd4fa70f673041b78e87977507c3/apps/web/src/components/FileViewer.tsx#L18915-L18939"
+  ],
+  "gaps": "No live product execution. Post-dismissal focus, non-element outside clicks, and nested menu behavior unverified. The upstream Playwright test was inspected, not run.",
+  "evidence": "Official Help › Comment, mark, and revise with AI › Add a comment to an element. Trace uses the workspace FileViewer and BoardComposerPopover, not generated artifact code or the MCP service. E2E test asserts comment identity, cancellation and persistence after reload.",
+  "id": "open-design",
+  "row": 19,
+  "title": "Attach feedback to an HTML element",
+  "icon": "comment-discussion",
+  "states": [
+    {
+      "id": "preview",
+      "label": "HTML preview",
+      "trigger": "Open landing.html in Preview",
+      "description": "The preview toolbar offers Comment for feedback attached to a particular element.",
+      "context": "Design Files  /  landing.html  /  Preview",
+      "items": [
+        "Preview",
+        "Comment",
+        "Landing heading",
+        "Comments"
+      ],
+      "selected": "Preview",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "pick",
+      "label": "Pick an element",
+      "trigger": "Choose Comment",
+      "description": "The active Comment tool accepts an element pick in the preview.",
+      "context": "Design Files  /  landing.html  /  Preview",
+      "items": [
+        "Preview",
+        "Comment",
+        "Landing heading",
+        "Comments"
+      ],
+      "selected": "Comment",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "composer",
+      "label": "Element comment",
+      "trigger": "Click the landing heading",
+      "description": "A nonmodal composer appears beside the target. An editable note receives keyboard focus.",
+      "context": "Design Files  /  landing.html  /  Preview",
+      "items": [
+        "Preview",
+        "Comment",
+        "Landing heading",
+        "Comments"
+      ],
+      "selected": "Landing heading",
+      "layerTitle": "Annotation · h1",
+      "layerItems": [
+        "Increase heading spacing.",
+        "Comment",
+        "Send to chat"
+      ]
+    },
+    {
+      "id": "saved",
+      "label": "Saved feedback",
+      "trigger": "Choose Comment to save",
+      "description": "The comment composer closes. Its saved marker reopens the note; the artifact is unchanged.",
+      "context": "Design Files  /  landing.html  /  Preview",
+      "items": [
+        "Preview",
+        "Comment",
+        "Landing heading",
+        "Saved marker 1"
+      ],
+      "selected": "Saved marker 1",
+      "layerTitle": "Saved note",
+      "layerItems": [
+        "Increase heading spacing."
+      ]
+    }
+  ],
+  "audit": {
+    "hover": "In Comment pick mode, moving over a preview element displays an anchored style summary. Moving onto the card pins it while hovered; leaving schedules dismissal.",
+    "menu": "FileViewer More toggles an anchored menu. Selecting a viewport preset changes the preview viewport and closes the menu.",
+    "submenu": "Working-directory picker › Recent folders appears only when history exists. Hover opens the flyout, leaving closes it, and clicking its trigger toggles it. Selecting a directory calls onSelectRecent and closes the picker.",
+    "popover": "Picking a preview element mounts a nonmodal comment composer positioned against the target. A draft protects against accidental retargeting on the first competing pick.",
+    "modal": "Save as template opens a modal with autofocus on its name field. Cancel closes without saving; Save requires a nonblank name and dispatches handleSaveAsTemplate.",
+    "inspector": "AnnotationHoverPopover renders the current preview target's style summary as a tooltip. The element comment composer is a separate nonmodal dialog.",
+    "keyboard": "Editable comment text receives autofocus. Enter saves an eligible element comment outside IME composition; Shift+Enter allows a newline. Escape clears the composer."
+  }
+}

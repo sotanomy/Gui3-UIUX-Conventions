@@ -1,0 +1,170 @@
+.template-library {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3vw, 42px) 48px;
+  color: var(--text);
+}
+.template-crumb,
+.template-library header > p,
+.template-build p,
+.template-row p,
+.release-package p {
+  color: var(--muted);
+}
+.template-crumb,
+.release-package-title,
+.release-package a,
+.static-index-link,
+.template-state-links,
+.template-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.template-crumb {
+  font-size: 0.78rem;
+  margin-bottom: 16px;
+}
+.template-library h1 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.13;
+}
+.template-library header > p {
+  margin: 7px 0 21px;
+}
+.release-packages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--line);
+  gap: 1px;
+}
+.release-package {
+  padding: 16px 18px;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.release-package-title {
+  width: 100%;
+}
+.release-package-title > .codicon {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+.template-library h2,
+.release-package-title h2 {
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+.release-package-title small,
+.template-section-title span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.release-package p,
+.template-row p,
+.template-build p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.release-package p {
+  margin: 7px 0 14px;
+}
+.release-package a,
+.static-index-link,
+.template-state-links a {
+  color: var(--accent);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.release-package a {
+  margin-top: auto;
+  font-weight: 600;
+}
+.static-index-link {
+  width: fit-content;
+  margin: 12px 0 23px;
+}
+.template-library a:hover,
+.template-row h3 button:hover {
+  text-decoration: underline;
+}
+.template-section-title {
+  margin-bottom: 9px;
+}
+.template-row {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.template-row h3 {
+  font-size: 1rem;
+}
+.template-row h3 button {
+  font-size: inherit;
+  font-weight: 600;
+  padding: 0;
+  color: var(--text);
+  text-align: left;
+}
+.template-row p {
+  margin: 4px 0 9px;
+}
+.template-state-links {
+  flex-wrap: wrap;
+}
+.template-state-links button,
+.template-state-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+}
+.template-state-links button {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 7px;
+  background: var(--panel);
+}
+.template-state-links button:hover {
+  background: var(--hover);
+}
+.template-state-links a {
+  margin-left: auto;
+}
+.template-build {
+  border-top: 1px solid var(--line);
+  margin-top: 7px;
+  padding-top: 16px;
+}
+.template-build p {
+  margin: 7px 0;
+}
+.template-build pre {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+  font-size: 0.83rem;
+  line-height: 1.6;
+  overflow: auto;
+}
+@media (max-width: 620px) {
+  .template-library {
+    padding: 14px 12px 28px;
+  }
+  .template-state-links a {
+    margin-left: 0;
+  }
+  .release-package {
+    padding: 12px;
+  }
+  .template-section-title {
+    gap: 6px;
+  }
+}

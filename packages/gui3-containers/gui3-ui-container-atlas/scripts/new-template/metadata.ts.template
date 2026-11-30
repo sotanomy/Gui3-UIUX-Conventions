@@ -1,0 +1,31 @@
+import type { ContainerNode } from "../../catalog/types";
+import { states } from "./states";
+import { parts } from "./parts";
+
+export const node = {
+  id: "atlas-templates.__SLUG__",
+  app: "atlas-templates",
+  title: "__TITLE__",
+  group: "Custom templates",
+  pattern: "panel",
+  evidence: "curated",
+  description: "A disclosure row opens a compact readout of a signal source.",
+  purpose: "Reveal recording properties while preserving the surrounding workspace.",
+  states,
+  elements: parts,
+  sources: [{
+    title: "WAI-ARIA APG · Disclosure pattern",
+    url: "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+    note: "Supports the disclosure semantics and keyboard behavior. The recording example is an original design.",
+  }],
+  contract: {
+    placement: "Inside the panel selected for the current recording.",
+    sizing: "Let the button fill its parent and the details size to their contents.",
+    overflow: "Allow property text to wrap in narrow panels.",
+    keyboard: "Keep focus on the trigger when changing the expanded state.",
+    accessibility: "Expose a named button, expanded state and controlled region.",
+    implementation: "Use a stable selected fixture state during inspection and local state in Try controls.",
+  },
+  tokens: ["sideBar.background", "focusBorder"],
+  code: "src/templates/__SLUG__/Specimen.tsx",
+} satisfies ContainerNode;

@@ -1,0 +1,43 @@
+import { referenceCategory } from "./schema";
+
+export const spatialCanvases = referenceCategory("Procedural & Spatial Canvases", [
+  {
+    id: "graphite",
+    example: { containerId: "graphite.interaction", stateId: "node-catalog" },
+    name: "Graphite",
+    sourceRow: 8,
+    license: "Open-Source",
+    status: "Active",
+    pattern: "Draggable Panels + Live Node Graph",
+    officialUrl: "https://graphite.art/learn/interface/document-panel/",
+    observation: "Graphite lets an author move between a rendered document and the node graph that constructs its artwork.",
+    decision: "Keep a visible preview of the artwork while a designer changes an input to a selected node.",
+    acceptance: "Wire a fill color into a shape, then change the input twice. The preview tracks both values while the same node and connection stay selected.",
+  },
+  {
+    id: "tldraw",
+    name: "tldraw",
+    sourceRow: 9,
+    license: "Source-Available",
+    status: "Active",
+    pattern: "DOM Infinite Canvas + Floating Toolbars",
+    officialUrl: "https://tldraw.dev/sdk-features/camera",
+    observation: "The canvas camera can frame an entire page or just the currently selected shapes.",
+    decision: "Name each framing command by its scope and reserve a stable viewport location for zoom controls.",
+    acceptance: "With three distant shapes, frame a single selection, then frame the page. The scale readout updates both times and all three shapes return to view.",
+    example: { containerId: "tldraw.camera", stateId: "selection" },
+  },
+  {
+    id: "excalidraw",
+    example: { containerId: "excalidraw.interaction", stateId: "selection-menu" },
+    name: "Excalidraw",
+    sourceRow: 10,
+    license: "Open-Source",
+    status: "Active",
+    pattern: "Minimalist Whiteboard + Contextual Left Panel",
+    officialUrl: "https://github.com/excalidraw/excalidraw",
+    observation: "Excalidraw provides a drawing canvas with controls for the style of a selected shape.",
+    decision: "Show properties applicable to the current shape and expose the owner of a keyboard-initiated style change.",
+    acceptance: "Create a rectangle and text. Select the rectangle and change its stroke width. Re-select the text and verify its typography is unchanged.",
+  },
+]);

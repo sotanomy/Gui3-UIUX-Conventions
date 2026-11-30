@@ -1,0 +1,84 @@
+.gui3-root .g3-split {
+  display: grid;
+  grid-template-columns: minmax(0, min(var(--pane-size, var(--gui3-sidebar-width)), 100%)) var(--gui3-splitter-hit-size) minmax(0, 1fr);
+  min-inline-size: 0;
+  min-block-size: 0;
+  block-size: 100%;
+}
+.gui3-root .g3-split-primary,
+.gui3-root .g3-split-content { min-width: 0; min-height: 0; overflow: auto; }
+.gui3-root .g3-split[data-resizing] { cursor: col-resize; user-select: none; }
+.gui3-root .g3-sash {
+  position: relative;
+  box-sizing: border-box;
+  cursor: col-resize;
+  touch-action: none;
+  inline-size: var(--gui3-splitter-hit-size);
+}
+.gui3-root .g3-sash::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: var(--gui3-border-width);
+  background: var(--gui3-border);
+}
+.gui3-root .g3-sash:focus-visible,
+.gui3-root .g3-sash:hover,
+.gui3-root .g3-split[data-resizing] > .g3-sash {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: calc(0em - var(--gui3-focus-width));
+}
+.gui3-root .g3-sidebar-view {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  color: var(--gui3-sidebar-fg);
+  background: var(--gui3-sidebar-bg);
+}
+.gui3-root .g3-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-inline-size: 0;
+  min-block-size: var(--gui3-view-title-height);
+  padding-inline: var(--gui3-space-2);
+  gap: var(--gui3-space-2);
+}
+.gui3-root .g3-sidebar-header h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--gui3-font-ui);
+  font-size: var(--gui3-font-size);
+  margin: 0;
+}
+.gui3-root .g3-sidebar-body { min-height: 0; overflow: auto; }
+.gui3-root .g3-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  box-sizing: border-box;
+  gap: var(--gui3-space-1);
+  padding-inline: var(--gui3-space-1);
+  min-inline-size: 0;
+  block-size: var(--gui3-toolbar-height);
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+.gui3-root .g3-toolbar .g3-toolbar-action { flex: none; gap: var(--gui3-space-1); }
+.gui3-root .g3-action-badge {
+  display: inline-block;
+  padding-inline: var(--gui3-space-1);
+  border-radius: var(--gui3-radius-control);
+  background: var(--gui3-badge-bg);
+  color: var(--gui3-badge-fg);
+  font-variant-numeric: tabular-nums;
+}
+.gui3-root .g3-action-short,
+.gui3-root .g3-toolbar[data-mode="short"] .g3-action-full,
+.gui3-root .g3-toolbar[data-mode="icons"] .g3-action-full { display: none; }
+.gui3-root .g3-toolbar[data-mode="short"] .g3-action-short { display: inline; }

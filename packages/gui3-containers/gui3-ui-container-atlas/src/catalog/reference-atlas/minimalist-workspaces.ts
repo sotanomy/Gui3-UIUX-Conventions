@@ -1,0 +1,43 @@
+import { referenceCategory } from "./schema";
+
+export const minimalistWorkspaces = referenceCategory("GPU-Rendered & Minimalist Workspaces", [
+  {
+    id: "zed",
+    name: "Zed",
+    sourceRow: 17,
+    license: "Open-Source",
+    status: "Active",
+    pattern: "Minimalist GPU Split-Panes & Multi-buffers",
+    officialUrl: "https://zed.dev/features",
+    observation: "Editor panes divide the central workspace and retain their own active items.",
+    decision: "Give each pane a named tab strip and an independently resizable allocation.",
+    acceptance: "Open different files in two panes and resize the divider. Both tab labels remain attached to their files and the narrower editor clips within its pane.",
+    example: { containerId: "zed.pane-group", stateId: "split" },
+  },
+  {
+    id: "linear",
+    example: { containerId: "linear.interaction", stateId: "draft-prompt" },
+    name: "Linear",
+    sourceRow: 18,
+    license: "Commercial",
+    status: "Active",
+    pattern: "Minimalist List/Detail + Right Inspector",
+    officialUrl: "https://linear.app/changelog/2019-09-23-improved-peek",
+    observation: "Peek displays issue details in the context of the current issue list.",
+    decision: "Return keyboard focus to the invoking row when closing issue details opened from a list.",
+    acceptance: "Focus issue B in a scrolled list, open its peek, then press Escape. Focus returns to B and the surrounding rows retain their scroll position.",
+  },
+  {
+    id: "open-design",
+    name: "OpenDesign",
+    sourceRow: 19,
+    license: "Open-Source",
+    status: "Active",
+    pattern: "Local-First AI Design Canvas + MCP",
+    officialUrl: "https://github.com/nexu-io/open-design",
+    observation: "The upstream editor distinguishes a pinned element’s manual edit panel from page-level style controls.",
+    decision: "Name the pinned element in its inspector and keep element-level edits scoped to that target.",
+    acceptance: "Pin one of two headings, edit its text and save. Only that heading changes. Opening page styles exposes document-level controls.",
+    example: { containerId: "open-design.manual-inspector", stateId: "target" },
+  },
+]);

@@ -1,0 +1,61 @@
+/* Scoped N13 QA harness surface styles — consumes only N03 --gui3-* tokens under .gui3-root */
+.gui3-root .gui3-qa-harness {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gui3-space-4);
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+  font-family: var(--gui3-font-ui);
+  font-size: var(--gui3-font-size);
+  line-height: var(--gui3-line-height);
+  padding: var(--gui3-space-5);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  border-radius: var(--gui3-radius-widget);
+}
+
+.gui3-root .gui3-qa-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-2);
+  inline-size: var(--gui3-sidebar-width);
+  block-size: var(--gui3-toolbar-height);
+  padding: 0 var(--gui3-space-3);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-sidebar-fg);
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+}
+
+.gui3-root .gui3-qa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  block-size: var(--gui3-table-header-height);
+  padding: 0 var(--gui3-space-4);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-sidebar-fg);
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+}
+
+.gui3-root .gui3-qa-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gui3-space-2);
+}
+
+.gui3-root .gui3-qa-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  block-size: var(--gui3-status-bar-height);
+  padding: 0 var(--gui3-space-4);
+  background: var(--gui3-status-bg);
+  color: var(--gui3-status-fg);
+  font-size: var(--gui3-font-size-status);
+  border-block-start: var(--gui3-border-width) solid var(--gui3-border);
+}
+
+.gui3-root .gui3-qa-mono {
+  font-family: var(--gui3-font-mono);
+  font-variant-numeric: tabular-nums;
+}

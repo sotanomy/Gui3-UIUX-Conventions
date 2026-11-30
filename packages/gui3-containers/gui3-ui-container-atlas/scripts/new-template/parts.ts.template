@@ -1,0 +1,20 @@
+import type { ElementSpec } from "../../catalog/types";
+
+export const parts: ElementSpec[] = [
+  {
+    id: "source-toggle", name: "Source disclosure", role: "button",
+    description: "Opens and closes recording properties.", placement: "At the top of the panel.",
+    geometry: "One full-width row containing a chevron and a stable text label.",
+    interaction: "Activate to toggle the details.", keyboard: "Enter and Space activate the focused button.",
+    accessibility: "Expose the expanded state and associate the button with its controlled content.",
+    stateIds: ["collapsed", "expanded"],
+  },
+  {
+    id: "source-details", name: "Recording properties", role: "region",
+    description: "Pairs each recording property with its value.", placement: "Directly below Source.",
+    geometry: "Two label-value rows inside the expanded panel.",
+    interaction: "Read the values after expanding Source.", keyboard: "In Inspect parts mode, Tab focuses this target.",
+    accessibility: "Use a description list for the terms and values and give the region a name.",
+    stateIds: ["expanded"],
+  },
+];

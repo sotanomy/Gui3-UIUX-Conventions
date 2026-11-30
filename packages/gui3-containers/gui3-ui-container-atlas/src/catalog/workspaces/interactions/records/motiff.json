@@ -1,0 +1,83 @@
+{
+  "app": "Motiff (historical)",
+  "version": "Historical Motiff UI editor. Official refund notice specifies 22 August 2025 at 00:00 UTC−7 for retirement of this editor. The later Motiff AI product had a separate life cycle.",
+  "sequence": "Open a design document → open the editor menu → enter File → choose Save as Figma file… → import the exported .fig in Figma.",
+  "owner": "Design document editor, main menu → File submenu",
+  "entry": "An open design file.",
+  "exit": "Export command produces a .fig file for import.",
+  "anchor": "File submenu in the editor’s main menu. The separate team workspace bulk-export entry lived under its team overflow control.",
+  "focus": "Unverified.",
+  "escape": "Unverified.",
+  "outside": "Unverified.",
+  "data": "The output retains component instances, while main library component connections require relinking. Outline mask conversion can add a layer or render differently inside an instance.",
+  "links": [
+    "https://motiff.com/help/others/385547512936960",
+    "https://motiff.com/help/others/385912547434501",
+    "https://miaoduo.com/help/docs/articles/97840073520897",
+    "https://miaoduo.com/help/others/102543704738048"
+  ],
+  "gaps": "Official search-index copies were readable; direct retrieval of the export guide returned 404. No editor source, tests, running build, dialog behavior or exact version number verified.",
+  "evidence": "Indexed publisher Help Center, Export to Figma → Save as Figma file, and Announcement of Refund Details. Historical reconstruction only.",
+  "id": "motiff",
+  "row": 7,
+  "title": "Export a design to Figma",
+  "icon": "export",
+  "states": [
+    {
+      "id": "document-open",
+      "label": "Open design",
+      "trigger": "Open a design file",
+      "description": "Historical reconstruction of the single-document export route.",
+      "context": "Checkout · design document",
+      "items": [
+        "Menu",
+        "Checkout",
+        "Payment summary"
+      ],
+      "selected": "",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "file-submenu",
+      "label": "File submenu",
+      "trigger": "Open menu, then File",
+      "description": "The documented export command belongs to File.",
+      "context": "Checkout · File menu",
+      "items": [
+        "Menu",
+        "Checkout",
+        "Payment summary"
+      ],
+      "selected": "Menu",
+      "layerTitle": "File",
+      "layerItems": [
+        "Save as Figma file…"
+      ]
+    },
+    {
+      "id": "fig-exported",
+      "label": "Exported file",
+      "trigger": "Choose Save as Figma file…",
+      "description": "The exported file can be imported into Figma. The summary describes the outcome rather than an observed confirmation dialog.",
+      "context": "Export result · artifact summary",
+      "items": [
+        "Checkout.fig",
+        "Component instances retained",
+        "Library connections require relinking"
+      ],
+      "selected": "Checkout.fig",
+      "layerTitle": "",
+      "layerItems": []
+    }
+  ],
+  "audit": {
+    "hover": "The regional design-editor guide shows a pink spacing handle when hovering a selected auto-layout container. Drag changes the gap.",
+    "menu": "The team overflow offered bulk export for users with edit permission or higher. The file editor exposed a separate main menu.",
+    "submenu": "In an open document, File → Save as Figma file… exported a single design.",
+    "popover": "Unknown for the historical editor.",
+    "modal": "Unknown. The ellipsis on the export command alone does not establish a dialog.",
+    "inspector": "The regional Design sidebar assigns separate width and height sizing policies and supports paired or four independent padding edges.",
+    "keyboard": "In the regional guide Shift+A adds auto layout. Tab cycles the active canvas padding input. Focus and shortcuts for the international export menu are unknown."
+  }
+}

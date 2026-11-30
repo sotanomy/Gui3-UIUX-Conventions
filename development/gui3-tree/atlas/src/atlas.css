@@ -1,0 +1,90 @@
+.gui3-root.n8-atlas, .gui3-root.n8-atlas * { box-sizing:border-box }
+.gui3-root.n8-atlas { min-block-size:100vh; color:var(--gui3-editor-fg); background:var(--gui3-editor-bg); font:var(--gui3-font-size)/1.45 var(--gui3-font-ui); }
+.gui3-root.n8-atlas :where(h1,h2,h3,p,dl,dd,ol) { margin:0 }
+.gui3-root.n8-atlas :where(code,.n8-eyebrow,.n8-map-title span,.n8-scale,.n8-properties dd) { font-family:var(--gui3-font-mono) }
+.gui3-root.n8-atlas :where(button,input,select):focus-visible { outline:var(--gui3-focus-width) solid var(--gui3-focus-ring); outline-offset:calc(-1 * var(--gui3-focus-width)) }
+.gui3-root .n8-mast { border-block-end:var(--gui3-border-width) solid var(--gui3-border); background:var(--gui3-sidebar-bg); }
+.gui3-root .n8-mast-inner,.gui3-root .n8-page { max-inline-size:94rem; margin-inline:auto; padding-inline:clamp(.8rem,3.4vw,3.6rem) }
+.gui3-root .n8-mast-inner { min-block-size:2.8rem; display:flex; align-items:center; gap:var(--gui3-space-5) }
+.gui3-root .n8-brand { display:inline-flex; align-items:center; gap:var(--gui3-space-4); font-weight:750; letter-spacing:.015em }
+.gui3-root .n8-brand svg,.gui3-root .n8-eyebrow,.gui3-root .n8-map-title span,.gui3-root .n8-guidance>svg {color:var(--gui3-link-fg)}
+.gui3-root .n8-mast-label { padding-inline-start:var(--gui3-space-5); border-inline-start:var(--gui3-border-width) solid var(--gui3-border) }
+.gui3-root .n8-mast code { margin-inline-start:auto; font-size:var(--gui3-font-size-small) }
+.gui3-root .n8-mast code span,.gui3-root .n8-heading>p,.gui3-root .n8-guidance p,.gui3-root .n8-node-count,.gui3-root .n8-editor-header code,.gui3-root .n8-foot,.gui3-root .n8-result,.gui3-root .n8-scale,.gui3-root .n8-properties dt,.gui3-root .n8-history code { color:var(--gui3-muted-fg) }
+.gui3-root .n8-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:var(--gui3-space-6); margin-block:clamp(1.15rem,2.6vw,2.5rem) 1.05rem }
+.gui3-root .n8-heading h1 { line-height:1.17;font-size:clamp(1.7rem,3vw,2.6rem); letter-spacing:-.05em;font-weight:640 }
+.gui3-root .n8-eyebrow {font-size:var(--gui3-font-size-small);margin-block-end:.22rem;font-weight:600}
+.gui3-root .n8-heading>p { max-inline-size:35ch; text-align:end; font-size:var(--gui3-font-size); margin-block-end:.12rem }
+.gui3-root .n8-settings { display:flex; align-items:end; flex-wrap:wrap; gap:var(--gui3-space-4) var(--gui3-space-5); padding-block:var(--gui3-space-5); border-block:var(--gui3-border-width) solid var(--gui3-border) }
+.gui3-root .n8-picker { display:grid; min-width:0; gap:var(--gui3-space-1); flex:1 1 7rem }
+.gui3-root .n8-picker:first-child { flex-grow:1.5 }
+.gui3-root .n8-picker:last-child { flex:0 1 6rem }
+.gui3-root .n8-picker span { color:var(--gui3-muted-fg);font-size:var(--gui3-font-size-small) }
+.gui3-root .n8-picker select { width:100%; min-width:0 }
+.gui3-root .n8-guidance,.gui3-root .n8-result { display:flex;align-items:baseline;gap:var(--gui3-space-4); padding-block:var(--gui3-space-5) }
+.gui3-root .n8-guidance>svg,.gui3-root .n8-result>svg { align-self:center;flex:none }
+.gui3-root .n8-guidance>div { display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--gui3-space-1) var(--gui3-space-5) }
+.gui3-root .n8-workspace { border:var(--gui3-border-width) solid var(--gui3-border); border-radius:var(--gui3-radius-widget); overflow:clip; background:var(--gui3-editor-bg) }
+.gui3-root .n8-workspace>.g3-toolbar { border-block-end:var(--gui3-border-width) solid var(--gui3-border); background:var(--gui3-sidebar-bg); padding-inline:var(--gui3-space-4) }
+.gui3-root .n8-workspace>.g3-toolbar .g3-toolbar-action { border-color:transparent; background:transparent; box-shadow:none }
+.gui3-root .n8-workspace>.g3-toolbar .g3-toolbar-action:hover { background:var(--gui3-hover-bg) }
+.gui3-root .n8-work-panes { block-size:clamp(24rem,54vh,42rem) }
+.gui3-root .n8-work-panes .g3-split-primary,.gui3-root .n8-work-panes .g3-sidebar-body { overflow:hidden }
+.gui3-root .n8-work-panes .g3-sidebar-header { padding:var(--gui3-space-4) var(--gui3-space-5); min-height:2.35rem }
+.gui3-root .n8-work-panes .g3-sidebar-header h2,.gui3-root .n8-editor-header { font-weight:620 }
+.gui3-root .n8-work-panes[data-hidden] .g3-split { grid-template-columns:1fr }
+.gui3-root .n8-work-panes[data-hidden] :is(.g3-split-primary,.g3-sash) { display:none }
+.gui3-root .n8-tree-panel { display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;min-height:0 }
+.gui3-root .n8-filter { position:relative;margin:0 var(--gui3-space-5) var(--gui3-space-4) }
+.gui3-root .n8-filter>svg { position:absolute;inset-inline-start:var(--gui3-space-4);top:50%; transform:translateY(-50%); color:var(--gui3-muted-fg); pointer-events:none }
+.gui3-root .n8-filter input { width:100%;padding-inline-start:1.8rem }
+.gui3-root .n8-tree-area { height:100%;min-height:0;min-width:0;overflow:hidden }
+.gui3-root .n8-tree-area>[role=tree] { height:100% }
+.gui3-root .n8-node-count,.gui3-root .n8-editor-header code,.gui3-root .n8-scale,.gui3-root .n8-history code,.gui3-root .n8-foot { font-size:var(--gui3-font-size-small) }
+.gui3-root .n8-inspector { min-height:100%;background:var(--gui3-editor-bg) }
+.gui3-root .n8-editor-header { display:flex;gap:var(--gui3-space-4);align-items:center;padding:var(--gui3-space-4) var(--gui3-space-6);min-height:2.35rem;border-block-end:var(--gui3-border-width) solid var(--gui3-border) }
+.gui3-root .n8-editor-header>svg { color:var(--gui3-link-fg) }
+.gui3-root .n8-editor-header code { font-weight:400;margin-inline-start:auto }
+.gui3-root .n8-editor-content { padding:clamp(.8rem,1.7vw,1.45rem); max-width:56rem }
+.gui3-root .n8-node-head,.gui3-root .n8-map-title,.gui3-root .n8-scale,.gui3-root .n8-foot,.gui3-root .n8-history li { display:flex;align-items:center;justify-content:space-between;gap:var(--gui3-space-4) }
+.gui3-root .n8-node-head h2 { font:600 clamp(1.2rem,2.8vw,2rem)/1.15 var(--gui3-font-mono);letter-spacing:-.035em;overflow-wrap:anywhere }
+.gui3-root .n8-node-head>button { flex:none }
+.gui3-root .n8-path { display:flex;align-items:center;flex-wrap:wrap;gap:var(--gui3-space-1);margin-block:var(--gui3-space-3) var(--gui3-space-5) }
+.gui3-root .n8-path>span { display:inline-flex;align-items:center;gap:var(--gui3-space-1);min-width:0 }
+.gui3-root .n8-path>span>svg { color:var(--gui3-muted-fg) }
+.gui3-root .n8-path button { font-size:var(--gui3-font-size-small);color:var(--gui3-link-fg); background:transparent; border:0; box-shadow:none; padding-inline:var(--gui3-space-2) }
+.gui3-root .n8-map { padding:var(--gui3-space-5);border:var(--gui3-border-width) solid var(--gui3-border);background:var(--gui3-sidebar-bg) }
+.gui3-root .n8-map-title span { font-size:var(--gui3-font-size-small) }
+.gui3-root .n8-strip {display:grid;grid-template-columns:repeat(100,minmax(0,1fr));gap:var(--gui3-border-width);height:1.4rem;margin-block:var(--gui3-space-4) var(--gui3-space-2)}
+.gui3-root .n8-strip i {background:var(--gui3-border)}
+.gui3-root .n8-strip i:nth-child(5n+1){background:var(--gui3-muted-fg)}
+.gui3-root .n8-strip i[data-active] {background:var(--gui3-link-fg);outline:var(--gui3-focus-width) solid var(--gui3-link-fg)}
+.gui3-root .n8-editor-content h3 {font-size:var(--gui3-font-size);margin-block:var(--gui3-space-6) var(--gui3-space-3);font-weight:650}
+.gui3-root .n8-properties {display:grid;grid-template-columns:minmax(7rem,13rem) 1fr;border-block-start:var(--gui3-border-width) solid var(--gui3-border)}
+.gui3-root .n8-properties :is(dt,dd) {min-width:0;overflow-wrap:anywhere;padding-block:var(--gui3-space-2);border-block-end:var(--gui3-border-width) solid var(--gui3-border)}
+.gui3-root .n8-history ol {padding:0;list-style:none}
+.gui3-root .n8-history li {padding-block:var(--gui3-space-2)}
+.gui3-root .n8-context-bar {display:flex;align-items:center;flex-wrap:wrap;gap:var(--gui3-space-4);padding:var(--gui3-space-4) var(--gui3-space-5);border-block-start:var(--gui3-border-width) solid var(--gui3-border);background:var(--gui3-sidebar-bg)}
+.gui3-root .n8-result {padding-block-end:var(--gui3-space-5)}
+.gui3-root .n8-result strong {color:var(--gui3-editor-fg);margin-inline-end:var(--gui3-space-3)}
+.gui3-root .n8-foot {border-block-start:var(--gui3-border-width) solid var(--gui3-border);padding-block:var(--gui3-space-4) var(--gui3-space-6);flex-wrap:wrap}
+@media(max-width:44rem){
+ .gui3-root .n8-heading {display:block}
+ .gui3-root .n8-heading>p {text-align:start;max-width:none;margin-block-start:var(--gui3-space-3)}
+ .gui3-root .n8-work-panes {block-size:auto}
+ .gui3-root .n8-work-panes .g3-split {display:grid;grid-template-columns:1fr;grid-template-rows:22rem minmax(0,1fr)}
+ .gui3-root .n8-work-panes .g3-split-primary {inline-size:min(100%,var(--n8-width));border-inline-end:var(--gui3-border-width) solid var(--gui3-border)}
+ .gui3-root .n8-work-panes .g3-sash {display:none}
+ .gui3-root .n8-work-panes[data-hidden] .g3-split {grid-template-rows:1fr}
+ .gui3-root .n8-editor-header {border-block-start:var(--gui3-border-width) solid var(--gui3-border)}
+ .gui3-root .n8-settings {column-gap:var(--gui3-space-4)}
+ .gui3-root .n8-mast-inner {gap:var(--gui3-space-4)}
+}
+@media(max-width:25rem){
+ .gui3-root .n8-mast code span {display:none}
+ .gui3-root .n8-path>span button {max-width:13rem;text-overflow:ellipsis;overflow:hidden}
+}
+.gui3-root .n8-tree-area {position:relative}
+.gui3-root .n8-filter {display:flex;gap:var(--gui3-space-2)}
+.gui3-root .n8-filter input {min-inline-size:0}
+.gui3-root .n8-filter .n8-clear {flex:none}

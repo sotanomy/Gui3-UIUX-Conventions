@@ -1,0 +1,99 @@
+--- a/src/decisions/package-matrix.json
++++ b/src/decisions/package-matrix.json
+@@ -368,9 +368,9 @@
+       "id": "N08",
+       "name": "@gui3/tree",
+       "title": "Tree",
+-      "status": "planned",
+-      "version": null,
+-      "summary": "Represent a hierarchical collection with expansion, stable selection and roving focus.",
++      "status": "candidate",
++      "version": "0.1.0-alpha.1",
++      "summary": "Use the Dev Tree candidate for virtualized hierarchies with independent keyboard focus, expansion and stable selection.",
+       "dependencies": {
+         "runtime": [
+           "N05",
+@@ -388,13 +388,30 @@
+       "deliveryIndependent": false,
+       "sourceUrl": "https://docs.google.com/document/d/1VsO-Qi_RcsTjOqT8jtGMdYWPI3yXtrTf2CAI3Tm26cI/edit?usp=drivesdk",
+       "manifestUrl": "https://drive.google.com/file/d/11dPE1OLNPdOFDUiatRtRg8y2-r6dNWCm/view?usp=drivesdk",
+-      "artifactUrl": null,
+-      "npm": null,
++      "artifactUrl": "https://drive.google.com/drive/folders/16AcIa-JTOt40ASnexvDF8TW3mzVOhhS1",
++      "npm": {
++        "name": "@gui3/tree",
++        "version": "0.1.0-alpha.1",
++        "dependencies": {},
++        "peerDependencies": {
++          "@gui3/ux-core": "0.1.0",
++          "@gui3/primitives": "0.1.0-alpha.2",
++          "@gui3/containers": "0.1.0-alpha.3",
++          "react": "^18.2.0 || ^19.0.0",
++          "react-dom": "^18.2.0 || ^19.0.0"
++        },
++        "optionalPeers": []
++      },
+       "acceptance": {
+         "task": "Focus a descendant in a 50,000-node tree, collapse its ancestor, then expand and navigate back.",
+         "expected": "The focus moves to a visible row and the selection is resolved by stable ID across virtualization and collapse.",
+-        "evidence": "The 50,000-node N08 acceptance run requires the integrated tree. The Atlas has no implementation of that tree.",
++        "evidence": "The standalone Dev Atlas exercises the packed Tree with a 50,000-node register snapshot. Try collapse and restore, then inspect the expanded scale scenario. The developer kit records browser observations and the outstanding M5 checks.",
+         "scenarioId": null
++      },
++      "devReview": {
++        "file": "?atlas=n08#collapse",
++        "label": "Open N08 Tree Atlas",
++        "scale": "?atlas=n08#scale"
+       }
+     },
+     {
+--- a/src/decisions/PackageDirectory.tsx
++++ b/src/decisions/PackageDirectory.tsx
+@@ -52,6 +52,11 @@
+       </nav>
+       <p><a href={review.historicalUrl}>{review.historicalLabel}</a></p>
+     </section>}
++    {node.devReview && <section className="decision-subsection"><h3>Dev tree scenarios</h3>
++      <nav className="decision-source-links" aria-label="Tree review">
++        <a href={node.devReview.file}>{node.devReview.label}</a>
++        <a href={node.devReview.scale}>Review the 50,000-node tree</a>
++      </nav></section>}
+     {node.id === "N13" && <section className="decision-subsection"><h3>QA review</h3>
+       <nav className="decision-source-links" aria-label="QA evidence"><a href="?atlas=n13">Open the archived N13 QA Atlas</a>
+         <a href="https://drive.google.com/file/d/1QXnqreSYmMBASBRZ1uEazjJ9hppX8t7o/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Current compatibility review and source corrections</a>
+--- a/src/decisions/DecisionTree.tsx
++++ b/src/decisions/DecisionTree.tsx
+@@ -38,6 +38,11 @@
+         <a href="?atlas=n07-review#preview">Try the corrected keyboard-scroll preview</a>
+         <a href="https://drive.google.com/file/d/1QXnqreSYmMBASBRZ1uEazjJ9hppX8t7o/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Review patches and verification</a>
+       </nav>}
++    {owner?.devReview && <nav className="decision-source-links" aria-label="Tree review">
++      <a href={owner.devReview.file}>{owner.devReview.label}</a>
++      <a href={owner.devReview.scale}>Review the 50,000-node tree</a>
++      <a href={owner.artifactUrl} target="_blank" rel="noopener noreferrer">N08 Dev candidate downloads</a>
++    </nav>}
+     {owner?.id === "N13" && <nav className="decision-source-links" aria-label="QA review">
+       <a href="?atlas=n13">Open the archived N13 QA Atlas</a>
+       <a href="https://drive.google.com/file/d/1QXnqreSYmMBASBRZ1uEazjJ9hppX8t7o/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Current compatibility review and source corrections</a>
+--- a/main.tsx
++++ b/main.tsx
+@@ -5,7 +5,7 @@
+ import {AtlasApp} from "./src/shell/AtlasApp.js";
+ 
+ const selection = new URLSearchParams(location.search).get("atlas");
+-const isEmbedded = selection === "n07" || selection === "n07-review" || selection === "n13";
++const isEmbedded = selection === "n07" || selection === "n07-review" || selection === "n13" || selection === "n08";
+ if (isEmbedded) {
+   const encoded = document.getElementById("embedded-" + selection)!.textContent!;
+   const content = new TextDecoder().decode(Uint8Array.from(atob(encoded), byte => byte.charCodeAt(0)));
+--- a/build.mjs
++++ b/build.mjs
+@@ -55,7 +55,7 @@
+   licenses.push({package:pkg,file,text:await readFile(join(dir,file),"utf8")});
+ }
+ const embedded = [];
+-for (const name of ["n07", "n07-review", "n13"]) {
++for (const name of ["n07", "n07-review", "n13", "n08"]) {
+   const bytes = await readFile(join(root, "embedded", name + ".html"));
+   embedded.push('<script type="application/octet-stream" id="embedded-' + name + '">' + bytes.toString("base64") + '</script>');
+ }

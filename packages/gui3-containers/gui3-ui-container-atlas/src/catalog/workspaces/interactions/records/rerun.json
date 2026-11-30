@@ -1,0 +1,96 @@
+{
+  "app": "Rerun",
+  "version": "Rerun Viewer in rerun-io/rerun at 0aabbd5 (2026-11-24).",
+  "sequence": "Hover a view in the Blueprint tree → the eye control appears → click to hide the view → click the eye again to restore it.",
+  "owner": "Blueprint tree view row and viewport blueprint",
+  "entry": "View exists in a visible parent container. Hidden parents disable the child visibility control.",
+  "exit": "A click applies immediately. The subdued tree row remains available for reversal.",
+  "anchor": "Inline row-end eye control with a hover tooltip. No modal or transient menu is needed.",
+  "focus": "Pointer hover and selection are distinct. Keyboard focus target for the eye is unverified.",
+  "escape": "No pending edit is documented. Effect of Escape on the surrounding selection is unverified.",
+  "outside": "Outside click is not part of the documented visibility operation.",
+  "data": "set_content_visibility disables auto-layout and writes the new visibility on change. Recording data is retained. Removing the row uses a separate control.",
+  "gaps": "Inspected tree snapshot coverage establishes rendering of the panel. Eye-click automation, focus traversal and save/reload were not verified.",
+  "evidence": "Blueprint Panel → Blueprint tree → Interaction and Navigating the Viewer → Show, hide, or remove elements. View row calls visibility_button_ui then set_content_visibility. ViewportBlueprint selects the view, disables auto-layout and calls set_visible. Blueprint-only snapshots are scoped separately.",
+  "links": [
+    "https://rerun.io/docs/reference/viewer/blueprints#interaction",
+    "https://rerun.io/docs/getting-started/configure-the-viewer/navigating-the-viewer#show-hide-or-remove-elements",
+    "https://rerun.io/docs/concepts/visualization/blueprints#what-blueprints-control",
+    "https://github.com/rerun-io/rerun/blob/0aabbd5c0f15cf560fdf26a554db4ffa82885b0a/crates/panels/re_blueprint_tree/src/blueprint_tree.rs#L408-L439",
+    "https://github.com/rerun-io/rerun/blob/0aabbd5c0f15cf560fdf26a554db4ffa82885b0a/crates/panels/re_blueprint_tree/src/blueprint_tree.rs#L500-L506",
+    "https://github.com/rerun-io/rerun/blob/0aabbd5c0f15cf560fdf26a554db4ffa82885b0a/crates/panels/re_blueprint_tree/src/blueprint_tree.rs#L1283-L1289",
+    "https://github.com/rerun-io/rerun/blob/0aabbd5c0f15cf560fdf26a554db4ffa82885b0a/crates/viewer_support/re_viewport_blueprint/src/viewport_blueprint.rs#L725-L735",
+    "https://github.com/rerun-io/rerun/blob/0aabbd5c0f15cf560fdf26a554db4ffa82885b0a/crates/panels/re_blueprint_tree/tests/integration/blueprint_tree_tests.rs#L14-L29",
+    "https://rerun.io/docs/getting-started/configure-the-viewer#hover-and-selection",
+    "https://rerun.io/docs/reference/viewer/selection#data--blueprint-sections",
+    "https://rerun.io/docs/reference/viewer/overview#command-palette",
+    "https://github.com/rerun-io/rerun/blob/0aabbd5c0f15cf560fdf26a554db4ffa82885b0a/crates/viewer_support/re_context_menu/src/actions/add_entities_to_new_view.rs#L42-L81",
+    "https://github.com/rerun-io/rerun/blob/0aabbd5c0f15cf560fdf26a554db4ffa82885b0a/crates/viewer_support/re_viewport_blueprint/src/ui/add_view_or_container_modal.rs#L16-L36",
+    "https://github.com/rerun-io/rerun/blob/0aabbd5c0f15cf560fdf26a554db4ffa82885b0a/crates/viewer_support/re_viewport_blueprint/src/ui/add_view_or_container_modal.rs#L89-L118"
+  ],
+  "id": "rerun",
+  "row": 16,
+  "title": "Toggle blueprint view visibility",
+  "icon": "eye",
+  "states": [
+    {
+      "id": "view-visible",
+      "label": "Visible view",
+      "trigger": "Expand the Blueprint tree",
+      "description": "Both sample views are present in the viewport.",
+      "context": "Blueprint · Viewport",
+      "items": [
+        "3D scene",
+        "Time series"
+      ],
+      "selected": "",
+      "layerTitle": "Viewport",
+      "layerItems": [
+        "3D scene",
+        "Time series"
+      ]
+    },
+    {
+      "id": "eye-control",
+      "label": "Row controls",
+      "trigger": "Hover the 3D scene row",
+      "description": "The inline eye toggles visibility. The separate minus control removes the item.",
+      "context": "Blueprint · Viewport",
+      "items": [
+        "3D scene",
+        "Time series"
+      ],
+      "selected": "3D scene",
+      "layerTitle": "Row actions",
+      "layerItems": [
+        "Toggle visibility",
+        "Remove"
+      ]
+    },
+    {
+      "id": "view-hidden",
+      "label": "Hidden view",
+      "trigger": "Click Toggle visibility",
+      "description": "3D scene is hidden in the viewport and remains in the tree. Its eye control can restore it.",
+      "context": "Blueprint · Viewport",
+      "items": [
+        "3D scene · hidden",
+        "Time series"
+      ],
+      "selected": "3D scene · hidden",
+      "layerTitle": "Viewport",
+      "layerItems": [
+        "Time series"
+      ]
+    }
+  ],
+  "audit": {
+    "hover": "Tree-row hover reveals the visibility eye and remove control. A hidden parent disables its child’s eye.",
+    "menu": "Right-click a Blueprint item for contextual actions. Multi-selection supports batch operations.",
+    "submenu": "Add to new view lists recommended view classes and conditionally nests Other views. Choosing a class creates the view for the selected entities and closes the menu.",
+    "popover": "Hovering an entity in the Viewer reveals content details. The precise popup anchor and interactive focus are unverified.",
+    "modal": "Add view or container retains the target container. Clicking a valid type adds a view or container there, marks a user change and closes the modal.",
+    "inspector": "Selecting an entity updates the Selection panel. Raw data reflects the current time, and Blueprint settings are scoped to the view.",
+    "keyboard": "Ctrl/Cmd+K opens the command palette; type to filter, Enter executes and Escape cancels. The eye control’s keyboard focus remains unverified."
+  }
+}

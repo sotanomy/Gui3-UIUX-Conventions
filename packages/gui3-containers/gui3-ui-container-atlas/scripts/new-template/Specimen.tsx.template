@@ -1,0 +1,37 @@
+import { useId, useState } from "react";
+import { Icon } from "../../components/Icon";
+import type { TemplateProps } from "../types";
+import "./styles.css";
+
+export function Specimen({ state, live, part }: TemplateProps) {
+  const headingId = useId();
+  const panelId = useId();
+  const [expanded, setExpanded] = useState(state === "expanded");
+
+  return (
+    <div className="g3-starter-__SLUG__">
+      <div className="source-card">
+        <button
+          {...(live ? { onClick: () => setExpanded(value => !value) } : part("source-toggle"))}
+          type="button"
+          id={headingId}
+          aria-controls={panelId}
+          aria-expanded={expanded}
+        >
+          <Icon name={expanded ? "chevron-down" : "chevron-right"} />Source
+        </button>
+        <section
+          {...(expanded ? part("source-details") : {})}
+          hidden={!expanded}
+          id={panelId}
+          aria-labelledby={headingId}
+        >
+          <dl>
+            <dt>Sample rate</dt><dd>48 kHz</dd>
+            <dt>Channels</dt><dd>2</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  );
+}

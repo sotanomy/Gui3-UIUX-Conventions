@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "node": "N06",
+  "package": "@gui3/primitives",
+  "version": "0.1.0-alpha.2",
+  "group": "ux-ui",
+  "entries": [
+    {
+      "name": "Button",
+      "entry": "./Button",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "command",
+      "semanticRole": "button",
+      "valueOwner": "controller",
+      "keyboardModel": "native-button",
+      "changeBoundary": "activate"
+    },
+    {
+      "name": "IconButton",
+      "entry": "./IconButton",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "command",
+      "semanticRole": "button",
+      "valueOwner": "controller",
+      "keyboardModel": "native-button",
+      "changeBoundary": "activate"
+    },
+    {
+      "name": "CloseButton",
+      "entry": "./CloseButton",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "dismiss",
+      "semanticRole": "button",
+      "valueOwner": "controller",
+      "keyboardModel": "native-button",
+      "changeBoundary": "activate"
+    },
+    {
+      "name": "ToggleButton",
+      "entry": "./ToggleButton",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "toggle",
+      "semanticRole": "button[aria-pressed]",
+      "valueOwner": "controller",
+      "keyboardModel": "native-button",
+      "changeBoundary": "activate"
+    },
+    {
+      "name": "ButtonGroup",
+      "entry": "./ButtonGroup",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "group-actions",
+      "semanticRole": "group",
+      "valueOwner": "children",
+      "keyboardModel": "native-tab-order",
+      "changeBoundary": "none"
+    },
+    {
+      "name": "Input",
+      "entry": "./Input",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "edit",
+      "semanticRole": "native-input",
+      "valueOwner": "controller-or-native",
+      "keyboardModel": "native-field",
+      "changeBoundary": "input"
+    },
+    {
+      "name": "Select",
+      "entry": "./Select",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "choose",
+      "semanticRole": "native-select",
+      "valueOwner": "controller-or-native",
+      "keyboardModel": "native-select",
+      "changeBoundary": "native-change"
+    },
+    {
+      "name": "Badge",
+      "entry": "./Badge",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "annotate",
+      "semanticRole": "text",
+      "valueOwner": "controller",
+      "keyboardModel": "none",
+      "changeBoundary": "none"
+    },
+    {
+      "name": "Kbd",
+      "entry": "./Kbd",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "describe-key",
+      "semanticRole": "kbd",
+      "valueOwner": "controller",
+      "keyboardModel": "none",
+      "changeBoundary": "none"
+    },
+    {
+      "name": "Skeleton",
+      "entry": "./Skeleton",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "placeholder",
+      "semanticRole": "presentation",
+      "valueOwner": "controller",
+      "keyboardModel": "none",
+      "changeBoundary": "none"
+    },
+    {
+      "name": "CopyButton",
+      "entry": "./CopyButton",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "copy",
+      "semanticRole": "button",
+      "valueOwner": "controller",
+      "keyboardModel": "native-button",
+      "changeBoundary": "clipboard-settles"
+    },
+    {
+      "name": "SegmentedButton",
+      "entry": "./SegmentedButton",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "choose",
+      "semanticRole": "group",
+      "valueOwner": "controller",
+      "keyboardModel": "roving-explicit-activation",
+      "changeBoundary": "activate-item"
+    },
+    {
+      "name": "DropdownButton",
+      "entry": "./DropdownButton",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "choose-action",
+      "semanticRole": "menu-button",
+      "valueOwner": "controller",
+      "keyboardModel": "menu",
+      "changeBoundary": "activate-item"
+    },
+    {
+      "name": "SplitButton",
+      "entry": "./SplitButton",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "invoke-or-choose-action",
+      "semanticRole": "button-and-menu-button",
+      "valueOwner": "controller",
+      "keyboardModel": "dual-zone-menu",
+      "changeBoundary": "activate-zone-or-item"
+    },
+    {
+      "name": "Combobox",
+      "entry": "./Combobox",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "find-and-choose",
+      "semanticRole": "combobox",
+      "valueOwner": "controller-or-primitive",
+      "keyboardModel": "editable-listbox",
+      "changeBoundary": "accept-option"
+    },
+    {
+      "name": "Tooltip",
+      "entry": "./Tooltip",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "describe-action",
+      "semanticRole": "tooltip",
+      "valueOwner": "primitive",
+      "keyboardModel": "focus-or-hover",
+      "changeBoundary": "trigger-only"
+    },
+    {
+      "name": "HoverCard",
+      "entry": "./HoverCard",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "inspect",
+      "semanticRole": "nonmodal-dialog",
+      "valueOwner": "primitive-or-controller",
+      "keyboardModel": "activate-or-hover",
+      "changeBoundary": "disclose"
+    },
+    {
+      "name": "Popover",
+      "entry": "./Popover",
+      "kind": "component",
+      "gate": "M3",
+      "intent": "disclose",
+      "semanticRole": "nonmodal-dialog",
+      "valueOwner": "primitive-or-controller",
+      "keyboardModel": "activate-and-dismiss",
+      "changeBoundary": "disclose"
+    }
+  ],
+  "upstream": {
+    "standards": "@gui3/standards@0.4.1",
+    "styles": "@gui3/tokens@0.4.0",
+    "mechanics": "@gui3/ux-core@0.1.0",
+    "development": "@gui3/lint@0.1.0",
+    "icons": "N02 via N05 Icon and createIconAdapter"
+  },
+  "host": {
+    "scope": ".gui3-root",
+    "theme": "data-gui3-theme",
+    "density": "data-gui3-density",
+    "profiles": [
+      "light",
+      "dark",
+      "hc-light",
+      "hc-dark"
+    ],
+    "densities": {
+      "compact": {
+        "controlHeightPx": 28,
+        "actionTargetPx": 24
+      },
+      "comfortable": {
+        "controlHeightPx": 32,
+        "actionTargetPx": 32
+      },
+      "touch": {
+        "controlHeightPx": 44,
+        "actionTargetPx": 44
+      }
+    },
+    "tokens": "@gui3/tokens/tokens.css",
+    "styles": "@gui3/primitives/styles.css",
+    "layers": {
+      "popover": "--gui3-z-popover",
+      "tooltip": "--gui3-z-tooltip"
+    },
+    "owns": [
+      "available space",
+      "theme and density",
+      "committed domain values",
+      "command routing"
+    ]
+  }
+}

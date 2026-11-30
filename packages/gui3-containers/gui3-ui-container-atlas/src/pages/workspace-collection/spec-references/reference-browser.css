@@ -1,0 +1,241 @@
+.ref-browser {
+  container: spec-references / inline-size;
+  min-width: 0;
+  color: var(--text);
+}
+.ref-browser-title,
+.ref-tools,
+.ref-metadata,
+.ref-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ref-browser-title {
+  gap: 2px 12px;
+  margin: 0 0 12px;
+}
+.ref-browser-title h2 {
+  margin-inline-end: auto;
+}
+.ref-guide {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  font-size: 0.8rem;
+}
+.ref-guide .codicon {
+  font-size: 0.72rem;
+}
+.ref-browser-title > span,
+.ref-metadata {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.ref-tools {
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.ref-tools label,
+.ref-small-select,
+.ref-target label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.ref-tools label {
+  flex: 1 1 100px;
+}
+.ref-tools .ref-search {
+  flex: 1.4 1 145px;
+}
+.ref-browser select,
+.ref-browser input {
+  min-width: 0;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 5px;
+  font-size: 0.85rem;
+}
+.ref-search > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.ref-search .codicon {
+  position: absolute;
+  left: 7px;
+  pointer-events: none;
+}
+.ref-browser .ref-search input {
+  padding-inline-start: 27px;
+}
+.ref-clear {
+  color: var(--accent);
+  padding: 6px 3px;
+  min-height: 30px;
+  font-size: 0.8rem;
+}
+.ref-panels {
+  display: grid;
+  grid-template-columns: minmax(142px, 26%) minmax(0, 1fr);
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.ref-options {
+  min-width: 0;
+  max-height: 31rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--vscode-sideBar-background);
+  border-right: 1px solid var(--line);
+}
+.ref-options > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+.ref-options > button > .codicon {
+  flex: none;
+  font-size: 0.84rem;
+}
+.ref-options > button:hover {
+  background: var(--vscode-list-hoverBackground);
+}
+.ref-options > button[aria-selected="true"] {
+  background: var(--vscode-list-activeSelectionBackground);
+  color: var(--vscode-list-activeSelectionForeground);
+}
+.ref-small-select {
+  display: none;
+}
+.ref-decision {
+  min-width: 0;
+  padding: 14px clamp(11px, 2cqi, 22px) 17px;
+  overflow-wrap: anywhere;
+}
+.ref-category {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 1px;
+}
+.ref-decision header > h3 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  font-weight: 650;
+  margin: 0;
+}
+.ref-metadata {
+  gap: 4px 12px;
+  margin-top: 6px;
+}
+.ref-metadata .codicon {
+  font-size: 11px;
+}
+.ref-contract {
+  margin: 13px 0;
+  padding: 0;
+}
+.ref-contract > div {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.ref-contract dt,
+.ref-example h4,
+.ref-target legend {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.ref-contract dd,
+.ref-example > p,
+.ref-coverage-note {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 3px 0 0;
+}
+.ref-example,
+.ref-coverage-note {
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+}
+.ref-actions {
+  gap: 7px;
+  margin-top: 8px;
+}
+.ref-actions button,
+.ref-target button {
+  font-size: 0.82rem;
+}
+.ref-other-target {
+  margin-top: 14px;
+}
+.ref-other-target > summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  color: var(--accent);
+}
+.ref-target {
+  min-width: 0;
+  padding: 0;
+  margin: 14px 0 0;
+  border: 0;
+}
+.ref-target-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+.ref-coverage-note {
+  color: var(--muted);
+}
+.ref-empty {
+  padding: 18px 12px;
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.ws-page .ws-mode {
+  flex-wrap: wrap;
+}
+@container spec-references (max-width:560px) {
+  .ref-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ref-options {
+    display: none;
+  }
+  .ref-small-select {
+    display: grid;
+    padding: 9px 11px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+}
+@container spec-references (max-width:440px) {
+  .ref-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ref-tools .ref-search {
+    grid-column: 1 / -1;
+  }
+  .ref-clear {
+    justify-self: start;
+  }
+  .ref-target-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

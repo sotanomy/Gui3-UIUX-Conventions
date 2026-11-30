@@ -1,0 +1,236 @@
+.gui3-root.n11-atlas {
+  min-height: 100vh;
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+  font-family: var(--gui3-font-ui);
+  font-size: var(--gui3-font-size);
+  line-height: var(--gui3-line-height);
+  box-sizing: border-box;
+}
+
+.gui3-root .n11-mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-3);
+  min-height: var(--gui3-title-bar-height);
+  padding: var(--gui3-space-2) var(--gui3-space-4);
+  background: var(--gui3-title-bg);
+  color: var(--gui3-title-fg);
+  border-bottom: var(--gui3-border-width) solid var(--gui3-border);
+  flex-wrap: wrap;
+}
+
+.gui3-root .n11-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gui3-space-2);
+  font-weight: 600;
+}
+
+.gui3-root .n11-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gui3-space-1);
+}
+
+.gui3-root .n11-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gui3-space-3);
+  padding: var(--gui3-space-2) var(--gui3-space-4);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-sidebar-fg);
+  border-bottom: var(--gui3-border-width) solid var(--gui3-border);
+}
+
+.gui3-root .n11-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gui3-space-2);
+  font-size: var(--gui3-font-size-small);
+}
+
+.gui3-root .n11-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21em;
+  gap: var(--gui3-space-4);
+  padding: var(--gui3-space-4);
+  align-items: start;
+}
+
+@media (max-width: 64em) {
+  .gui3-root .n11-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.gui3-root .n11-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gui3-space-4);
+  min-width: 0;
+}
+
+.gui3-root .n11-question-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.5em, 1fr));
+  gap: var(--gui3-space-2);
+}
+
+.gui3-root .n11-question-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gui3-space-1);
+  padding: var(--gui3-space-3);
+  background: var(--gui3-sidebar-bg);
+  border: var(--gui3-border-width) solid var(--gui3-input-border);
+  border-radius: var(--gui3-radius-widget);
+}
+
+.gui3-root .n11-question-card[data-selected='true'] {
+  border-color: var(--gui3-focus-ring);
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+}
+
+.gui3-root .n11-question-card[data-selected='true'] .n11-question-meta {
+  color: var(--gui3-selection-fg);
+}
+
+.gui3-root .n11-question-meta {
+  font-size: var(--gui3-font-size-small);
+  color: var(--gui3-muted-fg);
+  margin: 0;
+}
+
+.gui3-root .n11-code-panel {
+  border: var(--gui3-border-width) solid var(--gui3-input-border);
+  border-radius: var(--gui3-radius-widget);
+  background: var(--gui3-sidebar-bg);
+  overflow: hidden;
+}
+
+.gui3-root .n11-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-2);
+  padding: var(--gui3-space-2) var(--gui3-space-3);
+  border-bottom: var(--gui3-border-width) solid var(--gui3-border);
+  font-weight: 600;
+}
+
+.gui3-root .n11-code-pre {
+  margin: 0;
+  padding: var(--gui3-space-3);
+  overflow-x: auto;
+  font-family: var(--gui3-font-mono);
+  font-size: var(--gui3-font-size-small);
+  line-height: 1.45;
+  color: var(--gui3-editor-fg);
+  background: var(--gui3-editor-bg);
+}
+
+.gui3-root .n11-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gui3-space-3);
+  padding: var(--gui3-space-3);
+  background: var(--gui3-sidebar-bg);
+  border: var(--gui3-border-width) solid var(--gui3-input-border);
+  border-radius: var(--gui3-radius-widget);
+}
+
+.gui3-root .n11-inspector h2 {
+  margin: 0;
+  font-size: var(--gui3-font-size);
+}
+
+.gui3-root .n11-kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--gui3-space-1) var(--gui3-space-3);
+  margin: 0;
+  font-size: var(--gui3-font-size-small);
+}
+
+.gui3-root .n11-kv dt {
+  color: var(--gui3-muted-fg);
+}
+
+.gui3-root .n11-kv dd {
+  margin: 0;
+  font-family: var(--gui3-font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  word-break: break-all;
+}
+
+.gui3-root .n11-log {
+  margin: 0;
+  padding-inline-start: var(--gui3-space-4);
+  font-family: var(--gui3-font-mono);
+  font-size: var(--gui3-font-size-status);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gui3-space-1);
+}
+
+.gui3-root .n11-host-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: var(--gui3-border-width) solid var(--gui3-input-border);
+  font-size: var(--gui3-font-size-small);
+  background: var(--gui3-editor-bg);
+}
+
+.gui3-root .n11-host-table th,
+.gui3-root .n11-host-table td {
+  height: var(--gui3-table-row-height);
+  padding: 0 var(--gui3-space-2);
+  border-bottom: var(--gui3-border-width) solid var(--gui3-border);
+  text-align: start;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+.gui3-root .n11-host-table th {
+  height: var(--gui3-table-header-height);
+  background: var(--gui3-sidebar-bg);
+  font-weight: 600;
+}
+
+.gui3-root .n11-host-table tr[data-selected='true'] td {
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+}
+
+.gui3-root .n11-mono-num {
+  font-family: var(--gui3-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.gui3-root .n11-kbd-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14em, 1fr));
+  gap: var(--gui3-space-2);
+  padding: var(--gui3-space-3);
+  background: var(--gui3-sidebar-bg);
+  border: var(--gui3-border-width) solid var(--gui3-input-border);
+  border-radius: var(--gui3-radius-widget);
+  font-size: var(--gui3-font-size-small);
+}
+
+.gui3-root .n11-states-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18em, 1fr));
+  gap: var(--gui3-space-3);
+}
+
+.gui3-root .n11-pane-frame {
+  max-width: 100%;
+  box-sizing: border-box;
+}

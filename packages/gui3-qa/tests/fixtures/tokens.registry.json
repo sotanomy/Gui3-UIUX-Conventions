@@ -1,0 +1,2580 @@
+{
+  "version": "0.4.0",
+  "package": "@gui3/tokens",
+  "sources": {
+    "gui3-theme-profiles-0.4.0": "GUI3 semantic mapping of GitHub Light Default, One Dark Pro and GUI3 high contrast. See registry.themeProfiles and profileSources on each color.",
+    "codeoss-1.140.0": "https://github.com/microsoft/vscode/tree/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench",
+    "gui3-icon-atlas-6.5.0": "https://drive.google.com/file/d/1pUss4WigBN1ZmEEG8g2r_OPljdsKVLKi/view",
+    "gui3-icon-atlas-6.3.0": "https://drive.google.com/drive/folders/1Kh3jlPMMvnYheikKIXTC-R_jWoj3x53v",
+    "gui3-compact-react-table-2.6.0": "https://docs.google.com/document/d/1PN2JlOsr0F4xyDGY7mmkHZqWnD1HzqHdr7IVgz7ec7A/edit",
+    "gui3-workbench-0.1.0": "GUI3 project decision, documented by the N01 standards."
+  },
+  "specification": "GUI3-SPEC-N03",
+  "upstream": {
+    "iconAtlas": {
+      "source": "gui3-icon-atlas-6.5.0",
+      "version": "6.5.0",
+      "archiveUrl": "https://drive.google.com/file/d/1pUss4WigBN1ZmEEG8g2r_OPljdsKVLKi/view",
+      "archiveSha256": "4668a2ca8455b77898d51ac201d4bbf973a66d28446fedbd57ee354d162b8d63",
+      "dtcgFile": "tokens/gui3-icon-tokens.dtcg.json",
+      "fileSha256": {
+        "tokens/gui3-icon-tokens.dtcg.json": "8be329ef8243b9780f9d88df1a38b63c7457a81985204bf7ea87b5ceeb73b4f7",
+        "src/templates/slot-density-inspector/parts.ts": "9a6d58fd5b12a97469f85c81069944d5d97ae1244150d8fe64ac1cd127e00a20",
+        "src/templates/codeoss-compact-40px-toolbar/parts.ts": "c6c69d6292a24c29a41a46eaa2eb4106e042c832bb3ae4b999e83df4f038be89",
+        "src/templates/codeoss-compact-40px-toolbar/states.ts": "0a06d14f1e88a38a4aeba25d87d5fef8a048d06520fed8a51e5ff4bca65069d2",
+        "src/styles/foundations.css": "862447b53b4a40d215629d6a553431c4215583e54a1d3722df1d508aacf5769f",
+        "src/styles/themes/codeoss-colors.css": "d4726dff339044201f442470d9123760a80349faa2b32400db04b5f8a993a6ae",
+        "public/fonts/custom-icons.css": "7665a6c1b11eaa2dfe1b85aaa049d736fd075efc601ef893e45dacc6410dfbca"
+      }
+    }
+  },
+  "contrastPolicy": {
+    "minimum": 4.5,
+    "modes": [
+      "light",
+      "dark",
+      "hcDark",
+      "hcLight"
+    ],
+    "scope": "Opaque standalone text colors on their declared GUI3 surfaces.",
+    "reference": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  },
+  "themeProfiles": {
+    "light": {
+      "label": "GitHub Light Default",
+      "scheme": "light",
+      "source": "https://github.com/primer/github-vscode-theme/blob/ad3f17519f2f7d7060afffac2b557c69c4534610/src/theme.js",
+      "revision": "ad3f17519f2f7d7060afffac2b557c69c4534610",
+      "extension": "GitHub.github-vscode-theme",
+      "version": "6.3.5",
+      "sourceFile": "themes/light-default.json",
+      "sourceSha256": "cc0cf47f4089eab798a72c600c08eff05246abb0c233d37dabd02afb255fccfb",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/primer/github-vscode-theme/blob/ad3f17519f2f7d7060afffac2b557c69c4534610/LICENSE",
+      "attribution": "Copyright (c) 2020 Primer",
+      "packageUrl": "https://github.gallery.vsassets.io/_apis/public/gallery/publisher/github/extension/github-vscode-theme/6.3.5/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "licenseFile": "licenses/GitHub-Light-Default-LICENSE.txt"
+    },
+    "dark": {
+      "label": "One Dark Pro",
+      "scheme": "dark",
+      "source": "https://github.com/Binaryify/OneDark-Pro/blob/19db06b98d3a4e553ac87f421a7125718a6ce7bb/themes/OneDark-Pro.json",
+      "revision": "19db06b98d3a4e553ac87f421a7125718a6ce7bb",
+      "extension": "zhuangtongfa.material-theme",
+      "version": "3.20.7",
+      "sourceFile": "themes/OneDark-Pro.json",
+      "sourceSha256": "b62f0b6e57ab494d32e5acfadb157418e0602f270214159ad6df8612f158778e",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/Binaryify/OneDark-Pro/blob/19db06b98d3a4e553ac87f421a7125718a6ce7bb/LICENSE",
+      "attribution": "Copyright (c) 2013-2022 Binaryify",
+      "packageUrl": "https://zhuangtongfa.gallery.vsassets.io/_apis/public/gallery/publisher/zhuangtongfa/extension/Material-theme/3.20.7/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage",
+      "licenseFile": "licenses/One-Dark-Pro-LICENSE.txt"
+    },
+    "hc-dark": {
+      "label": "High Contrast Dark",
+      "scheme": "dark",
+      "source": "GUI3 standalone high-contrast profile",
+      "revision": "0.4.0",
+      "licenseUrl": null
+    },
+    "hc-light": {
+      "label": "High Contrast Light",
+      "scheme": "light",
+      "source": "GUI3 standalone high-contrast profile",
+      "revision": "0.4.0",
+      "licenseUrl": null
+    }
+  },
+  "textPairs": [
+    {
+      "foreground": "editor-fg",
+      "background": "editor-bg",
+      "usage": "Editor text and values"
+    },
+    {
+      "foreground": "sidebar-fg",
+      "background": "sidebar-bg",
+      "usage": "Explorer and inspector labels"
+    },
+    {
+      "foreground": "sidebar-fg",
+      "background": "editor-bg",
+      "usage": "Inspector descriptions on the editor surface"
+    },
+    {
+      "foreground": "activity-fg",
+      "background": "activity-bg",
+      "usage": "Selected Activity Bar labels and glyphs"
+    },
+    {
+      "foreground": "status-fg",
+      "background": "status-bg",
+      "usage": "Workspace status text"
+    },
+    {
+      "foreground": "tab-active-fg",
+      "background": "tab-active-bg",
+      "usage": "Active editor tab title"
+    },
+    {
+      "foreground": "tab-inactive-fg",
+      "background": "tab-inactive-bg",
+      "usage": "Inactive editor tab title"
+    },
+    {
+      "foreground": "title-fg",
+      "background": "title-bg",
+      "usage": "Window title"
+    },
+    {
+      "foreground": "muted-fg",
+      "background": "editor-bg",
+      "usage": "Supporting text and breadcrumbs"
+    },
+    {
+      "foreground": "muted-fg",
+      "background": "sidebar-bg",
+      "usage": "Sidebar captions and column headers"
+    },
+    {
+      "foreground": "muted-fg",
+      "background": "widget-bg",
+      "usage": "Secondary overlay descriptions"
+    },
+    {
+      "foreground": "muted-fg",
+      "background": "hover-bg",
+      "usage": "Secondary text in a hovered row"
+    },
+    {
+      "foreground": "muted-fg",
+      "background": "selection-inactive-bg",
+      "usage": "Secondary text in an inactive selection"
+    },
+    {
+      "foreground": "hover-fg",
+      "background": "hover-bg",
+      "usage": "Text on a hovered row"
+    },
+    {
+      "foreground": "selection-fg",
+      "background": "selection-bg",
+      "usage": "Active selected row text"
+    },
+    {
+      "foreground": "selection-inactive-fg",
+      "background": "selection-inactive-bg",
+      "usage": "Inactive selected row text"
+    },
+    {
+      "foreground": "input-fg",
+      "background": "input-bg",
+      "usage": "Input value"
+    },
+    {
+      "foreground": "button-fg",
+      "background": "button-bg",
+      "usage": "Primary command label"
+    },
+    {
+      "foreground": "button-fg",
+      "background": "button-hover-bg",
+      "usage": "Hovered primary command label"
+    },
+    {
+      "foreground": "link-fg",
+      "background": "editor-bg",
+      "usage": "Editor link"
+    },
+    {
+      "foreground": "link-fg",
+      "background": "sidebar-bg",
+      "usage": "Inspector link"
+    },
+    {
+      "foreground": "link-fg",
+      "background": "widget-bg",
+      "usage": "Overlay link"
+    },
+    {
+      "foreground": "link-fg",
+      "background": "hover-bg",
+      "usage": "Link in a hovered row"
+    },
+    {
+      "foreground": "widget-fg",
+      "background": "widget-bg",
+      "usage": "Overlay text"
+    },
+    {
+      "foreground": "error-fg",
+      "background": "editor-bg",
+      "usage": "Error diagnostic on the editor surface"
+    },
+    {
+      "foreground": "error-fg",
+      "background": "sidebar-bg",
+      "usage": "Error diagnostic on the sidebar surface"
+    },
+    {
+      "foreground": "error-fg",
+      "background": "widget-bg",
+      "usage": "Error diagnostic on the overlay surface"
+    },
+    {
+      "foreground": "error-fg",
+      "background": "hover-bg",
+      "usage": "Error diagnostic on the hovered row"
+    },
+    {
+      "foreground": "error-fg",
+      "background": "selection-inactive-bg",
+      "usage": "Error diagnostic on the inactive selected row"
+    },
+    {
+      "foreground": "warning-fg",
+      "background": "editor-bg",
+      "usage": "Warning diagnostic on the editor surface"
+    },
+    {
+      "foreground": "warning-fg",
+      "background": "sidebar-bg",
+      "usage": "Warning diagnostic on the sidebar surface"
+    },
+    {
+      "foreground": "warning-fg",
+      "background": "widget-bg",
+      "usage": "Warning diagnostic on the overlay surface"
+    },
+    {
+      "foreground": "warning-fg",
+      "background": "hover-bg",
+      "usage": "Warning diagnostic on the hovered row"
+    },
+    {
+      "foreground": "warning-fg",
+      "background": "selection-inactive-bg",
+      "usage": "Warning diagnostic on the inactive selected row"
+    },
+    {
+      "foreground": "info-fg",
+      "background": "editor-bg",
+      "usage": "Info diagnostic on the editor surface"
+    },
+    {
+      "foreground": "info-fg",
+      "background": "sidebar-bg",
+      "usage": "Info diagnostic on the sidebar surface"
+    },
+    {
+      "foreground": "info-fg",
+      "background": "widget-bg",
+      "usage": "Info diagnostic on the overlay surface"
+    },
+    {
+      "foreground": "info-fg",
+      "background": "hover-bg",
+      "usage": "Info diagnostic on the hovered row"
+    },
+    {
+      "foreground": "info-fg",
+      "background": "selection-inactive-bg",
+      "usage": "Info diagnostic on the inactive selected row"
+    },
+    {
+      "foreground": "badge-fg",
+      "background": "badge-bg",
+      "usage": "Count or state badge text"
+    },
+    {
+      "foreground": "success-fg",
+      "background": "editor-bg",
+      "usage": "Passed check in the evidence register"
+    },
+    {
+      "foreground": "success-fg",
+      "background": "sidebar-bg",
+      "usage": "Passed verification in the inspector"
+    },
+    {
+      "foreground": "success-fg",
+      "background": "widget-bg",
+      "usage": "Verified result in a details surface"
+    },
+    {
+      "foreground": "syntax-keyword-fg",
+      "background": "editor-bg",
+      "usage": "Keyword in a code sample"
+    },
+    {
+      "foreground": "syntax-string-fg",
+      "background": "editor-bg",
+      "usage": "String in a code sample"
+    },
+    {
+      "foreground": "syntax-comment-fg",
+      "background": "editor-bg",
+      "usage": "Comment in a code sample"
+    }
+  ],
+  "indicatorPairs": [
+    {
+      "foreground": "activity-inactive-fg",
+      "background": "activity-bg",
+      "usage": "Available inactive rail glyph",
+      "minimum": 3
+    },
+    {
+      "foreground": "activity-active-border",
+      "background": "activity-bg",
+      "usage": "Active Activity Bar marker",
+      "minimum": 3
+    },
+    {
+      "foreground": "status-focus-ring",
+      "background": "status-bg",
+      "usage": "Focused status-bar action",
+      "minimum": 3
+    },
+    {
+      "foreground": "selection-fg",
+      "background": "selection-bg",
+      "usage": "Inside focus marker on an active selection",
+      "minimum": 3
+    },
+    {
+      "foreground": "focus-ring",
+      "background": "editor-bg",
+      "usage": "Keyboard outline on editor controls",
+      "minimum": 3
+    },
+    {
+      "foreground": "focus-ring",
+      "background": "sidebar-bg",
+      "usage": "Keyboard outline in primary or secondary sidebar",
+      "minimum": 3
+    },
+    {
+      "foreground": "focus-ring",
+      "background": "widget-bg",
+      "usage": "Keyboard outline in a dialog or popup",
+      "minimum": 3
+    },
+    {
+      "foreground": "focus-ring",
+      "background": "input-bg",
+      "usage": "Text-field focus outline",
+      "minimum": 3
+    },
+    {
+      "foreground": "focus-ring",
+      "background": "hover-bg",
+      "usage": "Keyboard outline on a hovered command",
+      "minimum": 3
+    },
+    {
+      "foreground": "input-border",
+      "background": "editor-bg",
+      "usage": "Input boundary on the editor",
+      "minimum": 3
+    },
+    {
+      "foreground": "input-border",
+      "background": "sidebar-bg",
+      "usage": "Input boundary in the sidebar",
+      "minimum": 3
+    },
+    {
+      "foreground": "input-border",
+      "background": "input-bg",
+      "usage": "Input boundary against the field fill",
+      "minimum": 3
+    },
+    {
+      "foreground": "button-fg",
+      "background": "button-bg",
+      "usage": "Inside focus marker on primary button",
+      "minimum": 3
+    },
+    {
+      "foreground": "button-fg",
+      "background": "button-hover-bg",
+      "usage": "Inside focus marker on hovered primary button",
+      "minimum": 3
+    },
+    {
+      "foreground": "error-fg",
+      "background": "status-bg",
+      "usage": "Error status glyph",
+      "minimum": 3
+    },
+    {
+      "foreground": "warning-fg",
+      "background": "status-bg",
+      "usage": "Warning status glyph",
+      "minimum": 3
+    },
+    {
+      "foreground": "info-fg",
+      "background": "status-bg",
+      "usage": "Info status glyph",
+      "minimum": 3
+    },
+    {
+      "foreground": "success-fg",
+      "background": "status-bg",
+      "usage": "Success status glyph",
+      "minimum": 3
+    }
+  ],
+  "modeProvenance": {
+    "hcDark": "GUI3 high-contrast dark fallback",
+    "hcLight": "GUI3 high-contrast light fallback",
+    "dark": "One Dark Pro standard fallback, with role-level source and accessibility adjustments.",
+    "comfortable": "GUI3 productivity density",
+    "touch": "GUI3 coarse-pointer density",
+    "chromeCompact": "Code-OSS 1.140.0 compact activity bar",
+    "tabsCompact": "Code-OSS 1.140.0 compact editor tabs",
+    "reducedMotion": "GUI3 reduced-motion override"
+  },
+  "tokens": [
+    {
+      "name": "activity-bar-width",
+      "css": "--gui3-activity-bar-width",
+      "group": "shell",
+      "type": "dimension",
+      "description": "Width of the vertical rail.",
+      "source": "codeoss-1.140.0",
+      "fallback": "48px",
+      "host": [],
+      "modes": {
+        "chromeCompact": "36px"
+      }
+    },
+    {
+      "name": "activity-item-size",
+      "css": "--gui3-activity-item-size",
+      "group": "shell",
+      "type": "dimension",
+      "description": "Vertical item height. Its hit area spans the entire rail width.",
+      "source": "codeoss-1.140.0",
+      "fallback": "48px",
+      "host": [],
+      "modes": {
+        "chromeCompact": "28px"
+      }
+    },
+    {
+      "name": "activity-icon-size",
+      "css": "--gui3-activity-icon-size",
+      "group": "shell",
+      "type": "dimension",
+      "description": "Rendered activity glyph, centered in the rail cell.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "24px",
+      "host": [],
+      "modes": {
+        "chromeCompact": "16px"
+      },
+      "atlasFixture": {
+        "file": "src/templates/slot-density-inspector/parts.ts",
+        "id": "slot-activity",
+        "field": "grid",
+        "excerpt": "24px on 48px rail"
+      },
+      "previousAtlasPath": "gui3.icon.size.activityRail"
+    },
+    {
+      "name": "tab-height",
+      "css": "--gui3-tab-height",
+      "group": "shell",
+      "type": "dimension",
+      "description": "Editor tab-strip height, controlled by the independent compact-tabs setting.",
+      "source": "codeoss-1.140.0",
+      "fallback": "35px",
+      "host": [],
+      "modes": {
+        "tabsCompact": "22px"
+      }
+    },
+    {
+      "name": "activity-indicator-width",
+      "css": "--gui3-activity-indicator-width",
+      "group": "shell",
+      "type": "dimension",
+      "description": "Selected activity item leading-edge marker, independent of its keyboard focus outline.",
+      "source": "codeoss-1.140.0",
+      "fallback": "2px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "sidebar-width",
+      "css": "--gui3-sidebar-width",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Initial width for a standalone workbench. Preserve the user resize.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "320px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "sidebar-min-width",
+      "css": "--gui3-sidebar-min-width",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Native minimum inline size when visible. A narrow feature may require a larger content area.",
+      "source": "codeoss-1.140.0",
+      "fallback": "170px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "view-title-height",
+      "css": "--gui3-view-title-height",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Title of a view container in the sidebar.",
+      "source": "codeoss-1.140.0",
+      "fallback": "35px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "pane-header-height",
+      "css": "--gui3-pane-header-height",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Header of a collapsible pane.",
+      "source": "codeoss-1.140.0",
+      "fallback": "22px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "status-bar-height",
+      "css": "--gui3-status-bar-height",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Height of the native status bar.",
+      "source": "codeoss-1.140.0",
+      "fallback": "22px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "title-bar-height",
+      "css": "--gui3-title-bar-height",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Custom title bar with the Command Center. Other platforms and configurations may use different heights.",
+      "source": "codeoss-1.140.0",
+      "fallback": "35px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "data-line-height",
+      "css": "--gui3-data-line-height",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Read-only telemetry line with no embedded buttons.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "24px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "indent-size",
+      "css": "--gui3-indent-size",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Horizontal increment for each nested tree level.",
+      "source": "codeoss-1.140.0",
+      "fallback": "8px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "border-width",
+      "css": "--gui3-border-width",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Divider and control stroke.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "1px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "focus-width",
+      "css": "--gui3-focus-width",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Width of a visible keyboard-focus outline.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "2px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "radius-control",
+      "css": "--gui3-radius-control",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Corner radius for a field or toolbar button.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "3px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "radius-widget",
+      "css": "--gui3-radius-widget",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Corner radius for an overlay surface.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "5px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "popover-header-shift",
+      "css": "--gui3-popover-header-shift",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Amount the toolbar may grow when its popover opens.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "0px",
+      "host": [],
+      "modes": {},
+      "atlasFixture": {
+        "file": "src/templates/codeoss-compact-40px-toolbar/states.ts",
+        "id": "filter-popover-open",
+        "field": "acceptance",
+        "excerpt": "(0px shift)"
+      },
+      "previousAtlasPath": "gui3.icon.toolbar.headerShiftOnPopover"
+    },
+    {
+      "name": "inspector-width",
+      "css": "--gui3-inspector-width",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Initial auxiliary pane width when shown.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "280px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "splitter-hit-size",
+      "css": "--gui3-splitter-hit-size",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Hit strip surrounding a visible one-pixel divider.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "6px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-1",
+      "css": "--gui3-space-1",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "2px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-2",
+      "css": "--gui3-space-2",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "4px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-3",
+      "css": "--gui3-space-3",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "6px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-4",
+      "css": "--gui3-space-4",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "8px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-5",
+      "css": "--gui3-space-5",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "12px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-6",
+      "css": "--gui3-space-6",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "16px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-8",
+      "css": "--gui3-space-8",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "24px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "icon-size",
+      "css": "--gui3-icon-size",
+      "group": "icon",
+      "type": "dimension",
+      "description": "Canonical inline/action glyph.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "16px",
+      "host": [],
+      "modes": {},
+      "atlasPath": "gui3.icon.grid.standard",
+      "previousAtlasPath": "gui3.icon.size.canonical"
+    },
+    {
+      "name": "icon-compact-size",
+      "css": "--gui3-icon-compact-size",
+      "group": "icon",
+      "type": "dimension",
+      "description": "Compact adornment or secondary marker.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "12px",
+      "host": [],
+      "modes": {},
+      "atlasPath": "gui3.icon.grid.compact",
+      "previousAtlasPath": "gui3.icon.size.compact"
+    },
+    {
+      "name": "icon-status-size",
+      "css": "--gui3-icon-status-size",
+      "group": "icon",
+      "type": "dimension",
+      "description": "Glyph in a status item.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "14px",
+      "host": [],
+      "modes": {},
+      "atlasFixture": {
+        "file": "src/templates/slot-density-inspector/parts.ts",
+        "id": "slot-status",
+        "field": "grid",
+        "excerpt": "14px dense"
+      },
+      "previousAtlasPath": "gui3.icon.size.statusbar"
+    },
+    {
+      "name": "font-size",
+      "css": "--gui3-font-size",
+      "group": "type",
+      "type": "dimension",
+      "description": "Workbench UI text.",
+      "source": "codeoss-1.140.0",
+      "fallback": "13px",
+      "host": [
+        "--vscode-font-size"
+      ],
+      "modes": {}
+    },
+    {
+      "name": "font-size-small",
+      "css": "--gui3-font-size-small",
+      "group": "type",
+      "type": "dimension",
+      "description": "Supporting information such as units.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "12px",
+      "host": [
+        "--vscode-fontSize-label1"
+      ],
+      "modes": {}
+    },
+    {
+      "name": "font-size-status",
+      "css": "--gui3-font-size-status",
+      "group": "type",
+      "type": "dimension",
+      "description": "Status bar text.",
+      "source": "codeoss-1.140.0",
+      "fallback": "12px",
+      "host": [
+        "--vscode-fontSize-label1"
+      ],
+      "modes": {}
+    },
+    {
+      "name": "line-height",
+      "css": "--gui3-line-height",
+      "group": "type",
+      "type": "dimension",
+      "description": "Default line box for compact content.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "18px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "font-ui",
+      "css": "--gui3-font-ui",
+      "group": "type",
+      "type": "fontFamily",
+      "description": "Host UI typeface with the atlas offline system stack.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "Inter, \"Segoe UI\", Arial, sans-serif",
+      "host": [
+        "--vscode-font-family"
+      ],
+      "modes": {}
+    },
+    {
+      "name": "font-mono",
+      "css": "--gui3-font-mono",
+      "group": "type",
+      "type": "fontFamily",
+      "description": "Monospace stack for identifiers, register values and numeric comparison.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "SFMono-Regular, Consolas, \"Liberation Mono\", monospace",
+      "host": [
+        "--vscode-editor-font-family"
+      ],
+      "modes": {}
+    },
+    {
+      "name": "font-icon",
+      "css": "--gui3-font-icon",
+      "group": "type",
+      "type": "fontFamily",
+      "description": "N02 icon face for a font-backed glyph specimen or workbench command. Load the approved local icon font before painting the glyph.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "AtlasCustomIcons, codicon",
+      "host": [],
+      "modes": {},
+      "atlasPath": "gui3.icon.fontFamily"
+    },
+    {
+      "name": "row-height",
+      "css": "--gui3-row-height",
+      "group": "density",
+      "type": "dimension",
+      "description": "Custom tree item. Native Explorer rows remain host-managed.",
+      "source": "codeoss-1.140.0",
+      "fallback": "22px",
+      "host": [],
+      "modes": {
+        "comfortable": "32px",
+        "touch": "44px"
+      }
+    },
+    {
+      "name": "table-row-height",
+      "css": "--gui3-table-row-height",
+      "group": "density",
+      "type": "dimension",
+      "description": "Minimum single-line body row in an interactive data table.",
+      "source": "gui3-compact-react-table-2.6.0",
+      "fallback": "32px",
+      "host": [],
+      "modes": {
+        "comfortable": "36px",
+        "touch": "44px"
+      }
+    },
+    {
+      "name": "control-height",
+      "css": "--gui3-control-height",
+      "group": "density",
+      "type": "dimension",
+      "description": "Standalone field, picker or toolbar button.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "28px",
+      "host": [],
+      "modes": {
+        "comfortable": "32px",
+        "touch": "44px"
+      },
+      "atlasFixture": {
+        "file": "src/templates/codeoss-compact-40px-toolbar/parts.ts",
+        "id": "compact-search",
+        "field": "grid",
+        "excerpt": "16x16 in 28px input"
+      },
+      "previousAtlasPath": "gui3.icon.toolbar.controlHeight"
+    },
+    {
+      "name": "action-target-size",
+      "css": "--gui3-action-target-size",
+      "group": "density",
+      "type": "dimension",
+      "description": "Square minimum command hit area outside compressed native trees.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "24px",
+      "host": [],
+      "modes": {
+        "comfortable": "32px",
+        "touch": "44px"
+      }
+    },
+    {
+      "name": "toolbar-height",
+      "css": "--gui3-toolbar-height",
+      "group": "density",
+      "type": "dimension",
+      "description": "Minimum feature toolbar height when closed or showing a popover.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "40px",
+      "host": [],
+      "modes": {
+        "comfortable": "44px",
+        "touch": "52px"
+      },
+      "atlasPath": "gui3.icon.grid.toolbarRow",
+      "previousAtlasPath": "gui3.icon.toolbar.restingHeight"
+    },
+    {
+      "name": "table-header-height",
+      "css": "--gui3-table-header-height",
+      "group": "density",
+      "type": "dimension",
+      "description": "Column-header band. Taller content can grow.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "28px",
+      "host": [],
+      "modes": {
+        "comfortable": "36px",
+        "touch": "44px"
+      }
+    },
+    {
+      "name": "motion-fast",
+      "css": "--gui3-motion-fast",
+      "group": "motion",
+      "type": "duration",
+      "description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "80ms",
+      "host": [],
+      "modes": {
+        "reducedMotion": "0ms"
+      }
+    },
+    {
+      "name": "motion-enter",
+      "css": "--gui3-motion-enter",
+      "group": "motion",
+      "type": "duration",
+      "description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "120ms",
+      "host": [],
+      "modes": {
+        "reducedMotion": "0ms"
+      }
+    },
+    {
+      "name": "motion-exit",
+      "css": "--gui3-motion-exit",
+      "group": "motion",
+      "type": "duration",
+      "description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "80ms",
+      "host": [],
+      "modes": {
+        "reducedMotion": "0ms"
+      }
+    },
+    {
+      "name": "z-content",
+      "css": "--gui3-z-content",
+      "group": "layer",
+      "type": "number",
+      "description": "Relative stack index inside one GUI3 stacking context.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "0",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "z-sticky",
+      "css": "--gui3-z-sticky",
+      "group": "layer",
+      "type": "number",
+      "description": "Relative stack index inside one GUI3 stacking context.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "1",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "z-popover",
+      "css": "--gui3-z-popover",
+      "group": "layer",
+      "type": "number",
+      "description": "Relative stack index inside one GUI3 stacking context.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "10",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "z-dialog",
+      "css": "--gui3-z-dialog",
+      "group": "layer",
+      "type": "number",
+      "description": "Relative stack index inside one GUI3 stacking context.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "20",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "z-tooltip",
+      "css": "--gui3-z-tooltip",
+      "group": "layer",
+      "type": "number",
+      "description": "Relative stack index inside one GUI3 stacking context.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "30",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "elevation-popover",
+      "css": "--gui3-elevation-popover",
+      "group": "layer",
+      "type": "shadow",
+      "description": "Overlay shadow uses the host widget shadow color. Draw an explicit border in high contrast.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "0px 2px 8px 0px var(--gui3-shadow-color)",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "elevation-dialog",
+      "css": "--gui3-elevation-dialog",
+      "group": "layer",
+      "type": "shadow",
+      "description": "Overlay shadow uses the host widget shadow color. Draw an explicit border in high contrast.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "0px 8px 24px 0px var(--gui3-shadow-color)",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "editor-bg",
+      "css": "--gui3-editor-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Editor bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-editor-background"
+      ],
+      "modes": {
+        "dark": "#282c34",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.editor.background",
+          "upstreamValue": "#ffffff",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.editor.background",
+          "upstreamValue": "#282c34",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "editor-fg",
+      "css": "--gui3-editor-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Editor fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#1f2328",
+      "host": [
+        "--vscode-editor-foreground"
+      ],
+      "modes": {
+        "dark": "#abb2bf",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.editor.foreground",
+          "upstreamValue": "#1f2328",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.editor.foreground",
+          "upstreamValue": "#abb2bf",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "sidebar-bg",
+      "css": "--gui3-sidebar-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Sidebar bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#f6f8fa",
+      "host": [
+        "--vscode-sideBar-background"
+      ],
+      "modes": {
+        "dark": "#21252b",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.sideBar.background",
+          "upstreamValue": "#f6f8fa",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.sideBar.background",
+          "upstreamValue": "#21252b",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "sidebar-fg",
+      "css": "--gui3-sidebar-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Sidebar fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#1f2328",
+      "host": [
+        "--vscode-sideBar-foreground",
+        "--vscode-foreground"
+      ],
+      "modes": {
+        "dark": "#abb2bf",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.sideBar.foreground",
+          "upstreamValue": "#1f2328",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.sideBar.foreground",
+          "upstreamValue": "#abb2bf",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "activity-bg",
+      "css": "--gui3-activity-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Activity bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-activityBar-background"
+      ],
+      "modes": {
+        "dark": "#282c34",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.activityBar.background",
+          "upstreamValue": "#ffffff",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.activityBar.background",
+          "upstreamValue": "#282c34",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "activity-fg",
+      "css": "--gui3-activity-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Activity fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#1f2328",
+      "host": [
+        "--vscode-activityBar-foreground"
+      ],
+      "modes": {
+        "dark": "#d7dae0",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.activityBar.foreground",
+          "upstreamValue": "#1f2328",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.activityBar.foreground",
+          "upstreamValue": "#d7dae0",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "activity-inactive-fg",
+      "css": "--gui3-activity-inactive-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Activity inactive fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#656d76",
+      "host": [
+        "--vscode-activityBar-inactiveForeground"
+      ],
+      "modes": {
+        "dark": "#71757c",
+        "hcDark": "#e0e0e0",
+        "hcLight": "#333333"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.activityBar.inactiveForeground",
+          "upstreamValue": "#656d76",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.activityBar.foreground",
+          "upstreamValue": "#d7dae0",
+          "method": "contrast-adjusted",
+          "note": "Theme omits the inactive color; Code-OSS applies 40% opacity to the active foreground. Composite the translucent source over activity-bg for a stable standalone swatch. GUI3 mixes toward white to meet the declared contrast threshold on every named surface.",
+          "compositeOver": "activity-bg",
+          "derivedValue": "#6e7279",
+          "baseBeforeAdjustment": "#6e7279"
+        }
+      }
+    },
+    {
+      "name": "activity-active-border",
+      "css": "--gui3-activity-active-border",
+      "group": "palette",
+      "type": "color",
+      "description": "Activity active border.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#0969da",
+      "host": [
+        "--vscode-activityBar-activeBorder"
+      ],
+      "modes": {
+        "dark": "#d7dae0",
+        "hcDark": "#fce100",
+        "hcLight": "#0000aa"
+      },
+      "forcedColor": "Highlight",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.activityBar.activeBorder",
+          "upstreamValue": "#fd8c73",
+          "method": "contrast-adjusted",
+          "replacementKey": "colors.textLink.foreground",
+          "note": "Use the published blue accent for a visible narrow active marker."
+        },
+        "dark": {
+          "sourceKey": "colors.activityBar.foreground",
+          "upstreamValue": "#d7dae0",
+          "method": "mapped",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role."
+        }
+      }
+    },
+    {
+      "name": "status-bg",
+      "css": "--gui3-status-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Status bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-statusBar-background"
+      ],
+      "modes": {
+        "dark": "#21252b",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.statusBar.background",
+          "upstreamValue": "#ffffff",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.statusBar.background",
+          "upstreamValue": "#21252b",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "status-fg",
+      "css": "--gui3-status-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Status fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#656d76",
+      "host": [
+        "--vscode-statusBar-foreground"
+      ],
+      "modes": {
+        "dark": "#9da5b4",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.statusBar.foreground",
+          "upstreamValue": "#656d76",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.statusBar.foreground",
+          "upstreamValue": "#9da5b4",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "status-focus-ring",
+      "css": "--gui3-status-focus-ring",
+      "group": "palette",
+      "type": "color",
+      "description": "Status focus ring.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#0969da",
+      "host": [
+        "--vscode-statusBar-focusBorder",
+        "--vscode-focusBorder"
+      ],
+      "modes": {
+        "dark": "#9da5b4",
+        "hcDark": "#fce100",
+        "hcLight": "#0000aa"
+      },
+      "forcedColor": "Highlight",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.statusBar.focusBorder",
+          "upstreamValue": "#0969da80",
+          "method": "contrast-adjusted",
+          "compositeOver": "status-bg",
+          "note": "Composite the translucent source over status-bg for a stable standalone swatch. Use the opaque published status-item focus color.",
+          "replacementKey": "colors.statusBarItem.focusBorder"
+        },
+        "dark": {
+          "sourceKey": "colors.statusBar.foreground",
+          "upstreamValue": "#9da5b4",
+          "method": "mapped",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role."
+        }
+      }
+    },
+    {
+      "name": "tab-active-bg",
+      "css": "--gui3-tab-active-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Tab active bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-tab-activeBackground"
+      ],
+      "modes": {
+        "dark": "#282c34",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.tab.activeBackground",
+          "upstreamValue": "#ffffff",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.tab.activeBackground",
+          "upstreamValue": "#282c34",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "tab-active-fg",
+      "css": "--gui3-tab-active-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Tab active fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#1f2328",
+      "host": [
+        "--vscode-tab-activeForeground"
+      ],
+      "modes": {
+        "dark": "#dcdcdc",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.tab.activeForeground",
+          "upstreamValue": "#1f2328",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.tab.activeForeground",
+          "upstreamValue": "#dcdcdc",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "tab-inactive-bg",
+      "css": "--gui3-tab-inactive-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Tab inactive bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#f6f8fa",
+      "host": [
+        "--vscode-tab-inactiveBackground"
+      ],
+      "modes": {
+        "dark": "#21252b",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.tab.inactiveBackground",
+          "upstreamValue": "#f6f8fa",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.tab.inactiveBackground",
+          "upstreamValue": "#21252b",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "tab-inactive-fg",
+      "css": "--gui3-tab-inactive-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Tab inactive fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#656d76",
+      "host": [
+        "--vscode-tab-inactiveForeground"
+      ],
+      "modes": {
+        "dark": "#898b8e",
+        "hcDark": "#e0e0e0",
+        "hcLight": "#333333"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.tab.inactiveForeground",
+          "upstreamValue": "#656d76",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.tab.activeForeground",
+          "upstreamValue": "#dcdcdc",
+          "method": "contrast-adjusted",
+          "note": "Theme omits the inactive color; Code-OSS applies 50% opacity to the active foreground. Composite the translucent source over tab-inactive-bg for a stable standalone swatch. GUI3 mixes toward white to meet the declared contrast threshold on every named surface.",
+          "compositeOver": "tab-inactive-bg",
+          "derivedValue": "#7f8184",
+          "baseBeforeAdjustment": "#7f8184"
+        }
+      }
+    },
+    {
+      "name": "title-bg",
+      "css": "--gui3-title-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Title bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-titleBar-activeBackground"
+      ],
+      "modes": {
+        "dark": "#282c34",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.titleBar.activeBackground",
+          "upstreamValue": "#ffffff",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.titleBar.activeBackground",
+          "upstreamValue": "#282c34",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "title-fg",
+      "css": "--gui3-title-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Title fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#656d76",
+      "host": [
+        "--vscode-titleBar-activeForeground"
+      ],
+      "modes": {
+        "dark": "#9da5b4",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.titleBar.activeForeground",
+          "upstreamValue": "#656d76",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.titleBar.activeForeground",
+          "upstreamValue": "#9da5b4",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "border",
+      "css": "--gui3-border",
+      "group": "palette",
+      "type": "color",
+      "description": "Border.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#d0d7de",
+      "host": [
+        "--vscode-contrastBorder",
+        "--vscode-panel-border"
+      ],
+      "modes": {
+        "dark": "#3e4452",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.panel.border",
+          "upstreamValue": "#d0d7de",
+          "method": "mapped",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role."
+        },
+        "dark": {
+          "sourceKey": "colors.panel.border",
+          "upstreamValue": "#3e4452",
+          "method": "mapped",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role."
+        }
+      }
+    },
+    {
+      "name": "muted-fg",
+      "css": "--gui3-muted-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Muted fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#656d76",
+      "host": [
+        "--vscode-descriptionForeground"
+      ],
+      "modes": {
+        "dark": "#abb2bf",
+        "hcDark": "#e0e0e0",
+        "hcLight": "#333333"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.descriptionForeground",
+          "upstreamValue": "#656d76",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.descriptionForeground",
+          "upstreamValue": "#abb2bf",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "hover-bg",
+      "css": "--gui3-hover-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Hover bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#f4f6f8",
+      "host": [
+        "--vscode-list-hoverBackground"
+      ],
+      "modes": {
+        "dark": "#2c313a",
+        "hcDark": "#171717",
+        "hcLight": "#eeeeee"
+      },
+      "forcedColor": "Canvas",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.list.hoverBackground",
+          "upstreamValue": "#eaeef280",
+          "method": "composited",
+          "compositeOver": "editor-bg",
+          "note": "Composite the translucent source over editor-bg for a stable standalone swatch."
+        },
+        "dark": {
+          "sourceKey": "colors.list.hoverBackground",
+          "upstreamValue": "#2c313a",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "hover-fg",
+      "css": "--gui3-hover-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Hover fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#1f2328",
+      "host": [
+        "--vscode-list-hoverForeground",
+        "--vscode-foreground"
+      ],
+      "modes": {
+        "dark": "#abb2bf",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.list.hoverForeground",
+          "upstreamValue": "#1f2328",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.list.hoverForeground",
+          "upstreamValue": "#abb2bf",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "selection-bg",
+      "css": "--gui3-selection-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Selection bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#eff1f3",
+      "host": [
+        "--vscode-list-activeSelectionBackground"
+      ],
+      "modes": {
+        "dark": "#2c313a",
+        "hcDark": "#ffffff",
+        "hcLight": "#102d7b"
+      },
+      "forcedColor": "Highlight",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.list.activeSelectionBackground",
+          "upstreamValue": "#afb8c133",
+          "method": "composited",
+          "compositeOver": "editor-bg",
+          "note": "Composite the translucent source over editor-bg for a stable standalone swatch."
+        },
+        "dark": {
+          "sourceKey": "colors.list.activeSelectionBackground",
+          "upstreamValue": "#2c313a",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "selection-fg",
+      "css": "--gui3-selection-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Selection fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#1f2328",
+      "host": [
+        "--vscode-list-activeSelectionForeground"
+      ],
+      "modes": {
+        "dark": "#d7dae0",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "HighlightText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.list.activeSelectionForeground",
+          "upstreamValue": "#1f2328",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.list.activeSelectionForeground",
+          "upstreamValue": "#d7dae0",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "selection-inactive-bg",
+      "css": "--gui3-selection-inactive-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Selection inactive bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#eff1f3",
+      "host": [
+        "--vscode-list-inactiveSelectionBackground"
+      ],
+      "modes": {
+        "dark": "#323842",
+        "hcDark": "#262626",
+        "hcLight": "#dddddd"
+      },
+      "forcedColor": "Canvas",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.list.inactiveSelectionBackground",
+          "upstreamValue": "#afb8c133",
+          "method": "composited",
+          "compositeOver": "editor-bg",
+          "note": "Composite the translucent source over editor-bg for a stable standalone swatch."
+        },
+        "dark": {
+          "sourceKey": "colors.list.inactiveSelectionBackground",
+          "upstreamValue": "#323842",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "selection-inactive-fg",
+      "css": "--gui3-selection-inactive-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Selection inactive fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#1f2328",
+      "host": [
+        "--vscode-list-inactiveSelectionForeground",
+        "--vscode-foreground"
+      ],
+      "modes": {
+        "dark": "#d7dae0",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.list.inactiveSelectionForeground",
+          "upstreamValue": "#1f2328",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.list.inactiveSelectionForeground",
+          "upstreamValue": "#d7dae0",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "focus-ring",
+      "css": "--gui3-focus-ring",
+      "group": "palette",
+      "type": "color",
+      "description": "Focus ring.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#0969da",
+      "host": [
+        "--vscode-focusBorder"
+      ],
+      "modes": {
+        "dark": "#61afef",
+        "hcDark": "#fce100",
+        "hcLight": "#0000aa"
+      },
+      "forcedColor": "Highlight",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.focusBorder",
+          "upstreamValue": "#0969da",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.focusBorder",
+          "upstreamValue": "#3e4452",
+          "method": "contrast-adjusted",
+          "replacementKey": "colors.inlineChatInput.focusBorder",
+          "note": "Use the published inline-chat focus accent; the theme’s general focus border merges with the editor."
+        }
+      }
+    },
+    {
+      "name": "input-bg",
+      "css": "--gui3-input-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Input bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-input-background"
+      ],
+      "modes": {
+        "dark": "#1d1f23",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Field",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.input.background",
+          "upstreamValue": "#ffffff",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.input.background",
+          "upstreamValue": "#1d1f23",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "input-fg",
+      "css": "--gui3-input-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Input fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#1f2328",
+      "host": [
+        "--vscode-input-foreground"
+      ],
+      "modes": {
+        "dark": "#abb2bf",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "FieldText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.input.foreground",
+          "upstreamValue": "#1f2328",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.input.foreground",
+          "upstreamValue": "#abb2bf",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "input-border",
+      "css": "--gui3-input-border",
+      "group": "palette",
+      "type": "color",
+      "description": "Input border.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#8b9095",
+      "host": [
+        "--vscode-contrastBorder",
+        "--vscode-input-border"
+      ],
+      "modes": {
+        "dark": "#737578",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "ButtonBorder",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.input.border",
+          "upstreamValue": "#d0d7de",
+          "method": "contrast-adjusted",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role. GUI3 mixes toward black to meet the declared contrast threshold on every named surface.",
+          "baseBeforeAdjustment": "#d0d7de"
+        },
+        "dark": {
+          "sourceKey": "colors.editorGroup.border",
+          "upstreamValue": "#181a1f",
+          "method": "contrast-adjusted",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role. GUI3 mixes toward white to meet the declared contrast threshold on every named surface.",
+          "baseBeforeAdjustment": "#181a1f"
+        }
+      }
+    },
+    {
+      "name": "button-bg",
+      "css": "--gui3-button-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Button bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#1f883d",
+      "host": [
+        "--vscode-button-background"
+      ],
+      "modes": {
+        "dark": "#404754",
+        "hcDark": "#ffffff",
+        "hcLight": "#102d7b"
+      },
+      "forcedColor": "ButtonFace",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.button.background",
+          "upstreamValue": "#1f883d",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.button.background",
+          "upstreamValue": "#404754",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "button-fg",
+      "css": "--gui3-button-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Button fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-button-foreground"
+      ],
+      "modes": {
+        "dark": "#ffffff",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "ButtonText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.button.foreground",
+          "upstreamValue": "#ffffff",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "codeoss.button.foreground",
+          "upstreamValue": "#ffffff",
+          "method": "host-default",
+          "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default."
+        }
+      }
+    },
+    {
+      "name": "button-hover-bg",
+      "css": "--gui3-button-hover-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Button hover bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#1a7f37",
+      "host": [
+        "--vscode-button-hoverBackground"
+      ],
+      "modes": {
+        "dark": "#4d5565",
+        "hcDark": "#e6e6e6",
+        "hcLight": "#001f66"
+      },
+      "forcedColor": "ButtonFace",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.button.hoverBackground",
+          "upstreamValue": "#1a7f37",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.button.background",
+          "upstreamValue": "#404754",
+          "method": "derived",
+          "note": "Theme omits button.hoverBackground; apply the Code-OSS dark 20% relative HSL lightening rule.",
+          "derivedValue": "#4d5565"
+        }
+      }
+    },
+    {
+      "name": "link-fg",
+      "css": "--gui3-link-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Link fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#0969da",
+      "host": [
+        "--vscode-textLink-foreground"
+      ],
+      "modes": {
+        "dark": "#61afef",
+        "hcDark": "#6fcfff",
+        "hcLight": "#0000aa"
+      },
+      "forcedColor": "LinkText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.textLink.foreground",
+          "upstreamValue": "#0969da",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.textLink.foreground",
+          "upstreamValue": "#61afef",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "widget-bg",
+      "css": "--gui3-widget-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Widget bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-editorWidget-background"
+      ],
+      "modes": {
+        "dark": "#21252b",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.editorWidget.background",
+          "upstreamValue": "#ffffff",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.editorWidget.background",
+          "upstreamValue": "#21252b",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "widget-fg",
+      "css": "--gui3-widget-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Widget fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#1f2328",
+      "host": [
+        "--vscode-editorWidget-foreground",
+        "--vscode-foreground"
+      ],
+      "modes": {
+        "dark": "#cccccc",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.foreground",
+          "upstreamValue": "#1f2328",
+          "method": "mapped",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role."
+        },
+        "dark": {
+          "sourceKey": "codeoss.foreground",
+          "upstreamValue": "#cccccc",
+          "method": "host-default",
+          "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default."
+        }
+      }
+    },
+    {
+      "name": "widget-border",
+      "css": "--gui3-widget-border",
+      "group": "palette",
+      "type": "color",
+      "description": "Widget border.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#d0d7de",
+      "host": [
+        "--vscode-contrastBorder",
+        "--vscode-widget-border"
+      ],
+      "modes": {
+        "dark": "#181a1f",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.editorGroup.border",
+          "upstreamValue": "#d0d7de",
+          "method": "mapped",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role."
+        },
+        "dark": {
+          "sourceKey": "colors.editorHoverWidget.border",
+          "upstreamValue": "#181a1f",
+          "method": "mapped",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role."
+        }
+      }
+    },
+    {
+      "name": "shadow-color",
+      "css": "--gui3-shadow-color",
+      "group": "palette",
+      "type": "color",
+      "description": "Shadow color.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#00000029",
+      "host": [
+        "--vscode-widget-shadow"
+      ],
+      "modes": {
+        "dark": "#0000005c",
+        "hcDark": "#00000000",
+        "hcLight": "#00000000"
+      },
+      "forcedColor": "Canvas",
+      "profileSources": {
+        "light": {
+          "sourceKey": "codeoss.widget.shadow",
+          "upstreamValue": "#00000029",
+          "method": "host-default",
+          "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default."
+        },
+        "dark": {
+          "sourceKey": "codeoss.widget.shadow",
+          "upstreamValue": "#0000005c",
+          "method": "host-default",
+          "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default."
+        }
+      }
+    },
+    {
+      "name": "error-fg",
+      "css": "--gui3-error-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Error fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#cf222e",
+      "host": [
+        "--vscode-errorForeground"
+      ],
+      "modes": {
+        "dark": "#f48771",
+        "hcDark": "#ff9d9d",
+        "hcLight": "#8b0000"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.errorForeground",
+          "upstreamValue": "#cf222e",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "codeoss.errorForeground",
+          "upstreamValue": "#f48771",
+          "method": "host-default",
+          "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default."
+        }
+      }
+    },
+    {
+      "name": "warning-fg",
+      "css": "--gui3-warning-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Warning fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#966400",
+      "host": [
+        "--vscode-list-warningForeground"
+      ],
+      "modes": {
+        "dark": "#d19a66",
+        "hcDark": "#ffe15e",
+        "hcLight": "#584100"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.notificationsWarningIcon.foreground",
+          "upstreamValue": "#9a6700",
+          "method": "contrast-adjusted",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role. GUI3 mixes toward black to meet the declared contrast threshold on every named surface.",
+          "baseBeforeAdjustment": "#9a6700"
+        },
+        "dark": {
+          "sourceKey": "colors.list.warningForeground",
+          "upstreamValue": "#d19a66",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "info-fg",
+      "css": "--gui3-info-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Info fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#0969da",
+      "host": [
+        "--vscode-notificationsInfoIcon-foreground"
+      ],
+      "modes": {
+        "dark": "#61afef",
+        "hcDark": "#6fcfff",
+        "hcLight": "#002080"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.notificationsInfoIcon.foreground",
+          "upstreamValue": "#0969da",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.textLink.foreground",
+          "upstreamValue": "#61afef",
+          "method": "mapped",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role."
+        }
+      }
+    },
+    {
+      "name": "badge-bg",
+      "css": "--gui3-badge-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Badge bg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#0969da",
+      "host": [
+        "--vscode-badge-background"
+      ],
+      "modes": {
+        "dark": "#282c34",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "Highlight",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.badge.background",
+          "upstreamValue": "#0969da",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.badge.background",
+          "upstreamValue": "#282c34",
+          "method": "direct"
+        }
+      }
+    },
+    {
+      "name": "badge-fg",
+      "css": "--gui3-badge-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Badge fg.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-badge-foreground"
+      ],
+      "modes": {
+        "dark": "#d7dae0",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "HighlightText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.badge.foreground",
+          "upstreamValue": "#ffffff",
+          "method": "direct"
+        },
+        "dark": {
+          "sourceKey": "colors.activityBar.foreground",
+          "upstreamValue": "#d7dae0",
+          "method": "mapped",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role."
+        }
+      }
+    },
+    {
+      "name": "success-fg",
+      "css": "--gui3-success-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Passing executable check, paired with a checkmark and a status label.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#1a7f37",
+      "host": [
+        "--vscode-testing-iconPassed",
+        "--vscode-gitDecoration-addedResourceForeground"
+      ],
+      "modes": {
+        "dark": "#8cc265",
+        "hcDark": "#82f79d",
+        "hcLight": "#075700"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "colors.gitDecoration.addedResourceForeground",
+          "upstreamValue": "#1a7f37",
+          "method": "mapped",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role."
+        },
+        "dark": {
+          "sourceKey": "colors.terminal.ansiGreen",
+          "upstreamValue": "#8cc265",
+          "method": "mapped",
+          "note": "Uses a related workbench color from the same theme for this GUI3 role."
+        }
+      }
+    },
+    {
+      "name": "disabled-fg",
+      "css": "--gui3-disabled-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Unavailable command label and icon. Use a native disabled state and explain the prerequisite where it can be read.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#b0b0b0",
+      "host": [
+        "--vscode-disabledForeground"
+      ],
+      "modes": {
+        "dark": "#7a7c80",
+        "hcDark": "#a5a5a5",
+        "hcLight": "#767676"
+      },
+      "forcedColor": "GrayText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "codeoss.disabledForeground",
+          "upstreamValue": "#61616180",
+          "method": "host-default",
+          "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default. Composite the translucent source over editor-bg for a stable standalone swatch.",
+          "compositeOver": "editor-bg"
+        },
+        "dark": {
+          "sourceKey": "codeoss.disabledForeground",
+          "upstreamValue": "#cccccc80",
+          "method": "host-default",
+          "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default. Composite the translucent source over editor-bg for a stable standalone swatch.",
+          "compositeOver": "editor-bg"
+        }
+      }
+    },
+    {
+      "name": "syntax-keyword-fg",
+      "css": "--gui3-syntax-keyword-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "A keyword in the token inspector’s code sample.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#cf222e",
+      "host": [
+        "--vscode-symbolIcon-keywordForeground",
+        "--vscode-editor-foreground"
+      ],
+      "modes": {
+        "dark": "#c678dd",
+        "hcDark": "#d8adff",
+        "hcLight": "#5f157f"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "tokenColors[7].settings.foreground",
+          "upstreamValue": "#cf222e",
+          "method": "textmate",
+          "note": "TextMate scope keyword. Host CSS uses the documented semantic proxy for this code sample."
+        },
+        "dark": {
+          "sourceKey": "tokenColors[74].settings.foreground",
+          "upstreamValue": "#c678dd",
+          "method": "textmate",
+          "note": "TextMate scope keyword. Host CSS uses the documented semantic proxy for this code sample."
+        }
+      }
+    },
+    {
+      "name": "syntax-string-fg",
+      "css": "--gui3-syntax-string-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "A string in the token inspector’s code sample.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#0a3069",
+      "host": [
+        "--vscode-symbolIcon-stringForeground",
+        "--vscode-editor-foreground"
+      ],
+      "modes": {
+        "dark": "#98c379",
+        "hcDark": "#9cf0b4",
+        "hcLight": "#145c21"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "tokenColors[10].settings.foreground",
+          "upstreamValue": "#0a3069",
+          "method": "textmate",
+          "note": "TextMate scope string. Host CSS uses the documented semantic proxy for this code sample."
+        },
+        "dark": {
+          "sourceKey": "tokenColors[103].settings.foreground",
+          "upstreamValue": "#98c379",
+          "method": "textmate",
+          "note": "TextMate scope string. Host CSS uses the documented semantic proxy for this code sample."
+        }
+      }
+    },
+    {
+      "name": "syntax-comment-fg",
+      "css": "--gui3-syntax-comment-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "A comment in the token inspector’s code sample.",
+      "source": "gui3-theme-profiles-0.4.0",
+      "fallback": "#6e7781",
+      "host": [
+        "--vscode-descriptionForeground",
+        "--vscode-editor-foreground"
+      ],
+      "modes": {
+        "dark": "#8f939c",
+        "hcDark": "#c2c2c2",
+        "hcLight": "#535353"
+      },
+      "forcedColor": "CanvasText",
+      "profileSources": {
+        "light": {
+          "sourceKey": "tokenColors[0].settings.foreground",
+          "upstreamValue": "#6e7781",
+          "method": "textmate",
+          "note": "TextMate scope comment. Host CSS uses the documented semantic proxy for this code sample."
+        },
+        "dark": {
+          "sourceKey": "tokenColors[245].settings.foreground",
+          "upstreamValue": "#7f848e",
+          "method": "contrast-adjusted",
+          "note": "TextMate scope comment. Host CSS uses the documented semantic proxy for this code sample. GUI3 mixes toward white to meet the declared contrast threshold on every named surface.",
+          "baseBeforeAdjustment": "#7f848e"
+        }
+      }
+    }
+  ]
+}

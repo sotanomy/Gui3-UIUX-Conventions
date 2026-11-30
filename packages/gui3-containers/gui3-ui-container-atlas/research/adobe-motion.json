@@ -1,0 +1,610 @@
+{
+  "reviewedAt": "2026-11-25",
+  "evidence": "official-product-documentation",
+  "scope": "Desktop. The named states, anatomy roles, geometry and values in an atlas specimen are authored reconstructions of documented behavior. Native focus order, geometry and timing were not measured.",
+  "containers": [
+    {
+      "app": "premiere",
+      "product": "Adobe Premiere Pro",
+      "slug": "properties",
+      "title": "Properties panel",
+      "pattern": "Contextual inspector",
+      "description": "Adjust the common properties of a timeline selection in one place. A multiple selection can include different values for the same property.",
+      "sources": [
+        {
+          "title": "About Properties panel",
+          "url": "https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/about-properties-panel.html",
+          "section": "About Properties panel"
+        }
+      ],
+      "facts": [
+        "Video selections expose transform and opacity. Audio selections expose pan and volume.",
+        "When selected clips agree, a shared field shows the value. When values differ, a dash permits relative adjustments across the selection."
+      ],
+      "states": [
+        {
+          "id": "video",
+          "label": "Video clip",
+          "trigger": "Select one video clip.",
+          "presentation": "Show position, scale, rotation and opacity."
+        },
+        {
+          "id": "audio",
+          "label": "Audio clip",
+          "trigger": "Switch selection to an audio clip.",
+          "presentation": "Replace transform fields with volume and pan."
+        },
+        {
+          "id": "shared",
+          "label": "Matching clips",
+          "trigger": "Select clips with equal scale.",
+          "presentation": "Show their shared scale value."
+        },
+        {
+          "id": "mixed",
+          "label": "Mixed values",
+          "trigger": "Select clips with different scale values.",
+          "presentation": "Show a dash in the scale field and keep the field adjustable."
+        }
+      ],
+      "elements": [
+        {
+          "name": "Selection context",
+          "role": "status",
+          "design": "Distinguish one clip from a multi-selection above the controls."
+        },
+        {
+          "name": "Transform group",
+          "role": "group",
+          "design": "Keep the related position, scale and rotation fields together."
+        },
+        {
+          "name": "Scale value",
+          "role": "spinbutton",
+          "design": "Represent disagreement with a dash and preserve relative adjustments."
+        },
+        {
+          "name": "Volume",
+          "role": "slider",
+          "design": "Show audio level when the selection changes to audio."
+        },
+        {
+          "name": "Pan",
+          "role": "slider",
+          "design": "Place the horizontal audio balance control with the audio level."
+        }
+      ]
+    },
+    {
+      "app": "premiere",
+      "product": "Adobe Premiere Pro",
+      "slug": "comparison-view",
+      "title": "Program Monitor comparison",
+      "pattern": "Comparison viewer",
+      "description": "Compare two shots, or compare a single frame before and after an effect. Pairing mode and display layout are independent controls.",
+      "sources": [
+        {
+          "title": "Compare edits to clips in the Program Monitor",
+          "url": "https://helpx.adobe.com/premiere/desktop/get-started/source-and-program-monitor-adjustments/compare-edits-to-clips-in-the-program-monitor.html",
+          "section": "Shot Comparison and Frame Comparison"
+        }
+      ],
+      "facts": [
+        "Comparison View opens from the Program Monitor toolbar; shots use reference/current and frames use before/after.",
+        "A vertical or horizontal divider can be dragged. Swap Sides changes which image occupies each side.",
+        "In shot comparison, scrubbing reference timecode changes the retained reference frame independently of the current playhead."
+      ],
+      "states": [
+        {
+          "id": "single",
+          "label": "Single view",
+          "trigger": "Disable Comparison View.",
+          "presentation": "One program image occupies the monitor."
+        },
+        {
+          "id": "shot",
+          "label": "Shot comparison",
+          "trigger": "Enable comparison and choose shot mode.",
+          "presentation": "Reference and current appear side by side with independent reference navigation."
+        },
+        {
+          "id": "split",
+          "label": "Vertical split",
+          "trigger": "Choose vertical split and drag the divider.",
+          "presentation": "The two shots meet at a movable boundary."
+        },
+        {
+          "id": "frame",
+          "label": "Before / after",
+          "trigger": "Choose frame comparison.",
+          "presentation": "Both sides depict the same frame, one before and one after its effect."
+        }
+      ],
+      "elements": [
+        {
+          "name": "Comparison View",
+          "role": "button",
+          "design": "Toggle the monitor’s comparison layout."
+        },
+        {
+          "name": "Comparison mode",
+          "role": "button",
+          "design": "Switch the underlying pair between two shots and two states of one frame."
+        },
+        {
+          "name": "Reference timecode",
+          "role": "slider",
+          "design": "Scrub the reference without advancing the current sequence playhead."
+        },
+        {
+          "name": "Split boundary",
+          "role": "separator",
+          "design": "Give the adjustable image boundary a visible handle."
+        },
+        {
+          "name": "Swap Sides",
+          "role": "button",
+          "design": "Exchange the visual order of the pair."
+        }
+      ]
+    },
+    {
+      "app": "premiere",
+      "product": "Adobe Premiere Pro",
+      "slug": "markers",
+      "title": "Markers panel",
+      "pattern": "Filtered timeline list",
+      "description": "Inspect and filter markers from a source clip or one or more timeline items. Open a specific marker for editing.",
+      "sources": [
+        {
+          "title": "Overview of markers",
+          "url": "https://helpx.adobe.com/premiere/desktop/organize-media/apply-labeling/overview-of-markers.html",
+          "section": "Understand markers display in the Markers panel"
+        },
+        {
+          "title": "Show or hide markers by color",
+          "url": "https://helpx.adobe.com/premiere/desktop/organize-media/apply-labeling/show-or-hide-markers-by-color.html",
+          "section": "Color filter behavior"
+        },
+        {
+          "title": "View and edit marker properties",
+          "url": "https://helpx.adobe.com/premiere/desktop/organize-media/apply-labeling/view-marker-comments.html",
+          "section": "Open the Marker dialog box"
+        }
+      ],
+      "facts": [
+        "No checked colors displays every color. Checking colors restricts visible markers in the list, timeline and monitors.",
+        "Markers from multiple selected timeline items appear together using sequence timecode. Loading a source clip uses source timecode.",
+        "Double-click a timeline marker to open its detail dialog."
+      ],
+      "states": [
+        {
+          "id": "all",
+          "label": "All colors",
+          "trigger": "Clear all color filter checks.",
+          "presentation": "Keep all available marker colors visible."
+        },
+        {
+          "id": "filtered",
+          "label": "Color filtered",
+          "trigger": "Check a marker color.",
+          "presentation": "Only markers of the selected color remain."
+        },
+        {
+          "id": "source",
+          "label": "Source clip",
+          "trigger": "Load a marked clip into the Source Monitor.",
+          "presentation": "List that clip’s markers with source timecode."
+        },
+        {
+          "id": "dialog",
+          "label": "Marker detail",
+          "trigger": "Double-click a marker in the timeline.",
+          "presentation": "Open its properties, including marker type and comment."
+        }
+      ],
+      "elements": [
+        {
+          "name": "Color filters",
+          "role": "group",
+          "design": "Render independent checks with names as well as colors."
+        },
+        {
+          "name": "Marker entry",
+          "role": "listitem",
+          "design": "Pair the marker identity with a time and comment."
+        },
+        {
+          "name": "Timecode",
+          "role": "text",
+          "design": "Use sequence or source timecode according to selection context."
+        },
+        {
+          "name": "Marker properties",
+          "role": "dialog",
+          "design": "Associate the detail window with the chosen time marker."
+        },
+        {
+          "name": "Marker type",
+          "role": "combobox",
+          "design": "Expose the marker category inside its detail window."
+        }
+      ]
+    },
+    {
+      "app": "premiere",
+      "product": "Adobe Premiere Pro",
+      "slug": "overlay-settings",
+      "title": "Monitor overlay settings",
+      "pattern": "Settings dialog",
+      "description": "Choose the metadata that appears over footage using a dialog laid out like the monitor it controls.",
+      "sources": [
+        {
+          "title": "Set overlay settings",
+          "url": "https://helpx.adobe.com/premiere/desktop/get-started/source-and-program-monitor-adjustments/set-overlay-settings.html",
+          "section": "Overlay Settings dialog box"
+        },
+        {
+          "title": "Display metadata as overlays",
+          "url": "https://helpx.adobe.com/premiere/desktop/organize-media/edit-metadata/display-metadata-as-overlays.html",
+          "section": "Available metadata fields and indicators"
+        }
+      ],
+      "facts": [
+        "The monitor settings menu opens Overlay Settings, then Settings. The arrangement of fields corresponds to four relative positions in the monitor.",
+        "Composite Video supports metadata overlays. A setting controls whether overlays remain visible during playback.",
+        "Edit-point and end-of-sequence indicators use different shapes and positions on the image."
+      ],
+      "states": [
+        {
+          "id": "menu",
+          "label": "Settings menu",
+          "trigger": "Open the monitor’s settings and Overlay Settings submenu.",
+          "presentation": "Show the Settings entry and available presets."
+        },
+        {
+          "id": "positions",
+          "label": "Position mapping",
+          "trigger": "Choose Settings.",
+          "presentation": "Show left, right, upper-middle and lower-middle placement areas."
+        },
+        {
+          "id": "playback",
+          "label": "Playback overlay",
+          "trigger": "Turn on display during playback.",
+          "presentation": "Keep selected metadata visible on the moving image."
+        },
+        {
+          "id": "edit-point",
+          "label": "At edit point",
+          "trigger": "Enable edit-point indicators and park at an edit.",
+          "presentation": "Display a yellow angular indication at the edge of the image."
+        }
+      ],
+      "elements": [
+        {
+          "name": "Monitor settings",
+          "role": "button",
+          "design": "Anchor access to overlay controls to the affected monitor."
+        },
+        {
+          "name": "Overlay slots",
+          "role": "group",
+          "design": "Arrange field choices to match their destination on the image."
+        },
+        {
+          "name": "Metadata field",
+          "role": "combobox",
+          "design": "Choose which data should occupy a given location."
+        },
+        {
+          "name": "Playback visibility",
+          "role": "checkbox",
+          "design": "Control overlay visibility during transport."
+        },
+        {
+          "name": "Edit indicator",
+          "role": "img",
+          "design": "Use an angular boundary cue at the edit point."
+        }
+      ]
+    },
+    {
+      "app": "after-effects",
+      "product": "Adobe After Effects",
+      "slug": "composition-mini-flowchart",
+      "title": "Composition Mini-Flowchart",
+      "pattern": "Transient navigator",
+      "description": "Navigate the compositions that feed or consume the current composition without leaving the editing workspace.",
+      "sources": [
+        {
+          "title": "Precomposing, nesting, and pre-rendering",
+          "url": "https://helpx.adobe.com/after-effects/desktop/work-with-compositions/precomposing-and-nesting/precomposing-nesting-pre-rendering.html",
+          "section": "The Composition Mini-Flowchart"
+        }
+      ],
+      "facts": [
+        "Tab in the Composition, Layer or Timeline panel opens the immediate upstream/downstream neighborhood.",
+        "Repeated instances of the same nested composition share one entry with an instance count. Colors follow Project panel labels.",
+        "Arrow keys navigate; Enter or Space activates the selection. Escape or a click outside dismisses it. S changes the upstream sorting order."
+      ],
+      "states": [
+        {
+          "id": "closed",
+          "label": "Closed",
+          "trigger": "Dismiss with Escape or click outside.",
+          "presentation": "The navigator releases the canvas."
+        },
+        {
+          "id": "open",
+          "label": "Current neighborhood",
+          "trigger": "Press Tab with a relevant panel active.",
+          "presentation": "Show the current composition and its immediate neighbors."
+        },
+        {
+          "id": "candidate",
+          "label": "Neighbor selected",
+          "trigger": "Move by arrow key to a neighboring composition.",
+          "presentation": "Distinguish the selection from the currently active composition."
+        },
+        {
+          "id": "reordered",
+          "label": "Layer order",
+          "trigger": "Press S while the navigator is open.",
+          "presentation": "Reorder upstream entries by layer order or name; downstream entries retain alphabetical order."
+        }
+      ],
+      "elements": [
+        {
+          "name": "Current composition",
+          "role": "button",
+          "design": "Mark the active composition separately from keyboard selection."
+        },
+        {
+          "name": "Upstream entry",
+          "role": "button",
+          "design": "Identify a nested input with its project label color."
+        },
+        {
+          "name": "Instance count",
+          "role": "text",
+          "design": "Use one parenthesized count when a child is reused."
+        },
+        {
+          "name": "Flow direction",
+          "role": "img",
+          "design": "Show the direction pixel information travels."
+        },
+        {
+          "name": "Downstream entry",
+          "role": "button",
+          "design": "Navigate to a containing composition."
+        }
+      ]
+    },
+    {
+      "app": "after-effects",
+      "product": "Adobe After Effects",
+      "slug": "graph-editor",
+      "title": "Graph Editor options",
+      "pattern": "Chart settings menu",
+      "description": "Choose both which animated properties to display and how to graph them in the Timeline.",
+      "sources": [
+        {
+          "title": "Animation basics",
+          "url": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-basics/animation-basics.html",
+          "section": "Graph options in the Graph Editor"
+        },
+        {
+          "title": "Speed",
+          "url": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/speed-between-keyframes/speed.html",
+          "section": "Control speed with the speed graph"
+        }
+      ],
+      "facts": [
+        "Auto chooses speed for spatial properties such as Position, and value for other properties.",
+        "A secondary reference graph can be displayed behind the editable graph and has its own gray scale.",
+        "Show Properties selects the property set. Graph Type and Options controls the representation."
+      ],
+      "states": [
+        {
+          "id": "options",
+          "label": "Options menu",
+          "trigger": "Open Graph Type and Options.",
+          "presentation": "Show automatic, value, speed and reference settings."
+        },
+        {
+          "id": "value",
+          "label": "Value graph",
+          "trigger": "Choose Edit Value Graph.",
+          "presentation": "Show property value over time."
+        },
+        {
+          "id": "speed",
+          "label": "Speed graph",
+          "trigger": "Choose Edit Speed Graph.",
+          "presentation": "Use speed units on the vertical axis and show the rate of change over time."
+        },
+        {
+          "id": "reference",
+          "label": "Reference overlaid",
+          "trigger": "Turn on Show Reference Graph.",
+          "presentation": "Show the alternate graph in the background as read-only with a gray right scale."
+        }
+      ],
+      "elements": [
+        {
+          "name": "Graph type menu",
+          "role": "button",
+          "design": "Keep representation settings distinct from property selection."
+        },
+        {
+          "name": "Graph Type choices",
+          "role": "menuitemradio",
+          "design": "Expose value and speed as alternate representations."
+        },
+        {
+          "name": "Show reference graph",
+          "role": "menuitemcheckbox",
+          "design": "Allow a second, read-only comparison layer."
+        },
+        {
+          "name": "Editable keyframe",
+          "role": "slider",
+          "design": "Mark the points of the foreground curve that can be adjusted."
+        },
+        {
+          "name": "Reference axis",
+          "role": "img",
+          "design": "Associate the gray right axis with the read-only plot."
+        }
+      ]
+    },
+    {
+      "app": "after-effects",
+      "product": "Adobe After Effects",
+      "slug": "properties",
+      "title": "Properties panel and Quick Set Anchor",
+      "pattern": "Contextual inspector",
+      "description": "Inspect a selected layer’s transform and type-specific controls without expanding the timeline tree.",
+      "sources": [
+        {
+          "title": "Animate quickly using the After Effects Properties panel",
+          "url": "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animate-using-the-properties-panel/properties-panel.html",
+          "section": "How to use the Properties panel and Quick Set Anchor"
+        }
+      ],
+      "facts": [
+        "Selecting a layer in the viewer or timeline changes the inspector; Layer Transform stays at the top.",
+        "Text adds text and paragraph controls. Shapes expose shape properties and a separate shape transform.",
+        "A property’s context menu offers Reveal in Timeline. Quick Set Anchor opens from the anchor icon; choosing a point updates all selected layers and closes the dialog."
+      ],
+      "states": [
+        {
+          "id": "text",
+          "label": "Text selected",
+          "trigger": "Select a text layer.",
+          "presentation": "Display text, paragraph and text animation below Layer Transform."
+        },
+        {
+          "id": "shape",
+          "label": "Shape selected",
+          "trigger": "Select a shape layer.",
+          "presentation": "Replace the text sections with shape properties and shape transform."
+        },
+        {
+          "id": "menu",
+          "label": "Property menu",
+          "trigger": "Right-click a property.",
+          "presentation": "Offer Reveal in Timeline for that same property."
+        },
+        {
+          "id": "anchor",
+          "label": "Quick Set Anchor",
+          "trigger": "Select the icon beside Anchor Point.",
+          "presentation": "Display anchor positions. Choosing a position applies it to selected layers and closes the chooser."
+        }
+      ],
+      "elements": [
+        {
+          "name": "Layer Transform",
+          "role": "group",
+          "design": "Keep common properties above type-specific details."
+        },
+        {
+          "name": "Text and Paragraph",
+          "role": "group",
+          "design": "Expose typography when a text layer owns the inspector."
+        },
+        {
+          "name": "Shape Properties",
+          "role": "group",
+          "design": "Expose shape-specific values when a shape is selected."
+        },
+        {
+          "name": "Reveal in Timeline",
+          "role": "menuitem",
+          "design": "Connect a property to its original row in the timeline hierarchy."
+        },
+        {
+          "name": "Quick Set Anchor",
+          "role": "button",
+          "design": "Use an adjacent icon to open spatial placement choices."
+        }
+      ]
+    },
+    {
+      "app": "after-effects",
+      "product": "Adobe After Effects",
+      "slug": "preview",
+      "title": "Preview shortcut settings",
+      "pattern": "Playback settings panel",
+      "description": "Use different playback behaviors for different shortcuts. The visible shortcut also configures the panel’s Play control.",
+      "sources": [
+        {
+          "title": "Preview without rendering in After Effects",
+          "url": "https://helpx.adobe.com/after-effects/desktop/view-and-preview/preview-video-and-audio/previewing.html",
+          "section": "Configure Preview behaviors and Default preview settings"
+        }
+      ],
+      "facts": [
+        "The displayed shortcut determines which profile is being edited and which settings the panel’s Play/Stop uses.",
+        "Spacebar defaults to the current time with the work area extended to include it. Numpad 0 starts at the work-area boundary.",
+        "Enabling cache-before-playback defers playback while frames are cached. Including audio, video and layer overlays can be configured per shortcut."
+      ],
+      "states": [
+        {
+          "id": "spacebar",
+          "label": "Spacebar profile",
+          "trigger": "Choose Spacebar from the shortcut selector.",
+          "presentation": "Show current-time start and the extended work-area range."
+        },
+        {
+          "id": "numpad",
+          "label": "Numpad 0 profile",
+          "trigger": "Choose Numpad 0.",
+          "presentation": "Show work-area range and start-of-range playback."
+        },
+        {
+          "id": "cache",
+          "label": "Cache first",
+          "trigger": "Enable Cache Before Playback for the current shortcut.",
+          "presentation": "Show the enabled option within this shortcut’s settings."
+        },
+        {
+          "id": "playing",
+          "label": "Preview active",
+          "trigger": "Select Play.",
+          "presentation": "The transport becomes Stop and follows the displayed profile."
+        }
+      ],
+      "elements": [
+        {
+          "name": "Shortcut selector",
+          "role": "combobox",
+          "design": "Identify which independently configurable shortcut owns the visible options."
+        },
+        {
+          "name": "Play or stop",
+          "role": "button",
+          "design": "Use the configuration of the shortcut currently displayed."
+        },
+        {
+          "name": "Cache Before Playback",
+          "role": "checkbox",
+          "design": "Gate transport start on frame caching for that shortcut."
+        },
+        {
+          "name": "Range",
+          "role": "combobox",
+          "design": "Set the frames that belong to a preview."
+        },
+        {
+          "name": "Play From",
+          "role": "combobox",
+          "design": "Set the starting position within the chosen range."
+        }
+      ]
+    }
+  ]
+}

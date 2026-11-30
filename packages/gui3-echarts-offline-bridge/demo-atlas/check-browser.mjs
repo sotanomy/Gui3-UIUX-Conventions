@@ -1,0 +1,54 @@
+import {createRequire} from 'node:module';
+const require = createRequire(import.meta.url);
+const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+import {resolve,basename} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+const file=resolve('demo.html');
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const content=fs.readFileSync(file);
+const payloads=JSON.parse(content.toString().match(/<script type="application\/json" id="payloads">(.*?)<\/script>/s)[1]);
+const embedded=Object.fromEntries(Object.entries(payloads).map(([k,v])=>[k,sha(gunzipSync(Buffer.from(v,'base64')))]));
+assert.equal(embedded.fixture,'044d3c075a268f1fde6c2407baa298b3b286c0c9f93b5f4546a46f94ced611dc');
+assert.equal(embedded.host,'fff42cf315806b942b523d999f44c7c82e87d66492dcba6f32cacf7c088dc281');
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-gpu','--disable-background-networking']});
+const out={file:basename(file),sha256:sha(content),bytes:content.length,embedded,engine:browser.version(),runs:[]};
+try {
+ for(const width of [1280,320]){
+  const ctx=await browser.newContext({offline:true,viewport:{width,height:900}});const page=await ctx.newPage();
+  const errors=[],network=[],consoleErrors=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url());});page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text());});
+  const run={width,errors,network,consoleErrors};out.runs.push(run);
+  await page.goto(pathToFileURL(file).href);
+  const demo=page.frameLocator('iframe');
+  const candidate=demo.getByTestId('panel-after-561');
+  await candidate.locator('.gui3-chart-echarts-mount svg').waitFor({timeout:6500});
+  assert.equal(await candidate.getAttribute('data-bridge-version'),'5.6.1-gui3-offline-bridge');
+  assert.equal(await demo.locator('[data-bridge-version="5.6.0-gui3-offline-bridge"]').count(),1);
+  const cases=demo.getByLabel('Series case');
+  run.cases=await cases.locator('option').count();assert.equal(run.cases,11);
+  await cases.selectOption('f1-interior-zero');
+  await candidate.locator('.gui3-chart-echarts-mount [data-isolated=true][data-data-index="3"]').waitFor({timeout:2000});
+  await candidate.getByRole('button',{name:'Toggle accessible data table'}).click();
+  run.fixtureTableRows=await candidate.getByRole('table').locator('tbody tr').allTextContents();
+  assert.equal(run.fixtureTableRows.length,6);
+  await page.getByRole('link',{name:'Signal history host'}).focus();await page.keyboard.press('Enter');
+  await demo.getByRole('grid').waitFor({timeout:4000});
+  run.runtime=await demo.getByTestId('host-runtime').textContent();assert.match(run.runtime,/5\.6\.1-gui3-offline-bridge/);
+  const grid=demo.getByRole('grid');const initial=grid.locator('tbody [role=gridcell][tabindex="0"]');await initial.focus();
+  await page.keyboard.press('ArrowDown');await page.keyboard.press('ArrowRight');
+  const focused=grid.locator(':focus');assert.equal(await focused.getAttribute('data-column-id'),'samples');
+  await focused.evaluate(e=>window.__trigger=e.querySelector('button'));await page.keyboard.press('Enter');
+  const dialog=demo.getByRole('dialog');await dialog.locator('.gui3-chart-echarts-mount svg').waitFor();
+  await dialog.getByRole('button',{name:'Toggle accessible data table'}).click();
+  run.hostTableRows=await dialog.getByRole('table').locator('tbody tr').allTextContents();assert.equal(run.hostTableRows.length,6);
+  await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});
+  run.focusReturned=await grid.evaluate(()=>document.activeElement===window.__trigger);assert.equal(run.focusReturned,true);
+  await page.evaluate(()=>history.back());await demo.getByTestId('panel-after-561').waitFor();
+  await page.goto(pathToFileURL(file).href+'#host');await demo.getByRole('grid').waitFor();
+  assert.deepEqual(errors,[]);assert.deepEqual(network,[]);assert.deepEqual(consoleErrors,[]);
+  await ctx.close();
+ }
+}finally{await browser.close();console.log(JSON.stringify(out,null,2));}

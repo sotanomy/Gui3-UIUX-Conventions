@@ -1,0 +1,50 @@
+{
+  "name": "@gui3/atlas-framework",
+  "version": "0.1.0-alpha.1",
+  "description": "A GUI3 workbench for demonstrating UI conventions with interactive cases.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./src/styles.css",
+    "./registry": "./registry/atlas-framework.registry.json",
+    "./package.json": "./package.json",
+    "./casebook": "./casebook/registry.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "registry",
+    "README.md",
+    "casebook/registry.json",
+    "casebook/AUTHORING.md",
+    "casebook/index.html",
+    "casebook/pages"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "@gui3/tokens": "0.4.0",
+    "@gui3/ux-core": "0.1.0",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@gui3/tokens": "file:../vendor/gui3-tokens-0.4.0.tgz",
+    "@gui3/ux-core": "file:../vendor/gui3-ux-core-0.1.0.tgz",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "@types/react": "19.2.5",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.27.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "demo": "node demo/build.mjs",
+    "test": "node test/demo.mjs",
+    "prepack": "npm run build"
+  }
+}

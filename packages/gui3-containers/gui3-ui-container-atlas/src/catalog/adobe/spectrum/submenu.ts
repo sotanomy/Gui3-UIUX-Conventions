@@ -1,0 +1,173 @@
+import { defineDetailedNode } from "../../deep/define-detailed-node";
+import { sourceAnchor } from "./source-anchors";
+
+// State labels and geometry describe the authored specimen. Facts identify the upstream behavior.
+const node = defineDetailedNode({
+  id: "spectrum.submenu",
+  app: "spectrum",
+  title: "Cascading submenu",
+  description: "A parent command opens a second menu while retaining its place in the first.",
+  purpose: "Expose a short hierarchy and preserve a reliable route to the owning row.",
+  pattern: "menu",
+  parentId: "spectrum.action-menu",
+  related: ["spectrum.action-menu","spectrum.popover"],
+  tokens: ["--spc-ink", "--spc-line", "--spc-focus", "--spc-surface"],
+  details: {
+    kind: "submenu", sourceStatus: "source-traced", reviewedAt: "2026-11-25",
+    callChain: ["useSubmenuTrigger","onHoverChange / keyboardProps","state.open / state.close","submenuProps"],
+    owner: "React Aria useSubmenuTrigger coordinates the parent row, child menu and popup.",
+    activation: "Hover an enabled parent row or enter it with the opening arrow for the current writing direction.",
+    anchor: "The parent menu item controls the child by ID while expanded.",
+    positioning: "The example places the child beside its parent row in a left-to-right layout.",
+    collision: "The specimen places the pair inside the available stage. Popup collision belongs to positioning logic.",
+    dismissal: "Escape inside the child closes one level. In left-to-right mode ArrowLeft also closes that level.",
+    focus: "The opening arrow requests first-item focus. Pointer hover opens without that focus strategy.",
+    restoration: "With DOM focus, a closing arrow or Escape inside the child returns focus to its parent trigger.",
+    pointerTravel: "Leaving the row before the timer fires cancels the pending open. A helper coordinates travel to an already open submenu.",
+    layering: "The child gets a labelled menu ID and a non-modal popover.",
+    scroll: "The example fits all rows at once.",
+    timing: "The default hover delay is 200 ms. The keyboard route opens directly.",
+    limitations: ["These anchors trace the Adobe open-source web libraries. The example asset names, commands, spacing and artwork are original atlas fixtures. Desktop application internals are outside this source trace."],
+    sourceAnchors: ["submenu-delay","submenu-hover","submenu-in","submenu-out","submenu-aria"].map(sourceAnchor),
+    facts: [
+      {
+        id: "delay",
+        claim: "Hovering an enabled, closed trigger starts a timer. Leaving before it fires cancels the request. Its configurable default is 200 ms.",
+        evidence: "source",
+        sourceIds: ["submenu-delay", "submenu-hover"],
+      },
+      {
+        id: "direction",
+        claim: "The forward arrow enters on the right in LTR or on the left in RTL. The reverse arrow closes the child.",
+        evidence: "source",
+        sourceIds: ["submenu-in", "submenu-out"],
+      },
+      {
+        id: "ownership",
+        claim: "The trigger exposes expanded state and controls the child ID when open. The child popover is non-modal.",
+        evidence: "source",
+        sourceIds: ["submenu-aria"],
+      }
+    ],
+    transitions: [
+      {
+        from: "parent",
+        event: "Hover branch",
+        to: "pending",
+        effect: "Start the hover timer.",
+        sourceIds: ["submenu-hover"],
+        evidence: "source",
+      },
+      {
+        from: "pending",
+        event: "Hover delay elapses",
+        to: "open",
+        effect: "Open the submenu with no keyboard focus strategy.",
+        sourceIds: ["submenu-delay", "submenu-hover"],
+        evidence: "source",
+      },
+      {
+        from: "pending",
+        event: "Leave trigger",
+        to: "parent",
+        effect: "Cancel pending opening.",
+        sourceIds: ["submenu-hover"],
+        evidence: "source",
+      },
+      {
+        from: "parent",
+        event: "ArrowRight (LTR)",
+        to: "keyboard",
+        effect: "Request first-item focus.",
+        sourceIds: ["submenu-in"],
+        evidence: "source",
+      },
+      {
+        from: "keyboard",
+        event: "Escape in child",
+        to: "parent",
+        effect: "Close the child and focus the parent trigger.",
+        sourceIds: ["submenu-out"],
+        evidence: "source",
+      }
+    ],
+  },
+  states: [
+    {
+      id: "parent",
+      label: "Parent only",
+      description: "Only the top-level menu is visible.",
+      trigger: "Open the parent menu.",
+      acceptance: "Export as offers a disclosure arrow.",
+    },
+    {
+      id: "pending",
+      label: "Hover pending",
+      description: "The parent row is highlighted during the hover delay.",
+      trigger: "Move onto Export as.",
+      acceptance: "Child commands are still hidden.",
+    },
+    {
+      id: "open",
+      label: "Pointer open",
+      description: "A child menu appears beside Export as.",
+      trigger: "Keep hovering for the configured delay.",
+      acceptance: "Both columns remain visible.",
+    },
+    {
+      id: "keyboard",
+      label: "Keyboard entry",
+      description: "The child opens with its first format focused.",
+      trigger: "Press ArrowRight in the LTR specimen.",
+      acceptance: "PNG carries a visible focus ring.",
+    }
+  ],
+  anatomy: [
+    {
+      id: "parent-menu",
+      name: "Parent menu",
+      role: "menu",
+      description: "Owns the branch and sibling command rows.",
+      placement: "First menu column.",
+      interaction: "Retain the row while the child is open.",
+      sourceIds: ["submenu-hover", "submenu-aria"],
+      geometry: "Authored specimen: A 54% share of a cascade up to 260 px wide.",
+    },
+    {
+      id: "branch",
+      name: "Export as",
+      role: "menuitem",
+      description: "An expandable parent item controls a submenu.",
+      placement: "Second row in the parent.",
+      interaction: "Hover or enter with the opening arrow.",
+      sourceIds: ["submenu-in", "submenu-aria"],
+      parentElementId: "parent-menu",
+      geometry: "Authored specimen: A 25 px row with an end-aligned disclosure arrow.",
+    },
+    {
+      id: "child-menu",
+      name: "Formats submenu",
+      role: "menu",
+      description: "The child holds output-format commands.",
+      placement: "Beside Export as.",
+      interaction: "Expose the next menu level.",
+      sourceIds: ["submenu-aria"],
+      geometry: "Authored specimen: A second column starts 27 px below the parent menu top.",
+      stateIds: ["open", "keyboard"],
+    },
+    {
+      id: "format",
+      name: "Format command",
+      role: "menuitem",
+      description: "A leaf command in the child menu.",
+      placement: "Inside the submenu.",
+      interaction: "Arrow entry requests focus on the first item.",
+      sourceIds: ["submenu-in"],
+      parentElementId: "child-menu",
+      geometry: "Authored specimen: Three enabled rows align in the child column.",
+      stateIds: ["open", "keyboard"],
+    }
+  ],
+});
+
+export default { ...node, group: "Menus & overlays" };

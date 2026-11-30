@@ -1,0 +1,91 @@
+{
+  "name": "@gui3/charts",
+  "version": "0.1.0",
+  "description": "Themed high-density Apache ECharts wrappers (LineChart, BarChart, AreaChart, ScatterChart, Heatmap, Sparkline) for the GUI3 engineering workbench",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "MIT",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=18.20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./LineChart": {
+      "types": "./dist/LineChart.d.ts",
+      "import": "./dist/LineChart.js"
+    },
+    "./BarChart": {
+      "types": "./dist/BarChart.d.ts",
+      "import": "./dist/BarChart.js"
+    },
+    "./AreaChart": {
+      "types": "./dist/AreaChart.d.ts",
+      "import": "./dist/AreaChart.js"
+    },
+    "./ScatterChart": {
+      "types": "./dist/ScatterChart.d.ts",
+      "import": "./dist/ScatterChart.js"
+    },
+    "./Heatmap": {
+      "types": "./dist/Heatmap.d.ts",
+      "import": "./dist/Heatmap.js"
+    },
+    "./Sparkline": {
+      "types": "./dist/Sparkline.d.ts",
+      "import": "./dist/Sparkline.js"
+    },
+    "./echarts-options": {
+      "types": "./dist/echarts-options.d.ts",
+      "import": "./dist/echarts-options.js"
+    },
+    "./styles.css": "./src/styles.css",
+    "./registry": "./registry/charts.registry.json",
+    "./registry/charts.registry.json": "./registry/charts.registry.json",
+    "./registry/charts.registry.schema.json": "./registry/charts.registry.schema.json",
+    "./registry/node.graph.schema.json": "./registry/node.graph.schema.json",
+    "./node.graph.json": "./node.graph.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/*.css",
+    "registry",
+    "notices",
+    "node.graph.json",
+    "AGENTS.md",
+    "README.md",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "peerDependencies": {
+    "@gui3/tokens": "0.4.0",
+    "@gui3/ux-core": "0.1.0",
+    "@gui3/primitives": "0.1.0-alpha.2",
+    "@gui3/containers": "0.1.0-alpha.3",
+    "echarts": "^5.5.0 || ^6.0.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@gui3/lint": "0.1.0",
+    "@gui3/qa": "0.1.0-alpha.1",
+    "@gui3/standards": "0.4.1",
+    "@types/react": "19.2.5",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/lint.mjs",
+    "check:manifest": "node scripts/check-manifest.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run check:manifest && npm run lint && npm run build && npm test",
+    "prepack": "npm run build"
+  }
+}

@@ -1,0 +1,24 @@
+:where(.gui3-root) .ov-scene, :where(.gui3-root) .ov-pane, :where(.gui3-root) .ov-field {
+  display: grid;
+  gap: var(--gui3-space-4);
+  align-items: start;
+  justify-items: start;
+  min-inline-size: 0;
+}
+:where(.gui3-root) .ov-field { gap: var(--gui3-space-1); max-inline-size: 100%; }
+:where(.gui3-root) .ov-field .gui3-field { inline-size: min(27ch, 100%); }
+:where(.gui3-root) .ov-pane { max-inline-size: min(35ch, 100%); }
+:where(.gui3-root) .ov-readout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--gui3-space-5); margin: 0; align-items: baseline; }
+:where(.gui3-root) .ov-readout dt { color: var(--gui3-muted-fg); }
+:where(.gui3-root) .ov-readout dd { margin: 0; overflow-wrap: anywhere; font-family: var(--gui3-font-mono); }
+:where(.gui3-root) .ov-resize-column {
+  box-sizing: border-box; width: min(100%, 35ch);
+  border: var(--gui3-border-width) solid var(--gui3-border); padding: var(--gui3-space-3);
+}
+:where(.gui3-root) .ov-resize-column[data-narrow="true"] { width: min(100%, 21ch); }
+:where(.gui3-root) .ov-anchor-end { display: flex; justify-content: flex-end; }
+:where(.gui3-root) .ov-channel-head { display: grid; padding-block: var(--gui3-space-2); gap: var(--gui3-space-3); }
+:where(.gui3-root) .ov-aux-frame { width: min(100%, 42ch); height: 10rem; border: var(--gui3-border-width) solid var(--gui3-border); }
+body.gui3-root:has(.ov-aux-surface) { display: block; min-width: 0; min-height: 0; height: auto; margin: 0; color: var(--gui3-editor-fg); background: var(--gui3-editor-bg); font-family: var(--gui3-font-ui); font-size: var(--gui3-font-size); }
+:where(.gui3-root) .ov-aux-surface { display: grid; padding: var(--gui3-space-4); gap: var(--gui3-space-4); }
+:where(.gui3-root) .ov-aux-surface h1 { margin: 0; font: inherit; font-weight: 600; }

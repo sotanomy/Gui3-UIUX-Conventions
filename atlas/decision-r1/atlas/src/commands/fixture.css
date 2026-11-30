@@ -1,0 +1,37 @@
+:where(.gui3-root) .command-demo {
+  display: grid;
+  gap: var(--gui3-space-4);
+  min-inline-size: 0;
+}
+:where(.gui3-root) .command-demo .command-surface, :where(.gui3-root) .command-demo .command-subject {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gui3-space-2);
+  align-items: center;
+  min-inline-size: 0;
+}
+:where(.gui3-root) .command-demo .command-subject {
+  flex-basis: 100%;
+}
+:where(.gui3-root) .command-demo .command-readout {
+  display: block;
+  overflow-wrap: anywhere;
+  padding-block-start: var(--gui3-space-2);
+  border-block-start: var(--gui3-border-width) solid var(--gui3-border);
+  color: var(--gui3-editor-fg);
+  font-variant-numeric: tabular-nums;
+}
+:where(.gui3-root) .command-demo .command-width-fixture {
+  max-inline-size: 100%;
+  inline-size: 16rem;
+  padding: var(--gui3-space-2);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+}
+:where(.gui3-root) .command-demo .command-width-fixture .gui3-button {
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+:where(.gui3-root) .command-demo .command-width-fixture .gui3-button-group {
+  max-inline-size: 100%;
+}

@@ -1,0 +1,136 @@
+.gui3-root .g3-tree-slot {
+  position: relative;
+  block-size: 100%;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+.gui3-root .g3-tree-empty {
+  position: absolute;
+  inset-block-start: var(--gui3-space-3);
+  inset-inline-start: var(--gui3-space-4);
+  pointer-events: none;
+  font: var(--gui3-font-size) / var(--gui3-line-height) var(--gui3-font-ui);
+  color: var(--gui3-muted-fg);
+}
+.gui3-root .g3-tree {
+  position: relative;
+  block-size: 100%;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+  user-select: none;
+  font: var(--gui3-font-size) / var(--gui3-line-height) var(--gui3-font-ui);
+  color: var(--gui3-sidebar-fg);
+  background: var(--gui3-sidebar-bg);
+}
+.gui3-root .g3-tree:focus { outline: none; }
+.gui3-root .g3-tree:focus-visible:not([aria-activedescendant]) {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: calc(0em - var(--gui3-focus-width));
+}
+.gui3-root .g3-tree-ruler {
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: 0;
+  block-size: var(--gui3-row-height);
+  visibility: hidden;
+  pointer-events: none;
+}
+.gui3-root .g3-tree-space {
+  position: relative;
+  block-size: calc(var(--tree-count) * var(--gui3-row-height));
+}
+.gui3-root .g3-tree-row {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  inset-inline: 0;
+  inset-block-start: calc(var(--tree-index) * var(--gui3-row-height));
+  block-size: var(--gui3-row-height);
+  padding-inline: var(--gui3-space-2);
+  box-sizing: border-box;
+  cursor: default;
+}
+.gui3-root .g3-tree-row:hover { color: var(--gui3-hover-fg); background: var(--gui3-hover-bg); }
+.gui3-root .g3-tree-row[aria-selected="true"] {
+  color: var(--gui3-selection-inactive-fg);
+  background: var(--gui3-selection-inactive-bg);
+}
+.gui3-root .g3-tree:focus .g3-tree-row[aria-selected="true"] {
+  color: var(--gui3-selection-fg);
+  background: var(--gui3-selection-bg);
+}
+.gui3-root .g3-tree:focus-visible .g3-tree-row[data-active] {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: calc(0em - var(--gui3-focus-width));
+}
+.gui3-root .g3-tree-guides {
+  flex: none;
+  block-size: 100%;
+  inline-size: min(42%, calc(var(--tree-depth) * var(--gui3-indent-size)));
+  background: repeating-linear-gradient(to right, transparent 0 calc(var(--gui3-indent-size) - var(--gui3-border-width)), var(--gui3-border) 0 var(--gui3-indent-size));
+}
+.gui3-root .g3-tree-twist, .gui3-root .g3-tree-kind {
+  display: grid;
+  place-items: center;
+  flex: none;
+  block-size: 100%;
+  inline-size: var(--gui3-icon-size);
+}
+.gui3-root .g3-tree-twist { inline-size: var(--gui3-action-target-size); }
+.gui3-root .g3-tree-row[aria-expanded="true"] .g3-tree-twist svg { transform: rotate(90deg); }
+.gui3-root .g3-tree-row:dir(rtl)[aria-expanded="false"] .g3-tree-twist svg { transform: rotate(180deg); }
+.gui3-root .g3-tree-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-inline-start: var(--gui3-space-2);
+}
+.gui3-root .g3-tree-label mark {
+  color: inherit;
+  background: transparent;
+  font-weight: bold;
+  text-decoration: underline;
+}
+.gui3-root .g3-tree-context {
+  position: fixed;
+  left: var(--tree-menu-x);
+  top: var(--tree-menu-y);
+  z-index: var(--gui3-z-popover);
+  display: grid;
+  overflow: auto;
+  max-block-size: 100vh;
+  max-inline-size: 100vw;
+  box-sizing: border-box;
+  padding: var(--gui3-space-2);
+  border: var(--gui3-border-width) solid var(--gui3-widget-border);
+  border-radius: var(--gui3-radius-widget);
+  color: var(--gui3-widget-fg);
+  background: var(--gui3-widget-bg);
+  box-shadow: var(--gui3-elevation-popover);
+}
+.gui3-root .g3-tree-context [role="menuitem"] {
+  justify-content: start;
+  border-color: transparent;
+  color: inherit;
+  background: transparent;
+}
+.gui3-root .g3-tree-context [role="menuitem"]:hover,
+.gui3-root .g3-tree-context [role="menuitem"]:focus {
+  background: var(--gui3-hover-bg);
+  color: var(--gui3-hover-fg);
+}
+@media (forced-colors: active) {
+  .gui3-root .g3-tree-row[aria-selected="true"]::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: var(--gui3-space-2);
+    inset-block: var(--gui3-space-2);
+    border-inline-start: var(--gui3-focus-width) solid currentColor;
+    pointer-events: none;
+  }
+}

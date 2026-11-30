@@ -1,0 +1,12 @@
+import {build} from 'esbuild';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+const minified=await build({entryPoints:['LintAtlas.tsx'],bundle:true,format:'iife',write:false,legalComments:'inline',jsx:'automatic',target:'es2022',minify:true,define:{'process.env.NODE_ENV':'"production"'}});
+const read=p=>readFileSync(p,'utf8');
+const tokens=read('node_modules/@gui3/tokens/dist/tokens.css');
+const styles=read('style.css');
+const notices=['@gui3/tokens/licenses/GitHub-Light-Default-LICENSE.txt','@gui3/tokens/licenses/One-Dark-Pro-LICENSE.txt','@gui3/ux-core/THIRD-PARTY-NOTICES.md','@gui3/ux-core/notices/ATLAS-NOTICES.md','@gui3/ux-core/notices/Codicons-CC-BY-4.0.txt','@gui3/primitives/notices/close-icon.txt','react/LICENSE','react-dom/LICENSE','scheduler/LICENSE'].map(name=>name+'\n'+read('node_modules/'+name)).join('\n\n');
+const embedded={'LintAtlas.tsx':read('LintAtlas.tsx'),'fixtures.json':JSON.parse(read('fixtures.json')),'style.css':styles};
+const safe=s=>s.replace(/<\/script/gi,'<\\/script');
+const html='<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lint Rule Atlas · @gui3/lint 0.1.0</title><style>'+tokens+'\n'+styles+'</style></head><body style="margin:0"><div id="root"></div><script>'+safe(minified.outputFiles[0].text)+'</script><script type="application/json" id="editable-atlas-source">'+safe(JSON.stringify(embedded))+'</script><script type="text/plain" id="third-party-notices">'+safe(notices)+'</script></body></html>\n';
+writeFileSync(resolve('demo.html'),html);

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "node": "N09",
+  "package": "@gui3/forms",
+  "version": "0.1.0-alpha.2",
+  "group": "ux-ui",
+  "stage": "developer-candidate",
+  "entries": [
+    {
+      "name": "PropertyInspector",
+      "entry": "./PropertyInspector",
+      "kind": "component",
+      "gate": "M5",
+      "intent": "property-inspector",
+      "semanticRole": "form",
+      "valueOwner": "controller",
+      "keyboardModel": "native-tab-with-summary-jump",
+      "changeBoundary": "valid-commit"
+    },
+    {
+      "name": "InspectorRow",
+      "entry": "./InspectorRow",
+      "kind": "component",
+      "gate": "M5",
+      "intent": "labeled-field-row",
+      "semanticRole": "group",
+      "valueOwner": "child-control",
+      "keyboardModel": "focus-and-hover-label-exposure",
+      "changeBoundary": "child-control"
+    },
+    {
+      "name": "NumericField",
+      "entry": "./NumericField",
+      "kind": "component",
+      "gate": "M5",
+      "intent": "numeric-draft-input",
+      "semanticRole": "textbox",
+      "valueOwner": "draft-until-valid",
+      "keyboardModel": "native-input-escape-revert",
+      "changeBoundary": "trust-boundary"
+    },
+    {
+      "name": "HexAddressField",
+      "entry": "./HexAddressField",
+      "kind": "component",
+      "gate": "M5",
+      "intent": "hex-register-address",
+      "semanticRole": "textbox",
+      "valueOwner": "draft-until-valid",
+      "keyboardModel": "native-input-escape-revert",
+      "changeBoundary": "trust-boundary"
+    },
+    {
+      "name": "ValidationSummary",
+      "entry": "./ValidationSummary",
+      "kind": "component",
+      "gate": "M5",
+      "intent": "error-summary-focus",
+      "semanticRole": "region[aria-live=polite]",
+      "valueOwner": "controller",
+      "keyboardModel": "activate-focuses-field",
+      "changeBoundary": "activate"
+    },
+    {
+      "name": "ArrayField",
+      "entry": "./ArrayField",
+      "kind": "component",
+      "gate": "M5",
+      "intent": "dynamic-array-editor",
+      "semanticRole": "group",
+      "valueOwner": "controller",
+      "keyboardModel": "native-tab-with-delete-recovery",
+      "changeBoundary": "item-command"
+    },
+    {
+      "name": "SchemaForm",
+      "entry": "./SchemaForm",
+      "kind": "component",
+      "gate": "M5",
+      "intent": "json-schema-inspector",
+      "semanticRole": "form",
+      "valueOwner": "controller-with-local-drafts",
+      "keyboardModel": "native-tab-with-summary-jump",
+      "changeBoundary": "trust-boundary"
+    }
+  ]
+}

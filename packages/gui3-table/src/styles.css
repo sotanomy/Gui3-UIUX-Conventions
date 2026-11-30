@@ -1,0 +1,264 @@
+@import "@gui3/primitives/styles.css";
+@import "@gui3/containers/styles.css";
+@import "./toolbar.css";
+.gui3-root .g3-table {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  color: var(--gui3-editor-fg);
+  background: var(--gui3-editor-bg);
+  font: var(--gui3-font-size) var(--gui3-font-ui);
+  container-type: inline-size;
+}
+.gui3-root .g3-table *,
+.gui3-root .g3-table *::before,
+.gui3-root .g3-table *::after {
+  box-sizing: border-box;
+}
+.gui3-root .g3-table-body {
+  flex: 1 1 0;
+  position: relative;
+  min-height: 0;
+}
+.gui3-root .g3-table-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-gutter: auto;
+}
+.gui3-root .g3-table-height-probe {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  pointer-events: none;
+  visibility: hidden;
+  width: 0;
+  height: var(--gui3-table-row-height);
+}
+.gui3-root .g3-table table {
+  display: block;
+  min-width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  table-layout: fixed;
+  font: inherit;
+}
+.gui3-root .g3-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--gui3-z-sticky);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-sidebar-fg);
+}
+.gui3-root .g3-table thead,
+.gui3-root .g3-table tbody {
+  display: block;
+}
+.gui3-root .g3-table tr {
+  display: flex;
+  min-width: 100%;
+  height: var(--gui3-table-row-height);
+  --g3-cell-bg: var(--gui3-editor-bg);
+  --g3-cell-fg: var(--gui3-editor-fg);
+}
+.gui3-root .g3-table th,
+.gui3-root .g3-table td {
+  position: relative;
+  flex: none;
+  height: 100%;
+  align-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-inline: var(--gui3-space-4);
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+  text-align: start;
+  color: var(--g3-cell-fg);
+  background: var(--g3-cell-bg);
+}
+.gui3-root .g3-table th {
+  font-weight: 600;
+  border-inline-end: var(--gui3-border-width) solid var(--gui3-border);
+  padding-inline: 0;
+}
+.gui3-root .g3-table thead tr {
+  height: var(--gui3-table-header-height);
+  --g3-cell-bg: var(--gui3-sidebar-bg);
+  --g3-cell-fg: var(--gui3-sidebar-fg);
+}
+.gui3-root .g3-table tbody tr:not(.g3-table-spacer):hover {
+  --g3-cell-bg: var(--gui3-hover-bg);
+  --g3-cell-fg: var(--gui3-hover-fg);
+}
+.gui3-root .g3-table tbody tr[aria-selected="true"],
+.gui3-root .g3-table tbody tr[aria-selected="true"]:hover {
+  --g3-cell-bg: var(--gui3-selection-bg);
+  --g3-cell-fg: var(--gui3-selection-fg);
+}
+.gui3-root .g3-table [data-pin] {
+  position: sticky;
+  z-index: 1;
+}
+.gui3-root .g3-table .g3-table-check {
+  width: calc(var(--gui3-space-5) * 3);
+  inset-inline-start: 0;
+  text-align: center;
+  padding: 0;
+}
+.gui3-root .g3-table-check input {
+  accent-color: var(--gui3-focus-ring);
+  vertical-align: middle;
+  margin: 0;
+}
+.gui3-root .g3-table td[data-numeric="true"] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.gui3-root .g3-table td[data-editable="true"] {
+  cursor: text;
+}
+.gui3-root .g3-table .g3-table-gap,
+.gui3-root .g3-table .g3-table-spacer {
+  pointer-events: none;
+  padding: 0;
+  border: 0;
+}
+.gui3-root .g3-table-scroll[data-start-shadow="true"] [data-pin="start"] {
+  box-shadow: inset calc(-1 * var(--gui3-border-width)) 0
+    var(--gui3-widget-border);
+}
+.gui3-root .g3-table-scroll[data-end-shadow="true"] [data-pin="end"] {
+  box-shadow: inset var(--gui3-border-width) 0 var(--gui3-widget-border);
+}
+.gui3-root .g3-table .g3-table-sort,
+.gui3-root .g3-table .g3-table-chart,
+.gui3-root .g3-table-inspect .gui3-button,
+.gui3-root .g3-table-pagination .gui3-button {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 0 var(--gui3-space-4);
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  text-align: start;
+  justify-content: flex-start;
+}
+.gui3-root .g3-table .g3-table-sort {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: inherit;
+  font-weight: 600;
+  padding-inline-end: calc(var(--gui3-space-4) + var(--gui3-border-width));
+}
+.gui3-root .g3-table .g3-table-chart {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--gui3-space-2) + var(--gui3-border-width));
+  color: inherit;
+  padding: 0;
+}
+.gui3-root .g3-table-chart svg,
+.gui3-root .g3-table-pagination svg {
+  width: var(--gui3-icon-size);
+  height: var(--gui3-icon-size);
+}
+.gui3-root .g3-table .g3-table-inspect {
+  width: calc(var(--gui3-space-8) * 3);
+}
+.gui3-root .g3-table .g3-table-resizer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: calc(var(--gui3-space-4) + var(--gui3-border-width));
+  touch-action: none;
+  cursor: col-resize;
+  z-index: 1;
+}
+.gui3-root .g3-table-resizer:hover,
+.gui3-root .g3-table-resizer:focus-visible {
+  box-shadow: inset calc(-1 * var(--gui3-space-1)) 0 var(--gui3-focus-ring);
+}
+.gui3-root .g3-table :focus-visible {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: calc(-1 * var(--gui3-space-1));
+}
+.gui3-root .g3-table td > input:not([type="checkbox"]) {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  font: inherit;
+  background: var(--gui3-input-bg);
+  color: var(--gui3-input-fg);
+  border: var(--gui3-border-width) solid var(--gui3-input-border);
+}
+.gui3-root .g3-table-footer,
+.gui3-root .g3-table-selection {
+  display: flex;
+  align-items: center;
+  gap: var(--gui3-space-4);
+  flex: none;
+  padding: calc(var(--gui3-space-3) / 2) var(--gui3-space-4);
+  border-block-start: var(--gui3-border-width) solid var(--gui3-border);
+  color: var(--gui3-editor-fg);
+  background: var(--gui3-editor-bg);
+  line-height: 1.4;
+}
+.gui3-root .g3-table-footer {
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+.gui3-root .g3-table-pagination {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--gui3-space-3) / 2);
+}
+.gui3-root .g3-table .g3-table-pagination .gui3-button {
+  padding: calc(var(--gui3-space-3) / 2);
+  display: inline-flex;
+  align-items: center;
+}
+.gui3-root .g3-table .gui3-button:disabled {
+  color: var(--gui3-disabled-fg);
+}
+.gui3-root .g3-table-selection {
+  flex-wrap: wrap;
+  row-gap: var(--gui3-space-1);
+}
+.gui3-root .g3-table-selection .gui3-button {
+  min-height: 0;
+  height: auto;
+  padding: var(--gui3-border-width) calc(var(--gui3-space-3) / 2);
+  color: var(--gui3-link-fg);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  white-space: normal;
+}
+.gui3-root .g3-table-message {
+  position: absolute;
+  inset: var(--gui3-table-header-height) 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gui3-space-4);
+  color: var(--gui3-editor-fg);
+  background: var(--gui3-editor-bg);
+}
+.gui3-root .g3-table-sr {
+  position: absolute;
+  width: var(--gui3-border-width);
+  height: var(--gui3-border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+}

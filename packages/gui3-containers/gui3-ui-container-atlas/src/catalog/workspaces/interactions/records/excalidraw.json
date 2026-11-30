@@ -1,0 +1,90 @@
+{
+  "app": "Excalidraw",
+  "version": "Open-source editor at eaa7fa32a6645ae9da57eda548e838d0e2a024a1; editor package used by the app.",
+  "sequence": "Select two separate elements and right-click within the selection. Choose Group selection. The menu closes, focus returns to the editor container, and the action updates both elements to share the selected group ID.",
+  "owner": "App canvas, ContextMenu/Popover and actionGroup",
+  "entry": "Multiple eligible elements selected, pointer on selected elements or their common bounds. Secondary drag may pan instead.",
+  "exit": "Action selection closes the menu before execution. An outside pointerdown also requests dismissal.",
+  "anchor": "Popover uses pointer coordinates relative to the editor container and fits its viewport.",
+  "focus": "Popover takes focus unless a descendant already has focus. Tab and Shift+Tab cycle. Closing through onClose focuses the editor container.",
+  "escape": "Unverified for this specific context menu.",
+  "outside": "Document pointerdown outside the popover requests close. The dismissal itself does not invoke the group action.",
+  "data": "Grouping assigns a shared group ID and requests immediate history capture. Ungroup selection removes group membership. The editor context-menu tests assert membership and selected group state.",
+  "links": [
+    "https://www.youtube.com/watch?v=UXYliwmO_so",
+    "https://github.com/excalidraw/excalidraw/blob/eaa7fa32a6645ae9da57eda548e838d0e2a024a1/packages/excalidraw/components/HelpDialog.tsx#L480-L488",
+    "https://github.com/excalidraw/excalidraw/blob/eaa7fa32a6645ae9da57eda548e838d0e2a024a1/packages/excalidraw/components/App.tsx#L11013-L11098",
+    "https://github.com/excalidraw/excalidraw/blob/eaa7fa32a6645ae9da57eda548e838d0e2a024a1/packages/excalidraw/components/ContextMenu.tsx#L56-L65",
+    "https://github.com/excalidraw/excalidraw/blob/eaa7fa32a6645ae9da57eda548e838d0e2a024a1/packages/excalidraw/components/ContextMenu.tsx#L99-L116",
+    "https://github.com/excalidraw/excalidraw/blob/eaa7fa32a6645ae9da57eda548e838d0e2a024a1/packages/excalidraw/components/Popover.tsx#L44-L85",
+    "https://github.com/excalidraw/excalidraw/blob/eaa7fa32a6645ae9da57eda548e838d0e2a024a1/packages/excalidraw/components/Popover.tsx#L138-L151",
+    "https://github.com/excalidraw/excalidraw/blob/eaa7fa32a6645ae9da57eda548e838d0e2a024a1/packages/excalidraw/components/App.tsx#L2622-L2635",
+    "https://github.com/excalidraw/excalidraw/blob/eaa7fa32a6645ae9da57eda548e838d0e2a024a1/packages/excalidraw/actions/actionGroup.tsx#L143-L209",
+    "https://github.com/excalidraw/excalidraw/blob/eaa7fa32a6645ae9da57eda548e838d0e2a024a1/packages/excalidraw/tests/contextmenu.test.tsx#L544-L601",
+    "https://github.com/excalidraw/excalidraw/blob/eaa7fa32a6645ae9da57eda548e838d0e2a024a1/packages/excalidraw/components/hyperlink/Hyperlink.tsx#L553-L592",
+    "https://github.com/excalidraw/excalidraw/blob/eaa7fa32a6645ae9da57eda548e838d0e2a024a1/packages/excalidraw/components/hyperlink/Hyperlink.tsx#L291-L336",
+    "https://github.com/excalidraw/excalidraw/blob/eaa7fa32a6645ae9da57eda548e838d0e2a024a1/packages/excalidraw/components/HelpDialog.tsx#L138-L150",
+    "https://github.com/excalidraw/excalidraw/blob/eaa7fa32a6645ae9da57eda548e838d0e2a024a1/packages/excalidraw/components/Dialog.tsx#L60-L114"
+  ],
+  "gaps": "Escape and possible host overrides unverified. No claim about Excalidraw+ account or workspace menus.",
+  "evidence": "In-app Help › Keyboard shortcuts › Group and Ungroup; official Tips & tricks for productivity › Group/Ungroup. Open-source editor handler and rendered-editor tests inspected, not run. The SDK custom menu examples were excluded.",
+  "id": "excalidraw",
+  "row": 10,
+  "title": "Group two selected shapes",
+  "icon": "group-by-ref-type",
+  "states": [
+    {
+      "id": "multi-selection",
+      "label": "Two shapes selected",
+      "trigger": "Select the rectangle and ellipse",
+      "description": "Both elements fall inside a single selection boundary.",
+      "context": "Canvas · selection",
+      "items": [
+        "Rectangle",
+        "Ellipse"
+      ],
+      "selected": "Rectangle",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "selection-menu",
+      "label": "Selection menu",
+      "trigger": "Right-click inside the selection",
+      "description": "The element context menu is positioned against the editor viewport.",
+      "context": "Canvas · 2 selected",
+      "items": [
+        "Rectangle",
+        "Ellipse"
+      ],
+      "selected": "Rectangle",
+      "layerTitle": "Selection menu",
+      "layerItems": [
+        "Group selection"
+      ]
+    },
+    {
+      "id": "group-selected",
+      "label": "Group selected",
+      "trigger": "Choose Group selection",
+      "description": "The two elements share one group ID and the editor container regains focus.",
+      "context": "Canvas · group selected",
+      "items": [
+        "Rectangle · group 1",
+        "Ellipse · group 1"
+      ],
+      "selected": "Rectangle · group 1",
+      "layerTitle": "",
+      "layerItems": []
+    }
+  ],
+  "audit": {
+    "hover": "The hyperlink popover remains open across the linked element, the gap leading to it and a padded hit area around the popover.",
+    "menu": "Secondary click within multiple selected eligible shapes offers Group selection. The item closes the menu before invoking the grouping action.",
+    "submenu": "Unknown for the grouping context menu.",
+    "popover": "The selection context menu is a pointer-anchored Popover, fitted to the editor viewport. An outside pointerdown requests close.",
+    "modal": "The in-app Help dialog uses Dialog and Modal. Dialog moves focus inside on mount, wraps Tab and restores the previous active element on close.",
+    "inspector": "The link popup’s Edit action changes its state to editor; the input autofocuses.",
+    "keyboard": "Tab and Shift+Tab wrap through context-menu controls. Closing via App’s onClose returns focus to the editor container."
+  }
+}

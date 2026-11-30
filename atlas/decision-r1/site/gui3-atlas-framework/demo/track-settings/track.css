@@ -1,0 +1,24 @@
+.gui3-root .track-settings {background:var(--gui3-editor-bg);color:var(--gui3-editor-fg);border:1px solid var(--gui3-border);font:var(--gui3-font-size)/1.45 var(--gui3-font-ui);min-width:0;container-type:inline-size}
+.gui3-root .track-head,.gui3-root .track-settings footer,.gui3-root .track-head>div,.gui3-root .track-actions,.gui3-root .track-value {display:flex;align-items:center;gap:var(--gui3-space-4)}
+.gui3-root .track-head,.gui3-root .track-settings footer {justify-content:space-between;padding:0 var(--gui3-space-5);border-block-end:1px solid var(--gui3-border)}
+.gui3-root .track-head {position:relative;height:var(--gui3-toolbar-height);background:var(--gui3-sidebar-bg)}
+.gui3-root .track-channel {width:10px;height:3px;background:var(--gui3-link-fg)}
+.gui3-root .track-head output,.gui3-root .track-settings footer {font-family:var(--gui3-font-mono);font-size:var(--gui3-font-size-small)}
+.gui3-root .track-settings button,.gui3-root .track-value input {font:inherit;color:var(--gui3-input-fg);background:var(--gui3-input-bg);border:1px solid var(--gui3-input-border);border-radius:var(--gui3-radius-control);min-height:var(--gui3-control-height);padding:0 var(--gui3-space-4)}
+.gui3-root .track-settings button {cursor:pointer}
+.gui3-root .track-settings :focus-visible {outline:var(--gui3-focus-width) solid var(--gui3-focus-ring);outline-offset:-1px}
+.gui3-root .track-head .track-gear {padding:0;width:var(--gui3-control-height);display:grid;place-items:center;border-color:transparent;background:transparent}
+.gui3-root .track-head .track-gear:hover,.gui3-root .track-head .track-gear[aria-expanded=true] {background:var(--gui3-hover-bg);border-color:var(--gui3-border)}
+.gui3-root .track-panel {position:absolute;inset-inline-end:0;top:100%;z-index:var(--gui3-z-sticky);display:grid;gap:var(--gui3-space-4);max-block-size:min(18rem,48dvh);overflow:auto;box-sizing:border-box;width:min(240px,100%);padding:var(--gui3-space-5);border:1px solid var(--gui3-border);background:var(--gui3-sidebar-bg);color:var(--gui3-editor-fg)}
+.gui3-root .track-panel h3,.gui3-root .track-panel p {margin:0;font:inherit}
+.gui3-root .track-panel h3 {font-weight:650}
+.gui3-root .track-value input {width:100%;min-width:0}
+.gui3-root .track-value input[aria-invalid=true] {border-color:var(--gui3-error-fg)}
+.gui3-root .track-panel .track-error {color:var(--gui3-error-fg)}
+.gui3-root .track-actions {justify-content:flex-end}
+.gui3-root .track-settings svg[role=img] {display:block;width:100%;height:auto;min-height:100px}
+.gui3-root .track-grid line {stroke:var(--gui3-border);stroke-width:1}
+.gui3-root .track-zero {stroke:var(--gui3-muted-fg);stroke-dasharray:3 4}
+.gui3-root .track-trace {stroke:var(--gui3-link-fg);stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+.gui3-root .track-settings footer {min-height:var(--gui3-row-height);border-block-start:1px solid var(--gui3-border);border-block-end:0;color:var(--gui3-muted-fg)}
+.gui3-root .track-settings footer strong {color:var(--gui3-editor-fg);font-weight:500}

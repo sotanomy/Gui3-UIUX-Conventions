@@ -1,0 +1,204 @@
+--- a/main.tsx
++++ b/main.tsx
+@@ -5,7 +5,7 @@
+ import {AtlasApp} from "./src/shell/AtlasApp.js";
+ 
+ const selection = new URLSearchParams(location.search).get("atlas");
+-const isEmbedded = selection === "n07" || selection === "n07-review" || selection === "n13" || selection === "n08";
++const isEmbedded = selection === "n07" || selection === "n07-review" || selection === "n13" || selection === "n08" || selection === "n09" || selection === "n08-n09" || selection === "n08-n09-review";
+ if (isEmbedded) {
+   const encoded = document.getElementById("embedded-" + selection)!.textContent!;
+   const content = new TextDecoder().decode(Uint8Array.from(atob(encoded), byte => byte.charCodeAt(0)));
+--- a/build.mjs
++++ b/build.mjs
+@@ -55,12 +55,12 @@
+   licenses.push({package:pkg,file,text:await readFile(join(dir,file),"utf8")});
+ }
+ const embedded = [];
+-for (const name of ["n07", "n07-review", "n13", "n08"]) {
++for (const name of ["n07", "n07-review", "n13", "n08", "n09", "n08-n09", "n08-n09-review"]) {
+   const bytes = await readFile(join(root, "embedded", name + ".html"));
+   embedded.push('<script type="application/octet-stream" id="embedded-' + name + '">' + bytes.toString("base64") + '</script>');
+ }
+ const html='<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
+-  '<meta name="color-scheme" content="light dark"><title>GUI3 · Package Decision Atlas · 29 November 2026</title><style>'+css+'</style></head>'+
++  '<meta name="color-scheme" content="light dark"><title>GUI3 Dev Package Decision Atlas</title><style>'+css+'</style></head>'+
+   '<body style="margin:0"><div id="root"></div><noscript>Enable JavaScript in your browser to try the live scenarios.</noscript>'+
+   '<script id="atlas-manifest" type="application/json">'+safeJson(manifest)+'</script>'+
+   embedded.join("")+'<script type="application/json" id="third-party-notices">'+safeJson(licenses)+'</script><script>'+script+'</script></body></html>\n';
+--- a/src/decisions/decision-tree.json
++++ b/src/decisions/decision-tree.json
+@@ -712,7 +712,7 @@
+       "controls": [],
+       "scenarioId": "fields-entity-drafts",
+       "exampleKind": "related",
+-      "reason": "N09 owns schema, validation and field layout. N06 owns individual field behavior. Exercise draft retention before integrating the complete inspector."
++      "reason": "Use N09 for the draft, validation summary and inspector layout. Use N08 when tree selection chooses the inspected entity. The packed handoff fixture exercises both components."
+     },
+     {
+       "id": "table-data",
+--- a/src/decisions/package-matrix.json
++++ b/src/decisions/package-matrix.json
+@@ -8,7 +8,7 @@
+     "masterPlan": "https://docs.google.com/document/d/1VWcmmd-CEQRXLwbeWdtt2qLfy_UHgTQbOfjpDrWNN0w/edit?usp=drivesdk",
+     "workbenchContract": "https://drive.google.com/file/d/1KCUxokMjh1IIjHo2IMh0T6tcq5jnP1gc/view?usp=drivesdk"
+   },
+-  "interpretation": "Each node advances on its own version. Dependencies are architectural links from the node manifest. The npm field records declared dependencies and peer ranges from an available package. A reference provides a separate fixture or preview. A null version means that an installable canonical node version was not established in the release index or Dev kit.",
++  "interpretation": "Latest Standard supplies package contracts, theme tokens and geometry. Dev adds N08 Tree and N09 Forms alpha candidates. Both await M5 review. The directory shows declared graph edges and npm peer ranges separately.",
+   "nodes": [
+     {
+       "id": "N00",
+@@ -418,9 +418,9 @@
+       "id": "N09",
+       "name": "@gui3/forms",
+       "title": "Forms",
+-      "status": "planned",
+-      "version": null,
+-      "summary": "Compose a property inspector with field-level validation and error-summary focus.",
++      "status": "candidate",
++      "version": "0.1.0-alpha.1",
++      "summary": "Build a schema-based property inspector with independently editable drafts, numeric and hexadecimal fields, array actions and a validation summary.",
+       "dependencies": {
+         "runtime": [
+           "N05",
+@@ -438,13 +438,26 @@
+       "deliveryIndependent": false,
+       "sourceUrl": "https://docs.google.com/document/d/1VsO-Qi_RcsTjOqT8jtGMdYWPI3yXtrTf2CAI3Tm26cI/edit?usp=drivesdk",
+       "manifestUrl": "https://drive.google.com/file/d/1aZTjNmCnkKTSwImp5IT8iVvV9OCLrFyC/view?usp=drivesdk",
+-      "artifactUrl": null,
+-      "npm": null,
++      "artifactUrl": "https://drive.google.com/drive/folders/1NxIL-6JueWLKQKeE1IH9e404bVM0ReHY",
++      "npm": {
++        "name": "@gui3/forms",
++        "version": "0.1.0-alpha.1",
++        "peerDependencies": {
++          "@gui3/containers": "0.1.0-alpha.2 || 0.1.0-alpha.3",
++          "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
++          "@gui3/tokens": "^0.4.0",
++          "@gui3/ux-core": "^0.1.0",
++          "react": "^18.2.0 || ^19.0.0",
++          "react-dom": "^18.2.0 || ^19.0.0"
++        },
++        "dependencies": {},
++        "optionalPeers": []
++      },
+       "acceptance": {
+         "task": "In a 280 px inspector, type an invalid numeric draft and activate the corresponding summary error.",
+         "expected": "The previous committed value survives. The draft remains editable and the summary sends focus to the exact field.",
+-        "evidence": "The related N06 range case exercises draft validation. The 280 px N09 inspector and summary-to-field focus remain planned.",
+-        "scenarioId": "fields-buffer-range"
++        "evidence": "The released N08/N09 pairing retains register 0 and its invalid draft when a bank collapses. The 280 px error summary focuses an open field in Chromium and Firefox. The released Forms summary leaves a collapsed inspector section closed. The review patch has a separate replay.",
++        "scenarioId": null
+       }
+     },
+     {
+--- /dev/null
++++ b/src/decisions/DevHandoff.tsx
+@@ -0,0 +1,24 @@
++interface DevHandoffProps {
++  owner: "N08" | "N09";
++  details?: boolean;
++}
++const releaseIndex = "https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit";
++const formsFolder = "https://drive.google.com/drive/folders/1NxIL-6JueWLKQKeE1IH9e404bVM0ReHY";
++export function DevHandoff({owner, details=false}: DevHandoffProps) {
++  return <section className="decision-subsection" aria-label="Dev candidate integration">
++    <h3>{owner === "N09" ? "Dev Forms inspector" : "Tree and Forms integration"}</h3>
++    <p>N08 Tree and N09 Forms are Dev candidates at 0.1.0-alpha.1. Latest Standard still lists their implementation work in the delivery plan. M5 remains open.</p>
++    {owner === "N09" && <nav className="decision-source-links" aria-label="Forms candidate">
++      <a href="?atlas=n09">Open N09 Forms Atlas</a>
++      <a href={formsFolder} target="_blank" rel="noopener noreferrer">N09 Dev downloads</a>
++    </nav>}
++    <nav className="decision-source-links" aria-label="Review the Tree and Forms handoff">
++      <a href="?atlas=n08-n09">Try the released Tree and Forms pair</a>
++      <a href="?atlas=n08-n09-review">Try the unreleased summary-focus correction</a>
++      <a href="https://drive.google.com/file/d/1cACkjM73FqObcSJLO1UjMso3yy4vEMBK/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Download the joint verification kit</a>
++      <a href={releaseIndex} target="_blank" rel="noopener noreferrer">Latest Standard release index</a>
++    </nav>
++    {details && <><p>Keep register 0 selected, enter an invalid Divider value, collapse its tree bank and choose the summary error. The 280 px inspector retains the draft and last committed value in Chromium and Firefox.</p>
++      <p>The original Forms Atlas records Chromium testing. In the separate joint replay, a summary error inside a collapsed inspector section stays on its summary button. The correction opens the section and focuses its field. The released npm tarball and supplied source have different public declarations. The Dev verification kit records the differences and a locked source build.</p></>}
++  </section>;
++}
+--- a/src/decisions/PackageDirectory.tsx
++++ b/src/decisions/PackageDirectory.tsx
+@@ -1,3 +1,4 @@
++import { DevHandoff } from "./DevHandoff.js";
+ import { useState } from "react";
+ import { Input } from "@gui3/primitives";
+ import { packageMatrix, packageHash, packageNode, decisionHash, resultById } from "./model.js";
+@@ -57,6 +58,7 @@
+         <a href={node.devReview.file}>{node.devReview.label}</a>
+         <a href={node.devReview.scale}>Review the 50,000-node tree</a>
+       </nav></section>}
++    {(node.id === "N08" || node.id === "N09") && <DevHandoff owner={node.id} details/>}
+     {node.id === "N13" && <section className="decision-subsection"><h3>QA review</h3>
+       <nav className="decision-source-links" aria-label="QA evidence"><a href="?atlas=n13">Open the archived N13 QA Atlas</a>
+         <a href="https://drive.google.com/file/d/1QXnqreSYmMBASBRZ1uEazjJ9hppX8t7o/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Current compatibility review and source corrections</a>
+@@ -85,6 +87,7 @@
+   return <section className="decision-workspace" aria-labelledby="directory-heading">
+     <div className="decision-breadcrumb"><a href="#decisions">Decision tree</a></div>
+     <header className="decision-heading"><h2 id="directory-heading" tabIndex={-1}>Package directory</h2><span className="decision-meta">{nodes.length} of {packageMatrix.nodes.length} nodes</span></header>
++    <p className="decision-summary">N08 Tree and N09 Forms are available in Dev. Use the <a href={packageMatrix.sources.releaseIndex} target="_blank" rel="noopener noreferrer">Latest Standard release index</a> for the published baseline.</p>
+     <div className="decision-directory-tools"><label>Find a node<Input type="search" value={query} onCommand={command=>setQuery(command.value)} placeholder="Name, node, status or role"/></label></div>
+     <div className="decision-directory"><div className="decision-directory-head" aria-hidden="true"><span>Node</span><span>Package</span><span>Version and status</span></div>
+       {nodes.map(node=><a className="decision-directory-row" href={packageHash(node.id)} key={node.id}>
+--- a/src/decisions/DecisionTree.tsx
++++ b/src/decisions/DecisionTree.tsx
+@@ -1,3 +1,4 @@
++import { DevHandoff } from "./DevHandoff.js";
+ import { useEffect, useRef } from "react";
+ import type { MouseEvent } from "react";
+ import type { Scenario } from "../scenario-types.js";
+@@ -43,6 +44,7 @@
+       <a href={owner.devReview.scale}>Review the 50,000-node tree</a>
+       <a href={owner.artifactUrl} target="_blank" rel="noopener noreferrer">N08 Dev candidate downloads</a>
+     </nav>}
++    {(owner?.id === "N08" || owner?.id === "N09") && <DevHandoff owner={owner.id}/>}
+     {owner?.id === "N13" && <nav className="decision-source-links" aria-label="QA review">
+       <a href="?atlas=n13">Open the archived N13 QA Atlas</a>
+       <a href="https://drive.google.com/file/d/1QXnqreSYmMBASBRZ1uEazjJ9hppX8t7o/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Current compatibility review and source corrections</a>
+--- /dev/null
++++ b/qa-dev-alignment.mjs
+@@ -0,0 +1,42 @@
++import assert from 'node:assert/strict';
++import {readFile,writeFile} from 'node:fs/promises';
++import {createHash} from 'node:crypto';
++import {chromium,firefox} from 'playwright';
++const url = new URL('GUI3-N06-Scenario-Atlas.html', import.meta.url);
++const report={sha256:createHash('sha256').update(await readFile(url)).digest('hex'),engines:{}};
++for(const [name,engine] of Object.entries({chromium,firefox})) {
++  const browser=await engine.launch({executablePath:process.env[name.toUpperCase()+'_EXECUTABLE']||undefined});
++  const status=report.engines[name]={version:browser.version(), network:[], errors:[], paths:[]};
++  try {
++    const context=await browser.newContext({offline:true,viewport:{width:1100,height:760}});
++    const page=await context.newPage();page.setDefaultTimeout(6000);
++    page.on('request',r=>{if(/^https?:/i.test(r.url()))status.network.push(r.url());});
++    page.on('pageerror',err=>status.errors.push(String(err)));
++    const directory=url.href+'#package=N09';await page.goto(directory);
++    await page.getByRole('heading',{name:'N09 · Forms'}).waitFor();
++    assert.match(await page.locator('.decision-heading').innerText(),/candidate.*0.1.0-alpha.1/);
++    await page.getByRole('link',{name:'Open N09 Forms Atlas',exact:true}).click();
++    await page.getByRole('heading',{name:/@gui3\/forms 0.1.0-alpha.1/}).waitFor();
++    status.paths.push('N09 directory to released Forms Atlas');
++    await page.goBack();await page.getByRole('heading',{name:'N09 · Forms'}).waitFor();
++    for(const corrected of [false,true]) {
++      await page.goto(url.href+'#decision=form-data');
++      await page.getByRole('link',{name:corrected?'Try the unreleased summary-focus correction':'Try the released Tree and Forms pair',exact:true}).click();
++      await page.getByRole('heading',{name:'Register handoff review'}).waitFor();
++      const field=page.getByRole('textbox',{name:'Divider',exact:true});
++      await field.fill('99');await page.keyboard.press('Enter');
++      const section=page.getByRole('button',{name:'Clock settings'});await section.click();
++      assert.equal(await section.getAttribute('aria-expanded'),'false');
++      const error=page.getByRole('button',{name:'Divider: Use 0–15.'});await error.focus();await page.keyboard.press('Enter');
++      assert.equal(await section.getAttribute('aria-expanded'),String(corrected));
++      assert.equal(await page.evaluate(()=>document.activeElement.id==='divider-0'),corrected);
++      status.paths.push(corrected?'Unreleased correction reveals and focuses hidden invalid field':'Released pair reproduces hidden invalid field');
++    }
++    await page.goto(url.href+'#package=N08');
++    await page.getByRole('link',{name:'Open N08 Tree Atlas',exact:true}).click();
++    await page.getByRole('tree',{name:'Register explorer'}).waitFor();status.paths.push('Preserved N08 tree route');
++    assert.deepEqual(status.network,[]);assert.deepEqual(status.errors,[]);
++  } finally { await browser.close(); }
++}
++console.log(JSON.stringify(report,null,2));
++if(process.argv[2])await writeFile(process.argv[2],JSON.stringify(report,null,2)+'\n');

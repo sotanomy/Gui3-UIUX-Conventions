@@ -1,0 +1,39 @@
+.drawing[data-surface="states"] .stage { width:100%; grid-template-columns:minmax(0,1fr); gap:var(--gui3-space-3); }
+.drawing[data-surface="states"] .diagram-key { display:none; }
+.state-semantics {
+  display:grid; gap:var(--gui3-space-4); padding:var(--gui3-space-5); margin-inline:auto;
+  max-width:34rem; min-width:0; background:var(--gui3-editor-bg); color:var(--gui3-editor-fg);
+  border:var(--gui3-border-width) solid var(--gui3-border); font-size:var(--gui3-font-size);
+}
+.state-semantics :is(p,fieldset) { margin:0; }
+.state-semantics fieldset { padding:0; min-width:0; border:0; }
+.state-semantics legend { padding:0; margin-bottom:var(--gui3-space-2); font-weight:600; }
+.capture-channels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gui3-space-3); }
+.state-semantics .capture-channel, .state-semantics .capture-apply {
+  border:var(--gui3-border-width) solid var(--gui3-input-border); border-radius:var(--gui3-radius-control);
+  min-height:var(--gui3-control-height); padding:var(--gui3-space-2) var(--gui3-space-4);
+}
+.state-semantics .capture-channel {
+  display:flex; flex-wrap:wrap; align-content:center; align-items:baseline; gap:0 var(--gui3-space-3);
+  text-align:start; color:var(--gui3-editor-fg); background:var(--gui3-editor-bg);
+}
+.state-semantics .capture-channel[aria-pressed="true"] { color:var(--gui3-selection-fg); background:var(--gui3-selection-bg); }
+.capture-channel small { font-size:var(--gui3-font-size-small); }
+.capture-channel small:empty { display:none; }
+.capture-channel .capture-current { font-weight:600; }
+.capture-channel:hover:not([aria-pressed="true"]) { background:var(--gui3-hover-bg); color:var(--gui3-hover-fg); }
+.capture-settings { display:flex; flex-wrap:wrap; align-items:center; gap:var(--gui3-space-4); }
+.capture-settings label { display:inline-flex; align-items:center; gap:var(--gui3-space-2); }
+.capture-settings input { width:6em; padding-inline:var(--gui3-space-3); height:var(--gui3-control-height); color:var(--gui3-input-fg); background:var(--gui3-input-bg); border:var(--gui3-border-width) solid var(--gui3-input-border); border-radius:var(--gui3-radius-control); }
+.capture-settings input[aria-invalid="true"] { border-color:var(--gui3-error-fg); }
+.state-semantics .capture-apply { background:var(--gui3-button-bg); color:var(--gui3-button-fg); }
+.state-semantics .capture-apply:disabled { background:var(--gui3-editor-bg); color:var(--gui3-disabled-fg); border-style:dashed; cursor:default; }
+.state-semantics .measured:not(:focus-visible) { outline:none; }
+.state-semantics :is(button,input):focus-visible { outline:var(--gui3-focus-width) solid var(--gui3-focus-ring); outline-offset:1px; }
+.state-semantics #capture-range { color:var(--gui3-muted-fg); font-size:var(--gui3-font-size-small); }
+.capture-readout { border-top:var(--gui3-border-width) solid var(--gui3-border); padding-top:var(--gui3-space-3); }
+.state-semantics [role="status"] { display:flex; gap:var(--gui3-space-2); align-items:center; }
+.state-semantics [data-severity="info"] { color:var(--gui3-info-fg); }
+.state-semantics [data-severity="warning"] { color:var(--gui3-warning-fg); }
+.state-semantics [data-severity="error"] { color:var(--gui3-error-fg); }
+.state-semantics [data-severity="success"] { color:var(--gui3-success-fg); }

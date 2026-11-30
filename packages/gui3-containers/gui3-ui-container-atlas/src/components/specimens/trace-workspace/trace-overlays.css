@@ -1,0 +1,258 @@
+.trace-deep-host {
+  height: 100%;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  --tr-bg: var(
+    --vscode-editorWidget-background,
+    var(--vscode-editor-background)
+  );
+  --tr-border: var(--vscode-panel-border, #70809066);
+  color: var(--vscode-editor-foreground);
+  font:
+    12px/1.4 system-ui,
+    sans-serif;
+}
+.trace-deep-host.hide-ruler-guides .tr-lane > div {
+  background: transparent;
+}
+.trace-overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 33px 0 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  padding: 6px;
+}
+.trace-menu-stack {
+  max-width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+.trace-pop,
+.trace-menu,
+.trace-tooltip {
+  background: var(--tr-bg);
+  color: var(--vscode-editor-foreground);
+  border: 1px solid var(--tr-border);
+  border-radius: 4px;
+  box-shadow: 0 7px 19px #11192445;
+  pointer-events: auto;
+}
+.trace-menu {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: max-content;
+  max-height: 100%;
+  padding: 3px;
+  background: var(--vscode-menu-background);
+  color: var(--vscode-menu-foreground);
+}
+.trace-menu header,
+.trace-pop header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--tr-border);
+}
+.trace-menu [role^="menuitem"],
+.trace-choices > div,
+.trace-check,
+.trace-button,
+.trace-input {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  min-height: 23px;
+}
+.trace-menu [role^="menuitem"] > .codicon:last-child,
+.trace-choices > div > .codicon {
+  margin-left: auto;
+}
+.trace-menu .chosen,
+.trace-choices .chosen {
+  background: var(--vscode-menu-selectionBackground);
+  color: var(--vscode-menu-selectionForeground);
+}
+.trace-menu-stack .trace-menu:not(:first-child) {
+  align-self: center;
+}
+.trace-menu-overlay {
+  overflow: auto;
+}
+.trace-pop {
+  width: min(310px, 100%);
+  max-height: 100%;
+  padding: 7px;
+  overflow: auto;
+}
+.trace-pop p {
+  margin: 6px;
+}
+.trace-pop > small {
+  display: block;
+  margin: 5px 6px;
+  color: var(--vscode-descriptionForeground);
+}
+.trace-pop header small {
+  font-weight: 400;
+}
+.trace-input {
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, var(--tr-border));
+  font:
+    12px/1.4 ui-monospace,
+    monospace;
+}
+.trace-input i:not(.codicon) {
+  height: 13px;
+  border-left: 1px solid currentColor;
+}
+.trace-deep-host .focus {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+.trace-input.invalid {
+  outline-color: var(--vscode-inputValidation-errorBorder);
+}
+.trace-validation {
+  color: var(--vscode-errorForeground);
+}
+.trace-choices {
+  margin-top: 4px;
+}
+.trace-check i:not(.codicon) {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--tr-border);
+  background: var(--vscode-input-background);
+}
+.trace-pop footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+.trace-button {
+  border: 1px solid var(--tr-border);
+  border-radius: 2px;
+}
+.trace-button.primary {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+.trace-owner-anchor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  background: var(--tr-bg);
+  border: 1px solid var(--tr-border);
+  border-radius: 3px;
+  width: max-content;
+  max-width: 100%;
+  color: var(--vscode-editor-foreground);
+}
+.trace-deep-host > .trace-owner-anchor {
+  position: absolute;
+  left: 12px;
+  bottom: 30px;
+}
+.trace-hover-host {
+  position: absolute;
+  left: clamp(8px, 16%, 115px);
+  top: 34%;
+  z-index: 4;
+  max-width: calc(100% - 30px);
+}
+.trace-hover-host.at-toolbar {
+  top: 35px;
+  left: clamp(40px, 14%, 76px);
+}
+.trace-owner-anchor.waiting {
+  background: var(--vscode-toolbar-hoverBackground, var(--tr-bg));
+}
+.trace-tooltip {
+  position: relative;
+  width: max-content;
+  max-width: min(300px, 100%);
+  margin: 6px 0 0 8px;
+  padding: 6px 8px;
+  background: var(--vscode-editorHoverWidget-background, var(--tr-bg));
+}
+.trace-tooltip strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  font-family: ui-monospace, monospace;
+}
+.trace-tooltip > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--vscode-descriptionForeground);
+}
+.trace-tooltip > div b {
+  font-weight: 400;
+  color: var(--vscode-editor-foreground);
+}
+.trace-tooltip kbd {
+  display: inline-block;
+  margin-top: 3px;
+}
+.trace-tooltip-arrow {
+  position: absolute;
+  top: -4px;
+  left: 9px;
+  width: 6px;
+  height: 6px;
+  background: inherit;
+  border-top: 1px solid var(--tr-border);
+  border-left: 1px solid var(--tr-border);
+  transform: rotate(45deg);
+}
+.trace-prompt-top {
+  align-items: flex-start;
+}
+@container (max-width:360px) {
+  .trace-menu-stack {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+  }
+  .trace-menu-stack .trace-menu {
+    font-size: 11px;
+  }
+  .trace-menu-stack .trace-menu:nth-child(3) {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+  }
+  .trace-menu [role^="menuitem"] {
+    min-height: 20px;
+  }
+}
+
+.trace-load-options,
+.trace-file-detail {
+  padding: 5px 6px;
+  border-top: 1px solid var(--tr-border);
+}
+.trace-load-options div,
+.trace-file-detail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.trace-load-options div {
+  min-height: 21px;
+}

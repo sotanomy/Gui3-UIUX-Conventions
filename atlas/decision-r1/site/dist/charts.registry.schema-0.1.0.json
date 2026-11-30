@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://gui3.local/schemas/charts.registry.schema.json",
+  "title": "GUI3 N11 Charts Federated Registry",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "node",
+    "package",
+    "version",
+    "group",
+    "stage",
+    "engine",
+    "entries",
+    "decisionTree",
+    "recipes"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "node": {
+      "const": "N11"
+    },
+    "package": {
+      "const": "@gui3/charts"
+    },
+    "version": {
+      "type": "string"
+    },
+    "group": {
+      "const": "engines"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "engine": {
+      "type": "object",
+      "required": [
+        "name",
+        "peerRange",
+        "renderers",
+        "license"
+      ],
+      "properties": {
+        "name": {
+          "const": "echarts"
+        },
+        "peerRange": {
+          "type": "string"
+        },
+        "renderers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "canvas",
+              "svg"
+            ]
+          }
+        },
+        "license": {
+          "const": "Apache-2.0"
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 6
+    },
+    "decisionTree": {
+      "type": "array",
+      "minItems": 6
+    },
+    "recipes": {
+      "type": "array",
+      "minItems": 6
+    }
+  }
+}

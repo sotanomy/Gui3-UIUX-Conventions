@@ -1,0 +1,14 @@
+import type { UIState } from "../../catalog/types";
+
+export const states: UIState[] = [
+  {
+    id: "collapsed", label: "Collapsed", description: "The Source row occupies a single line.",
+    trigger: "Close the source details.", acceptance: "The label remains visible and the properties are hidden.",
+    next: "expanded",
+  },
+  {
+    id: "expanded", label: "Expanded", description: "The sample rate and channel count appear below the row.",
+    trigger: "Activate Source.", acceptance: "The arrow turns down and both values appear.",
+    next: "collapsed",
+  },
+];

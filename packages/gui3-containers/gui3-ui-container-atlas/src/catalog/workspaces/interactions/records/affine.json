@@ -1,0 +1,95 @@
+{
+  "app": "AFFiNE",
+  "version": "AFFiNE Page editor with integrated BlockSuite at 81da59d (2026-11-25). Production build parity unverified.",
+  "sequence": "Focus an empty paragraph → type / → choose Table View → the empty line becomes a database table with a Title column and three rows.",
+  "owner": "Page root slash widget, active rich-text block, database block command",
+  "entry": "Valid text selection and inline range ending in /. Table View is unavailable inside edgeless text.",
+  "exit": "Execute a leaf action, press Escape, delete the trigger, or click away.",
+  "anchor": "Root popover uses the native selection range. A nested menu portals beside its triggering row, right-start or right-end.",
+  "focus": "Root mousedown preserves inline input focus. Opening a submenu explicitly focuses its portal. Final focus after Table View insertion is unverified.",
+  "escape": "Playground E2E expects both nested menu and root to close. Left closes only the nested menu.",
+  "outside": "Playground E2E clicks outside and expects the menu to disappear.",
+  "data": "Choosing a leaf removes slash/query before running its action. Table View inserts after selection and removes the empty line. Dismissal and execution are distinct.",
+  "gaps": "Integrated editor code and component-playground tests were inspected. Packaged app automation, post-insert focus and cloud persistence are unverified.",
+  "evidence": "Manual: Blocks → Basic blocks. SlashMenuWidget checks selection and invokes showSlashMenu. SlashMenu._handleClickItem cleans the query and dispatches the action. databaseSlashMenuConfig calls insertDatabaseBlockCommand. Playground specs cover submenu navigation, cancellation, outside click and insertion.",
+  "links": [
+    "https://docs.affine.pro/core-concepts/elements-of-affine/blocks#basic-blocks",
+    "https://github.com/toeverything/AFFiNE/blob/81da59d63d535d72ba677a097d9a0cc9a5871ade/blocksuite/affine/widgets/slash-menu/src/widget.ts#L104-L141",
+    "https://github.com/toeverything/AFFiNE/blob/81da59d63d535d72ba677a097d9a0cc9a5871ade/blocksuite/affine/widgets/slash-menu/src/slash-menu-popover.ts#L80-L104",
+    "https://github.com/toeverything/AFFiNE/blob/81da59d63d535d72ba677a097d9a0cc9a5871ade/blocksuite/affine/widgets/slash-menu/src/slash-menu-popover.ts#L207-L212",
+    "https://github.com/toeverything/AFFiNE/blob/81da59d63d535d72ba677a097d9a0cc9a5871ade/blocksuite/affine/widgets/slash-menu/src/slash-menu-popover.ts#L310-L321",
+    "https://github.com/toeverything/AFFiNE/blob/81da59d63d535d72ba677a097d9a0cc9a5871ade/blocksuite/affine/widgets/slash-menu/src/slash-menu-popover.ts#L399-L423",
+    "https://github.com/toeverything/AFFiNE/blob/81da59d63d535d72ba677a097d9a0cc9a5871ade/blocksuite/affine/blocks/database/src/configs/slash-menu.ts#L15-L48",
+    "https://github.com/toeverything/AFFiNE/blob/81da59d63d535d72ba677a097d9a0cc9a5871ade/tests/blocksuite/e2e/slash-menu.spec.ts#L69-L84",
+    "https://github.com/toeverything/AFFiNE/blob/81da59d63d535d72ba677a097d9a0cc9a5871ade/tests/blocksuite/e2e/slash-menu.spec.ts#L396-L443",
+    "https://github.com/toeverything/AFFiNE/blob/81da59d63d535d72ba677a097d9a0cc9a5871ade/tests/blocksuite/e2e/slash-menu.spec.ts#L779-L796",
+    "https://github.com/toeverything/AFFiNE/blob/81da59d63d535d72ba677a097d9a0cc9a5871ade/tests/affine-local/e2e/doc-info-modal.spec.ts#L40-L76",
+    "https://github.com/toeverything/AFFiNE/blob/81da59d63d535d72ba677a097d9a0cc9a5871ade/tests/affine-local/e2e/doc-info-modal.spec.ts#L86-L103",
+    "https://github.com/toeverything/AFFiNE/blob/81da59d63d535d72ba677a097d9a0cc9a5871ade/tests/blocksuite/e2e/slash-menu.spec.ts#L341-L374"
+  ],
+  "id": "affine",
+  "row": 11,
+  "title": "Insert a database from a paragraph",
+  "icon": "table",
+  "states": [
+    {
+      "id": "paragraph",
+      "label": "Empty paragraph",
+      "trigger": "Focus a blank line",
+      "description": "Place the caret in Page mode.",
+      "context": "Page · Lab notebook",
+      "items": [
+        "Trial notes",
+        "Empty paragraph"
+      ],
+      "selected": "Empty paragraph",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "slash-menu",
+      "label": "Database commands",
+      "trigger": "Type /",
+      "description": "The slash menu opens at the text range. Database is one group in the command list.",
+      "context": "Page · Lab notebook",
+      "items": [
+        "Trial notes",
+        "/"
+      ],
+      "selected": "/",
+      "layerTitle": "Database",
+      "layerItems": [
+        "Table View",
+        "Calendar View",
+        "Kanban View"
+      ]
+    },
+    {
+      "id": "table-view",
+      "label": "Table inserted",
+      "trigger": "Choose Table View",
+      "description": "The empty paragraph is removed and a table with three initial rows appears.",
+      "context": "Page · Lab notebook",
+      "items": [
+        "Trial notes",
+        "Table View"
+      ],
+      "selected": "Table View",
+      "layerTitle": "Title",
+      "layerItems": [
+        "Row 1",
+        "Row 2",
+        "Row 3"
+      ]
+    }
+  ],
+  "audit": {
+    "hover": "Hovering Other Headings opens its submenu in the slash-menu E2E test. A favorite page row also exposes an operation button on hover in the app test.",
+    "menu": "Page title bar More actions → Info displays the active page title in the Info modal.",
+    "submenu": "Other Headings opens on hover, Right or Enter. Left dismisses only that level.",
+    "popover": "The root menu follows the native text range. A submenu is positioned against its item on the right.",
+    "modal": "The header Info button, page overflow and all-documents View Info all lead to the Info modal. Focus trapping and outside dismissal are unverified.",
+    "inspector": "The Info modal shows the title of the selected page. A persistent contextual sidebar for this sequence is unverified.",
+    "keyboard": "Editor mousedown preserves typing focus. The nested portal receives focus; Escape from a submenu dismisses root and child in the test."
+  }
+}

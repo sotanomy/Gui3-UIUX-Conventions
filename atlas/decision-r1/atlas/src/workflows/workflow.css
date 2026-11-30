@@ -1,0 +1,28 @@
+:where(.gui3-root) .atlas-workflow{display:grid;gap:var(--gui3-space-4);min-inline-size:0}
+:where(.gui3-root) .atlas-workflow-row{display:flex;flex-wrap:wrap;gap:var(--gui3-space-3);align-items:end;min-inline-size:0}
+:where(.gui3-root) .atlas-workflow-field,:where(.gui3-root) .atlas-workflow-readout{display:grid;align-content:start;gap:var(--gui3-space-1);min-inline-size:0;max-inline-size:100%}
+:where(.gui3-root) .atlas-workflow-field>label,:where(.gui3-root) .atlas-workflow-readout>span{font-size:.87em}
+:where(.gui3-root) .atlas-workflow-readout{border-inline-start:var(--gui3-border-width) solid var(--gui3-border);padding-inline:.55rem}
+:where(.gui3-root) .atlas-workflow-readout>output{overflow-wrap:anywhere;white-space:pre-line;font-variant-numeric:tabular-nums}
+:where(.gui3-root) .atlas-workflow :is(input,select,button){max-inline-size:100%}
+:where(.gui3-root) .atlas-workflow input[type=range]{inline-size:min(var(--gui3-sidebar-min-width),100%);accent-color:var(--gui3-focus-ring)}
+:where(.gui3-root) .atlas-workflow hr{border:0;border-top:var(--gui3-border-width) solid var(--gui3-border);inline-size:100%;margin:.15rem 0}
+:where(.gui3-root) .atlas-workflow .wf-subsection{display:grid;gap:.45rem;border:var(--gui3-border-width) solid var(--gui3-border);padding:.55rem;min-inline-size:0}
+:where(.gui3-root) .atlas-workflow .wf-map{display:flex;align-items:stretch;gap:.35rem;flex-wrap:wrap}
+:where(.gui3-root) .atlas-workflow .wf-map>div{display:grid;align-content:center}
+:where(.gui3-root) .atlas-workflow .wf-keyrow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+:where(.gui3-root) .atlas-workflow .wf-keyrow>strong{font-size:.9em;min-inline-size:6rem}
+:where(.gui3-root) .atlas-workflow .wf-pane{container-type:inline-size;border:var(--gui3-border-width) solid var(--gui3-border);padding:.5rem;max-width:100%}
+:where(.gui3-root) .atlas-workflow .wf-panel-items{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+@container(max-width:15.625rem){:where(.gui3-root) .atlas-workflow .wf-panel-items{display:grid;grid-template-columns:minmax(0,1fr)}}
+:where(.gui3-root) .atlas-workflow :is(.wf-point,.wf-edge){border:var(--gui3-border-width) dashed var(--gui3-border);padding:.3rem .5rem}
+:where(.gui3-root) .atlas-workflow meter{inline-size:min(14em,100%)}
+:where(.gui3-root) .atlas-workflow .wf-figure{display:grid;gap:.2rem;border:var(--gui3-border-width) solid var(--gui3-border);margin:0;padding:.35rem .55rem;min-inline-size:0;color:var(--gui3-editor-fg);background:var(--gui3-editor-bg)}
+:where(.gui3-root) .atlas-workflow .wf-figure figcaption{font-size:.86em;font-weight:600}
+:where(.gui3-root) .atlas-workflow .wf-figure svg{width:min(100%,42em);height:auto;max-height:11em;display:block}
+:where(.gui3-root) .wf-chart-axis{stroke:currentColor;fill:none;opacity:.75;stroke-width:1}
+:where(.gui3-root) .wf-chart-label{fill:currentColor;font:var(--gui3-font-size-small) var(--gui3-font-ui)}
+:where(.gui3-root) .wf-chart-line,:where(.gui3-root) .wf-preview-ring{stroke:currentColor;stroke-width:1.5;fill:none}
+:where(.gui3-root) .wf-chart-dot,:where(.gui3-root) .wf-chart-diamond{fill:var(--gui3-editor-fg);stroke:var(--gui3-editor-bg)}
+:where(.gui3-root) .wf-commit-marker{stroke:var(--gui3-link-fg,currentColor);stroke-width:1.4;fill:currentColor}
+:where(.gui3-root) .wf-preview-marker{stroke:currentColor;stroke-dasharray:3 3;stroke-width:1.2;fill:none}

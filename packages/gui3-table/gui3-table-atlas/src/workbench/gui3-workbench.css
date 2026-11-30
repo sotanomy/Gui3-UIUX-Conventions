@@ -1,0 +1,25 @@
+.gui3-root.app {
+  --surface: var(--gui3-editor-bg); --ink: var(--gui3-editor-fg);
+  --muted: var(--gui3-muted-fg); --sidebar: var(--gui3-sidebar-bg);
+  --bar: var(--gui3-activity-bg); --bar-ink: var(--gui3-activity-fg);
+  --line: var(--gui3-border); --focus: var(--gui3-focus-ring);
+  --selected: var(--gui3-selection-inactive-bg); --hover: var(--gui3-hover-bg);
+  --button: var(--gui3-button-bg); --button-ink: var(--gui3-button-fg);
+  --status: var(--gui3-status-bg); --status-ink: var(--gui3-status-fg);
+  --input: var(--gui3-input-bg); --input-ink: var(--gui3-input-fg);
+  grid-template-rows: auto minmax(0, 1fr) var(--gui3-status-bar-height);
+  font-family: var(--gui3-font-ui); 
+}
+.gui3-root.app .mast {min-height:var(--gui3-title-bar-height); gap:.5rem; flex-wrap:wrap;}
+.gui3-root.app .mast-right { flex-wrap:wrap; gap:.3rem; min-width:0; }
+.gui3-root.app .mast-right select {min-height:var(--gui3-action-target-size); max-width:100%;}
+.gui3-root.app .activity button {height:var(--gui3-activity-item-size); color:var(--gui3-activity-inactive-fg); opacity:1;}
+.gui3-root.app .activity button:first-child {border-inline-start:0;}
+.gui3-root.app .activity button[aria-current="page"] {border-inline-start:var(--gui3-activity-indicator-width) solid var(--gui3-activity-active-border);color:var(--gui3-activity-fg);}
+.gui3-root.app .rail nav button[aria-current="page"] {background:var(--gui3-selection-inactive-bg); color:var(--gui3-selection-inactive-fg);}
+.gui3-root.app .rail nav:focus-within button[aria-current="page"] {background:var(--gui3-selection-bg); color:var(--gui3-selection-fg);}
+.gui3-root.app :focus-visible {outline:var(--gui3-focus-width) solid var(--gui3-focus-ring); outline-offset:calc(-1 * var(--gui3-focus-width));}
+@media(min-width:741px){.gui3-root.app .layout{grid-template-columns:var(--gui3-activity-bar-width) min(var(--gui3-sidebar-width),25vw) minmax(0,1fr);}}
+@media(max-width:620px){.gui3-root.app .mast>span{display:none}.gui3-root.app .mast-right>span{display:none}.gui3-root.app .mast-right{margin-left:auto}.gui3-root.app .mast{padding:.22rem .4rem}.gui3-root.app .mast-right select{font-size:.74rem}}
+.gui3-root.app .ta-preset-strip a {color:var(--gui3-link-fg);}
+.gui3-root.app .ta-feature-disclosure > summary small {color:var(--gui3-muted-fg);}

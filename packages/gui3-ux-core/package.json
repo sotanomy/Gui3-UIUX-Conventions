@@ -1,0 +1,65 @@
+{
+  "name": "@gui3/ux-core",
+  "version": "0.1.0",
+  "description": "Headless input, overlay and focus mechanics for GUI3 workbenches",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./dom": {
+      "types": "./src/dom/index.d.ts",
+      "import": "./src/dom/index.js"
+    },
+    "./icons": {
+      "types": "./src/Icon.d.ts",
+      "import": "./src/Icon.js"
+    },
+    "./icons/commercial": {
+      "types": "./src/commercial-icons.d.ts",
+      "import": "./src/commercial-icons.js"
+    },
+    "./registry": "./registry/ux-core.registry.json",
+    "./registry/ux-core.registry.json": "./registry/ux-core.registry.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "registry",
+    "notices",
+    "docs",
+    "node.graph.json",
+    "README.md",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "peerDependencies": {
+    "@gui3/tokens": "^0.4.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@gui3/tokens": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "19.2.0",
+    "@types/react-dom": "19.2.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.58.2",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "check": "node --test tests/*.test.mjs && tsc -p tests && node scripts/check-contract.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  }
+}

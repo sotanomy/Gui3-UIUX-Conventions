@@ -1,0 +1,415 @@
+/* Document objects stay in the artboard. Floating controls use its coordinate space. */
+.ais-blank-board {
+  position: absolute;
+  inset: 11% 14% 14%;
+  background: #faf9f5;
+  border: 1px solid #dedbd2;
+  box-shadow: 0 2px 8px #0004;
+}
+.ais-bounds {
+  position: absolute;
+  inset: 26% 32% 32%;
+  color: #447eff;
+}
+.ais-bounds.is-object {
+  border: 1px solid currentColor;
+  pointer-events: auto;
+}
+.ais-bounds.is-object i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border: 1px solid currentColor;
+}
+.ais-bounds.is-object i:nth-child(1) {
+  top: -3px;
+  left: -3px;
+}
+.ais-bounds.is-object i:nth-child(2) {
+  top: -3px;
+  right: -3px;
+}
+.ais-bounds.is-object i:nth-child(3) {
+  bottom: -3px;
+  left: -3px;
+}
+.ais-bounds.is-object i:nth-child(4) {
+  bottom: -3px;
+  right: -3px;
+}
+.ais-bounds.is-path {
+  inset: 17% 25% 24%;
+}
+.ais-path {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ais-task-position {
+  position: absolute;
+  z-index: 2;
+  bottom: 9%;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 12px);
+  transform: translateX(-50%);
+}
+.ais-taskbar, .ais-placement-menu, .ais-tool-tip, .ais-tool-menu, .ais-effect-dialog {
+  background: #343437;
+  border: 1px solid #5e5e62;
+  color: #f1f1f3;
+  box-shadow: 0 3px 9px #18171b50;
+  border-radius: 5px;
+}
+.ais-taskbar {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 2px;
+  padding: 3px;
+}
+.ais-grip {
+  color: #b1b1b6;
+  display: inline-flex;
+  min-width: 11px;
+}
+.ais-action, .ais-overflow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 24px;
+  padding: 0 5px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.ais-action + .ais-action, .ais-overflow {
+  border-left: 1px solid #555457;
+}
+.ais-overflow.is-open, .ais-tool-menu .is-current {
+  background: #4c4c51;
+}
+.ais-placement-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  padding: 4px;
+  min-width: 117px;
+}
+.ais-placement-menu > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 22px;
+  padding: 0 3px;
+}
+.ais-toolstrip {
+  color: #eee;
+  background: #333338;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0;
+}
+.ais-toolstrip > .codicon {
+  height: 21px;
+  display: grid;
+  place-items: center;
+}
+.ais-tool-group {
+  position: relative;
+  border-bottom: 2px solid #64a9ff;
+  height: 25px;
+  min-width: 24px;
+  background: #515156;
+}
+.ais-tool-hot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.ais-shape {
+  display: inline-block;
+  width: 14px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  margin: 0 2px;
+}
+.ais-shape.rounded {
+  border-radius: 3px;
+}
+.ais-shape.ellipse {
+  border-radius: 50%;
+}
+.ais-shape.polygon, .ais-shape.star {
+  background: currentColor;
+}
+.ais-shape.polygon {
+  clip-path: polygon(26% 2%,74% 2%,100% 50%,74% 98%,26% 98%,0 50%);
+}
+.ais-shape.star {
+  clip-path: polygon(50% 0%,62% 33%,99% 36%,71% 60%,80% 96%,50% 77%,20% 96%,29% 60%,1% 36%,38% 33%);
+}
+.ais-triangle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 9px;
+  height: 9px;
+  display: grid;
+  place-items: end;
+}
+.ais-triangle::after {
+  content: "";
+  border-style: solid;
+  border-width: 0 0 5px 5px;
+  border-color: transparent transparent #e2e2e7 transparent;
+}
+.ais-tool-tip, .ais-tool-menu {
+  position: absolute;
+  top: 59px;
+  left: 3px;
+  z-index: 2;
+}
+.ais-tool-tip {
+  border-radius: 3px;
+  padding: 5px 8px;
+}
+.ais-tool-tip kbd {
+  margin-left: 7px;
+}
+.ais-tool-menu {
+  min-width: 143px;
+  padding: 3px;
+}
+.ais-tool-menu > div {
+  display: grid;
+  grid-template-columns: 22px 1fr 13px;
+  align-items: center;
+  min-height: 23px;
+  padding: 0 3px;
+}
+.ais-new-ellipse {
+  position: absolute;
+  left: 63%;
+  top: 27%;
+  width: 17%;
+  aspect-ratio: 1;
+  border: 1px dashed #5171e7;
+}
+.ais-new-ellipse i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #df8172;
+  border: 1px solid #60313d;
+}
+.ais-panel {
+  color: #e7e7ea;
+  background: #353539;
+  font-size: 11px;
+  font-family: Arial, sans-serif;
+  line-height: 1.22;
+  text-align: left;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+.ais-panel-title, .ais-target {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  min-height: 26px;
+  border-bottom: 1px solid #56565b;
+}
+.ais-panel-title {
+  background: #2b2b2f;
+  font-weight: 600;
+  justify-content: space-between;
+}
+.ais-target {
+  background: #404045;
+  font-weight: 600;
+}
+.ais-target-patch {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: #eda45d;
+  border: 3px solid #334b5b;
+}
+.ais-attr-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  min-height: 23px;
+  border-bottom: 1px solid #4c4c50;
+}
+.ais-attr-row > span:first-child {
+  display: inline-flex;
+  align-items: center;
+}
+.ais-attr-row small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.ais-attr-row u {
+  color: #a5cbff;
+}
+.ais-attr-row em {
+  color: #c5c6cc;
+  font-family: Georgia, serif;
+}
+.ais-contents {
+  background: #39393e;
+  padding-left: 8px;
+  font-style: italic;
+}
+.ais-stroke-swatch, .ais-fill-swatch {
+  display: block;
+  min-width: 13px;
+  height: 13px;
+  background: #f9d8ae;
+  border: 3px solid #354458;
+}
+.ais-fill-swatch {
+  background: #e99162;
+  border: 1px solid #ccc;
+}
+.ais-appearance-sample {
+  position: absolute;
+  left: 45%;
+  top: 35%;
+  width: 24%;
+  aspect-ratio: 1.25;
+  border-radius: 48% 47% 15% 13%;
+  background: #e99162;
+  box-shadow: 4px 4px 4px #28334462;
+  border: 4px solid #354458;
+}
+.ais-appearance-sample.is-hidden {
+  border-color: transparent;
+}
+.ais-effect-dialog {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: min(166px,96%);
+  padding: 6px 8px;
+  line-height: 1.2;
+}
+.ais-effect-dialog > strong {
+  display: block;
+  margin-bottom: 5px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #636367;
+}
+.ais-effect-dialog > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+  align-items: center;
+  padding: 2px 0;
+}
+.ais-effect-dialog b, .ais-value-row b {
+  background: #252529;
+  border: 1px solid #636369;
+  border-radius: 2px;
+  padding: 2px 5px;
+  font-weight: 400;
+}
+.ais-effect-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  padding-top: 5px;
+}
+.ais-effect-dialog footer span, .ais-quick > span {
+  display: inline-block;
+  border: 1px solid #929296;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+.ais-effect-dialog footer span:last-child {
+  color: #232326;
+  background: #f1f1f1;
+}
+.ais-section {
+  padding: 5px 8px;
+  border-bottom: 1px solid #545458;
+}
+.ais-section > strong {
+  display: block;
+  margin-bottom: 3px;
+}
+.ais-value-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  min-height: 20px;
+}
+.ais-value-row b {
+  min-width: 40px;
+}
+.ais-more {
+  display: flex;
+  justify-content: flex-end;
+}
+.ais-more > span {
+  display: inline-flex;
+  padding: 0 3px;
+}
+.ais-quick > span {
+  font-size: 10px;
+  border-radius: 3px;
+  padding: 3px 6px;
+}
+.ais-type-selection {
+  position: absolute;
+  top: 64%;
+  left: 27%;
+  padding: 0 3px;
+  color: #192f44;
+  background: #fcf8ef;
+  border: 1px solid #447eff;
+  font: 600 clamp(13px,4cqw,32px)/1.05 Georgia,serif;
+}
+.ais-type-selection span {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  background: white;
+  border: 1px solid #447eff;
+  width: 5px;
+  height: 5px;
+}
+@container (max-width: 390px) {
+  .ais-action {
+    padding: 0 3px;
+    font-size: 9px;
+  }
+  .ais-action .codicon {
+    display: none;
+  }
+  .ais-bounds {
+    inset: 28% 24% 34%;
+  }
+  .ais-panel {
+    font-size: 10px;
+  }
+  .ais-panel-title,.ais-target,.ais-section {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}

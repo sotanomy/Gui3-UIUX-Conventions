@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta name="atlas-distribution" content="standalone" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GUI3 App Icon Atlas v6.5.2 — 1,300 Codicon-harmonized 16x16 icons (72 Authorized Marvell + 626 Clean Codicons + 602 SPDX OSS (incl. 64 Chip MIT + 24 Vault MIT)), 10 GUI3 6-file fixtures, Zero-Core-Patch contributes.icons, RSX-IPO React, W3C DTCG tokens, and SPDX-2.3 SBOM." />
+  <title>GUI3 App Icon Atlas · v6.5.2</title>
+  <style id="gui3-token-css">@@TOKENS@@</style>
+  <style id="gui3-icon-css">@@SLOTS@@</style>
+  <style>@@STYLE@@</style>
+  <script type="text/plain" id="atlas-notices">@@LICENSES@@</script>
+</head>
+<body class="gui3-root" data-gui3-theme="auto">
+  <div class="workbench" id="workbenchEl">
+    <!-- 1. TITLEBAR (GUI3 + Code-OSS WorkbenchTitlebar convention) -->
+    <header class="titlebar">
+      <button type="button" class="app-mark" id="btnGuideMark" title="About GUI3 App Icon Atlas v6.5.2 (Official Marvell Squared-M)" aria-label="About GUI3 App Icon Atlas v6.5.2">
+        <i class="codicon codicon-marvell"  aria-hidden="true"></i>
+      </button>
+      <div class="titlebar-name">
+        <strong>GUI3 App Icon Atlas</strong>
+        <span>v6.5.2</span>
+      </div>
+      <div class="titlebar-navigation">
+        <button type="button" class="icon-button" id="btnPrevContainer" title="Previous container" aria-label="Previous container">
+          <i class="codicon codicon-arrow-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-button" id="btnNextContainer" title="Next container" aria-label="Next container">
+          <i class="codicon codicon-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+      <button class="command-trigger" id="btnOpenSearch" aria-label="Search atlas" type="button">
+        <i class="codicon codicon-search" aria-hidden="true"></i>
+        <span>Search 1,300 icons, 10 GUI3 fixtures, 75 containers, or standards…</span>
+        <kbd>Ctrl+K</kbd> <kbd>/</kbd>
+      </button>
+      <div class="titlebar-right">
+        <a id="titleDlWoff2Link" class="font-dl-pill" download="custom-icons.woff2" href="data:font/woff2;base64,@@FONT_WOFF2@@" title="Download embedded custom-icons.woff2 (1,300 registered icons)"><i class="codicon codicon-cloud-download" aria-hidden="true"></i> Font .woff2</a>
+        <a id="titleDlTtfLink" class="font-dl-pill subtle" download="custom-icons.ttf" href="data:font/ttf;base64,@@FONT_TTF@@" title="Download embedded custom-icons.ttf">.ttf</a>
+        <a id="titleDlCssLink" class="font-dl-pill subtle" download="custom-icons.css" href="https://drive.google.com/drive/folders/1CwNYCC9q_45NmDGIcbLcfLM7uFgXT33J" title="Download custom-icons.css">.css</a>
+        <span class="local-label" title="Ponytail + GoogleChrome Modern Web Guidance verified">
+          <i class="codicon codicon-pass-filled" aria-hidden="true"></i>
+          MWG &middot; RSX-IPO &middot; v6.5
+        </span>
+        <button type="button" class="icon-button" id="btnToggleSidebar" aria-label="Toggle primary sidebar" title="Toggle primary sidebar (Ctrl+B)">
+          <i class="codicon codicon-layout-sidebar-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-button" id="btnTogglePanel" aria-label="Toggle Code-OSS bottom panel" title="Toggle Code-OSS Slot Tester & MWG Audit Panel (Ctrl+J)">
+          <i class="codicon codicon-layout-panel" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-button" id="btnToggleInspector" aria-label="Toggle element inspector" title="Toggle element inspector">
+          <i class="codicon codicon-layout-sidebar-right" aria-hidden="true"></i>
+        </button>
+        <label class="color-theme-selector" for="themeSelect" title="Code-OSS color theme">
+          <i class="codicon codicon-color-mode" aria-hidden="true"></i>
+          <select id="themeSelect" aria-label="Code-OSS color theme">
+            <option value="system">Follow system</option>
+            <option value="light">GitHub Light Default</option>
+            <option value="dark">One Dark Pro</option>
+            <option value="hc-dark">High Contrast Dark</option>
+            <option value="hc-light">High Contrast Light</option>
+          </select>
+          <i class="codicon codicon-chevron-down" aria-hidden="true"></i>
+        </label>
+      </div>
+    </header>
+
+    <!-- 2. ACTIVITY RAIL (color-scheme: only dark) -->
+    <nav class="activity-rail" aria-label="Workbench activity">
+      <div>
+        <button type="button" id="railMarvell" title="Marvell Connectivity, oDSP & PAM4/NRZ/PAM6 Suite (72 Authorized Icons)" aria-label="Marvell Connectivity and oDSP Suite">
+          <i class="codicon codicon-marvell" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="railChipDev" title="Chip-Development Engineering Suite for All 8 Silicon Teams (64 Clean-Room MIT Icons · Register DB, SoC, RTL, DV/UVM, Synth, DFT, PD, STA/Shmoo)" aria-label="Chip-Development Engineering Suite">
+          <i class="codicon codicon-register-database" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="railGui3" title="GUI3 Interactive Fixtures Lab (10 Templates · Chip Register DB + Vault MIT + Compact 40px + Marvell oDSP)" aria-label="GUI3 Interactive Fixtures Lab">
+          <i class="codicon codicon-inspect" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="railWorkspaces" title="Canvas & workspace icon atlas (21 apps)" aria-label="Canvas and workspace icon atlas">
+          <i class="codicon codicon-layout" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="railAdobe" title="32 Unified Icon Font & Silicon Ecosystems" aria-label="Icon font ecosystems">
+          <i class="codicon codicon-library" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="railAtlasBanner" title="v6.5.2 Standardized Atlas Summary, Marvell Proof &amp; Direct Font Hub (Relocated from Top Banner)" aria-label="Standardized Atlas summary and direct font downloads">
+          <i class="codicon codicon-cloud-download" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="railStandards" title="GUI3 v6.5 Standardization Hub (VS Code contributes.icons, RSX-IPO u32 Gui3Icon, W3C DTCG, JSON Schema, SPDX-2.3 SBOM)" aria-label="Standards and contracts hub">
+          <i class="codicon codicon-verified-filled" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="railTemplates" title="Release packages, webfonts & downloads (v6.5.2)" aria-label="Templates and downloads">
+          <i class="codicon codicon-package" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="railCatalog" title="Container & glyph explorer" aria-label="Container explorer">
+          <i class="codicon codicon-files" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="railPatterns" title="Browse functional UI categories" aria-label="Browse categories">
+          <i class="codicon codicon-symbol-class" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="railBrief" title="Icon & container design brief" aria-label="Design brief">
+          <i class="codicon codicon-notebook" aria-hidden="true"></i>
+          <span class="rail-badge" id="briefBadge" style="display:none;">0</span>
+        </button>
+        <button type="button" id="railSaved" title="Saved containers & starred icons" aria-label="Saved containers">
+          <i class="codicon codicon-star-empty" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div>
+        <button type="button" id="railGuide" title="GUI3 v6.5 Architecture, Standardization & ./app/ Guide" aria-label="Collection guide">
+          <i class="codicon codicon-book" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="railActions" popovertarget="actionsPopover" title="Collection & font downloads (Native Popover)" aria-label="Collection and font downloads">
+          <i class="codicon codicon-settings-gear" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 3. PRIMARY SIDEBAR TREE (<details>/<summary> + <search> landmark) -->
+    <aside class="catalog-sidebar" data-atlas-dock="explorer" id="explorerEl" aria-label="Explorer sidebar">
+      <div class="sidebar-heading">
+        <span>EXPLORER</span>
+        <i class="codicon codicon-ellipsis" aria-hidden="true"></i>
+      </div>
+      <div class="sidebar-project">
+        <i class="codicon codicon-symbol-color" aria-hidden="true"></i>
+        <strong>GUI3 ICON ATLAS</strong>
+        <span class="version-pill">v6.5.2</span>
+      </div>
+      <div class="tree-modes" role="tablist" aria-label="Explorer grouping">
+        <button id="modeMarvellBtn" type="button">Marvell <small>5</small></button>
+        <button id="modeChipBtn" type="button">Chip <small>5</small></button>
+        <button id="modeGui3Btn" type="button">GUI3 <small>10</small></button>
+        <button id="modeAppsBtn" class="active" type="button">Apps <small>43</small></button>
+        <button id="modeEcoBtn" type="button">Fonts <small>32</small></button>
+        <button id="modeSavedBtn" type="button">Saved <small id="savedCountLabel">0</small></button>
+      </div>
+      <search class="tree-filter" aria-label="Filter catalog">
+        <label class="sr-only" for="treeSearchInput">Filter GUI3 templates, apps, fonts or 1,300 icons</label>
+        <i class="codicon codicon-filter" aria-hidden="true"></i>
+        <input type="search" id="treeSearchInput" placeholder="Filter GUI3, apps, fonts or 1,300 icons…" />
+        <button type="button" class="icon-button" id="clearTreeSearchBtn" title="Clear filter" aria-label="Clear filter" style="display:none;">
+          <i class="codicon codicon-close" aria-hidden="true"></i>
+        </button>
+      </search>
+      <div class="tree-caption">
+        <span id="treeCaptionLeft">CONTAINERS</span>
+        <span id="treeCaptionRight">59 items</span>
+      </div>
+      <div class="tree-scroll" id="treeScroll" role="tree"></div>
+      <div class="sidebar-bottom">
+        <i class="codicon codicon-verified" aria-hidden="true"></i>
+        <div>
+          <strong>vscode-codicons 16&times;16 Wireframe</strong>
+          <span>1200 UPM &middot; 1px = 75 UPM &middot; 1,300 canonical icons (72 Marvell + 626 Codicons + 602 OSS)</span>
+        </div>
+      </div>
+    </aside>
+
+    <div role="separator" tabindex="0" aria-orientation="vertical" aria-controls="explorerEl" aria-label="Explorer width" data-atlas-sash="explorer"></div>
+    <!-- 4. CENTRAL EDITOR AREA (EditorTabs.tsx + ContainerPage.tsx / WorkspaceCollection.tsx) -->
+    <main class="editor-area">
+      <div class="editor-tabs" id="editorTabs" aria-label="Open containers"></div>
+      <div class="editor-scroll" id="editorScroll"></div>
+      <section class="codeoss-bottom-panel" id="bottomPanelEl" aria-label="Code-OSS bottom panel">
+        <div class="codeoss-panel-bar">
+          <div class="codeoss-panel-tabs" role="tablist" aria-label="Workbench diagnostics and slot tools">
+            <button type="button" data-bp-tab="slots" class="active"><i class="codicon codicon-window" aria-hidden="true"></i>SLOTS</button>
+            <button type="button" data-bp-tab="gui3parts"><i class="codicon codicon-inspect" aria-hidden="true"></i>GUI3 PARTS <span class="panel-pill">10</span></button>
+            <button type="button" data-bp-tab="contracts"><i class="codicon codicon-verified-filled" aria-hidden="true"></i>CONTRACTS <span class="panel-pill">6</span></button>
+            <button type="button" data-bp-tab="ecodiff"><i class="codicon codicon-compare" aria-hidden="true"></i>ECOSYSTEMS <span class="panel-pill">33</span></button>
+            <button type="button" data-bp-tab="subset"><i class="codicon codicon-package" aria-hidden="true"></i>SUBSET <span class="panel-pill" id="subsetCountPill">6</span></button>
+            <button type="button" data-bp-tab="problems"><i class="codicon codicon-pass" aria-hidden="true"></i>MWG <span class="panel-pill">0</span></button>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <span style="font-size:0.66rem;color:var(--muted);">Ctrl+J</span>
+            <button type="button" class="icon-button" id="btnCloseBottomPanel" title="Hide bottom panel (Ctrl+J)"><i class="codicon codicon-close"></i></button>
+          </div>
+        </div>
+        <div class="codeoss-panel-body" id="bottomPanelBody"></div>
+      </section>
+    </main>
+
+    <!-- 5. RIGHT ELEMENT INSPECTOR (ElementInspector.tsx convention) -->
+    <aside class="element-inspector" data-atlas-dock="inspector" id="inspectorEl" aria-label="Element inspector">
+      <div class="inspector-heading">
+        <span>ELEMENT INSPECTOR</span>
+        <div class="inspector-heading-actions">
+          <button class="inspector-icon-button" id="btnPinGlyph" title="Pin inspected glyph" aria-label="Pin inspected glyph">
+            <i class="codicon codicon-pinned" aria-hidden="true"></i>
+          </button>
+          <button class="inspector-icon-button" id="btnCloseInspector" title="Hide element inspector" aria-label="Hide element inspector">
+            <i class="codicon codicon-close" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="inspector-mode" id="inspectorModeBar">
+        <i class="codicon codicon-inspect" id="inspectorModeIcon" aria-hidden="true"></i>
+        <span id="inspectorModeText">Live inspection</span>
+        <span class="inspector-mode-key" id="inspectorModeKey">HOVER &middot; FOCUS &middot; CLICK</span>
+      </div>
+      <details class="atlas-layout"><summary>Layout</summary>
+        <label>Content density<select id="atlasDensity"><option value="compact">Compact</option><option value="comfortable">Comfortable</option><option value="touch">Touch</option></select></label>
+        <label>Explorer width (px)<input type="number" data-atlas-width="explorer" step="1"></label>
+        <label>Inspector width (px)<input type="number" data-atlas-width="inspector" step="1"></label>
+        <button type="button" data-atlas-reset-widths>Reset pane widths</button>
+      </details>
+      <div class="inspector-scroll" id="inspectorBody"></div>
+    </aside>
+
+    <div role="separator" tabindex="0" aria-orientation="vertical" aria-controls="inspectorEl" aria-label="Inspector width" data-atlas-sash="inspector"></div>
+    <!-- 6. STATUSBAR (workbench.css convention) -->
+    <footer class="statusbar">
+      <div>
+        <span><i class="codicon codicon-remote" aria-hidden="true"></i> Codicon 16&times;16 &middot; 1200 UPM</span>
+        <button type="button" id="statusWorkspacesBtn"><i class="codicon codicon-layout" aria-hidden="true"></i> 21 Workspace Apps</button>
+        <button type="button" id="statusEcoBtn"><i class="codicon codicon-library" aria-hidden="true"></i> 32 Font &amp; Silicon Sets</button>
+        <button type="button" id="statusPanelBtn" title="Toggle Code-OSS Bottom Panel (Ctrl+J)"><i class="codicon codicon-pass" aria-hidden="true"></i> 0 Problems &middot; Slot Tester</button><span id="statusGlyphStat"><i class="codicon codicon-check" aria-hidden="true"></i> 1,300 Icons (72 Marvell + 626 Clean Codicons + 602 SPDX OSS (incl. 64 Chip MIT + 24 Vault MIT))</span>
+      </div>
+      <div>
+        <span id="statusActiveSlug">marvell &middot; 0xF600 Marvell Approved</span>
+        <button type="button" id="statusDlWoff2Btn" title="Download custom-icons.woff2"><i class="codicon codicon-cloud-download" aria-hidden="true"></i> .woff2 (105.4 KB)</button>
+        <button type="button" id="statusThemeBtn"><i class="codicon codicon-color-mode" aria-hidden="true"></i> <span id="statusThemeLabel">Follow system</span></button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- NATIVE POPOVER API + CSS ANCHOR POSITIONING (MWG declarative-dialog-popover-control) -->
+  <div id="actionsPopover" popover="auto" class="collection-popover" role="region" aria-label="Collection and font downloads">
+    <strong>GUI3 v6.5.2 Standardized Font &amp; Contract Actions</strong>
+    <button type="button" id="menuDlWoff2"><i class="codicon codicon-cloud-download" aria-hidden="true"></i> Download custom-icons.woff2 (105.4 KB)</button>
+    <button type="button" id="menuDlTtf"><i class="codicon codicon-cloud-download" aria-hidden="true"></i> Download custom-icons.ttf</button>
+    <button type="button" id="menuDlCss"><i class="codicon codicon-file-code" aria-hidden="true"></i> Download custom-icons.css (3,667 selectors)</button>
+    <button type="button" id="menuDlGui3Tsx"><i class="codicon codicon-symbol-interface" aria-hidden="true"></i> Download RSX-IPO Gui3Icon.tsx (u32 IconId)</button>
+    <button type="button" id="menuDlVsCodeJson"><i class="codicon codicon-extensions" aria-hidden="true"></i> Download vscode-icons-contribution.json</button>
+    <button type="button" id="menuDlDtcgJson"><i class="codicon codicon-symbol-color" aria-hidden="true"></i> Download W3C DTCG Tokens (.dtcg.json)</button>
+    <button type="button" id="menuDlSpdxJson"><i class="codicon codicon-shield" aria-hidden="true"></i> Download SPDX-2.3 SBOM (.spdx.json)</button>
+    <button type="button" id="menuDlTsx"><i class="codicon codicon-code" aria-hidden="true"></i> Download Drop-In Icon.tsx</button>
+    <button type="button" id="menuDlFindings"><i class="codicon codicon-markdown" aria-hidden="true"></i> Download v6.5.2 Findings (.md)</button>
+    <button type="button" id="menuDlSelfHtml"><i class="codicon codicon-browser" aria-hidden="true"></i> Download Standalone HTML (v6.5.2)</button>
+  </div>
+
+  <!-- NATIVE TOP-LAYER <dialog closedby="any"> + <search> + IME-SAFE ENTER (MWG html & ime-safe-enter-submit) -->
+  <dialog id="paletteDialog" class="palette-dialog" closedby="any" aria-label="GUI3 Quick Open Palette">
+    <search class="palette-input" aria-label="Quick open icons, GUI3 fixtures, and containers">
+      <form id="paletteSearchForm" style="display:flex;align-items:center;gap:8px;width:100%;margin:0;">
+        <label class="sr-only" for="paletteInput">Search 1,300 icons, 10 GUI3 fixtures, or 75 containers</label>
+        <i class="codicon codicon-search" aria-hidden="true"></i>
+        <input type="search" id="paletteInput" autocomplete="off" placeholder="Jump to any icon, Marvell oDSP glyph, or GUI3 fixture (e.g. marvell, eye-pam6, marvell-ara, chevron-up)…" style="flex:1;border:0;background:transparent;color:inherit;outline:none;font-size:0.86rem;" />
+        <button type="submit" class="subtle-button" style="min-height:22px;padding:1px 8px;font-size:11px;">Go</button>
+      </form>
+      <form method="dialog" style="margin:0;">
+        <button type="submit" class="icon-button" title="Close Quick Open (Esc)" aria-label="Close Quick Open"><i class="codicon codicon-close" aria-hidden="true"></i></button>
+      </form>
+    </search>
+    <div class="palette-scopes" id="paletteScopes">
+      <button type="button" data-pscope="all" class="active">All Icons (1,300)</button>
+      <button type="button" data-pscope="chipmit">Chip Engineering (64)</button>
+      <button type="button" data-pscope="commercial">Commercial Safe (1,228)</button>
+      <button type="button" data-pscope="vaultmit">Vault MIT Pack (24)</button>
+      <button type="button" data-pscope="marvell">Internal Marvell (72)</button>
+      <button type="button" data-pscope="mitonly">MIT / ISC / Apache / CC0 / OFL (602)</button>
+      <button type="button" data-pscope="codicons">Clean Codicons (626)</button>
+      <button type="button" data-pscope="gui3">GUI3 Fixtures (10)</button>
+      <button type="button" data-pscope="ecosystems">Font Sets (32)</button>
+      <button type="button" data-pscope="workspaces">Workbenches (43)</button>
+    </div>
+    <div class="palette-caption">
+      <span>TOP-LAYER &lt;DIALOG&gt; &middot; IME-SAFE ENTER &middot; JUMP TO ICON OR FIXTURE</span>
+      <span id="paletteCount">59 matches</span>
+    </div>
+    <div class="palette-results" id="paletteResults"></div>
+    <footer style="display:flex;gap:14px;padding:7px 12px;border-top:1px solid var(--line);font-size:0.72rem;color:var(--muted);background:var(--panel);">
+      <span><kbd>&uarr;&darr;</kbd> navigate</span>
+      <span><kbd>Enter</kbd> Open result</span>
+      <span><kbd>Esc</kbd> or backdrop light-dismiss</span>
+    </footer>
+  </dialog>
+
+  <div class="toast" id="toastEl" role="status" aria-live="polite" style="display:none;">
+    <i class="codicon codicon-info" aria-hidden="true"></i>
+    <span id="toastMsg">Copied</span>
+  </div>
+
+  <script>@@SCRIPT@@</script>
+</body>
+</html>

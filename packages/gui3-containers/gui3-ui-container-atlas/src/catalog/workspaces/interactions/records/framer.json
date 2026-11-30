@@ -1,0 +1,90 @@
+{
+  "app": "Framer",
+  "version": "Framer website builder editor; Help article updated 2026-11-19. SaaS build unspecified.",
+  "sequence": "Open a text style in Assets → Edit Style modal → Add Breakpoint → edit Tablet line height. Bound text uses the shared style’s breakpoint-specific typography.",
+  "owner": "Assets sidebar → Styles → Edit Style modal → Breakpoints",
+  "entry": "An existing project text style is opened. A new style can first be created with Assets › Styles › + › Text.",
+  "exit": "Closing action and commit timing unspecified.",
+  "anchor": "Edit Style modal belongs to selected style. Right properties panel › Text › Styles instead applies that style to selected text.",
+  "focus": "Initial, trapped and restored keyboard focus unknown.",
+  "escape": "Unverified for Edit Style.",
+  "outside": "Unverified for Edit Style.",
+  "data": "Desktop, Tablet and Mobile typography settings belong to a single shared style. Edits affect uses throughout the project. The × by an applied style removes its application to selected text.",
+  "links": [
+    "https://www.framer.com/help/articles/how-to-use-text-styles/#add-breakpoint-specific-styles",
+    "https://www.framer.com/help/articles/how-to-use-text-styles/#apply-a-text-style",
+    "https://www.framer.com/developers/plugins-introduction",
+    "https://www.framer.com/help/articles/unlink-components/",
+    "https://www.framer.com/help/articles/light-and-dark-mode-options/",
+    "https://www.framer.com/help/articles/best-practices-for-setting-up-a-component-library/",
+    "https://www.framer.com/help/articles/layout-grids/#show-layout-guides"
+  ],
+  "gaps": "Editor state handler, save/cancel timing, and UI tests unverified. Framer plugin API describes integrations.",
+  "evidence": "Official Help › Using text styles › Add breakpoint-specific styles, Apply a text style, Manage text styles and FAQ.",
+  "id": "framer",
+  "row": 3,
+  "title": "Edit breakpoint typography",
+  "icon": "text-size",
+  "states": [
+    {
+      "id": "style",
+      "label": "Shared text style",
+      "trigger": "Open Assets › Styles",
+      "description": "Select an existing project text style. Body is an illustrative name.",
+      "context": "Assets · Styles",
+      "items": [
+        "Body",
+        "Heading"
+      ],
+      "selected": "Body",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "dialog",
+      "label": "Edit Style dialog",
+      "trigger": "Open Body",
+      "description": "The dialog exposes breakpoint settings for this style.",
+      "context": "Assets · Styles",
+      "items": [
+        "Body",
+        "Heading"
+      ],
+      "selected": "Body",
+      "layerTitle": "Edit Style",
+      "layerItems": [
+        "Breakpoints",
+        "Add Breakpoint"
+      ]
+    },
+    {
+      "id": "tablet",
+      "label": "Tablet settings",
+      "trigger": "Add Breakpoint and configure Tablet",
+      "description": "Tablet typography belongs to the same shared style. The line-height value is illustrative.",
+      "context": "Body · Typography",
+      "items": [
+        "Desktop (L)",
+        "Tablet (M)",
+        "Mobile (S)"
+      ],
+      "selected": "Tablet (M)",
+      "layerTitle": "Edit Style",
+      "layerItems": [
+        "Font size",
+        "Line height · 1.4",
+        "Letter spacing",
+        "Paragraph spacing"
+      ]
+    }
+  ],
+  "audit": {
+    "hover": "Unknown for hover-revealed controls in the Assets style flow.",
+    "menu": "Assets color style overflow → Remove Dark Style. Right-clicking a linked component → Unlink creates a local editable copy.",
+    "submenu": "With a breakpoint selected, open the Framer logo menu, hover View and choose Show Guides. Without a selected breakpoint the item is absent.",
+    "popover": "Unknown for an anchored popover in Edit Style.",
+    "modal": "Opening a text style launches Edit Style. Edit Component for linked components separately offers unlinking one instance or replacing all.",
+    "inspector": "Selecting text exposes Text → Styles in the right panel; choosing a style applies it, and × removes the association.",
+    "keyboard": "Command+/ (macOS) or Ctrl+/ (Windows) opens Quick Menu for component search. Edit Style initial and restored focus are unknown."
+  }
+}

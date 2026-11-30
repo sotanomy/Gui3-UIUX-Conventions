@@ -1,0 +1,111 @@
+{
+  "name": "@gui3/qa",
+  "version": "0.1.0-alpha.1",
+  "description": "Dual-mode Playwright + Code-OSS ICommandService conformance harness, 48-profile token verifier, WCAG 2.2 AA contrast/ARIA checks, and offline visual diffing for GUI3",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "gui3-qa": "./bin/gui3-qa.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./matrix": {
+      "types": "./dist/matrix.d.ts",
+      "import": "./dist/matrix.js"
+    },
+    "./contrast": {
+      "types": "./dist/contrast.d.ts",
+      "import": "./dist/contrast.js"
+    },
+    "./geometry": {
+      "types": "./dist/geometry.d.ts",
+      "import": "./dist/geometry.js"
+    },
+    "./a11y": {
+      "types": "./dist/a11y.d.ts",
+      "import": "./dist/a11y.js"
+    },
+    "./visual": {
+      "types": "./dist/visual.d.ts",
+      "import": "./dist/visual.js"
+    },
+    "./host": {
+      "types": "./dist/host.d.ts",
+      "import": "./dist/host.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    },
+    "./report": {
+      "types": "./dist/report.d.ts",
+      "import": "./dist/report.js"
+    },
+    "./fixtures": {
+      "types": "./dist/fixtures.d.ts",
+      "import": "./dist/fixtures.js"
+    },
+    "./styles.css": "./src/styles.css",
+    "./fonts/custom-icons.woff2": "./fonts/custom-icons.woff2",
+    "./fonts/custom-icons.css": "./fonts/custom-icons.css",
+    "./fonts/gui3-icon.css": "./fonts/gui3-icon.css",
+    "./node.graph.json": "./node.graph.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/*.css",
+    "bin",
+    "fonts",
+    "notices",
+    "docs",
+    "scripts",
+    "node.graph.json",
+    "AGENTS.md",
+    "README.md",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "peerDependencies": {
+    "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2 || ^0.1.0",
+    "@gui3/tokens": "^0.4.0",
+    "@gui3/ux-core": "^0.1.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@gui3/tokens": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@gui3/lint": "0.1.0",
+    "@types/node": "^20.11.0 || ^22.0.0 || ^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "axe-core": "^4.11.0",
+    "playwright": "^1.58.2",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "gui3-lint --max-warnings 0 src",
+    "check:manifest": "node scripts/check-manifest.mjs",
+    "check": "npm run check:manifest && npm test"
+  }
+}

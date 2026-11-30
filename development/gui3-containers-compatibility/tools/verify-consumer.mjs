@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import * as containers from '@gui3/containers';
+
+const require = createRequire(import.meta.url);
+const readPackageJson = subpath => JSON.parse(readFileSync(require.resolve(subpath), 'utf8'));
+const metadata = readPackageJson('@gui3/containers/package.json');
+const registry = readPackageJson('@gui3/containers/registry');
+assert.equal(metadata.version, '0.1.0-alpha.3');
+assert.equal(registry.version, metadata.version);
+assert.deepEqual(Object.keys(containers).sort(), registry.entries.map(entry => entry.name).sort());
+assert.equal(containers.ActionBar, containers.Toolbar);
+assert.doesNotThrow(() => require.resolve('@gui3/containers/styles.css'));
+const markup = renderToStaticMarkup(createElement(containers.CollapsibleSection, {title:'Inspector'}, 'Signal A'));
+assert.match(markup, /aria-expanded=/);
+assert.match(markup, /Inspector/);
+console.log('Packed @gui3/containers ' + metadata.version + ': ' + registry.entries.map(entry => entry.name).join(', '));

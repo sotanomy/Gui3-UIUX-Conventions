@@ -1,0 +1,56 @@
+{
+  "name": "@gui3/lint",
+  "version": "0.1.0",
+  "description": "ESLint and Stylelint rules for GUI3 workbench packages",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "exports": {
+    ".": "./src/eslint.mjs",
+    "./eslint": "./src/eslint.mjs",
+    "./stylelint": "./src/stylelint.mjs",
+    "./stylelint-config": "./src/stylelint-config.mjs",
+    "./registry": "./src/registry.mjs",
+    "./eslint-config": "./src/eslint-config.mjs"
+  },
+  "bin": {
+    "gui3-lint": "./bin/gui3-lint.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "data",
+    "node.graph.json",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --test && node scripts/check-manifest.mjs",
+    "test": "node --test",
+    "bench": "node scripts/benchmark.mjs"
+  },
+  "dependencies": {
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^10.16.0",
+    "postcss-selector-parser": "^7.1.0",
+    "postcss-value-parser": "^4.2.0",
+    "stylelint": "^17.16.0",
+    "typescript": "~5.9.3"
+  },
+  "peerDependencies": {
+    "@gui3/tokens": "^0.4.0 || ^1.0.0",
+    "@gui3/standards": "^0.4.1 || ^1.0.0",
+    "@gui3/icons-meta": "*"
+  },
+  "peerDependenciesMeta": {
+    "@gui3/tokens": {
+      "optional": true
+    },
+    "@gui3/standards": {
+      "optional": true
+    },
+    "@gui3/icons-meta": {
+      "optional": true
+    }
+  }
+}

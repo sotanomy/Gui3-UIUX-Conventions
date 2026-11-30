@@ -1,0 +1,57 @@
+.gui3-root .scenario-details {
+  color: var(--gui3-sidebar-fg);
+  font: var(--gui3-font-size)/1.48 var(--gui3-font-ui);
+  overflow-wrap: anywhere;
+}
+.gui3-root .scenario-details .sd-heading,
+.gui3-root .scenario-details .sd-steps {
+  padding-inline: 14px;
+}
+.gui3-root .scenario-details .sd-heading { padding-block: 13px 5px; }
+.gui3-root .scenario-details .sd-heading h2 { margin: 0; font-size: 1.075em; font-weight: 600; }
+.gui3-root .scenario-details .sd-steps { padding-bottom: 14px; }
+.gui3-root .scenario-details .sd-steps h3 {
+  margin: 11px 0 3px;
+  font-size: inherit;
+  font-weight: 600;
+}
+.gui3-root .scenario-details .sd-steps p { margin: 0; }
+.gui3-root .scenario-details .sd-steps button { margin-block-start: 8px; }
+.gui3-root .scenario-details .sd-group { border-block-start: var(--gui3-border-width) solid var(--gui3-border); }
+.gui3-root .scenario-details .sd-group summary {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: var(--gui3-row-height);
+  padding: 4px 12px;
+  cursor: pointer;
+  color: var(--gui3-sidebar-fg);
+  font-weight: 600;
+  list-style: none;
+}
+.gui3-root .scenario-details .sd-group summary::-webkit-details-marker { display: none; }
+.gui3-root .scenario-details .sd-group summary::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  flex: 0 0 auto;
+}
+.gui3-root .scenario-details .sd-group[open] summary::before { transform: rotate(45deg); }
+.gui3-root .scenario-details .sd-group summary:hover { background: var(--gui3-hover-bg); }
+.gui3-root .scenario-details .sd-group summary:focus-visible { outline-offset: -2px; }
+.gui3-root .scenario-details .sd-group dl { margin: 0; padding: 7px 14px 12px; }
+.gui3-root .scenario-details .sd-group dd { margin: 0; }
+.gui3-root .scenario-details .sd-group dl > div + div { margin-block-start: 8px; }
+.gui3-root .scenario-details .sd-key-list > div { display: flex; align-items: baseline; gap: 8px; }
+.gui3-root .scenario-details .sd-key-list dt { flex: none; }
+.gui3-root .scenario-details .sd-key-list kbd { white-space: nowrap; }
+.gui3-root .scenario-details .sd-key-list dd,
+.gui3-root .scenario-details .sd-api-list dd,
+.gui3-root .scenario-details .sd-refs dt { color: var(--gui3-muted-fg); }
+.gui3-root .scenario-details .sd-api-list dt { margin-bottom: 2px; }
+.gui3-root .scenario-details .sd-api-list code { font-family: var(--gui3-font-mono); color: var(--gui3-syntax-keyword-fg); }
+.gui3-root .scenario-details .sd-refs dt { font-size: var(--gui3-font-size-small); }
+.gui3-root .scenario-details .sd-refs a { color: var(--gui3-link-fg); text-underline-offset: 2px; }

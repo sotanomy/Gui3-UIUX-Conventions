@@ -1,0 +1,87 @@
+{
+  "app": "tldraw",
+  "version": "Default tldraw editor UI, package 5.6.2 at 61d3d99f9f67. A host application can replace the menu.",
+  "sequence": "Select an unlocked shape → right-click → Edit → Toggle locked (or Shift+L) → shape becomes locked and selection clears. Right-click the locked shape to reach the unlock action.",
+  "owner": "Canvas, default context menu, Edit submenu",
+  "entry": "Editable editor with a shape selected. Read-only mode and empty selection do not perform the lock.",
+  "exit": "Invoking the action updates the shape. Closing the menu clears a sole locked selection if still selected.",
+  "anchor": "Context menu at pointer, non-modal portal inside the editor container. Touch long-press requires Select.",
+  "focus": "On Escape the handler focuses the editor container. Close-time restoration is suppressed when another element already holds focus.",
+  "escape": "The editor intercepts Escape to avoid losing shape focus; exact submenu stepping remains unverified.",
+  "outside": "Outside pointer/focus events pass to the menu primitive except for a 500 ms dismissal grace period after a coarse-pointer open.",
+  "data": "Action marks a history stop, then Editor.toggleLock updates isLocked. A mixed selection becomes all locked and deselects. An entirely locked selection unlocks.",
+  "links": [
+    "https://tldraw.dev/sdk-features/locked-shapes#locking-in-the-ui",
+    "https://github.com/tldraw/tldraw/blob/61d3d99f9f679e525c2ffbadec115160534d0162/packages/tldraw/package.json#L2-L4",
+    "https://github.com/tldraw/tldraw/blob/61d3d99f9f679e525c2ffbadec115160534d0162/packages/tldraw/src/lib/ui/components/ContextMenu/DefaultContextMenuContent.tsx#L42-L47",
+    "https://github.com/tldraw/tldraw/blob/61d3d99f9f679e525c2ffbadec115160534d0162/packages/tldraw/src/lib/ui/components/menu-items.tsx#L235-L264",
+    "https://github.com/tldraw/tldraw/blob/61d3d99f9f679e525c2ffbadec115160534d0162/packages/tldraw/src/lib/ui/context/actions.tsx#L1955-L1965",
+    "https://github.com/tldraw/tldraw/blob/61d3d99f9f679e525c2ffbadec115160534d0162/packages/editor/src/lib/editor/Editor.ts#L7309-L7336",
+    "https://github.com/tldraw/tldraw/blob/61d3d99f9f679e525c2ffbadec115160534d0162/packages/tldraw/src/lib/ui/components/ContextMenu/DefaultContextMenu.tsx#L54-L82",
+    "https://github.com/tldraw/tldraw/blob/61d3d99f9f679e525c2ffbadec115160534d0162/packages/tldraw/src/lib/ui/components/ContextMenu/DefaultContextMenu.tsx#L93-L143",
+    "https://github.com/tldraw/tldraw/blob/61d3d99f9f679e525c2ffbadec115160534d0162/packages/tldraw/src/lib/ui/components/ContextMenu/DefaultContextMenu.tsx#L173-L204",
+    "https://github.com/tldraw/tldraw/blob/61d3d99f9f679e525c2ffbadec115160534d0162/packages/tldraw/src/test/commands/lockShapes.test.ts#L83-L101",
+    "https://tldraw.dev/sdk-features/ui-components#key-components",
+    "https://github.com/tldraw/tldraw/blob/61d3d99f9f679e525c2ffbadec115160534d0162/packages/tldraw/src/lib/ui/components/MobileStylePanel.tsx#L48-L80",
+    "https://github.com/tldraw/tldraw/blob/61d3d99f9f679e525c2ffbadec115160534d0162/packages/tldraw/src/test/ui/ConfirmOpenLinkDialog.test.tsx#L37-L64",
+    "https://github.com/tldraw/tldraw/blob/61d3d99f9f679e525c2ffbadec115160534d0162/packages/tldraw/src/lib/ui.css#L1005-L1056"
+  ],
+  "gaps": "Hosted tldraw.com menu overrides, deployed revision, initial menu-item focus and keyboard submenu traversal unverified.",
+  "evidence": "Default editor UI source plus editor command implementation and matching upstream command assertions. Source read; upstream tests not executed.",
+  "id": "tldraw",
+  "row": 9,
+  "title": "Lock the selected shape",
+  "icon": "lock",
+  "states": [
+    {
+      "id": "shape-selected",
+      "label": "Shape selected",
+      "trigger": "Select a shape",
+      "description": "The unlocked rectangle has selection handles.",
+      "context": "Canvas · selection: rectangle",
+      "items": [
+        "Rectangle · unlocked"
+      ],
+      "selected": "Rectangle · unlocked",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "context-edit",
+      "label": "Edit submenu",
+      "trigger": "Right-click, then open Edit",
+      "description": "Default editor context menu contains a nested Edit group when eligible.",
+      "context": "Canvas · selection: rectangle",
+      "items": [
+        "Rectangle · unlocked"
+      ],
+      "selected": "Rectangle · unlocked",
+      "layerTitle": "Edit",
+      "layerItems": [
+        "Toggle locked   ⇧L"
+      ]
+    },
+    {
+      "id": "shape-locked",
+      "label": "Shape locked",
+      "trigger": "Choose Toggle locked",
+      "description": "The rectangle remains on the page, loses its selection handles and resists normal pointer moves.",
+      "context": "Canvas · selection: none",
+      "items": [
+        "Rectangle · locked"
+      ],
+      "selected": "",
+      "layerTitle": "",
+      "layerItems": []
+    }
+  ],
+  "audit": {
+    "hover": "In Pages, the trailing submenu button appears on hover or keyboard-visible focus. It stays visible while open and on coarse pointers; drag styling suppresses it during a page reorder.",
+    "menu": "A canvas right-click opens the default non-modal context menu. Coarse-pointer long-press entry requires Select.",
+    "submenu": "The Edit submenu builds enabled actions for the selection, including Toggle locked.",
+    "popover": "MobileStylePanel opens at the toolbar button, above a horizontal toolbar or to the right of a vertical one. Closing clears isChangingStyle.",
+    "modal": "Clicking a shape link with an unknown app scheme prompts before opening. Upstream tests assert the URL opens only after confirmation.",
+    "inspector": "Default StylePanel exposes styles for selected shapes. It is in the desktop top-right zone and available through the mobile toolbar.",
+    "keyboard": "Shift+L invokes the lock action. The open context menu intercepts Escape and focuses the editor container."
+  }
+}

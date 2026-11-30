@@ -1,0 +1,90 @@
+{
+  "app": "Jitter",
+  "version": "Jitter web editor. Create custom animations dated 2026-07-23. Build number unverified.",
+  "sequence": "Select a layer. In Animate, choose New animation, Custom, then Move. The editor adds a timeline action. Select the action to reopen Animate and edit its parameters.",
+  "owner": "Selected layer, Property panel Animate tab and timeline action",
+  "entry": "Layer selected with properties supported by the chosen operation.",
+  "exit": "Choosing the animation type creates an action. Picker dismissal and cancel conditions unverified.",
+  "anchor": "Nested navigation starts in the Animate tab. Exact floating geometry unverified.",
+  "focus": "Unverified.",
+  "escape": "Unverified.",
+  "outside": "Unverified.",
+  "data": "An editable Move action changes position over time. Right-click a non-text layer preset in the timeline and choose Convert to actions to expose the constituent actions.",
+  "links": [
+    "https://help.jitter.video/en/articles/14136797-create-custom-animations",
+    "https://help.jitter.video/en/articles/14111550-create-your-first-animation",
+    "https://help.jitter.video/en/articles/18474513-refine-your-animations",
+    "https://help.jitter.video/en/articles/5362528-change-the-scene-duration",
+    "https://help.jitter.video/en/articles/5367931-copy-animations-between-layers",
+    "https://help.jitter.video/en/articles/14111802-work-with-the-timeline",
+    "https://help.jitter.video/en/articles/16414495-design-and-animate-modes"
+  ],
+  "gaps": "Public editor handler/tests, picker focus and dismissal, save timing and preset conversion undo unverified.",
+  "evidence": "Manual. Create custom animations › Custom animations and General. Refine your animations › Change the easing. Separate hover action: dragging the boundary between the white and grey timeline areas changes scene duration.",
+  "id": "jitter",
+  "row": 6,
+  "title": "Add a Move action",
+  "icon": "pulse",
+  "states": [
+    {
+      "id": "layer-selected",
+      "label": "Layer selected",
+      "trigger": "Select the logo layer",
+      "description": "The layer owns the animation being added.",
+      "context": "Artboard · Logo",
+      "items": [
+        "Logo",
+        "Background"
+      ],
+      "selected": "Logo",
+      "layerTitle": "Animate",
+      "layerItems": [
+        "New animation"
+      ]
+    },
+    {
+      "id": "custom-picker",
+      "label": "Choose custom animation",
+      "trigger": "Choose New animation, then Custom",
+      "description": "The Custom branch exposes operations supported by the layer.",
+      "context": "Logo · New animation",
+      "items": [
+        "Custom"
+      ],
+      "selected": "Custom",
+      "layerTitle": "General",
+      "layerItems": [
+        "Move",
+        "Scale",
+        "Rotate",
+        "Opacity"
+      ]
+    },
+    {
+      "id": "move-action",
+      "label": "Move action",
+      "trigger": "Choose Move",
+      "description": "Move appears as an editable timeline action. Selecting it opens the Animate inspector.",
+      "context": "Timeline · Logo",
+      "items": [
+        "Logo",
+        "Move"
+      ],
+      "selected": "Move",
+      "layerTitle": "Animate · Move",
+      "layerItems": [
+        "Position",
+        "Easing"
+      ]
+    }
+  ],
+  "audit": {
+    "hover": "Hover at the boundary between white and grey timeline regions to reveal the drag cursor for scene duration.",
+    "menu": "Right-click a non-text layer preset to convert it into actions. The animation overflow menu also offers Copy easing.",
+    "submenu": "Animate › New animation › Custom is a documented choice sequence. A cascading submenu is unverified.",
+    "popover": "Unknown.",
+    "modal": "Unknown.",
+    "inspector": "Selecting a timeline action opens Animate and makes the action’s timing, easing and settings editable.",
+    "keyboard": "M switches Design/Animate. Left and Right adjust the selected animation’s timeline position by a millisecond. Initial picker focus is unknown."
+  }
+}

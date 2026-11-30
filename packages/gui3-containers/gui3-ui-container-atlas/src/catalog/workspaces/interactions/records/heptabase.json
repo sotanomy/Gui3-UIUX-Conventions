@@ -1,0 +1,86 @@
+{
+  "app": "Heptabase",
+  "version": "Heptabase desktop/web whiteboard. The public wiki does not pin a build. Reviewed 2026-11-25.",
+  "sequence": "Select a whiteboard card → Ctrl/Cmd+Enter opens that card in a popup → repeat Ctrl/Cmd+Enter inside the popup to open the card in a tab.",
+  "owner": "Whiteboard tab, selected card, then card popup.",
+  "entry": "Select one card and finish inline editing first. To-dos, toggles, mention menus and code blocks can consume Enter.",
+  "exit": "Repeat the shortcut from the popup to reach a card tab. Ctrl/Cmd+W closes an unpinned tab.",
+  "anchor": "The first destination is a card popup over the whiteboard. Exact geometry is undocumented. The second destination is a card tab.",
+  "focus": "Shortcut resolution depends on the focused component. Initial caret and focus restoration are unverified.",
+  "escape": "Popup Escape behavior unverified.",
+  "outside": "Popup outside-click behavior unverified.",
+  "data": "Both views refer to the same Card Library card. Opening a view does not require creating a second card. Edit-save timing is unverified.",
+  "links": [
+    "https://wiki.heptabase.com/keyboard-shortcuts#popups-new-tabs-and-the-current-whiteboard",
+    "https://wiki.heptabase.com/fundamental-elements#whiteboard",
+    "https://wiki.heptabase.com/user-interface-logic",
+    "https://wiki.heptabase.com/a-simple-method-to-convert-your-thinking-into-writing",
+    "https://wiki.heptabase.com/keyboard-shortcuts#organizing-and-opening-cards"
+  ],
+  "gaps": "No verified editor handler or test. The MCP and CLI are integration surfaces. Nested menu traversal and precise popup dismissal remain open.",
+  "evidence": "Official wiki, Keyboard Shortcuts / Popups, new tabs, and the current whiteboard. Fundamental Elements / Whiteboard distinguishes a placement from ownership. Write essays & papers / Step 1 documents selection context menu → copy all links.",
+  "id": "heptabase",
+  "row": 13,
+  "title": "Open a card as a popup, then a tab",
+  "icon": "notebook",
+  "states": [
+    {
+      "id": "board-selection",
+      "label": "Card selected",
+      "trigger": "Select a card",
+      "description": "One whiteboard placement points to an existing Card Library card.",
+      "context": "Whiteboard · Field notes",
+      "items": [
+        "Estuary survey",
+        "Water samples",
+        "Field interviews"
+      ],
+      "selected": "Water samples",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "card-popup",
+      "label": "Card popup",
+      "trigger": "Ctrl/Cmd+Enter",
+      "description": "The selected card opens over the board. Its Card Library identity stays the same.",
+      "context": "Whiteboard · Field notes",
+      "items": [
+        "Estuary survey",
+        "Water samples",
+        "Field interviews"
+      ],
+      "selected": "Water samples",
+      "layerTitle": "Water samples",
+      "layerItems": [
+        "Sampling stations",
+        "North channel",
+        "South channel"
+      ]
+    },
+    {
+      "id": "card-tab",
+      "label": "Card tab",
+      "trigger": "Ctrl/Cmd+Enter in the popup",
+      "description": "The same shortcut in the card popup opens the card in a tab.",
+      "context": "Card tab · Water samples",
+      "items": [
+        "Sampling stations",
+        "North channel",
+        "South channel"
+      ],
+      "selected": "Sampling stations",
+      "layerTitle": "",
+      "layerItems": []
+    }
+  ],
+  "audit": {
+    "hover": "Unknown for whiteboard card actions in the examined manual.",
+    "menu": "Right-click a selection of whiteboard cards and choose Copy links to all. Right-clicking blank space instead offers creation actions.",
+    "submenu": "Unknown for card-menu hover delay and submenu keyboard traversal.",
+    "popover": "Ctrl/Cmd+Enter on a selected whiteboard card opens it in a popup. Its attachment point, modality and light-dismiss rules are unknown.",
+    "modal": "In Card Library grid view, Ctrl/Cmd+Backspace or Delete with deletable cards selected opens a deletion confirmation. Focus trapping and dismissal are unknown.",
+    "inspector": "The Info panel for the open card shows its tags, properties and containing whiteboards. Alt/Option+Shift+I shows card info.",
+    "keyboard": "Ctrl/Cmd+Enter opens a selected card in a popup, then opens the popup card in a tab. Enter-consuming editor blocks can intercept the shortcut."
+  }
+}

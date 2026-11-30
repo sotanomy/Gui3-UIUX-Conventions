@@ -1,0 +1,262 @@
+{
+  "codeoss.context-menu": {
+    "contents": {
+      "closed": {"absent": [".tx-context-menu", ".tx-context-submenu"]},
+      "open": {"present": [".tx-context-menu"], "absent": [".tx-context-submenu"]},
+      "item-hover": {"present": [".tx-menu-row-selected"], "absent": [".tx-context-submenu", ".tx-focused"]},
+      "keyboard-focus": {"present": [".tx-focused"]},
+      "disabled": {"present": ["@aria-disabled=true"]},
+      "submenu-open": {"present": [".tx-context-menu", ".tx-context-submenu"]},
+      "confirmed": {"absent": [".tx-context-menu", ".tx-context-submenu"]},
+      "dismissed": {"absent": [".tx-context-menu", ".tx-context-submenu"]}
+    }
+  },
+  "codeoss.context-menu-submenu": {
+    "contents": {
+      "hover-delay": {"absent": [".tx-context-submenu"]},
+      "open": {"present": [".tx-context-submenu"]},
+      "parent-restored": {"present": [".tx-context-menu"], "absent": [".tx-context-submenu"]}
+    }
+  },
+  "codeoss.hover-card": {
+    "contents": {
+      "closed": {"absent": [".tx-hover-card"]},
+      "hover-delay": {"absent": [".tx-hover-card"]},
+      "open": {"present": [".tx-hover-card"]},
+      "dismissed": {"absent": [".tx-hover-card"]}
+    }
+  },
+  "codeoss.modal-dialog": {
+    "contents": {
+      "open": {"present": [".tx-modal", ".tx-modal-backdrop"]},
+      "closed": {"absent": [".tx-modal", ".tx-modal-backdrop"]},
+      "checkbox-checked": {"present": [".tx-modal", ".is-checked"]},
+      "escape-cancelled": {"absent": [".tx-modal", ".tx-modal-backdrop"]},
+      "backdrop-refocused": {"present": [".tx-modal", ".tx-modal-backdrop"]}
+    }
+  },
+  "codeoss.quick-pick": {
+    "contents": {
+      "loading-delay": {"present": [".tx-quick-input"], "absent": [".tx-picker-progress"]},
+      "loading": {"present": [".tx-quick-input", ".tx-picker-progress"]},
+      "dismissed": {"absent": [".tx-quick-surface"]}
+    }
+  },
+  "codeoss.sticky-hover": {
+    "contents": {
+      "nested-open": {"present": [".tx-hover-card", ".tx-nested-hover"]},
+      "child-dismissed": {"present": [".tx-hover-card"], "absent": [".tx-nested-hover"]}
+    }
+  },
+  "codeoss.dropdown-menu": {
+    "contents": {
+      "keyboard-focus": {"present": [".tx-focused", ".tx-co-tooltip"], "absent": ["@role=menu"]},
+      "open": {"present": ["@role=menu"]},
+      "dismissed": {"present": [".tx-focused"], "absent": [".tx-co-tooltip", "@role=menu"]}
+    }
+  },
+  "codeoss.tree-item-context-menu": {
+    "contents": {
+      "hover": {"present": [".tx-co-row-hover"], "absent": ["@role=menu"]},
+      "open": {"present": ["@role=menu"]},
+      "empty": {"absent": ["@role=menu"]},
+      "multi-select": {"present": ["text:Open 2 Files"]}
+    },
+    "different": [["hover", "inline-actions"]]
+  },
+  "codeoss.primary-sidebar": {
+    "contents": {
+      "default": {"absent": [".co-local-state"]},
+      "loading": {"present": [".co-local-state"]}
+    }
+  },
+  "claude-code.sessions": {
+    "contents": {
+      "selected": {"present": [".cs-active", "text:Update sidebar icons"]},
+      "filtered": {"present": ["text:1 matching session"], "absent": ["text:Update sidebar icons"]}
+    }
+  },
+  "chatgpt.search": {
+    "contents": {
+      "closed": {"present": ["text:Search chats"], "absent": [".cs-sheet"]},
+      "results": {"present": [".cs-sheet", "text:2 results"], "absent": ["text:No results"]},
+      "empty": {"present": [".cs-sheet", "text:No results"], "absent": ["text:2 results"]}
+    }
+  },
+  "slack.message-actions": {
+    "contents": {
+      "default": {"absent": [".cs-actionbar", ".cs-menu"]},
+      "hover": {"present": [".cs-actionbar"], "absent": [".cs-menu"]},
+      "menu-open": {"present": [".cs-actionbar", ".cs-menu", "text:Copy message link"]}
+    }
+  },
+  "surfer.waveform": {
+    "contents": {
+      "default": {"present": [".tr-lanes"]},
+      "loading": {"present": [".tr-plot-empty"], "absent": [".tr-lanes"]},
+      "empty": {"present": [".tr-plot-empty"], "absent": [".tr-lanes"]}
+    }
+  },
+  "vaporview.netlist": {
+    "contents": {
+      "expanded": {"present": ["text:tb_clock", "@aria-expanded=true"]},
+      "filtered": {"present": [".tr-filter", "text:data_valid"], "absent": ["text:tb_clock"]},
+      "collapsed": {"absent": ["text:tb_clock"], "present": ["@aria-expanded=false"]}
+    }
+  },
+  "photocraft.canvas": {
+    "contents": {
+      "default": {"present": [".pc-artwork"]},
+      "empty": {"present": [".pc-empty-document"], "absent": [".pc-artwork"]}
+    }
+  },
+  "vaporview.ruler-settings-menu": {
+    "contents": {
+      "ruler-lines-on": {"present": ["text:Hide Ruler Lines"], "absent": ["text:Show Ruler Lines"]},
+      "ruler-lines-off": {"present": ["text:Show Ruler Lines"], "absent": ["text:Hide Ruler Lines"]}
+    }
+  },
+  "vaporview.value-format-submenu": {
+    "contents": {
+      "fixed-point-input": {"present": ["@role=textbox", "text:offset"], "absent": ["@role=menu"]},
+      "open": {"present": ["@role=menu"], "absent": ["@role=textbox"]}
+    }
+  },
+  "vaporview.signal-name-tooltip": {
+    "contents": {
+      "closed": {"absent": ["@role=tooltip"]},
+      "long-name": {"present": ["@role=tooltip", "text:channel_03.skid_buffer.payload_ready"]}
+    }
+  },
+  "vaporview.signal-context-menu": {
+    "contents": {
+      "group-context": {"present": ["text:Ungroup Signals"], "absent": ["text:Copy Variable Name"]},
+      "empty-space": {"present": ["text:New Group"], "absent": ["text:Ungroup Signals", "text:Copy Variable Name"]}
+    }
+  },
+  "vaporview.time-unit-picker": {
+    "contents": {
+      "checked": {"present": ["@role=option && @aria-selected=true"]},
+      "cancelled": {"absent": ["@role=listbox"]}
+    }
+  },
+  "vaporview.remote": {
+    "contents": {
+      "password": {"present": ["text:2 / 2", "text:Optional bearer token"]},
+      "confirmed": {"present": ["text:Remote viewer requested"], "absent": ["text:Optional bearer token"]},
+      "cancelled": {"present": ["text:Local waveform"], "absent": ["text:Remote viewer requested"]}
+    }
+  },
+  "surfer.command": {
+    "contents": {
+      "input-error": {"present": ["text:Incomplete command"], "absent": [".trace-choices"]},
+      "completion": {"present": ["text:Expanded command", ".trace-choices"]}
+    }
+  },
+  "surfer.item-context-menu": {
+    "contents": {
+      "submenu-open": {"counts": {"@role=menu": 2}},
+      "nested-open": {"counts": {"@role=menu": 3}},
+      "color-selected": {"present": ["text:Color", "@role=menuitemradio && @aria-checked=true"]}
+    }
+  },
+  "photocraft.document-tab-context": {
+    "contents": {
+      "single-document": {"present": ["@role=menuitem && @aria-disabled=true"], "absent": ["text:Cover.psd"]},
+      "unsaved-document": {"present": ["text:Unsaved edits", "text:Cover.psd"]},
+      "missing-file-path": {"present": ["text:Untitled-1", "@role=menuitem && @aria-disabled=true"]},
+      "target-closed": {"absent": ["@role=menu"], "present": ["text:Cover.psd"]}
+    }
+  },
+  "photocraft.unsaved-changes": {
+    "contents": {
+      "pending": {"present": ["@role=dialog"], "absent": ["@role=checkbox", "@role=alert"]},
+      "multiple-documents": {"present": ["text:Apply to All", "@role=checkbox", "text:2 modified documents"]},
+      "saving": {"present": [".phx-save-progress"], "absent": ["@role=dialog"]},
+      "save-failed": {"present": ["@role=alert", "@role=dialog", "text:still open"]},
+      "cancelled": {"absent": ["@role=dialog", ".phx-save-progress"], "present": ["text:Editing"]}
+    }
+  },
+  "photocraft.layer-style": {
+    "contents": {
+      "open": {"counts": {"@role=dialog": 1}},
+      "child-open": {"counts": {"@role=dialog": 2}},
+      "stale-target": {"absent": ["@role=dialog"], "present": ["text:Sky · selected"]},
+      "confirmed": {"absent": ["@role=dialog"], "present": ["text:8 px"]},
+      "cancelled": {"absent": ["@role=dialog"], "present": ["text:3 px"]}
+    }
+  },
+  "photocraft.layer-style-color-picker": {
+    "contents": {
+      "second-child-refused": {"counts": {"@role=dialog": 2}, "present": ["text:1 color picker · parent busy"]},
+      "confirmed": {"counts": {"@role=dialog": 1}, "present": ["text:#AA643D"]},
+      "cancelled": {"counts": {"@role=dialog": 1}, "present": ["text:#497A91"]}
+    }
+  },
+  "photocraft.hover-submenu": {
+    "contents": {
+      "aim-corridor": {"present": [".phx-aim"], "counts": {"@role=menu": 2}},
+      "child-dismissed": {"absent": [".phx-aim"], "counts": {"@role=menu": 1}}
+    }
+  },
+  "photocraft.tooltip": {
+    "contents": {
+      "open": {"present": ["@role=tooltip"]},
+      "disabled": {"absent": ["@role=tooltip"]},
+      "hover-delay": {"absent": ["@role=tooltip"]}
+    }
+  },
+  "photoshop.filter-gallery": {
+    "contents": {
+      "stacked": {"present": [".il-tone-filtered", ".has-texture"], "absent": [".ps-eye-empty"]},
+      "bypassed": {"present": [".il-tone-filtered", ".ps-eye-empty"], "absent": [".has-texture"]},
+      "applied": {"present": [".ps-filter-result"], "absent": [".ps-gallery"]}
+    }
+  },
+  "after-effects.properties": {
+    "contents": {
+      "shape": {"present": ["@aria-label=Title assembly with Shape layer 1 selected", "text:Shape Properties"]},
+      "text": {"present": ["@aria-label=Title assembly with Title selected", "text:Text and Paragraph"]}
+    }
+  },
+  "rive.timeline": {
+    "contents": {
+      "work-area": {"present": [".cv-workrange", "@aria-label=Frame 18 && @style=left:30%"]},
+      "scrubbed": {"present": ["@aria-label=Frame 36 && @style=left:60%"]}
+    }
+  },
+  "spectrum.tooltip": {
+    "contents": {
+      "pending": {"absent": ["@role=tooltip"]},
+      "open": {"present": ["@role=tooltip", "text:Select tool"]},
+      "warm": {"present": ["@role=tooltip", "text:Hand tool"]}
+    }
+  },
+  "spectrum.modal": {
+    "contents": {
+      "closed": {"absent": ["@role=dialog", "@role=listbox"]},
+      "open": {"present": ["@role=dialog"], "absent": ["@role=listbox"]},
+      "child-open": {"present": ["@role=dialog", "@role=listbox"]},
+      "returned": {"present": ["@role=dialog", ".spc-focused"], "absent": ["@role=listbox"]}
+    }
+  },
+  "rive.state-machine-graph": {
+    "contents": {
+      "transition": {"present": ["text:Duration", "text:Conditions"]},
+      "playing": {"present": ["text:Playback", "text:Active state"]}
+    }
+  },
+  "foxglove.tab-panel": {
+    "contents": {
+      "separate": {"present": ["text:Velocity"], "absent": ["text:/cloud"]},
+      "switched": {"present": ["text:/cloud"], "absent": ["text:Velocity"]}
+    }
+  },
+  "atlas-templates.track-settings": {
+    "contents": {
+      "closed": {"absent": ["@role=dialog"]},
+      "open": {"present": ["@role=dialog"], "absent": [".g3t-error"]},
+      "invalid": {"present": ["@role=dialog", ".g3t-error", "text:Enter a whole number"]}
+    }
+  }
+}

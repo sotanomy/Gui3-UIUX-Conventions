@@ -1,0 +1,114 @@
+{
+  "app": "Zed",
+  "version": "Native Zed editor, crate version 1.31.0 at 2664a0aa1eae. Source snapshot, release channel unverified.",
+  "sequence": "Select sketch.rs in the project tree → F2 or row context menu › Rename → replace selected stem → Enter → renamed tree entry. Escape cancels.",
+  "owner": "Workspace › Project Panel › selected worktree entry",
+  "entry": "Writable project, selected file. ProjectPanel registers Rename and builds the row's Rename menu item.",
+  "exit": "Enter submits through confirm_edit. Escape discards. Blur in the active window attempts commit.",
+  "anchor": "Single-line filename editor replaces the selected row label inline.",
+  "focus": "Filename editor receives focus with the stem selected. Confirmation by keyboard and cancellation return focus to the panel.",
+  "escape": "Discards pending edit and focuses Project Panel in the ordinary rename state.",
+  "outside": "When a click blurs the field within the active window, confirm_edit(false) attempts the rename without reclaiming focus. A rejected edit is discarded on blur. Deactivating the window preserves editing.",
+  "data": "Temporary EditState and filename buffer. A valid confirmation calls project.rename_entry and records a rename for undo. Existing extension stays unless edited explicitly.",
+  "links": [
+    "https://zed.dev/docs/project-panel#renaming",
+    "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/project_panel/src/project_panel.rs#L1279-L1291",
+    "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/project_panel/src/project_panel.rs#L2564-L2631",
+    "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/project_panel/src/project_panel.rs#L818-L851",
+    "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/project_panel/src/project_panel.rs#L2213-L2264",
+    "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/project_panel/src/project_panel.rs#L2413-L2422",
+    "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/project_panel/src/project_panel_tests.rs#L5232-L5272",
+    "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/zed/Cargo.toml#L1-L7",
+    "https://zed.dev/docs/reference/all-settings#hover-popover-enabled",
+    "https://zed.dev/docs/debugger",
+    "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/project_panel/src/project_panel.rs#L1321-L1351",
+    "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/project_panel/src/project_panel.rs#L6833-L6852",
+    "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/project_panel/src/project_panel.rs#L6855-L6875",
+    "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/project_panel/src/project_panel.rs#L2936-L2967",
+    "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/zed/src/zed/app_menus.rs#L28-L47",
+    "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/zed/src/zed/app_menus.rs#L59-L67"
+  ],
+  "gaps": "Product UI was not run. Focus behavior for every context-menu dismissal and unrelated nested menus remains unverified.",
+  "evidence": "Official Project Panel › File Operations › Renaming. Native Rust ProjectPanel::rename_impl prepares EditState and selection, confirm_edit checks collisions and dispatches rename_entry. test_rename_survives_window_deactivation asserts focus and retained editing. Test inspected, not executed.",
+  "id": "zed",
+  "row": 17,
+  "title": "Rename a file in the project tree",
+  "icon": "files",
+  "states": [
+    {
+      "id": "selected",
+      "label": "Selected file",
+      "trigger": "Select sketch.rs",
+      "description": "The focused Project Panel has a writable file selected.",
+      "context": "Project Panel  /  atlas-demo  /  src",
+      "items": [
+        "main.rs",
+        "sketch.rs",
+        "theme.rs"
+      ],
+      "selected": "sketch.rs",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "row-menu",
+      "label": "File actions",
+      "trigger": "Right-click sketch.rs",
+      "description": "The selected entry owns the context menu. Rename dispatches the same command as F2.",
+      "context": "Project Panel  /  atlas-demo  /  src",
+      "items": [
+        "main.rs",
+        "sketch.rs",
+        "theme.rs"
+      ],
+      "selected": "sketch.rs",
+      "layerTitle": "File actions",
+      "layerItems": [
+        "Rename"
+      ]
+    },
+    {
+      "id": "inline-edit",
+      "label": "Filename editor",
+      "trigger": "Choose Rename or press F2",
+      "description": "The editor preselects sketch and retains .rs. Type layout, then press Enter.",
+      "context": "Project Panel  /  atlas-demo  /  src",
+      "items": [
+        "main.rs",
+        "sketch.rs",
+        "theme.rs"
+      ],
+      "selected": "sketch.rs",
+      "layerTitle": "Inline filename",
+      "layerItems": [
+        "layout.rs",
+        "Enter to confirm",
+        "Escape to cancel"
+      ]
+    },
+    {
+      "id": "renamed",
+      "label": "Renamed file",
+      "trigger": "Press Enter",
+      "description": "The updated entry appears in the tree and the panel regains keyboard focus.",
+      "context": "Project Panel  /  atlas-demo  /  src",
+      "items": [
+        "main.rs",
+        "layout.rs",
+        "theme.rs"
+      ],
+      "selected": "layout.rs",
+      "layerTitle": "",
+      "layerItems": []
+    }
+  ],
+  "audit": {
+    "hover": "Hovering an editor symbol can show an informational box after the configured delay. Hover-revealed row commands in the rename specimen are unverified.",
+    "menu": "Right-click selects the file and opens its menu at the pointer. Keyboard invocation scrolls the selection into view, anchors to its bounds when available, and focuses the menu.",
+    "submenu": "View › Editor Layout exposes Split Up, Down, Left and Right. Each dispatches the corresponding workspace action; no such submenu was established in Rename.",
+    "popover": "The editor's symbol hover box has a configurable delay. In the Project Panel, validation messages use a separate deferred layer immediately below the filename row.",
+    "modal": "Project Panel Trash/Delete normally requests confirmation. A response other than the confirmation choice ends the operation before file changes.",
+    "inspector": "The debugger supports variable inspection via the debug adapter. The separately named GPUI Inspector menu command is restricted to the Dev channel.",
+    "keyboard": "F2 selects the stem, Enter requests the rename and refocuses Project Panel, Escape discards. Losing OS window activation leaves the edit intact."
+  }
+}

@@ -1,0 +1,724 @@
+{
+  "purpose": "Executor 04 engineering preflight only. Not Agent 03 acceptance.",
+  "chooserSha256": "e54f600a35226b60b67d371dedf5bc02e34fb0cac939e039aa7d475fb85f9858",
+  "portableByteParity": {
+    "n07": {
+      "bytes": 390144,
+      "sha256": "4c4409bdd5ebe6029cc08b62705fd0b283bccb2f7063fd190fb5e03add24eaa2"
+    },
+    "n07-review": {
+      "bytes": 332446,
+      "sha256": "9a0a17105bba77bc4f9f7a1bc3dd03060b067559c26417449280e7579b799b7d"
+    },
+    "n13": {
+      "bytes": 435418,
+      "sha256": "6b7f4fd4f4e539b690a1d212173f18577e6b2faabd3baf4c95ab21f9b1aeec4d"
+    },
+    "n08": {
+      "bytes": 449173,
+      "sha256": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078"
+    },
+    "n09": {
+      "bytes": 512986,
+      "sha256": "0311b4ba6bc7819b8bd22cacda1a7fa328621f715828ced68350421a90016c33"
+    },
+    "n08-n09": {
+      "bytes": 436360,
+      "sha256": "2c3bf93910ea21614d01c3ed22063cc5672edb4b4d12560cb337c7aeeb6eae3f"
+    },
+    "n08-n09-review": {
+      "bytes": 436814,
+      "sha256": "223086df9468c8cddc24cb14a979ad17f5b042a6bcb3232d6b94647b9a7b4dd3"
+    },
+    "n10": {
+      "bytes": 480398,
+      "sha256": "cea83ccaff2d933395ca364a5ab9b74712d0fe8a4ee4bee1a6d061bcb1de06d4"
+    },
+    "n11": {
+      "bytes": 408085,
+      "sha256": "8b63d121606a343077240a0579c760d24253ef32e127e320651951a4d61343b4"
+    },
+    "n10-n11": {
+      "bytes": 484832,
+      "sha256": "ea5a822516d6aba1dfd0f6ca323e51d0509e97e8dd17ca21a580a98a7c986f02"
+    },
+    "n11-0.1.0": {
+      "bytes": 408061,
+      "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4"
+    },
+    "n10-alpha.2-n11-0.1.0": {
+      "bytes": 488725,
+      "sha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7"
+    }
+  },
+  "browsers": {
+    "chromium": {
+      "status": "passed",
+      "routes": [
+        {
+          "entry": "#package=N11",
+          "key": "n11-0.1.0",
+          "keyboardEntry": true,
+          "reloaded": true
+        },
+        {
+          "entry": "#package=N11",
+          "key": "n10-alpha.2-n11-0.1.0",
+          "keyboardEntry": true,
+          "reloaded": true
+        },
+        {
+          "entry": "#decision=chart-data",
+          "key": "n11-0.1.0",
+          "keyboardEntry": true,
+          "reloaded": true
+        },
+        {
+          "entry": "#decision=chart-data",
+          "key": "n10-alpha.2-n11-0.1.0",
+          "keyboardEntry": true,
+          "reloaded": true
+        }
+      ],
+      "historical": [
+        "n07",
+        "n07-review",
+        "n13",
+        "n08",
+        "n09",
+        "n08-n09",
+        "n08-n09-review",
+        "n10",
+        "n11",
+        "n10-n11"
+      ],
+      "fixtures": [
+        {
+          "width": 1280,
+          "theme": "light",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "theme": "dark",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "theme": "hc-light",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "theme": "hc-dark",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 320,
+          "theme": "light",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 320,
+          "theme": "dark",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 320,
+          "theme": "hc-light",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 320,
+          "theme": "hc-dark",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "version": "158.0.8127.0"
+    },
+    "firefox": {
+      "status": "passed",
+      "routes": [
+        {
+          "entry": "#package=N11",
+          "key": "n11-0.1.0",
+          "keyboardEntry": true,
+          "reloaded": true
+        },
+        {
+          "entry": "#package=N11",
+          "key": "n10-alpha.2-n11-0.1.0",
+          "keyboardEntry": true,
+          "reloaded": true
+        },
+        {
+          "entry": "#decision=chart-data",
+          "key": "n11-0.1.0",
+          "keyboardEntry": true,
+          "reloaded": true
+        },
+        {
+          "entry": "#decision=chart-data",
+          "key": "n10-alpha.2-n11-0.1.0",
+          "keyboardEntry": true,
+          "reloaded": true
+        }
+      ],
+      "historical": [
+        "n07",
+        "n07-review",
+        "n13",
+        "n08",
+        "n09",
+        "n08-n09",
+        "n08-n09-review",
+        "n10",
+        "n11",
+        "n10-n11"
+      ],
+      "fixtures": [
+        {
+          "width": 1280,
+          "theme": "light",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "theme": "dark",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "theme": "hc-light",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 1280,
+          "theme": "hc-dark",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 320,
+          "theme": "light",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 320,
+          "theme": "dark",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 320,
+          "theme": "hc-light",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        },
+        {
+          "width": 320,
+          "theme": "hc-dark",
+          "rows": [
+            {
+              "id": 0,
+              "fixture": "Core clock",
+              "vertices": 5,
+              "tableSamples": [
+                "Point IDDomainCore clock",
+                "00.000.00",
+                "11.002.00",
+                "22.004.00",
+                "33.00Missing sample",
+                "44.003.00",
+                "55.001.00"
+              ],
+              "escapeRestoredOrigin": true
+            },
+            {
+              "id": 1,
+              "fixture": "Bus clock",
+              "vertices": 6,
+              "tableSamples": [
+                "Point IDDomainBus clock",
+                "00.001.00",
+                "11.003.00",
+                "22.002.00",
+                "33.004.00",
+                "44.003.00",
+                "55.005.00"
+              ],
+              "escapeRestoredOrigin": true
+            }
+          ]
+        }
+      ],
+      "network": [],
+      "errors": [],
+      "version": "146.0.1"
+    }
+  }
+}

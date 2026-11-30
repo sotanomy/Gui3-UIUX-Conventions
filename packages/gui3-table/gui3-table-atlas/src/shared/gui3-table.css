@@ -1,0 +1,51 @@
+/* N03 role bindings shared by the Atlas, copied TSX and package downloads. */
+.gui3-root.ta-example, .gui3-root .ta-example {
+  --ta-paper: var(--gui3-editor-bg);
+  --ta-ink: var(--gui3-editor-fg);
+  --ta-dim: var(--gui3-muted-fg);
+  --ta-line: var(--gui3-border);
+  --ta-head: var(--gui3-sidebar-bg);
+  --ta-accent: var(--gui3-focus-ring);
+  --ta-tint: var(--gui3-hover-bg);
+  --ta-selection: var(--gui3-selection-inactive-bg);
+  color: var(--ta-ink);
+  font-family: var(--gui3-font-ui);
+}
+.gui3-root .ta-foundation-root[data-view-density="inherit"],
+.gui3-root.ta-example .ta-foundation-root[data-view-density="inherit"] {
+  --ta-row: var(--gui3-table-row-height);
+}
+.ta-foundation-root[data-view-density="compact"] { --ta-row: 2rem; }
+.ta-foundation-root:is([data-view-density="comfortable"], [data-view-density="default"]) { --ta-row: 2.25rem; }
+.ta-foundation-root:is([data-view-density="touch"], [data-view-density="comfort"]) { --ta-row: 2.75rem; }
+.gui3-root .ta-example .ta-foundation-root tbody tr:not(.ta-group)>td,
+.ta-example.gui3-root .ta-foundation-root tbody tr:not(.ta-group)>td {
+  height: var(--ta-row, var(--gui3-table-row-height));
+}
+.gui3-root .ta-example tr[data-picked="true"] > td,
+.ta-example.gui3-root tr[data-picked="true"] > td,
+.gui3-root .ta-example td[aria-selected="true"],
+.ta-example.gui3-root td[aria-selected="true"] {
+  color: var(--gui3-selection-fg);
+  background: var(--gui3-selection-bg);
+}
+.gui3-root .ta-example tr[data-inspected="true"] > td,
+.ta-example.gui3-root tr[data-inspected="true"] > td { box-shadow: inset 0 var(--gui3-border-width) var(--gui3-focus-ring); }
+.gui3-root .ta-example tr[data-inspected="true"] > td:first-child,
+.ta-example.gui3-root tr[data-inspected="true"] > td:first-child { border-inline-start: var(--gui3-focus-width) solid var(--gui3-focus-ring); }
+.gui3-root :is(.ta-example, .ta-foundation-root) :focus-visible,
+.ta-example.gui3-root :focus-visible { outline: var(--gui3-focus-width) solid var(--gui3-focus-ring); outline-offset: calc(-1 * var(--gui3-focus-width)); }
+.gui3-root .ta-compactbar { min-height: var(--gui3-toolbar-height); height: auto; }
+.gui3-root .ta-foundation-root .ta-bar-actions button.ta-cmd {
+  min-height: var(--gui3-control-height);
+  min-width: var(--gui3-control-height);
+}
+.gui3-root[data-gui3-density="touch"] .ta-compactbar { flex-wrap: wrap; padding-block: .25rem; }
+.gui3-root[data-gui3-density="touch"] .ta-bar-actions { max-width:100%; flex-wrap:wrap; }
+.gui3-root[data-gui3-theme^="hc"] :where([aria-pressed="true"], [data-picked="true"] > td:first-child) {
+  outline: var(--gui3-border-width) solid currentColor; outline-offset: calc(-1 * var(--gui3-border-width));
+}
+:where(.gui3-root) .ta-example :where(tbody>tr>td), .gui3-root.ta-example :where(tbody>tr>td) {height:var(--gui3-table-row-height);}
+.gui3-root .ta-example thead th, .gui3-root.ta-example thead th {height:var(--gui3-table-header-height);}
+.ta-density-probe {position:absolute;visibility:hidden;pointer-events:none;inline-size:var(--gui3-table-header-height,28px);block-size:var(--gui3-table-row-height,32px);}
+.ta-example .ta-virtual .ta-vhead, .ta-example .ta-virtual .ta-vhead > b {height:var(--gui3-table-header-height,28px);}

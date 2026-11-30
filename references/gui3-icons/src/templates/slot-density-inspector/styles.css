@@ -1,0 +1,10 @@
+.gui3-tpl-slot-density-inspector { display:grid; gap:var(--gui3-space-2, 4px); }
+.slot-choices { display:flex; flex-wrap:wrap; gap:var(--gui3-space-2, 4px); }
+.slot-choices button {
+  display:inline-flex; align-items:center; gap:var(--gui3-space-2, 4px);
+  min-height:var(--gui3-control-height, 28px); padding-inline:var(--gui3-space-2, 4px);
+  border:1px solid var(--gui3-input-border); color:var(--gui3-input-fg); background:var(--gui3-input-bg);
+}
+.slot-choices button[aria-pressed="true"] { font-weight:600; color:var(--gui3-selection-fg); background:var(--gui3-selection-bg); }
+.slot-choices button:focus-visible { outline:var(--gui3-focus-width, 2px) solid var(--gui3-focus-ring); outline-offset:-2px; }
+.gui3-tpl-slot-density-inspector output { font:var(--gui3-font-size-small, 12px) var(--gui3-font-mono, monospace); }

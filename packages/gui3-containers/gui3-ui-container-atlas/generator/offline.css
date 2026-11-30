@@ -1,0 +1,491 @@
+body.ox-body {
+  overflow: auto;
+  background: var(--vscode-editor-background, var(--bg));
+  color: var(--vscode-editor-foreground, var(--text));
+  --ox-border: var(--vscode-panel-border, var(--line));
+  --ox-blue: var(--vscode-textLink-foreground, var(--accent));
+  --ox-muted: var(--vscode-descriptionForeground, var(--muted));
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.52;
+}
+.ox-body a:focus-visible,
+.ox-body summary:focus-visible {
+  outline: 2px solid var(--vscode-focusBorder, var(--focus));
+  outline-offset: 2px;
+}
+.ox-skip {
+  position: fixed;
+  left: 10px;
+  top: -100px;
+  z-index: 2;
+  background: var(--vscode-editorWidget-background, var(--surface));
+  padding: 8px;
+}
+.ox-skip:focus {
+  top: 4px;
+}
+.ox-global,
+.ox-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 clamp(14px, 3vw, 42px);
+}
+.ox-global {
+  min-height: 48px;
+  border-bottom: 1px solid var(--vscode-titleBar-border, var(--ox-border));
+  background: var(--vscode-titleBar-activeBackground, var(--panel));
+  color: var(--vscode-titleBar-activeForeground, var(--text));
+}
+.ox-global a {
+  color: inherit;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.ox-global .codicon {
+  color: var(--vscode-icon-foreground, currentColor);
+}
+.ox-offline-label {
+  font-size: 12px;
+  color: inherit;
+  border-left: 1px solid var(--vscode-titleBar-border, var(--ox-border));
+  padding-left: 14px;
+}
+.ox-themes {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--vscode-widget-border, var(--ox-border));
+  border-radius: 4px;
+}
+.ox-themes a {
+  padding: 3px 8px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 450;
+}
+.ox-themes a:hover {
+  background: var(--vscode-list-hoverBackground, var(--hover));
+  color: var(--vscode-list-hoverForeground, var(--text));
+}
+.ox-themes a[aria-current] {
+  background: var(--vscode-list-activeSelectionBackground, var(--accent));
+  color: var(--vscode-list-activeSelectionForeground, var(--text));
+  font-weight: 650;
+}
+.ox-foot {
+  padding-block: 20px;
+  color: var(--ox-muted);
+  font-size: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--ox-border);
+}
+.ox-layout {
+  display: grid;
+  grid-template-columns: clamp(185px, 20vw, 288px) minmax(0, 1fr);
+  min-height: calc(100vh - 110px);
+}
+.ox-rail {
+  border-right: 1px solid var(--ox-border);
+  background: var(--vscode-sideBar-background, var(--panel));
+  color: var(--vscode-sideBar-foreground, var(--text));
+  padding: 18px 12px;
+  min-width: 0;
+  font-size: 13px;
+}
+.ox-rail summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 6px 4px;
+}
+.ox-rail > details > summary {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--ox-muted);
+  letter-spacing: 0.08em;
+}
+.ox-rail ul,
+.ox-index,
+.ox-list,
+.ox-evidence {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ox-rail li a,
+.ox-up {
+  color: inherit;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border-radius: 4px;
+  padding: 5px 7px;
+  text-decoration: none;
+}
+.ox-rail li a:hover,
+.ox-up:hover {
+  background: var(--vscode-list-hoverBackground, var(--hover));
+  color: var(--vscode-list-hoverForeground, inherit);
+}
+.ox-rail li a[aria-current] {
+  background: var(
+    --vscode-list-inactiveSelectionBackground,
+    var(--accent-light)
+  );
+  color: var(--vscode-list-inactiveSelectionForeground, var(--text));
+}
+.ox-rail li a[aria-current]:focus {
+  background: var(--vscode-list-activeSelectionBackground, var(--accent));
+  color: var(--vscode-list-activeSelectionForeground, var(--text));
+}
+.ox-up {
+  font-weight: 600;
+  margin: 6px 0;
+}
+.ox-content {
+  width: min(100%, 1100px);
+  min-width: 0;
+  padding: clamp(19px, 3.4vw, 52px);
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+.ox-intro h1 {
+  font-size: clamp(28px, 3.2vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  font-weight: 680;
+  color: var(--vscode-editor-foreground, var(--text));
+  margin: 6px 0 8px;
+}
+.ox-intro p,
+.ox-section > p {
+  color: var(--ox-muted);
+  font-size: 15px;
+  max-width: 78ch;
+}
+.ox-crumb {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ox-muted);
+}
+.ox-content a,
+.ox-foot a {
+  color: var(--ox-blue);
+  text-underline-offset: 0.16em;
+}
+.ox-section {
+  margin-top: 29px;
+  padding-top: 17px;
+  border-top: 1px solid var(--ox-border);
+  scroll-margin-top: 12px;
+}
+.ox-section > h2 {
+  font-size: 20px;
+  letter-spacing: -0.025em;
+  color: var(--vscode-editor-foreground, var(--text));
+  margin: 0 0 7px;
+}
+.ox-index,
+.ox-list,
+.ox-part-grid {
+  margin: 12px 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 238px), 1fr));
+}
+.ox-index li,
+.ox-list li,
+.ox-part {
+  background: var(--vscode-editor-background, var(--surface));
+  border: 1px solid var(--ox-border);
+  border-radius: 5px;
+  padding: 11px 13px;
+}
+.ox-list a,
+.ox-index a,
+.ox-part h3 > a {
+  font-weight: 650;
+}
+.ox-list p,
+.ox-index small {
+  display: block;
+  color: var(--ox-muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.ox-states,
+.ox-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 15px 0;
+}
+.ox-states a,
+.ox-jumps a {
+  padding: 4px 8px;
+  font-size: 12px;
+  text-decoration: none;
+  border: 1px solid var(--vscode-widget-border, var(--ox-border));
+  border-radius: 4px;
+  background: var(--vscode-editor-background, var(--surface));
+}
+.ox-states [aria-current] {
+  background: var(--vscode-list-activeSelectionBackground, var(--accent));
+  color: var(--vscode-list-activeSelectionForeground, var(--text));
+  border-color: var(--vscode-list-activeSelectionBackground, var(--accent));
+}
+.ox-demo {
+  background: var(--vscode-editorWidget-background, var(--surface));
+  border: 1px solid var(--ox-border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.ox-preview {
+  padding: 12px;
+  background-color: var(--vscode-sideBar-background, var(--panel));
+  background-image: radial-gradient(var(--ox-border) 0.8px, transparent 0.8px);
+  background-size: 12px 12px;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+.ox-preview .specimen-frame {
+  height: 370px;
+  max-width: 100%;
+  min-height: 0;
+}
+.ox-preview .specimen-frame a {
+  color: inherit;
+}
+.ox-caption,
+.ox-focus {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--ox-muted);
+  font-size: 12px;
+}
+.ox-focus {
+  display: none;
+  background: var(--vscode-editorHoverWidget-background, var(--panel));
+  border-top: 1px solid var(--ox-border);
+  color: var(--vscode-editorHoverWidget-foreground, var(--text));
+}
+.ox-part {
+  scroll-margin-top: 15px;
+}
+.ox-part:target {
+  outline: 2px solid var(--vscode-focusBorder, var(--focus));
+  background: var(--vscode-editorWidget-background, var(--panel));
+}
+.ox-part h3 {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+.ox-part h3 > span,
+.ox-owner {
+  font-size: 10px;
+  color: var(--ox-muted);
+  font-weight: 500;
+  margin-left: 5px;
+}
+.ox-owner {
+  margin: 0;
+}
+.ox-part > p {
+  font-size: 13px;
+  color: var(--ox-muted);
+}
+.ox-part dl,
+.ox-facts {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+.ox-part dl > div,
+.ox-facts > div {
+  border-top: 1px solid var(--ox-border);
+  padding: 6px 0;
+}
+.ox-part dt,
+.ox-facts dt {
+  font-weight: 650;
+  color: var(--vscode-foreground, var(--text));
+  text-transform: capitalize;
+}
+.ox-part dd,
+.ox-facts dd {
+  margin: 0;
+}
+.ox-facts > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 20%) 1fr;
+  gap: 10px;
+}
+.ox-disclosure,
+.ox-evidence li {
+  margin: 9px 0;
+  padding: 7px 0;
+}
+.ox-disclosure summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.ox-disclosure p,
+.ox-disclosure li,
+.ox-evidence p {
+  font-size: 13px;
+  color: var(--ox-muted);
+}
+.ox-disclosure pre {
+  background: var(--vscode-textCodeBlock-background, var(--panel));
+  overflow: auto;
+  padding: 12px;
+  white-space: pre-wrap;
+}
+.ox-disclosure code {
+  overflow-wrap: anywhere;
+}
+.ox-mobile-explorer,.ox-mobile-states {display:none}
+.ox-inspection-strip {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  border-top:1px solid var(--ox-border);
+  background:var(--vscode-editorHoverWidget-background,var(--panel));
+}
+.ox-inspection-strip > p {flex:1 1 24rem;border:0}
+.ox-all-parts {display:inline-flex;align-items:center;margin-inline-start:auto;padding:7px 12px;min-height:34px;font-size:13px}
+@media (max-width: 760px) {
+  .ox-layout {grid-template-columns: minmax(0,1fr); align-content: start}
+  .ox-rail {border-right:0; border-bottom:1px solid var(--ox-border); padding:0 12px}
+  .ox-desktop-explorer {display:none}
+  .ox-mobile-explorer {display:block}
+  .ox-rail > .ox-mobile-explorer > summary {
+    padding:9px 4px;
+    font-size:14px;
+    text-transform:none;
+    letter-spacing:normal;
+    color:inherit;
+  }
+  .ox-mobile-explorer > summary small {
+    float:inline-end;
+    font-size:12px;
+    font-weight:normal;
+    color:var(--ox-muted);
+  }
+  .ox-mobile-tree {
+    max-height: min(58vh, 28rem);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding: 2px 3px 8px;
+    border-top:1px solid var(--ox-border);
+  }
+  .ox-mobile-tree summary,.ox-mobile-tree li a,.ox-mobile-tree .ox-up {
+    padding-block:8px;
+    overflow-wrap:anywhere;
+  }
+  .ox-mobile-tree li a {padding-inline-start:14px}
+  .ox-state-navigation {margin:0 0 10px}
+  .ox-wide-states {display:none}
+  .ox-mobile-states {display:block}
+  .ox-mobile-states summary {
+    width:fit-content;
+    padding:6px 9px;
+    border:1px solid var(--ox-border);
+    border-radius:4px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:550;
+  }
+  .ox-mobile-states .ox-states {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:4px;margin:6px 0}
+  .ox-mobile-states .ox-states a {display:flex;align-items:center;min-height:36px;line-height:1.35}
+  .ox-global {min-height:44px;gap:8px}
+  .ox-content {padding:16px 12px}
+  .ox-intro p {margin-block:6px 12px}
+  .ox-preview {padding:4px}
+  .ox-preview .specimen-frame {height:clamp(300px,83vw,365px)}
+  .ox-preview-header a {display:inline-flex;align-items:center;min-height:34px}
+  .ox-caption,.ox-focus {padding:8px 10px;font-size:13px}
+}
+@media (max-width: 750px) {
+  .ox-global {flex-wrap:wrap;padding-block:6px}
+  .ox-themes {display:flex;flex-wrap:wrap;gap:2px;margin:0;max-width:100%}
+  .ox-themes a {line-height:1.3;min-height:var(--gui3-action-target-size)}
+}
+@media (max-width: 460px) {
+  .ox-offline-label {display:none}
+  .ox-global {padding-inline:10px}
+  .ox-global > a {font-size:14px;gap:6px}
+  .ox-themes a {display:inline-grid;place-items:center;min-height:30px;padding:3px 7px}
+  .ox-section {margin-top:22px}
+  .ox-facts > div {grid-template-columns:minmax(65px,23%) minmax(0,1fr)}
+}
+@media print {
+  .ox-themes,
+  .ox-rail,
+  .ox-state-navigation,
+  .ox-all-parts,
+  .ox-foot,
+  .ox-skip {
+    display: none;
+  }
+  .ox-layout,
+  .ox-content {
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+  .ox-global {
+    color: CanvasText;
+    background: none;
+  }
+  .ox-global a {
+    color: inherit;
+  }
+  .ox-part {
+    break-inside: avoid;
+  }
+  .ox-preview {
+    print-color-adjust: exact;
+  }
+}
+
+.ox-preview-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px; border-bottom: 1px solid var(--ox-border); font-size: .82rem; }
+.ox-preview-header strong { font-weight: 550; }
+.ox-preview-header small { color: var(--ox-muted); font-size: inherit; font-weight: normal; }
+.ox-preview-header span { display: inline-flex; gap: 12px; }
+.ox-focus { line-height: 1.45; }
+.ox-spec-jump {display:inline-flex;align-items:center;padding:7px 12px;min-height:34px;font-size:13px}
+.ox-reference-entry {
+  margin:13px 0;
+  padding:14px 16px;
+  border:1px solid var(--ox-border);
+  border-radius:5px;
+  background:var(--vscode-editor-background, var(--surface));
+  scroll-margin-top:12px;
+}
+.ox-reference-entry > header, .ox-reference-links {
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;
+}
+.ox-reference-entry h3 {font-size:16px;margin:0;margin-inline-end:auto}
+.ox-reference-entry > header > span {font-size:12px;color:var(--ox-muted)}
+.ox-reference-entry > p {margin:6px 0 10px}
+.ox-reference-links {margin-top:10px;font-size:13px}
+.ox-related-benchmarks {margin-block:16px}
+.ox-related-benchmarks h3, .ox-section > h3 {margin-bottom:4px;font-size:15px}
+.ox-related-benchmarks p, .ox-related-benchmarks ul, .ox-transition-list {margin:4px 0 8px}
+.ox-related-benchmarks ul, .ox-transition-list {padding-inline-start:22px}
+.ox-transition-list p {margin:1px 0 8px}
+.ox-transition-list small {color:var(--ox-muted)}
+.ox-visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ox-demo:has([data-offline-part]:focus) .ox-caption, .ox-demo:has([data-offline-part]:hover) .ox-caption { display: none; }
+@media (min-width: 761px) {
+  .ox-preview .specimen-frame { height: clamp(370px,46vw,510px); }
+}

@@ -1,0 +1,33 @@
+.color-theme-selector {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  margin-inline: 3px;
+  color: var(--gui3-input-fg);
+}
+.color-theme-selector select {
+  color-scheme: inherit;
+  appearance: none;
+  border: 1px solid var(--gui3-input-border);
+  border-radius: 2px;
+  background: var(--gui3-input-bg);
+  color: var(--gui3-input-fg);
+  text-align: start;
+  font: inherit;
+  font-size: var(--gui3-font-size-small);
+  height: var(--gui3-control-height);
+  padding: 2px 20px 2px 25px;
+  cursor: pointer;
+}
+.color-theme-selector select:focus-visible {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+}
+.color-theme-selector .codicon {position:absolute;pointer-events:none}
+.color-theme-selector .codicon:first-child {left:6px;font-size:14px}
+.color-theme-selector .codicon:last-child {right:5px;font-size:12px}
+@media(max-width:530px) {
+  .color-theme-selector { margin-inline: 0; }
+  .color-theme-selector .codicon:first-child { display:none; }
+  .color-theme-selector select { padding-left:5px; }
+}

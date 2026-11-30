@@ -1,0 +1,94 @@
+--- a/src/PropertyInspector.tsx
++++ b/src/PropertyInspector.tsx
+@@ -1,8 +1,10 @@
+-import {useId, type CSSProperties, type FormEvent, type ReactNode} from 'react';
++import {useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode} from 'react';
++import {flushSync} from 'react-dom';
+ import {CollapsibleSection} from '@gui3/containers';
+ import {Badge} from '@gui3/primitives';
+ import {ValidationSummary, type FocusFieldCommand} from './ValidationSummary.js';
+-import type {FieldValidationIssue} from './validation.js';
++import {focusFieldById, type FieldValidationIssue} from './validation.js';
++import {useHostLayoutEffect} from './useHostLayoutEffect.js';
+ 
+ export interface InspectorSectionSpec {
+   readonly id: string;
+@@ -37,6 +39,24 @@
+   readonly style?: CSSProperties;
+ }
+ 
++type ClosedSections = Map<HTMLDivElement, () => void>;
++
++function InspectorSection({section, closed}: {section: InspectorSectionSpec; closed: ClosedSections}) {
++  const [open, setOpen] = useState(section.defaultOpen ?? true);
++  const content = useRef<HTMLDivElement>(null);
++
++  useHostLayoutEffect(() => {
++    const body = content.current;
++    if (!body || open) return;
++    closed.set(body, () => setOpen(true));
++    return () => { closed.delete(body); };
++  }, [open, closed]);
++
++  return <CollapsibleSection title={section.title} open={open} onOpenChange={setOpen} actions={section.actions}>
++    <div ref={content} className="g3-inspector-body">{section.children}</div>
++  </CollapsibleSection>;
++}
++
+ export function PropertyInspector({
+   title,
+   subjectId,
+@@ -54,6 +74,24 @@
+   style
+ }: PropertyInspectorProps) {
+   const headingId = useId();
++  const closed = useRef<ClosedSections>(new Map());
++  const form = useRef<HTMLFormElement>(null);
++
++  function focusIssue(command: FocusFieldCommand) {
++    const owner = form.current?.ownerDocument;
++    const field = owner?.getElementById(command.controlId);
++    if (field && owner?.activeElement !== field) {
++      for (const [body, reveal] of closed.current) {
++        if (body.contains(field)) {
++          // Finish the owning section's React update before focusing the previously hidden field.
++          flushSync(reveal);
++          focusFieldById(owner, command.controlId);
++          break;
++        }
++      }
++    }
++    onCommand?.(command);
++  }
+ 
+   function handleSubmit(event: FormEvent<HTMLFormElement>) {
+     event.preventDefault();
+@@ -66,6 +104,7 @@
+ 
+   return (
+     <form
++      ref={form}
+       noValidate
+       aria-labelledby={headingId}
+       data-subject-id={subjectId === undefined ? undefined : String(subjectId)}
+@@ -87,18 +126,11 @@
+         issues={issues}
+         title={summaryTitle}
+         entityId={entityId}
+-        onCommand={cmd => onCommand?.(cmd)}
++        onCommand={focusIssue}
+       />
+       {sections && sections.length > 0 ? (
+         sections.map(section => (
+-          <CollapsibleSection
+-            key={section.id}
+-            title={section.title}
+-            defaultOpen={section.defaultOpen ?? true}
+-            actions={section.actions}
+-          >
+-            <div className="g3-inspector-body">{section.children}</div>
+-          </CollapsibleSection>
++          <InspectorSection key={section.id} section={section} closed={closed.current}/>
+         ))
+       ) : (
+         <div className="g3-inspector-body">{children}</div>

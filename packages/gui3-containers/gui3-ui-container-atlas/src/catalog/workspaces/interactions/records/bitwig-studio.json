@@ -1,0 +1,91 @@
+{
+  "app": "Bitwig Studio",
+  "version": "Bitwig Studio desktop. Browser guide indexed with v5.3; 6/6.1 Quick Guide is separate. Default keyboard mappings.",
+  "sequence": "Open Pop-up Browser with + → type in Search → Tab accepts a source/filter suggestion → Down focuses results → 0 toggles the selected result’s favorite status. The collection marker changes.",
+  "owner": "Pop-up Browser → Search Field / Results List",
+  "entry": "Click an insertion + or device folder to browse in context.",
+  "exit": "Up on first result returns to Search. Pop-up dismissal for this sequence unverified.",
+  "anchor": "Floating browser from insertion point; right-click on result opens item context menu with collection actions and Sort Order submenu.",
+  "focus": "Search often receives initial focus; Tab acceptance retains Search focus. Down moves into Results. S returns to Search.",
+  "escape": "Unverified for results menu and floating browser.",
+  "outside": "Unverified separately for result menu and browser.",
+  "data": "Favorite membership toggles independently of selecting a device for audition. Hovering an active filter header reveals an × that clears the filter. Browser Settings › Use current selections for this context saves supported context defaults.",
+  "links": [
+    "https://www.bitwig.com/userguide/latest/common_browser_elements/",
+    "https://www.bitwig.com/userguide/latest/browsers/",
+    "https://www.bitwig.com/userguide/latest/customizing_the_browsers/",
+    "https://www.bitwig.com/learnings/looking-for-info-check-the-bitwig-studio-6-quick-guide-449/",
+    "https://www.bitwig.com/userguide/latest/meet_inspector_panel/"
+  ],
+  "gaps": "No DAW editor command-handler or UI tests verified. Controller extensions do not establish host widget behavior. Initial focus is conditional.",
+  "evidence": "Official User Guide chapter 4, Common Browser Elements › Search Field, Filters Area, Results List; Customizing the Browsers › Contexts.",
+  "id": "bitwig-studio",
+  "row": 22,
+  "title": "File a browser result in Favorites",
+  "icon": "list-filter",
+  "states": [
+    {
+      "id": "search",
+      "label": "Search suggestion",
+      "trigger": "Click + and type",
+      "description": "An autocomplete button suggests a category. The search field can retain focus after Tab.",
+      "context": "Device chain · Pop-up Browser",
+      "items": [
+        "Everything",
+        "Category",
+        "Results"
+      ],
+      "selected": "Category",
+      "layerTitle": "Search",
+      "layerItems": [
+        "Monosynth",
+        "Tab · accept"
+      ]
+    },
+    {
+      "id": "result",
+      "label": "First result focused",
+      "trigger": "Accept suggestion, then press Down",
+      "description": "From Search, Down focuses Results and selects the first item if none was selected. Result names are illustrative.",
+      "context": "Category · Monosynth",
+      "items": [
+        "Bass Lead",
+        "Bite",
+        "Low Pulse"
+      ],
+      "selected": "Bass Lead",
+      "layerTitle": "File area",
+      "layerItems": [
+        "Bass Lead",
+        "Collections"
+      ]
+    },
+    {
+      "id": "favorite",
+      "label": "Result favorited",
+      "trigger": "Press 0",
+      "description": "The selected result gains a favorite star; device insertion is a separate action.",
+      "context": "Category · Monosynth",
+      "items": [
+        "★ Bass Lead",
+        "Bite",
+        "Low Pulse"
+      ],
+      "selected": "★ Bass Lead",
+      "layerTitle": "File area",
+      "layerItems": [
+        "Bass Lead",
+        "Favorites"
+      ]
+    }
+  ],
+  "audit": {
+    "hover": "An active filter header reveals × on hover. Clicking × clears the filter.",
+    "menu": "A result’s context menu toggles collection memberships; the marker beside the item changes.",
+    "submenu": "Result context menu → Sort Order changes result ordering; Browser Settings offers content-visibility preferences.",
+    "popover": "A + or device folder opens a floating browser for that insertion/replacement context. Geometric anchoring is unverified.",
+    "modal": "Unknown whether the Pop-up Browser traps interaction with its parent.",
+    "inspector": "Footer i toggles Inspector Panel. It follows the active panel's selection, e.g. track, clip, or note.",
+    "keyboard": "Tab accepts autocomplete and retains Search focus; Down moves to results, and Up on the first result returns to Search."
+  }
+}

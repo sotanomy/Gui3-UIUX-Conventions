@@ -1,0 +1,210 @@
+.gui3-root .design-references {
+  container: references / inline-size;
+  min-width: 0;
+}
+
+.gui3-root .ref-controls {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1.25fr) minmax(9rem, 1fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.gui3-root .ref-field {
+  min-width: 0;
+  display: grid;
+  gap: 0.28rem;
+}
+
+.gui3-root .ref-field > span,
+.gui3-root .ref-detail header > span,
+.gui3-root .ref-summary > span {
+  color: var(--gui3-muted-fg);
+  font-size: 0.8rem;
+}
+
+.gui3-root .ref-field :is(select, input),
+.gui3-root .ref-action,
+.gui3-root .ref-row,
+.gui3-root .ref-detail a {
+  min-height: max(1.65rem, var(--gui3-action-target-size));
+}
+
+.gui3-root .ref-action {
+  border: var(--gui3-border-width) solid var(--atlas-line);
+  border-radius: 0.28rem;
+  padding: 0.25rem 0.65rem;
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+  line-height: 1.25;
+}
+
+.gui3-root .ref-action:disabled {
+  color: var(--gui3-muted-fg);
+  opacity: 0.7;
+}
+
+.gui3-root .ref-summary {
+  margin-block: 0.7rem;
+}
+
+.gui3-root .ref-browser {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 1.45fr);
+  align-items: start;
+  border: var(--gui3-border-width) solid var(--atlas-line);
+  border-radius: 0.38rem;
+}
+
+.gui3-root .ref-index {
+  min-width: 0;
+  max-height: min(28rem, 57dvh);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  padding: 0.55rem;
+  border-inline-end: var(--gui3-border-width) solid var(--atlas-line);
+}
+
+.gui3-root .ref-group + .ref-group {
+  margin-block-start: 0.72rem;
+}
+
+.gui3-root .ref-group > p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.25rem 0.46rem;
+  margin: 0;
+  color: var(--gui3-muted-fg);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.gui3-root .ref-group > p > span {
+  font-variant-numeric: tabular-nums;
+}
+
+.gui3-root .ref-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-inline-start: var(--gui3-focus-width) solid transparent;
+  padding: 0.22rem 0.45rem;
+  cursor: pointer;
+  border-radius: 0.18rem;
+}
+
+.gui3-root .ref-row input {
+  accent-color: var(--gui3-link-fg);
+  margin: 0;
+}
+.gui3-root .ref-row span {
+  overflow-wrap: anywhere;
+}
+.gui3-root .ref-row:has(:checked) {
+  background: var(--atlas-soft);
+  border-inline-start-color: var(--gui3-link-fg);
+  font-weight: 600;
+}
+.gui3-root .ref-row:has(:focus-visible) {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+}
+.gui3-root :is(.ref-action:enabled, .ref-row):hover {
+  background: var(--gui3-hover-bg);
+  color: var(--gui3-hover-fg);
+}
+
+.gui3-root .ref-picker {
+  display: none;
+}
+
+.gui3-root .ref-detail,
+.gui3-root .ref-empty {
+  min-width: 0;
+  padding: 1.05rem 1.15rem;
+}
+
+.gui3-root .ref-detail header {
+  padding-bottom: 0.8rem;
+  border-bottom: var(--gui3-border-width) solid var(--atlas-line);
+}
+
+.gui3-root .ref-detail h2,
+.gui3-root .ref-empty h2 {
+  margin: 0.18rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.gui3-root .ref-detail h3 {
+  margin: 0.86rem 0 0.22rem;
+  font-size: 0.9rem;
+}
+
+.gui3-root .ref-detail p,
+.gui3-root .ref-empty p {
+  margin: 0.25rem 0;
+  max-width: 65ch;
+  overflow-wrap: anywhere;
+}
+
+.gui3-root .ref-detail .ref-caveat {
+  color: var(--gui3-muted-fg);
+  font-size: 0.8rem;
+}
+
+.gui3-root .ref-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.7rem;
+  border-block-start: var(--gui3-border-width) solid var(--atlas-line);
+  margin-block-start: 1rem;
+  padding-block-start: 0.75rem;
+}
+
+.gui3-root .ref-demo > span {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.gui3-root .ref-detail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  margin-block-start: 0.2rem;
+  color: var(--gui3-link-fg);
+  text-underline-offset: 0.17em;
+}
+
+.gui3-root .ref-empty {
+  border-block-start: var(--gui3-border-width) solid var(--atlas-line);
+}
+
+@container references (max-width: 35rem) {
+  .gui3-root .ref-controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+  .gui3-root .ref-controls > :first-child {
+    grid-column: 1 / -1;
+  }
+  .gui3-root .ref-browser {
+    display: block;
+  }
+  .gui3-root .ref-index {
+    display: none;
+  }
+  .gui3-root .ref-picker {
+    display: grid;
+    padding: 0.72rem;
+    background: var(--atlas-soft);
+    border-bottom: var(--gui3-border-width) solid var(--atlas-line);
+  }
+  .gui3-root .ref-detail {
+    padding: 0.8rem;
+  }
+}

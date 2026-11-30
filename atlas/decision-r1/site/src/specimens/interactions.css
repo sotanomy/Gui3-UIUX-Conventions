@@ -1,0 +1,373 @@
+.gui3-root .ix-lab {
+  min-width: 0;
+  display: grid;
+  gap: var(--gui3-space-5);
+}
+.gui3-root .ix-controls,
+.gui3-root .ix-coordinates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gui3-space-4) var(--gui3-space-6);
+}
+.gui3-root .ix-controls .field,
+.gui3-root .ix-coordinates .field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gui3-space-3);
+}
+.gui3-root .ix-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gui3-space-2);
+  white-space: nowrap;
+}
+.gui3-root .ix-check input {
+  accent-color: var(--gui3-focus-ring);
+}
+.gui3-root .ix-board {
+  container-type: inline-size;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--gui3-editor-fg);
+  background: var(--gui3-sidebar-bg);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  border-radius: var(--gui3-radius-widget);
+}
+.gui3-root .ix-press-stage,
+.gui3-root .ix-roving-stage {
+  display: grid;
+  place-items: center;
+  min-height: 13.5rem;
+  padding: clamp(0.75rem, 3%, 2rem);
+}
+.gui3-root .ix-instrument,
+.gui3-root .ix-hover-card {
+  min-width: 0;
+  background: var(--gui3-widget-bg);
+  color: var(--gui3-widget-fg);
+  border: var(--gui3-border-width) solid var(--gui3-widget-border);
+  border-radius: var(--gui3-radius-widget);
+}
+.gui3-root .ix-instrument {
+  width: min(100%, 25rem);
+}
+.gui3-root .ix-instrument-head,
+.gui3-root .ix-rail {
+  display: flex;
+  align-items: center;
+  gap: var(--gui3-space-4);
+  padding: var(--gui3-space-4) var(--gui3-space-5);
+}
+.gui3-root .ix-instrument-head {
+  justify-content: space-between;
+  border-bottom: var(--gui3-border-width) solid var(--gui3-border);
+  font-size: var(--gui3-font-size-small);
+  font-weight: 600;
+}
+.gui3-root .ix-instrument-head code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 var(--gui3-font-size-small) var(--gui3-font-mono);
+  color: var(--gui3-muted-fg);
+}
+.gui3-root .ix-press-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-5);
+  padding: var(--gui3-space-6);
+}
+.gui3-root .ix-press-button,
+.gui3-root .ix-hover-target,
+.gui3-root .ix-tool {
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gui3-space-3);
+  min-height: var(--gui3-control-height);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  border-radius: var(--gui3-radius-control);
+  padding-inline: var(--gui3-space-4);
+  cursor: pointer;
+}
+.gui3-root .ix-press-button {
+  color: var(--gui3-button-fg);
+  background: var(--gui3-button-bg);
+  border-color: var(--gui3-button-bg);
+}
+.gui3-root .ix-press-button:not(:disabled):not([aria-disabled='true']):hover {
+  background: var(--gui3-button-hover-bg);
+}
+.gui3-root .ix-press-button[aria-disabled='true'],
+.gui3-root .ix-press-button:disabled,
+.gui3-root .ix-tool:disabled {
+  color: var(--gui3-disabled-fg);
+  background: var(--gui3-sidebar-bg);
+  border-color: var(--gui3-border);
+  cursor: default;
+}
+.gui3-root .ix-lab :is(button, select, input, svg[tabindex]):focus-visible {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: var(--gui3-border-width);
+}
+.gui3-root .ix-count {
+  display: grid;
+  gap: var(--gui3-space-1);
+  min-width: 4em;
+  text-align: right;
+}
+.gui3-root .ix-count strong {
+  font: 500 2rem/1 var(--gui3-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.gui3-root .ix-count span,
+.gui3-root .ix-instruction,
+.gui3-root .ix-timing {
+  color: var(--gui3-muted-fg);
+  font-size: var(--gui3-font-size-small);
+}
+.gui3-root .ix-rail {
+  border-top: var(--gui3-border-width) solid var(--gui3-border);
+  font-size: var(--gui3-font-size-small);
+}
+.gui3-root .ix-dot {
+  width: var(--gui3-space-4);
+  height: var(--gui3-space-4);
+  border-radius: 50%;
+  background: var(--gui3-disabled-fg);
+}
+.gui3-root .ix-dot[data-state='ready'] {
+  background: var(--gui3-success-fg);
+}
+.gui3-root .ix-dot[data-state='pending'] {
+  background: var(--gui3-warning-fg);
+}
+.gui3-root .ix-instruction {
+  margin: 0;
+  line-height: 1.6;
+}
+.gui3-root div.ix-instruction,
+.gui3-root .ix-output {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gui3-space-3);
+}
+.gui3-root .ix-instruction kbd {
+  font: 500 var(--gui3-font-size-small) var(--gui3-font-mono);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-editor-fg);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  border-radius: var(--gui3-radius-control);
+  padding: var(--gui3-space-1) var(--gui3-space-2);
+}
+.gui3-root .ix-output {
+  justify-content: flex-start;
+  min-width: 0;
+}
+.gui3-root .ix-output code {
+  font-family: var(--gui3-font-mono);
+  overflow-wrap: anywhere;
+}
+.gui3-root .ix-toolrow {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: var(--gui3-space-2);
+  padding: var(--gui3-space-5);
+}
+.gui3-root .ix-toolrow[data-orientation='vertical'] {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.gui3-root .ix-tool {
+  background: transparent;
+  color: var(--gui3-widget-fg);
+  border-color: transparent;
+}
+.gui3-root .ix-tool[aria-pressed='true'] {
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+  border-color: var(--gui3-focus-ring);
+}
+.gui3-root .ix-tool:not(:disabled):hover {
+  background: var(--gui3-hover-bg);
+  color: var(--gui3-hover-fg);
+}
+.gui3-root .ix-edit {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--gui3-space-3);
+  padding: var(--gui3-space-5);
+  border-top: var(--gui3-border-width) solid var(--gui3-border);
+}
+.gui3-root .ix-edit .field {
+  display: grid;
+  gap: var(--gui3-space-2);
+}
+.gui3-root .ix-edit input {
+  max-width: 13em;
+}
+.gui3-root .ix-hover-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.2fr);
+  align-items: center;
+  min-height: 14.5rem;
+  padding: clamp(0.75rem, 4%, 2.2rem);
+  gap: clamp(1rem, 8%, 4rem);
+}
+.gui3-root .ix-hover-anchor {
+  justify-self: end;
+  margin-top: 2.2rem;
+  z-index: var(--gui3-z-sticky);
+}
+.gui3-root .ix-hover-target {
+  color: var(--gui3-editor-fg);
+  background: var(--gui3-widget-bg);
+}
+.gui3-root .ix-hover-target[aria-expanded='true'] {
+  border-color: var(--gui3-focus-ring);
+}
+.gui3-root .ix-hover-route {
+  position: absolute;
+  inset: 45% 29% auto 33%;
+  height: 0;
+  border-top: var(--gui3-border-width) dashed var(--gui3-muted-fg);
+  transform: rotate(-12deg);
+  transform-origin: 100% 50%;
+  pointer-events: none;
+}
+.gui3-root .ix-preview-slot {
+  min-width: 0;
+  width: min(100%, 13rem);
+  z-index: var(--gui3-z-sticky);
+}
+.gui3-root .ix-placeholder {
+  display: grid;
+  min-height: 7.3rem;
+  justify-content: center;
+  align-content: center;
+  gap: var(--gui3-space-3);
+  justify-items: center;
+  padding-inline: var(--gui3-space-3);
+  border: var(--gui3-border-width) dashed var(--gui3-muted-fg);
+  border-radius: var(--gui3-radius-widget);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-muted-fg);
+  font-size: var(--gui3-font-size-small);
+  text-align: center;
+}
+.gui3-root .ix-hover-card {
+  position: relative;
+  box-shadow: var(--gui3-elevation-popover);
+}
+.gui3-root .ix-hover-card[hidden] {
+  display: none;
+}
+.gui3-root .ix-hover-card .mini-btn {
+  margin: 0 var(--gui3-space-4) var(--gui3-space-4);
+}
+.gui3-root .ix-preview-body {
+  display: flex;
+  align-items: center;
+  gap: var(--gui3-space-4);
+  padding: var(--gui3-space-4);
+  font-size: var(--gui3-font-size-small);
+}
+.gui3-root .ix-layer-mark {
+  position: relative;
+  width: 1.6rem;
+  height: 1.8rem;
+  color: var(--gui3-link-fg);
+}
+.gui3-root .ix-layer-mark i {
+  position: absolute;
+  inset: 40% 8% auto 10%;
+  height: 41%;
+  border: var(--gui3-border-width) solid currentColor;
+  transform: skewY(-18deg);
+  background: var(--gui3-widget-bg);
+}
+.gui3-root .ix-layer-mark i:nth-child(2) {
+  top: 27%;
+}
+.gui3-root .ix-layer-mark i:nth-child(3) {
+  top: 14%;
+}
+.gui3-root .ix-geometry-stage {
+  padding: 0;
+  display: grid;
+}
+.gui3-root .ix-coordinate-board {
+  width: 100%;
+  height: auto;
+  min-height: 10rem;
+  max-height: 19rem;
+  touch-action: none;
+  cursor: crosshair;
+}
+.gui3-root .ix-coordinate-board:focus-visible {
+  outline-offset: calc(0rem - var(--gui3-focus-width));
+}
+.gui3-root .ix-gridline {
+  fill: none;
+  stroke: var(--gui3-border);
+  stroke-width: 0.75;
+}
+.gui3-root .ix-triangle {
+  fill: color-mix(in srgb, var(--gui3-focus-ring) 14%, transparent);
+  stroke: var(--gui3-focus-ring);
+  stroke-width: 1.3;
+  stroke-dasharray: 3 3;
+}
+.gui3-root .ix-panel-rect {
+  fill: var(--gui3-widget-bg);
+  stroke: var(--gui3-muted-fg);
+  stroke-width: 1.2;
+}
+.gui3-root .ix-origin {
+  fill: var(--gui3-focus-ring);
+}
+.gui3-root .ix-svg-label {
+  fill: var(--gui3-editor-fg);
+  font: var(--gui3-font-size-small) var(--gui3-font-mono);
+}
+.gui3-root .ix-probe {
+  color: var(--gui3-warning-fg);
+}
+.gui3-root .ix-probe[data-protected='true'] {
+  color: var(--gui3-success-fg);
+}
+.gui3-root .ix-probe circle:first-child {
+  stroke: currentColor;
+  stroke-width: 1.7;
+  fill: var(--gui3-widget-bg);
+}
+.gui3-root .ix-probe circle:nth-child(2) {
+  fill: currentColor;
+}
+.gui3-root .ix-probe path {
+  fill: none;
+  stroke: currentColor;
+}
+.gui3-root .ix-coordinates {
+  gap: var(--gui3-space-4);
+}
+.gui3-root .ix-coordinates input {
+  width: 4.75em;
+}
+.gui3-root .ix-verdict {
+  font-size: var(--gui3-font-size-small);
+  font-weight: 600;
+}
+.gui3-root .ix-verdict[data-protected='true'] {
+  color: var(--gui3-success-fg);
+}
+.gui3-root .ix-verdict[data-protected='false'] {
+  color: var(--gui3-warning-fg);
+}

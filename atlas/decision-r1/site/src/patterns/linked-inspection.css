@@ -1,0 +1,291 @@
+.gui3-root .linked-example {
+  --linked-hit: max(var(--gui3-action-target-size), 1.5rem);
+  --linked-lane: max(var(--gui3-control-height), 2.3rem);
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--gui3-editor-fg);
+}
+.gui3-root .linked-surface {
+  overflow: hidden;
+  border: var(--gui3-border-width) solid var(--atlas-line);
+  border-radius: var(--gui3-radius-widget);
+  background: var(--gui3-editor-bg);
+}
+.gui3-root .linked-head,
+.gui3-root .linked-context,
+.gui3-root .linked-actions,
+.gui3-root .linked-switch,
+.gui3-root .linked-comparison,
+.gui3-root .linked-detail h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gui3-space-3);
+}
+.gui3-root .linked-head,
+.gui3-root .linked-context {
+  justify-content: space-between;
+  padding: var(--gui3-space-4) var(--gui3-space-5);
+  border-bottom: var(--gui3-border-width) solid var(--atlas-line);
+}
+.gui3-root .linked-head {
+  background: var(--atlas-soft);
+}
+.gui3-root .linked-head h2,
+.gui3-root .linked-detail h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.gui3-root .linked-head small,
+.gui3-root .linked-foot {
+  color: var(--gui3-muted-fg);
+  font-size: 0.8rem;
+}
+.gui3-root .linked-switch {
+  gap: 0;
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  border-radius: var(--gui3-radius-control);
+  background: var(--gui3-editor-bg);
+}
+.gui3-root .linked-switch button,
+.gui3-root .linked-action {
+  padding: var(--gui3-space-1) var(--gui3-space-4);
+  min-height: var(--gui3-control-height);
+  font-size: 0.8125rem;
+}
+.gui3-root .linked-switch button[aria-pressed='true'] {
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+  font-weight: 650;
+}
+.gui3-root .linked-action {
+  background: var(--gui3-editor-bg);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  border-radius: var(--gui3-radius-control);
+}
+.gui3-root .linked-action:disabled {
+  color: var(--gui3-disabled-fg);
+}
+.gui3-root .linked-switch button:hover:enabled:not([aria-pressed='true']),
+.gui3-root .linked-action:hover:enabled,
+.gui3-root .linked-list tr:not([data-current='true']):hover td {
+  background: var(--gui3-hover-bg);
+  color: var(--gui3-hover-fg);
+}
+.gui3-root .linked-timeline {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  padding: var(--gui3-space-4) var(--gui3-space-4) var(--gui3-space-3);
+  border-bottom: var(--gui3-border-width) solid var(--atlas-line);
+  font-size: 0.8125rem;
+}
+.gui3-root .linked-axis-title,
+.gui3-root .linked-axis {
+  min-height: 1.55rem;
+}
+.gui3-root .linked-axis-title,
+.gui3-root .linked-lanes {
+  padding-inline-end: var(--gui3-space-4);
+}
+.gui3-root .linked-axis-title,
+.gui3-root .linked-axis {
+  color: var(--gui3-muted-fg);
+  font-variant-numeric: tabular-nums;
+}
+.gui3-root .linked-scale,
+.gui3-root .linked-geometry {
+  position: relative;
+  margin-inline: calc(var(--linked-hit) / 2);
+  height: 100%;
+}
+.gui3-root .linked-scale > span {
+  position: absolute;
+  left: var(--at);
+  transform: translateX(-50%);
+  font-family: var(--gui3-font-mono);
+}
+.gui3-root .linked-lanes {
+  display: grid;
+  grid-auto-rows: var(--linked-lane);
+  align-items: center;
+  border-right: var(--gui3-border-width) solid var(--atlas-line);
+  font-weight: 600;
+}
+.gui3-root .linked-tracks {
+  min-width: 0;
+  background: var(--atlas-soft);
+}
+.gui3-root .linked-geometry > i {
+  position: absolute;
+  pointer-events: none;
+}
+.gui3-root .linked-tick,
+.gui3-root .linked-cursor {
+  inset-block: 0;
+  left: var(--at);
+  border-inline-start: var(--gui3-border-width) dashed var(--gui3-border);
+}
+.gui3-root .linked-cursor {
+  border-inline-start: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+}
+.gui3-root .linked-lane-line {
+  left: 0;
+  right: 0;
+  top: calc((var(--lane) + 0.5) * var(--linked-lane));
+  border-block-start: var(--gui3-border-width) solid var(--gui3-border);
+}
+.gui3-root .linked-marker {
+  width: var(--linked-hit);
+  height: var(--linked-hit);
+  position: absolute;
+  left: var(--at);
+  top: calc((var(--lane) + 0.5) * var(--linked-lane));
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+.gui3-root .linked-marker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.gui3-root .linked-marker > span {
+  pointer-events: none;
+  font: 600 0.75rem/1.35 var(--gui3-font-mono);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+  border-radius: var(--gui3-radius-control);
+  padding: var(--gui3-space-1) var(--gui3-space-2);
+}
+.gui3-root .linked-marker input:checked + span {
+  border-color: var(--gui3-selection-fg);
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+}
+.gui3-root .linked-marker input:focus-visible + span,
+.gui3-root .linked-list tr:focus-within button {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: var(--gui3-space-1);
+}
+.gui3-root .linked-detail {
+  padding: var(--gui3-space-5);
+  border-bottom: var(--gui3-border-width) solid var(--atlas-line);
+}
+.gui3-root .linked-detail h3 code,
+.gui3-root .linked-list code {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.gui3-root .linked-detail p {
+  margin: var(--gui3-space-3) 0;
+}
+.gui3-root .linked-detail dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--gui3-space-1) var(--gui3-space-4);
+  margin: 0;
+}
+.gui3-root .linked-detail dt {
+  color: var(--gui3-muted-fg);
+}
+.gui3-root .linked-detail dd {
+  margin: 0;
+}
+.gui3-root .linked-context,
+.gui3-root .linked-comparison {
+  font-size: 0.8125rem;
+}
+.gui3-root .linked-context > strong {
+  overflow-wrap: anywhere;
+}
+.gui3-root .linked-comparison {
+  padding: var(--gui3-space-3) var(--gui3-space-5);
+  gap: var(--gui3-space-3) var(--gui3-space-5);
+  border-bottom: var(--gui3-border-width) solid var(--atlas-line);
+  background: var(--atlas-soft);
+  font-variant-numeric: tabular-nums;
+}
+.gui3-root .linked-list {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: start;
+  font-size: 0.8125rem;
+}
+.gui3-root .linked-list th,
+.gui3-root .linked-list td {
+  text-align: start;
+  padding: 0 var(--gui3-space-4);
+}
+.gui3-root .linked-list th {
+  height: var(--gui3-control-height);
+  background: var(--atlas-soft);
+  color: var(--gui3-muted-fg);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.gui3-root .linked-list tbody tr {
+  position: relative;
+  height: var(--gui3-table-row-height);
+}
+.gui3-root .linked-list td {
+  border-top: var(--gui3-border-width) solid var(--atlas-line);
+}
+.gui3-root .linked-list td:first-child {
+  font-family: var(--gui3-font-mono);
+  white-space: nowrap;
+}
+.gui3-root .linked-list tbody tr[data-current='true'] {
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+}
+.gui3-root .linked-list button {
+  min-height: var(--gui3-table-row-height);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gui3-space-4);
+  padding: var(--gui3-space-1) 0;
+  text-align: start;
+  line-height: 1.3;
+}
+.gui3-root .linked-list button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.gui3-root .linked-foot {
+  margin-block: var(--gui3-space-4);
+}
+.gui3-root .linked-foot button {
+  color: var(--gui3-link-fg);
+  text-decoration: underline;
+  min-height: var(--gui3-action-target-size);
+  padding: 0;
+}
+@container (max-width: 24em) {
+  .gui3-root .linked-head,
+  .gui3-root .linked-context,
+  .gui3-root .linked-comparison {
+    padding-inline: var(--gui3-space-3);
+  }
+  .gui3-root .linked-list th,
+  .gui3-root .linked-list td {
+    padding-inline: var(--gui3-space-2);
+  }
+  .gui3-root .linked-list button {
+    gap: var(--gui3-space-2);
+  }
+}
+@media (forced-colors: active) {
+  .gui3-root .linked-marker input:checked + span,
+  .gui3-root .linked-list tr[data-current='true'] button,
+  .gui3-root .linked-switch button[aria-pressed='true'] {
+    outline: var(--gui3-border-width) solid Highlight;
+  }
+}

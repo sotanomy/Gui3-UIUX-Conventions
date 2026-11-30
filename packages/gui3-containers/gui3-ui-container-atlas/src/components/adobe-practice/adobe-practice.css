@@ -1,0 +1,145 @@
+.adobe-practice {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  padding: clamp(12px, 2.8%, 22px);
+  margin-block: 16px 22px;
+  color: var(--text);
+  container-type: inline-size;
+  min-width: 0;
+}
+.adobe-practice > header, .ap-bottom-line, .ap-gain-step, .ap-volume-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.adobe-practice > header { align-items: flex-start; }
+.ap-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.adobe-practice h3 { font-size: 1rem; }
+.ap-instructions { color: var(--muted); margin: 8px 0 14px; font-size: .865rem; }
+.adobe-practice > footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 16px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  font-size: .75rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.adobe-practice > footer a { text-decoration: underline; text-underline-offset: 2px; }
+.adobe-practice > footer a .codicon { font-size: .71rem; }
+.ap-bottom-line { margin-top: 10px; font-size: .8rem; }
+.ap-bottom-line span { color: var(--muted); }
+.ap-bottom-line b { color: var(--text); font-weight: 600; }
+.ap-ps-workspace, .ap-ai-workspace {
+  display: grid;
+  border: 1px solid #34343c;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #27262d;
+  color: #ecebf0;
+}
+.ap-ps-workspace { grid-template-columns: minmax(128px, 1fr) minmax(100px, 32%); }
+.ap-ps-canvas { position: relative; min-width: 0; min-height: 150px; }
+.ap-ps-art {
+  background: #ebdfc3;
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  display: block;
+  padding: 0;
+  cursor: context-menu;
+}
+.ap-ps-art svg { width: 100%; height: 155px; display: block; }
+.ap-selection-line { fill: none; stroke: #1664be; stroke-width: 2px; stroke-dasharray: 5 2; vector-effect: non-scaling-stroke; }
+.ap-ps-layers { padding: 8px; font-size: .76rem; }
+.ap-ps-layers > strong { display: block; margin: 4px 4px 7px; }
+.ap-ps-layers button {
+  display: flex; align-items: center; gap: 6px; width: 100%; min-height: 30px;
+  padding: 4px; font-size: .76rem; text-align: left; border-radius: 3px;
+}
+.ap-ps-layers button:hover, .ap-ps-layers button[aria-pressed="true"] { background: #484653; }
+.ap-ps-layers .codicon { font-size: 12px; margin-left: auto; }
+.ap-layer-swatch { width: 14px; height: 14px; flex: 0 0 14px; border: 1px solid #d1c2b3; }
+.swatch-sun { background: #f69262; border-radius: 50%; }
+.swatch-ink { background: #34325a; }
+.swatch-paper { background: #ebdfc3; }
+.ap-menu {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  width: min(132px, calc(100% - 8px));
+  padding: 4px;
+  border: 1px solid #74717c;
+  border-radius: 4px;
+  background: #302e37;
+  color: #f4f2f9;
+  box-shadow: 0 4px 14px #13101f44;
+}
+.ap-menu button {
+  width: 100%;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  font-size: .76rem;
+  min-height: 34px;
+  border-radius: 2px;
+}
+.ap-menu button:hover, .ap-menu button:focus-visible { background: #4d4759; }
+.ap-menu button:focus-visible { outline: 2px solid #b4d8ff; }
+.ap-menu .codicon { font-size: 13px; }
+.ap-menu kbd { margin-left: auto; padding: 0 2px; color: #dbd7e3; background: transparent; border: none; }
+.ap-ai-workspace { grid-template-columns: 48px minmax(0, 1fr); }
+.ap-ai-rail { position: relative; display: flex; align-items: center; flex-direction: column; gap: 6px; padding-top: 12px; }
+.ap-ai-rail > .codicon { font-size: 20px; color: #c4bfcd; }
+.ap-ai-slot { position: relative; width: 35px; height: 36px; background: #484553; color: #fff; border: 1px solid #797281; border-radius: 3px; user-select: none; touch-action: none; }
+.ap-ai-slot:hover { background: #57525e; }
+.ap-ai-slot .codicon { font-size: 19px; }
+.ap-corner { position: absolute; right: 3px; bottom: 3px; border: 3px solid transparent; border-right-color: #edecf1; border-bottom-color: #edecf1; }
+.ap-ai-rail .ap-menu { width: 143px; left: 43px; top: 23px; }
+.ap-ai-art { min-height: 150px; width: 100%; background: #f0eaf1; color: #524857; padding: 4px; }
+.ap-ai-art:hover { background: #eae3ee; }
+.ap-ai-art svg { height: 110px; width: 100%; display: block; }
+.ap-ai-art span { font-size: .72rem; }
+.ap-clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.ap-clips button { border: 1px solid #747689; background: #403b50; color: #faf6fc; border-radius: 4px; text-align: left; padding: 8px; }
+.ap-clips button[aria-pressed=true] { color: #241e38; background: #d6c6f5; border-color: #79649b; }
+.ap-clips button:hover { filter: brightness(1.06); }
+.ap-clips span, .ap-clips b { display: flex; align-items: center; gap: 5px; }
+.ap-clips span { font-size: .78rem; }
+.ap-clips b { margin-top: 5px; font: 600 .8rem Consolas, monospace; }
+.ap-panel-count { color: var(--muted); font-size: .75rem; padding-bottom: 6px; }
+.ap-volume-panel { margin-top: 8px; padding: 10px; border: 1px solid var(--line); background: var(--panel); border-radius: 4px; }
+.ap-volume-control { justify-content: flex-start; gap: 14px; font-size: .85rem; }
+.ap-scrub { min-width: 62px; min-height: 32px; padding: 4px 8px; font: 600 .88rem Consolas, monospace; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 3px; cursor: ew-resize; touch-action: none; user-select: none; }
+.ap-volume-form { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.ap-volume-form input { min-width: 0; width: 72px; min-height: 32px; padding: 2px 5px; }
+.ap-cancel { min-height: 32px; font-size: .8rem; }
+.ap-gain-step { margin-top: 10px; justify-content: flex-start; font-size: .78rem; }
+.ap-gain-step span { color: var(--muted); }
+.ap-error { color: #b54630; font-size: .78rem; margin-top: 6px; }
+@container (max-width: 335px) {
+  .ap-ps-workspace { grid-template-columns: minmax(0, 1fr); }
+  .ap-ps-layers { display: flex; align-items: center; flex-wrap: wrap; padding: 4px; gap: 1px; }
+  .ap-ps-layers strong { display: none; }
+  .ap-ps-layers button { width: auto; font-size: .72rem; }
+  .ap-clips { grid-template-columns: 1fr; }
+  .ap-clips button { display: flex; align-items: center; justify-content: space-between; }
+  .ap-clips b { margin: 0; }
+}

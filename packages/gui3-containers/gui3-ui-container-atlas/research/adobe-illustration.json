@@ -1,0 +1,408 @@
+{
+  "reviewed": "2026-11-25",
+  "evidence": "Adobe official desktop documentation; state names and geometry are authored examples",
+  "sources": {
+    "ps-bar": {
+      "title": "Boost workflows with the Contextual Task Bar",
+      "url": "https://helpx.adobe.com/photoshop/desktop/get-started/learn-the-basics/boost-workflows-with-the-contextual-task-bar.html",
+      "section": "On-canvas interface"
+    },
+    "ps-brush": {
+      "title": "Apply Adjustments with Adjustment Brush tool",
+      "url": "https://helpx.adobe.com/photoshop/using/tool-techniques/adjustment-brush-tool.html",
+      "section": "Steps 1–4"
+    },
+    "ps-mask": {
+      "title": "Edit and refine existing layer masks",
+      "url": "https://helpx.adobe.com/photoshop/desktop/create-masks/layer-masks/edit-and-refine-layer-masks.html",
+      "section": "Switch between editing the mask and the layer"
+    },
+    "ps-vis": {
+      "title": "Show and hide layers and groups",
+      "url": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/show-and-hide-layers-and-groups.html",
+      "section": "Solo mode; Expand or collapse layer groups"
+    },
+    "ps-selection": {
+      "title": "Select layers",
+      "url": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/transform-manipulate-layers/select-layers.html",
+      "section": "Select layers in the document window"
+    },
+    "ps-filter": {
+      "title": "Apply filters from the filter gallery",
+      "url": "https://helpx.adobe.com/photoshop/desktop/effects-filters/get-started-with-filters/apply-filters-from-the-filter-gallery.html",
+      "section": "Apply filters from the filter gallery"
+    },
+    "ps-filter-learn": {
+      "title": "Apply filters",
+      "url": "https://www.adobe.com/learn/photoshop/web/applying-filters-basics",
+      "section": "Browse the Filter Gallery • desktop video transcript, 00:21–03:06"
+    },
+    "ai-bar": {
+      "title": "Contextual Task Bar overview",
+      "url": "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/contextual-task-bar-overview.html",
+      "section": "Options shown for different objects and tools"
+    },
+    "ai-tools": {
+      "title": "Select and use tools in the toolbar",
+      "url": "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/select-and-use-tools-in-the-toolbar.html",
+      "section": "Select a tool"
+    },
+    "ai-appearance": {
+      "title": "Edit appearance attributes",
+      "url": "https://helpx.adobe.com/illustrator/desktop/special-effects-styles/apply-graphic-styles/edit-appearance-attributes.html",
+      "section": "View nested contents; Show or hide attributes; Edit attribute values"
+    },
+    "ai-properties": {
+      "title": "Properties panel overview",
+      "url": "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/properties-panel-overview.html",
+      "section": "Organization of controls; Common categories; Additional controls"
+    }
+  },
+  "entries": [
+    {
+      "id": "photoshop.contextual-task-bar",
+      "title": "Contextual Task Bar",
+      "kind": "contextual toolbar",
+      "sourceIds": [
+        "ps-bar",
+        "ps-brush"
+      ],
+      "facts": [
+        "An on-canvas bar follows the current operation.",
+        "The Adjustment Brush offers type, brush size and hardness at setup. After applying an adjustment, the bar exposes mask refinement and a choice to replace or add an adjustment."
+      ],
+      "states": [
+        {
+          "id": "setup",
+          "trigger": "Select the Adjustment Brush.",
+          "presentation": "Present adjustment type, size and hardness with Apply to object."
+        },
+        {
+          "id": "refine",
+          "trigger": "Apply the adjustment to an object.",
+          "presentation": "Replace the setup group with add/subtract, overlay, invert and adjustment commands."
+        },
+        {
+          "id": "overlay",
+          "trigger": "Choose the overlay view.",
+          "presentation": "Keep refinement actions visible over a colored mask preview."
+        },
+        {
+          "id": "new-adjustment",
+          "trigger": "Choose Add new adjustment.",
+          "presentation": "The document gains another adjustment layer with its own mask."
+        }
+      ],
+      "parts": [
+        "Brush setting buttons",
+        "Apply to object action",
+        "Mask refinement group",
+        "Overlay control",
+        "Add new adjustment"
+      ],
+      "fixtureLimit": "Brush values, overlay color and sample image are authored examples."
+    },
+    {
+      "id": "photoshop.layers-panel",
+      "title": "Layers panel",
+      "kind": "hierarchical inspector",
+      "sourceIds": [
+        "ps-vis",
+        "ps-mask",
+        "ps-selection"
+      ],
+      "facts": [
+        "The disclosure triangle changes the visible tree. The eye column separately changes document visibility.",
+        "The active image or mask thumbnail carries a border.",
+        "Option/Alt-clicking an eye isolates its layer. Repeating that gesture restores earlier visibility if other rows were left alone."
+      ],
+      "states": [
+        {
+          "id": "layer",
+          "trigger": "Select a layer's image thumbnail.",
+          "presentation": "The border encloses the image target."
+        },
+        {
+          "id": "mask",
+          "trigger": "Select its neighboring mask thumbnail.",
+          "presentation": "The border moves to the grayscale mask."
+        },
+        {
+          "id": "collapsed",
+          "trigger": "Collapse a layer group.",
+          "presentation": "The group's child rows disappear while the artwork remains visible."
+        },
+        {
+          "id": "solo",
+          "trigger": "Alt/Option-click one eye.",
+          "presentation": "Other eye indicators switch off and the canvas isolates the selected layer."
+        }
+      ],
+      "parts": [
+        "Disclosure triangle",
+        "Visibility column",
+        "Image thumbnail",
+        "Mask thumbnail",
+        "Layer name"
+      ],
+      "fixtureLimit": "Sample layer names and composition belong to the fixture."
+    },
+    {
+      "id": "photoshop.canvas-layer-menu",
+      "title": "Canvas layer selection menu",
+      "kind": "context menu",
+      "sourceIds": [
+        "ps-selection"
+      ],
+      "facts": [
+        "With the Move tool active, right-click in the image on Windows or Control-click on macOS to choose a layer through the context menu.",
+        "Auto Select can instead pick the uppermost layer or group under the pointer."
+      ],
+      "states": [
+        {
+          "id": "ready",
+          "trigger": "Activate the Move tool.",
+          "presentation": "The canvas and Layers panel show the current editing target."
+        },
+        {
+          "id": "menu",
+          "trigger": "Right-click or Control-click the artwork.",
+          "presentation": "A menu offers layer choices at the invocation point."
+        },
+        {
+          "id": "chosen",
+          "trigger": "Choose a layer name.",
+          "presentation": "The chosen layer becomes selected."
+        }
+      ],
+      "parts": [
+        "Canvas invocation point",
+        "Move tool",
+        "Layer-name entry",
+        "Selected layer row"
+      ],
+      "fixtureLimit": "Candidate names, ordering, hover treatment and menu geometry are local examples. Adobe documents the selection gesture and result."
+    },
+    {
+      "id": "photoshop.filter-gallery",
+      "title": "Filter Gallery",
+      "kind": "preview dialog",
+      "sourceIds": [
+        "ps-filter",
+        "ps-filter-learn"
+      ],
+      "facts": [
+        "Choose a target layer and open Filter Gallery from Filter.",
+        "Preview is at left, filter thumbnails in the middle and settings at right. Effects can be stacked, reordered and bypassed before confirmation."
+      ],
+      "states": [
+        {
+          "id": "preview",
+          "trigger": "Choose a filter thumbnail.",
+          "presentation": "Show the filter preview and its matching settings."
+        },
+        {
+          "id": "stacked",
+          "trigger": "Add a new effect layer and choose a second filter.",
+          "presentation": "Two entries contribute to the combined preview."
+        },
+        {
+          "id": "bypassed",
+          "trigger": "Toggle an effect's visibility eye.",
+          "presentation": "Keep both rows while the preview excludes the bypassed effect."
+        },
+        {
+          "id": "applied",
+          "trigger": "Accept with OK.",
+          "presentation": "Return to the document with the chosen combination applied."
+        }
+      ],
+      "parts": [
+        "Preview surface",
+        "Category folder",
+        "Filter thumbnail",
+        "Filter settings",
+        "Effect stack",
+        "Visibility eye",
+        "OK",
+        "Result layer"
+      ],
+      "fixtureLimit": "Preview artwork and filter rendering are illustrative. The sample assumes a regular pixel layer."
+    },
+    {
+      "id": "illustrator.contextual-task-bar",
+      "title": "Contextual Task Bar",
+      "kind": "contextual toolbar",
+      "sourceIds": [
+        "ai-bar"
+      ],
+      "facts": [
+        "The floating bar responds to selection and tool. Open paths, groups and linked images each offer different next steps.",
+        "Its overflow can pin, reset or hide the bar. Window > Contextual Task Bar brings it back."
+      ],
+      "states": [
+        {
+          "id": "blank",
+          "trigger": "Create a blank document.",
+          "presentation": "Offer drawing and image placement actions."
+        },
+        {
+          "id": "path",
+          "trigger": "Select an open path.",
+          "presentation": "Offer joining the endpoints and editing the path."
+        },
+        {
+          "id": "group",
+          "trigger": "Select a grouped set of objects.",
+          "presentation": "Offer ungrouping, isolation and recoloring."
+        },
+        {
+          "id": "linked-image",
+          "trigger": "Select a linked image.",
+          "presentation": "Offer embedding, relinking, and image editing."
+        },
+        {
+          "id": "options",
+          "trigger": "Open More options.",
+          "presentation": "Show bar placement and visibility commands."
+        }
+      ],
+      "parts": [
+        "Selection bounds",
+        "Floating bar",
+        "Primary actions",
+        "Overflow control",
+        "Placement commands"
+      ],
+      "fixtureLimit": "Sample art and exact overflow positioning are authored."
+    },
+    {
+      "id": "illustrator.tool-flyout",
+      "title": "Grouped tool flyout",
+      "kind": "tool flyout and tooltip",
+      "sourceIds": [
+        "ai-tools"
+      ],
+      "facts": [
+        "A corner triangle identifies tools with hidden alternatives. Press and hold reveals the group.",
+        "Hover exposes the shortcut. Repeated Alt-click (Windows) or Option-click (macOS) cycles through hidden tools."
+      ],
+      "states": [
+        {
+          "id": "rest",
+          "trigger": "Look at a grouped tool.",
+          "presentation": "A small triangle marks its lower-right corner."
+        },
+        {
+          "id": "tooltip",
+          "trigger": "Hover over a tool with a shortcut.",
+          "presentation": "Show a tooltip naming the tool and its keyboard shortcut."
+        },
+        {
+          "id": "flyout",
+          "trigger": "Press and hold the tool.",
+          "presentation": "Show related tools beside the toolbar."
+        },
+        {
+          "id": "selected",
+          "trigger": "Choose a hidden tool.",
+          "presentation": "Use the chosen tool in the document."
+        }
+      ],
+      "parts": [
+        "Toolbar slot",
+        "Triangle indicator",
+        "Tooltip",
+        "Tool row",
+        "Current tool"
+      ],
+      "fixtureLimit": "Hover delay and flyout placement are specimen choices."
+    },
+    {
+      "id": "illustrator.appearance",
+      "title": "Appearance panel",
+      "kind": "hierarchical inspector",
+      "sourceIds": [
+        "ai-appearance"
+      ],
+      "facts": [
+        "The panel lists appearance attributes for the current target. The eye toggles a single attribute.",
+        "Double-click Contents to drill into a group. Clicking an underlined attribute opens its settings dialog.",
+        "Attributes can be dragged to reorder the rendering stack."
+      ],
+      "states": [
+        {
+          "id": "stack",
+          "trigger": "Select the target object.",
+          "presentation": "Display its fills, strokes and effects in a hierarchy."
+        },
+        {
+          "id": "hidden",
+          "trigger": "Toggle an attribute's visibility.",
+          "presentation": "Its entry remains in the list with the eye off."
+        },
+        {
+          "id": "nested",
+          "trigger": "Double-click Contents of a group.",
+          "presentation": "Show attributes for nested artwork."
+        },
+        {
+          "id": "settings",
+          "trigger": "Click an underlined effect name.",
+          "presentation": "Open that effect's settings with an OK action."
+        }
+      ],
+      "parts": [
+        "Target header",
+        "Attribute row",
+        "Visibility eye",
+        "Contents row",
+        "Underlined effect link",
+        "Settings dialog"
+      ],
+      "fixtureLimit": "The example stack and exact dialog geometry are authored."
+    },
+    {
+      "id": "illustrator.properties",
+      "title": "Properties panel",
+      "kind": "contextual inspector",
+      "sourceIds": [
+        "ai-properties"
+      ],
+      "facts": [
+        "With nothing selected the inspector offers document options. A text selection exposes character and paragraph settings; a multi-selection exposes shared properties.",
+        "Section ellipses and underlined options reveal further controls."
+      ],
+      "states": [
+        {
+          "id": "document",
+          "trigger": "Deselect art.",
+          "presentation": "Display artboard and document controls."
+        },
+        {
+          "id": "text",
+          "trigger": "Select a text object.",
+          "presentation": "Display typeface, size and alignment controls."
+        },
+        {
+          "id": "multiple",
+          "trigger": "Select multiple art objects.",
+          "presentation": "Expose their common editable properties."
+        },
+        {
+          "id": "expanded",
+          "trigger": "Open a section's ellipsis.",
+          "presentation": "Show the additional controls for that section."
+        }
+      ],
+      "parts": [
+        "Current context",
+        "Section heading",
+        "Value field",
+        "Quick action",
+        "More options"
+      ],
+      "fixtureLimit": "The sample values and dimensions are design fixtures."
+    }
+  ]
+}

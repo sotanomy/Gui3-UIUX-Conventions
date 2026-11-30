@@ -1,0 +1,131 @@
+.gui3-root .g3-inspector {
+  box-sizing: border-box;
+  display: grid;
+  align-content: start;
+  gap: var(--gui3-space-2);
+  inline-size: var(--n09-inspector-width, var(--gui3-inspector-width));
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--gui3-sidebar-fg);
+  background: var(--gui3-sidebar-bg);
+  font-family: var(--gui3-font-ui);
+  font-size: var(--gui3-font-size);
+  line-height: var(--gui3-line-height);
+}
+.gui3-root .g3-inspector[data-fluid="true"] {
+  inline-size: 100%;
+}
+.gui3-root .g3-inspector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-2);
+  min-inline-size: 0;
+  min-block-size: var(--gui3-pane-header-height);
+  padding: var(--gui3-space-1) var(--gui3-space-3);
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+}
+.gui3-root .g3-inspector-title {
+  margin: 0;
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--gui3-font-size);
+  font-weight: 600;
+}
+.gui3-root .g3-inspector-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--gui3-space-1);
+  flex: none;
+}
+.gui3-root .g3-inspector-body {
+  display: grid;
+  align-content: start;
+  gap: var(--gui3-space-2);
+  padding: var(--gui3-space-2) var(--gui3-space-3);
+  min-inline-size: 0;
+}
+.gui3-root .g3-inspector-rows {
+  display: grid;
+  align-content: start;
+  gap: var(--gui3-space-2);
+  min-inline-size: 0;
+}
+.gui3-root .g3-inspector-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--gui3-space-2);
+  padding: var(--gui3-space-2) var(--gui3-space-3);
+  border-block-start: var(--gui3-border-width) solid var(--gui3-border);
+}
+.gui3-root .g3-form-summary-live {
+  min-inline-size: 0;
+}
+.gui3-root .g3-form-summary-live:empty {
+  display: none;
+}
+.gui3-root .g3-form-summary {
+  display: grid;
+  gap: var(--gui3-space-2);
+  margin-inline: var(--gui3-space-3);
+  margin-block-start: var(--gui3-space-2);
+  padding: var(--gui3-space-2) var(--gui3-space-3);
+  color: var(--gui3-widget-fg);
+  background: var(--gui3-widget-bg);
+  border: var(--gui3-border-width) solid var(--gui3-error-fg);
+  border-radius: var(--gui3-radius-widget);
+  min-inline-size: 0;
+}
+.gui3-root .g3-form-summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-2);
+  min-inline-size: 0;
+  color: var(--gui3-error-fg);
+  font-weight: 600;
+}
+.gui3-root .g3-form-summary-heading {
+  margin: 0;
+  font-size: var(--gui3-font-size-small);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gui3-root .g3-form-summary-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--gui3-space-1);
+  min-inline-size: 0;
+}
+.gui3-root .g3-form-summary-item {
+  min-inline-size: 0;
+}
+.gui3-root .g3-form-summary-item .g3-form-summary-link {
+  display: grid;
+  justify-items: start;
+  inline-size: 100%;
+  min-inline-size: 0;
+  text-align: start;
+  white-space: normal;
+  block-size: auto;
+  min-block-size: var(--gui3-action-target-size);
+  padding-block: var(--gui3-space-1);
+  padding-inline: var(--gui3-space-2);
+  gap: var(--gui3-space-1);
+  color: var(--gui3-widget-fg);
+  background: var(--gui3-editor-bg);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+}
+.gui3-root .g3-form-summary-field {
+  font-weight: 600;
+  color: var(--gui3-error-fg);
+}

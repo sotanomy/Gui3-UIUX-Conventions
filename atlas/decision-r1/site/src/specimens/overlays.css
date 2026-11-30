@@ -1,0 +1,178 @@
+.gui3-root .ov-lab {
+  min-width: 0;
+}
+.gui3-root .ov-counter,
+.gui3-root .ov-foot,
+.gui3-root .ov-kicker,
+.gui3-root .ov-stack-row > span:last-child {
+  font-size: var(--gui3-font-size-small);
+  color: var(--gui3-muted-fg);
+}
+.gui3-root .ov-counter {
+  margin-inline-start: auto;
+}
+.gui3-root .ov-stack-board {
+  display: grid;
+  padding: var(--gui3-space-4) var(--gui3-space-5);
+  background: var(--gui3-editor-bg);
+}
+.gui3-root .ov-stack-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--gui3-space-5);
+  padding: var(--gui3-space-3) var(--gui3-space-4);
+  border-bottom: var(--gui3-border-width) solid var(--gui3-border);
+  min-height: var(--gui3-table-row-height);
+}
+.gui3-root .ov-stack-row:last-child {
+  border-bottom: 0;
+}
+.gui3-root .ov-level-index {
+  display: inline-grid;
+  place-items: center;
+  background: var(--gui3-sidebar-bg);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  border-radius: var(--gui3-radius-control);
+  min-width: var(--gui3-action-target-size);
+  font-family: var(--gui3-font-mono);
+  font-size: var(--gui3-font-size-small);
+}
+.gui3-root .ov-stack-row[data-active='true'] .ov-level-index {
+  border-color: var(--gui3-focus-ring);
+  color: var(--gui3-link-fg);
+}
+.gui3-root .ov-foot,
+.gui3-root .ov-actions,
+.gui3-root .ov-record {
+  display: flex;
+  align-items: center;
+  gap: var(--gui3-space-5);
+  flex-wrap: wrap;
+}
+.gui3-root .ov-foot {
+  padding-block: var(--gui3-space-4);
+  gap: var(--gui3-space-4) var(--gui3-space-6);
+}
+.gui3-root .ov-foot b,
+.gui3-root .ov-foot code {
+  color: var(--gui3-editor-fg);
+  font-weight: 550;
+  margin-inline-start: var(--gui3-space-2);
+}
+.gui3-root .ov-dialog {
+  box-sizing: border-box;
+  max-width: calc(100vw - var(--gui3-space-8));
+  width: 29em;
+  padding: var(--gui3-space-6);
+  border: var(--gui3-border-width) solid var(--gui3-widget-border);
+  border-radius: var(--gui3-radius-widget);
+  background: var(--gui3-widget-bg);
+  color: var(--gui3-widget-fg);
+  box-shadow: var(--gui3-elevation-dialog);
+  font: var(--gui3-font-size) / var(--gui3-line-height) var(--gui3-font-ui);
+}
+.gui3-root .ov-dialog::backdrop {
+  background: color-mix(in srgb, CanvasText 22%, transparent);
+}
+.gui3-root .ov-dialog h3,
+.gui3-root.ov-aux h1 {
+  font-size: 1.35em;
+  line-height: 1.25;
+  margin: var(--gui3-space-3) 0 var(--gui3-space-4);
+}
+.gui3-root .ov-dialog p {
+  margin: var(--gui3-space-4) 0;
+}
+.gui3-root .ov-record {
+  justify-content: space-between;
+  padding-block: var(--gui3-space-3);
+  border-block: var(--gui3-border-width) solid var(--gui3-border);
+  margin: var(--gui3-space-5) 0;
+}
+.gui3-root .ov-actions {
+  margin-top: var(--gui3-space-5);
+  gap: var(--gui3-space-4);
+}
+.gui3-root .ov-station {
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+}
+.gui3-root .ov-station-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--gui3-space-4);
+  padding: var(--gui3-space-5);
+  background: var(--gui3-sidebar-bg);
+}
+.gui3-root .ov-source,
+.gui3-root .ov-destination,
+.gui3-root .ov-mounted {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--gui3-space-2);
+  min-width: 0;
+  padding: var(--gui3-space-5);
+  border-radius: var(--gui3-radius-control);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+}
+.gui3-root .ov-destination {
+  border-style: dashed;
+  min-height: 6.6em;
+}
+.gui3-root .ov-station-board code,
+.gui3-root .ov-mounted code {
+  font: var(--gui3-font-size-small) / var(--gui3-line-height)
+    var(--gui3-font-mono);
+  color: var(--gui3-muted-fg);
+  overflow-wrap: anywhere;
+}
+.gui3-root .ov-mounted {
+  position: fixed;
+  pointer-events: none;
+  z-index: var(--gui3-z-content);
+  border-style: solid;
+  border-color: var(--gui3-focus-ring);
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+  font: var(--gui3-font-size) / var(--gui3-line-height) var(--gui3-font-ui);
+}
+.gui3-root .ov-mounted[hidden] {
+  display: none;
+}
+.gui3-root .ov-link {
+  align-self: center;
+  color: var(--gui3-muted-fg);
+}
+.gui3-root.ov-aux {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  padding: var(--gui3-space-6);
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+  font: var(--gui3-font-size) / var(--gui3-line-height) var(--gui3-font-ui);
+}
+.gui3-root.ov-aux header {
+  margin-bottom: var(--gui3-space-5);
+}
+@media (max-width: 34em) {
+  .gui3-root .ov-station-board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gui3-space-2);
+  }
+  .gui3-root .ov-link {
+    display: none;
+  }
+  .gui3-root .ov-source,
+  .gui3-root .ov-destination,
+  .gui3-root .ov-mounted {
+    padding: var(--gui3-space-4);
+  }
+}

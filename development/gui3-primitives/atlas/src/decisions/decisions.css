@@ -1,0 +1,66 @@
+.gui3-root .decision-workspace {
+  margin-inline: auto;
+  max-inline-size: 72rem;
+  min-inline-size: 0;
+  padding: var(--gui3-space-6);
+  overflow-wrap: anywhere;
+}
+.gui3-root .decision-breadcrumb, .gui3-root .decision-trail, .gui3-root .decision-source-links, .gui3-root .decision-references {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--gui3-space-2) var(--gui3-space-6);
+}
+.gui3-root .decision-breadcrumb {margin-block-end:var(--gui3-space-5)}
+.gui3-root .decision-trail, .gui3-root .decision-references {list-style:none;padding:0}
+.gui3-root .decision-trail {color:var(--gui3-muted-fg);font-size:var(--gui3-font-size-small);margin-block-end:var(--gui3-space-3)}
+.gui3-root .decision-trail li + li::before {content:"/";margin-inline-end:var(--gui3-space-4)}
+.gui3-root .decision-trail a {color:inherit}
+.gui3-root .decision-heading {display:flex;align-items:baseline;justify-content:space-between;gap:var(--gui3-space-3);flex-wrap:wrap}
+.gui3-root .decision-heading h2 {font-size:1.55rem;line-height:1.2}
+.gui3-root .decision-heading h2:focus {outline:0}
+.gui3-root .decision-meta, .gui3-root .decision-package-id {color:var(--gui3-muted-fg);font-size:var(--gui3-font-size-small)}
+.gui3-root .decision-choices, .gui3-root .decision-directory {border-block-start: var(--gui3-border-width) solid var(--gui3-border);margin-block:var(--gui3-space-6)}
+.gui3-root .decision-choices a, .gui3-root .decision-directory-row, .gui3-root .decision-directory-head {
+  border-block-end:var(--gui3-border-width) solid var(--gui3-border);
+  padding:var(--gui3-space-4) var(--gui3-space-3);
+  min-block-size:var(--gui3-action-target-size);
+}
+.gui3-root .decision-choices a {display:flex;align-items:center;color:var(--gui3-link-fg);font-weight:600}
+.gui3-root .decision-choices a:hover, .gui3-root .decision-directory-row:hover {background:var(--gui3-hover-bg);color:var(--gui3-hover-fg)}
+.gui3-root .decision-summary {font-size:1rem;line-height:1.5;margin-block:var(--gui3-space-4);max-inline-size:76ch}
+.gui3-root .decision-owners {display:grid;gap:var(--gui3-space-2);margin-block:var(--gui3-space-5)}
+.gui3-root .decision-owners > div {display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--gui3-space-2) var(--gui3-space-4)}
+.gui3-root .decision-owners > div > span:first-child {min-inline-size:7ch}
+.gui3-root .decision-specimen, .gui3-root .decision-subsection, .gui3-root .decision-acceptance {border-block-start:var(--gui3-border-width) solid var(--gui3-border);padding-block:var(--gui3-space-5)}
+.gui3-root .decision-workspace h3 {font-size:1rem;line-height:1.4;margin-block-end:var(--gui3-space-4)}
+.gui3-root .decision-specimen > a {font-weight:650}
+.gui3-root .decision-source-links {margin-block:var(--gui3-space-5)}
+.gui3-root .decision-facts > div {display:grid;grid-template-columns:minmax(6ch,10ch) minmax(0,1fr);align-items:baseline;gap:var(--gui3-space-4);padding-block:var(--gui3-space-2)}
+.gui3-root .decision-facts dt {font-weight:600}
+.gui3-root .decision-facts dd {margin:0;max-inline-size:80ch}
+.gui3-root .decision-facts {margin-block:var(--gui3-space-3)}
+.gui3-root .decision-directory-tools {margin-block:var(--gui3-space-4)}
+.gui3-root .decision-directory-tools label {display:grid;gap:var(--gui3-space-1);width:min(100%,32rem)}
+.gui3-root .decision-directory-row, .gui3-root .decision-directory-head {display:grid;grid-template-columns:4ch minmax(0,1fr) minmax(8ch,14ch);align-items:center;gap:var(--gui3-space-4)}
+.gui3-root .decision-directory-head {font-weight:600;color:var(--gui3-muted-fg);font-size:var(--gui3-font-size-small);background:var(--gui3-sidebar-bg)}
+.gui3-root .decision-directory-row {text-decoration:none}
+.gui3-root .decision-directory-name {display:grid;gap:var(--gui3-space-1)}
+.gui3-root .decision-directory-name strong {text-decoration:underline}
+.gui3-root .decision-directory-name span, .gui3-root .decision-node-version {color:var(--gui3-muted-fg);font-size:var(--gui3-font-size-small)}
+.gui3-root .decision-node-id {font-family:var(--gui3-font-mono)}
+.gui3-root .decision-dependency dd {display:flex;flex-wrap:wrap;gap:var(--gui3-space-1) var(--gui3-space-4)}
+.gui3-root .decision-detail-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(23rem,100%),1fr));gap:var(--gui3-space-6)}
+.gui3-root .decision-package-id {font-family:var(--gui3-font-mono);margin-block-start:var(--gui3-space-2)}
+.gui3-root .decision-scenario-pane {min-inline-size:0}
+.gui3-root .decision-return {padding:var(--gui3-space-3) var(--gui3-space-6);border-block-end:var(--gui3-border-width) solid var(--gui3-border)}
+.gui3-root .decision-npm-title {margin-block-start:var(--gui3-space-6)}
+.gui3-root .decision-workspace a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--gui3-action-target-size);
+  min-inline-size: var(--gui3-action-target-size);
+  max-inline-size: 100%;
+}
+.gui3-root .decision-choices a {display:flex}
+.gui3-root a.decision-directory-row {display:grid}

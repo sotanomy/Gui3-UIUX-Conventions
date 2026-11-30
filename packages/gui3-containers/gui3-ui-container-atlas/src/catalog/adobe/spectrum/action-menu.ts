@@ -1,0 +1,165 @@
+import { defineDetailedNode } from "../../deep/define-detailed-node";
+import { sourceAnchor } from "./source-anchors";
+
+// State labels and geometry describe the authored specimen. Facts identify the upstream behavior.
+const node = defineDetailedNode({
+  id: "spectrum.action-menu",
+  app: "spectrum",
+  title: "Action menu",
+  description: "An ellipsis button opens commands for one asset.",
+  purpose: "Give a row a compact command entry while preserving keyboard access to both ends of its menu.",
+  pattern: "menu",
+  related: ["spectrum.submenu","spectrum.popover"],
+  tokens: ["--spc-ink", "--spc-line", "--spc-focus", "--spc-surface"],
+  details: {
+    kind: "action-menu", sourceStatus: "source-traced", reviewedAt: "2026-11-25",
+    callChain: ["ActionMenu","MenuTrigger","ActionButton + Menu","useMenuTrigger"],
+    owner: "Spectrum 2 ActionMenu composes the action button and menu. React Aria manages trigger input.",
+    activation: "Mouse press begins opening. Touch toggles on release. With the standard press trigger, Enter, Space and ArrowDown request the first item, and ArrowUp requests the last.",
+    anchor: "The More button on the asset row.",
+    positioning: "MenuTrigger accepts alignment, direction and flipping options.",
+    collision: "ActionMenu forwards shouldFlip to MenuTrigger.",
+    dismissal: "The menu forwards its selection-close setting to Menu. Escape follows overlay keyboard dismissal.",
+    focus: "The press trigger sets a keyboard focus strategy and focuses the trigger before pointer opening.",
+    restoration: "The pointer path focuses the trigger before opening so the focus scope can return there.",
+    pointerTravel: "The trigger opens on mouse-down and touch-up. The preview uses an anchored menu.",
+    layering: "Command rows belong to the Menu next to the ActionButton in MenuTrigger.",
+    scroll: "The preview keeps the three authored rows visible.",
+    timing: "Opening follows the input event. No hover delay is attached to this action button.",
+    limitations: ["These anchors trace the Adobe open-source web libraries. The example asset names, commands, spacing and artwork are original atlas fixtures. Desktop application internals are outside this source trace."],
+    sourceAnchors: ["menu-compose","menu-key","menu-pointer","overlay-stack","overlay-dismiss"].map(sourceAnchor),
+    facts: [
+      {
+        id: "composition",
+        claim: "The component supplies a localized accessible label when none is provided, uses a More icon and passes disabled keys and selection behavior to the menu.",
+        evidence: "source",
+        sourceIds: ["menu-compose"],
+      },
+      {
+        id: "keys",
+        claim: "The standard press variant chooses the first item for Enter, Space or ArrowDown, and the last item for ArrowUp.",
+        evidence: "source",
+        sourceIds: ["menu-key"],
+      },
+      {
+        id: "pointer",
+        claim: "Mouse opening and touch opening occur at different stages of a press. The trigger receives focus before opening.",
+        evidence: "source",
+        sourceIds: ["menu-pointer"],
+      }
+    ],
+    transitions: [
+      {
+        from: "closed",
+        event: "Press More",
+        to: "open",
+        effect: "Display the menu at the row.",
+        sourceIds: ["menu-pointer"],
+        evidence: "source",
+      },
+      {
+        from: "closed",
+        event: "ArrowDown",
+        to: "first",
+        effect: "Focus the first enabled command.",
+        sourceIds: ["menu-key"],
+        evidence: "source",
+      },
+      {
+        from: "closed",
+        event: "ArrowUp",
+        to: "last",
+        effect: "Focus the last enabled command.",
+        sourceIds: ["menu-key"],
+        evidence: "source",
+      },
+      {
+        from: "open",
+        event: "Escape",
+        to: "closed",
+        effect: "Close the topmost menu when keyboard dismissal is enabled.",
+        sourceIds: ["overlay-stack", "overlay-dismiss"],
+        evidence: "source",
+      }
+    ],
+  },
+  states: [
+    {
+      id: "closed",
+      label: "Closed",
+      description: "The row shows its More control.",
+      trigger: "Load the asset list.",
+      acceptance: "Row actions have an accessible name.",
+    },
+    {
+      id: "open",
+      label: "Pointer open",
+      description: "The command list opens below the button.",
+      trigger: "Press More with a mouse.",
+      acceptance: "The command list stays by the owning row.",
+    },
+    {
+      id: "first",
+      label: "First command focused",
+      description: "The first command has a visible focus ring.",
+      trigger: "Use ArrowDown on the closed trigger.",
+      acceptance: "Focus starts on Rename.",
+    },
+    {
+      id: "last",
+      label: "Last command focused",
+      description: "The last command has a visible focus ring.",
+      trigger: "Use ArrowUp on the closed trigger.",
+      acceptance: "Focus starts on Move to folder.",
+    }
+  ],
+  anatomy: [
+    {
+      id: "trigger",
+      name: "More actions",
+      role: "button",
+      description: "An icon button owns the menu and supplies an accessible action name.",
+      placement: "Trailing edge of the asset row.",
+      interaction: "Open commands for this row.",
+      sourceIds: ["menu-compose", "menu-pointer"],
+      geometry: "Authored specimen: A 27 × 24 px ellipsis control beside the row extension label.",
+    },
+    {
+      id: "command-menu",
+      name: "Command menu",
+      role: "menu",
+      description: "The menu groups row-specific commands.",
+      placement: "Anchored below the trigger in this example.",
+      interaction: "Present actions, disabled keys and the selection-close policy.",
+      sourceIds: ["menu-compose"],
+      geometry: "Authored specimen: A 147 px column with a 4 px inner inset.",
+      stateIds: ["open", "first", "last"],
+    },
+    {
+      id: "command-row",
+      name: "Command item",
+      role: "menuitem",
+      description: "A command can receive the first or last keyboard focus strategy.",
+      placement: "In the menu column.",
+      interaction: "Apply a command to the owning asset.",
+      sourceIds: ["menu-compose", "menu-key"],
+      parentElementId: "command-menu",
+      geometry: "Authored specimen: A full-width 25 px row with an icon and action label.",
+      stateIds: ["open", "first", "last"],
+    },
+    {
+      id: "disabled-row",
+      name: "Unavailable command",
+      role: "menuitem",
+      description: "An unavailable item remains visible alongside enabled commands.",
+      placement: "Between enabled items in the example.",
+      interaction: "Expose the unavailable state without offering an action.",
+      sourceIds: ["menu-compose"],
+      parentElementId: "command-menu",
+      geometry: "Authored specimen: A 25 px command row with reduced contrast.",
+      stateIds: ["open", "first", "last"],
+    }
+  ],
+});
+
+export default { ...node, group: "Menus & overlays" };

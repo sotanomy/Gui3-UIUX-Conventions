@@ -1,0 +1,501 @@
+.gui3-root .overview-catalog {
+  --ov-paper: var(--gui3-editor-bg);
+  --ov-rule: color-mix(in srgb, var(--gui3-border) 70%, var(--ov-paper));
+  --ov-ui: var(--gui3-editor-fg);
+  --ov-muted: var(--gui3-muted-fg);
+  color: var(--ov-ui);
+  min-width: 0;
+  container-type: inline-size;
+
+  .family-input {
+    --ov-ink: color-mix(
+      in oklab,
+      var(--gui3-info-fg) 38%,
+      light-dark(oklch(44% 0.19 269), oklch(79% 0.12 265))
+    );
+  }
+  .family-overlays {
+    --ov-ink: color-mix(
+      in oklab,
+      var(--gui3-success-fg) 28%,
+      light-dark(oklch(42% 0.105 193), oklch(80% 0.102 193))
+    );
+  }
+  .family-pointer {
+    --ov-ink: color-mix(
+      in oklab,
+      var(--gui3-syntax-keyword-fg) 12%,
+      light-dark(oklch(48% 0.173 295), oklch(80% 0.13 295))
+    );
+  }
+  .family-icons {
+    --ov-ink: color-mix(
+      in oklab,
+      var(--gui3-warning-fg) 20%,
+      light-dark(oklch(52% 0.14 63), oklch(84% 0.13 77))
+    );
+  }
+
+  .ov-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: var(--gui3-border-width) solid var(--ov-rule);
+  }
+  .ov-switch {
+    display: flex;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+  .ov-switch button {
+    min-height: 2.4rem;
+    padding: 0 0.1rem 0.45rem;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 0.14rem solid transparent;
+    border-radius: 0;
+    color: var(--ov-muted);
+    font: inherit;
+    font-weight: 550;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .ov-switch button[aria-pressed='true'] {
+    color: var(--ov-ui);
+    border-bottom-color: var(--gui3-link-fg);
+  }
+  .ov-total {
+    color: var(--ov-muted);
+    font: 0.69rem var(--gui3-font-mono, monospace);
+    padding-bottom: 0.4rem;
+    white-space: nowrap;
+  }
+  .ov-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .ov-card {
+    --ov-line: color-mix(in srgb, var(--ov-ink) 44%, var(--ov-paper));
+    --ov-sheet: color-mix(in srgb, var(--ov-ink) 8%, var(--ov-paper));
+    --ov-lift: color-mix(in srgb, var(--ov-ink) 16%, var(--ov-paper));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: var(--gui3-border-width) solid var(--ov-rule);
+    border-radius: 0.55rem;
+    background: var(--ov-paper);
+    color: var(--ov-ui);
+    font: inherit;
+    text-align: left;
+    white-space: normal;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .ov-card:hover,
+  .ov-card:focus-visible {
+    border-color: var(--ov-ink);
+    background: var(--ov-paper);
+    color: var(--ov-ui);
+  }
+  .ov-drawing {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 7.6rem;
+    color: var(--ov-ink);
+    background-color: var(--ov-sheet);
+    isolation: isolate;
+    overflow: hidden;
+    border-bottom: var(--gui3-border-width) solid
+      color-mix(in srgb, var(--ov-ink) 16%, var(--ov-paper));
+  }
+  .ov-drawing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--ov-ink) 20%, transparent) 0.045rem,
+      transparent 0.052rem
+    );
+    background-position: center;
+    background-size: 0.68rem 0.68rem;
+  }
+  .ov-drawing > svg,
+  .ov-icon-diagram {
+    display: block;
+    height: 100%;
+    width: min(100%, 22rem);
+    overflow: visible;
+    flex: none;
+  }
+  .ov-drawing svg {
+    color: var(--ov-ink);
+  }
+  .ov-drawing > svg {
+    background-color: var(--ov-sheet);
+  }
+  .ov-grid-dot {
+    fill: var(--ov-ink);
+    opacity: 0.2;
+  }
+  .ov-paper {
+    fill: var(--ov-paper);
+    stroke: var(--ov-line);
+    stroke-width: 1;
+  }
+  .ov-faint {
+    fill: var(--ov-lift);
+    stroke: var(--ov-line);
+    stroke-width: 1;
+  }
+  .ov-selected {
+    fill: var(--ov-lift);
+    stroke: currentColor;
+    stroke-width: 1.1;
+  }
+  .ov-focus {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-dasharray: 2.6 2.2;
+  }
+  .ov-soft-line {
+    fill: none;
+    stroke: var(--ov-line);
+    stroke-width: 1.15;
+    stroke-linecap: round;
+  }
+  .ov-symbol {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ov-guide {
+    fill: none;
+    stroke: currentColor;
+    opacity: 0.62;
+    stroke-width: 1;
+    stroke-dasharray: 3 2;
+  }
+  .ov-key-shadow {
+    fill: var(--ov-line);
+  }
+  .ov-key-label {
+    fill: currentColor;
+    font: 600 0.55rem var(--gui3-font-mono, monospace);
+    text-anchor: middle;
+  }
+  .ov-sheet-shadow {
+    fill: var(--ov-line);
+    opacity: 0.5;
+  }
+  .ov-popover {
+    fill: var(--ov-paper);
+    stroke: currentColor;
+    stroke-width: 1.3;
+  }
+  .ov-triangle {
+    fill: color-mix(in srgb, var(--ov-ink) 22%, transparent);
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-dasharray: 3 2;
+  }
+  .ov-route {
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-dasharray: 3 3;
+    stroke-linecap: round;
+  }
+  .ov-cursor {
+    fill: var(--ov-ink);
+    stroke: var(--ov-paper);
+    stroke-width: 1.1;
+    stroke-linejoin: round;
+  }
+  .ov-waypoint {
+    fill: var(--ov-paper);
+    stroke: currentColor;
+    stroke-width: 1.4;
+  }
+  .ov-icon-diagram {
+    position: relative;
+    display: grid;
+    place-items: center;
+    background-color: var(--ov-sheet);
+  }
+  .ov-icon-diagram > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .ov-glyph-strip {
+    display: flex;
+    gap: 0.26rem;
+    align-items: center;
+    z-index: 1;
+  }
+  .ov-glyph-cell {
+    display: grid;
+    place-items: center;
+    width: 2.76rem;
+    height: 3rem;
+    box-sizing: border-box;
+    border: var(--gui3-border-width) solid var(--ov-line);
+    border-radius: 0.22rem;
+    background: var(--ov-paper);
+  }
+  .ov-glyph-cell.is-selected {
+    background: var(--ov-lift);
+    border-color: var(--ov-ink);
+    outline: var(--gui3-border-width) dashed var(--ov-ink);
+    outline-offset: 0.14rem;
+    margin: 0 0.17rem;
+  }
+  .ov-card-copy {
+    display: grid;
+    gap: 0.32rem;
+    padding: 0.91rem 1.1rem 1rem;
+  }
+  .ov-card-kind {
+    color: var(--ov-muted);
+    font: 500 0.65rem/1.35 var(--gui3-font-mono, monospace);
+  }
+  .ov-card-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.7rem;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    font-weight: 650;
+    letter-spacing: -0.023em;
+  }
+  .ov-open {
+    align-self: center;
+    display: inline-flex;
+    color: var(--ov-ink);
+  }
+  .ov-card-description {
+    color: var(--ov-muted);
+    font-size: 0.805rem;
+    line-height: 1.45;
+  }
+  .ov-card:hover .ov-open {
+    translate: 0.12rem 0;
+  }
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+    outline-offset: 0.14rem;
+  }
+  .ov-index {
+    border: var(--gui3-border-width) solid var(--ov-rule);
+    border-radius: 0.4rem;
+    overflow: clip;
+  }
+  .ov-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.65rem 0.8rem;
+  }
+  .ov-filter-search,
+  .ov-filter-family {
+    display: flex;
+    align-items: center;
+    gap: 0.43rem;
+    min-width: 0;
+    border: var(--gui3-border-width) solid var(--gui3-input-border);
+    color: var(--ov-muted);
+    background: var(--gui3-input-bg);
+    border-radius: var(--gui3-radius-control);
+    padding: 0 0.45rem;
+    min-height: 1.85rem;
+  }
+  .ov-filter-search {
+    flex: 1;
+  }
+  .ov-filter-search:focus-within,
+  .ov-filter-family:focus-within {
+    outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  }
+  .ov-filter-search input,
+  .ov-filter-family select {
+    color: var(--gui3-input-fg);
+    min-width: 0;
+    font: inherit;
+    font-size: 0.78rem;
+    border: 0;
+    background: transparent;
+  }
+  .ov-filter-search input {
+    width: 100%;
+  }
+  .ov-filter-family select {
+    max-width: 10rem;
+  }
+  .ov-filter-search input:focus-visible,
+  .ov-filter-family select:focus-visible {
+    outline: 0;
+  }
+  .ov-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .ov-table th,
+  .ov-table td {
+    padding: 0.27rem 0.8rem;
+    font-size: 0.75rem;
+    border-top: var(--gui3-border-width) solid var(--ov-rule);
+  }
+  .ov-table thead th {
+    background: var(--gui3-sidebar-bg);
+    color: var(--ov-muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+  }
+  .ov-table tbody th {
+    font-weight: 500;
+  }
+  .ov-table tr:last-child td,
+  .ov-table tr:last-child th {
+    border-bottom: 0;
+  }
+  .ov-table tbody tr:hover {
+    background: var(--gui3-hover-bg);
+  }
+  .ov-family-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    color: var(--ov-muted);
+  }
+  .ov-family-label > span {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--ov-ink);
+    flex: none;
+  }
+  .ov-api,
+  .ov-bookmark {
+    background: transparent;
+    border: 0;
+    border-radius: var(--gui3-radius-control);
+    color: var(--ov-ui);
+    font: inherit;
+    cursor: pointer;
+    padding: 0.18rem 0;
+    min-height: var(--gui3-action-target-size);
+  }
+  .ov-api {
+    text-align: left;
+  }
+  .ov-api code {
+    font: 550 0.76rem var(--gui3-font-mono, monospace);
+    overflow-wrap: anywhere;
+  }
+  .ov-api:hover {
+    color: var(--gui3-link-fg);
+    text-decoration: underline;
+  }
+  .ov-table td:last-child {
+    width: 1%;
+    text-align: right;
+  }
+  .ov-bookmark {
+    display: inline-grid;
+    place-items: center;
+    width: var(--gui3-action-target-size);
+    color: var(--ov-muted);
+  }
+  .ov-bookmark:hover {
+    background-color: var(--gui3-selection-inactive-bg);
+  }
+  .ov-bookmark[aria-pressed='true'] {
+    background: var(--gui3-selection-bg);
+    color: var(--gui3-selection-fg);
+  }
+  .ov-empty {
+    padding: 1.2rem;
+    color: var(--ov-muted);
+    font-size: 0.82rem;
+  }
+  .ov-empty button {
+    border: 0;
+    background: none;
+    color: var(--gui3-link-fg);
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+  }
+  .ov-sr {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 0.0625rem;
+    height: 0.0625rem;
+    overflow: hidden;
+  }
+}
+@container (max-width: 30em) {
+  .gui3-root .overview-catalog .ov-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gui3-root .overview-catalog .ov-drawing {
+    height: 6.8rem;
+  }
+  .gui3-root .overview-catalog .ov-table td,
+  .gui3-root .overview-catalog .ov-table th {
+    padding-inline: 0.48rem;
+  }
+}
+@container (max-width: 21em) {
+  .gui3-root .overview-catalog .ov-total {
+    display: none;
+  }
+  .gui3-root .overview-catalog .ov-filters {
+    flex-wrap: wrap;
+  }
+  .gui3-root .overview-catalog .ov-filter-search {
+    flex-basis: 100%;
+  }
+}
+@media (forced-colors: active) {
+  .gui3-root .overview-catalog .ov-card {
+    --ov-ink: CanvasText;
+    --ov-line: CanvasText;
+    --ov-sheet: Canvas;
+    --ov-lift: Canvas;
+    --ov-paper: Canvas;
+  }
+  .gui3-root .overview-catalog .ov-focus {
+    stroke: Highlight;
+  }
+  .gui3-root .overview-catalog .ov-card:hover,
+  .gui3-root .overview-catalog .ov-card:focus-visible {
+    border-color: Highlight;
+  }
+  .gui3-root .overview-catalog .ov-switch button[aria-pressed='true'] {
+    border-bottom-color: Highlight;
+  }
+}

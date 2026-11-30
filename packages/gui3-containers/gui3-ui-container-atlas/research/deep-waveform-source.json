@@ -1,0 +1,765 @@
+{
+  "schemaVersion": "1.0",
+  "reviewed": "2026-11-19",
+  "method": "Actual pinned source files read through GitHub contents connector and official public GitLab API; no native applications executed.",
+  "repositories": [
+    {
+      "app": "vaporview",
+      "repository": "Lramseyer/vaporview",
+      "revision": "31cc4fd68713556aac64f80d18ff16d8fa79fd8c",
+      "pinMethod": "Immutable commit SHA returned in GitHub code-search display URLs; all content fetched at this ref."
+    },
+    {
+      "app": "surfer",
+      "repository": "surfer-project/surfer",
+      "revision": "77d9d36f984d72e240ad22f9d58d52e512da8b4c",
+      "pinMethod": "Full ID returned by official GitLab repository commits API; all source fetched at this ref."
+    }
+  ],
+  "sources": [
+    {
+      "id": "vv-row-context",
+      "app": "vaporview",
+      "repository": "Lramseyer/vaporview",
+      "revision": "31cc4fd68713556aac64f80d18ff16d8fa79fd8c",
+      "path": "src/webview/viewport.ts",
+      "startLine": 383,
+      "endLine": 410,
+      "symbol": "Viewport.handleContextMenu / handleMouseOver",
+      "url": "https://github.com/Lramseyer/vaporview/blob/31cc4fd68713556aac64f80d18ff16d8fa79fd8c/src/webview/viewport.ts#L383-L410",
+      "facts": [
+        "Right-click locates the row under the pointer and writes that signal row's serialized context to the overlay canvas data-vscode-context attribute. Empty space receives an empty context.",
+        "Pointer movement detects row changes, invokes value-link hover handlers where enabled, and clears the old row link state on exit."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "vv-signal-context",
+      "app": "vaporview",
+      "repository": "Lramseyer/vaporview",
+      "revision": "31cc4fd68713556aac64f80d18ff16d8fa79fd8c",
+      "path": "src/webview/signal_item.ts",
+      "startLine": 278,
+      "endLine": 328,
+      "symbol": "NetlistVariable.createLabel / setVscodeContext",
+      "url": "https://github.com/Lramseyer/vaporview/blob/31cc4fd68713556aac64f80d18ff16d8fa79fd8c/src/webview/signal_item.ts#L278-L328",
+      "facts": [
+        "Signal labels carry a native title string containing name, type, width and encoding.",
+        "Context includes webviewSection signal, uri, netlistId, rowId, type, width, preventDefaultContextMenuItems and valueLinkEnable."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "vv-host-menus",
+      "app": "vaporview",
+      "repository": "Lramseyer/vaporview",
+      "revision": "31cc4fd68713556aac64f80d18ff16d8fa79fd8c",
+      "path": "package.json",
+      "startLine": 657,
+      "endLine": 795,
+      "symbol": "contributes.menus[webview/context]",
+      "url": "https://github.com/Lramseyer/vaporview/blob/31cc4fd68713556aac64f80d18ff16d8fa79fd8c/package.json#L657-L795",
+      "facts": [
+        "The VS Code manifest supplies grouped context commands and submenus; when expressions distinguish ruler, signal, group and separator sections and require the Vaporview custom editor.",
+        "Signal menus include Format Values, Render Type, Edge Guides, Color, Row Height, Name, remove, reveal, copy name and copy value at marker.",
+        "Ruler commands change time units, increment, scroll mode, ruler visibility, vector fill, animation and open settings."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "vv-submenu-definitions",
+      "app": "vaporview",
+      "repository": "Lramseyer/vaporview",
+      "revision": "31cc4fd68713556aac64f80d18ff16d8fa79fd8c",
+      "path": "package.json",
+      "startLine": 506,
+      "endLine": 563,
+      "symbol": "contributes.submenus",
+      "url": "https://github.com/Lramseyer/vaporview/blob/31cc4fd68713556aac64f80d18ff16d8fa79fd8c/package.json#L506-L563",
+      "facts": [
+        "Named submenu IDs include valueFormat, renderType, highlightEdge, valueColor, rowHeight, nameType, createSignals, timeUnit, rulerTimeIncrement and scrollMode."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "vv-format-items",
+      "app": "vaporview",
+      "repository": "Lramseyer/vaporview",
+      "revision": "31cc4fd68713556aac64f80d18ff16d8fa79fd8c",
+      "path": "package.json",
+      "startLine": 841,
+      "endLine": 932,
+      "symbol": "contributes.menus[vaporview.valueFormat]",
+      "url": "https://github.com/Lramseyer/vaporview/blob/31cc4fd68713556aac64f80d18ff16d8fa79fd8c/package.json#L841-L932",
+      "facts": [
+        "Value format commands are conditional on signal type/width; choices include binary, unsigned and signed decimal, hexadecimal, octal, base64, floating formats, ASCII and fixed point."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "vv-ruler-context",
+      "app": "vaporview",
+      "repository": "Lramseyer/vaporview",
+      "revision": "31cc4fd68713556aac64f80d18ff16d8fa79fd8c",
+      "path": "src/webview/viewport.ts",
+      "startLine": 270,
+      "endLine": 289,
+      "symbol": "Viewport.setRulerVscodeContext",
+      "url": "https://github.com/Lramseyer/vaporview/blob/31cc4fd68713556aac64f80d18ff16d8fa79fd8c/src/webview/viewport.ts#L270-L289",
+      "facts": [
+        "Ruler and settings trigger share context containing rulerLines, fillBitVector, enableAnimations and unit-availability booleans derived from maximum time."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "vv-settings-trigger",
+      "app": "vaporview",
+      "repository": "Lramseyer/vaporview",
+      "revision": "31cc4fd68713556aac64f80d18ff16d8fa79fd8c",
+      "path": "src/webview/control_bar.ts",
+      "startLine": 195,
+      "endLine": 202,
+      "symbol": "ControlBar.clickSettings",
+      "url": "https://github.com/Lramseyer/vaporview/blob/31cc4fd68713556aac64f80d18ff16d8fa79fd8c/src/webview/control_bar.ts#L195-L202",
+      "facts": [
+        "Settings click prevents its default, dispatches a bubbling contextmenu MouseEvent using click client coordinates and stops propagation of the click."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "vv-tooltip-css",
+      "app": "vaporview",
+      "repository": "Lramseyer/vaporview",
+      "revision": "31cc4fd68713556aac64f80d18ff16d8fa79fd8c",
+      "path": "media/style.css",
+      "startLine": 228,
+      "endLine": 317,
+      "symbol": ".has-tooltip:hover .tooltip and directional classes",
+      "url": "https://github.com/Lramseyer/vaporview/blob/31cc4fd68713556aac64f80d18ff16d8fa79fd8c/media/style.css#L228-L317",
+      "facts": [
+        "CSS tooltip visibility is hover-driven; animation is a 0.2 second fade with a 1 second delay.",
+        "Tooltip is absolutely positioned below the anchor at top calc(100% + 8px), left 50%, z-index 102; pointer-events none.",
+        "Arrow variant has max-width 150px; left/right variants use different transforms. Colors and font use VS Code theme variables."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "vv-tooltip-dom",
+      "app": "vaporview",
+      "repository": "Lramseyer/vaporview",
+      "revision": "31cc4fd68713556aac64f80d18ff16d8fa79fd8c",
+      "path": "media/webview.html",
+      "startLine": 73,
+      "endLine": 109,
+      "symbol": "control-bar-button.has-tooltip",
+      "url": "https://github.com/Lramseyer/vaporview/blob/31cc4fd68713556aac64f80d18ff16d8fa79fd8c/media/webview.html#L73-L109",
+      "facts": [
+        "Zoom and transition buttons carry separate tooltip span children, including shortcut hints for fit and next/previous transition."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "vv-remote-prompts",
+      "app": "vaporview",
+      "repository": "Lramseyer/vaporview",
+      "revision": "31cc4fd68713556aac64f80d18ff16d8fa79fd8c",
+      "path": "src/extension_core/commands.ts",
+      "startLine": 572,
+      "endLine": 593,
+      "symbol": "vaporview.openRemoteViewer command",
+      "url": "https://github.com/Lramseyer/vaporview/blob/31cc4fd68713556aac64f80d18ff16d8fa79fd8c/src/extension_core/commands.ts#L572-L593",
+      "facts": [
+        "Command arguments containing URL bypass prompting. Otherwise it awaits a VS Code InputBox for the Surfer server URL; empty/cancelled URL returns.",
+        "A second optional bearer-token InputBox uses password true, then the provider opens the remote viewer. The application does not implement a single webview connection modal here."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "vv-unit-picker",
+      "app": "vaporview",
+      "repository": "Lramseyer/vaporview",
+      "revision": "31cc4fd68713556aac64f80d18ff16d8fa79fd8c",
+      "path": "src/extension_core/viewer_provider.ts",
+      "startLine": 811,
+      "endLine": 842,
+      "symbol": "ViewerProvider.updateTimeUnits",
+      "url": "https://github.com/Lramseyer/vaporview/blob/31cc4fd68713556aac64f80d18ff16d8fa79fd8c/src/extension_core/viewer_provider.ts#L811-L842",
+      "facts": [
+        "Available units are filtered by document max time. An empty newUnits argument invokes VS Code showQuickPick with canPickMany false.",
+        "Cancelled/empty selection returns; a chosen unit is posted to the active webview as updateRulerSettings."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "sur-item-menu",
+      "app": "surfer",
+      "repository": "surfer-project/surfer",
+      "revision": "77d9d36f984d72e240ad22f9d58d52e512da8b4c",
+      "path": "libsurfer/src/menus.rs",
+      "startLine": 587,
+      "endLine": 687,
+      "symbol": "State::item_context_menu",
+      "url": "https://gitlab.com/surfer-project/surfer/-/blob/77d9d36f984d72e240ad22f9d58d52e512da8b4c/libsurfer/src/menus.rs#L587-687",
+      "facts": [
+        "Context menu resolves the clicked visible item and can target a current selection through MessageTarget.",
+        "A supplied variable path inserts its format menu. Color and Background color have radio items from configured theme colors plus Default; variable items also have Name and Height submenus.",
+        "Actions push typed Message values instead of mutating the final state directly in each menu entry."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "sur-format-menu",
+      "app": "surfer",
+      "repository": "surfer-project/surfer",
+      "revision": "77d9d36f984d72e240ad22f9d58d52e512da8b4c",
+      "path": "libsurfer/src/menus.rs",
+      "startLine": 945,
+      "endLine": 987,
+      "symbol": "State::add_format_menu",
+      "url": "https://gitlab.com/surfer-project/surfer/-/blob/77d9d36f984d72e240ad22f9d58d52e512da8b4c/libsurfer/src/menus.rs#L945-987",
+      "facts": [
+        "Format menu sets minimum width to 180 points, lists preferred translators, and adds a separated Not recommended submenu only when that list is nonempty."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "sur-tooltip-data",
+      "app": "surfer",
+      "repository": "surfer-project/surfer",
+      "revision": "77d9d36f984d72e240ad22f9d58d52e512da8b4c",
+      "path": "libsurfer/src/tooltips.rs",
+      "startLine": 28,
+      "endLine": 72,
+      "symbol": "variable_tooltip_text / scope_tooltip_text",
+      "url": "https://gitlab.com/surfer-project/surfer/-/blob/77d9d36f984d72e240ad22f9d58d52e512da8b4c/libsurfer/src/tooltips.rs#L28-72",
+      "facts": [
+        "Variable tooltip text contains full path, bit count, type and direction. Missing metadata uses unknown values; absent metadata falls back to full path.",
+        "Scope tooltip can append parameter values and backend-provided scope information."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "sur-tooltip-trigger",
+      "app": "surfer",
+      "repository": "surfer-project/surfer",
+      "revision": "77d9d36f984d72e240ad22f9d58d52e512da8b4c",
+      "path": "libsurfer/src/hierarchy.rs",
+      "startLine": 907,
+      "endLine": 924,
+      "symbol": "variable response on_hover_ui",
+      "url": "https://gitlab.com/surfer-project/surfer/-/blob/77d9d36f984d72e240ad22f9d58d52e512da8b4c/libsurfer/src/hierarchy.rs#L907-924",
+      "facts": [
+        "Variable hover UI is conditional on show_tooltip, reuses already-read metadata and limits width to egui tooltip_width."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "sur-reload-window",
+      "app": "surfer",
+      "repository": "surfer-project/surfer",
+      "revision": "77d9d36f984d72e240ad22f9d58d52e512da8b4c",
+      "path": "libsurfer/src/dialog.rs",
+      "startLine": 70,
+      "endLine": 122,
+      "symbol": "draw_reload_waveform_dialog",
+      "url": "https://gitlab.com/surfer-project/surfer/-/blob/77d9d36f984d72e240ad22f9d58d52e512da8b4c/libsurfer/src/dialog.rs#L70-122",
+      "facts": [
+        "File-change confirmation is implemented as egui::Window, auto-sized, noncollapsible, fixed-positioned using content_rect center.",
+        "Content consists of a changed-file question, a remember-decision-for-session checkbox, Reload and Leave buttons.",
+        "If neither action owns focus, code requests focus on Reload. Clicking either action emits CloseReloadWaveformDialog with boolean reload decision plus checkbox state; checkbox edits emit UpdateReloadWaveformDialog."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "sur-key-guard",
+      "app": "surfer",
+      "repository": "surfer-project/surfer",
+      "revision": "77d9d36f984d72e240ad22f9d58d52e512da8b4c",
+      "path": "libsurfer/src/view.rs",
+      "startLine": 546,
+      "endLine": 564,
+      "symbol": "keyboard shortcut decoding guard",
+      "url": "https://gitlab.com/surfer-project/surfer/-/blob/77d9d36f984d72e240ad22f9d58d52e512da8b4c/libsurfer/src/view.rs#L546-564",
+      "facts": [
+        "Global shortcut decoding is skipped while certain dialog state is open and while egui wants keyboard input. This is distinct from proving a full modal focus trap."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "sur-server-file",
+      "app": "surfer",
+      "repository": "surfer-project/surfer",
+      "revision": "77d9d36f984d72e240ad22f9d58d52e512da8b4c",
+      "path": "libsurfer/src/server_file_window.rs",
+      "startLine": 19,
+      "endLine": 119,
+      "symbol": "State::draw_surver_file_window",
+      "url": "https://gitlab.com/surfer-project/surfer/-/blob/77d9d36f984d72e240ad22f9d58d52e512da8b4c/libsurfer/src/server_file_window.rs#L19-119",
+      "facts": [
+        "Select wave file is a resizable egui Window containing a two-axis scroll area and selectable filenames.",
+        "Rows whose last_load_ok is false are disabled. Hover shows file metadata. Click selects; double-click selects and requests load.",
+        "Escape emits visibility false; Enter loads when a selection exists. Load-options controls appear when a server file had already been selected."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "sur-command-window",
+      "app": "surfer",
+      "repository": "surfer-project/surfer",
+      "revision": "77d9d36f984d72e240ad22f9d58d52e512da8b4c",
+      "path": "libsurfer/src/command_prompt.rs",
+      "startLine": 23,
+      "endLine": 105,
+      "symbol": "CommandPrompt / show_command_prompt",
+      "url": "https://gitlab.com/surfer-project/surfer/-/blob/77d9d36f984d72e240ad22f9d58d52e512da8b4c/libsurfer/src/command_prompt.rs#L23-105",
+      "facts": [
+        "Prompt owns visible, suggestions, selected index, pending text and previous command state.",
+        "Commands window anchors center-top with no title bar, is resizable and uses minimum width equal to 30 percent of known window width or 200 points fallback.",
+        "Single-line text edit locks focus; Escape hides, ArrowUp/ArrowDown choose previous/next suggestion."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "sur-command-completion",
+      "app": "surfer",
+      "repository": "surfer-project/surfer",
+      "revision": "77d9d36f984d72e240ad22f9d58d52e512da8b4c",
+      "path": "libsurfer/src/command_prompt.rs",
+      "startLine": 166,
+      "endLine": 202,
+      "symbol": "show_command_prompt completion and commit",
+      "url": "https://gitlab.com/surfer-project/surfer/-/blob/77d9d36f984d72e240ad22f9d58d52e512da8b4c/libsurfer/src/command_prompt.rs#L166-202",
+      "facts": [
+        "Tab expands/appends the chosen suggestion and reparses. Enter after the input loses focus parses the command; success hides/clears the prompt, records history and emits the command message.",
+        "Invalid/incomplete parsing retains expanded input and reparses; input requests focus again."
+      ],
+      "access": "Source bytes read at pinned revision"
+    },
+    {
+      "id": "sur-file-host",
+      "app": "surfer",
+      "repository": "surfer-project/surfer",
+      "revision": "77d9d36f984d72e240ad22f9d58d52e512da8b4c",
+      "path": "libsurfer/src/file_dialog.rs",
+      "startLine": 247,
+      "endLine": 273,
+      "symbol": "create_file_dialog / vscode_open_dialog_with_filter",
+      "url": "https://gitlab.com/surfer-project/surfer/-/blob/77d9d36f984d72e240ad22f9d58d52e512da8b4c/libsurfer/src/file_dialog.rs#L247-273",
+      "facts": [
+        "Ordinary file picking uses rfd AsyncFileDialog with file filters. WASM VS Code builds use a dedicated vscode_show_open_dialog bridge with serialized filters, not the same egui window layout."
+      ],
+      "access": "Source bytes read at pinned revision"
+    }
+  ],
+  "components": [
+    {
+      "id": "vaporview.signal-context-menu",
+      "app": "vaporview",
+      "title": "Signal context menu",
+      "kind": "context-menu",
+      "parentId": "vaporview.waveform",
+      "sourceIds": [
+        "vv-row-context",
+        "vv-signal-context",
+        "vv-host-menus"
+      ],
+      "anatomy": [
+        "Pointer hit target",
+        "Signal context payload",
+        "Format/render submenus",
+        "Copy and reveal actions",
+        "Remove signal action"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "submenu-open",
+        "group-context",
+        "empty-space"
+      ],
+      "statesEvidence": "Authored review coverage derived from the source branches; listed UI frames are not upstream screenshots.",
+      "facts": [
+        "Webview calculates signal context; VS Code owns the menu surface.",
+        "Context differs for signal/group/separator/empty hit locations."
+      ],
+      "caveats": [
+        "Do not reproduce this as an always-open custom webview menu and claim exact upstream parity.",
+        "Position, focus traversal and dismissal are inherited from VS Code, not proven by these extension files."
+      ]
+    },
+    {
+      "id": "vaporview.ruler-settings-menu",
+      "app": "vaporview",
+      "title": "Ruler settings menu",
+      "kind": "context-menu",
+      "parentId": "vaporview.toolbar",
+      "sourceIds": [
+        "vv-settings-trigger",
+        "vv-ruler-context",
+        "vv-host-menus"
+      ],
+      "anatomy": [
+        "Settings ellipsis trigger",
+        "Ruler context payload",
+        "Time-unit submenu",
+        "Time-increment submenu",
+        "Ruler/fill/animation commands"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "unit-submenu-open",
+        "ruler-lines-on",
+        "ruler-lines-off"
+      ],
+      "statesEvidence": "Authored review coverage derived from the source branches; listed UI frames are not upstream screenshots.",
+      "facts": [
+        "Settings click synthesizes a contextmenu at the pointer coordinates.",
+        "Ruler context enables only relevant time units and toggles commands for current settings."
+      ],
+      "caveats": [
+        "A keyboard-equivalent custom positioning policy is not implemented in clickSettings; use host behavior as separate reference."
+      ]
+    },
+    {
+      "id": "vaporview.value-format-submenu",
+      "app": "vaporview",
+      "title": "Value format submenu",
+      "kind": "submenu",
+      "parentId": "vaporview.signal-context-menu",
+      "sourceIds": [
+        "vv-submenu-definitions",
+        "vv-format-items",
+        "vv-host-menus"
+      ],
+      "anatomy": [
+        "Format Values parent item",
+        "Type/width predicate",
+        "Numeric format items",
+        "Text/float/fixed formats"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "integer-signal",
+        "real-signal",
+        "fixed-point-input"
+      ],
+      "statesEvidence": "Authored review coverage derived from the source branches; listed UI frames are not upstream screenshots.",
+      "facts": [
+        "Manifest supplies conditional format commands under a named submenu."
+      ],
+      "caveats": [
+        "Selection checkmark behavior must be verified in the command/host implementation; do not infer all choices exist for every signal type."
+      ]
+    },
+    {
+      "id": "vaporview.toolbar-tooltip",
+      "app": "vaporview",
+      "title": "Toolbar tooltip",
+      "kind": "tooltip",
+      "parentId": "vaporview.toolbar",
+      "sourceIds": [
+        "vv-tooltip-css",
+        "vv-tooltip-dom"
+      ],
+      "anatomy": [
+        "Icon anchor",
+        "Tooltip text",
+        "Shortcut hint",
+        "Arrow border",
+        "Directional alignment"
+      ],
+      "states": [
+        "hidden",
+        "hover-delay",
+        "visible",
+        "pointer-exit"
+      ],
+      "statesEvidence": "Authored review coverage derived from the source branches; listed UI frames are not upstream screenshots.",
+      "facts": [
+        "Local CSS hover tooltip uses 1 second delay and .2 second fade; position is below anchor with themed border/shadow.",
+        "Tooltip ignores pointer events."
+      ],
+      "caveats": [
+        "CSS shown is hover-only; keyboard-focus equivalence is a recommended improvement, not observed source behavior.",
+        "No adaptive collision-flip algorithm is present in the reviewed CSS."
+      ]
+    },
+    {
+      "id": "vaporview.signal-name-tooltip",
+      "app": "vaporview",
+      "title": "Signal name tooltip",
+      "kind": "tooltip",
+      "parentId": "vaporview.signals",
+      "sourceIds": [
+        "vv-signal-context"
+      ],
+      "anatomy": [
+        "Signal-name anchor",
+        "Full name",
+        "Type",
+        "Width",
+        "Encoding"
+      ],
+      "states": [
+        "hidden",
+        "visible",
+        "long-name"
+      ],
+      "statesEvidence": "Authored review coverage derived from the source branches; listed UI frames are not upstream screenshots.",
+      "facts": [
+        "Metadata is supplied through the DOM title attribute, leaving display timing and placement to the host browser."
+      ],
+      "caveats": [
+        "This is different from the custom CSS toolbar tooltip.",
+        "Do not claim configurable delay or interactive links for native title tooltips."
+      ]
+    },
+    {
+      "id": "vaporview.remote-input",
+      "app": "vaporview",
+      "title": "Remote viewer input sequence",
+      "kind": "quick-input",
+      "parentId": "vaporview.remote",
+      "sourceIds": [
+        "vv-remote-prompts"
+      ],
+      "anatomy": [
+        "Server URL prompt",
+        "URL cancellation branch",
+        "Optional masked bearer-token prompt",
+        "Provider open request"
+      ],
+      "states": [
+        "url-input",
+        "url-cancelled",
+        "token-input",
+        "submit"
+      ],
+      "statesEvidence": "Authored review coverage derived from the source branches; listed UI frames are not upstream screenshots.",
+      "facts": [
+        "The source implements two sequential VS Code InputBox prompts rather than one content modal."
+      ],
+      "caveats": [
+        "No connection success/error rendering is established by this command function alone.",
+        "The bearer token must remain masked in any reference specimen."
+      ]
+    },
+    {
+      "id": "vaporview.time-unit-picker",
+      "app": "vaporview",
+      "title": "Time unit picker",
+      "kind": "quick-pick",
+      "parentId": "vaporview.ruler-settings-menu",
+      "sourceIds": [
+        "vv-unit-picker"
+      ],
+      "anatomy": [
+        "Host quick pick",
+        "Available-unit list",
+        "Single selection",
+        "Cancellation return",
+        "Webview update message"
+      ],
+      "states": [
+        "open",
+        "selected",
+        "cancelled"
+      ],
+      "statesEvidence": "Authored review coverage derived from the source branches; listed UI frames are not upstream screenshots.",
+      "facts": [
+        "Unit availability depends on trace maximum time; canPickMany is false.",
+        "Successful choice sends updateRulerSettings to the active webview."
+      ],
+      "caveats": [
+        "Focus and dismissal are host Quick Pick behavior, not an extension-owned popup implementation."
+      ]
+    },
+    {
+      "id": "surfer.item-context-menu",
+      "app": "surfer",
+      "title": "Item context menu and format submenu",
+      "kind": "context-menu",
+      "parentId": "surfer.waveform",
+      "sourceIds": [
+        "sur-item-menu",
+        "sur-format-menu"
+      ],
+      "anatomy": [
+        "Clicked item context",
+        "Format submenu",
+        "Preferred translators",
+        "Not recommended nested submenu",
+        "Color/background radio submenus",
+        "Name/height submenus",
+        "Typed message dispatch"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "format-open",
+        "not-recommended-open",
+        "color-selected",
+        "multi-selection"
+      ],
+      "statesEvidence": "Authored review coverage derived from the source branches; listed UI frames are not upstream screenshots.",
+      "facts": [
+        "Item menu is egui UI; mutation is expressed by typed Message values.",
+        "Format submenu minimum width is 180 points and nested fallback group appears only when applicable."
+      ],
+      "caveats": [
+        "Exact popup hover delay, screen collision and dismissal belong to the selected egui toolkit version unless explicitly verified separately.",
+        "Not every menu branch applies to groups, transactions or scalar variables."
+      ]
+    },
+    {
+      "id": "surfer.variable-tooltip",
+      "app": "surfer",
+      "title": "Variable metadata tooltip",
+      "kind": "tooltip",
+      "parentId": "surfer.hierarchy",
+      "sourceIds": [
+        "sur-tooltip-data",
+        "sur-tooltip-trigger"
+      ],
+      "anatomy": [
+        "Variable anchor",
+        "Full hierarchical path",
+        "Bit width",
+        "Type",
+        "Direction"
+      ],
+      "states": [
+        "hidden",
+        "visible",
+        "unknown-metadata",
+        "disabled-by-setting"
+      ],
+      "statesEvidence": "Authored review coverage derived from the source branches; listed UI frames are not upstream screenshots.",
+      "facts": [
+        "Tooltip display is conditional on show_tooltip and constrained by egui tooltip_width.",
+        "Unknown metadata is represented explicitly rather than fabricated."
+      ],
+      "caveats": [
+        "Toolkit hover timing and focus accessibility are not locally specified in these functions."
+      ]
+    },
+    {
+      "id": "surfer.reload-dialog",
+      "app": "surfer",
+      "title": "File change confirmation window",
+      "kind": "dialog",
+      "parentId": "surfer.waveform",
+      "sourceIds": [
+        "sur-reload-window",
+        "sur-key-guard"
+      ],
+      "anatomy": [
+        "Question heading",
+        "Remember decision checkbox",
+        "Reload action",
+        "Leave action",
+        "Action focus ownership",
+        "Close/update message"
+      ],
+      "states": [
+        "open",
+        "reload-focused",
+        "remember-enabled",
+        "leave-selected",
+        "closed"
+      ],
+      "statesEvidence": "Authored review coverage derived from the source branches; listed UI frames are not upstream screenshots.",
+      "facts": [
+        "Source uses egui Window and explicitly restores focus to Reload when neither decision button has focus.",
+        "Both decision messages retain the session-memory checkbox state."
+      ],
+      "caveats": [
+        "No backdrop or full Tab focus-trap is established in this function. Labeling it a true blocking modal requires additional toolkit/runtime evidence.",
+        "Fixed position uses content center; exact window pivot/geometry must be checked at runtime."
+      ]
+    },
+    {
+      "id": "surfer.server-file-window",
+      "app": "surfer",
+      "title": "Server file selection window",
+      "kind": "dialog",
+      "parentId": "surfer.remote",
+      "sourceIds": [
+        "sur-server-file"
+      ],
+      "anatomy": [
+        "Resizable title bar",
+        "Scrollable filename list",
+        "Disabled failed-load rows",
+        "File metadata hover",
+        "Load options",
+        "Load action"
+      ],
+      "states": [
+        "open",
+        "selected",
+        "failed-file-disabled",
+        "file-hover",
+        "closed"
+      ],
+      "statesEvidence": "Authored review coverage derived from the source branches; listed UI frames are not upstream screenshots.",
+      "facts": [
+        "Double-click loads; Escape closes; Enter loads a current selection.",
+        "Failed-load rows are disabled with last_load_ok."
+      ],
+      "caveats": [
+        "This egui selection window is distinct from native rfd file picking and the VS Code WASM file-dialog bridge."
+      ]
+    },
+    {
+      "id": "surfer.command-prompt-window",
+      "app": "surfer",
+      "title": "Command prompt window",
+      "kind": "quick-input",
+      "parentId": "surfer.command",
+      "sourceIds": [
+        "sur-command-window",
+        "sur-command-completion"
+      ],
+      "anatomy": [
+        "Top-center titleless window",
+        "Locked-focus input",
+        "Fuzzy suggestions",
+        "Selected suggestion",
+        "Expanded command preview",
+        "History state"
+      ],
+      "states": [
+        "open",
+        "query",
+        "suggestion-selected",
+        "completion",
+        "invalid-command",
+        "closed"
+      ],
+      "statesEvidence": "Authored review coverage derived from the source branches; listed UI frames are not upstream screenshots.",
+      "facts": [
+        "Up/Down change suggestion; Tab completes; Enter executes a parsed command; Escape hides.",
+        "Window minimum width is 30 percent of known width or 200 points fallback."
+      ],
+      "caveats": [
+        "The source requests input focus; this is not proof of a generic browser dialog focus trap."
+      ]
+    }
+  ],
+  "additionalFacts": [
+    {
+      "sourceIds": [
+        "sur-file-host"
+      ],
+      "text": "Surfer file picker implementation differs by host: rfd AsyncFileDialog normally, vscode_show_open_dialog bridge for WASM+VSCode. Do not illustrate native OS dialogs as a single reusable egui modal."
+    }
+  ],
+  "limits": [
+    "No native interaction or pixel-parity test was run.",
+    "Timing, collision, dismissal and focus facts are stated only where the reviewed source establishes them.",
+    "Authored coverage states are review fixtures, not a claim that every frame is a distinct upstream runtime state."
+  ]
+}

@@ -1,0 +1,15 @@
+import { page, part, source, state } from "./contracts";
+export const breakpoint = page({
+  id:"framer.breakpoint-canvas",title:"Breakpoint canvas and overrides",group:"Responsive canvas",pattern:"canvas",description:"Framer keeps breakpoints connected to one page. This reconstruction overrides one tablet property and uses illustrative frame widths.",purpose:"See whether a local layout change should propagate to other breakpoint frames.",
+  placement:"Breakpoint frames share the editor canvas. Layout properties follow the selected frame or layer.",sizing:"Use the annotated frame width to identify a breakpoint's minimum active viewport width.",overflow:"Pan across the canvas as the page acquires additional breakpoint frames.",keyboard:"Use atlas Tab and Enter to inspect a frame or property row.",
+  states:[
+    state("primary","Primary layout","Open the page with its primary desktop breakpoint.","One wide frame contains a feature image beside a title.","The primary label identifies the source layout."),
+    state("inherited","Inherited breakpoint","Use the add control on the breakpoint bar and choose Tablet.","A second narrower frame inherits the feature layout and its horizontal direction.","The primary and tablet frames are separately labeled."),
+    state("override","Local override","Change the tablet feature Stack direction to vertical.","Only the tablet feature moves its text below the artwork. The inspector marks the example directional override.","The desktop frame retains its previous composition.")
+  ],elements:[
+    part("primary","Primary breakpoint","group","On the page canvas.","A wide frame with its own width label.","Set the source layout for narrower breakpoints."),
+    part("derived","Tablet breakpoint","group","Beside the primary frame.","A separately labeled, narrower copy of the page.","Adjust a layout property for the tablet range.", ["inherited", "override"]),
+    part("layout","Feature Stack","group","Inside the active page frame.","Artwork and heading flow along the chosen axis.","Keep inherited content while changing its arrangement."),
+    part("properties","Breakpoint properties","group","At the right of the stage.","A direction value and inheritance indication in the fixture.","Distinguish the selected override from the primary value.")
+  ],sources:[source("Framer Academy · Create responsive breakpoints","https://www.framer.com/academy/lessons/framer-fundamentals-breakpoints","April 27, 2025 lesson: breakpoint-bar add control, minimum widths and property overrides. Framer flags possible UI differences after June 16, 2026."),source("Framer Help · Preview a specific breakpoint","https://www.framer.com/help/articles/how-to-preview-your-site/#preview-a-specific-breakpoint","Select the frame and click Preview to inspect its width."),source("Framer Academy · Generate responsive breakpoints","https://www.framer.com/academy/lessons/making-a-site-responsive-using-agents","Manual breakpoint inheritance and flexible sizing.")],related:["framer.responsive-preview","framer.stack-grid"]
+});

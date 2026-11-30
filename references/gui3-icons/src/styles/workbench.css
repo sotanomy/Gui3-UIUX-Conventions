@@ -1,0 +1,956 @@
+.workbench {
+  height: 100dvh;
+  display: grid;
+  --atlas-tree-track: var(--atlas-explorer-width, var(--gui3-sidebar-width));
+  --atlas-inspector-track: var(--atlas-inspector-width, var(--gui3-inspector-width));
+  grid-template-columns: var(--gui3-activity-bar-width) var(--atlas-tree-track) minmax(0, 1fr) var(--atlas-inspector-track);
+  grid-template-rows: max(var(--gui3-view-title-height), var(--gui3-control-height)) minmax(0, 1fr) var(--gui3-status-bar-height);
+  grid-template-areas: "title title title title" "rail tree editor inspector" "status status status status";
+  background: var(--bg);
+}
+.titlebar {
+  grid-area: title;
+  display: flex;
+  align-items: center;
+  padding: 0 9px 0 0;
+  gap: 10px;
+  border-bottom: 1px solid var(--gui3-border);
+  background: var(--gui3-title-bg);
+  color: var(--gui3-title-fg);
+  min-width: 0;
+  z-index: 10;
+  user-select: none;
+}
+.app-mark {
+  width:var(--gui3-activity-bar-width);
+  height:100%;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.app-mark .codicon {
+  font-size:var(--gui3-icon-size);
+}
+.titlebar-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 250px;
+  font-size: 0.8125rem;
+}
+.titlebar-name strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.titlebar-name > span {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  padding-top: 1px;
+}
+.titlebar-navigation {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+.titlebar-navigation .icon-button {
+  height: 25px;
+  width: 25px;
+  color: var(--muted);
+}
+.command-trigger {
+  height: 28px;
+  max-width: 490px;
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--gui3-input-border);
+  border-radius: 5px;
+  padding: 0 8px;
+  color: var(--gui3-input-fg);
+  background: var(--gui3-input-bg);
+  font-size: 0.75rem;
+}
+.command-trigger > span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.command-trigger > kbd {
+  margin-left: auto;
+  font-size: 0.65rem;
+  background: var(--gui3-sidebar-bg);
+}
+.titlebar-right {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+}
+.local-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding-right: 12px;
+  white-space: nowrap;
+}
+.local-label .codicon {
+  font-size: 8px;
+  color: var(--gui3-success-fg);
+}
+.activity-rail {
+  grid-area: rail;
+  background: var(--gui3-activity-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 6;
+}
+.activity-rail > div {
+  display: flex;
+  flex-direction: column;
+}
+.activity-rail button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--gui3-activity-bar-width);
+  height: var(--gui3-activity-item-size);
+  color: var(--gui3-activity-inactive-fg);
+  border-left: 2px solid transparent;
+  padding: 0 1px 0 0;
+}
+.activity-rail button > .codicon {
+  font-size: var(--gui3-activity-icon-size);
+}
+.activity-rail button.active {
+  color: var(--gui3-activity-fg);
+  border-left-color: var(--gui3-activity-active-border);
+  background: var(--gui3-activity-bg);
+}
+.rail-badge {
+  position: absolute;
+  right: 4px;
+  bottom: 8px;
+  font-size: 0.625rem;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 12px;
+  color: var(--gui3-badge-fg);
+  background: var(--gui3-badge-bg);
+  display: grid;
+  place-items: center;
+  padding: 0 3px;
+}
+.catalog-sidebar {
+  grid-area: tree;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-sidebar-fg);
+  border-right: 1px solid var(--gui3-border);
+  z-index: 5;
+}
+.sidebar-heading {
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 11px 0 18px;
+  font-size: 0.65rem;
+  letter-spacing: 0.075em;
+  color: var(--gui3-sidebar-fg);
+  flex-shrink: 0;
+}
+.sidebar-heading .codicon {
+  font-size: 14px;
+}
+.sidebar-project {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px 13px;
+  font-size: 0.66rem;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+.sidebar-project > .codicon {
+  font-size: 17px;
+  color: var(--accent);
+}
+.sidebar-project strong {
+  font-weight: 650;
+}
+.version-pill {
+  font-size: 0.6rem;
+  color: var(--muted);
+  margin-left: auto;
+  padding: 1px 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  letter-spacing: 0;
+}
+.tree-modes {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  background: var(--panel-2);
+  margin: 0 12px 10px;
+  border-radius: 5px;
+  gap: 2px;
+}
+.tree-modes button {
+  padding: 5px 7px;
+  flex: 1;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: center;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tree-modes button.active {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 1px 3px var(--gui3-shadow-color);
+  font-weight: 600;
+}
+.tree-modes small {
+  font-size: 0.6rem;
+}
+.tree-filter {
+  height:var(--gui3-control-height);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin:0 8px 6px;
+  background: var(--gui3-input-bg);
+  border: 1px solid var(--gui3-input-border);
+  border-radius: 4px;
+  padding-left: 7px;
+  flex-shrink: 0;
+}
+.tree-filter > .codicon {
+  font-size:var(--gui3-icon-size);
+  color: var(--muted);
+}
+.tree-filter input {
+  width: 100%;
+  font-size: 0.75rem;
+  border: 0;
+  min-width: 0;
+  height: 28px;
+  background: none;
+  padding: 0;
+}
+.tree-filter input:focus-visible {
+  outline: none;
+}
+.tree-filter:focus-within {
+  border-color: var(--gui3-focus-ring);
+  outline: 1px solid var(--accent);
+}
+.tree-filter .icon-button {
+  width: 22px;
+  height: 22px;
+}
+.tree-caption {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16px 8px;
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.07em;
+}
+.tree-caption > span:last-child {
+  letter-spacing: 0;
+}
+.tree-scroll {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 14px;
+}
+.app-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height:var(--gui3-row-height);
+  width: 100%;
+  text-align: left;
+  padding: 0 15px 0 10px;
+  font-size: 0.8125rem;
+}
+.app-tree-row > .codicon {
+  font-size:var(--gui3-icon-compact-size);
+}
+.app-tree-icon {
+  display: flex;
+  width: 20px;
+  justify-content: center;
+}
+.app-tree-icon .codicon {
+  font-size: 18px;
+}
+.app-tree-row strong {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-tree-row small {
+  font-size: 0.65rem;
+  color: var(--gui3-badge-fg);
+  margin-left: auto;
+  background: var(--gui3-badge-bg);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.app-tree-children {
+  padding-bottom: 7px;
+}
+.container-tree-row {
+  position: relative;
+  display: flex;
+  min-height:var(--gui3-row-height);
+}
+.container-tree-row > button:first-child {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  padding:0 9px 0 26px;
+  font-size: 0.75rem;
+  text-align: left;
+}
+.container-tree-row > button:first-child > .codicon {
+  font-size:var(--gui3-icon-size);
+  color: currentColor;
+}
+.container-tree-row > button:first-child > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+.container-tree-row > button:first-child > small {
+  font-size: 0.6rem;
+  color: var(--muted);
+  margin-left: auto;
+  padding-left: 4px;
+  white-space: nowrap;
+}
+.container-tree-row.selected {
+  background: var(--gui3-selection-inactive-bg);
+  color: var(--gui3-selection-inactive-fg);
+}
+.container-tree-row.selected > button > .codicon {
+  color: var(--gui3-selection-inactive-fg);
+}
+.tree-save {
+  display: none;
+  position: absolute;
+  right: 3px;
+  top: 4px;
+  padding: 3px;
+  background: transparent;
+  border-radius: 3px;
+  color: var(--muted);
+}
+.tree-save .codicon {
+  font-size: 12px;
+}
+.container-tree-row:hover .tree-save,
+.container-tree-row:focus-within .tree-save,
+.tree-save.is-saved {
+  display: flex;
+}
+.tree-save.is-saved {
+  color: var(--gui3-warning-fg);
+}
+.sidebar-bottom {
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 9px;
+  padding: 13px 13px 15px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.sidebar-bottom > .codicon {
+  font-size: 18px;
+  margin-top: 2px;
+  color: var(--muted);
+}
+.sidebar-bottom > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.625rem;
+  line-height: 1.4;
+}
+.sidebar-bottom strong {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.tree-empty {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--muted);
+}
+.tree-empty > .codicon {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 12px;
+}
+.tree-empty strong {
+  font-size: 0.8125rem;
+}
+.tree-empty p {
+  font-size: 0.75rem;
+  margin: 8px 0;
+}
+.editor-area {
+  grid-area: editor;
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.editor-tabs {
+  height: 36px;
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  background: var(--gui3-tab-inactive-bg);
+  border-bottom: 1px solid var(--gui3-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.editor-tab {
+  display: flex;
+  align-items: center;
+  min-width: 140px;
+  max-width: 210px;
+  background: var(--gui3-tab-inactive-bg);
+  border-right: 1px solid var(--gui3-border);
+  border-top: 2px solid transparent;
+  flex-shrink: 0;
+  color: var(--gui3-tab-inactive-fg);
+}
+.editor-tab.active {
+  border-top-color: var(--gui3-focus-ring);
+  background: var(--gui3-tab-active-bg);
+  color: var(--gui3-tab-active-fg);
+  margin-bottom: -1px;
+}
+.editor-tab > button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  font-size: 0.75rem;
+  padding: 0 12px;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  white-space: nowrap;
+}
+.editor-tab > button:first-child > .codicon {
+  font-size: 14px;
+  color: inherit;
+}
+.editor-tab > button:first-child > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tab-close {
+  display: flex;
+  padding: 5px;
+  margin-right: 5px;
+  border-radius: 3px;
+}
+.tab-close .codicon {
+  font-size: 12px;
+}
+.editor-actions {
+  position: sticky;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 7px;
+  background: var(--gui3-tab-inactive-bg);
+  margin-left: auto;
+  border-left: 1px solid var(--line);
+}
+.editor-actions .icon-button {
+  height: 25px;
+  width: 25px;
+}
+.editor-actions .codicon {
+  font-size: 14px;
+}
+.editor-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.element-inspector {
+  grid-area: inspector;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-left: 1px solid var(--line);
+}
+.statusbar {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--gui3-status-bg);
+  color: var(--gui3-status-fg);
+  padding: 0 7px 0 0;
+  font-size: 0.625rem;
+  line-height: 1;
+  z-index: 15;
+  user-select: none;
+  gap: 10px;
+}
+.statusbar > div {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 13px;
+}
+.statusbar span,
+.statusbar button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  white-space: nowrap;
+}
+.statusbar button {
+  padding: 0 6px;
+  font-size: inherit;
+  color: inherit;
+}
+.statusbar button:hover {
+  background: var(--gui3-hover-bg);
+}
+.statusbar .codicon {
+  font-size:var(--gui3-icon-status-size);
+}
+.statusbar > div:first-child > span:first-child {
+  background: var(--gui3-status-bg);
+  color: var(--gui3-status-fg);
+  padding: 0 12px;
+}
+.workbench.sidebar-hidden { --atlas-tree-track:0px; }
+.workbench.inspector-hidden { --atlas-inspector-track:0px; }
+.sidebar-hidden .catalog-sidebar:not([popover]), .inspector-hidden .element-inspector:not([popover]) { display:none; }
+.toast {
+  position: fixed;
+  bottom: 43px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  box-shadow: 0 4px 20px var(--gui3-shadow-color);
+  background: var(--gui3-widget-bg);
+  color: var(--gui3-widget-fg);
+  border: 1px solid var(--gui3-widget-border);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.8125rem;
+  max-width: 90vw;
+  border-radius: 6px;
+  padding: 7px 9px 7px 13px;
+}
+.toast > .codicon {
+  color: var(--gui3-info-fg);
+}
+.menu-backdrop {
+  position: fixed;
+  inset: 40px 0 24px;
+  z-index: 30;
+}
+.collection-menu {
+  position: fixed;
+  left: 45px;
+  bottom: 45px;
+  z-index: 31;
+  background: var(--gui3-widget-bg);
+  color: var(--gui3-widget-fg);
+  border: 1px solid var(--gui3-widget-border);
+  box-shadow: 0 6px 22px var(--gui3-shadow-color);
+  padding: 6px;
+  border-radius: 6px;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+}
+.collection-menu > strong {
+  font-size: 0.7rem;
+  padding: 7px 8px 9px;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: 1px solid var(--gui3-border);
+  margin-bottom: 4px;
+}
+.collection-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  border-radius: 3px;
+  text-align: left;
+  font-size: 0.8125rem;
+}
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--gui3-shadow-color);
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 16px 20px;
+  backdrop-filter: blur(2px);
+}
+.command-palette {
+  width: 620px;
+  max-width: 100%;
+  background: var(--gui3-widget-bg);
+  color: var(--gui3-widget-fg);
+  border: 1px solid var(--gui3-widget-border);
+  border-radius: 9px;
+  box-shadow: 0 20px 80px var(--gui3-shadow-color);
+  overflow: hidden;
+  max-height: 75vh;
+  display: flex;
+  flex-direction: column;
+}
+.palette-input {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.palette-input > .codicon {
+  font-size: 20px;
+  color: var(--accent);
+}
+.palette-input input {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.875rem;
+  border: none;
+  padding: 4px;
+}
+.palette-input input:focus-visible {
+  outline: 0;
+}
+.palette-caption {
+  padding: 12px 15px 5px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.625rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.palette-caption > span {
+  letter-spacing: 0;
+}
+.palette-results {
+  overflow: auto;
+  min-height: 0;
+  padding: 4px 7px 9px;
+}
+.palette-results > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 4px;
+}
+.palette-results > button.selected {
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+}
+.palette-results > button > .codicon {
+  color: var(--accent);
+  font-size: 18px;
+}
+.palette-results > button > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+.palette-results strong {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.palette-results > button > div > span {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.palette-results > button > small {
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+.palette-results > button > .codicon:last-child {
+  font-size: 14px;
+  color: var(--muted);
+}
+.command-palette > footer {
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 20px;
+  font-size: 0.625rem;
+  background: var(--panel);
+  color: var(--muted);
+}
+.command-palette > footer > span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.palette-empty {
+  padding: 25px 15px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+@media (max-width: 1000px) {
+  .workbench { --atlas-inspector-track:0px; }
+  .titlebar-name { min-width:0; }
+}
+@media (max-width: 740px) {
+  .workbench { --atlas-tree-track:0px; }
+  .titlebar { gap:4px; padding:0 4px; }
+  .app-mark,.titlebar-navigation,.titlebar .command-trigger > span,.command-trigger > kbd { display:none; }
+  .titlebar .command-trigger { width:28px; min-width:28px; flex:none; margin-inline-start:auto; padding:0; justify-content:center; }
+  .titlebar-right { margin:0; gap:1px; }
+  .titlebar-name { min-width:0; overflow:hidden; }
+  .titlebar-name strong { overflow:hidden; text-overflow:ellipsis; }
+}
+@media (max-width: 440px) {
+  .titlebar-name { display:none; }
+  .titlebar .command-trigger { margin:0; }
+  .titlebar-right { flex:1; }
+  .titlebar .color-theme-selector { margin-inline-start:auto; }
+  .titlebar select { max-width:135px; }
+  .statusbar { min-width:0; overflow:hidden; }
+  .statusbar > div { min-width:0; gap:5px; }
+  .statusbar > div:first-child > span:nth-child(2) { display:none; }
+}
+.category-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 27px;
+  padding: 4px 17px 4px 30px;
+  text-align: left;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.category-tree-row > .codicon {
+  font-size: 12px;
+}
+.category-tree-row > small {
+  font-size: 0.6rem;
+  margin-left: auto;
+  color: var(--muted);
+}
+.container-tree-row.nested > button:first-child {
+  padding-left: 51px;
+}
+.container-tree-row.nested > button:first-child > .codicon {
+  font-size: 13px;
+}
+.node-tree-disclosure {
+  position: absolute;
+  top: 4px;
+  width: 16px;
+  height: 20px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.node-tree-disclosure .codicon {
+  font-size: 11px;
+}
+.tree-source-mark {
+  display: inline-flex;
+  color: var(--accent);
+  margin-left: auto;
+  font-style: normal;
+}
+.tree-source-mark .codicon {
+  font-size: 11px;
+}
+.container-tree-row .tree-source-mark + small {
+  margin-left: 0 !important;
+}
+.source-checked-control {
+  margin: 0 12px 11px;
+  border: 0 !important;
+  border-radius: 4px;
+  padding: 5px 0 !important;
+  background: none !important;
+  gap: 5px !important;
+}
+.source-checked-control input {
+  width: 12px;
+  height: 12px;
+}
+.source-checked-control .codicon {
+  font-size: 12px;
+}
+
+.special-editor-tab { display: inline-flex; align-items: center; gap: 8px; padding: 0 13px; font-size: .78rem; }
+.special-editor-tab .codicon {color: var(--accent);}
+.adobe-collection-link { display: flex; align-items: center; gap: 8px; margin: 0 12px 11px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 3px; text-align: left; font-size: .78rem; font-weight: 550; color: var(--text); background: var(--surface); }
+.adobe-collection-link.current {color: var(--accent); background: var(--accent-light); border-color: color-mix(in srgb,var(--accent) 26%,var(--line));}
+
+.activity-rail button:hover {
+  background: var(--gui3-activity-bg);
+  color: var(--gui3-activity-fg);
+}
+.activity-rail button:focus-visible {
+  outline-color: var(--gui3-activity-fg);
+}
+.command-trigger:hover {
+  background: var(--gui3-hover-bg);
+  color: var(--gui3-hover-fg);
+}
+.tree-scroll [role="treeitem"]:hover {
+  background: var(--gui3-hover-bg);
+  color: var(--gui3-hover-fg);
+}
+.tree-scroll [role="treeitem"]:focus-visible {
+  outline: 1px solid var(--gui3-focus-ring);
+  outline-offset: -1px;
+}
+.tree-scroll [role="treeitem"][aria-selected="true"]:focus-visible {
+  outline-color: var(--gui3-selection-fg);
+}
+.tree-scroll .container-tree-row.selected > button {
+  background: transparent;
+  color: inherit;
+}
+.tree-scroll .container-tree-row.selected > button > small,
+.tree-scroll .container-tree-row.selected .tree-source-mark {
+  color: inherit;
+}
+.tree-scroll:focus-within .container-tree-row.selected {
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+}
+.tree-scroll:focus-within .container-tree-row.selected > button > .codicon {
+  color: var(--gui3-selection-fg);
+}
+.editor-tab:hover {
+  background: var(--gui3-hover-bg);
+  color: var(--gui3-hover-fg);
+}
+.editor-tab.active:hover {
+  background: var(--gui3-hover-bg);
+  color: var(--gui3-hover-fg);
+}
+.editor-tab > button:first-child:hover {
+  background: transparent;
+}
+.tab-close:hover {
+  background: var(--gui3-hover-bg);
+}
+.statusbar button:hover {
+  color: var(--gui3-hover-fg);
+}
+.statusbar button:active {
+  background: var(--gui3-selection-bg);
+}
+.statusbar button:focus-visible {
+  outline-color: var(--gui3-status-focus-ring);
+}
+.collection-menu > button:is(:hover, :focus-visible) {
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+  outline-color: var(--gui3-focus-ring);
+}
+.palette-results > button.selected :is(.codicon, span, small) {
+  color: inherit;
+}
+.palette-input:focus-within {
+  box-shadow: inset 0 0 0 1px var(--gui3-focus-ring);
+}
+
+
+.palette-results > button.selected :is(.codicon,small,div > span) {
+  color: inherit;
+}
+
+
+.catalog-sidebar[popover], .element-inspector[popover] {
+  position:fixed; inset:var(--gui3-view-title-height) auto var(--gui3-status-bar-height) var(--gui3-activity-bar-width);
+  margin:0; padding:0; max-width:calc(100dvw - var(--gui3-activity-bar-width)); width:var(--gui3-sidebar-width);
+  max-height:none; height:auto; border:var(--gui3-border-width) solid var(--gui3-widget-border);
+  background:var(--gui3-sidebar-bg); color:var(--gui3-sidebar-fg); box-shadow:var(--gui3-elevation-popover);
+}
+.element-inspector[popover] { inset-inline:auto 0; }
+.workbench :is(.catalog-sidebar,.element-inspector)[popover]:not(:popover-open) { display:none; }
+.workbench :is(.catalog-sidebar,.element-inspector)[popover]:popover-open { display:flex; }
+.sidebar-heading { font:600 var(--gui3-font-size-small)/1 var(--gui3-font-ui); padding:0 8px; }
+.tree-filter input { height:100%; }
+.palette-input { padding:6px 8px; }
+.palette-input input { height:var(--gui3-control-height); }
+.palette-input > .codicon, .palette-results > button > .codicon { font-size:var(--gui3-icon-size); }
+.palette-results > button { min-height:var(--gui3-table-row-height); gap:8px; padding:4px 8px; }
+.palette-results > button > div { gap:0; min-width:0; }
+.palette-results > button > div span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.palette-caption { padding:4px 10px; }
+
+.titlebar .icon-button, .titlebar .command-trigger, .inspector-heading .icon-button, .catalog-page-controls .icon-button {
+  min-inline-size: var(--gui3-action-target-size);
+  min-block-size: var(--gui3-action-target-size);
+}
+@media (max-width: 25em) {
+  .gui3-root[data-gui3-density="touch"] .titlebar .color-theme-selector select { max-inline-size: 6rem; }
+}
+
+.atlas-sash {
+  z-index: var(--gui3-z-popover);
+  width: var(--gui3-splitter-hit-size);
+  cursor: col-resize;
+  touch-action: none;
+}
+.atlas-sash[data-atlas-sash=explorer] { grid-area: tree; justify-self:end; }
+.atlas-sash[data-atlas-sash=inspector] { grid-area: inspector; justify-self:start; }
+.atlas-sash:is(:hover, :focus-visible, :active) { background: var(--gui3-focus-ring); }
+.sidebar-hidden [data-atlas-sash=explorer], .inspector-hidden [data-atlas-sash=inspector] { display: none; }
+@media(max-width:1000px) { [data-atlas-sash=inspector], .atlas-width-settings label:has([data-atlas-width=inspector]) { display: none; } }
+@media(max-width:740px) { [data-atlas-sash=explorer], .atlas-width-settings { display: none; } }

@@ -1,0 +1,370 @@
+.gui3-root.g3af-frame {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: var(--gui3-title-bar-height) minmax(0, 1fr) var(
+      --gui3-status-bar-height
+    );
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--gui3-editor-fg);
+  background: var(--gui3-editor-bg);
+  font: var(--gui3-font-size)/var(--gui3-line-height) var(--gui3-font-ui);
+}
+.g3af-frame *,
+.g3af-frame *::before,
+.g3af-frame *::after {
+  box-sizing: border-box;
+}
+.g3af-body {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: var(--gui3-activity-bar-width) var(
+      --g3af-explorer-width,
+      clamp(var(--gui3-sidebar-min-width), 18vw, var(--gui3-sidebar-width))
+    ) minmax(0, 1fr) var(--g3af-inspector-width, var(--gui3-inspector-width));
+  overflow: hidden;
+}
+.g3af-body[data-explorer="false"] {
+  --g3af-explorer-width: 0px;
+}
+.g3af-body[data-details="false"] {
+  --g3af-inspector-width: 0px;
+}
+.g3af-frame .g3af-activitybar {
+  grid-column: 1;
+  background: var(--gui3-activity-bg);
+  color: var(--gui3-activity-fg);
+}
+.g3af-frame .g3af-explorer {
+  grid-column: 2;
+}
+.g3af-frame .g3af-editor {
+  grid-column: 3;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--gui3-editor-bg);
+}
+.g3af-frame .g3af-inspector {
+  grid-column: 4;
+}
+.g3af-frame :is(.g3af-inspector, .g3af-explorer) {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-sidebar-fg);
+}
+.g3af-frame .g3af-titlebar {
+  color: var(--gui3-title-fg);
+  background: var(--gui3-title-bg);
+  min-width: 0;
+}
+.g3af-frame .g3af-statusbar {
+  color: var(--gui3-status-fg);
+  background: var(--gui3-status-bg);
+  min-width: 0;
+}
+.g3af-frame [hidden] {
+  display: none !important;
+}
+.g3af-catalog :focus-visible {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: -2px;
+}
+.g3af-catalog .g3af-titlebar,
+.g3af-catalog .g3af-statusbar,
+.g3af-selects {
+  display: flex;
+  gap: var(--gui3-space-4);
+  align-items: center;
+}
+.g3af-catalog .g3af-titlebar,
+.g3af-catalog .g3af-statusbar {
+  padding: 0 var(--gui3-space-5);
+  border-bottom: 1px solid var(--gui3-border);
+}
+.g3af-catalog .g3af-titlebar strong {
+  color: var(--gui3-editor-fg);
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.g3af-selects {
+  margin-inline-start: auto;
+  min-width: 0;
+}
+.g3af-catalog :is(input, button, select) {
+  font: inherit;
+  color: inherit;
+}
+.g3af-catalog select,
+.g3af-query,
+.g3af-codeactions button {
+  border: 1px solid var(--gui3-input-border);
+  border-radius: var(--gui3-radius-control);
+  background: var(--gui3-input-bg);
+  color: var(--gui3-input-fg);
+}
+.g3af-catalog select {
+  height: min(var(--gui3-control-height), 30px);
+  max-width: 100%;
+  padding-inline: 5px;
+}
+.g3af-catalog .g3af-activitybar,
+.g3af-catalog .g3af-explorer {
+  border-inline-end: 1px solid var(--gui3-border);
+}
+.g3af-catalog .g3af-inspector {
+  border-inline-start: 1px solid var(--gui3-border);
+}
+.g3af-catalog .g3af-activitybar button {
+  width: 100%;
+  height: var(--gui3-activity-item-size);
+  padding: 0;
+  border: none;
+  color: var(--gui3-activity-inactive-fg);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.g3af-catalog .g3af-activitybar button[aria-expanded="true"] {
+  color: var(--gui3-activity-fg);
+  box-shadow: inset var(--gui3-activity-indicator-width) 0
+    var(--gui3-activity-active-border);
+}
+.g3af-catalog .g3af-activitybar button:hover,
+.g3af-catalog .g3af-explorer a:hover {
+  background: var(--gui3-hover-bg);
+}
+.g3af-catalog .g3af-view-title {
+  height: var(--gui3-view-title-height);
+  padding: 0 var(--gui3-space-5);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-size: var(--gui3-font-size-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.g3af-query {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--gui3-control-height);
+  margin: 0 var(--gui3-space-4) var(--gui3-space-4);
+  padding-inline: var(--gui3-space-3);
+}
+.g3af-query input {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+}
+.g3af-catalog details summary {
+  min-height: var(--gui3-row-height);
+  cursor: pointer;
+  padding: 2px var(--gui3-space-4);
+  font-weight: 600;
+}
+.g3af-catalog .g3af-explorer a {
+  min-height: var(--gui3-row-height);
+  display: flex;
+  align-items: center;
+  padding-inline: var(--gui3-space-8) var(--gui3-space-4);
+  color: var(--gui3-sidebar-fg);
+  text-decoration: none;
+}
+.g3af-catalog .g3af-explorer a[aria-current] {
+  color: var(--gui3-selection-fg);
+  background: var(--gui3-selection-bg);
+  box-shadow: inset 2px 0 var(--gui3-link-fg);
+}
+.g3af-catalog .g3af-inspector a {
+  color: var(--gui3-link-fg);
+  overflow-wrap: anywhere;
+}
+.g3af-catalog .g3af-empty {
+  color: var(--gui3-muted-fg);
+  margin: var(--gui3-space-5);
+}
+.g3af-tabs {
+  display: flex;
+  height: var(--gui3-tab-height);
+  border-bottom: 1px solid var(--gui3-border);
+  background: var(--gui3-tab-inactive-bg);
+}
+.g3af-tabs button {
+  cursor: pointer;
+  color: var(--gui3-tab-inactive-fg);
+  background: transparent;
+  border: 0;
+  border-inline-end: 1px solid var(--gui3-border);
+  padding: 0 var(--gui3-space-5);
+}
+.g3af-tabs button[aria-selected="true"] {
+  color: var(--gui3-tab-active-fg);
+  background: var(--gui3-tab-active-bg);
+  box-shadow: inset 0 2px var(--gui3-activity-active-border);
+}
+.g3af-path {
+  font-size: var(--gui3-font-size-small);
+  color: var(--gui3-muted-fg);
+  padding: var(--gui3-space-2) var(--gui3-space-5);
+  border-bottom: 1px solid var(--gui3-border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.g3af-catalog .g3af-editor h1 {
+  margin: var(--gui3-space-6);
+  font-size: 1.35em;
+  font-weight: 600;
+}
+.g3af-live {
+  margin: var(--gui3-space-6);
+  min-width: 0;
+}
+.g3af-notes,
+.g3af-catalog .g3af-inspector details p,
+.g3af-catalog .g3af-inspector dl {
+  padding: 0 var(--gui3-space-5) var(--gui3-space-5);
+}
+.g3af-notes h3 {
+  font-size: inherit;
+  margin: var(--gui3-space-5) 0 var(--gui3-space-2);
+}
+.g3af-notes p,
+.g3af-catalog .g3af-inspector dd {
+  margin: 0;
+}
+.g3af-catalog .g3af-inspector details {
+  border-top: 1px solid var(--gui3-border);
+}
+.g3af-catalog .g3af-inspector details p,
+.g3af-catalog .g3af-inspector dl {
+  margin: var(--gui3-space-3) 0 0;
+}
+.g3af-catalog .g3af-inspector dt {
+  margin-top: var(--gui3-space-3);
+  font-size: var(--gui3-font-size-small);
+  color: var(--gui3-muted-fg);
+}
+.g3af-codepane pre {
+  margin: 0;
+  overflow: auto;
+  font-family: var(--gui3-font-mono);
+  padding: var(--gui3-space-5);
+}
+.g3af-codeactions {
+  height: var(--gui3-toolbar-height);
+  display: flex;
+  gap: var(--gui3-space-4);
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: var(--gui3-space-4);
+  border-bottom: 1px solid var(--gui3-border);
+}
+.g3af-codeactions button {
+  cursor: pointer;
+  height: var(--gui3-control-height);
+}
+.g3af-catalog .g3af-statusbar {
+  border: 0;
+  border-top: 1px solid var(--gui3-border);
+  font-size: var(--gui3-font-size-status);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.g3af-catalog .g3af-statusbar span:last-child {
+  margin-left: auto;
+}
+@media (max-width: 900px) {
+  .g3af-catalog .g3af-body {
+    grid-template-columns: var(--gui3-activity-bar-width) 0 minmax(0, 1fr) 0;
+  }
+  .g3af-catalog .g3af-explorer,
+  .g3af-catalog .g3af-inspector {
+    position: absolute;
+    inset-block: 0;
+    left: var(--gui3-activity-bar-width);
+    width: min(
+      calc(100% - var(--gui3-activity-bar-width)),
+      var(--gui3-sidebar-width)
+    );
+    z-index: 2;
+    grid-column: auto;
+    box-shadow: var(--gui3-elevation-popover);
+  }
+}
+@media (max-width: 520px) {
+  .g3af-catalog .g3af-selects select {
+    max-width: 5.7em;
+  }
+  .g3af-catalog .g3af-selects {
+    gap: 2px;
+  }
+  .g3af-catalog .g3af-titlebar {
+    padding-inline: var(--gui3-space-3);
+  }
+}
+
+.g3af-stateview {
+  padding: var(--gui3-space-6);
+  max-width: 60em;
+}
+.g3af-stateview label {
+  display: flex;
+  align-items: center;
+  gap: var(--gui3-space-4);
+}
+.g3af-stateview dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin: var(--gui3-space-5) 0;
+  gap: var(--gui3-space-4) var(--gui3-space-5);
+}
+.g3af-stateview dt {
+  color: var(--gui3-muted-fg);
+}
+.g3af-stateview dd {
+  margin: 0;
+}
+.g3af-stateview a {
+  color: var(--gui3-link-fg);
+}
+
+.g3af-seed-controls,
+.g3af-state-links {
+  display: flex;
+  align-items: center;
+  gap: var(--gui3-space-4);
+  flex-wrap: wrap;
+}
+.g3af-seed-controls {
+  min-height: var(--gui3-toolbar-height);
+  padding: 3px var(--gui3-space-6);
+  border-block: 1px solid var(--gui3-border);
+  background: var(--gui3-sidebar-bg);
+}
+.g3af-seed-controls label {
+  display: flex;
+  align-items: center;
+  gap: var(--gui3-space-4);
+}
+.g3af-seed-controls button {
+  height: var(--gui3-control-height);
+  border: 1px solid var(--gui3-input-border);
+  border-radius: var(--gui3-radius-control);
+  color: var(--gui3-input-fg);
+  background: var(--gui3-input-bg);
+  cursor: pointer;
+}

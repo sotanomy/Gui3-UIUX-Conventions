@@ -1,0 +1,44 @@
+# N01 release verification · 0.4.1
+
+The desktop checklist is an editorial review tool with 27 checks in nine groups. Each check identifies a visible symptom, a preferred desktop interaction and an observable test. The suggested tests identify work for the consuming application. A successful package check verifies the content and its delivery.
+
+| Check run on 0.4.1 | Result |
+| --- | --- |
+| Checklist content and exports | `npm run check` verified unique item IDs, group order, required text, HTTPS source URLs and an exact match between the canonical JSON and rendered Markdown. All 10 existing contract tests passed. |
+| Compatibility | Compared every field in the published N01 0.4.0 workbench contract with 0.4.1, excluding only `version`. Geometry, theme contracts, control states, atlas placements and table action maps matched. The 20 metric roles and 36 measurements agree with N03 0.4.0. The source check passed against N02 6.5.0 and rejected all eight negative fixtures. |
+| Package contents | Packed 0.4.1, installed it offline with an empty npm cache, and resolved all three public exports. Checked every local README and docs link from the installed package. The installed checker verified all 27 items and the N02/N03 joint contract. |
+| Portable touch ribbon | At a 320 CSS px pane, measured the Search label at 113.75 × 44 px and the actual editable input at 78.75 × 44 px. Filter, Sort and More measured 44 × 44 px. Group and Display moved into More at 530 px and returned to the toolbar at 531 px with state preserved. Compact kept its six controls in the 40 px ribbon. Responsive ribbon regressions and checks with coarse pointer and reduced motion passed. Current standalone HTML SHA-256 is `e7808e1f895a66b3d2f5a0edabc41e3d84286cdc4841376f6ae7857ece6e5eb8`. |
+| Printable guide | Six tagged A4 landscape pages. Page 6 presents nine review exercises with a link to the full checklist. |
+| Consumer review scope | Device write retries, rollback, assistive-technology speech output, native docking and complete keyboard/click/tap adjustment of a production splitter require checks in the consuming application. The guide records these as acceptance steps. |
+
+To verify the checklist, run `npm run check` from N01. Change content in `contracts/pro-desktop-checklist.json`, then regenerate the Markdown with `node scripts/checklist.mjs --write`. A package consumer can read the full list at `@gui3/standards/pro-desktop-checklist.json`. The browser and PDF reproduction instructions below apply to the editable source distribution.
+
+## 0.4.0 baseline evidence
+
+The 27 November 2026 release was checked against the supplied N00 graph, N02 atlas 6.5.0 and N03 0.4.0. Package checks used Node 24.22.3 and npm 11.19.1. Portable interaction and print checks used Chromium 143.0.7499.0.
+
+| Check run on this release | Observed result |
+| --- | --- |
+| N00 ownership and graph | Strict validation passed for all 17 nodes. N01 retained its empty runtime, peer and dev edges and M0 gate. |
+| Geometry and command compatibility | Compared the public contract from the packed 0.3.0 release with 0.4.0. The `metrics`, `metricUsage`, `tableToolbar`, `consumers`, `sources` and `iconAtlas` records match. All 20 metric names and 36 default/variant values also matched N03’s current DTCG. |
+| Theme provenance and roles | Both selected upstream theme JSON files matched the hashes in the N01 contract and N03 registry. The joint check validated all four fixed display labels, both named source identities and all required state-role types. The source records and SHA-256 values are in [appearance](../contracts/workbench.json). |
+| Unit tests | 10 passed, including regressions for wrong One Dark Pro variant, reversed forced-colors priority, collapsed draft/current semantics, missing severity label, wrong role type, and a cross-package profile hash mismatch. |
+| N02 fixture and source checks | Three DTCG dimensions, four fixture dimensions, eight commands, three placed engineering glyphs and four severity glyphs resolved in 6.5.0. The checker rejected eight mutations of the extracted source, including a wrong warning path and a hard-coded vector fill. |
+| Package installation | Packed locally, installed the archive in a fresh consumer with an empty npm cache and offline mode, resolved both public JSON exports, and ran the installed joint checker against the supplied siblings. |
+| Offline workbench | Opened the compiled HTML without network access. It embeds all 18,132 bytes of N03’s stylesheet, SHA-256 `7ea66de3a24e0dbac4c32f9de2622921403a7313b03ef3555068d2d7c3433325`. The complete standalone file has SHA-256 `76ff05f205cb8502279f02e0f60ef74fd0ec9d901588698b07636bf5f99d46b9`. The inspector exposes both official MIT notices, each byte-for-byte identical to the original notice. All 11 surfaces were exercised and 33 SVG paths matched the N02 release. Regular/compact rail glyphs measured 24/16 px, tab close 12 px and Status Bar glyph 14 px. |
+| Control-state interactions | Native Tab moved focus without changing either channel. Space selected a draft while the applied readout remained intact. Inputs 1 and 63 yielded Warning; 64 and 1,024 were valid. Inputs 0, 2,048, 5.5 and empty showed Error and disabled Apply. A valid commit produced Success and updated the applied readout. A short valid commit retained Warning. The tests checked glyphs, visible severity labels, native disabled/invalid state, live-region semantics and state preservation through theme, density and inspector changes. At 360 px with emulated OS forced colors, the fixture retained a visible focus outline, independent Selected/Current cues, all four severity labels with visible glyphs, blocked invalid input and a successful valid commit. |
+| Theme selection in the fixture | Exercised both named themes, both GUI3 high-contrast presets and Follow system. Changing the emulated OS preference from light to dark updated the automatic mode without losing the draft. N03’s own browser report covers host colors, nested scopes and forced-color resolution. |
+| Responsive command bar | Reran widths of 320, 529, 530, 531, 734, 735, 736 and 1,020 CSS px. At 320 px the Compact ribbon kept search and all five triggers in one 40 px row. Across 32 Filter/Sort cycles, opening, applying and dismissing the popover produced 0 px displacement of the table header. Escape focus restoration, both breakpoint boundaries and all three content densities passed. |
+| Compact table specimen | At a 360 px viewport both single-line resource rows measured 32 px. The cell glyph and its measurement marker each measured 16 px. The page had no horizontal overflow. |
+| Field guide | Five tagged A4 landscape pages and 15 links. Each rasterized page received visual review. Text blocks fit the PDF and authored pages had zero overflow. Theme screenshots were taken from the operating form. The guide’s 15 icon bodies matched N02 6.5.0, the input measured 28 px, the message glyph 16 px and the keyboard outline 2 px. One Dark Pro’s GUI3 standalone focus color measured 5.92:1 against its editor background. |
+
+## Reproduce
+
+1. From N01 run `npm run check`. For the complete graph, run N00’s `node scripts/validate-graph.mjs --strict` from its own directory.
+2. Against the extracted N02 source, the N03 geometry file and generated registry, run `node scripts/check.mjs ../gui3-tokens/tokens/geometry.dtcg.json PATH_TO_N02 ../gui3-tokens/registry/tokens.registry.json` followed by `node scripts/check-atlas-regressions.mjs PATH_TO_N02`.
+3. In the source bundle run `node examples/workbench-reference/sync-atlas.mjs PATH_TO_N02` and `node examples/workbench-reference/build.mjs` after building N03. Open `examples/GUI3-Workbench-Reference.html` locally. The editable fixture includes separate `check-states.py` and `check-ribbon.py` scripts. Run each with Python Playwright and Chromium installed. Pass `--chromium PATH` to choose an existing executable.
+4. Run `npm pack`, install the archive in a clean consumer and read `@gui3/standards/workbench.json` and `@gui3/standards/node.graph.json` through its public exports. The source bundle includes the PDF build and comparison procedure in `guide/README.md`.
+
+## Checks owned by downstream consumers
+
+N15/N16 own native Code-OSS docking, live theme delivery across Electron windows, focus restitution in auxiliary windows, and disposal of concurrent editors. Each production view needs to exercise its real data, translated labels, user color overrides, keyboard and assistive-technology configurations. The fixture’s polite status region and accessible state attributes were verified in the browser. Speech output with a particular screen reader and device acknowledgement from actual capture hardware require separate checks. The project owners decide M0 and M2 acceptance. [Conformance requirements and ownership](conformance.md)

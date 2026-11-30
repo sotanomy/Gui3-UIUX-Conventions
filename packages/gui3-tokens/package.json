@@ -1,0 +1,45 @@
+{
+  "name": "@gui3/tokens",
+  "version": "0.4.0",
+  "description": "Host-aware CSS tokens for GUI3 engineering workbenches",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.mjs"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./registry": "./registry/tokens.registry.json",
+    "./registry/tokens.registry.json": "./registry/tokens.registry.json",
+    "./geometry.dtcg.json": "./tokens/geometry.dtcg.json",
+    "./palette.dtcg.json": "./tokens/palette.dtcg.json",
+    "./package.json": "./package.json",
+    "./profiles": "./tokens/theme-profiles.json"
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "registry",
+    "scripts",
+    "test",
+    "README.md",
+    "node.graph.json",
+    "licenses"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check && node --test",
+    "test": "node --test",
+    "check:atlas": "node scripts/check-atlas.mjs",
+    "check:pack": "node scripts/check-pack.mjs",
+    "prepack": "npm run check",
+    "check:themes": "node scripts/check-themes.mjs"
+  }
+}

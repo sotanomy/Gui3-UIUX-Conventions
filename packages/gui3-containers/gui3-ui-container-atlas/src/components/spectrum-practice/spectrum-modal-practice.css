@@ -1,0 +1,114 @@
+.spm-practice {
+  margin: 20px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.spm-practice > header,
+.spm-practice-controls,
+.spm-format-row,
+.spm-file-row,
+.spm-dialog footer,
+.spm-list [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.spm-practice > header > .codicon {
+  color: var(--accent);
+}
+.spm-practice > p,
+.spm-dialog p {
+  margin: 7px 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.spm-practice-controls {
+  flex-wrap: wrap;
+}
+.spm-practice-controls [role="status"] {
+  font-size: 12px;
+  color: var(--muted);
+}
+.spm-dialog {
+  position: fixed;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 12px 42px #10192742;
+  text-align: left;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.spm-parent {
+  width: 360px;
+  margin: auto;
+}
+.spm-parent::backdrop {
+  background: #14192175;
+}
+.spm-parent h3 {
+  font-size: 16px;
+}
+.spm-dialog h3:focus {
+  outline: none;
+}
+.spm-file-row {
+  padding: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 13px;
+}
+.spm-file-row small {
+  margin-left: auto;
+  color: var(--muted);
+}
+.spm-format-row {
+  justify-content: space-between;
+  margin: 13px 0;
+  font-size: 13px;
+}
+.spm-dialog footer {
+  padding-top: 12px;
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+}
+.spm-child {
+  inset: auto;
+  width: 175px;
+  margin: 0;
+  padding: 8px;
+}
+.spm-child::backdrop {
+  background: transparent;
+}
+.spm-child h4 {
+  margin: 2px 5px 6px;
+  font-size: 12px;
+}
+.spm-list [role="option"] {
+  min-height: 30px;
+  padding: 3px 7px;
+  justify-content: space-between;
+  color: var(--text);
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.spm-list [role="option"]:hover,
+.spm-list .spm-active-format {
+  background: var(--accent-light);
+}
+.spm-list:focus-visible {
+  outline-offset: 1px;
+}
+.spm-child > button {
+  margin-top: 6px;
+}

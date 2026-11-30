@@ -1,0 +1,44 @@
+.gui3-root .gui3-command-announcement {
+  position: absolute;
+  inline-size: var(--gui3-border-width);
+  block-size: var(--gui3-border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.gui3-root :is(.gui3-segmented, .gui3-split-command) {
+  display: inline-flex;
+  align-items: stretch;
+  max-inline-size: 100%;
+}
+.gui3-root .gui3-segmented {
+  flex-wrap: wrap;
+}
+.gui3-root :is(.gui3-segmented, .gui3-split-command) > .gui3-button:not(:first-child) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.gui3-root :is(.gui3-segmented, .gui3-split-command) > .gui3-button:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.gui3-root .gui3-segmented > .gui3-button {
+  overflow-wrap: anywhere;
+}
+.gui3-root .gui3-command-menu-items {
+  display: grid;
+  gap: var(--gui3-space-1);
+}
+.gui3-root .gui3-command-menu-items > .gui3-button {
+  text-align: start;
+  justify-content: start;
+  overflow-wrap: anywhere;
+}
+.gui3-root .gui3-layer.gui3-command-menu {
+  padding: var(--gui3-space-1);
+}
+@media (forced-colors: active) {
+  .gui3-root .gui3-segmented > .gui3-button[aria-pressed="true"] {
+    border-block-end: var(--gui3-focus-width) solid Highlight;
+  }
+}

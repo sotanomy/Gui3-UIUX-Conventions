@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path');
+const root=process.cwd(), esbuild=require(path.join(root,'node_modules/esbuild'));
+const forms=true;
+(async()=>{const {outputFiles}=await esbuild.build({entryPoints:['main.tsx'],bundle:true,minify:true,write:false,outdir:'dist',loader:{'.woff2':'dataurl','.html':'text'},target:'es2022',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},legalComments:'inline'});
+const js=outputFiles.find(f=>f.path.endsWith('.js')).text.replace(/<\/script/gi,'<\\/script'),css=outputFiles.find(f=>f.path.endsWith('.css')).text;
+const dep='node_modules/',notices=['@gui3/tokens/licenses/GitHub-Light-Default-LICENSE.txt','@gui3/tokens/licenses/One-Dark-Pro-LICENSE.txt','react/LICENSE','react-dom/LICENSE','scheduler/LICENSE',...(forms?['@gui3/ux-core/THIRD-PARTY-NOTICES.md','@gui3/ux-core/notices/ATLAS-NOTICES.md','@gui3/ux-core/notices/Codicons-CC-BY-4.0.txt','@gui3/ux-core/notices/atlas-credits.tsv']:[])].map(n=>fs.readFileSync(dep+n,'utf8')).join('\n\n').replace(/<\/script/gi,'<\\/script');
+const name=forms?'GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html':'GUI3-N03-Tokens-0.4.0-Atlas.html';
+const src=JSON.stringify({...(forms?{consumerLock:JSON.parse(fs.readFileSync('package-lock.json','utf8'))}:{}),files:{'main.tsx':fs.readFileSync('main.tsx','utf8'),'specimen.css':fs.readFileSync('specimen.css','utf8')}}).replace(/</g,'\\u003c');
+fs.writeFileSync(path.join(root, 'demo.html'),'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(forms?'Forms scenarios Atlas · 0.1.0-alpha.2':'Tokens Atlas · 0.4.0')+'</title><style>'+css+'</style></head><body><div id="app"></div><script>'+js+'</script><script type="application/json" id="atlas-source">'+src+'</script><script type="text/plain" id="notices">'+notices+'</script></body></html>\n');
+})().catch(e=>{console.error(e);process.exitCode=1});

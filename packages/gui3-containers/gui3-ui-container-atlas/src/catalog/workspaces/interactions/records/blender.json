@@ -1,0 +1,117 @@
+{
+  "app": "Blender",
+  "version": "Blender desktop 4.5.0, tagged source 8cb6b388974a817afedf1317ce26f0c75aa5f181; Blender 4.5 LTS manual.",
+  "sequence": "F3 → type Add Workspace → Return → G for General → A for Animation. The upstream UI simulation asserts that the current workspace is Animation.",
+  "owner": "Active Blender window and editor context → window-manager menu search → workspace selection menus.",
+  "entry": "Default keymap maps F3 to wm.search_menu. wm_search_menu_invoke sets SEARCH_TYPE_MENU, clears the previous query and invokes the popup.",
+  "exit": "Return executes an enabled result in its originating context. In the workspace example the subsequent choices change the active workspace.",
+  "anchor": "Popup bounds are positioned relative to the pointer. Search indexes context-relevant menus. Top-bar invocation can scan all areas.",
+  "focus": "wm_block_search_menu activates the search field on initialization. Up/Down choose results and Return activates. Post-selection widget focus unverified.",
+  "escape": "The 4.5 Menus manual documents Escape to dismiss a menu without activating an item; the cited workspace test does not exercise cancellation.",
+  "outside": "The Menus manual describes dismissing menus by clicking outside. The active search-field/backdrop path has no test in this trace.",
+  "data": "F3 clears g_search_text before each normal invocation. Search updates matching entries; execution dispatches an operator in the stored context. The workspace test checks the active workspace; saving the .blend file is a separate action.",
+  "links": [
+    "https://docs.blender.org/manual/en/4.5/interface/operators.html#menu-search",
+    "https://docs.blender.org/manual/en/4.5/interface/controls/buttons/menus.html",
+    "https://github.com/blender/blender/blob/8cb6b388974a817afedf1317ce26f0c75aa5f181/scripts/presets/keyconfig/keymap_data/blender_default.py#L750-L761",
+    "https://github.com/blender/blender/blob/8cb6b388974a817afedf1317ce26f0c75aa5f181/source/blender/windowmanager/intern/wm_operators.cc#L2077-L2124",
+    "https://github.com/blender/blender/blob/8cb6b388974a817afedf1317ce26f0c75aa5f181/source/blender/windowmanager/intern/wm_operators.cc#L1988-L2039",
+    "https://github.com/blender/blender/blob/8cb6b388974a817afedf1317ce26f0c75aa5f181/source/blender/editors/interface/templates/interface_template_search_menu.cc#L1107-L1130",
+    "https://github.com/blender/blender/blob/8cb6b388974a817afedf1317ce26f0c75aa5f181/source/blender/editors/interface/templates/interface_template_search_menu.cc#L976-L997",
+    "https://github.com/blender/blender/blob/8cb6b388974a817afedf1317ce26f0c75aa5f181/source/blender/editors/interface/templates/interface_template_search_menu.cc#L917-L939",
+    "https://github.com/blender/blender/blob/8cb6b388974a817afedf1317ce26f0c75aa5f181/tests/python/ui_simulate/test_workspace.py#L30-L48",
+    "https://docs.blender.org/manual/en/4.5/editors/preferences/interface.html#open-on-mouse-over",
+    "https://docs.blender.org/manual/en/4.5/editors/properties_editor.html#header",
+    "https://docs.blender.org/manual/en/4.5/files/blend/open_save.html",
+    "https://docs.blender.org/manual/en/4.5/interface/controls/buttons/menus.html#context-menu",
+    "https://github.com/blender/blender/blob/8cb6b388974a817afedf1317ce26f0c75aa5f181/source/blender/editors/interface/templates/interface_template_search_menu.cc#L1121-L1130"
+  ],
+  "gaps": "Upstream simulation inspected, not run. Search-field cancellation, final focus and saved-file persistence were not independently exercised.",
+  "evidence": "Editor source trace: F3 keymap → wm_search_menu_invoke → wm_block_search_menu → UI_but_func_menu_search → menu_search_update_fn → menu_search_exec_fn. tests/python/ui_simulate/test_workspace.py::sanity_check_general asserts active workspace after driving the menu and nested choices.",
+  "id": "blender",
+  "row": 20,
+  "title": "Add an Animation workspace through Menu Search",
+  "icon": "layout",
+  "states": [
+    {
+      "id": "menu-search",
+      "label": "Menu Search",
+      "trigger": "Press F3 and type Add Workspace",
+      "description": "The popup activates its search field, filters menu items and accepts Return on a result.",
+      "context": "Blender 4.5 · Layout workspace",
+      "items": [
+        "Layout",
+        "3D Viewport",
+        "Outliner"
+      ],
+      "selected": "3D Viewport",
+      "layerTitle": "Menu Search",
+      "layerItems": [
+        "Add Workspace"
+      ]
+    },
+    {
+      "id": "workspace-menu",
+      "label": "Workspace category",
+      "trigger": "Press Return on Add Workspace",
+      "description": "The upstream UI test next uses G to choose General.",
+      "context": "Blender 4.5 · Layout workspace",
+      "items": [
+        "Layout",
+        "3D Viewport",
+        "Outliner"
+      ],
+      "selected": "Layout",
+      "layerTitle": "Add Workspace",
+      "layerItems": [
+        "General"
+      ]
+    },
+    {
+      "id": "general-menu",
+      "label": "General submenu",
+      "trigger": "Press G for General",
+      "description": "The General submenu offers workspace templates. A chooses Animation in the upstream test.",
+      "context": "Blender 4.5 · Layout workspace",
+      "items": [
+        "Layout",
+        "3D Viewport",
+        "Outliner"
+      ],
+      "selected": "Layout",
+      "layerTitle": "General",
+      "layerItems": [
+        "Animation",
+        "Compositing",
+        "Geometry Nodes",
+        "Layout",
+        "Modeling",
+        "Rendering",
+        "Scripting"
+      ]
+    },
+    {
+      "id": "animation-workspace",
+      "label": "Animation active",
+      "trigger": "Press A for Animation",
+      "description": "The source test asserts that the active workspace is Animation.",
+      "context": "Blender 4.5 · Animation workspace",
+      "items": [
+        "Layout",
+        "Animation"
+      ],
+      "selected": "Animation",
+      "layerTitle": "",
+      "layerItems": []
+    }
+  ],
+  "audit": {
+    "hover": "Menu Search installs a tooltip callback on search results. Hover-to-open top and submenu delays are configurable in Interface preferences.",
+    "menu": "RMB opens a context menu scoped to the editor mode or the property under the pointer. Most editors also accept the Menu key.",
+    "submenu": "Upstream workspace simulation chooses Add Workspace, G for General, then A for Animation and asserts the new active workspace.",
+    "popover": "The Properties editor’s top-right Options popover configures Outliner synchronization and visible tabs.",
+    "modal": "With Save Prompt enabled, closing or opening a new file while the current file has unsaved changes prompts the user to save or discard.",
+    "inspector": "Properties follows the selected data-block. Pin locks the inspected data-block across selection changes; unpin restores contextual behavior.",
+    "keyboard": "F3 opens Menu Search with the search field activated. Type to filter, use arrows to choose, and Return to run an enabled match."
+  }
+}

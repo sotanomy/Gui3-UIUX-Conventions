@@ -1,0 +1,14 @@
+.review-icon-sprite { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; pointer-events: none; }
+svg.gui3-review-icon {
+  --review-glyph-size: var(--gui3-icon-size, 16px);
+  display: inline-block;
+  inline-size: var(--review-glyph-size);
+  block-size: var(--review-glyph-size);
+  flex: none;
+  vertical-align: -.13em;
+  fill: currentColor;
+  pointer-events: none;
+}
+svg.gui3-review-icon[data-slot="compact"] { --review-glyph-size: var(--gui3-icon-compact-size, 12px); }
+svg.gui3-review-icon[data-slot="status"] { --review-glyph-size: var(--gui3-icon-status-size, 14px); }
+svg.gui3-review-icon[data-slot="rail"] { --review-glyph-size: var(--gui3-activity-icon-size, 24px); }

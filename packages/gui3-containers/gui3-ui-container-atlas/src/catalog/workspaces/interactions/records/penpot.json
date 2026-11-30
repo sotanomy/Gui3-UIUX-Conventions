@@ -1,0 +1,89 @@
+{
+  "app": "Penpot",
+  "version": "Web workspace, source d94518ec4167. Deployed version unverified.",
+  "sequence": "Hover a layer row → click its eye control → the shape disappears from the canvas and remains available in Layers → click the eye again to show it.",
+  "owner": "Layers sidebar, layer row",
+  "entry": "Hover, highlight or select the row to expose its action area.",
+  "exit": "Leave the row to end hover. Hidden status persists until toggled.",
+  "anchor": "Inline trailing row buttons. No overlay for this action.",
+  "focus": "Keyboard focus after activating the eye is unverified.",
+  "escape": "No dismissal step for the eye toggle. In the separate Search → Filter flow, Escape closes the filter before the search panel.",
+  "outside": "For the separate search flow, clicking the viewport then pressing Escape leaves search open in the upstream Playwright test. Row toggle outside-click behavior is inapplicable.",
+  "data": "The toggle changes the target shape’s hidden flag. Descendant flags are not rewritten for visibility. The hidden layer can still be selected from Layers.",
+  "links": [
+    "https://help.penpot.app/user-guide/designing/layers/#hide-and-show-layers",
+    "https://github.com/penpot/penpot/blob/d94518ec4167685b7c3c3fa775ffaaa3e6c54f4f/frontend/src/app/main/ui/workspace/sidebar/layer_item.scss#L239-L278",
+    "https://github.com/penpot/penpot/blob/d94518ec4167685b7c3c3fa775ffaaa3e6c54f4f/frontend/src/app/main/ui/workspace/sidebar/layer_item.cljs#L175-L194",
+    "https://github.com/penpot/penpot/blob/d94518ec4167685b7c3c3fa775ffaaa3e6c54f4f/frontend/src/app/main/ui/workspace/sidebar/layer_item.cljs#L310-L317",
+    "https://github.com/penpot/penpot/blob/d94518ec4167685b7c3c3fa775ffaaa3e6c54f4f/frontend/src/app/main/data/workspace/shapes.cljs#L517-L539",
+    "https://github.com/penpot/penpot/blob/d94518ec4167685b7c3c3fa775ffaaa3e6c54f4f/frontend/playwright/ui/specs/escape-closes-panels.spec.js#L41-L85",
+    "https://help.penpot.app/user-guide/designing/layers/#select-layer-menu",
+    "https://help.penpot.app/user-guide/first-steps/the-interface/",
+    "https://help.penpot.app/user-guide/dev-tools/#get-distances-and-measurements",
+    "https://help.penpot.app/user-guide/first-steps/shortcuts/#layers-panel",
+    "https://github.com/penpot/penpot/blob/d94518ec4167685b7c3c3fa775ffaaa3e6c54f4f/frontend/src/app/main/ui/workspace/context_menu.cljs#L292-L314",
+    "https://github.com/penpot/penpot/blob/d94518ec4167685b7c3c3fa775ffaaa3e6c54f4f/frontend/src/app/main/ui/workspace/file_restored_modal.cljs#L34-L61"
+  ],
+  "gaps": "Eye control keyboard reachability, focus restoration and undo were not exercised in a running Penpot editor.",
+  "evidence": "Editor source + manual. layer-item exposes the eye; toggle-visibility emits update-shape-flags; the watch event updates page objects. Separate upstream Search/Filter dismissal tests inspected, not executed.",
+  "id": "penpot",
+  "row": 4,
+  "title": "Show or hide a layer",
+  "icon": "layers",
+  "states": [
+    {
+      "id": "layer-visible",
+      "label": "Visible layer",
+      "trigger": "Open Layers",
+      "description": "The example board contains a visible caption.",
+      "context": "Board / Card · caption visible",
+      "items": [
+        "Card",
+        "  Caption",
+        "  Background"
+      ],
+      "selected": "",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "row-hover",
+      "label": "Layer actions",
+      "trigger": "Hover Caption",
+      "description": "The trailing visibility and lock controls appear on the row.",
+      "context": "Board / Card · caption visible",
+      "items": [
+        "Card",
+        "  Caption   ◉   ▢",
+        "  Background"
+      ],
+      "selected": "  Caption   ◉   ▢",
+      "layerTitle": "",
+      "layerItems": []
+    },
+    {
+      "id": "layer-hidden",
+      "label": "Hidden layer",
+      "trigger": "Click the eye",
+      "description": "The caption disappears from the canvas. Its row and visibility control remain available.",
+      "context": "Board / Card · caption hidden",
+      "items": [
+        "Card",
+        "  Caption   ◌",
+        "  Background"
+      ],
+      "selected": "  Caption   ◌",
+      "layerTitle": "",
+      "layerItems": []
+    }
+  ],
+  "audit": {
+    "hover": "Hovering a Layers row reveals visibility and blocking controls. Active hidden/blocked cues can persist.",
+    "menu": "Right-click a selected layer in the viewport or Layers to access commands such as Duplicate.",
+    "submenu": "Select layer is present when multiple hovered shapes overlap. Hovering a candidate highlights it; clicking selects that shape.",
+    "popover": "Shapes and free-draw groups open tool flyouts from the toolbar. Their precise anchor offsets and dismissal rules are unverified.",
+    "modal": "If a peer restores the open file, the restored-version dialog can report lost unsaved changes. Accept dismisses the overlay.",
+    "inspector": "The right sidebar’s Inspect tab opens read-only specifications. Selecting a layer then hovering another measures their separation.",
+    "keyboard": "In Layers, Tab and Shift+Tab select sibling layers and wrap. Separate Search/Filter tests verify that Escape dismisses the inner filter first."
+  }
+}

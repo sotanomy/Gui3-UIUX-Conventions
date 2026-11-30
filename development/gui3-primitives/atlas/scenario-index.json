@@ -1,0 +1,3220 @@
+{
+  "package": "@gui3/primitives",
+  "version": "0.1.0-alpha.2",
+  "scenarios": [
+    {
+      "id": "button-register-zero",
+      "title": "Read register zero",
+      "group": "Commands",
+      "controls": [
+        "Button"
+      ],
+      "tags": [
+        "entity ID 0",
+        "keyboard",
+        "pointer"
+      ],
+      "task": "Activate Read register with a click, Enter and Space.",
+      "expected": "Each activation adds one read to register 0."
+    },
+    {
+      "id": "button-acknowledgement",
+      "title": "Wait for capture acknowledgement",
+      "group": "Commands",
+      "controls": [
+        "Button",
+        "ToggleButton"
+      ],
+      "tags": [
+        "disabled",
+        "pending",
+        "acknowledgement"
+      ],
+      "task": "Select a source, request capture, try the command again while pending, then acknowledge it.",
+      "expected": "Capture starts once. The completion count changes only on acknowledgement."
+    },
+    {
+      "id": "icon-inspect",
+      "title": "Inspect a signal by glyph",
+      "group": "Commands",
+      "controls": [
+        "IconButton"
+      ],
+      "tags": [
+        "accessible name",
+        "entity ID 0",
+        "keyboard"
+      ],
+      "task": "Focus the inspect glyph and activate it with Space.",
+      "expected": "The named command identifies PLL lock as signal 0."
+    },
+    {
+      "id": "icon-mirrored-action",
+      "title": "Inspect from two surfaces",
+      "group": "Workflows",
+      "controls": [
+        "IconButton",
+        "Button"
+      ],
+      "tags": [
+        "shared command",
+        "toolbar",
+        "inspector"
+      ],
+      "task": "Inspect Capture A from the toolbar glyph and from the inspector button.",
+      "expected": "Both entry points increment the same count for Capture A."
+    },
+    {
+      "id": "close-preview",
+      "title": "Dismiss and reopen a preview",
+      "group": "Commands",
+      "controls": [
+        "CloseButton",
+        "Button"
+      ],
+      "tags": [
+        "focus return",
+        "keyboard",
+        "dismissal"
+      ],
+      "task": "Close the preview and reopen it using only the keyboard.",
+      "expected": "Closing moves focus to Open clock preview. Reopening moves focus to the named close button."
+    },
+    {
+      "id": "close-pending-write",
+      "title": "Keep a draft during a write",
+      "group": "Commands",
+      "controls": [
+        "CloseButton",
+        "Button"
+      ],
+      "tags": [
+        "disabled",
+        "recovery",
+        "save"
+      ],
+      "task": "Try to close the writing calibration draft. Finish the write, then close and reopen it.",
+      "expected": "The close command becomes available after the write and the draft can be reopened."
+    },
+    {
+      "id": "toggle-overlay",
+      "title": "Show and hide cursors",
+      "group": "Selection",
+      "controls": [
+        "ToggleButton"
+      ],
+      "tags": [
+        "controlled state",
+        "keyboard",
+        "repeat"
+      ],
+      "task": "Toggle Show cursors twice.",
+      "expected": "The pressed state and visible cursor readout agree after both activations."
+    },
+    {
+      "id": "toggle-pin-subject",
+      "title": "Pin a subject across selection changes",
+      "group": "Workflows",
+      "controls": [
+        "ToggleButton",
+        "Button"
+      ],
+      "tags": [
+        "pinning",
+        "current vs selected",
+        "entity ID 0"
+      ],
+      "task": "Pin signal 0, select the next signal, then release the pin.",
+      "expected": "The inspector holds signal 0 while pinned, then follows the selected signal."
+    },
+    {
+      "id": "group-tab-order",
+      "title": "Tab through grouped commands",
+      "group": "Commands",
+      "controls": [
+        "ButtonGroup",
+        "Button"
+      ],
+      "tags": [
+        "native Tab order",
+        "disabled",
+        "keyboard"
+      ],
+      "task": "Focus Previous event. Try Right arrow, then Tab and Space.",
+      "expected": "Right arrow leaves focus in place. Tab skips the disabled Mark event and reaches Next event."
+    },
+    {
+      "id": "group-constrained-width",
+      "title": "Wrap long action labels",
+      "group": "Commands",
+      "controls": [
+        "ButtonGroup",
+        "ToggleButton",
+        "Button"
+      ],
+      "tags": [
+        "narrow width",
+        "long labels",
+        "reflow"
+      ],
+      "task": "Use both annotation actions in the constrained group, then switch its width.",
+      "expected": "Both names stay readable and actionable as the group wraps."
+    },
+    {
+      "id": "copy-literal-values",
+      "title": "Copy zero and the empty string",
+      "group": "Commands",
+      "controls": [
+        "CopyButton",
+        "ToggleButton"
+      ],
+      "tags": [
+        "clipboard",
+        "entity ID 0",
+        "empty value"
+      ],
+      "task": "Copy the register’s value, switch to an empty string, and copy again.",
+      "expected": "The test clipboard shows the exact string for each operation and keeps register ID 0."
+    },
+    {
+      "id": "copy-retry",
+      "title": "Recover a failed clipboard write",
+      "group": "Commands",
+      "controls": [
+        "CopyButton",
+        "ToggleButton"
+      ],
+      "tags": [
+        "clipboard",
+        "failure",
+        "retry"
+      ],
+      "task": "Copy with access denied, allow the test clipboard, then retry.",
+      "expected": "Failure is visible. The second write reports that capture-A was copied."
+    },
+    {
+      "id": "copy-single-flight",
+      "title": "Prevent duplicate pending writes",
+      "group": "Commands",
+      "controls": [
+        "CopyButton",
+        "Button"
+      ],
+      "tags": [
+        "clipboard",
+        "pending",
+        "duplicate suppression"
+      ],
+      "task": "Start a copy. Activate the pending button again, then complete the clipboard write.",
+      "expected": "One write starts and one write completes. Repeated activation while pending adds no work."
+    },
+    {
+      "id": "segment-manual-selection",
+      "title": "Focus a view before selecting it",
+      "group": "Selection",
+      "controls": [
+        "SegmentedButton"
+      ],
+      "tags": [
+        "roving focus",
+        "disabled",
+        "manual activation"
+      ],
+      "task": "Focus Trace and use Right arrow to skip Spectrum. Press Space to select Events.",
+      "expected": "Focus moves first. The view changes on activation, and Home returns focus to Trace."
+    },
+    {
+      "id": "segment-rtl",
+      "title": "Navigate a right-to-left selector",
+      "group": "Selection",
+      "controls": [
+        "SegmentedButton"
+      ],
+      "tags": [
+        "RTL",
+        "focus wrap",
+        "keyboard"
+      ],
+      "task": "Focus Hex. Use Left, then Enter. Try Right and End.",
+      "expected": "Horizontal arrows follow the visual RTL direction. End focuses Decimal without changing the selected format."
+    },
+    {
+      "id": "segment-choice-removed",
+      "title": "Disconnect the selected channel",
+      "group": "Selection",
+      "controls": [
+        "SegmentedButton",
+        "Button"
+      ],
+      "tags": [
+        "dynamic options",
+        "empty selection",
+        "recovery"
+      ],
+      "task": "Disconnect channel B, choose A, then reconnect B.",
+      "expected": "Removing B clears its selection. Reconnecting B keeps A selected."
+    },
+    {
+      "id": "menu-export",
+      "title": "Choose a trace export format",
+      "group": "Commands",
+      "controls": [
+        "DropdownButton",
+        "Button"
+      ],
+      "tags": [
+        "typeahead",
+        "Escape",
+        "Tab",
+        "entity ID 0"
+      ],
+      "task": "Open the menu with Up, try Home and type J. Select a format, reopen, then dismiss with Escape or Tab.",
+      "expected": "Navigation skips the unavailable format. Selecting a format emits one command for trace 0."
+    },
+    {
+      "id": "menu-scroll",
+      "title": "Reach the last of 48 signals",
+      "group": "Commands",
+      "controls": [
+        "DropdownButton"
+      ],
+      "tags": [
+        "overflow",
+        "long menu",
+        "keyboard"
+      ],
+      "task": "Open Bookmark signal. Use End and Enter to bookmark the last item.",
+      "expected": "The scrollable menu keeps the focused item in view and reports Signal 48."
+    },
+    {
+      "id": "menu-runtime-availability",
+      "title": "Populate a menu at runtime",
+      "group": "Commands",
+      "controls": [
+        "DropdownButton",
+        "ToggleButton"
+      ],
+      "tags": [
+        "empty collection",
+        "dynamic options",
+        "outside dismissal"
+      ],
+      "task": "Connect the profile source. Open the menu, dismiss outside, reopen and choose Field profile.",
+      "expected": "The menu enables when profiles arrive. Dismissing without a choice leaves the active profile unchanged."
+    },
+    {
+      "id": "split-default-alternate",
+      "title": "Separate default and alternate runs",
+      "group": "Commands",
+      "controls": [
+        "SplitButton"
+      ],
+      "tags": [
+        "two zones",
+        "keyboard",
+        "entity ID 0"
+      ],
+      "task": "Run the active channel, then Tab to More run options and choose Run selection.",
+      "expected": "The primary and menu zones submit distinct commands for trace 0. The counter advances once per submission."
+    },
+    {
+      "id": "split-empty-alternatives",
+      "title": "Keep the primary action without presets",
+      "group": "Commands",
+      "controls": [
+        "SplitButton",
+        "Button"
+      ],
+      "tags": [
+        "independent zones",
+        "empty collection",
+        "dynamic options"
+      ],
+      "task": "Export CSV with no presets. Load presets, choose JSON, then unload presets.",
+      "expected": "The primary command stays enabled. The menu zone reflects preset availability."
+    },
+    {
+      "id": "fields-native-submit",
+      "title": "Submit a capture session",
+      "group": "Fields",
+      "controls": [
+        "Input",
+        "Select",
+        "Button"
+      ],
+      "tags": [
+        "native form",
+        "required",
+        "keyboard"
+      ],
+      "task": "Choose External clock. Try saving a blank session, then type Bench and press Enter in Session name.",
+      "expected": "The empty field blocks submission. Enter saves Bench with the selected clock through the same form action."
+    },
+    {
+      "id": "fields-offset-draft",
+      "title": "Edit a signed offset",
+      "group": "Fields",
+      "controls": [
+        "Input",
+        "Button"
+      ],
+      "tags": [
+        "partial number",
+        "empty",
+        "zero",
+        "validation"
+      ],
+      "task": "Replace 2 with a minus sign and apply. Clear the field, then enter 0 and apply again.",
+      "expected": "A partial or blank edit can stay in the field. The applied offset stays at 2 ms until a valid submission changes it to 0 ms."
+    },
+    {
+      "id": "fields-buffer-range",
+      "title": "Allocate a sample buffer",
+      "group": "Fields",
+      "controls": [
+        "Input",
+        "Button"
+      ],
+      "tags": [
+        "native constraints",
+        "range",
+        "step",
+        "invalid"
+      ],
+      "task": "Try allocating 17 samples, then 8192, then 128.",
+      "expected": "Step and range errors keep the previous 64-sample allocation. The error identifies the constraint and 128 succeeds."
+    },
+    {
+      "id": "fields-live-readback",
+      "title": "Preserve a draft during readback",
+      "group": "Fields",
+      "controls": [
+        "Input",
+        "Button",
+        "Badge"
+      ],
+      "tags": [
+        "live update",
+        "dirty draft",
+        "cancel",
+        "commit"
+      ],
+      "task": "Type 80 into Threshold draft. Receive a sample and discard the draft. Then type 90 and apply.",
+      "expected": "The live threshold advances from 40 to 41 mV while the draft stays 80. Discard restores 41. Apply commits 90."
+    },
+    {
+      "id": "fields-access-mode",
+      "title": "Submit a read-only identifier",
+      "group": "Fields",
+      "controls": [
+        "Input",
+        "Select",
+        "Button"
+      ],
+      "tags": [
+        "read only",
+        "disabled",
+        "copy",
+        "native form"
+      ],
+      "task": "Choose Read only and inspect the submitted fields. Repeat with Unavailable.",
+      "expected": "Read only keeps RX-0 focusable and includes it in the form. Unavailable disables the field, explains why and omits its value."
+    },
+    {
+      "id": "fields-dependent-port",
+      "title": "Change a bridge and its ports",
+      "group": "Fields",
+      "controls": [
+        "Select",
+        "Button"
+      ],
+      "tags": [
+        "dependent options",
+        "empty set",
+        "identity",
+        "availability"
+      ],
+      "task": "Switch bridges with Clock selected. Return to A, select RX, then switch to B. Choose Offline bridge last.",
+      "expected": "Clock survives the first switch. RX is unavailable on B, so the selection clears. An offline bridge has no ports and disables Connect."
+    },
+    {
+      "id": "fields-form-reset",
+      "title": "Reset an export draft",
+      "group": "Fields",
+      "controls": [
+        "Input",
+        "Select",
+        "Button"
+      ],
+      "tags": [
+        "uncontrolled",
+        "native reset",
+        "default value",
+        "commit"
+      ],
+      "task": "Set the file stem to bench, choose JSON and save. Reset the draft.",
+      "expected": "Reset restores capture and CSV through the native form. The last saved export still reads bench.json."
+    },
+    {
+      "id": "fields-entity-drafts",
+      "title": "Keep an alias with its channel",
+      "group": "Fields",
+      "controls": [
+        "Input",
+        "Select",
+        "Button"
+      ],
+      "tags": [
+        "stable ID",
+        "selection",
+        "draft",
+        "inspector"
+      ],
+      "task": "Edit the RX-0 alias to Lane zero. Switch to TX-0, then back to RX-0 and save the alias.",
+      "expected": "TX-0 keeps its Transmit alias. The RX-0 draft reappears on return. Only RX-0 receives the saved edit."
+    },
+    {
+      "id": "feedback-status-action",
+      "title": "Show monitor state beside its action",
+      "group": "Feedback",
+      "controls": [
+        "Badge",
+        "Button"
+      ],
+      "tags": [
+        "passive status",
+        "accessible name",
+        "keyboard"
+      ],
+      "task": "Click the Paused badge. Then activate Resume monitor with the keyboard.",
+      "expected": "The badge remains passive. The separate button starts monitoring and the status changes to Watching."
+    },
+    {
+      "id": "feedback-loading-retry",
+      "title": "Recover from a failed metadata read",
+      "group": "Feedback",
+      "controls": [
+        "Skeleton",
+        "Button"
+      ],
+      "tags": [
+        "busy",
+        "loading",
+        "error",
+        "retry",
+        "status"
+      ],
+      "task": "Read metadata and wait for the local source to fail. Retry the read.",
+      "expected": "Skeletons appear only while metadata is pending. A readable error offers a retry. The next read returns Trace CSV."
+    },
+    {
+      "id": "feedback-empty-results",
+      "title": "Recover an empty fault list",
+      "group": "Feedback",
+      "controls": [
+        "Input",
+        "Button"
+      ],
+      "tags": [
+        "filter",
+        "empty state",
+        "status",
+        "recovery"
+      ],
+      "task": "Filter for Clock, then enter timeout. Clear the fault filter.",
+      "expected": "Clock finds one fault. Timeout shows an empty result and keeps the query available. Clearing restores all three records."
+    },
+    {
+      "id": "feedback-stale-response",
+      "title": "Deliver probe readings out of order",
+      "group": "Feedback",
+      "controls": [
+        "Select",
+        "Button"
+      ],
+      "tags": [
+        "async data",
+        "stale response",
+        "stable ID",
+        "latest request"
+      ],
+      "task": "Request probe A, switch to B and request again. Deliver B first, then A.",
+      "expected": "B displays 37 mV. The late A response is identified as stale and cannot replace the selected probe’s reading."
+    },
+    {
+      "id": "feedback-local-shortcut",
+      "title": "Save an annotation by shortcut",
+      "group": "Feedback",
+      "controls": [
+        "Input",
+        "Kbd",
+        "Button"
+      ],
+      "tags": [
+        "local shortcut",
+        "keyboard",
+        "commit",
+        "noninteractive hint"
+      ],
+      "task": "Type a new annotation. Press Ctrl+Enter in the field, then edit again and use Save annotation.",
+      "expected": "Both paths commit the same trimmed text. The key hint describes the editor’s shortcut. It adds no tab stop."
+    },
+    {
+      "id": "feedback-reading-quality",
+      "title": "Distinguish a stale sample",
+      "group": "Feedback",
+      "controls": [
+        "Badge",
+        "Button"
+      ],
+      "tags": [
+        "last known value",
+        "readback",
+        "stale",
+        "disabled action"
+      ],
+      "task": "Use 24 mV as the reference, disconnect the probe and reconnect. Apply the next fresh reading as the new reference.",
+      "expected": "Disconnect preserves 24 mV with a stale label. Use as reference is unavailable until a fresh 27 mV sample arrives."
+    },
+    {
+      "id": "combo-search",
+      "title": "Find a signal by name",
+      "group": "Selection",
+      "controls": [
+        "Combobox"
+      ],
+      "tags": [
+        "query",
+        "keyboard",
+        "commit"
+      ],
+      "task": "Type “receive”, move down to Receive ready, then press Enter.",
+      "expected": "The identifier stays clk.capture while browsing, then changes to rx.ready."
+    },
+    {
+      "id": "combo-empty",
+      "title": "Recover from an empty search",
+      "group": "Fields",
+      "controls": [
+        "Combobox"
+      ],
+      "tags": [
+        "empty",
+        "cancel",
+        "escape"
+      ],
+      "task": "Type “missing”, press Enter on the empty result, then press Escape.",
+      "expected": "The empty message cannot be selected. Escape restores Capture clock and the last query stays visible."
+    },
+    {
+      "id": "combo-availability",
+      "title": "Skip a reserved capture source",
+      "group": "Selection",
+      "controls": [
+        "Combobox"
+      ],
+      "tags": [
+        "disabled",
+        "keyboard",
+        "availability"
+      ],
+      "task": "Type “scope”, then press Down and Enter.",
+      "expected": "Navigation skips reserved Scope B. Scope C becomes the committed capture source."
+    },
+    {
+      "id": "combo-ime",
+      "title": "Commit after text composition",
+      "group": "Fields",
+      "controls": [
+        "Combobox"
+      ],
+      "tags": [
+        "IME",
+        "composition",
+        "international"
+      ],
+      "task": "With a Japanese IME, compose 受信 and confirm the composition. Press Enter again to choose Receive.",
+      "expected": "The composing Enter keeps the list open. Enter after composition emits one selection for rx."
+    },
+    {
+      "id": "combo-form",
+      "title": "Submit a stable form value",
+      "group": "Fields",
+      "controls": [
+        "Combobox",
+        "Button"
+      ],
+      "tags": [
+        "form",
+        "native",
+        "identifier"
+      ],
+      "task": "Choose Receive valid and submit the export form.",
+      "expected": "FormData serializes source=rx.valid. The picker continues to display Receive valid."
+    },
+    {
+      "id": "combo-aliases",
+      "title": "Search signals by register address",
+      "group": "Selection",
+      "controls": [
+        "Combobox"
+      ],
+      "tags": [
+        "custom filter",
+        "lookup",
+        "address"
+      ],
+      "task": "Type the alias 0x44 and press Enter.",
+      "expected": "The result shows Receive ready. Its address is 0x44 and its stable identifier is rx.ready."
+    },
+    {
+      "id": "tooltip-focus",
+      "title": "Read a command hint from the keyboard",
+      "group": "Overlays",
+      "controls": [
+        "Tooltip"
+      ],
+      "tags": [
+        "focus",
+        "escape",
+        "keyboard"
+      ],
+      "task": "Focus Fit markers, read its description, dismiss with Escape, then activate it with Enter.",
+      "expected": "Focus remains on Fit markers. Dismissal leaves the count unchanged and activation increments it once."
+    },
+    {
+      "id": "tooltip-live-label",
+      "title": "Describe the current export scope",
+      "group": "Overlays",
+      "controls": [
+        "Select",
+        "Tooltip"
+      ],
+      "tags": [
+        "context",
+        "description",
+        "binding"
+      ],
+      "task": "Choose Visible lanes, then focus and activate Export range.",
+      "expected": "The hint names all visible lanes. The completed export shows the same scope."
+    },
+    {
+      "id": "tooltip-delay",
+      "title": "Tune a pointer dwell hint",
+      "group": "Overlays",
+      "controls": [
+        "Select",
+        "Tooltip"
+      ],
+      "tags": [
+        "delay",
+        "pointer",
+        "focus"
+      ],
+      "task": "Select 800 ms. Pass briefly over Insert timestamp, hover again and pause, then activate it.",
+      "expected": "A brief pass shows no hint. A sustained hover shows the description, and activation inserts sample.time."
+    },
+    {
+      "id": "hovercard-bridge",
+      "title": "Move from a marker to its preview",
+      "group": "Overlays",
+      "controls": [
+        "HoverCard",
+        "Button"
+      ],
+      "tags": [
+        "pointer",
+        "safe travel",
+        "preview"
+      ],
+      "task": "Hover Marker M3. Move directly into the card, pause over Pin marker, then click it.",
+      "expected": "The card stays open during the crossing and pause. Pinned marker becomes M3."
+    },
+    {
+      "id": "hovercard-inspect",
+      "title": "Inspect a preview with the keyboard",
+      "group": "Overlays",
+      "controls": [
+        "HoverCard",
+        "Button"
+      ],
+      "tags": [
+        "keyboard",
+        "focus return",
+        "preview"
+      ],
+      "task": "Focus Review endpoints, press Enter, Tab to RX sink, activate it, then press Escape.",
+      "expected": "The inspected endpoint becomes RX sink. Escape returns focus to Review endpoints."
+    },
+    {
+      "id": "hovercard-focus",
+      "title": "Consult a reference while typing",
+      "group": "Overlays",
+      "controls": [
+        "Input",
+        "HoverCard",
+        "Button"
+      ],
+      "tags": [
+        "passive preview",
+        "focus",
+        "editing"
+      ],
+      "task": "Focus Marker note. Hover Format reference, move away and continue typing without clicking the field.",
+      "expected": "The preview leaves keyboard focus in Marker note. Typed characters appear in the draft."
+    },
+    {
+      "id": "popover-draft",
+      "title": "Edit a draft and apply it explicitly",
+      "group": "Overlays",
+      "controls": [
+        "Popover",
+        "Input",
+        "Button"
+      ],
+      "tags": [
+        "draft",
+        "apply",
+        "dismiss"
+      ],
+      "task": "Edit the alias and press Escape. Reopen, edit again and choose Apply alias.",
+      "expected": "Escape discards the draft. Apply changes the readout and returns focus to Edit channel alias."
+    },
+    {
+      "id": "popover-nested",
+      "title": "Restore a range through nested confirmation",
+      "group": "Overlays",
+      "controls": [
+        "Popover",
+        "Button"
+      ],
+      "tags": [
+        "nested",
+        "confirmation",
+        "focus return"
+      ],
+      "task": "Open Display settings and Restore range. Use Escape to step back, reopen the confirmation, then restore the full range.",
+      "expected": "Escape closes the confirmation first. Restoring closes both layers, sets the range to 0–256 and focuses Display settings."
+    },
+    {
+      "id": "popover-reflow",
+      "title": "Keep a popup attached during layout changes",
+      "group": "Overlays",
+      "controls": [
+        "Popover",
+        "Button"
+      ],
+      "tags": [
+        "reflow",
+        "resize",
+        "collision"
+      ],
+      "task": "Open Channel display. Show metadata, then narrow and widen the column with the popup still open.",
+      "expected": "The same popup follows the moving trigger vertically and horizontally. It stays inside the viewport."
+    },
+    {
+      "id": "popover-documents",
+      "title": "Keep two document overlay stacks independent",
+      "group": "Workflows",
+      "controls": [
+        "Popover",
+        "Button"
+      ],
+      "tags": [
+        "iframe",
+        "ownerDocument",
+        "escape"
+      ],
+      "task": "Open Primary options, then Auxiliary options inside the embedded inspector. Pin the auxiliary view and press Escape there.",
+      "expected": "Only Auxiliary options closes. Its pin persists, its trigger regains focus, and Primary options remains open."
+    },
+    {
+      "id": "host-responsive-toolbar",
+      "title": "Keep command identity in a narrow toolbar",
+      "group": "Host surfaces",
+      "controls": [
+        "Button",
+        "ToggleButton"
+      ],
+      "tags": [
+        "N07",
+        "toolbar",
+        "responsive",
+        "keyboard"
+      ],
+      "task": "Invoke Inspect current capture, constrain the toolbar to 280 px, then invoke its inspection glyph. Arrow to the next toolbar command.",
+      "expected": "The constrained toolbar uses glyphs. Both presentations inspect capture 0, and the reachable Clear command retains its full accessible name."
+    },
+    {
+      "id": "host-split-inspector",
+      "title": "Resize a split without losing a lane draft",
+      "group": "Host surfaces",
+      "controls": [
+        "Button",
+        "Input",
+        "ToggleButton"
+      ],
+      "tags": [
+        "N07",
+        "split pane",
+        "pointer",
+        "keyboard",
+        "draft"
+      ],
+      "task": "Name lane 0, then focus the divider and press Right or drag it. Visit lane 1 and return to lane 0.",
+      "expected": "The divider moves, the draft remains attached to lane 0, and lane 1 can keep a different alias."
+    },
+    {
+      "id": "host-touch-target",
+      "title": "Compare a glyph’s size with its touch target",
+      "group": "Host surfaces",
+      "controls": [
+        "IconButton",
+        "Select"
+      ],
+      "tags": [
+        "touch",
+        "density",
+        "geometry",
+        "pointer"
+      ],
+      "task": "Compare compact, comfortable and touch density. Tap or click just inside the button border, outside the glyph.",
+      "expected": "The hit area measures at least 24, 32 and 44 CSS pixels respectively. The icon keeps its optical size and each activation increments the counter once."
+    },
+    {
+      "id": "host-token-portal",
+      "title": "Carry a local host token into a popup",
+      "group": "Host surfaces",
+      "controls": [
+        "Popover",
+        "ToggleButton"
+      ],
+      "tags": [
+        "Code-OSS",
+        "tokens",
+        "portal",
+        "scoped theme"
+      ],
+      "task": "Override the left focus color and open Inspect left role. Compare its resolved token with the left and right surfaces. Close with Escape and restore inheritance.",
+      "expected": "The left surface and its popup use the override. The sibling keeps its own color. Restoring inheritance makes the two surface values agree."
+    },
+    {
+      "id": "wf-trace-seek",
+      "title": "Preview a trace before seeking",
+      "group": "Workflows",
+      "controls": [
+        "ToggleButton",
+        "ButtonGroup"
+      ],
+      "tags": [
+        "trace",
+        "playback",
+        "preview",
+        "time"
+      ],
+      "task": "Hover or focus 20 ms. Compare its preview with playback, press Escape, then activate 20 ms.",
+      "expected": "The preview shows Acquire at 20 ms. Escape restores the preview to the committed time. Activation advances playback."
+    },
+    {
+      "id": "wf-sync-charts",
+      "title": "Link cursor and span separately",
+      "group": "Workflows",
+      "controls": [
+        "ToggleButton",
+        "ButtonGroup",
+        "Button",
+        "Select"
+      ],
+      "tags": [
+        "chart",
+        "sync",
+        "crosshair",
+        "time"
+      ],
+      "task": "Step plot A's cursor, set its span to 80 ms, then link the spans.",
+      "expected": "The linked cursor moves in both plots. B's span stays at 40 ms until Link span is enabled."
+    },
+    {
+      "id": "wf-sample-range",
+      "title": "Edit a setpoint during live readback",
+      "group": "Workflows",
+      "controls": [
+        "Input",
+        "Button"
+      ],
+      "tags": [
+        "readback",
+        "numeric",
+        "range",
+        "preview",
+        "apply"
+      ],
+      "task": "Type 64% or adjust the slider. Advance the readback before applying. Try an empty draft.",
+      "expected": "The preview tracks valid draft edits. Readback changes independently. Apply changes the setpoint once and is disabled for an empty draft."
+    },
+    {
+      "id": "wf-selection-actions",
+      "title": "Run one bulk action from two surfaces",
+      "group": "Workflows",
+      "controls": [
+        "ToggleButton",
+        "ButtonGroup",
+        "Button",
+        "DropdownButton"
+      ],
+      "tags": [
+        "selection",
+        "bulk",
+        "commands",
+        "context"
+      ],
+      "task": "Add Data to the working selection. Flag the set from the toolbar and then from the action menu.",
+      "expected": "Each invocation records one operation against the same two signals. Clearing every selected item disables both entries."
+    },
+    {
+      "id": "wf-pinned-inspection",
+      "title": "Pin a temporary inspector",
+      "group": "Workflows",
+      "controls": [
+        "Select",
+        "Popover",
+        "Button",
+        "Badge"
+      ],
+      "tags": [
+        "pinned",
+        "preview",
+        "inspector",
+        "navigation"
+      ],
+      "task": "Open the Clock preview, pin it, select Data, then unpin.",
+      "expected": "The persistent inspector keeps Clock while Data is selected. Unpinning makes the inspector follow Data."
+    },
+    {
+      "id": "wf-canvas-scope",
+      "title": "Adapt actions to the selected object",
+      "group": "Workflows",
+      "controls": [
+        "ToggleButton",
+        "Button",
+        "ButtonGroup"
+      ],
+      "tags": [
+        "canvas",
+        "scope",
+        "selection",
+        "inspector"
+      ],
+      "task": "Select the face, inspect its thickness, switch to the probe, then clear selection.",
+      "expected": "Face and probe expose their own named action. Clearing selection restores project scope and removes the old result."
+    },
+    {
+      "id": "wf-edge-return",
+      "title": "Follow a link and return to its origin",
+      "group": "Workflows",
+      "controls": [
+        "Button"
+      ],
+      "tags": [
+        "graph",
+        "edge",
+        "return",
+        "history"
+      ],
+      "task": "Follow Signal lost to Recover, then Link restored to Verify. Return twice.",
+      "expected": "The event and destination update at each step. Return retraces the visited path to Capture without inventing a reverse transition."
+    },
+    {
+      "id": "wf-parameter-panel",
+      "title": "Share a parameter across quick and advanced views",
+      "group": "Workflows",
+      "controls": [
+        "Input",
+        "ToggleButton",
+        "Button"
+      ],
+      "tags": [
+        "rack",
+        "advanced",
+        "parameters",
+        "order"
+      ],
+      "task": "Edit the quick gain, open Advanced parameters, change attack, reverse field order and return to the quick view.",
+      "expected": "Both gain inputs reflect one value. Each parameter retains its value and identity as fields move or collapse."
+    },
+    {
+      "id": "wf-track-state",
+      "title": "Separate track visibility, edit lock and membership",
+      "group": "Workflows",
+      "controls": [
+        "ToggleButton",
+        "ButtonGroup",
+        "Button"
+      ],
+      "tags": [
+        "tracks",
+        "visibility",
+        "lock",
+        "membership"
+      ],
+      "task": "Hide Capture, lock its edits and exclude it from the range. Unlock and add a marker.",
+      "expected": "Each toggle changes only its own state. Unlock enables Add marker even while the track is hidden and excluded."
+    },
+    {
+      "id": "wf-keyframes",
+      "title": "Commit a property at the current playhead",
+      "group": "Workflows",
+      "controls": [
+        "Select",
+        "Input",
+        "Button"
+      ],
+      "tags": [
+        "timeline",
+        "keyframe",
+        "property",
+        "context"
+      ],
+      "task": "Save opacity for Overlay at 10 ms. Move to 20 ms and save another value. Select Audio.",
+      "expected": "Overlay retains two time-specific keyframes. Audio exposes a readable reason that opacity editing is unavailable."
+    },
+    {
+      "id": "wf-undo-track",
+      "title": "Undo a compound timeline edit",
+      "group": "Workflows",
+      "controls": [
+        "Button",
+        "Input"
+      ],
+      "tags": [
+        "timeline",
+        "undo",
+        "commit",
+        "selection"
+      ],
+      "task": "Create a clip on a new track, commit a trim, then undo twice.",
+      "expected": "The first undo restores the original trim and selection. The next undo removes the created clip and its track together."
+    },
+    {
+      "id": "wf-view-settings",
+      "title": "Vary pane width, palette, density and view",
+      "group": "Workflows",
+      "controls": [
+        "Select",
+        "ToggleButton"
+      ],
+      "tags": [
+        "theme",
+        "density",
+        "responsive",
+        "layout"
+      ],
+      "task": "Choose Recover in the preview. Change palette, density and view, then narrow the pane and return to the host palette.",
+      "expected": "Each setting changes its own dimension. The pane keeps the selected track while its labels and controls reflow."
+    },
+    {
+      "id": "wf-live-groups",
+      "title": "Regroup a live measurement summary",
+      "group": "Workflows",
+      "controls": [
+        "Select",
+        "Button"
+      ],
+      "tags": [
+        "group",
+        "metrics",
+        "live",
+        "aggregation"
+      ],
+      "task": "Group measurements by Usage, add a lab unit, then switch back to Floor.",
+      "expected": "The Lab total increases by one. Returning to Floor includes the same unit on Floor 1."
+    },
+    {
+      "id": "wf-mode-bindings",
+      "title": "Switch modes with a picker or shortcut",
+      "group": "Workflows",
+      "controls": [
+        "SegmentedButton",
+        "Button",
+        "Kbd"
+      ],
+      "tags": [
+        "mode",
+        "keyboard",
+        "shortcuts",
+        "commands"
+      ],
+      "task": "Focus the mode picker, press Alt+M and run the primary action. Change the mode back using the picker.",
+      "expected": "Both entry points change the same mode. The primary action uses the current mode and reports its result."
+    },
+    {
+      "id": "wf-filter-edit",
+      "title": "Finish editing a row that leaves the filter",
+      "group": "Workflows",
+      "controls": [
+        "Input",
+        "Button"
+      ],
+      "tags": [
+        "filter",
+        "inline edit",
+        "stable id",
+        "draft"
+      ],
+      "task": "Edit Clock and rename it Gate while the filter is clock. Save, then clear the filter.",
+      "expected": "The draft remains editable until Save. It then leaves the results, focus returns to Filter names, and clearing the filter reveals Gate."
+    },
+    {
+      "id": "wf-embedded-control",
+      "title": "Activate the controls inside a selected node",
+      "group": "Workflows",
+      "controls": [
+        "ToggleButton",
+        "Select",
+        "Button",
+        "Badge"
+      ],
+      "tags": [
+        "canvas",
+        "node",
+        "typed values",
+        "viewer"
+      ],
+      "task": "Activate the viewer. Enable smoothing, select Peak and evaluate twice. Deactivate the viewer.",
+      "expected": "The setting persists, the enum has one value and the evaluation counter advances once per command. The selected node remains Filter A."
+    },
+    {
+      "id": "wf-context-menu",
+      "title": "Reach connection actions from the keyboard or pointer",
+      "group": "Workflows",
+      "controls": [
+        "Popover",
+        "Button",
+        "ButtonGroup",
+        "Kbd"
+      ],
+      "tags": [
+        "context",
+        "popup",
+        "connection",
+        "shortcut"
+      ],
+      "task": "Focus Connection actions and press Shift+F10, or right-click the connection. Disconnect, reopen with the trigger and reconnect.",
+      "expected": "Each entry point opens the same named controls for Capture. The connection state changes and the target stays identified."
+    }
+  ],
+  "applications": [
+    {
+      "name": "Zed",
+      "family": "Code and modular workbenches",
+      "observation": "The tab switcher previews highlighted tabs. Enter accepts and Escape returns to the original tab.",
+      "transfer": "Use the same distinction in a Combobox. Arrow movement changes its active option. Confirming selects the value. Escape preserves the existing value.",
+      "url": "https://zed.dev/docs/tab-switcher",
+      "scenarioId": "combo-search"
+    },
+    {
+      "name": "Eclipse Theia",
+      "family": "Code and modular workbenches",
+      "observation": "One registered command can run from a keybinding, menu or palette, with availability based on context.",
+      "transfer": "Let the host supply an action and its availability to Button or IconButton. Command discovery and shortcut registration belong to the shell.",
+      "url": "https://theia-ide.org/docs/commands_keybindings/",
+      "scenarioId": "wf-selection-actions"
+    },
+    {
+      "name": "Cursor",
+      "family": "Code and modular workbenches",
+      "observation": "The Agent panel supports both a mode picker and a shortcut to change modes.",
+      "transfer": "Bind compact and expanded mode selectors to the same host value. Register shortcuts once at the workbench level.",
+      "url": "https://cursor.com/help/ai-features/agent",
+      "scenarioId": "wf-mode-bindings"
+    },
+    {
+      "name": "Warp",
+      "family": "Code and modular workbenches",
+      "observation": "A block’s actions can be opened from a hover-revealed button or by right-clicking the block.",
+      "transfer": "Give row actions named buttons reachable on keyboard focus and touch. Pass the block ID to the action owner.",
+      "url": "https://docs.warp.dev/terminal/blocks/block-actions",
+      "scenarioId": "wf-context-menu"
+    },
+    {
+      "name": "TablePlus",
+      "family": "Code and modular workbenches",
+      "observation": "A connection’s status area opens a popover with Edit, Reconnect and Disconnect actions.",
+      "transfer": "Use an anchored popover for interactive connection actions. Its trigger identifies the connection and regains focus after Escape.",
+      "url": "https://tableplus.com/docs/gui-tools/manage-connections",
+      "scenarioId": "wf-context-menu"
+    },
+    {
+      "name": "Bruno",
+      "family": "Code and modular workbenches",
+      "observation": "During environment-variable filtering, Bruno keeps the row being edited visible if the edit temporarily stops matching.",
+      "transfer": "Keep an in-progress field edit attached to its stable record ID. The list owner decides when a refilter may remove the row.",
+      "url": "https://docs.usebruno.com/variables/environment-variables",
+      "scenarioId": "wf-filter-edit"
+    },
+    {
+      "name": "Unreal Engine 5",
+      "family": "3D, CAD and procedural engines",
+      "observation": "The Content Drawer minimizes on focus loss. Dock in Layout opens a persistent Content Browser instance.",
+      "transfer": "Use N06 buttons to request temporary or persistent access. N07 owns drawer lifetime, docking and keyboard focus across panes.",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface",
+      "scenarioId": "wf-pinned-inspection"
+    },
+    {
+      "name": "Blender",
+      "family": "3D, CAD and procedural engines",
+      "observation": "A numeric field supports adjustment with pointer movement and direct keyboard entry.",
+      "transfer": "When a feature adds a drag handle for a bounded parameter, place an exact-value Input alongside it. Resolve units, range and model value in the host.",
+      "url": "https://docs.blender.org/manual/en/latest/interface/controls/buttons/fields.html",
+      "scenarioId": "wf-sample-range"
+    },
+    {
+      "name": "Plasticity",
+      "family": "3D, CAD and procedural engines",
+      "observation": "Live dimensions update model geometry during direct editing.",
+      "transfer": "Let a host preview a dimension while a numeric field is being edited and define when the model change becomes final.",
+      "url": "https://www.plasticity.xyz/",
+      "scenarioId": "wf-sample-range"
+    },
+    {
+      "name": "Shapr3D",
+      "family": "3D, CAD and procedural engines",
+      "observation": "Selecting a face, sketch profile or body yields a different set of suggested tools.",
+      "transfer": "Recompute available actions from selection type. Preserve a stable action label and keyboard access as toolbar contents change.",
+      "url": "https://support.shapr3d.com/hc/en-us/articles/7873882619548-Adaptive-user-interface",
+      "scenarioId": "wf-canvas-scope"
+    },
+    {
+      "name": "Spline",
+      "family": "3D, CAD and procedural engines",
+      "observation": "Its property panel displays scene settings for an empty selection and object properties when an object is selected.",
+      "transfer": "Have the inspector bind field values to the active object. Define where focus moves if a selection change removes the focused field.",
+      "url": "https://docs.spline.design/basics/understanding-splines-ui",
+      "scenarioId": "wf-canvas-scope"
+    },
+    {
+      "name": "Rive",
+      "family": "3D, CAD and procedural engines",
+      "observation": "View model properties have explicit types, including Boolean, Enum and Trigger for one-shot events.",
+      "transfer": "Use a ToggleButton for a persistent two-state action, a Select for a fixed choice and a Button for a one-shot event. Let the host map each to its domain type.",
+      "url": "https://rive.app/docs/editor/data-binding/property-types",
+      "scenarioId": "wf-embedded-control"
+    },
+    {
+      "name": "SideFX Houdini",
+      "family": "3D, CAD and procedural engines",
+      "observation": "Unpinned parameter editors follow selection. Pinning lets an editor continue inspecting a specific node.",
+      "transfer": "Represent pinning with a named toggle. The inspector owner binds values to the pinned node ID even as the global selection changes.",
+      "url": "https://www.sidefx.com/docs/houdini/basics/panes.html",
+      "scenarioId": "wf-pinned-inspection"
+    },
+    {
+      "name": "Bitwig Studio",
+      "family": "Audio and live signal control",
+      "observation": "Routing mode visually distinguishes assigned modulation destinations from eligible ones. A parameter's editable base value and relative modulation amount can differ.",
+      "transfer": "In a live inspector, label the setpoint and measured value separately and expose a text or icon cue for a mapped parameter. The host supplies the mapping.",
+      "url": "https://www.bitwig.com/userguide/latest/the_unified_modulation_system/",
+      "scenarioId": "wf-sample-range"
+    },
+    {
+      "name": "Ableton Live 12",
+      "family": "Audio and live signal control",
+      "observation": "Device View exposes a track's device chain. Tab and Shift+Tab move through a selected device's controls.",
+      "transfer": "Make compact inspector fields reachable in their reading order. A field handles editing keys locally so the surrounding workbench can own navigation.",
+      "url": "https://www.ableton.com/en/live-manual/12/accessibility-and-keyboard-navigation/",
+      "scenarioId": "wf-parameter-panel"
+    },
+    {
+      "name": "TouchDesigner",
+      "family": "Audio and live signal control",
+      "observation": "Enabling Viewer Active on a node allows interaction with its contents, including operating embedded panels.",
+      "transfer": "Give an embedded control an explicit activation state. When it is active, consuming its input must leave the parent canvas selection intact.",
+      "url": "https://docs.derivative.ca/Getting_started",
+      "scenarioId": "wf-embedded-control"
+    },
+    {
+      "name": "DaVinci Resolve",
+      "family": "Video editing and motion",
+      "observation": "The Cut viewer has a short strip for common adjustments alongside a more detailed clip inspector.",
+      "transfer": "Bind quick controls and inspector fields to the same host-owned value and command. Keep names and units consistent across surfaces.",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/cut/",
+      "scenarioId": "wf-parameter-panel"
+    },
+    {
+      "name": "OpenReel Video",
+      "family": "Video editing and motion",
+      "observation": "The editor exposes independent track visibility and lock controls alongside track ordering and undo/redo.",
+      "transfer": "Expose visibility and edit lock through separately named toggles. An invisible track and a locked track must remain distinguishable to keyboard and assistive-technology users.",
+      "url": "https://github.com/Augani/openreel-video",
+      "scenarioId": "wf-track-state"
+    },
+    {
+      "name": "OpenCut",
+      "family": "Video editing and motion",
+      "observation": "The editor's changelog records grouped undo for a drop that creates both a track and a clip, and preserving selection when a drag or resize ends.",
+      "transfer": "Treat a continuous edit as one commit. The host groups its undo entry and keeps the edited target selected after pointer release.",
+      "url": "https://opencut.app/changelog",
+      "scenarioId": "wf-undo-track"
+    },
+    {
+      "name": "CapCut",
+      "family": "Video editing and motion",
+      "observation": "Keyframe actions appear for supported selected clips. A diamond beside a property adds its keyframe.",
+      "transfer": "Tie an adjacent icon action to the field and selected object. Name it for the operation, for example “Add opacity keyframe”. Recompute availability after selection changes.",
+      "url": "https://www.capcut.com/help/keyframes-in-capcut-pc",
+      "scenarioId": "wf-keyframes"
+    },
+    {
+      "name": "Descript",
+      "family": "Video editing and motion",
+      "observation": "The View menu offers compact, default and large track heights plus timeline and storyboard views.",
+      "transfer": "Keep density and view selection independent. Changing density preserves the current item, focus and edited value.",
+      "url": "https://help.descript.com/descript-tour/view-menu",
+      "scenarioId": "wf-view-settings"
+    },
+    {
+      "name": "Perfetto UI",
+      "family": "Telemetry, tracing, finance and EDA",
+      "observation": "Event selection opens its details. Track checkboxes change which tracks participate in an area selection.",
+      "transfer": "Represent track membership with an explicit checked state distinct from keyboard focus and the active event. The trace host owns the selection set.",
+      "url": "https://perfetto.dev/docs/visualization/perfetto-ui",
+      "scenarioId": "wf-track-state"
+    },
+    {
+      "name": "Foxglove",
+      "family": "Telemetry, tracing, finance and EDA",
+      "observation": "With Message path as the plot X axis, hover previews a point's time across panels and click seeks playback to it.",
+      "transfer": "Split transient preview from committed selection. Keyboard traversal can preview while explicit activation commits. The playback clock belongs to the host.",
+      "url": "https://docs.foxglove.dev/changelog/foxglove/v2.50.0",
+      "scenarioId": "wf-trace-seek"
+    },
+    {
+      "name": "Rerun",
+      "family": "Telemetry, tracing, finance and EDA",
+      "observation": "The timeline chooses the time coordinate for viewer panes, while the selection panel shows details and configuration for selected items.",
+      "transfer": "Use controlled values for time and selection. A time tick refreshes the readout without moving focus or resetting the operator's draft.",
+      "url": "https://rerun.io/docs/viewer/ui/overview",
+      "scenarioId": "fields-live-readback"
+    },
+    {
+      "name": "TradingView",
+      "family": "Telemetry, tracing, finance and EDA",
+      "observation": "A multi-chart layout can synchronize symbol, crosshair, interval, time or date range.",
+      "transfer": "Represent each synchronization dimension as an independently named toggle. The host applies a change to its selected group of views.",
+      "url": "https://www.tradingview.com/support/solutions/43000629992-how-to-sync-the-charts-of-my-layout/",
+      "scenarioId": "wf-sync-charts"
+    },
+    {
+      "name": "Flux.ai",
+      "family": "Telemetry, tracing, finance and EDA",
+      "observation": "The schematic inspector changes scope with the selected object and shows project information when the canvas selection is empty.",
+      "transfer": "Display the active scope beside editable fields. On a scope change, resolve pending edits for the previous target before binding the new one.",
+      "url": "https://docs.flux.ai/reference/reference-inspector-schematic",
+      "scenarioId": "fields-entity-drafts"
+    },
+    {
+      "name": "Grafana",
+      "family": "Telemetry, tracing, finance and EDA",
+      "observation": "A panel's resizable inspect drawer exposes underlying data, queries and diagnostics.",
+      "transfer": "Use a named Inspect action that passes the panel identity to the host. N07 owns the drawer footprint and pane layout.",
+      "url": "https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/panel-inspector/",
+      "scenarioId": "wf-pinned-inspection"
+    },
+    {
+      "name": "Palantir Foundry",
+      "family": "Telemetry, tracing, finance and EDA",
+      "observation": "Workshop Object Table supports single and multiple selection, selection events and inline cell editing.",
+      "transfer": "Keep the edit target independent of the selected set. A bulk-action control gets its applicable count and enabled state from the table host.",
+      "url": "https://www.palantir.com/docs/foundry/workshop/widgets-object-table",
+      "scenarioId": "wf-selection-actions"
+    },
+    {
+      "name": "Obsidian",
+      "family": "Knowledge, spatial and command tools",
+      "observation": "Canvas selection controls change an edge’s direction or label. Follow connection moves the viewport to the opposite card.",
+      "transfer": "Give an edge action an accessible verb and destination. Let the host resolve the selected edge and perform navigation.",
+      "url": "https://obsidian.md/help/plugins/canvas",
+      "scenarioId": "wf-edge-return"
+    },
+    {
+      "name": "Giraffe",
+      "family": "Knowledge, spatial and command tools",
+      "observation": "The Urban panel can group current metrics by usage, building or group. It recalculates values as geometry changes.",
+      "transfer": "Keep the grouping selector controlled by the host. Updating a readout must preserve the selector’s focus and selected option.",
+      "url": "https://help.giraffe.build/en/articles/12282251-urban",
+      "scenarioId": "wf-live-groups"
+    },
+    {
+      "name": "Autodesk Forma",
+      "family": "Knowledge, spatial and command tools",
+      "observation": "Selecting a previous wind analysis updates both panel and canvas. Inspecting a point reveals comfort and direction information.",
+      "transfer": "Bind the picker to a stable result ID shared by the host. Provide point details through a focusable inspection target as well as pointer inspection.",
+      "url": "https://app.learn-one.autodesk.com/learn/ondemand/curated/forma-quick-start-guide/5SmnIXPsjcQylpi88dOoqJ",
+      "scenarioId": "wf-canvas-scope"
+    },
+    {
+      "name": "n8n",
+      "family": "Knowledge, spatial and command tools",
+      "observation": "During workflow development the output view labels pinned data and offers an unpin action so subsequent executions can fetch fresh data.",
+      "transfer": "Accompany a pinned control with persistent status text and an explicit unpin action. The host owns the stored snapshot.",
+      "url": "https://docs.n8n.io/data/data-pinning/",
+      "scenarioId": "wf-pinned-inspection"
+    },
+    {
+      "name": "Langflow",
+      "family": "Knowledge, spatial and command tools",
+      "observation": "The node shows common parameters. Selecting it opens an inspector that also shows its advanced parameters.",
+      "transfer": "Use one field ID and value for inline and inspector presentations. Give simultaneous instances unique DOM label IDs.",
+      "url": "https://docs.langflow.org/concepts-components",
+      "scenarioId": "wf-parameter-panel"
+    },
+    {
+      "name": "ComfyUI",
+      "family": "Knowledge, spatial and command tools",
+      "observation": "The subgraph parameter panel can reorder widgets and change their visibility without entering the subgraph.",
+      "transfer": "Bind values to stable parameter keys so moving or hiding a field preserves the host value. The parent determines display order.",
+      "url": "https://docs.comfy.org/interface/features/subgraph",
+      "scenarioId": "wf-parameter-panel"
+    },
+    {
+      "name": "Figma",
+      "family": "Knowledge, spatial and command tools",
+      "observation": "A variable collection can use its default mode or a mode explicitly selected on an object or page.",
+      "transfer": "Resolve semantic tokens within the host scope. Exercise a nested preview in another palette, then remove the override and verify inheritance.",
+      "url": "https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables",
+      "scenarioId": "wf-view-settings"
+    },
+    {
+      "name": "Penpot",
+      "family": "Knowledge, spatial and command tools",
+      "observation": "Theme groups combine active sets across dimensions such as density and color. Later active sets take precedence for matching names.",
+      "transfer": "Keep geometry and color as independent theme dimensions. Test the same control at each supported density in each supported theme.",
+      "url": "https://help.penpot.app/user-guide/design-systems/design-tokens/",
+      "scenarioId": "wf-view-settings"
+    },
+    {
+      "name": "Framer",
+      "family": "Knowledge, spatial and command tools",
+      "observation": "Smaller breakpoints inherit the primary layout and can override individual properties such as direction, spacing and visibility.",
+      "transfer": "Let the parent adjust layout to pane width. Preserve the control’s value, label, semantic role and keyboard behavior when it moves.",
+      "url": "https://www.framer.com/academy/lessons/framer-fundamentals-breakpoints",
+      "scenarioId": "host-responsive-toolbar"
+    },
+    {
+      "name": "Linear",
+      "family": "Knowledge, spatial and command tools",
+      "observation": "Selected issues share actions across the command menu, contextual menu and bulk-action toolbar. Highlight and selection are distinct.",
+      "transfer": "Invoke the same host action for toolbar and command entries. Read selection when invoked and keep keyboard focus distinct from committed selection.",
+      "url": "https://linear.app/docs/creating-issues",
+      "scenarioId": "wf-selection-actions"
+    },
+    {
+      "name": "Raycast",
+      "family": "Knowledge, spatial and command tools",
+      "observation": "Action panels list contextual commands in sections. List items and forms use different default shortcuts for their primary action.",
+      "transfer": "Let the host assign and format the contextual shortcut. Display it consistently on the button and in the palette while preserving native form submission.",
+      "url": "https://developers.raycast.com/api-reference/user-interface/action-panel",
+      "scenarioId": "wf-mode-bindings"
+    }
+  ],
+  "controls": [
+    "Button",
+    "IconButton",
+    "CloseButton",
+    "ToggleButton",
+    "ButtonGroup",
+    "Input",
+    "Select",
+    "Badge",
+    "Kbd",
+    "Skeleton",
+    "CopyButton",
+    "SegmentedButton",
+    "DropdownButton",
+    "SplitButton",
+    "Combobox",
+    "Tooltip",
+    "HoverCard",
+    "Popover"
+  ],
+  "journeys": [
+    {
+      "id": "toolbar",
+      "title": "Fit signal commands into a narrow pane",
+      "outcome": "An operator can still identify and invoke the same action after a toolbar collapses to icons.",
+      "owners": [
+        "N01",
+        "N02",
+        "N03",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "steps": [
+        {
+          "target": "case=host-responsive-toolbar",
+          "link": "Constrain the toolbar",
+          "check": "Invoke Inspect before and after narrowing the pane. Both commands inspect capture 0."
+        },
+        {
+          "target": "case=host-touch-target",
+          "link": "Measure the icon target",
+          "check": "Switch Compact, Comfortable and Touch. Check the measured target and activate the padding outside the glyph."
+        },
+        {
+          "target": "case=tooltip-focus",
+          "link": "Identify a command without a pointer",
+          "check": "Focus the command, read its description, then dismiss the hint with Escape."
+        },
+        {
+          "target": "package=N02",
+          "link": "Check icon distribution evidence",
+          "check": "Use the recorded N05 mapping. The separate N02 parity check compares typed names, glyphs and notices across distributions."
+        }
+      ]
+    },
+    {
+      "id": "property-edit",
+      "title": "Keep an inspector edit while data updates",
+      "outcome": "A new readback, selection change or pane resize must preserve the right field draft.",
+      "owners": [
+        "N05",
+        "N06",
+        "N07",
+        "N09"
+      ],
+      "steps": [
+        {
+          "target": "case=fields-live-readback",
+          "link": "Edit during readback",
+          "check": "Type a draft and advance the live value. The operator's text survives until an explicit commit."
+        },
+        {
+          "target": "case=fields-entity-drafts",
+          "link": "Switch channels with unfinished edits",
+          "check": "Return to the original channel. Its alias remains attached to its identity."
+        },
+        {
+          "target": "case=host-split-inspector",
+          "link": "Resize the inspector",
+          "check": "Move the divider by keyboard with a lane draft in progress. Restore the previous lane and confirm its value."
+        },
+        {
+          "target": "package=N09",
+          "link": "Review the Forms acceptance case",
+          "check": "For the N09 integration, verify invalid-input recovery and focus in the planned 280 px property inspector."
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "title": "Inspect a trace across linked views",
+      "outcome": "Preview, committed playback, and synchronization each have a distinct owner and observable effect.",
+      "owners": [
+        "N06",
+        "N07",
+        "N11",
+        "N12"
+      ],
+      "steps": [
+        {
+          "target": "case=wf-trace-seek",
+          "link": "Preview before seeking",
+          "check": "Focus 20 ms, cancel with Escape, then explicitly activate 20 ms. Only activation advances playback."
+        },
+        {
+          "target": "case=wf-sync-charts",
+          "link": "Link a cursor independently of span",
+          "check": "Change the cursor and the span. Only the selected dimensions propagate to the other plot."
+        },
+        {
+          "target": "case=wf-pinned-inspection",
+          "link": "Pin details while selection moves",
+          "check": "Pin Clock and select Data. The persistent inspector continues to show Clock until unpinned."
+        },
+        {
+          "target": "package=N11",
+          "link": "Review chart-engine acceptance",
+          "check": "Assess renderer performance and large data in the chart engine’s M6 evidence. These small synthetic fixtures exercise interaction semantics."
+        }
+      ]
+    },
+    {
+      "id": "records",
+      "title": "Edit a filtered table and act on checked rows",
+      "outcome": "An action applies to the checked set, while a draft stays with its own row.",
+      "owners": [
+        "N05",
+        "N06",
+        "N09",
+        "N10"
+      ],
+      "steps": [
+        {
+          "target": "case=wf-filter-edit",
+          "link": "Rename a row outside its filter",
+          "check": "Rename Clock to Gate. Save, clear the filter, and confirm the edited row returns."
+        },
+        {
+          "target": "case=wf-selection-actions",
+          "link": "Compare bulk commands",
+          "check": "Select two signals. The toolbar and contextual menu use the same set. Clearing selection disables both."
+        },
+        {
+          "target": "package=N10",
+          "link": "Find the Table Atlas and N10 contract",
+          "check": "Use the released Table Atlas as the comparison fixture. Track the independent N10 engine and its M6 benchmark separately."
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "title": "Trace a cross-group transition and return",
+      "outcome": "A reviewer can identify a destination, the triggering event, and the path back to the origin.",
+      "owners": [
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N12"
+      ],
+      "steps": [
+        {
+          "target": "case=wf-edge-return",
+          "link": "Follow and retrace a transition",
+          "check": "Follow Capture to Recover, continue to Verify, then return twice. Each step names its event and retains the visited origin."
+        },
+        {
+          "target": "case=wf-canvas-scope",
+          "link": "Change the inspector scope",
+          "check": "Select the face, the probe, then the empty canvas. Available actions track the current selection."
+        },
+        {
+          "target": "package=N08",
+          "link": "Review the tree-engine acceptance case",
+          "check": "For the N08 integration, exercise keyboard focus recovery in the 50,000-node tree. The small transition specimen does not measure virtualization."
+        }
+      ]
+    },
+    {
+      "id": "windows",
+      "title": "Open overlays in a secondary workbench window",
+      "outcome": "Closing one window's overlay must return focus within that document and preserve the other document's state.",
+      "owners": [
+        "N03",
+        "N05",
+        "N06",
+        "N13",
+        "N15",
+        "N16"
+      ],
+      "steps": [
+        {
+          "target": "case=popover-documents",
+          "link": "Exercise two browser documents",
+          "check": "Open both stacks, dismiss one, and inspect where focus returns. Record the independent state of the other document."
+        },
+        {
+          "target": "case=host-token-portal",
+          "link": "Test a scoped theme override",
+          "check": "Open the popup after overriding the left pane's focus color. Its token follows the left pane while the sibling keeps its inherited value."
+        },
+        {
+          "target": "package=N15",
+          "link": "Review the native bridge handoff",
+          "check": "Repeat keyboard ownership, dismissal, disposal and focus checks in real primary and secondary Code-OSS windows."
+        },
+        {
+          "target": "package=N16",
+          "link": "Find the integrated fork target",
+          "check": "Record the exact native build before attaching host evidence. The iframe scenario supplies browser evidence only."
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "Qualify a new shared control for release",
+      "outcome": "A package consumer can trace a control to its owner, install known versions and distinguish browser checks from release approval.",
+      "owners": [
+        "N00",
+        "N01",
+        "N03",
+        "N04",
+        "N06",
+        "N13",
+        "N14"
+      ],
+      "steps": [
+        {
+          "target": "package=N00",
+          "link": "Check the graph and declared ownership",
+          "check": "Confirm the package ID and runtime, peer and development edges before selecting an install recipe."
+        },
+        {
+          "target": "package=N04",
+          "link": "Check the shared lint rules",
+          "check": "Run the shipped lint gate on both the primitive library and the Atlas consumer source."
+        },
+        {
+          "target": "case=copy-retry",
+          "link": "Verify failure and recovery",
+          "check": "Refuse a clipboard write, retry successfully and check distinct feedback for each outcome."
+        },
+        {
+          "target": "package=N13",
+          "link": "Locate independent QA evidence",
+          "check": "Record package and browser versions with the result. Keep accessibility samples, native runs and human approvals separately identifiable."
+        },
+        {
+          "target": "package=N14",
+          "link": "Review the gallery handoff",
+          "check": "Use a stable case link and an expected result for gallery review. A runnable fixture does not promote a development candidate."
+        }
+      ]
+    }
+  ],
+  "decisions": {
+    "root": "start",
+    "questions": [
+      {
+        "id": "start",
+        "title": "What are you building?",
+        "options": [
+          {
+            "label": "A command, value or piece of feedback",
+            "to": "control"
+          },
+          {
+            "label": "A panel, view or data workflow",
+            "to": "workbench"
+          },
+          {
+            "label": "A shared rule, token or interaction mechanic",
+            "to": "foundation"
+          },
+          {
+            "label": "A package check, catalog or native integration",
+            "to": "delivery"
+          }
+        ]
+      },
+      {
+        "id": "control",
+        "title": "What is the user trying to do?",
+        "options": [
+          {
+            "label": "Invoke or group actions",
+            "to": "command"
+          },
+          {
+            "label": "Enter or choose a value",
+            "to": "value"
+          },
+          {
+            "label": "Inspect contextual information",
+            "to": "overlay"
+          },
+          {
+            "label": "Read status, loading or a shortcut",
+            "to": "feedback"
+          }
+        ]
+      },
+      {
+        "id": "command",
+        "title": "How should the action be invoked?",
+        "options": [
+          {
+            "label": "Run one immediate action",
+            "to": "single-command"
+          },
+          {
+            "label": "Copy a value and report the result",
+            "to": "copy-action"
+          },
+          {
+            "label": "Expose several actions",
+            "to": "multiple-actions"
+          },
+          {
+            "label": "Keep an on/off state",
+            "to": "toggle-state"
+          }
+        ]
+      },
+      {
+        "id": "single-command",
+        "title": "What identifies the immediate action?",
+        "options": [
+          {
+            "label": "A visible verb or label",
+            "to": "text-action"
+          },
+          {
+            "label": "A familiar glyph in a compact toolstrip",
+            "to": "icon-action"
+          },
+          {
+            "label": "A close affordance on a named surface",
+            "to": "close-action"
+          }
+        ]
+      },
+      {
+        "id": "multiple-actions",
+        "title": "How do the alternatives relate?",
+        "options": [
+          {
+            "label": "Several independently reachable actions stay visible",
+            "to": "group-actions"
+          },
+          {
+            "label": "Choose a command each time",
+            "to": "menu-action"
+          },
+          {
+            "label": "Run a default or choose an alternate",
+            "to": "split-action"
+          }
+        ]
+      },
+      {
+        "id": "value",
+        "title": "How is the value entered?",
+        "options": [
+          {
+            "label": "Edit a text or numeric draft",
+            "to": "draft-value"
+          },
+          {
+            "label": "Choose from a fixed list",
+            "to": "fixed-value"
+          },
+          {
+            "label": "Search options by typing",
+            "to": "search-value"
+          },
+          {
+            "label": "Switch between a few visible choices",
+            "to": "segmented-value"
+          }
+        ]
+      },
+      {
+        "id": "overlay",
+        "title": "How will the user inspect the content?",
+        "options": [
+          {
+            "label": "Read a brief noninteractive hint",
+            "to": "hint"
+          },
+          {
+            "label": "Preview richer content on hover or focus",
+            "to": "preview"
+          },
+          {
+            "label": "Open an anchored editor or action panel",
+            "to": "popover"
+          }
+        ]
+      },
+      {
+        "id": "feedback",
+        "title": "What should the user see?",
+        "options": [
+          {
+            "label": "Persistent status or readback quality",
+            "to": "badge"
+          },
+          {
+            "label": "A waiting state while content loads",
+            "to": "skeleton"
+          },
+          {
+            "label": "The keys for an available action",
+            "to": "key-label"
+          }
+        ]
+      },
+      {
+        "id": "workbench",
+        "title": "What must the owning view manage?",
+        "options": [
+          {
+            "label": "Pane allocation and toolbar space",
+            "to": "layout"
+          },
+          {
+            "label": "Hierarchical or structured records",
+            "to": "records"
+          },
+          {
+            "label": "A plot or cross-view workflow",
+            "to": "analysis"
+          }
+        ]
+      },
+      {
+        "id": "layout",
+        "title": "Which part of the workbench changes?",
+        "options": [
+          {
+            "label": "A split or docked panel changes size",
+            "to": "split-layout"
+          },
+          {
+            "label": "A toolbar changes presentation with width",
+            "to": "toolbar-layout"
+          }
+        ]
+      },
+      {
+        "id": "records",
+        "title": "What structure is the user manipulating?",
+        "options": [
+          {
+            "label": "Parent and child rows in a hierarchy",
+            "to": "tree-data"
+          },
+          {
+            "label": "A property inspector with validation",
+            "to": "form-data"
+          },
+          {
+            "label": "A grid with sorting, filtering or bulk actions",
+            "to": "table-data"
+          }
+        ]
+      },
+      {
+        "id": "analysis",
+        "title": "What does the workflow own?",
+        "options": [
+          {
+            "label": "A chart viewport, cursor or time range",
+            "to": "chart-data"
+          },
+          {
+            "label": "A reusable interaction across multiple views",
+            "to": "pattern-data"
+          }
+        ]
+      },
+      {
+        "id": "foundation",
+        "title": "Which shared contract needs to change?",
+        "options": [
+          {
+            "label": "Where workbench regions and controls belong",
+            "to": "standard-rules"
+          },
+          {
+            "label": "A semantic color, size or density value",
+            "to": "theme-role"
+          },
+          {
+            "label": "An icon name, glyph or distribution",
+            "to": "icon-source"
+          },
+          {
+            "label": "Focus, pointer intent, portals or command mechanics",
+            "to": "core-mechanic"
+          }
+        ]
+      },
+      {
+        "id": "delivery",
+        "title": "What do you need to deliver?",
+        "options": [
+          {
+            "label": "Check architecture or enforce source rules",
+            "to": "verification"
+          },
+          {
+            "label": "Publish or validate a reusable example",
+            "to": "review-example"
+          },
+          {
+            "label": "Integrate or build the native Code-OSS host",
+            "to": "native-host"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "title": "Which check should catch the problem?",
+        "options": [
+          {
+            "label": "A dependency edge, cycle or package identity",
+            "to": "graph-check"
+          },
+          {
+            "label": "An unscoped selector, raw dimension or button",
+            "to": "lint-check"
+          }
+        ]
+      },
+      {
+        "id": "review-example",
+        "title": "What evidence or output is needed?",
+        "options": [
+          {
+            "label": "Reproducible behavioral and visual QA evidence",
+            "to": "qa-check"
+          },
+          {
+            "label": "A navigable package and scenario gallery",
+            "to": "gallery"
+          }
+        ]
+      },
+      {
+        "id": "native-host",
+        "title": "Where does the work run?",
+        "options": [
+          {
+            "label": "Inside a mounted host contribution or auxiliary window",
+            "to": "host-bridge"
+          },
+          {
+            "label": "In the integrated Code-OSS fork and its build",
+            "to": "fork"
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "text-action",
+        "title": "Button",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "Button"
+        ],
+        "scenarioId": "button-acknowledgement",
+        "exampleKind": "direct",
+        "reason": "Use one named action. The host receives one command per activation and owns any pending state."
+      },
+      {
+        "id": "icon-action",
+        "title": "IconButton",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "IconButton"
+        ],
+        "scenarioId": "icon-inspect",
+        "exampleKind": "direct",
+        "reason": "Supply an accessible action name and a registered glyph. Keep the target large enough as density changes."
+      },
+      {
+        "id": "close-action",
+        "title": "CloseButton",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "CloseButton"
+        ],
+        "scenarioId": "close-pending-write",
+        "exampleKind": "direct",
+        "reason": "Name the surface being dismissed. The owning panel decides whether pending edits allow dismissal."
+      },
+      {
+        "id": "copy-action",
+        "title": "CopyButton",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "CopyButton"
+        ],
+        "scenarioId": "copy-retry",
+        "exampleKind": "direct",
+        "reason": "Use the clipboard result to show copied or failed status and allow retry after a refusal."
+      },
+      {
+        "id": "toggle-state",
+        "title": "ToggleButton",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "ToggleButton"
+        ],
+        "scenarioId": "toggle-pin-subject",
+        "exampleKind": "direct",
+        "reason": "Use pressed state for an independent Boolean. Preserve it when the active selection changes if the host owns that setting."
+      },
+      {
+        "id": "group-actions",
+        "title": "ButtonGroup",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "ButtonGroup",
+          "Button"
+        ],
+        "scenarioId": "group-tab-order",
+        "exampleKind": "direct",
+        "reason": "Keep actions in reading order and give the group an accessible name. Each button still has its own activation and focus target."
+      },
+      {
+        "id": "menu-action",
+        "title": "DropdownButton",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "DropdownButton"
+        ],
+        "scenarioId": "menu-runtime-availability",
+        "exampleKind": "direct",
+        "reason": "Open a command list when each activation requires choosing an operation. Resolve disabled items from current context."
+      },
+      {
+        "id": "split-action",
+        "title": "SplitButton",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "SplitButton"
+        ],
+        "scenarioId": "split-default-alternate",
+        "exampleKind": "direct",
+        "reason": "Keep the frequent action on the primary zone and put alternatives in the separately named menu zone."
+      },
+      {
+        "id": "draft-value",
+        "title": "Input",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "Input"
+        ],
+        "scenarioId": "fields-live-readback",
+        "exampleKind": "direct",
+        "reason": "Keep editing text, the applied value and incoming readback separate. A live update must preserve an unfinished draft."
+      },
+      {
+        "id": "fixed-value",
+        "title": "Select",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "Select"
+        ],
+        "scenarioId": "fields-dependent-port",
+        "exampleKind": "direct",
+        "reason": "Use a labeled native select for a bounded set. Reconcile the selected ID explicitly if the available set changes."
+      },
+      {
+        "id": "search-value",
+        "title": "Combobox",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "Combobox"
+        ],
+        "scenarioId": "combo-search",
+        "exampleKind": "direct",
+        "reason": "Offer a searchable collection. Moving the active row previews an option, while explicit acceptance commits its ID."
+      },
+      {
+        "id": "segmented-value",
+        "title": "SegmentedButton",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "SegmentedButton"
+        ],
+        "scenarioId": "segment-manual-selection",
+        "exampleKind": "direct",
+        "reason": "Use one mutually exclusive value when a small set fits inline. Keyboard focus can move before the new value is accepted."
+      },
+      {
+        "id": "hint",
+        "title": "Tooltip",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "Tooltip"
+        ],
+        "scenarioId": "tooltip-focus",
+        "exampleKind": "direct",
+        "reason": "Attach a short text description to a named focusable trigger. Give keyboard users the same hint as pointer users."
+      },
+      {
+        "id": "preview",
+        "title": "HoverCard",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "HoverCard"
+        ],
+        "scenarioId": "hovercard-bridge",
+        "exampleKind": "direct",
+        "reason": "Use a preview that people can enter from its trigger. Preserve it across pointer travel and support keyboard inspection."
+      },
+      {
+        "id": "popover",
+        "title": "Popover",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "Popover"
+        ],
+        "scenarioId": "popover-draft",
+        "exampleKind": "direct",
+        "reason": "Use an explicitly opened layer for editable content or contextual actions. Dismiss the top layer first and restore focus within its document."
+      },
+      {
+        "id": "badge",
+        "title": "Badge",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "Badge"
+        ],
+        "scenarioId": "feedback-reading-quality",
+        "exampleKind": "direct",
+        "reason": "Keep the status visible beside its subject. Give an adjacent action its own accessible name when intervention is possible."
+      },
+      {
+        "id": "skeleton",
+        "title": "Skeleton",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "Skeleton"
+        ],
+        "scenarioId": "feedback-loading-retry",
+        "exampleKind": "direct",
+        "reason": "Reserve the loading surface while the host tracks the request. On failure, expose a readable status and an explicit retry."
+      },
+      {
+        "id": "key-label",
+        "title": "Kbd",
+        "packages": [
+          "N06"
+        ],
+        "controls": [
+          "Kbd"
+        ],
+        "scenarioId": "feedback-local-shortcut",
+        "exampleKind": "direct",
+        "reason": "Display a shortcut near its action. The workbench or focused group owns the actual key binding and dispatch."
+      },
+      {
+        "id": "split-layout",
+        "title": "Allocate and resize panes",
+        "packages": [
+          "N07",
+          "N06"
+        ],
+        "controls": [],
+        "scenarioId": "host-split-inspector",
+        "exampleKind": "direct",
+        "reason": "N07 owns minimum widths, divider focus and pane allocation. N06 supplies the controls inside each pane."
+      },
+      {
+        "id": "toolbar-layout",
+        "title": "Adapt a toolbar to its width",
+        "packages": [
+          "N07",
+          "N06"
+        ],
+        "controls": [],
+        "scenarioId": "host-responsive-toolbar",
+        "exampleKind": "direct",
+        "reason": "N07 chooses the presentation for the available width. N06 controls preserve command names and identity when labels collapse."
+      },
+      {
+        "id": "tree-data",
+        "title": "Navigate a hierarchy",
+        "packages": [
+          "N08",
+          "N07",
+          "N06"
+        ],
+        "controls": [],
+        "scenarioId": null,
+        "exampleKind": "acceptance",
+        "reason": "N08 owns expansion, virtualization, selection and focus recovery. N07 provides the pane and N06 supplies row actions."
+      },
+      {
+        "id": "form-data",
+        "title": "Edit and validate related fields",
+        "packages": [
+          "N09",
+          "N07",
+          "N06"
+        ],
+        "controls": [],
+        "scenarioId": "fields-entity-drafts",
+        "exampleKind": "related",
+        "reason": "N09 owns schema, validation and field layout. N06 owns individual field behavior. Exercise draft retention before integrating the complete inspector."
+      },
+      {
+        "id": "table-data",
+        "title": "Operate on records in a grid",
+        "packages": [
+          "N10",
+          "N07",
+          "N06"
+        ],
+        "controls": [],
+        "scenarioId": "wf-selection-actions",
+        "exampleKind": "related",
+        "reason": "N10 owns row identity, focus, sorting, and selection. Use the bulk-command example to review how selected IDs reach a shared action."
+      },
+      {
+        "id": "chart-data",
+        "title": "Synchronize chart state",
+        "packages": [
+          "N11",
+          "N07",
+          "N06"
+        ],
+        "controls": [],
+        "scenarioId": "wf-sync-charts",
+        "exampleKind": "related",
+        "reason": "N11 owns the chart scale, viewport and interaction. Keep cursor and visible range independently linkable in the host."
+      },
+      {
+        "id": "pattern-data",
+        "title": "Coordinate an interaction across views",
+        "packages": [
+          "N12",
+          "N05",
+          "N06"
+        ],
+        "controls": [],
+        "scenarioId": "wf-trace-seek",
+        "exampleKind": "related",
+        "reason": "N12 composes reusable interaction patterns. For linked inspection, define which view previews a time and which event commits the shared playback position."
+      },
+      {
+        "id": "standard-rules",
+        "title": "Specify workbench behavior and placement",
+        "packages": [
+          "N01"
+        ],
+        "controls": [],
+        "scenarioId": "host-responsive-toolbar",
+        "exampleKind": "related",
+        "reason": "Use the standards for region ownership, target geometry and placement decisions. Apply the contract when the toolbar width changes."
+      },
+      {
+        "id": "theme-role",
+        "title": "Resolve a host-owned theme or density role",
+        "packages": [
+          "N03"
+        ],
+        "controls": [],
+        "scenarioId": "host-token-portal",
+        "exampleKind": "direct",
+        "reason": "Choose a public semantic token. Check both its value in an overridden host and its inheritance into a floating surface."
+      },
+      {
+        "id": "icon-source",
+        "title": "Choose a registered icon",
+        "packages": [
+          "N02",
+          "N05"
+        ],
+        "controls": [],
+        "scenarioId": "icon-inspect",
+        "exampleKind": "related",
+        "reason": "Use N02 for canonical artwork and distributions, then render the typed glyph through the released N05 adapter. Check the accessible action name separately."
+      },
+      {
+        "id": "core-mechanic",
+        "title": "Reuse a workbench interaction mechanic",
+        "packages": [
+          "N05"
+        ],
+        "controls": [],
+        "scenarioId": "popover-documents",
+        "exampleKind": "related",
+        "reason": "Use the focus and portal mechanics when building a reusable component. Verify that two documents can maintain independent layer stacks."
+      },
+      {
+        "id": "graph-check",
+        "title": "Check the package graph",
+        "packages": [
+          "N00"
+        ],
+        "controls": [],
+        "scenarioId": null,
+        "exampleKind": "acceptance",
+        "reason": "Validate the canonical node IDs, edge types and gate assignments before changing package links. Use the package graph check to identify cycles."
+      },
+      {
+        "id": "lint-check",
+        "title": "Enforce GUI3 source conventions",
+        "packages": [
+          "N04"
+        ],
+        "controls": [],
+        "scenarioId": null,
+        "exampleKind": "acceptance",
+        "reason": "Run the released lint rules over authored code and styles. Check consumer controls, selectors and dimensions as well as the primitive package."
+      },
+      {
+        "id": "qa-check",
+        "title": "Capture reproducible QA evidence",
+        "packages": [
+          "N13"
+        ],
+        "controls": [],
+        "scenarioId": "host-touch-target",
+        "exampleKind": "related",
+        "reason": "Start with an independently installed consumer and record engine, host, theme, density and scenario. Keep native and browser results distinct."
+      },
+      {
+        "id": "gallery",
+        "title": "Catalog package specimens and scenarios",
+        "packages": [
+          "N14"
+        ],
+        "controls": [],
+        "scenarioId": "popover-reflow",
+        "exampleKind": "related",
+        "reason": "Group specimens by ownership and version and connect them to reviewable states. This standalone Atlas supplies fixtures for a future integrated gallery."
+      },
+      {
+        "id": "host-bridge",
+        "title": "Mount a contribution in the native workbench",
+        "packages": [
+          "N15",
+          "N05"
+        ],
+        "controls": [],
+        "scenarioId": "popover-documents",
+        "exampleKind": "related",
+        "reason": "Use the bridge to resolve the owner window, host services, tokens and disposal. The browser iframe exercises only document isolation."
+      },
+      {
+        "id": "fork",
+        "title": "Build and exercise the integrated fork",
+        "packages": [
+          "N16",
+          "N15"
+        ],
+        "controls": [],
+        "scenarioId": null,
+        "exampleKind": "acceptance",
+        "reason": "Use the fork for end-to-end startup, native window lifecycle and integrated delivery. Verify the packaged build on its target host."
+      }
+    ]
+  },
+  "packageMatrix": {
+    "schemaVersion": 1,
+    "asOf": "2026-11-28",
+    "sources": {
+      "releaseIndex": "https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit?usp=drivesdk",
+      "plan": "https://drive.google.com/file/d/1-WesMsbiz5gysP1YjCRiOaXJOdJPvwg7/view?usp=drivesdk",
+      "devFolder": "https://drive.google.com/drive/folders/1V2QR-DZICpkcZUn6XgkXxY4Qk_OlccWq",
+      "masterPlan": "https://docs.google.com/document/d/1VWcmmd-CEQRXLwbeWdtt2qLfy_UHgTQbOfjpDrWNN0w/edit?usp=drivesdk",
+      "workbenchContract": "https://drive.google.com/file/d/1KCUxokMjh1IIjHo2IMh0T6tcq5jnP1gc/view?usp=drivesdk"
+    },
+    "interpretation": "Each node advances on its own version. Dependencies are architectural links from the node manifest. The npm field records declared dependencies and peer ranges from an available package. A reference provides a separate fixture or preview. A null version means that an installable canonical node version was not established in the release index or Dev kit.",
+    "nodes": [
+      {
+        "id": "N00",
+        "name": "@gui3/graph",
+        "title": "Package graph",
+        "status": "planned",
+        "version": null,
+        "summary": "Validate package ownership and build order across the 17 nodes.",
+        "dependencies": {
+          "runtime": [],
+          "peer": [],
+          "dev": []
+        },
+        "gates": [
+          "M0"
+        ],
+        "deliveryIndependent": true,
+        "sourceUrl": "https://docs.google.com/document/d/1VWcmmd-CEQRXLwbeWdtt2qLfy_UHgTQbOfjpDrWNN0w/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/12TVrxH9_PfDzqFUQYPEKe8qanJm-kt2l/view?usp=drivesdk",
+        "artifactUrl": null,
+        "npm": null,
+        "acceptance": {
+          "task": "Resolve the 17 manifests, then exercise the validator with an unknown dependency and a cycle.",
+          "expected": "Valid relationships resolve across every node. An unknown ID and a cycle each produce an actionable failure.",
+          "evidence": "The matrix was checked against all 17 Drive manifests. A released N00 validator build and its negative fixtures remain unverified.",
+          "scenarioId": null
+        }
+      },
+      {
+        "id": "N01",
+        "name": "@gui3/standards",
+        "title": "Workbench standards",
+        "status": "released",
+        "version": "0.4.1",
+        "summary": "Choose where a control belongs and which geometry and focus rules its host owns.",
+        "dependencies": {
+          "runtime": [],
+          "peer": [],
+          "dev": []
+        },
+        "gates": [
+          "M0"
+        ],
+        "deliveryIndependent": true,
+        "sourceUrl": "https://docs.google.com/document/d/1UEafUTq-jz0zLRmpVitMIPSH-Gcc5GqQMvdEgwY_JeM/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/1-e3mVawMz5_PAfEuXFFu1ahoz41HX4SZ/view?usp=drivesdk",
+        "artifactUrl": "https://drive.google.com/file/d/1f2TVV4jDlMYQJ-zJBsBxxFZm7mHfLKJ3/view?usp=drivesdk",
+        "npm": {
+          "name": "@gui3/standards",
+          "version": "0.4.1",
+          "dependencies": {},
+          "peerDependencies": {},
+          "optionalPeers": []
+        },
+        "acceptance": {
+          "task": "Compare a compact action with the same action in comfortable and touch density.",
+          "expected": "The action remains reachable at 24, 32 and 44 CSS px minimum targets. The glyph retains its optical size.",
+          "evidence": "The Atlas demonstrates the target rule with a packed N06 control. The released N01 document defines workbench geometry.",
+          "scenarioId": "host-touch-target"
+        },
+        "referenceTitle": "Workbench Reviewer"
+      },
+      {
+        "id": "N02",
+        "name": "@gui3/icons-meta",
+        "title": "Icon distributions",
+        "status": "reference",
+        "version": null,
+        "summary": "Choose stable icon names, visual assets and attribution for host integration.",
+        "dependencies": {
+          "runtime": [
+            "N01"
+          ],
+          "peer": [],
+          "dev": []
+        },
+        "gates": [
+          "MI-0",
+          "MI-1",
+          "MI-2"
+        ],
+        "deliveryIndependent": true,
+        "sourceUrl": "https://docs.google.com/document/d/1VWcmmd-CEQRXLwbeWdtt2qLfy_UHgTQbOfjpDrWNN0w/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/1QO7qeJ-Qf0IwpntKO9Cm3PDrHtftXp-p/view?usp=drivesdk",
+        "artifactUrl": null,
+        "npm": null,
+        "acceptance": {
+          "task": "Resolve a typed glyph name in the host, then compare its stable ID, glyph and notice across the four specified distributions.",
+          "expected": "Font, SVG, font-family and metadata consumers resolve matching identities and preserve origin notices.",
+          "evidence": "The Atlas exercises the N05 icon adapter. Icon Atlas 6.5.2 supplies reference artwork and integration files. Four-distribution MI-2 parity is pending.",
+          "scenarioId": "icon-inspect"
+        },
+        "referenceTitle": "Icon Atlas",
+        "distributions": [
+          "@gui3/icons-font",
+          "@gui3/icons-svg",
+          "@gui3/fonts",
+          "@gui3/icons-meta"
+        ]
+      },
+      {
+        "id": "N03",
+        "name": "@gui3/tokens",
+        "title": "Theme and density tokens",
+        "status": "released",
+        "version": "0.4.0",
+        "summary": "Apply semantic color and geometry roles across host-scoped surfaces.",
+        "dependencies": {
+          "runtime": [
+            "N01",
+            "N02"
+          ],
+          "peer": [],
+          "dev": []
+        },
+        "gates": [
+          "M2"
+        ],
+        "deliveryIndependent": true,
+        "sourceUrl": "https://docs.google.com/document/d/1dpFdbsIZ-p-CmT51RNIjpWRs88HqjvKamzUwU4oojks/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/1kTshkEW-NYaKxVMYMXRsNfHlmEScdPDT/view?usp=drivesdk",
+        "artifactUrl": "https://drive.google.com/file/d/1gKg0XQOK5X6SMjX5p8oDyusraSgGc0of/view?usp=drivesdk",
+        "npm": {
+          "name": "@gui3/tokens",
+          "version": "0.4.0",
+          "dependencies": {},
+          "peerDependencies": {},
+          "optionalPeers": []
+        },
+        "acceptance": {
+          "task": "Override a focus role in one pane, open its popover and restore the inherited value.",
+          "expected": "Only that pane and its popover track the override. The sibling retains its original focus role.",
+          "evidence": "Runnable with the released N03 token stylesheet. Native host theme propagation requires separate verification.",
+          "scenarioId": "host-token-portal"
+        }
+      },
+      {
+        "id": "N04",
+        "name": "@gui3/lint",
+        "title": "Lint rules",
+        "status": "released",
+        "version": "0.1.0",
+        "summary": "Enforce primitive use, scoped selectors and shared design-token bindings.",
+        "dependencies": {
+          "runtime": [
+            "N01",
+            "N02",
+            "N03"
+          ],
+          "peer": [],
+          "dev": []
+        },
+        "gates": [
+          "M2"
+        ],
+        "deliveryIndependent": true,
+        "sourceUrl": "https://docs.google.com/document/d/1VWcmmd-CEQRXLwbeWdtt2qLfy_UHgTQbOfjpDrWNN0w/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/14758oTkXT1YuNtN7ZoBOJ1b91CrNtmTA/view?usp=drivesdk",
+        "artifactUrl": "https://drive.google.com/file/d/1xI9O7ENEfZ-75V7v742lxsAuXaUV0Xzb/view?usp=drivesdk",
+        "npm": {
+          "name": "@gui3/lint",
+          "version": "0.1.0",
+          "dependencies": {
+            "@typescript-eslint/parser": "^8.0.0",
+            "eslint": "^10.16.0",
+            "postcss-selector-parser": "^7.1.0",
+            "postcss-value-parser": "^4.2.0",
+            "stylelint": "^17.16.0",
+            "typescript": "~5.9.3"
+          },
+          "peerDependencies": {
+            "@gui3/tokens": "^0.4.0 || ^1.0.0",
+            "@gui3/standards": "^0.4.1 || ^1.0.0",
+            "@gui3/icons-meta": "*"
+          },
+          "optionalPeers": [
+            "@gui3/tokens",
+            "@gui3/standards",
+            "@gui3/icons-meta"
+          ]
+        },
+        "acceptance": {
+          "task": "Lint a candidate with a raw consumer button, an unscoped selector and a raw dimension, then run the same check after correcting them.",
+          "expected": "The three classes of violation are reported and the corrected source passes with no warnings.",
+          "evidence": "The released N04 CLI is bundled with the developer kit. Its output applies to the files passed to the command.",
+          "scenarioId": null
+        }
+      },
+      {
+        "id": "N05",
+        "name": "@gui3/ux-core",
+        "title": "Headless interaction and icons",
+        "status": "released",
+        "version": "0.1.0",
+        "summary": "Use press, focus, overlay and icon behavior beneath reusable components.",
+        "dependencies": {
+          "runtime": [
+            "N02",
+            "N03"
+          ],
+          "peer": [],
+          "dev": [
+            "N04"
+          ]
+        },
+        "gates": [
+          "M1",
+          "M3"
+        ],
+        "deliveryIndependent": false,
+        "sourceUrl": "https://docs.google.com/document/d/1VsO-Qi_RcsTjOqT8jtGMdYWPI3yXtrTf2CAI3Tm26cI/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/1DwuD4vuuAQASxk5cWl2wytFWr0ynsZ0X/view?usp=drivesdk",
+        "artifactUrl": "https://drive.google.com/file/d/1ScKcdfqAwNw7o3ixVykwdgzl1pvuV4kZ/view?usp=drivesdk",
+        "npm": {
+          "name": "@gui3/ux-core",
+          "version": "0.1.0",
+          "dependencies": {},
+          "peerDependencies": {
+            "@gui3/tokens": "^0.4.0",
+            "react": "^18.2.0 || ^19.0.0",
+            "react-dom": "^18.2.0 || ^19.0.0"
+          },
+          "optionalPeers": [
+            "@gui3/tokens"
+          ]
+        },
+        "acceptance": {
+          "task": "Open two nested layers, dismiss the top layer and continue to its surviving trigger.",
+          "expected": "Escape dismisses one layer at a time. Keyboard focus returns in the correct document.",
+          "evidence": "The N06 overlay demo runs on N05. Native Code-OSS auxiliary-window disposal and upstream icon distribution parity have separate gates.",
+          "scenarioId": "popover-nested"
+        },
+        "referenceTitle": "UX Core Atlas"
+      },
+      {
+        "id": "N06",
+        "name": "@gui3/primitives",
+        "title": "Primitives",
+        "status": "candidate",
+        "version": "0.1.0-alpha.2",
+        "summary": "Choose a reusable command, field, selection control, feedback indicator or anchored overlay.",
+        "dependencies": {
+          "runtime": [
+            "N02",
+            "N03",
+            "N05"
+          ],
+          "peer": [],
+          "dev": [
+            "N04"
+          ]
+        },
+        "gates": [
+          "M3"
+        ],
+        "deliveryIndependent": false,
+        "sourceUrl": "https://docs.google.com/document/d/1u3lQJK324t2cS991Fp0OeeCooWnIXnOf/edit?usp=drivesdk&ouid=111787059483450456582&rtpof=true&sd=true",
+        "manifestUrl": "https://drive.google.com/file/d/1S4s7jn4erMwJAfw_CYLrEZqKkv8uXDWF/view?usp=drivesdk",
+        "artifactUrl": "https://drive.google.com/file/d/1i_4iu5JO0VovtSIU83Ltwlzx0cA0Kbk7/view?usp=drivesdk",
+        "npm": {
+          "name": "@gui3/primitives",
+          "version": "0.1.0-alpha.2",
+          "dependencies": {},
+          "peerDependencies": {
+            "@gui3/tokens": "^0.4.0",
+            "@gui3/ux-core": "^0.1.0",
+            "react": "^18.2.0 || ^19.0.0",
+            "react-dom": "^18.2.0 || ^19.0.0"
+          },
+          "optionalPeers": []
+        },
+        "acceptance": {
+          "task": "Use the keyboard to search a picker, preview its highlighted option, then cancel or commit.",
+          "expected": "Cancel restores the previous selection. Commit applies the chosen ID once and the control remains labelled.",
+          "evidence": "The packed alpha.2 registry has 18 controls. Browser evidence covers 72 Atlas scenarios. M3 still includes visual, contrast and host sign-off.",
+          "scenarioId": "combo-search"
+        }
+      },
+      {
+        "id": "N07",
+        "name": "@gui3/containers",
+        "title": "Containers",
+        "status": "candidate",
+        "version": "0.1.0-alpha.2",
+        "summary": "Compose the sidebar frame, split pane or responsive toolbar around controls and feature content.",
+        "dependencies": {
+          "runtime": [
+            "N03",
+            "N05",
+            "N06"
+          ],
+          "peer": [],
+          "dev": [
+            "N04"
+          ]
+        },
+        "gates": [
+          "M5"
+        ],
+        "deliveryIndependent": false,
+        "sourceUrl": "https://docs.google.com/document/d/1QzllqXYlvZ79Q7Gq_vOYFpQXotaJV-Lt/edit?usp=drivesdk&ouid=111787059483450456582&rtpof=true&sd=true",
+        "manifestUrl": "https://drive.google.com/file/d/1xXZN1e94dAubYrvFRI-AEl2bAKBoNAh2/view?usp=drivesdk",
+        "artifactUrl": "https://drive.google.com/file/d/1i_4iu5JO0VovtSIU83Ltwlzx0cA0Kbk7/view?usp=drivesdk",
+        "npm": {
+          "name": "@gui3/containers",
+          "version": "0.1.0-alpha.2",
+          "dependencies": {},
+          "peerDependencies": {
+            "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
+            "@gui3/tokens": "^0.4.0",
+            "@gui3/ux-core": "^0.1.0",
+            "react": "^18.2.0 || ^19.0.0"
+          },
+          "optionalPeers": []
+        },
+        "acceptance": {
+          "task": "Resize a split inspector with the pointer and keyboard while a lane has a pending edit.",
+          "expected": "The pane respects its bounds and preserves the lane’s draft at its stable ID.",
+          "evidence": "The split pane, sidebar frame and toolbar are available in the alpha.2 compatibility candidate. Tabs, drawers and the broader M5 shell remain open.",
+          "scenarioId": "host-split-inspector"
+        },
+        "referenceTitle": "UI Container Atlas"
+      },
+      {
+        "id": "N08",
+        "name": "@gui3/tree",
+        "title": "Tree",
+        "status": "planned",
+        "version": null,
+        "summary": "Represent a hierarchical collection with expansion, stable selection and roving focus.",
+        "dependencies": {
+          "runtime": [
+            "N05",
+            "N06",
+            "N07"
+          ],
+          "peer": [],
+          "dev": [
+            "N04"
+          ]
+        },
+        "gates": [
+          "M5"
+        ],
+        "deliveryIndependent": false,
+        "sourceUrl": "https://docs.google.com/document/d/1VsO-Qi_RcsTjOqT8jtGMdYWPI3yXtrTf2CAI3Tm26cI/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/11dPE1OLNPdOFDUiatRtRg8y2-r6dNWCm/view?usp=drivesdk",
+        "artifactUrl": null,
+        "npm": null,
+        "acceptance": {
+          "task": "Focus a descendant in a 50,000-node tree, collapse its ancestor, then expand and navigate back.",
+          "expected": "The focus moves to a visible row and the selection is resolved by stable ID across virtualization and collapse.",
+          "evidence": "The 50,000-node N08 acceptance run requires the integrated tree. The Atlas has no implementation of that tree.",
+          "scenarioId": null
+        }
+      },
+      {
+        "id": "N09",
+        "name": "@gui3/forms",
+        "title": "Forms",
+        "status": "planned",
+        "version": null,
+        "summary": "Compose a property inspector with field-level validation and error-summary focus.",
+        "dependencies": {
+          "runtime": [
+            "N05",
+            "N06",
+            "N07"
+          ],
+          "peer": [],
+          "dev": [
+            "N04"
+          ]
+        },
+        "gates": [
+          "M5"
+        ],
+        "deliveryIndependent": false,
+        "sourceUrl": "https://docs.google.com/document/d/1VsO-Qi_RcsTjOqT8jtGMdYWPI3yXtrTf2CAI3Tm26cI/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/1aZTjNmCnkKTSwImp5IT8iVvV9OCLrFyC/view?usp=drivesdk",
+        "artifactUrl": null,
+        "npm": null,
+        "acceptance": {
+          "task": "In a 280 px inspector, type an invalid numeric draft and activate the corresponding summary error.",
+          "expected": "The previous committed value survives. The draft remains editable and the summary sends focus to the exact field.",
+          "evidence": "The related N06 range case exercises draft validation. The 280 px N09 inspector and summary-to-field focus remain planned.",
+          "scenarioId": "fields-buffer-range"
+        }
+      },
+      {
+        "id": "N10",
+        "name": "@gui3/table",
+        "title": "Table",
+        "status": "reference",
+        "version": null,
+        "summary": "Choose a data grid for sorting, filtering, typed cells and selection across pages.",
+        "dependencies": {
+          "runtime": [],
+          "peer": [
+            "N03",
+            "N05",
+            "N06",
+            "N07"
+          ],
+          "dev": [
+            "N04",
+            "N13"
+          ]
+        },
+        "gates": [
+          "M6-Table"
+        ],
+        "deliveryIndependent": true,
+        "sourceUrl": "https://docs.google.com/document/d/1FXUV4RRQkq8FYvwYqTQMssxsTK0oftLngSqEIi7hXdM/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/1Nm87FRa8SbLxKzLH_y3dbHtHXWm_83oS/view?usp=drivesdk",
+        "artifactUrl": null,
+        "npm": null,
+        "acceptance": {
+          "task": "Retain selected rows across pages, compare client and server sorting, and measure 100,000-row scrolling and a 2,000-row sort.",
+          "expected": "Selection follows stable row IDs. Each sort owner returns the expected order and the specified workloads produce reproducible measurements.",
+          "evidence": "The Table Atlas ships a separately named reference package at 2.7.3. The N06 case exercises a bulk action only. N10 integration and M6-Table workloads remain open.",
+          "scenarioId": "wf-selection-actions"
+        },
+        "referenceTitle": "Table Atlas"
+      },
+      {
+        "id": "N11",
+        "name": "@gui3/charts",
+        "title": "Charts",
+        "status": "planned",
+        "version": null,
+        "summary": "Use a chart engine for plotted series, linked axes, brushes and keyboard readouts.",
+        "dependencies": {
+          "runtime": [],
+          "peer": [
+            "N03",
+            "N05",
+            "N06",
+            "N07"
+          ],
+          "dev": [
+            "N04",
+            "N13"
+          ]
+        },
+        "gates": [
+          "M6-Charts"
+        ],
+        "deliveryIndependent": true,
+        "sourceUrl": "https://docs.google.com/document/d/1FXUV4RRQkq8FYvwYqTQMssxsTK0oftLngSqEIi7hXdM/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/1lcC3H9-X20AarHUZiNAP9_PaZcFduTZC/view?usp=drivesdk",
+        "artifactUrl": null,
+        "npm": null,
+        "acceptance": {
+          "task": "Brush a 50,000-point series, change theme and navigate the selected point by keyboard.",
+          "expected": "Brush, zoom and series selection persist. Each point has a keyboard-accessible readout and the workload records performance.",
+          "evidence": "The related N06 fixture demonstrates independent cursor and span linking on synthetic data. The N11 engine and M6-Charts benchmark remain planned.",
+          "scenarioId": "wf-sync-charts"
+        }
+      },
+      {
+        "id": "N12",
+        "name": "@gui3/patterns",
+        "title": "Patterns",
+        "status": "planned",
+        "version": null,
+        "summary": "Combine trees, forms, tables or charts into a reusable workbench workflow.",
+        "dependencies": {
+          "runtime": [
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11"
+          ],
+          "peer": [],
+          "dev": [
+            "N04",
+            "N13"
+          ]
+        },
+        "gates": [
+          "M7"
+        ],
+        "deliveryIndependent": false,
+        "sourceUrl": "https://docs.google.com/document/d/1Kw5XP4PkhjXp6WAR5Jo8RIqMqa_yu3vKW95zBo2e-Ww/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/1mdVfwP7Lbm4nnbukIAwJcFfSIPfmIMvm/view?usp=drivesdk",
+        "artifactUrl": null,
+        "npm": null,
+        "acceptance": {
+          "task": "Select an entity, pin it in an inspector and navigate the linked tree, table and chart.",
+          "expected": "Each participating view keeps the same subject identity until the operator explicitly changes or unpins it.",
+          "evidence": "The pinned-inspector fixture demonstrates the interaction with N06 controls. Cross-engine N12 acceptance requires the feature packages.",
+          "scenarioId": "wf-pinned-inspection"
+        }
+      },
+      {
+        "id": "N13",
+        "name": "@gui3/qa",
+        "title": "QA",
+        "status": "planned",
+        "version": null,
+        "summary": "Test installed packages together and attribute each result to the actual browser or native host.",
+        "dependencies": {
+          "runtime": [
+            "N05",
+            "N06"
+          ],
+          "peer": [],
+          "dev": [
+            "N04"
+          ]
+        },
+        "gates": [
+          "M4"
+        ],
+        "deliveryIndependent": true,
+        "sourceUrl": "https://docs.google.com/document/d/1Kw5XP4PkhjXp6WAR5Jo8RIqMqa_yu3vKW95zBo2e-Ww/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/1570V-JglO2wgmBMEHXCElcmurFpfsXfx/view?usp=drivesdk",
+        "artifactUrl": null,
+        "npm": null,
+        "acceptance": {
+          "task": "Install packed dependencies in a clean consumer. Run a case in each supported browser and then in a native auxiliary window.",
+          "expected": "Evidence identifies the versions, fixture, environment and outcome separately for each run.",
+          "evidence": "The N06 kit contains browser QA evidence. Its second-document fixture uses an iframe. A published N13 package and native host run are pending.",
+          "scenarioId": "popover-documents"
+        }
+      },
+      {
+        "id": "N14",
+        "name": "@gui3/gallery",
+        "title": "Gallery",
+        "status": "planned",
+        "version": null,
+        "summary": "Assemble package registries into a browsable gallery with code handoff and review.",
+        "dependencies": {
+          "runtime": [
+            "N02",
+            "N03",
+            "N06",
+            "N07",
+            "N08",
+            "N09",
+            "N10",
+            "N11",
+            "N12"
+          ],
+          "peer": [],
+          "dev": [
+            "N04",
+            "N13"
+          ]
+        },
+        "gates": [
+          "M4",
+          "M7"
+        ],
+        "deliveryIndependent": false,
+        "sourceUrl": "https://docs.google.com/document/d/1Kw5XP4PkhjXp6WAR5Jo8RIqMqa_yu3vKW95zBo2e-Ww/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/1PuL0PAlr8cFuZe4SZgBdVAQTyZ1OPPFU/view?usp=drivesdk",
+        "artifactUrl": null,
+        "npm": null,
+        "acceptance": {
+          "task": "Choose a control from a package registry, copy its recipe into a clean host, then run the advertised behavior.",
+          "expected": "The copied recipe resolves its declared dependencies and reproduces the specimen. Its source and review evidence remain linked.",
+          "evidence": "This Atlas is an N06 consumer with review/export. Multi-package registries and copied-recipe parity belong to N14 M4/M7.",
+          "scenarioId": null
+        }
+      },
+      {
+        "id": "N15",
+        "name": "@gui3/codeoss-bridge",
+        "title": "Code-OSS bridge",
+        "status": "planned",
+        "version": null,
+        "summary": "Mount web controls in native workbench windows and route focus, tokens and shortcuts to the owning window.",
+        "dependencies": {
+          "runtime": [
+            "N02",
+            "N03",
+            "N05",
+            "N06",
+            "N07"
+          ],
+          "peer": [],
+          "dev": [
+            "N04",
+            "N13"
+          ]
+        },
+        "gates": [
+          "M0.5",
+          "M3",
+          "M5"
+        ],
+        "deliveryIndependent": false,
+        "sourceUrl": "https://docs.google.com/document/d/1SZf9w7er0mNISB_nAGbmoVDB1rvax0C5gKp_RFDtOrw/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/1z-BoaWtBbyP8Zly29mS4Kuot7lZY0627/view?usp=drivesdk",
+        "artifactUrl": null,
+        "npm": null,
+        "acceptance": {
+          "task": "Open overlapping layers in a secondary native Code-OSS window, close that window, and use the primary window again.",
+          "expected": "The native bridge disposes listeners and portals in the closed window, restores keyboard ownership and preserves primary-window state.",
+          "evidence": "The related N06 fixture isolates two browser documents. Native secondary-window mount, keyboard ownership and disposal require N15 evidence.",
+          "scenarioId": "popover-documents"
+        }
+      },
+      {
+        "id": "N16",
+        "name": "@gui3/codeoss-app",
+        "title": "Code-OSS application",
+        "status": "planned",
+        "version": null,
+        "summary": "Integrate the native bridge, engines and workbench patterns in a fork pilot.",
+        "dependencies": {
+          "runtime": [
+            "N02",
+            "N10",
+            "N11",
+            "N12",
+            "N15"
+          ],
+          "peer": [],
+          "dev": [
+            "N04",
+            "N13"
+          ]
+        },
+        "gates": [
+          "M0.5",
+          "M8"
+        ],
+        "deliveryIndependent": false,
+        "sourceUrl": "https://docs.google.com/document/d/1SZf9w7er0mNISB_nAGbmoVDB1rvax0C5gKp_RFDtOrw/edit?usp=drivesdk",
+        "manifestUrl": "https://drive.google.com/file/d/1L4gIjiLvTb3epZvoWm6KXlFxztpLhIY_/view?usp=drivesdk",
+        "artifactUrl": null,
+        "npm": null,
+        "acceptance": {
+          "task": "Open a pilot workspace in the target Code-OSS build, invoke a packaged feature, then close and reopen its pane.",
+          "expected": "The native feature mounts, handles commands and survives the reopen cycle. Record the target build, operating system and parity findings.",
+          "evidence": "The Web Atlas exercises candidate behavior. M0.5 host feasibility and the M8 fork pilot require a native build.",
+          "scenarioId": null
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "Icon Atlas",
+        "version": "6.5.2",
+        "url": "https://gui3-icon-atlas.duongtu.chatgpt.site",
+        "artifactUrl": "https://drive.google.com/file/d/11h-pIQIbJJVbdiSzL6-D4XBZj3A5ENzs/view?usp=drivesdk",
+        "note": "Preview 6.5.2 uses artwork 6.5.0 and integration CSS 6.5.1. N02 distribution parity remains open."
+      },
+      {
+        "title": "UI Container Atlas",
+        "version": "0.8.1",
+        "url": "https://ui-container-atlas.duongtu.chatgpt.site",
+        "artifactUrl": "https://drive.google.com/file/d/1KH0livG0BJ3c9GmTBnwpWo27Z2mgGdk9/view?usp=drivesdk",
+        "note": "Review authored container states and copy design context. N07 owns the installable layout components."
+      },
+      {
+        "title": "Table Atlas",
+        "version": "2.7.3",
+        "url": "https://tanstack-table-package-atlas.duongtu.chatgpt.site",
+        "artifactUrl": "https://drive.google.com/file/d/1FdWl3hmOdNDoekRogliU7ghtx_-N273E/view?usp=drivesdk",
+        "note": "Its installable React recipe is @table-atlas/configured-table@2.7.3. The independent @gui3/table node has its own M6 acceptance."
+      },
+      {
+        "title": "UX Core Atlas",
+        "version": "0.2.0",
+        "url": "https://gui3-ux-core-atlas.duongtu.chatgpt.site/",
+        "artifactUrl": "https://drive.google.com/file/d/1wJOWGECXkblMtyssfaef3GT8z_zL_wbs/view?usp=drivesdk",
+        "note": "Fourteen public APIs from @gui3/ux-core@0.1.0. The published catalog also links to the N06 Atlas."
+      },
+      {
+        "title": "Workbench Reviewer",
+        "version": "0.4.3",
+        "url": "https://gui3-workbench-reviewer.duongtu.chatgpt.site",
+        "artifactUrl": "https://drive.google.com/file/d/1vJOKPeQ7Rk3JRXMVKMDnbrt5CVzsdEqE/view?usp=drivesdk",
+        "note": "Use this viewer to inspect the N01 0.4.1 geometry and token contract."
+      }
+    ]
+  }
+}

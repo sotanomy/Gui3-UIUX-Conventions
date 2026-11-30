@@ -1,0 +1,2 @@
+# N05 · GUI3 UX Core
+Expose headless mechanics through the documented entry points. Keep document ownership on the trigger and render domain state in the consumer. Prefer the native button and modal dialog. Never add pointer-move layout reads. Keep N02 glyph IDs stable and use N03 context on every portal. Match the registry when public exports change. Run npm ci, npm run check and npm run test:browser. Use a registry or sibling checkout of N04 for the cross-package lint gate.

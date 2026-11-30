@@ -1,0 +1,3166 @@
+{
+  "$description": "GUI3 named standalone theme fallbacks. profileSources documents the exact color, inheritance or adjustment. Injected host colors win in regular display modes.",
+  "palette": {
+    "editor-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1
+      },
+      "$description": "Editor bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "editor-background"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.15686275,
+                0.17254902,
+                0.20392157
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Canvas",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.editor.background",
+              "upstreamValue": "#ffffff",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.editor.background",
+              "upstreamValue": "#282c34",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "editor-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12156863,
+          0.1372549,
+          0.15686275
+        ],
+        "alpha": 1
+      },
+      "$description": "Editor fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "editor-foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.67058824,
+                0.69803922,
+                0.74901961
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "editor-bg": "Editor text and values"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.editor.foreground",
+              "upstreamValue": "#1f2328",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.editor.foreground",
+              "upstreamValue": "#abb2bf",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "sidebar-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.96470588,
+          0.97254902,
+          0.98039216
+        ],
+        "alpha": 1
+      },
+      "$description": "Sidebar bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "sideBar-background"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.12941176,
+                0.14509804,
+                0.16862745
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Canvas",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.sideBar.background",
+              "upstreamValue": "#f6f8fa",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.sideBar.background",
+              "upstreamValue": "#21252b",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "sidebar-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12156863,
+          0.1372549,
+          0.15686275
+        ],
+        "alpha": 1
+      },
+      "$description": "Sidebar fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "sideBar-foreground",
+            "foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.67058824,
+                0.69803922,
+                0.74901961
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "sidebar-bg": "Explorer and inspector labels",
+            "editor-bg": "Inspector descriptions on the editor surface"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.sideBar.foreground",
+              "upstreamValue": "#1f2328",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.sideBar.foreground",
+              "upstreamValue": "#abb2bf",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "activity-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1
+      },
+      "$description": "Activity bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "activityBar-background"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.15686275,
+                0.17254902,
+                0.20392157
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Canvas",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.activityBar.background",
+              "upstreamValue": "#ffffff",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.activityBar.background",
+              "upstreamValue": "#282c34",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "activity-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12156863,
+          0.1372549,
+          0.15686275
+        ],
+        "alpha": 1
+      },
+      "$description": "Activity fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "activityBar-foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.84313725,
+                0.85490196,
+                0.87843137
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "activity-bg": "Selected Activity Bar labels and glyphs"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.activityBar.foreground",
+              "upstreamValue": "#1f2328",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.activityBar.foreground",
+              "upstreamValue": "#d7dae0",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "activity-inactive-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.39607843,
+          0.42745098,
+          0.4627451
+        ],
+        "alpha": 1
+      },
+      "$description": "Activity inactive fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "activityBar-inactiveForeground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.44313725,
+                0.45882353,
+                0.48627451
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.87843137,
+                0.87843137,
+                0.87843137
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2,
+                0.2,
+                0.2
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "indicatorOn": {
+            "activity-bg": "Available inactive rail glyph"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.activityBar.inactiveForeground",
+              "upstreamValue": "#656d76",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.activityBar.foreground",
+              "upstreamValue": "#d7dae0",
+              "method": "contrast-adjusted",
+              "note": "Theme omits the inactive color; Code-OSS applies 40% opacity to the active foreground. Composite the translucent source over activity-bg for a stable standalone swatch. GUI3 mixes toward white to meet the declared contrast threshold on every named surface.",
+              "compositeOver": "activity-bg",
+              "derivedValue": "#6e7279",
+              "baseBeforeAdjustment": "#6e7279"
+            }
+          }
+        }
+      }
+    },
+    "activity-active-border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.03529412,
+          0.41176471,
+          0.85490196
+        ],
+        "alpha": 1
+      },
+      "$description": "Activity active border.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "activityBar-activeBorder"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.84313725,
+                0.85490196,
+                0.87843137
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.98823529,
+                0.88235294,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.66666667
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Highlight",
+          "indicatorOn": {
+            "activity-bg": "Active Activity Bar marker"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.activityBar.activeBorder",
+              "upstreamValue": "#fd8c73",
+              "method": "contrast-adjusted",
+              "replacementKey": "colors.textLink.foreground",
+              "note": "Use the published blue accent for a visible narrow active marker."
+            },
+            "dark": {
+              "sourceKey": "colors.activityBar.foreground",
+              "upstreamValue": "#d7dae0",
+              "method": "mapped",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role."
+            }
+          }
+        }
+      }
+    },
+    "status-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1
+      },
+      "$description": "Status bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "statusBar-background"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.12941176,
+                0.14509804,
+                0.16862745
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Canvas",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.statusBar.background",
+              "upstreamValue": "#ffffff",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.statusBar.background",
+              "upstreamValue": "#21252b",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "status-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.39607843,
+          0.42745098,
+          0.4627451
+        ],
+        "alpha": 1
+      },
+      "$description": "Status fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "statusBar-foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.61568627,
+                0.64705882,
+                0.70588235
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "status-bg": "Workspace status text"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.statusBar.foreground",
+              "upstreamValue": "#656d76",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.statusBar.foreground",
+              "upstreamValue": "#9da5b4",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "status-focus-ring": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.03529412,
+          0.41176471,
+          0.85490196
+        ],
+        "alpha": 1
+      },
+      "$description": "Status focus ring.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "statusBar-focusBorder",
+            "focusBorder"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.61568627,
+                0.64705882,
+                0.70588235
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.98823529,
+                0.88235294,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.66666667
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Highlight",
+          "indicatorOn": {
+            "status-bg": "Focused status-bar action"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.statusBar.focusBorder",
+              "upstreamValue": "#0969da80",
+              "method": "contrast-adjusted",
+              "compositeOver": "status-bg",
+              "note": "Composite the translucent source over status-bg for a stable standalone swatch. Use the opaque published status-item focus color.",
+              "replacementKey": "colors.statusBarItem.focusBorder"
+            },
+            "dark": {
+              "sourceKey": "colors.statusBar.foreground",
+              "upstreamValue": "#9da5b4",
+              "method": "mapped",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role."
+            }
+          }
+        }
+      }
+    },
+    "tab-active-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1
+      },
+      "$description": "Tab active bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "tab-activeBackground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.15686275,
+                0.17254902,
+                0.20392157
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Canvas",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.tab.activeBackground",
+              "upstreamValue": "#ffffff",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.tab.activeBackground",
+              "upstreamValue": "#282c34",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "tab-active-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12156863,
+          0.1372549,
+          0.15686275
+        ],
+        "alpha": 1
+      },
+      "$description": "Tab active fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "tab-activeForeground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8627451,
+                0.8627451,
+                0.8627451
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "tab-active-bg": "Active editor tab title"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.tab.activeForeground",
+              "upstreamValue": "#1f2328",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.tab.activeForeground",
+              "upstreamValue": "#dcdcdc",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "tab-inactive-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.96470588,
+          0.97254902,
+          0.98039216
+        ],
+        "alpha": 1
+      },
+      "$description": "Tab inactive bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "tab-inactiveBackground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.12941176,
+                0.14509804,
+                0.16862745
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Canvas",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.tab.inactiveBackground",
+              "upstreamValue": "#f6f8fa",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.tab.inactiveBackground",
+              "upstreamValue": "#21252b",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "tab-inactive-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.39607843,
+          0.42745098,
+          0.4627451
+        ],
+        "alpha": 1
+      },
+      "$description": "Tab inactive fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "tab-inactiveForeground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5372549,
+                0.54509804,
+                0.55686275
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.87843137,
+                0.87843137,
+                0.87843137
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2,
+                0.2,
+                0.2
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "tab-inactive-bg": "Inactive editor tab title"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.tab.inactiveForeground",
+              "upstreamValue": "#656d76",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.tab.activeForeground",
+              "upstreamValue": "#dcdcdc",
+              "method": "contrast-adjusted",
+              "note": "Theme omits the inactive color; Code-OSS applies 50% opacity to the active foreground. Composite the translucent source over tab-inactive-bg for a stable standalone swatch. GUI3 mixes toward white to meet the declared contrast threshold on every named surface.",
+              "compositeOver": "tab-inactive-bg",
+              "derivedValue": "#7f8184",
+              "baseBeforeAdjustment": "#7f8184"
+            }
+          }
+        }
+      }
+    },
+    "title-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1
+      },
+      "$description": "Title bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "titleBar-activeBackground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.15686275,
+                0.17254902,
+                0.20392157
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Canvas",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.titleBar.activeBackground",
+              "upstreamValue": "#ffffff",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.titleBar.activeBackground",
+              "upstreamValue": "#282c34",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.39607843,
+          0.42745098,
+          0.4627451
+        ],
+        "alpha": 1
+      },
+      "$description": "Title fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "titleBar-activeForeground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.61568627,
+                0.64705882,
+                0.70588235
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "title-bg": "Window title"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.titleBar.activeForeground",
+              "upstreamValue": "#656d76",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.titleBar.activeForeground",
+              "upstreamValue": "#9da5b4",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.81568627,
+          0.84313725,
+          0.87058824
+        ],
+        "alpha": 1
+      },
+      "$description": "Border.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "contrastBorder",
+            "panel-border"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.24313725,
+                0.26666667,
+                0.32156863
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.panel.border",
+              "upstreamValue": "#d0d7de",
+              "method": "mapped",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role."
+            },
+            "dark": {
+              "sourceKey": "colors.panel.border",
+              "upstreamValue": "#3e4452",
+              "method": "mapped",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role."
+            }
+          }
+        }
+      }
+    },
+    "muted-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.39607843,
+          0.42745098,
+          0.4627451
+        ],
+        "alpha": 1
+      },
+      "$description": "Muted fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "descriptionForeground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.67058824,
+                0.69803922,
+                0.74901961
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.87843137,
+                0.87843137,
+                0.87843137
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2,
+                0.2,
+                0.2
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "editor-bg": "Supporting text and breadcrumbs",
+            "sidebar-bg": "Sidebar captions and column headers",
+            "widget-bg": "Secondary overlay descriptions",
+            "hover-bg": "Secondary text in a hovered row",
+            "selection-inactive-bg": "Secondary text in an inactive selection"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.descriptionForeground",
+              "upstreamValue": "#656d76",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.descriptionForeground",
+              "upstreamValue": "#abb2bf",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "hover-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.95686275,
+          0.96470588,
+          0.97254902
+        ],
+        "alpha": 1
+      },
+      "$description": "Hover bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "list-hoverBackground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.17254902,
+                0.19215686,
+                0.22745098
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.09019608,
+                0.09019608,
+                0.09019608
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.93333333,
+                0.93333333,
+                0.93333333
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Canvas",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.list.hoverBackground",
+              "upstreamValue": "#eaeef280",
+              "method": "composited",
+              "compositeOver": "editor-bg",
+              "note": "Composite the translucent source over editor-bg for a stable standalone swatch."
+            },
+            "dark": {
+              "sourceKey": "colors.list.hoverBackground",
+              "upstreamValue": "#2c313a",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "hover-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12156863,
+          0.1372549,
+          0.15686275
+        ],
+        "alpha": 1
+      },
+      "$description": "Hover fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "list-hoverForeground",
+            "foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.67058824,
+                0.69803922,
+                0.74901961
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "hover-bg": "Text on a hovered row"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.list.hoverForeground",
+              "upstreamValue": "#1f2328",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.list.hoverForeground",
+              "upstreamValue": "#abb2bf",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "selection-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9372549,
+          0.94509804,
+          0.95294118
+        ],
+        "alpha": 1
+      },
+      "$description": "Selection bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "list-activeSelectionBackground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.17254902,
+                0.19215686,
+                0.22745098
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0627451,
+                0.17647059,
+                0.48235294
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Highlight",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.list.activeSelectionBackground",
+              "upstreamValue": "#afb8c133",
+              "method": "composited",
+              "compositeOver": "editor-bg",
+              "note": "Composite the translucent source over editor-bg for a stable standalone swatch."
+            },
+            "dark": {
+              "sourceKey": "colors.list.activeSelectionBackground",
+              "upstreamValue": "#2c313a",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "selection-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12156863,
+          0.1372549,
+          0.15686275
+        ],
+        "alpha": 1
+      },
+      "$description": "Selection fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "list-activeSelectionForeground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.84313725,
+                0.85490196,
+                0.87843137
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "HighlightText",
+          "textOn": {
+            "selection-bg": "Active selected row text"
+          },
+          "indicatorOn": {
+            "selection-bg": "Inside focus marker on an active selection"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.list.activeSelectionForeground",
+              "upstreamValue": "#1f2328",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.list.activeSelectionForeground",
+              "upstreamValue": "#d7dae0",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "selection-inactive-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9372549,
+          0.94509804,
+          0.95294118
+        ],
+        "alpha": 1
+      },
+      "$description": "Selection inactive bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "list-inactiveSelectionBackground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.19607843,
+                0.21960784,
+                0.25882353
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.14901961,
+                0.14901961,
+                0.14901961
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.86666667,
+                0.86666667,
+                0.86666667
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Canvas",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.list.inactiveSelectionBackground",
+              "upstreamValue": "#afb8c133",
+              "method": "composited",
+              "compositeOver": "editor-bg",
+              "note": "Composite the translucent source over editor-bg for a stable standalone swatch."
+            },
+            "dark": {
+              "sourceKey": "colors.list.inactiveSelectionBackground",
+              "upstreamValue": "#323842",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "selection-inactive-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12156863,
+          0.1372549,
+          0.15686275
+        ],
+        "alpha": 1
+      },
+      "$description": "Selection inactive fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "list-inactiveSelectionForeground",
+            "foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.84313725,
+                0.85490196,
+                0.87843137
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "selection-inactive-bg": "Inactive selected row text"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.list.inactiveSelectionForeground",
+              "upstreamValue": "#1f2328",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.list.inactiveSelectionForeground",
+              "upstreamValue": "#d7dae0",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.03529412,
+          0.41176471,
+          0.85490196
+        ],
+        "alpha": 1
+      },
+      "$description": "Focus ring.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "focusBorder"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.38039216,
+                0.68627451,
+                0.9372549
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.98823529,
+                0.88235294,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.66666667
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Highlight",
+          "indicatorOn": {
+            "editor-bg": "Keyboard outline on editor controls",
+            "sidebar-bg": "Keyboard outline in primary or secondary sidebar",
+            "widget-bg": "Keyboard outline in a dialog or popup",
+            "input-bg": "Text-field focus outline",
+            "hover-bg": "Keyboard outline on a hovered command"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.focusBorder",
+              "upstreamValue": "#0969da",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.focusBorder",
+              "upstreamValue": "#3e4452",
+              "method": "contrast-adjusted",
+              "replacementKey": "colors.inlineChatInput.focusBorder",
+              "note": "Use the published inline-chat focus accent; the theme’s general focus border merges with the editor."
+            }
+          }
+        }
+      }
+    },
+    "input-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1
+      },
+      "$description": "Input bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "input-background"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.11372549,
+                0.12156863,
+                0.1372549
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Field",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.input.background",
+              "upstreamValue": "#ffffff",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.input.background",
+              "upstreamValue": "#1d1f23",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "input-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12156863,
+          0.1372549,
+          0.15686275
+        ],
+        "alpha": 1
+      },
+      "$description": "Input fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "input-foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.67058824,
+                0.69803922,
+                0.74901961
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "FieldText",
+          "textOn": {
+            "input-bg": "Input value"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.input.foreground",
+              "upstreamValue": "#1f2328",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.input.foreground",
+              "upstreamValue": "#abb2bf",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "input-border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.54509804,
+          0.56470588,
+          0.58431373
+        ],
+        "alpha": 1
+      },
+      "$description": "Input border.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "contrastBorder",
+            "input-border"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.45098039,
+                0.45882353,
+                0.47058824
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "ButtonBorder",
+          "indicatorOn": {
+            "editor-bg": "Input boundary on the editor",
+            "sidebar-bg": "Input boundary in the sidebar",
+            "input-bg": "Input boundary against the field fill"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.input.border",
+              "upstreamValue": "#d0d7de",
+              "method": "contrast-adjusted",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role. GUI3 mixes toward black to meet the declared contrast threshold on every named surface.",
+              "baseBeforeAdjustment": "#d0d7de"
+            },
+            "dark": {
+              "sourceKey": "colors.editorGroup.border",
+              "upstreamValue": "#181a1f",
+              "method": "contrast-adjusted",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role. GUI3 mixes toward white to meet the declared contrast threshold on every named surface.",
+              "baseBeforeAdjustment": "#181a1f"
+            }
+          }
+        }
+      }
+    },
+    "button-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12156863,
+          0.53333333,
+          0.23921569
+        ],
+        "alpha": 1
+      },
+      "$description": "Button bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "button-background"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.25098039,
+                0.27843137,
+                0.32941176
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0627451,
+                0.17647059,
+                0.48235294
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "ButtonFace",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.button.background",
+              "upstreamValue": "#1f883d",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.button.background",
+              "upstreamValue": "#404754",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "button-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1
+      },
+      "$description": "Button fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "button-foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "ButtonText",
+          "textOn": {
+            "button-bg": "Primary command label",
+            "button-hover-bg": "Hovered primary command label"
+          },
+          "indicatorOn": {
+            "button-bg": "Inside focus marker on primary button",
+            "button-hover-bg": "Inside focus marker on hovered primary button"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.button.foreground",
+              "upstreamValue": "#ffffff",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "codeoss.button.foreground",
+              "upstreamValue": "#ffffff",
+              "method": "host-default",
+              "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default."
+            }
+          }
+        }
+      }
+    },
+    "button-hover-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.10196078,
+          0.49803922,
+          0.21568627
+        ],
+        "alpha": 1
+      },
+      "$description": "Button hover bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "button-hoverBackground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.30196078,
+                0.33333333,
+                0.39607843
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.90196078,
+                0.90196078,
+                0.90196078
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.12156863,
+                0.4
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "ButtonFace",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.button.hoverBackground",
+              "upstreamValue": "#1a7f37",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.button.background",
+              "upstreamValue": "#404754",
+              "method": "derived",
+              "note": "Theme omits button.hoverBackground; apply the Code-OSS dark 20% relative HSL lightening rule.",
+              "derivedValue": "#4d5565"
+            }
+          }
+        }
+      }
+    },
+    "link-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.03529412,
+          0.41176471,
+          0.85490196
+        ],
+        "alpha": 1
+      },
+      "$description": "Link fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "textLink-foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.38039216,
+                0.68627451,
+                0.9372549
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.43529412,
+                0.81176471,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.66666667
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "LinkText",
+          "textOn": {
+            "editor-bg": "Editor link",
+            "sidebar-bg": "Inspector link",
+            "widget-bg": "Overlay link",
+            "hover-bg": "Link in a hovered row"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.textLink.foreground",
+              "upstreamValue": "#0969da",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.textLink.foreground",
+              "upstreamValue": "#61afef",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "widget-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1
+      },
+      "$description": "Widget bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "editorWidget-background"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.12941176,
+                0.14509804,
+                0.16862745
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Canvas",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.editorWidget.background",
+              "upstreamValue": "#ffffff",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.editorWidget.background",
+              "upstreamValue": "#21252b",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "widget-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12156863,
+          0.1372549,
+          0.15686275
+        ],
+        "alpha": 1
+      },
+      "$description": "Widget fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "editorWidget-foreground",
+            "foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8,
+                0.8,
+                0.8
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "widget-bg": "Overlay text"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.foreground",
+              "upstreamValue": "#1f2328",
+              "method": "mapped",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role."
+            },
+            "dark": {
+              "sourceKey": "codeoss.foreground",
+              "upstreamValue": "#cccccc",
+              "method": "host-default",
+              "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default."
+            }
+          }
+        }
+      }
+    },
+    "widget-border": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.81568627,
+          0.84313725,
+          0.87058824
+        ],
+        "alpha": 1
+      },
+      "$description": "Widget border.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "contrastBorder",
+            "widget-border"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.09411765,
+                0.10196078,
+                0.12156863
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.editorGroup.border",
+              "upstreamValue": "#d0d7de",
+              "method": "mapped",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role."
+            },
+            "dark": {
+              "sourceKey": "colors.editorHoverWidget.border",
+              "upstreamValue": "#181a1f",
+              "method": "mapped",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role."
+            }
+          }
+        }
+      }
+    },
+    "shadow-color": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha": 0.16078431
+      },
+      "$description": "Shadow color.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "widget-shadow"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 0.36078431
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 0.0
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 0.0
+            }
+          },
+          "forcedColor": "Canvas",
+          "profileSources": {
+            "light": {
+              "sourceKey": "codeoss.widget.shadow",
+              "upstreamValue": "#00000029",
+              "method": "host-default",
+              "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default."
+            },
+            "dark": {
+              "sourceKey": "codeoss.widget.shadow",
+              "upstreamValue": "#0000005c",
+              "method": "host-default",
+              "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default."
+            }
+          }
+        }
+      }
+    },
+    "error-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.81176471,
+          0.13333333,
+          0.18039216
+        ],
+        "alpha": 1
+      },
+      "$description": "Error fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "errorForeground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.95686275,
+                0.52941176,
+                0.44313725
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                0.61568627,
+                0.61568627
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.54509804,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "editor-bg": "Error diagnostic on the editor surface",
+            "sidebar-bg": "Error diagnostic on the sidebar surface",
+            "widget-bg": "Error diagnostic on the overlay surface",
+            "hover-bg": "Error diagnostic on the hovered row",
+            "selection-inactive-bg": "Error diagnostic on the inactive selected row"
+          },
+          "indicatorOn": {
+            "status-bg": "Error status glyph"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.errorForeground",
+              "upstreamValue": "#cf222e",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "codeoss.errorForeground",
+              "upstreamValue": "#f48771",
+              "method": "host-default",
+              "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default."
+            }
+          }
+        }
+      }
+    },
+    "warning-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.58823529,
+          0.39215686,
+          0.0
+        ],
+        "alpha": 1
+      },
+      "$description": "Warning fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "list-warningForeground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.81960784,
+                0.60392157,
+                0.4
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                0.88235294,
+                0.36862745
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.34509804,
+                0.25490196,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "editor-bg": "Warning diagnostic on the editor surface",
+            "sidebar-bg": "Warning diagnostic on the sidebar surface",
+            "widget-bg": "Warning diagnostic on the overlay surface",
+            "hover-bg": "Warning diagnostic on the hovered row",
+            "selection-inactive-bg": "Warning diagnostic on the inactive selected row"
+          },
+          "indicatorOn": {
+            "status-bg": "Warning status glyph"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.notificationsWarningIcon.foreground",
+              "upstreamValue": "#9a6700",
+              "method": "contrast-adjusted",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role. GUI3 mixes toward black to meet the declared contrast threshold on every named surface.",
+              "baseBeforeAdjustment": "#9a6700"
+            },
+            "dark": {
+              "sourceKey": "colors.list.warningForeground",
+              "upstreamValue": "#d19a66",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "info-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.03529412,
+          0.41176471,
+          0.85490196
+        ],
+        "alpha": 1
+      },
+      "$description": "Info fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "notificationsInfoIcon-foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.38039216,
+                0.68627451,
+                0.9372549
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.43529412,
+                0.81176471,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.1254902,
+                0.50196078
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "editor-bg": "Info diagnostic on the editor surface",
+            "sidebar-bg": "Info diagnostic on the sidebar surface",
+            "widget-bg": "Info diagnostic on the overlay surface",
+            "hover-bg": "Info diagnostic on the hovered row",
+            "selection-inactive-bg": "Info diagnostic on the inactive selected row"
+          },
+          "indicatorOn": {
+            "status-bg": "Info status glyph"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.notificationsInfoIcon.foreground",
+              "upstreamValue": "#0969da",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.textLink.foreground",
+              "upstreamValue": "#61afef",
+              "method": "mapped",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role."
+            }
+          }
+        }
+      }
+    },
+    "badge-bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.03529412,
+          0.41176471,
+          0.85490196
+        ],
+        "alpha": 1
+      },
+      "$description": "Badge bg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "badge-background"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.15686275,
+                0.17254902,
+                0.20392157
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "Highlight",
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.badge.background",
+              "upstreamValue": "#0969da",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.badge.background",
+              "upstreamValue": "#282c34",
+              "method": "direct"
+            }
+          }
+        }
+      }
+    },
+    "badge-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1
+      },
+      "$description": "Badge fg.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "badge-foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.84313725,
+                0.85490196,
+                0.87843137
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "HighlightText",
+          "textOn": {
+            "badge-bg": "Count or state badge text"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.badge.foreground",
+              "upstreamValue": "#ffffff",
+              "method": "direct"
+            },
+            "dark": {
+              "sourceKey": "colors.activityBar.foreground",
+              "upstreamValue": "#d7dae0",
+              "method": "mapped",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role."
+            }
+          }
+        }
+      }
+    },
+    "success-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.10196078,
+          0.49803922,
+          0.21568627
+        ],
+        "alpha": 1
+      },
+      "$description": "Passing executable check, paired with a checkmark and a status label.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "testing-iconPassed",
+            "gitDecoration-addedResourceForeground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.54901961,
+                0.76078431,
+                0.39607843
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.50980392,
+                0.96862745,
+                0.61568627
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.02745098,
+                0.34117647,
+                0.0
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "editor-bg": "Passed check in the evidence register",
+            "sidebar-bg": "Passed verification in the inspector",
+            "widget-bg": "Verified result in a details surface"
+          },
+          "indicatorOn": {
+            "status-bg": "Success status glyph"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "colors.gitDecoration.addedResourceForeground",
+              "upstreamValue": "#1a7f37",
+              "method": "mapped",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role."
+            },
+            "dark": {
+              "sourceKey": "colors.terminal.ansiGreen",
+              "upstreamValue": "#8cc265",
+              "method": "mapped",
+              "note": "Uses a related workbench color from the same theme for this GUI3 role."
+            }
+          }
+        }
+      }
+    },
+    "disabled-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.69019608,
+          0.69019608,
+          0.69019608
+        ],
+        "alpha": 1
+      },
+      "$description": "Unavailable command label and icon. Use a native disabled state and explain the prerequisite where it can be read.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "disabledForeground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.47843137,
+                0.48627451,
+                0.50196078
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.64705882,
+                0.64705882,
+                0.64705882
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.4627451,
+                0.4627451,
+                0.4627451
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "GrayText",
+          "profileSources": {
+            "light": {
+              "sourceKey": "codeoss.disabledForeground",
+              "upstreamValue": "#61616180",
+              "method": "host-default",
+              "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default. Composite the translucent source over editor-bg for a stable standalone swatch.",
+              "compositeOver": "editor-bg"
+            },
+            "dark": {
+              "sourceKey": "codeoss.disabledForeground",
+              "upstreamValue": "#cccccc80",
+              "method": "host-default",
+              "note": "Theme omits this color; use the Code-OSS 1.140.0 registered default. Composite the translucent source over editor-bg for a stable standalone swatch.",
+              "compositeOver": "editor-bg"
+            }
+          }
+        }
+      }
+    },
+    "syntax-keyword-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.81176471,
+          0.13333333,
+          0.18039216
+        ],
+        "alpha": 1
+      },
+      "$description": "A keyword in the token inspector’s code sample.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "symbolIcon-keywordForeground",
+            "editor-foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.77647059,
+                0.47058824,
+                0.86666667
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.84705882,
+                0.67843137,
+                1.0
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.37254902,
+                0.08235294,
+                0.49803922
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "editor-bg": "Keyword in a code sample"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "tokenColors[7].settings.foreground",
+              "upstreamValue": "#cf222e",
+              "method": "textmate",
+              "note": "TextMate scope keyword. Host CSS uses the documented semantic proxy for this code sample."
+            },
+            "dark": {
+              "sourceKey": "tokenColors[74].settings.foreground",
+              "upstreamValue": "#c678dd",
+              "method": "textmate",
+              "note": "TextMate scope keyword. Host CSS uses the documented semantic proxy for this code sample."
+            }
+          }
+        }
+      }
+    },
+    "syntax-string-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.03921569,
+          0.18823529,
+          0.41176471
+        ],
+        "alpha": 1
+      },
+      "$description": "A string in the token inspector’s code sample.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "symbolIcon-stringForeground",
+            "editor-foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.59607843,
+                0.76470588,
+                0.4745098
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.61176471,
+                0.94117647,
+                0.70588235
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.07843137,
+                0.36078431,
+                0.12941176
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "editor-bg": "String in a code sample"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "tokenColors[10].settings.foreground",
+              "upstreamValue": "#0a3069",
+              "method": "textmate",
+              "note": "TextMate scope string. Host CSS uses the documented semantic proxy for this code sample."
+            },
+            "dark": {
+              "sourceKey": "tokenColors[103].settings.foreground",
+              "upstreamValue": "#98c379",
+              "method": "textmate",
+              "note": "TextMate scope string. Host CSS uses the documented semantic proxy for this code sample."
+            }
+          }
+        }
+      }
+    },
+    "syntax-comment-fg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.43137255,
+          0.46666667,
+          0.50588235
+        ],
+        "alpha": 1
+      },
+      "$description": "A comment in the token inspector’s code sample.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-theme-profiles-0.4.0",
+          "host": [
+            "descriptionForeground",
+            "editor-foreground"
+          ],
+          "modes": {
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.56078431,
+                0.57647059,
+                0.61176471
+              ],
+              "alpha": 1
+            },
+            "hcDark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.76078431,
+                0.76078431,
+                0.76078431
+              ],
+              "alpha": 1
+            },
+            "hcLight": {
+              "colorSpace": "srgb",
+              "components": [
+                0.3254902,
+                0.3254902,
+                0.3254902
+              ],
+              "alpha": 1
+            }
+          },
+          "forcedColor": "CanvasText",
+          "textOn": {
+            "editor-bg": "Comment in a code sample"
+          },
+          "profileSources": {
+            "light": {
+              "sourceKey": "tokenColors[0].settings.foreground",
+              "upstreamValue": "#6e7781",
+              "method": "textmate",
+              "note": "TextMate scope comment. Host CSS uses the documented semantic proxy for this code sample."
+            },
+            "dark": {
+              "sourceKey": "tokenColors[245].settings.foreground",
+              "upstreamValue": "#7f848e",
+              "method": "contrast-adjusted",
+              "note": "TextMate scope comment. Host CSS uses the documented semantic proxy for this code sample. GUI3 mixes toward white to meet the declared contrast threshold on every named surface.",
+              "baseBeforeAdjustment": "#7f848e"
+            }
+          }
+        }
+      }
+    }
+  }
+}

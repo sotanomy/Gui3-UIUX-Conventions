@@ -1,0 +1,200 @@
+.specimen-frame.app-atlas-templates {
+  background: var(--vscode-sideBar-background);
+  color: var(--vscode-foreground);
+  border-color: var(--vscode-panel-border, var(--vscode-widget-border));
+}
+.g3t-frame {
+  --g3t-ink: var(--vscode-editor-foreground);
+  --g3t-muted: var(--vscode-descriptionForeground);
+  --g3t-edge: var(--vscode-panel-border, var(--vscode-widget-border));
+  --g3t-accent: var(--vscode-charts-green);
+  --g3t-grid: var(--vscode-charts-lines);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: var(--g3t-ink);
+  background: var(--vscode-sideBar-background);
+  font: 12px/1.4 system-ui, sans-serif;
+}
+.g3t-titlebar, .g3t-scope-label, .g3t-analog-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.g3t-titlebar {
+  min-height: 39px;
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  background: var(--vscode-titleBar-activeBackground);
+  color: var(--vscode-titleBar-activeForeground);
+}
+.g3t-titlebar > span { color: var(--vscode-titleBar-activeForeground); font-size: 11px; }
+.g3t-titlebar b { font-size: 11px; }
+.g3t-frame .g3t-live {
+  margin-left: auto;
+  color: var(--vscode-button-secondaryForeground);
+  border: 1px solid var(--vscode-button-border, var(--g3t-edge));
+  background: var(--vscode-button-secondaryBackground);
+  border-radius: 3px;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+.g3t-frame .g3t-live[data-live="true"] { border-color: var(--vscode-inputOption-activeBorder); background: var(--vscode-inputOption-activeBackground); color: var(--vscode-inputOption-activeForeground); }
+.g3t-body {
+  position: relative;
+  width: calc(100% - 24px);
+  max-width: 700px;
+  flex: 1;
+  min-height: 0;
+  margin: 12px auto;
+  overflow: auto;
+  border: 1px solid var(--g3t-edge);
+  border-radius: 4px;
+  background: var(--vscode-editor-background);
+}
+.g3t-ruler, .g3t-track { display: grid; align-items: center; }
+.g3t-ruler {
+  grid-template-columns: minmax(66px, 23%) repeat(3, 1fr);
+  min-height: 32px;
+  padding: 0 8px;
+  color: var(--g3t-muted);
+  background: var(--vscode-sideBar-background);
+  font: 10px/1.2 ui-monospace, monospace;
+}
+.g3t-track {
+  grid-template-columns: minmax(66px, 23%) 1fr 70px;
+  min-height: 62px;
+  color: var(--g3t-accent);
+  border-block-start: 1px solid var(--g3t-edge);
+}
+.g3t-track.is-revealed { background: var(--vscode-list-hoverBackground); box-shadow: inset 3px 0 var(--g3t-accent); }
+.g3t-track.is-focused { box-shadow: inset 0 0 0 2px var(--vscode-focusBorder); }
+.g3t-secondary { color: var(--vscode-charts-orange); border-block-end: 1px solid var(--g3t-edge); }
+.g3t-trackname { color: var(--g3t-ink); padding: 6px 8px; font-weight: 650; text-align: left; }
+.g3t-frame button.g3t-trackname { background: transparent; border: 0; font-weight: 650; }
+.g3t-wave-cell, .g3t-analog-grid {
+  background-image: linear-gradient(90deg,var(--g3t-grid) 1px,transparent 1px);
+  background-size: 25% 100%;
+}
+.g3t-wave-cell { min-width: 0; display: grid; align-items: center; height: 61px; }
+.g3t-wave { display: block; width: 100%; height: 38px; }
+.g3t-actions { display: inline-flex; gap: 3px; }
+.g3t-actioncell { display: grid; justify-content: center; }
+.g3t-icon, .g3t-actions button {
+  display: inline-grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  color: var(--vscode-button-secondaryForeground);
+  background: var(--vscode-button-secondaryBackground);
+  border: 1px solid var(--vscode-button-border, var(--g3t-edge));
+  border-radius: 3px;
+}
+.g3t-actions button[aria-pressed=true] { border-color: var(--vscode-inputOption-activeBorder); background: var(--vscode-inputOption-activeBackground); color: var(--vscode-inputOption-activeForeground); }
+.g3t-scope-label {
+  min-height: 30px;
+  padding: 0 10px;
+  color: var(--g3t-muted);
+  background: var(--vscode-sideBar-background);
+  font-size: 11px;
+}
+.g3t-scope-label span { margin-left: auto; font-family: ui-monospace, monospace; }
+.g3t-analog-head { padding: 6px 9px; border-block: 1px solid var(--g3t-edge); }
+.g3t-readout { margin-left: auto; padding: 3px; color: var(--g3t-muted); font: 11px/1.2 ui-monospace, monospace; }
+.g3t-anchor { position: relative; }
+.g3t-pop {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 5px);
+  right: 0;
+  width: min(208px, 75cqw);
+  padding: 10px;
+  color: var(--vscode-editorWidget-foreground);
+  background: var(--vscode-editorWidget-background);
+  border: 1px solid var(--vscode-editorWidget-border, var(--g3t-edge));
+  border-radius: 4px;
+  box-shadow: 0 5px 13px var(--vscode-widget-shadow, transparent);
+}
+.g3t-pop form, .g3t-mixed-fields { display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
+.g3t-pop form { margin-top: 6px; }
+.g3t-pop label, .g3t-mixed-fields label { color: var(--g3t-muted); font-size: 11px; }
+.g3t-inputline { display: flex; align-items: center; gap: 6px; }
+.g3t-inputline input, .g3t-inputline > span, .g3t-select, .g3t-mixed-fields select {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 6px;
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, var(--g3t-edge));
+  border-radius: 3px;
+  background: var(--vscode-input-background);
+  font: 12px/1.35 system-ui, sans-serif;
+}
+.g3t-inputline input[aria-invalid=true], .g3t-inputline .is-invalid { border-color: var(--vscode-inputValidation-errorBorder, var(--vscode-errorForeground)); }
+.g3t-error { color: var(--vscode-errorForeground); font-size: 11px; }
+.g3t-frame .g3t-apply {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--vscode-button-border, var(--vscode-button-background));
+  border-radius: 3px;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  font-size: 11px;
+}
+.g3t-frame :is(button, input, select, [data-inspect]):focus-visible {
+  outline: 2px solid var(--vscode-focusBorder);
+  outline-offset: -2px;
+}
+.g3t-frame [data-inspect]:hover { outline-color: var(--vscode-focusBorder); }
+.g3t-frame :is(.g3t-icon, .g3t-live, .g3t-actions button):enabled:hover {
+  background: var(--vscode-button-secondaryHoverBackground, var(--vscode-toolbar-hoverBackground));
+}
+.g3t-frame :is(.g3t-icon, .g3t-actions button):enabled:active {
+  background: var(--vscode-toolbar-activeBackground);
+}
+.g3t-frame .g3t-apply:enabled:hover { background: var(--vscode-button-hoverBackground); }
+.g3t-frame :is(button, select):disabled {
+  background: var(--vscode-input-background);
+  border-color: var(--g3t-edge);
+  color: var(--vscode-disabledForeground, var(--g3t-muted));
+  cursor: default;
+}
+.g3t-analog-grid {
+  height: 110px;
+  color: var(--g3t-accent);
+  background-image: linear-gradient(90deg,var(--g3t-grid) 1px,transparent 1px),linear-gradient(var(--g3t-grid) 1px,transparent 1px);
+  background-size: 10% 20%;
+}
+.g3t-analog-grid svg { width: 100%; height: 100%; }
+.g3t-mixed { display: grid; grid-template-columns: 1fr minmax(125px, 39%); align-content: start; }
+.g3t-mixed h4 { margin: 0 0 10px; font-size: 12px; }
+.g3t-mixed-rows, .g3t-mixed-fields { padding: 12px 9px; }
+.g3t-mixed-fields { border-left: 1px solid var(--g3t-edge); background: var(--vscode-sideBar-background); }
+.g3t-mixed-fields h4, .g3t-mixed-fields p { margin: 0; }
+.g3t-mixed-fields p { margin-bottom: 7px; color: var(--g3t-muted); font-size: 11px; }
+.g3t-mixed-fields select { flex: none; }
+.g3t-prop-track {
+  display: grid;
+  grid-template-columns: 15px 1fr minmax(8px, 34px) min-content;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 4px 5px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+.g3t-prop-track.is-selected { color: var(--vscode-list-inactiveSelectionForeground, var(--g3t-ink)); background: var(--vscode-list-inactiveSelectionBackground, var(--vscode-list-activeSelectionBackground)); border-color: var(--vscode-list-inactiveFocusOutline, transparent); }
+.g3t-prop-track .g3t-check { width: 13px; height: 13px; border: 1px solid var(--vscode-checkbox-border); text-align: center; line-height: 12px; }
+.g3t-prop-track input { margin: 0; width: 14px; accent-color: var(--g3t-accent); }
+.g3t-prop-track small { white-space: nowrap; }
+.g3t-stroke { background: var(--vscode-charts-green); }
+.g3t-select i { float: right; }
+@container (max-width: 420px) {
+  .g3t-titlebar > span, .g3t-stroke { display: none; }
+  .g3t-prop-track { grid-template-columns: 15px 1fr min-content; }
+}
+@container (max-width: 270px) {
+  .g3t-mixed { display: block; }
+  .g3t-body { width: calc(100% - 10px); margin: 5px; }
+}

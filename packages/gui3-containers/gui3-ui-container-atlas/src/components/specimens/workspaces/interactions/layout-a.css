@@ -1,0 +1,43 @@
+.ala {
+  --ala-edge: var(--vscode-sideBarSectionHeader-border);
+  --ala-mark: var(--vscode-textLink-foreground);
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--vscode-editor-foreground);
+  background: var(--vscode-editor-background);
+  border: 1px solid var(--ala-edge);
+  overflow-wrap: anywhere;
+}
+.ala-header,.ala-grid-label,.ala-caption { padding: .45rem .65rem; }
+.ala-header { background: var(--vscode-sideBarTitle-background); border-bottom: 1px solid var(--ala-edge); }
+.ala-split { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); }
+.ala-details { min-width: 0; padding: .6rem; background: var(--vscode-sideBar-background); border: 1px solid var(--ala-edge); }
+.ala-property { padding: .3rem 0; border-top: 1px solid var(--ala-edge); }
+.ala-art,.ala-logo { min-height: 9rem; display: grid; place-items: center; }
+.ala-art > div { position: relative; display: grid; place-items: center; }
+.ala-card,.ala-logo span { border: 2px solid var(--ala-mark); padding: .9rem 1.1rem; background: var(--vscode-editor-inactiveSelectionBackground); }
+.ala-card { border-radius: .4rem; }
+.ala-art[data-turned=true] .ala-card { transform: perspective(8rem) rotateY(25deg); }
+.ala-rings { position: absolute; width: 7rem; height: 6rem; pointer-events: none; }
+.ala-rings i { position: absolute; inset: 4% 0; border: 1.5px solid var(--ala-mark); border-radius: 50%; }
+.ala-rings i:first-child { transform: scaleY(.35) rotate(-15deg); }
+.ala-rings i:nth-child(2) { transform: scaleX(.35) rotate(15deg); }
+.ala-jitter { min-width: 0; }
+.ala-logo span { border-radius: 50%; }
+.ala-track { border-top: 1px solid var(--ala-edge); padding: .4rem .6rem; }
+.ala-time { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .6rem; min-height: 2.2rem; }
+.ala-time b { padding: .15rem .5rem; background: var(--vscode-list-activeSelectionBackground); color: var(--vscode-list-activeSelectionForeground); }
+.ala-graph,.ala-board { display: grid; align-content: start; min-height: 10rem; gap: .4rem; padding: .5rem; }
+.ala-graph { background-image: radial-gradient(var(--ala-edge) 1px,transparent 1px); background-size: 10px 10px; }
+.ala-grid-label { justify-self: start; background: var(--vscode-editor-background); }
+.ala-node,.ala-point,.ala-graph .ala-details,.ala-board .ala-details { justify-self: center; max-width: 95%; }
+.ala-node,.ala-point { padding: .4rem .7rem; background: var(--vscode-editor-background); }
+.ala-node { border: 2px solid var(--ala-mark); border-radius: .35rem; }
+.ala-point { border-left: 2px dotted var(--ala-mark); }
+.ala-board { justify-items: center; }
+.ala-selection { margin-top: .7rem; padding: .4rem; border: 1px dashed var(--ala-mark); }
+.ala-selection[data-grouped=true] { border-style: solid; }
+.ala-selection > div { display: flex; align-items: center; gap: 1rem; }
+.ala-rectangle,.ala-ellipse { display: inline-block; width: 2.6rem; height: 1.9rem; border: 2px solid var(--vscode-editor-foreground); }
+.ala-ellipse { border-radius: 50%; }
+@container (max-width: 290px) { .ala-split { grid-template-columns: minmax(0,1fr); } }

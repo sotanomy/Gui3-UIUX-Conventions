@@ -1,0 +1,269 @@
+/* Keep simulation geometry local to its owning workbench or widget. */
+.specimen-frame .co-workbench {
+  min-width: 0;
+  margin-inline: auto;
+}
+.specimen-frame .co-workbench.co-constrained {
+  width: min(100%, 365px);
+  border-inline: 1px solid var(--vscode-panel-border);
+}
+.specimen-frame .co-workbench .sp-window-title {
+  min-width: 0;
+}
+.specimen-frame .co-workbench .sp-window-search {
+  min-width: 0;
+}
+.specimen-frame .co-activity {
+  z-index: 3;
+  display: flex;
+}
+.specimen-frame .co-activity::after {
+  display: none;
+}
+.specimen-frame .co-activity .sp-activity-item {
+  height: min(33px, 12.4%);
+}
+.specimen-frame .co-sidebar {
+  position: relative;
+  display: flex;
+  width: clamp(100px, 24%, 164px);
+  min-width: 0;
+}
+.specimen-frame .co-sidebar.co-narrow-side {
+  width: 99px;
+}
+.specimen-frame .co-sidebar .sp-sidebar-heading,
+.specimen-frame .co-tools {
+  overflow: visible;
+}
+.specimen-frame .co-editor,
+.specimen-frame .co-editor-surface,
+.specimen-frame .co-editor-content {
+  min-width: 0;
+  min-height: 0;
+}
+.specimen-frame .co-editor-surface {
+  display: flex;
+  position: relative;
+  flex: 1;
+  overflow: auto;
+}
+.specimen-frame .co-editor-content,
+.specimen-frame .co-empty-editor {
+  flex: 1;
+}
+.specimen-frame .co-empty-editor {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 7px;
+  color: var(--vscode-descriptionForeground);
+}
+.specimen-frame .co-webview {
+  padding: 10px 12px;
+  overflow: auto;
+  color: var(--vscode-editor-foreground);
+}
+.co-webview-heading,
+.co-webview-stat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-block: 3px;
+}
+.co-webview-stat {
+  justify-content: space-between;
+  padding-block: 4px;
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+.co-webview .co-report-link {
+  color: var(--vscode-descriptionForeground);
+}
+.specimen-frame .co-preview-action {
+  margin-top: 6px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+.specimen-frame .co-high-contrast {
+  color: CanvasText;
+  background: Canvas;
+  border: 2px solid CanvasText;
+}
+.specimen-frame .co-high-contrast .co-preview-action {
+  outline: 1px solid CanvasText;
+}
+.specimen-frame .co-editor .sp-tab {
+  min-width: 0;
+}
+.specimen-frame .co-editor .sp-tab > span:first-of-type,
+.co-tree-row > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.co-tools {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: none;
+}
+.specimen-frame .co-tools .sp-icon-button {
+  display: inline-grid;
+  place-items: center;
+}
+.specimen-frame .co-toolbar-menu {
+  inset: 100% 0 auto auto;
+  position: absolute;
+  z-index: 10;
+  width: max-content;
+  max-width: 138px;
+  min-width: 100px;
+  display: grid;
+  gap: 1px;
+  padding: 4px;
+  color: var(--vscode-menu-foreground);
+  background: var(--vscode-menu-background);
+  border: 1px solid var(--vscode-menu-border, var(--vscode-panel-border));
+  box-shadow: 0 3px 8px var(--vscode-widget-shadow);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.co-toolbar-menu > * {
+  padding: 3px 6px;
+}
+.co-toolbar-menu > b {
+  color: var(--vscode-descriptionForeground);
+  font-weight: 500;
+}
+.specimen-frame .co-local-state {
+  padding: 13px 8px;
+  display: grid;
+  gap: 6px;
+  color: var(--vscode-descriptionForeground);
+  font-size: 10px;
+}
+.co-input {
+  border: 1px solid var(--vscode-panel-border);
+  padding: 4px;
+  background: var(--vscode-input-background);
+}
+.co-inline-control {
+  margin-inline-start: auto;
+}
+.co-status-item,
+.co-crumb,
+.co-tab-overflow {
+  padding: 2px 4px;
+}
+.co-status-hover {
+  background: var(--vscode-statusBarItem-hoverBackground);
+}
+.specimen-frame .co-panel {
+  overflow: auto;
+  height: auto;
+  max-height: 55%;
+  flex-shrink: 0;
+}
+.specimen-frame .co-panel.co-max-panel {
+  flex: 1;
+  max-height: none;
+}
+.co-panel-content {
+  display: flex;
+  min-height: 0;
+}
+.co-panel-content .sp-terminal-lines {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+.co-panel-content p {
+  white-space: nowrap;
+}
+.co-panel-tools {
+  display: flex;
+  gap: 5px;
+}
+.co-terminal-split,
+.co-split-editor {
+  border-inline-start: 1px solid var(--vscode-panel-border);
+}
+.co-split-editor {
+  width: 45%;
+  min-width: 0;
+  padding: 7px;
+  overflow: auto;
+}
+.specimen-frame .co-line-selection {
+  outline: 2px solid var(--vscode-focusBorder);
+  outline-offset: -2px;
+}
+.specimen-frame .co-invalid {
+  border: 1px solid var(--vscode-inputValidation-errorBorder);
+}
+.specimen-frame .co-error {
+  color: var(--vscode-errorForeground);
+}
+.specimen-frame .co-workbench :is(.co-command, .co-find, .co-completion) {
+  position: absolute;
+  z-index: 5;
+}
+.specimen-frame .co-command {
+  left: 50%;
+  top: 28px;
+  width: min(90%, 365px);
+}
+.specimen-frame .co-find {
+  left: auto;
+  right: 8px;
+  top: 56px;
+  max-width: calc(100% - 16px);
+}
+.specimen-frame .co-completion {
+  left: auto;
+  right: 5%;
+  top: 76px;
+  max-width: 90%;
+}
+.specimen-frame .co-notice {
+  max-width: calc(100% - 16px);
+}
+.specimen-frame .co-notice progress {
+  width: 100%;
+  height: 4px;
+  accent-color: var(--vscode-progressBar-background);
+}
+@container (max-width: 430px) {
+  .specimen-frame .co-sidebar {
+    width: 97px;
+  }
+  .specimen-frame .co-editor .sp-editor-tabs {
+    overflow: visible;
+  }
+  .specimen-frame
+    .co-workbench:not([data-code-container="codeoss.editor-tabs"])
+    .sp-tab:nth-of-type(2) {
+    display: none;
+  }
+  .specimen-frame .co-workbench .sp-window-search {
+    padding-inline: 5px;
+  }
+  .specimen-frame .co-editor .sp-tab {
+    padding-inline: 4px;
+  }
+}
+.specimen-frame .co-command {
+  transform: translateX(-50%);
+}
+.specimen-frame.state-overflow .co-workbench .co-activity .sp-activity-item {
+  display: flex;
+}
+.specimen-frame.app-codeoss.state-context-hidden
+  .co-workbench[data-code-container="codeoss.view-actions"]
+  .sp-editor-actions {
+  visibility: visible;
+}
+.specimen-frame.app-codeoss.state-high-contrast .co-workbench { filter: none; }

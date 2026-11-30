@@ -1,0 +1,440 @@
+.photo-studio {
+  --pc-bg: var(--vscode-editor-background);
+  --pc-panel: var(--vscode-sideBar-background);
+  --pc-text: var(--vscode-editor-foreground);
+  --pc-dim: var(--vscode-descriptionForeground);
+  --pc-line: var(--vscode-panel-border, #87929b66);
+  font:
+    12px/1.35 system-ui,
+    sans-serif;
+  color: var(--pc-text);
+  background: var(--pc-bg);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  container-type: inline-size;
+  min-width: 0;
+}
+.photo-studio .codicon {
+  font-size: 14px !important;
+}
+.pc-appbar,
+.pc-options,
+.pc-row,
+.pc-panel-heading,
+.pc-panel-tools,
+.pc-file-tab,
+.pc-document-info,
+.pc-dock-tabs,
+.pc-color-value,
+.pc-hist-stats {
+  display: flex;
+  align-items: center;
+}
+.pc-appbar {
+  gap: 4px;
+  height: 30px;
+  padding: 0 7px;
+  position: relative;
+  z-index: 5;
+  background: var(--pc-panel);
+  border-bottom: 1px solid var(--pc-line);
+  flex: none;
+  white-space: nowrap;
+}
+.pc-appbar > strong {
+  margin-inline-end: 5px;
+  font-size: 12px;
+}
+.pc-menu-anchor {
+  position: relative;
+  padding: 2px 5px;
+  font-size: 11px;
+}
+.pc-focus {
+  outline: 2px solid var(--vscode-focusBorder);
+  outline-offset: -2px;
+}
+.pc-popup,
+.pc-tip {
+  position: absolute;
+  color: var(--vscode-menu-foreground);
+  background: var(--vscode-menu-background);
+  border: 1px solid var(--vscode-menu-border, var(--pc-line));
+  border-radius: 3px;
+  box-shadow: 0 5px 12px #09131f35;
+  white-space: nowrap;
+  z-index: 5;
+}
+.pc-popup {
+  display: grid;
+  padding: 3px;
+  min-width: 118px;
+  font-size: 12px;
+  font-weight: 400;
+}
+.pc-popup > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 23px;
+  padding: 3px 7px;
+}
+.pc-menu-commands {
+  left: 0;
+  top: 100%;
+}
+.pc-picked,
+.pc-tool-active {
+  background: var(--vscode-list-activeSelectionBackground);
+  color: var(--vscode-list-activeSelectionForeground);
+}
+.pc-muted {
+  color: var(--pc-dim);
+  opacity: 0.68;
+}
+.pc-options {
+  gap: 13px;
+  min-height: 28px;
+  padding-inline: 8px;
+  background: var(--pc-panel);
+  border-bottom: 1px solid var(--pc-line);
+  font-size: 11px;
+  flex: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.pc-options span {
+  color: var(--pc-dim);
+}
+.pc-options span strong {
+  color: var(--pc-text);
+  font-weight: 500;
+}
+.pc-body {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+}
+.pc-rail {
+  width: 31px;
+  flex: none;
+  background: var(--pc-panel);
+  border-right: 1px solid var(--pc-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 2px;
+  z-index: 3;
+}
+.pc-tool {
+  position: relative;
+  width: 24px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+}
+.pc-tool-flyout,
+.pc-tip {
+  top: 0;
+  left: calc(100% + 3px);
+}
+.pc-hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+.pc-tip {
+  padding: 4px 7px;
+}
+.pc-rail-swatch {
+  width: 15px;
+  height: 15px;
+  background: #385567;
+  border: 2px solid #e8eef1;
+  box-shadow: 2px 2px 0 #92a1ac;
+  margin-top: auto;
+  margin-bottom: 4px;
+}
+.pc-stage {
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: repeating-conic-gradient(#30383f 0% 25%, #353d44 0% 50%) 50% /
+    14px 14px;
+  color: #e1e5e7;
+}
+.pc-file-tab,
+.pc-document-info {
+  flex: none;
+  gap: 6px;
+  font-size: 10px;
+  height: 22px;
+  padding-inline: 7px;
+  background: #40494f;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.pc-file-tab > span,
+.pc-document-info > span {
+  margin-inline-start: auto;
+}
+.pc-file-tab b {
+  font-weight: 500;
+}
+.pc-document-info {
+  height: 18px;
+  background: #343c42;
+}
+.pc-pasteboard {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 9px;
+}
+.pc-artwork {
+  width: min(90%, 360px);
+  line-height: 0;
+  position: relative;
+  box-shadow: 0 3px 10px #12171a7d;
+}
+.pc-artwork > svg {
+  display: block;
+  width: 100%;
+  max-height: 180px;
+}
+.pc-zoom {
+  width: 100%;
+}
+.pc-marquee,
+.pc-transform {
+  position: absolute;
+  inset: 20% 13% 18% 19%;
+  border: 1px dashed white;
+  box-shadow: 0 0 0 1px #285263;
+}
+.pc-transform {
+  border: 1px solid #235f83;
+  background: #c5f3ff1a;
+}
+.pc-transform i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border: 1px solid #286180;
+}
+.pc-transform i:nth-child(1) {
+  top: -3px;
+  left: -3px;
+}
+.pc-transform i:nth-child(2) {
+  top: -3px;
+  right: -3px;
+}
+.pc-transform i:nth-child(3) {
+  bottom: -3px;
+  left: -3px;
+}
+.pc-transform i:nth-child(4) {
+  bottom: -3px;
+  right: -3px;
+}
+.pc-empty-document {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+}
+.pc-inspector {
+  width: clamp(147px, 30%, 220px);
+  min-width: 0;
+  overflow: auto;
+  flex: none;
+  background: var(--pc-panel);
+  border-left: 1px solid var(--pc-line);
+}
+.photo-studio[data-narrow-dock] .pc-inspector {
+  width: 130px;
+}
+.pc-panel-content {
+  position: relative;
+  height: 100%;
+  padding-bottom: 3px;
+}
+.pc-panel-heading,
+.pc-dock-tabs {
+  height: 29px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--pc-line);
+  padding: 0 8px;
+}
+.pc-row {
+  min-height: 25px;
+  gap: 7px;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--pc-line);
+}
+.pc-row > b {
+  margin-left: auto;
+  font-size: 11px;
+}
+.pc-blend {
+  justify-content: space-between;
+  font-size: 11px;
+}
+.pc-layer span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pc-panel-tools {
+  min-height: 27px;
+  gap: 10px;
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--pc-dim);
+}
+.pc-child {
+  padding-left: 28px;
+}
+.pc-message {
+  padding: 5px 8px;
+  color: var(--pc-dim);
+}
+.pc-snapshot {
+  font-weight: 600;
+  border-bottom: 1px solid var(--vscode-focusBorder);
+}
+.pc-color-space {
+  height: 70px;
+  margin: 9px;
+  background-image:
+    linear-gradient(to top, #181b20, transparent),
+    linear-gradient(to right, white, transparent);
+  position: relative;
+  border: 1px solid var(--pc-line);
+}
+.pc-color-space i {
+  position: absolute;
+  top: 38%;
+  border: 2px solid white;
+  outline: 1px solid #292d30;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.pc-color-value {
+  gap: 6px;
+  margin: 8px;
+}
+.pc-color-value code,
+.pc-control-block strong {
+  padding: 3px 5px;
+  border: 1px solid var(--pc-line);
+  background: var(--pc-bg);
+  font-size: 11px;
+}
+.pc-color-sample {
+  width: 20px;
+  height: 18px;
+  border: 1px solid var(--pc-line);
+}
+.pc-swatches {
+  display: flex;
+  gap: 3px;
+  padding: 5px 8px;
+}
+.pc-swatches i {
+  width: 17px;
+  height: 17px;
+  border: 1px solid #68758066;
+}
+.pc-panel-menu {
+  right: 5px;
+  top: 24px;
+}
+.pc-control-block {
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.pc-slider {
+  position: relative;
+  grid-column: 1/-1;
+  background: var(--pc-line);
+  height: 3px;
+  margin-block: 4px;
+}
+.pc-slider i {
+  position: absolute;
+  top: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pc-text);
+}
+.pc-hist {
+  padding: 3px 8px;
+  display: grid;
+  gap: 1px;
+  font-size: 10px;
+}
+.pc-hist svg {
+  width: 100%;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(25% - 1px),
+    var(--pc-line) calc(25% - 1px) 25%
+  );
+  border-bottom: 1px solid var(--pc-line);
+}
+.pc-hist-stats {
+  font-size: 9px;
+  justify-content: space-between;
+  padding: 0 7px;
+}
+.pc-dock-tabs {
+  gap: 4px;
+  font-size: 11px;
+}
+.pc-dock-tabs > b {
+  border-bottom: 2px solid var(--vscode-focusBorder);
+}
+@container (max-width:410px) {
+  .photo-studio:not([data-inspector-study]) .pc-inspector {
+    display: none;
+  }
+  .photo-studio[data-inspector-study] .pc-rail {
+    display: none;
+  }
+  .photo-studio[data-inspector-study] .pc-inspector {
+    width: max(50%, 137px);
+  }
+  .pc-appbar {
+    gap: 1px;
+  }
+  .pc-menu-anchor {
+    padding-inline: 3px;
+  }
+}
+@container (max-width:285px) {
+  .pc-appbar .pc-menu-anchor:nth-last-child(2),
+  .pc-appbar .pc-menu-anchor:nth-last-child(3) {
+    display: none;
+  }
+  .pc-options {
+    gap: 6px;
+  }
+}
