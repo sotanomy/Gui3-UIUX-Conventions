@@ -4,14 +4,15 @@ This repository holds the components, interaction conventions and engineering At
 
 ## Get started
 
-With Git, Node.js 22.13 or newer, and npm on your PATH, clone the downloaded Git bundle to a short local path. These commands work in PowerShell and a POSIX shell.
+With Git 2.31+, Python 3.9+, Node.js 22.13+ and npm on your PATH, clone the downloaded Git bundle to a short local path. These commands work in PowerShell and a POSIX shell.
 
 ```sh
-git clone GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle gui3-uiux-conventions
+git clone GUI3-UIUX-Conventions-Repository-2026-12-01-r4.1.bundle gui3-uiux-conventions
 cd gui3-uiux-conventions
 npm run packages
 npm run check
 npm test
+npm run verify:release:test
 ```
 
 The repository ZIP opens directly at this same source tree. From an extracted ZIP you can run the npm commands above without initializing Git. If you **already have a local repository**, use the [existing-checkout instructions](docs/local-git.md) to preview and integrate changes on a review branch.
@@ -30,7 +31,7 @@ The root checks run offline without a dependency install. Open [the VS Code work
 
 ## Release and compatibility
 
-Use the **r4 consumer runtime** to install or try one of the thirteen selected packages. Its filename is `GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip`. Use this repository to edit a package. The ZIP and cloneable bundle represent the same Git tree at `release/repo-2026-11-30-r4`, a direct descendant of `release/repo-2026-11-30-r3.1`. The published checksum receipt identifies the runtime ZIP, repository ZIP, and Git bundle. [Current downloads](https://drive.google.com/drive/folders/1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM) · [Selection and host compatibility](https://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit#gid=480263902)
+Use the **r4 consumer runtime** to install or try one of the thirteen selected packages. Its filename is `GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip`. Use this repository to edit a package. **Repository edition r4.1** includes the offline release checker accepted in Iteration 0007. The source ZIP and Git bundle share the tagged tree at `release/repo-2026-12-01-r4.1`, a descendant of the published r4 source and the accepted checker commit `16a746ae`. The three entries in `GUI3-Latest-Standard-2026-12-01-r4.1.sha256` identify the r4 runtime ZIP, r4.1 source ZIP and r4.1 bundle. [Current downloads](https://drive.google.com/drive/folders/1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM) · [Selection and host compatibility](https://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit#gid=480263902)
 
 The r4 selection carries the same thirteen package versions and npm tarball digests as r3. Five carry formal mature pins. The remaining selections have a named working scope, including the bridge’s SVG support. Inspect the exact replay and owner in the [package catalog](config/package-catalog.json). Patterns alpha.1 is still held in Dev.
 
