@@ -56,15 +56,26 @@ def search(query, directory, k):
         raise SystemExit("Zilliz returned an incomplete hit.") from None
 
 
-def parse_args():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query")
     parser.add_argument("--dir", dest="directory", help="Exact top_dir, e.g. packages/gui3-containers")
     parser.add_argument("-k", type=int, default=8, help="Number of results (default 8)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if not args.query.strip() or not 1 <= args.k <= 16384:
         parser.error("Supply a nonempty query and a result count between 1 and 16384.")
     return parser, args
+
+
+def redact_hits(hits):
+    # Protect output even if an older index contains a configured credential.
+    for hit in hits:
+        for field, value in hit.items():
+            if isinstance(value, str):
+                for name in ("ZILLIZ_URI", "ZILLIZ_TOKEN", "GEMINI_API_KEY"):
+                    value = value.replace(os.environ[name], "[redacted]")
+                hit[field] = value
+    return hits
 
 
 def main():
@@ -86,14 +97,7 @@ def main():
         hits = search(args.query, args.directory, args.k)
     except Exception:
         parser.exit(1, "Invalid service configuration or search response.\n")
-    # Protect output even if an older index contains a configured credential.
-    for hit in hits:
-        for field, value in hit.items():
-            if isinstance(value, str):
-                for name in names:
-                    value = value.replace(os.environ[name], "[redacted]")
-                hit[field] = value
-    print(json.dumps(hits, ensure_ascii=False, indent=2))
+    print(json.dumps(redact_hits(hits), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

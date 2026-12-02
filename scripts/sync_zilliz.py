@@ -3,7 +3,6 @@
 
 import argparse
 from collections import defaultdict
-import hashlib
 import json
 import logging
 import os
@@ -16,6 +15,11 @@ from google import genai
 from google.genai import errors, types
 from pymilvus import DataType, Function, FunctionType, MilvusClient
 
+if __package__:
+    from .rag_chunks import MAX_TEXT, ChunkError, chunks
+else:
+    from rag_chunks import MAX_TEXT, ChunkError, chunks
+
 ROOT = Path(__file__).resolve().parents[1]
 COLLECTION = "code_chunks"
 META = "__meta__"
@@ -24,7 +28,6 @@ MODEL = "gemini-embedding-001"
 DIM = 768
 BATCH = 64
 MAX_FILE = 500 * 1024
-MAX_TEXT = 8192
 SECRET_NAMES = ("ZILLIZ_URI", "ZILLIZ_TOKEN", "GEMINI_API_KEY")
 SKIP_DIRS = {
     ".git", "node_modules", "out", "dist", "build", ".build", ".next", "target",
@@ -122,55 +125,6 @@ def blobs_at(head, paths):
             if path is not None and mode in (b"100644", b"100755") and source_path(path):
                 blobs[path] = oid.decode("ascii")
     return blobs
-
-
-def top_dir(path):
-    parts = path.split("/")[:-1]
-    prefix = "/".join(parts[:2]) or "."
-    if len(prefix.encode()) > 128 and parts:
-        prefix = parts[0]
-    if len(prefix.encode()) > 128 or len(path.encode()) > 512:
-        raise SyncError("A tracked path exceeds the collection's UTF-8 byte limit.")
-    return prefix
-
-
-def chunks(path, source):
-    directory = top_dir(path)
-    lines = [line.encode("utf-8") for line in source.splitlines(keepends=True)]
-
-    def header(first, last):
-        return f"// File: {path}:{first + 1}-{last}\n"
-
-    def row(first, last, body):
-        tagged = header(first, last) + body.decode("utf-8")
-        key = hashlib.sha256(f"{path}\0{tagged}".encode("utf-8")).hexdigest()[:32]
-        return dict(id=key, top_dir=directory, file_path=path, start_line=first + 1,
-                    end_line=last, text=tagged)
-
-    first = 0
-    while first < len(lines):
-        last, size = first, 0
-        while last < min(first + 80, len(lines)):
-            size += len(lines[last])
-            if len(header(first, last + 1).encode()) + size > MAX_TEXT:
-                break
-            last += 1
-        if last == first:
-            # Split an oversized line at UTF-8 character boundaries. Each part
-            # still points to the exact original line in the checkout.
-            data = lines[first]
-            capacity = MAX_TEXT - len(header(first, first + 1).encode())
-            offset = 0
-            while offset < len(data):
-                piece = data[offset:offset + capacity].decode("utf-8", "ignore").encode()
-                yield row(first, first + 1, piece)
-                offset += len(piece)
-            first += 1
-        else:
-            yield row(first, last, b"".join(lines[first:last]))
-            if last == len(lines):
-                break
-            first = last - 10 if last - first > 10 else last
 
 
 def read_chunks(path, oid, secret_values):
@@ -343,7 +297,7 @@ def main():
             db.close()
     except subprocess.CalledProcessError:
         parser.exit(1, "Git could not read the checkpoint or source. Fetch history or run --full in Colab.\n")
-    except SyncError as exc:
+    except (SyncError, ChunkError) as exc:
         parser.exit(1, f"{exc}\n")
     except errors.APIError as exc:
         status = exc.code if isinstance(exc.code, int) and 100 <= exc.code <= 599 else "unknown"

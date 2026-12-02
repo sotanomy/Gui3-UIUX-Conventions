@@ -16,6 +16,7 @@ from uuid import uuid4
 
 from scripts import rag_search as search
 from scripts import rag_search_github as hosted
+from scripts import rag_search_refs as refs
 from scripts import sync_zilliz as sync
 
 
@@ -221,7 +222,12 @@ class SyncTests(unittest.TestCase):
 class HttpTests(unittest.TestCase):
     def test_hosted_search_from_codex_uses_only_its_own_private_run(self):
         query, directory = "--quoted \"Activity Bar\"\nfocus", "packages/a b"
-        hits = [{"file_path": "a.ts", "start_line": 1, "end_line": 2, "text": "source"}]
+        blob = b"source\nline 2\n"
+        row = next(sync.chunks("a.ts", blob.decode()))
+        hits = [{key: row[key] for key in ("file_path", "start_line", "end_line", "text")}]
+        log = (f"search\tQuery\t2026-01-01T00:10:53.123Z {refs.STATE_MARKER}"
+               + json.dumps({"count": 1, "commits": ["a" * 40]}) + "\n"
+               + refs.HIT_MARKER + json.dumps(["a.ts", row["id"]]))
         with patch.dict(os.environ, {}, clear=True), patch("sys.argv", [
                 "rag_search.py", "-k", "2", "--dir", directory, "--", query]), \
                 patch.object(os, "execvp", side_effect=SystemExit(0)) as launch:
@@ -238,13 +244,41 @@ class HttpTests(unittest.TestCase):
                                  "inputs": {"query": query, "directory": directory, "limit": "2"}})
                 return '{"workflow_run_id": 4321}'
             self.assertIn("4321", args)
-            if args[1] == "download":
-                self.assertIn("rag-results", args)
-                (Path(args[args.index("--dir") + 1]) / "hits.json").write_text(json.dumps(hits))
+            if args[1] == "view":
+                self.assertIn("--log", args)
+                return log
 
-        with patch.object(hosted, "gh", side_effect=fake_gh) as gh:
+        with patch.object(hosted, "gh", side_effect=fake_gh) as gh, patch.object(hosted, "read_blob", return_value=blob):
             self.assertEqual(hosted.search_on_github(query, directory, 2), hits)
             self.assertEqual(gh.call_count, 4)
+
+    def test_private_references_preserve_rank_and_verify_oversized_unicode_lines(self):
+        path = "packages/子/test.ts"
+        source = "αβγ" * 3000 + "different tail\n"
+        rows = list(sync.chunks(path, source))
+        query_hits = [rows[-1].copy(), rows[0].copy()]
+        env = {k: uuid4().hex for k in sync.SECRET_NAMES}
+        current, pending = "a" * 40, "b" * 40
+        env["GITHUB_SHA"] = current
+        snapshots = [{"__meta__": current}, {"__sync_target__": pending}]
+        with patch.dict(os.environ, env), patch.object(refs, "index_state", side_effect=snapshots), \
+                patch.object(search, "search", return_value=query_hits), redirect_stdout(io.StringIO()) as out:
+            refs.emit_references({"query": "search input"})
+        log = out.getvalue()
+        self.assertNotIn("different tail", log)
+        self.assertNotIn("search input", log)
+        self.assertIn(current, log)
+        self.assertIn(pending, log)
+        def blob(rev, unused_path):
+            return source.encode() if rev == current else b"newer source without the indexed match"
+        with patch.object(hosted, "read_blob", side_effect=blob), patch("sys.stderr", new_callable=io.StringIO) as err:
+            result = hosted.resolve_results(log, "run")
+        self.assertIn("first index build", err.getvalue())
+        self.assertEqual([h["text"] for h in result], [r["text"] for r in query_hits])
+        with patch.object(hosted, "read_blob", return_value=b"wrong source"), self.assertRaisesRegex(SystemExit, "verify"):
+            hosted.resolve_results(log, "run")
+        with self.assertRaisesRegex(SystemExit, "incomplete"):
+            hosted.resolve_results(log.splitlines()[0], "run")
 
     def test_missing_runner_secrets_do_not_dispatch_another_workflow(self):
         with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}, clear=True), \
