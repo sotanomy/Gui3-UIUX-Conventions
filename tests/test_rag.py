@@ -15,6 +15,7 @@ from unittest.mock import Mock, patch
 from uuid import uuid4
 
 from scripts import rag_search as search
+from scripts import rag_search_github as hosted
 from scripts import sync_zilliz as sync
 
 
@@ -81,9 +82,9 @@ class SyncTests(unittest.TestCase):
         self.git("commit", "-qm", "fixture")
         return self.git("rev-parse", "HEAD").decode().strip()
 
-    def run_sync(self, full=False, init=False):
+    def run_sync(self, full=False, init=False, auto=False):
         with redirect_stdout(io.StringIO()) as out:
-            sync.run(self.db, argparse.Namespace(full=full, init_only=init))
+            sync.run(self.db, argparse.Namespace(full=full, init_only=init, auto_bootstrap=auto))
         return out.getvalue()
 
     def test_schema_and_ci_guard(self):
@@ -99,6 +100,49 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(schema.functions[0].type, sync.FunctionType.BM25)
         self.assertIn("--full once in Colab", self.run_sync())
         self.assertEqual(self.db.rows, {})
+        self.assertFalse(self.calls)
+
+    def test_automatic_bootstrap_resumes_batches_and_then_uses_git_diff(self):
+        for n in range(65):
+            (self.root / f"source{n}.ts").write_text(f"source {n}\n")
+        self.commit()
+        embed = self.embedding.side_effect
+
+        def interrupted(**kwargs):
+            if len(kwargs["contents"]) == 1:
+                raise RuntimeError("interrupted")
+            return embed(**kwargs)
+
+        self.embedding.side_effect = interrupted
+        with self.assertRaises(RuntimeError):
+            self.run_sync(auto=True)
+        self.assertNotIn(sync.META, self.db.rows)
+        self.assertTrue(self.db.rows[sync.PENDING]["end_line"])
+        self.embedding.side_effect = embed
+        self.calls.clear()
+        self.run_sync(auto=True)
+        self.assertEqual([len(c) for c in self.calls], [1])
+        self.assertNotIn(sync.PENDING, self.db.rows)
+        self.calls.clear()
+        self.assertIn("Already indexed", self.run_sync(auto=True))
+        (self.root / "source3.ts").write_text("changed\n")
+        head = self.commit()
+        with patch.object(sync, "changed_paths", wraps=sync.changed_paths) as delta:
+            self.run_sync(auto=True)
+        delta.assert_called_once()
+        self.assertEqual(self.db.rows[sync.META]["text"], head)
+        self.assertEqual([len(c) for c in self.calls], [1])
+
+    def test_auto_reconciles_when_a_checkpoint_commit_is_unavailable(self):
+        (self.root / "focus.ts").write_text("restored focus\n")
+        head = self.commit()
+        self.run_sync(auto=True)
+        self.db.rows[sync.META]["text"] = "0" * 40
+        self.db.rows["orphan"] = dict(id="orphan", file_path="retired.ts")
+        self.calls.clear()
+        self.run_sync(auto=True)
+        self.assertNotIn("orphan", self.db.rows)
+        self.assertEqual(self.db.rows[sync.META]["text"], head)
         self.assertFalse(self.calls)
 
     def test_unicode_byte_limits_overlap_and_stable_ids(self):
@@ -175,6 +219,42 @@ class SyncTests(unittest.TestCase):
 
 
 class HttpTests(unittest.TestCase):
+    def test_hosted_search_from_codex_uses_only_its_own_private_run(self):
+        query, directory = "--quoted \"Activity Bar\"\nfocus", "packages/a b"
+        hits = [{"file_path": "a.ts", "start_line": 1, "end_line": 2, "text": "source"}]
+        with patch.dict(os.environ, {}, clear=True), patch("sys.argv", [
+                "rag_search.py", "-k", "2", "--dir", directory, "--", query]), \
+                patch.object(os, "execvp", side_effect=SystemExit(0)) as launch:
+            with self.assertRaises(SystemExit):
+                search.main()
+        cmd = launch.call_args.args[1]
+        self.assertEqual(cmd[2:], ["-k", "2", "--dir=" + directory, "--", query])
+
+        def fake_gh(args, **kwargs):
+            if "--jq" in args:
+                return "private\n"
+            if args[0] == "api":
+                self.assertEqual(kwargs["payload"], {"ref": "main", "return_run_details": True,
+                                 "inputs": {"query": query, "directory": directory, "limit": "2"}})
+                return '{"workflow_run_id": 4321}'
+            self.assertIn("4321", args)
+            if args[1] == "download":
+                self.assertIn("rag-results", args)
+                (Path(args[args.index("--dir") + 1]) / "hits.json").write_text(json.dumps(hits))
+
+        with patch.object(hosted, "gh", side_effect=fake_gh) as gh:
+            self.assertEqual(hosted.search_on_github(query, directory, 2), hits)
+            self.assertEqual(gh.call_count, 4)
+
+    def test_missing_runner_secrets_do_not_dispatch_another_workflow(self):
+        with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}, clear=True), \
+                patch("sys.argv", ["rag_search.py", "test"]), patch.object(os, "execvp") as launch, \
+                patch("sys.stderr", new_callable=io.StringIO) as err:
+            with self.assertRaises(SystemExit):
+                search.main()
+            launch.assert_not_called()
+            self.assertIn("Missing environment variables", err.getvalue())
+
     def test_hybrid_requests_and_formatted_output(self):
         env = {k: uuid4().hex for k in sync.SECRET_NAMES}
         env["ZILLIZ_URI"] = "https://" + uuid4().hex + ".invalid"

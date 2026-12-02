@@ -1,0 +1,57 @@
+name: Search code index
+
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: Search text
+        required: true
+        type: string
+      directory:
+        description: Exact top_dir (optional)
+        required: false
+        type: string
+      limit:
+        description: Number of hits
+        default: '8'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      - name: Query the private index
+        env:
+          ZILLIZ_URI: ${{ secrets.ZILLIZ_URI }}
+          ZILLIZ_TOKEN: ${{ secrets.ZILLIZ_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        shell: python
+        run: |
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          inputs = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["inputs"]
+          cmd = [sys.executable, "scripts/rag_search.py", "-k", inputs.get("limit") or "8"]
+          if inputs.get("directory"):
+              cmd.append("--dir=" + inputs["directory"])
+          with (Path(os.environ["RUNNER_TEMP"]) / "hits.json").open("w") as output:
+              sys.exit(subprocess.run([*cmd, "--", inputs["query"]], stdout=output).returncode)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rag-results
+          path: ${{ runner.temp }}/hits.json
+          if-no-files-found: error
+          retention-days: 1

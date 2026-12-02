@@ -23,7 +23,7 @@ The root checks run offline without a dependency install. Open [the VS Code work
 
 ## Find the code
 
-Run `python3 scripts/rag_search.py "keyboard focus restoration"` to find source by meaning and exact terms. Add `--dir packages/gui3-containers` to search one package. [Credentials and initial indexing](docs/code-search.md)
+Run `python3 scripts/rag_search.py "keyboard focus restoration"` to find source by meaning and exact terms. Add `--dir packages/gui3-containers` to search one package. [Codex access and automatic indexing](docs/code-search.md)
 
 | To work on… | Start here |
 | --- | --- |
