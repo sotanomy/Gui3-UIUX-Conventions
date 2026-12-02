@@ -56,7 +56,7 @@ def search(query, directory, k):
         raise SystemExit("Zilliz returned an incomplete hit.") from None
 
 
-def main():
+def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query")
     parser.add_argument("--dir", dest="directory", help="Exact top_dir, e.g. packages/gui3-containers")
@@ -64,8 +64,22 @@ def main():
     args = parser.parse_args()
     if not args.query.strip() or not 1 <= args.k <= 16384:
         parser.error("Supply a nonempty query and a result count between 1 and 16384.")
+    return parser, args
+
+
+def main():
+    parser, args = parse_args()
     names = ("ZILLIZ_URI", "ZILLIZ_TOKEN", "GEMINI_API_KEY")
     missing = [name for name in names if not os.environ.get(name)]
+    if len(missing) == len(names) and os.environ.get("GITHUB_ACTIONS") != "true":
+        helper = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rag_search_github.py")
+        cmd = ["python3", helper, "-k", str(args.k)]
+        if args.directory is not None:
+            cmd.append("--dir=" + args.directory)
+        try:
+            os.execvp("python3", [*cmd, "--", args.query])
+        except OSError:
+            parser.exit(1, "Run scripts/rag_search_github.py with your Python interpreter.\n")
     if missing:
         parser.exit(1, "Missing environment variables: " + ", ".join(missing) + "\n")
     try:

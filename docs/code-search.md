@@ -1,38 +1,24 @@
 # Private code search
 
-From the repository root, search `main` with ordinary Python 3.
+From a checkout of this repository, use the same command in Codex and in a terminal.
 
 ```sh
 python3 scripts/rag_search.py "Where is keyboard focus restored?"
 python3 scripts/rag_search.py "Activity Bar" --dir packages/gui3-containers -k 4
 ```
 
-Each JSON hit identifies a committed file, its inclusive one-based line range and the matching text. `--dir` matches the first two directory components, one component for a shallower path, or `.` for a root file. The search combines Gemini dense retrieval and Zilliz BM25 using reciprocal rank fusion.
+Each JSON hit identifies a file on `main`, its inclusive one-based line range and matching text. The search combines Gemini dense retrieval with Zilliz BM25 using reciprocal rank fusion. `--dir` matches the first two directory components, one for a shallower directory, or `.` for root files.
 
-## Set up the collection
+## Access from Codex
 
-Use a private Zilliz Cloud database that supports full-text search and a Gemini API key with access to `gemini-embedding-001`. Use a dedicated `code_chunks` collection for this repository. The sync sends eligible committed source text to Gemini for embedding and stores it with the vectors in Zilliz. Search sends the query to both services.
+When the three service variables are absent, the CLI uses the authenticated GitHub CLI to dispatch **Search code index** on `main` in this private repository. GitHub uses the repository secrets to run the query. The command waits for its own run and downloads its JSON result from a private artifact with one-day retention. The GitHub identity needs permission to dispatch workflows and read their results. [Search workflow](../.github/workflows/search-rag.yml)
 
-Set `ZILLIZ_URI`, `ZILLIZ_TOKEN` and `GEMINI_API_KEY` as repository Actions secrets and as environment variables in the session that runs the CLI. Use the HTTPS cluster endpoint shown in Zilliz Connect. A local search requires no Python packages. [Repository Actions secrets](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/settings/secrets/actions)
+A session with all three variables set calls Gemini and Zilliz directly using the Python standard library. A partially configured session reports the missing names.
 
-## Bootstrap and verify in Colab
+## Automatic indexing
 
-Open a checkout of the private repository’s `main` branch in Colab. Add the three named values to Colab Secrets and grant that notebook access. Load them into the runtime without displaying them.
+Set `ZILLIZ_URI`, `ZILLIZ_TOKEN` and `GEMINI_API_KEY` as repository Actions secrets. Use the HTTPS Zilliz Cloud endpoint, a dedicated `code_chunks` collection supporting full-text search, and a Gemini API project with access to `gemini-embedding-001`. Indexing sends eligible committed source to Gemini for embedding and stores the text and vectors in Zilliz. Queries go to both services. [Repository Actions secrets](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/settings/secrets/actions)
 
-```python
-import os
-from google.colab import userdata
+**Sync code search** builds the first index automatically, then processes the Git diff from its saved commit on each push to `main`. A daily run at 08:37 UTC catches up after a service failure or quota reset. An interrupted full build reuses successfully stored chunks. A missing Git checkpoint triggers reconciliation against the current tree. An up-to-date run exits after checking the checkpoint. [Sync runs](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/sync-rag.yml)
 
-for name in ("ZILLIZ_URI", "ZILLIZ_TOKEN", "GEMINI_API_KEY"):
-    os.environ[name] = userdata.get(name)
-```
-
-From the checkout root, run the commands below. In a Colab notebook use a `%%bash` cell, or install the two sync packages with `%pip install pymilvus google-genai` and invoke the scripts directly.
-
-```sh
-uv run --with pymilvus --with google-genai python3 scripts/sync_zilliz.py --init-only
-python3 scripts/rag_search.py "test connectivity"
-uv run --with pymilvus --with google-genai python3 scripts/sync_zilliz.py --full
-```
-
-An empty JSON array is a successful search against an initialized empty collection. Run the first full sync once before relying on search results. Then pushes to `main` and manual runs synchronize from the saved Git commit. Run one writer at a time, including manual Colab runs. If a checkpoint is unavailable after history is rewritten, use `--full` to reconcile from the current `main` checkout. A full reconciliation reuses stored IDs and removes obsolete rows.
+For a direct connectivity check from a session with the service variables set, run `uv run --with pymilvus --with google-genai python3 scripts/sync_zilliz.py --init-only` followed by `python3 scripts/rag_search.py "test connectivity"`. The local sync command without flags retains its first-run guard. The workflow explicitly selects `--auto-bootstrap`.

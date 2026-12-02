@@ -1,6 +1,6 @@
 # Working on GUI3
 
-Start cross-repository code discovery with `python3 scripts/rag_search.py "<query>" [--dir <top_dir>]`. This combines semantic and BM25 search. Open the returned files at their reported line numbers before doing a broad directory scan. Omit the brackets when passing a directory, for example `--dir packages/gui3-containers`. The shared index follows the bootstrapped `main` branch. Use targeted local searches for unindexed changes or when the service is unavailable.
+Start cross-repository code discovery with `python3 scripts/rag_search.py "<query>" [--dir <top_dir>]`. This combines semantic and BM25 search. Open the returned files at their reported line numbers before doing a broad directory scan. Omit the brackets when passing a directory, for example `--dir packages/gui3-containers`. In Codex, the command uses the private GitHub search workflow when service credentials are absent. The index builds automatically and follows `main`. Use targeted local searches for unindexed changes or when the service is unavailable.
 
 Read the package’s own AGENTS.md when present. Use the root README and config/package-catalog.json to locate the selected package, its exact version and its compatibility copies. Read its node plan in plans-specs before changing public behavior.
 

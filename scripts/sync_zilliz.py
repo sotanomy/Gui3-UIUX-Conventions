@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 from pymilvus import DataType, Function, FunctionType, MilvusClient
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -223,7 +223,13 @@ def synchronize(db, base, head, full):
         if embedder is None:
             if not os.environ.get("GEMINI_API_KEY"):
                 raise SyncError("Set GEMINI_API_KEY in the environment before embedding documents.")
-            embedder = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+            embedder = genai.Client(
+                api_key=os.environ["GEMINI_API_KEY"],
+                http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(
+                    attempts=6, initial_delay=8, max_delay=65,
+                    http_status_codes=[429, 500, 502, 503, 504],
+                )),
+            )
         response = embedder.models.embed_content(
             model=MODEL, contents=[row["text"] for row in new_rows],
             config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT",
@@ -236,6 +242,8 @@ def synchronize(db, base, head, full):
             row["embedding"] = vector.values
         db.upsert(collection_name=COLLECTION, data=new_rows)
         embedded += len(new_rows)
+        if embedded == BATCH or embedded % 1024 == 0:
+            print(f"Stored {embedded} new chunks.", flush=True)
         new_rows.clear()
 
     try:
@@ -267,6 +275,16 @@ def synchronize(db, base, head, full):
     print(f"Indexed {head[:12]}: embedded {embedded} new chunks and removed {len(stale)} stale chunks.")
 
 
+def available_commit(sha):
+    if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", sha):
+        return False
+    try:
+        git("cat-file", "-e", sha + "^{commit}")
+    except subprocess.CalledProcessError:
+        return False
+    return True
+
+
 def run(db, args):
     ensure_collection(db)
     if args.init_only:
@@ -276,17 +294,23 @@ def run(db, args):
                                          output_fields=["id", "text", "end_line"],
                                          consistency_level="Strong")}
     last = state.get(META, {}).get("text")
-    if not last and not args.full:
+    pending = state.get(PENDING)
+    full = args.full
+    if not last and not full and not args.auto_bootstrap:
         print("Run scripts/sync_zilliz.py --full once in Colab to bootstrap the index.")
         return
     head = git("rev-parse", "--verify", "HEAD^{commit}").decode().strip()
-    pending = state.get(PENDING)
-    if not args.full:
+    if not full:
         saved = [last] + ([pending["text"]] if pending else [])
-        if any(not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", s) for s in saved):
-            raise SyncError("Invalid checkpoint. Reconcile with --full in Colab.")
-        if pending and pending["end_line"]:
+        resume_full = bool(pending and pending["end_line"])
+        if resume_full and not args.auto_bootstrap:
             raise SyncError("An interrupted full sync needs --full in Colab.")
+        if resume_full or not all(available_commit(sha) for sha in saved):
+            if not args.auto_bootstrap:
+                raise SyncError("Unavailable checkpoint. Reconcile with --full.")
+            full = True
+            print("Reconciling the committed tree. Existing chunks will be reused.", flush=True)
+    if not full:
         if pending and pending["text"] not in (last, head):
             # Finish an interrupted incremental commit before moving the marker
             # again, even if a later push reverted a partially indexed change.
@@ -295,7 +319,7 @@ def run(db, args):
         if head == last and not pending:
             print(f"Already indexed {head[:12]}.")
             return
-    synchronize(db, last, head, args.full)
+    synchronize(db, last, head, full)
 
 
 def main():
@@ -303,6 +327,8 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--init-only", action="store_true", help="Create the collection and exit.")
     modes.add_argument("--full", action="store_true", help="Reconcile the entire committed tree.")
+    modes.add_argument("--auto-bootstrap", action="store_true",
+                       help="Initialize or resume a full build if needed, then sync incrementally.")
     args = parser.parse_args()
     missing = [k for k in SECRET_NAMES[:2] if not os.environ.get(k)]
     if missing:
@@ -319,6 +345,16 @@ def main():
         parser.exit(1, "Git could not read the checkpoint or source. Fetch history or run --full in Colab.\n")
     except SyncError as exc:
         parser.exit(1, f"{exc}\n")
+    except errors.APIError as exc:
+        status = exc.code if isinstance(exc.code, int) and 100 <= exc.code <= 599 else "unknown"
+        hint = {
+            400: "Check the API key, embedding model and request limits.",
+            401: "Check the Gemini API key.",
+            403: "Check API key permissions and Gemini API access.",
+            404: "Check that gemini-embedding-001 is available for this API project.",
+            429: "The embedding quota or rate limit was reached. Stored batches can be resumed.",
+        }.get(status, "The service request failed. Stored batches can be resumed.")
+        parser.exit(1, f"Gemini document embedding returned HTTP {status}. {hint}\n")
     except Exception as exc:
         parser.exit(1, f"Sync failed ({type(exc).__name__}). Check the service credentials, "
                        "schema, quota and network, then retry.\n")
