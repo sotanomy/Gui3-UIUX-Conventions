@@ -1,0 +1,78 @@
+{
+  "name": "@gui3/patterns",
+  "version": "0.1.0-alpha.1",
+  "description": "Cross-widget UX recipes (MasterDetail) composing GUI3 Containers, Tree, Forms, Table, and Charts with state and focus continuity",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "MIT",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=18.20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./MasterDetail": {
+      "types": "./dist/MasterDetail.d.ts",
+      "import": "./dist/MasterDetail.js"
+    },
+    "./fixtures": {
+      "types": "./dist/fixtures.d.ts",
+      "import": "./dist/fixtures.js"
+    },
+    "./state": {
+      "types": "./dist/state.d.ts",
+      "import": "./dist/state.js"
+    },
+    "./styles.css": "./src/styles.css",
+    "./registry": "./registry/patterns.registry.json",
+    "./registry/patterns.registry.json": "./registry/patterns.registry.json",
+    "./registry/patterns.registry.schema.json": "./registry/patterns.registry.schema.json",
+    "./registry/node.graph.schema.json": "./registry/node.graph.schema.json",
+    "./node.graph.json": "./node.graph.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/*.css",
+    "registry",
+    "notices",
+    "node.graph.json",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "peerDependencies": {
+    "@gui3/tokens": "0.4.0",
+    "@gui3/ux-core": "0.1.0",
+    "@gui3/primitives": "0.1.0-alpha.2",
+    "@gui3/containers": "0.1.0-alpha.3",
+    "@gui3/tree": "0.1.0-alpha.1",
+    "@gui3/forms": "0.1.0-alpha.1",
+    "@gui3/table": "0.1.0-alpha.2",
+    "@gui3/charts": "0.1.0",
+    "echarts": "^5.5.0 || ^6.0.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@gui3/lint": "0.1.0",
+    "@gui3/qa": "0.1.0-alpha.1",
+    "@gui3/standards": "0.4.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/sync-registry.mjs --write",
+    "lint": "node scripts/lint.mjs",
+    "check:manifest": "node scripts/check-manifest.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run build && npm run check:manifest && npm run lint && npm test",
+    "prepack": "npm run build"
+  }
+}

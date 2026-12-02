@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "description": "Planning interchange. Use existing product identifiers when equivalent. Keep upstream discovery, coverage mappings and evidence in separate inputs.",
+  "scope": [
+    "codeoss",
+    "artcraft",
+    "engineering"
+  ],
+  "mapping": [
+    "native",
+    "equivalent",
+    "addition"
+  ],
+  "status": [
+    "verified",
+    "partial",
+    "missing",
+    "unverified"
+  ],
+  "elementFields": [
+    "id",
+    "scope",
+    "family",
+    "source",
+    "host",
+    "ruleId",
+    "owner",
+    "support",
+    "mapping",
+    "caseIds",
+    "evidence"
+  ],
+  "detailFields": [
+    "user task and use/avoid guidance",
+    "host, region, parent and state owner",
+    "source revision, path, symbol or observed reference",
+    "stable rule, case, state, public package or native command",
+    "named tokens, dimensions, icons, responsive allocation",
+    "pointer and keyboard trigger",
+    "initial and final focus, Escape, accessible name",
+    "initial data, action, visible result and recovery",
+    "offline live route, script-free page and exact editable TSX or native integration recipe",
+    "test command, expected result, observed evidence and open host gates"
+  ],
+  "proposedRuleIds": [
+    "A16-BASE",
+    "A16-NATIVE",
+    "A16-DETAIL",
+    "A16-CANVAS",
+    "A16-TRACK",
+    "A16-FOCUS"
+  ],
+  "caseExamples": [
+    "A16-BASE/inventory",
+    "A16-NATIVE/host",
+    "A16-DETAIL/drilldown",
+    "A16-CANVAS/visibility-undo",
+    "A16-TRACK/pin-filter",
+    "A16-FOCUS/picker-return"
+  ],
+  "seedOnly": true,
+  "elementExamples": [
+    {
+      "id": "workbench.parts.activitybar",
+      "scope": "codeoss",
+      "family": "shell",
+      "source": "pinned Parts.ACTIVITYBAR_PART",
+      "host": [
+        "native-desktop",
+        "standalone-web"
+      ],
+      "ruleId": "A16-NATIVE",
+      "owner": "01",
+      "support": "unverified",
+      "mapping": "native",
+      "caseIds": [],
+      "evidence": []
+    },
+    {
+      "id": "gui3.canvas.layer-visibility",
+      "scope": "artcraft",
+      "family": "canvas",
+      "source": "PhotoCraft README at the pinned revision; engineering labels and keyboard policy are GUI3 design choices",
+      "host": [
+        "standalone-web"
+      ],
+      "ruleId": "A16-CANVAS",
+      "owner": "02",
+      "support": "unverified",
+      "mapping": "addition",
+      "caseIds": [
+        "A16-CANVAS/visibility-undo"
+      ],
+      "evidence": []
+    }
+  ],
+  "result": "A verified claim has passing evidence on the required host against the exact artifact. A native mapping requires host evidence, with a guide and Atlas route to it. Full baseline parity requires no present upstream entry missing from the mapping, zero unverified/partial/missing obligations in the claimed scope, and a reconciled discovery inventory. A strict superset also requires a separately verified addition."
+}

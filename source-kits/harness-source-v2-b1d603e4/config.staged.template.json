@@ -1,0 +1,140 @@
+{
+ "label": "STAGED acceptance — fill every TODO from slot 04's frozen staging handoff before running",
+ "chooser": "TODO: local path of slot 04's staged portable chooser HTML (downloaded by Drive file ID)",
+ "chooserIdentity": {
+  "driveFileId": "TODO",
+  "driveRevisionId": "TODO",
+  "name": "TODO",
+  "sourceZipDriveId": "TODO",
+  "sourceZipSha256": "TODO",
+  "siteStagingRevision": "TODO"
+ },
+ "historicalChooser": "/home/claude/inputs/hist-chooser/GUI3-Dev-Package-Decision-Atlas-N11-alpha.1.html",
+ "registry": "/home/claude/inputs/n11-registry/charts.registry.json",
+ "browsers": [
+  "chromium",
+  "chromium-full",
+  "firefox"
+ ],
+ "entries": [
+  "#package=N11",
+  "#decision=chart-data"
+ ],
+ "hostEntry": "#decision=chart-data",
+ "widths": [
+  320,
+  1280
+ ],
+ "routes": {
+  "charts": {
+   "atlas": "n11-0.1.0",
+   "link": "Released Charts Atlas · @gui3/charts 0.1.0",
+   "marker": "@gui3/charts 0.1.0",
+   "forbid": "@gui3/charts 0.1.0-alpha.1",
+   "expectSha": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4"
+  },
+  "host": {
+   "atlas": "n10-alpha.2-n11-0.1.0",
+   "link": "Table → Chart detail · N10 0.1.0-alpha.2 + N11 0.1.0",
+   "marker": "TODO: host version label text from slot 02 host-offline.html",
+   "expectSha": "TODO: SHA-256 of slot 02 host-offline.html"
+  }
+ },
+ "recipe": {
+  "button": "Open LineChart for Trend over time or sample order",
+  "codeProbe": "TelemetryLineExample",
+  "recipeId": "trend"
+ },
+ "fixture": "TODO: rows from slot 02 host source — [{rowId, title, series, renderer, x, pointIds, values}] for rows 0 and 1",
+ "historical": [
+  {
+   "atlas": "n10",
+   "marker": {
+    "role": "heading",
+    "name": "Register explorer"
+   }
+  },
+  {
+   "atlas": "n11",
+   "marker": "@gui3/charts 0.1.0-alpha.1"
+  },
+  {
+   "atlas": "n10-n11",
+   "marker": "N10 Table alpha.2 · N11 Charts alpha.1 · offline ECharts bridge",
+   "fixture": [
+    {
+     "rowId": 0,
+     "title": "Core clock samples",
+     "series": "Core clock",
+     "renderer": "svg",
+     "x": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "pointIds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "values": [
+      0,
+      2,
+      3,
+      null,
+      2
+     ]
+    },
+    {
+     "rowId": 1,
+     "title": "Bus clock samples",
+     "series": "Bus clock",
+     "renderer": "svg",
+     "x": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "pointIds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "focusOnly": true
+  }
+ ],
+ "unrelated": {
+  "atlas": "n09",
+  "kind": "unrelated",
+  "marker": {
+   "role": "heading",
+   "name": "@gui3/forms 0.1.0-alpha.1",
+   "regex": true
+  }
+ },
+ "historicalLinks": [
+  {
+   "href": "?atlas=n11"
+  },
+  {
+   "href": "?atlas=n10-n11"
+  }
+ ]
+}

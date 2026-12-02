@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.LINT.PASS",
+  "variant": "positive",
+  "package": "@gui3/lint",
+  "version": "0.1.0",
+  "population": "formalPin",
+  "rules": [
+    "LNT-REQ-001",
+    "LNT-REQ-003",
+    "ARCH-02"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./eslint",
+      "./eslint-config",
+      "./registry",
+      "./stylelint",
+      "./stylelint-config"
+    ],
+    "tsxSample": "import { Button } from '@gui3/primitives'; export const Ok = () => <Button>Run</Button>;",
+    "cssSample": ".gui3-root .ok { color: var(--gui3-editor-fg); }",
+    "diagnostics": []
+  },
+  "evaluatedFacts": {
+    "exportsComplete": true,
+    "validConsumerZeroErrors": true,
+    "rawControlRejected": true,
+    "privateImportAndRawColorRejected": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.LINT.POLICY_DETECTION_CONTRACT",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "validConsumerZeroErrors": true,
+      "rawControlRejected": true,
+      "privateImportAndRawColorRejected": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "PASS",
+    "findingId": null,
+    "summary": "Formal pin @gui3/lint@0.1.0 exports all 6 subpaths, passes compliant .gui3-root / @gui3/primitives consumers with 0 diagnostics, and flags raw <button>, private /src/ imports, unscoped selectors, and literal #hex colors."
+  }
+}

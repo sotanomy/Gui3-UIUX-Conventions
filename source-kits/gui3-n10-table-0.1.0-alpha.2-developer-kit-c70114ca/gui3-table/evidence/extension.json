@@ -1,0 +1,234 @@
+{
+  "candidate": "gui3-table-0.1.0-alpha.2.tgz",
+  "candidateSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+  "fixtureSourceSha256": "f3e2c470a5ef4871e8706128c6ea75b035b8802d2d5f84dfe96fa4ecf3163da5",
+  "scope": "Two host extensions use the public packed API. The aggregation and batchEditing entries are integration fixtures.",
+  "browsers": {
+    "chromium": {
+      "version": "158.0.8127.0",
+      "observations": [
+        {
+          "action": "Initial page",
+          "sum": {
+            "ids": [
+              0,
+              1
+            ],
+            "total": 21,
+            "page": 0,
+            "search": ""
+          },
+          "selection": {
+            "mode": "explicit",
+            "ids": []
+          }
+        },
+        {
+          "action": "Select numeric ID 0",
+          "sum": {
+            "ids": [
+              0,
+              1
+            ],
+            "total": 21,
+            "page": 0,
+            "search": ""
+          },
+          "selection": {
+            "mode": "explicit",
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "action": "Next page",
+          "sum": {
+            "ids": [
+              2
+            ],
+            "total": 12,
+            "page": 1,
+            "search": ""
+          },
+          "selection": {
+            "mode": "explicit",
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "action": "Search across the dataset",
+          "sum": {
+            "ids": [
+              0,
+              2
+            ],
+            "total": 22,
+            "page": 0,
+            "search": "Core"
+          },
+          "selection": {
+            "mode": "explicit",
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "action": "Select matching query",
+          "sum": {
+            "ids": [
+              0,
+              2
+            ],
+            "total": 22,
+            "page": 0,
+            "search": "Core"
+          },
+          "selection": {
+            "mode": "matching",
+            "excluded": [],
+            "search": "Core"
+          }
+        },
+        {
+          "action": "Exclude numeric ID 0",
+          "sum": {
+            "ids": [
+              0,
+              2
+            ],
+            "total": 22,
+            "page": 0,
+            "search": "Core"
+          },
+          "selection": {
+            "mode": "matching",
+            "excluded": [
+              0
+            ],
+            "search": "Core"
+          }
+        }
+      ],
+      "externalRequests": [],
+      "status": "passed"
+    },
+    "firefox": {
+      "version": "146.0.1",
+      "observations": [
+        {
+          "action": "Initial page",
+          "sum": {
+            "ids": [
+              0,
+              1
+            ],
+            "total": 21,
+            "page": 0,
+            "search": ""
+          },
+          "selection": {
+            "mode": "explicit",
+            "ids": []
+          }
+        },
+        {
+          "action": "Select numeric ID 0",
+          "sum": {
+            "ids": [
+              0,
+              1
+            ],
+            "total": 21,
+            "page": 0,
+            "search": ""
+          },
+          "selection": {
+            "mode": "explicit",
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "action": "Next page",
+          "sum": {
+            "ids": [
+              2
+            ],
+            "total": 12,
+            "page": 1,
+            "search": ""
+          },
+          "selection": {
+            "mode": "explicit",
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "action": "Search across the dataset",
+          "sum": {
+            "ids": [
+              0,
+              2
+            ],
+            "total": 22,
+            "page": 0,
+            "search": "Core"
+          },
+          "selection": {
+            "mode": "explicit",
+            "ids": [
+              0
+            ]
+          }
+        },
+        {
+          "action": "Select matching query",
+          "sum": {
+            "ids": [
+              0,
+              2
+            ],
+            "total": 22,
+            "page": 0,
+            "search": "Core"
+          },
+          "selection": {
+            "mode": "matching",
+            "excluded": [],
+            "search": "Core"
+          }
+        },
+        {
+          "action": "Exclude numeric ID 0",
+          "sum": {
+            "ids": [
+              0,
+              2
+            ],
+            "total": 22,
+            "page": 0,
+            "search": "Core"
+          },
+          "selection": {
+            "mode": "matching",
+            "excluded": [
+              0
+            ],
+            "search": "Core"
+          }
+        }
+      ],
+      "externalRequests": [],
+      "status": "passed"
+    }
+  },
+  "hostTypecheck": "passed",
+  "status": "passed"
+}

@@ -1,0 +1,830 @@
+{
+  "$description": "GUI3 shell and content sizing, type, motion and overlay hierarchy. org.gui3 mode overrides use the declared DTCG type. Unspecified modes inherit the default.",
+  "shell": {
+    "activity-bar-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Width of the vertical rail.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "codeoss-1.140.0",
+          "modes": {
+            "chromeCompact": {
+              "value": 36,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    },
+    "activity-item-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Vertical item height. Its hit area spans the entire rail width.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "codeoss-1.140.0",
+          "modes": {
+            "chromeCompact": {
+              "value": 28,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    },
+    "activity-icon-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Rendered activity glyph, centered in the rail cell.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-icon-atlas-6.3.0",
+          "modes": {
+            "chromeCompact": {
+              "value": 16,
+              "unit": "px"
+            }
+          },
+          "atlasPath": "gui3.icon.size.activityRail"
+        }
+      }
+    },
+    "tab-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 35,
+        "unit": "px"
+      },
+      "$description": "Editor tab-strip height, controlled by the independent compact-tabs setting.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "codeoss-1.140.0",
+          "modes": {
+            "tabsCompact": {
+              "value": 22,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    },
+    "activity-indicator-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Selected activity item leading-edge marker, independent of its keyboard focus outline.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "codeoss-1.140.0"
+        }
+      }
+    }
+  },
+  "layout": {
+    "sidebar-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Initial width for a standalone workbench. Preserve the user resize.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "sidebar-min-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 170,
+        "unit": "px"
+      },
+      "$description": "Native minimum inline size when visible. A narrow feature may require a larger content area.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "codeoss-1.140.0"
+        }
+      }
+    },
+    "view-title-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 35,
+        "unit": "px"
+      },
+      "$description": "Title of a view container in the sidebar.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "codeoss-1.140.0"
+        }
+      }
+    },
+    "pane-header-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "Header of a collapsible pane.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "codeoss-1.140.0"
+        }
+      }
+    },
+    "status-bar-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "Height of the native status bar.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "codeoss-1.140.0"
+        }
+      }
+    },
+    "title-bar-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 35,
+        "unit": "px"
+      },
+      "$description": "Custom title bar with the Command Center. Other platforms and configurations may use different heights.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "codeoss-1.140.0"
+        }
+      }
+    },
+    "data-line-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Read-only telemetry line with no embedded buttons.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "indent-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Horizontal increment for each nested tree level.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "codeoss-1.140.0"
+        }
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "Divider and control stroke.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Width of a visible keyboard-focus outline.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "radius-control": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Corner radius for a field or toolbar button.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "radius-widget": {
+      "$type": "dimension",
+      "$value": {
+        "value": 5,
+        "unit": "px"
+      },
+      "$description": "Corner radius for an overlay surface.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-icon-atlas-6.3.0"
+        }
+      }
+    },
+    "popover-header-shift": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Amount the toolbar may grow when its popover opens.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-icon-atlas-6.3.0",
+          "atlasPath": "gui3.icon.toolbar.headerShiftOnPopover"
+        }
+      }
+    },
+    "inspector-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      },
+      "$description": "Initial auxiliary pane width when shown.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "splitter-hit-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Hit strip surrounding a visible one-pixel divider.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "space-1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Spacing step for padding and gaps.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "space-2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Spacing step for padding and gaps.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "space-3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Spacing step for padding and gaps.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "space-4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Spacing step for padding and gaps.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "space-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Spacing step for padding and gaps.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "space-6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Spacing step for padding and gaps.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "space-8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Spacing step for padding and gaps.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    }
+  },
+  "icon": {
+    "icon-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Canonical inline/action glyph.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-icon-atlas-6.3.0",
+          "atlasPath": "gui3.icon.size.canonical"
+        }
+      }
+    },
+    "icon-compact-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Compact adornment or secondary marker.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-icon-atlas-6.3.0",
+          "atlasPath": "gui3.icon.size.compact"
+        }
+      }
+    },
+    "icon-status-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Glyph in a status item.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-icon-atlas-6.3.0",
+          "atlasPath": "gui3.icon.size.statusbar"
+        }
+      }
+    }
+  },
+  "type": {
+    "font-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      },
+      "$description": "Workbench UI text.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "codeoss-1.140.0",
+          "host": [
+            "font-size"
+          ]
+        }
+      }
+    },
+    "font-size-small": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Supporting information such as units.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "font-size-status": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Status bar text.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "codeoss-1.140.0"
+        }
+      }
+    },
+    "line-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "Default line box for compact content.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "font-ui": {
+      "$type": "fontFamily",
+      "$value": [
+        "Inter",
+        "Segoe UI",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "Host UI typeface with the atlas offline system stack.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-icon-atlas-6.3.0",
+          "host": [
+            "font-family"
+          ]
+        }
+      }
+    },
+    "font-mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "SFMono-Regular",
+        "Consolas",
+        "Liberation Mono",
+        "monospace"
+      ],
+      "$description": "Monospace stack for identifiers, register values and numeric comparison.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-icon-atlas-6.3.0",
+          "host": [
+            "editor-font-family"
+          ]
+        }
+      }
+    }
+  },
+  "density": {
+    "row-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "Custom tree item. Native Explorer rows remain host-managed.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "codeoss-1.140.0",
+          "modes": {
+            "comfortable": {
+              "value": 32,
+              "unit": "px"
+            },
+            "touch": {
+              "value": 44,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    },
+    "table-row-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Minimum single-line body row in an interactive data table.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-compact-react-table-2.6.0",
+          "modes": {
+            "comfortable": {
+              "value": 36,
+              "unit": "px"
+            },
+            "touch": {
+              "value": 44,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    },
+    "control-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "Standalone field, picker or toolbar button.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-icon-atlas-6.3.0",
+          "modes": {
+            "comfortable": {
+              "value": 32,
+              "unit": "px"
+            },
+            "touch": {
+              "value": 44,
+              "unit": "px"
+            }
+          },
+          "atlasPath": "gui3.icon.toolbar.controlHeight"
+        }
+      }
+    },
+    "action-target-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Square minimum command hit area outside compressed native trees.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0",
+          "modes": {
+            "comfortable": {
+              "value": 32,
+              "unit": "px"
+            },
+            "touch": {
+              "value": 44,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    },
+    "toolbar-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Minimum feature toolbar height when closed or showing a popover.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-icon-atlas-6.3.0",
+          "modes": {
+            "comfortable": {
+              "value": 44,
+              "unit": "px"
+            },
+            "touch": {
+              "value": 52,
+              "unit": "px"
+            }
+          },
+          "atlasPath": "gui3.icon.toolbar.restingHeight"
+        }
+      }
+    },
+    "table-header-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "Column-header band. Taller content can grow.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0",
+          "modes": {
+            "comfortable": {
+              "value": 36,
+              "unit": "px"
+            },
+            "touch": {
+              "value": 44,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    }
+  },
+  "motion": {
+    "motion-fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 80,
+        "unit": "ms"
+      },
+      "$description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0",
+          "modes": {
+            "reducedMotion": {
+              "value": 0,
+              "unit": "ms"
+            }
+          }
+        }
+      }
+    },
+    "motion-enter": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0",
+          "modes": {
+            "reducedMotion": {
+              "value": 0,
+              "unit": "ms"
+            }
+          }
+        }
+      }
+    },
+    "motion-exit": {
+      "$type": "duration",
+      "$value": {
+        "value": 80,
+        "unit": "ms"
+      },
+      "$description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0",
+          "modes": {
+            "reducedMotion": {
+              "value": 0,
+              "unit": "ms"
+            }
+          }
+        }
+      }
+    }
+  },
+  "layer": {
+    "z-content": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Relative stack index inside one GUI3 stacking context.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "z-sticky": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Relative stack index inside one GUI3 stacking context.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "z-popover": {
+      "$type": "number",
+      "$value": 10,
+      "$description": "Relative stack index inside one GUI3 stacking context.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "z-dialog": {
+      "$type": "number",
+      "$value": 20,
+      "$description": "Relative stack index inside one GUI3 stacking context.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "z-tooltip": {
+      "$type": "number",
+      "$value": 30,
+      "$description": "Relative stack index inside one GUI3 stacking context.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "elevation-popover": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{palette.shadow-color}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 2,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 8,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Overlay shadow uses the host widget shadow color. Draw an explicit border in high contrast.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    },
+    "elevation-dialog": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{palette.shadow-color}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 24,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Overlay shadow uses the host widget shadow color. Draw an explicit border in high contrast.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0"
+        }
+      }
+    }
+  }
+}

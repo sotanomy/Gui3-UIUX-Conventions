@@ -1,0 +1,77 @@
+{
+  "name": "@gui3/table",
+  "version": "0.1.0-alpha.1",
+  "description": "Virtualized engineering register grid for GUI3 workbenches",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./registry/table.registry.json": "./registry/table.registry.json",
+    "./node.graph.json": "./node.graph.json",
+    "./package.json": "./package.json",
+    "./registry/table.registry.schema.json": "./registry/table.registry.schema.json",
+    "./registry/node.graph.schema.json": "./registry/node.graph.schema.json"
+  },
+  "files": [
+    "dist",
+    "registry",
+    "node.graph.json",
+    "AGENTS.md",
+    "README.md",
+    "THIRD-PARTY-NOTICES.md",
+    "notices"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/registry.mjs --write",
+    "build:atlas": "tsc -p tsconfig.atlas.json && node atlas/sync-recipe.mjs --check && node scripts/build-atlas.mjs",
+    "pack:candidate": "npm pack --ignore-scripts --pack-destination artifacts",
+    "test": "node --test qa/*.test.mjs",
+    "lint": "gui3-lint --max-warnings 0 src atlas",
+    "check": "npm run build && npm run lint && node atlas/sync-recipe.mjs --check && node scripts/registry.mjs --check && npm test",
+    "verify:packed": "node qa/verify.mjs",
+    "verify:rebuild": "node scripts/verify-rebuild.mjs"
+  },
+  "peerDependencies": {
+    "@gui3/tokens": "0.4.0",
+    "@gui3/ux-core": "0.1.0",
+    "@gui3/primitives": "0.1.0-alpha.2",
+    "@gui3/containers": "0.1.0-alpha.3",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "dependencies": {
+    "@tanstack/react-table": "9.3.1",
+    "@tanstack/react-virtual": "3.14.28",
+    "@tanstack/react-store": "0.11.4",
+    "@tanstack/store": "0.11.3"
+  },
+  "devDependencies": {
+    "@gui3/tokens": "file:vendor/gui3-tokens-0.4.0.tgz",
+    "@gui3/ux-core": "file:vendor/gui3-ux-core-0.1.0.tgz",
+    "@gui3/primitives": "file:vendor/gui3-primitives-0.1.0-alpha.2.tgz",
+    "@gui3/containers": "file:vendor/gui3-containers-0.1.0-alpha.3.tgz",
+    "@gui3/standards": "file:vendor/gui3-standards-0.4.1.tgz",
+    "@gui3/qa": "file:vendor/gui3-qa-0.1.0-alpha.1.tgz",
+    "@gui3/lint": "file:vendor/gui3-lint-0.1.0.tgz",
+    "@types/react": "19.2.5",
+    "@types/react-dom": "19.2.3",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "typescript": "5.9.3",
+    "esbuild": "npm:esbuild-wasm@0.28.2",
+    "playwright-core": "1.58.2",
+    "axe-core": "4.11.0",
+    "ajv": "6.15.0"
+  }
+}

@@ -1,0 +1,8 @@
+# GUI3 Iteration 0012 | Executor 01
+Gemini Carbon A | Policy, tokens and coverage
+
+Read the [0012 plan](https://docs.google.com/document/d/1SV2uiAx0F6-MTKV3lIv_NZnrwmOo8k9tWKHIfOIbru4/edit), [Dev operator guide](https://docs.google.com/document/d/1nacWU0cLGfHWEGn3Eur-Y9ScyFxCys7dZ6Vawh4H74I/edit), [Latest developer standard](https://docs.google.com/document/d/15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18/edit) and [0011 work orders](https://docs.google.com/document/d/1oXSf9CHWB-X4XImhfvRzpH9D1DHuKNFbARH6coU_cJk/edit). Download the immutable kit from the [Dev candidate](https://drive.google.com/drive/folders/1YHn9p9gzA1riushAoViup0SZX95W6f5A). Before editing, verify the posted SHA-256, base, candidate commit and tree. Treat 0011 as a dependency for any overlapping runner or scenario.
+
+Run `npm run plan -- --role 01` and `npm run case -- PKG.IDENTITY` from tools/design-governance. Verify each selected r5 package against the actual catalog and name one affected user action. Start with N07, N10 and N11. Map each rule to a public API, an observable success, a deliberate failure, and its owner. Reuse existing @gui3/tokens DTCG sources, released Atlas and 0011 case IDs when frozen. File policy/proposals/ and cases/proposals/ in your scoped patch. Include independently enumerated required case IDs, package-by-case coverage, replay, bytes and Git parent/commit/tree. Deliver to 02 and 04 through the shared assignment.
+
+[File your handoff here](https://drive.google.com/drive/folders/1MUeU0eYfTJGYNEE1Qe7v2CHceik-X3KL) · [Shared assignment](https://docs.google.com/document/d/1SV2uiAx0F6-MTKV3lIv_NZnrwmOo8k9tWKHIfOIbru4/edit)

@@ -1,0 +1,14 @@
+# Phase 2 Local Consistency Gate (compatible with Lefthook and .githooks/core.hooksPath)
+pre-commit:
+  parallel: false
+  jobs:
+    - name: staged-consistency-fast
+      run: node tools/consistency/verify-fast.mjs --staged
+
+pre-push:
+  parallel: false
+  jobs:
+    - name: zero-drift-registry
+      run: npm run registry:check
+    - name: full-fast-gate
+      run: npm run verify:fast

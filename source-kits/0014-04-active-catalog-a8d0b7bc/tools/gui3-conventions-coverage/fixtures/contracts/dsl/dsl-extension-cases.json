@@ -1,0 +1,529 @@
+{
+  "schemaVersion": "1.1.0",
+  "cases": [
+    {
+      "id": "DSL.OP.FILL.PASS",
+      "variant": "positive",
+      "feature": "op:fill + role:searchbox/textbox",
+      "expectedValid": true,
+      "expectedFindingId": null,
+      "scenario": {
+        "id": "DSL.TEST.FILL.PASS",
+        "surface": "N08",
+        "asset": "packages/gui3-tree/GUI3-N08-Tree-Atlas.html",
+        "steps": [
+          {
+            "op": "fill",
+            "target": {
+              "role": "searchbox",
+              "name": "Filter nodes"
+            },
+            "value": "LAST_REGISTER"
+          },
+          {
+            "op": "checkVisible",
+            "target": {
+              "role": "treeitem",
+              "name": "LAST_REGISTER"
+            },
+            "fact": "dslFillMatched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.OP.FILL.FAULT",
+      "variant": "fault",
+      "feature": "op:fill missing required string `value`",
+      "expectedValid": false,
+      "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA",
+      "scenario": {
+        "id": "DSL.TEST.FILL.FAULT",
+        "surface": "N08",
+        "asset": "packages/gui3-tree/GUI3-N08-Tree-Atlas.html",
+        "steps": [
+          {
+            "op": "fill",
+            "target": {
+              "role": "searchbox",
+              "name": "Filter nodes"
+            }
+          },
+          {
+            "op": "checkVisible",
+            "target": {
+              "role": "treeitem",
+              "name": "LAST_REGISTER"
+            },
+            "fact": "dslFillFault"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.OP.CHECK_VALUE.PASS",
+      "variant": "positive",
+      "feature": "op:checkValue + frame:iframe + role:textbox",
+      "expectedValid": true,
+      "expectedFindingId": null,
+      "scenario": {
+        "id": "DSL.TEST.CHECK_VALUE.PASS",
+        "surface": "N09",
+        "asset": "packages/gui3-forms/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+        "steps": [
+          {
+            "op": "fill",
+            "frame": "iframe",
+            "target": {
+              "role": "textbox",
+              "name": "Divider"
+            },
+            "value": "4"
+          },
+          {
+            "op": "checkValue",
+            "frame": "iframe",
+            "target": {
+              "role": "textbox",
+              "name": "Divider"
+            },
+            "value": "4",
+            "fact": "dslValueChecked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.OP.CHECK_VALUE.FAULT",
+      "variant": "fault",
+      "feature": "op:checkValue omitting `fact` and passing non-string `value`",
+      "expectedValid": false,
+      "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA",
+      "scenario": {
+        "id": "DSL.TEST.CHECK_VALUE.FAULT",
+        "surface": "N09",
+        "asset": "packages/gui3-forms/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+        "steps": [
+          {
+            "op": "fill",
+            "target": {
+              "role": "textbox",
+              "name": "Divider"
+            },
+            "value": "4"
+          },
+          {
+            "op": "checkValue",
+            "target": {
+              "role": "textbox",
+              "name": "Divider"
+            },
+            "value": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.OP.CHECK_COUNT.PASS",
+      "variant": "positive",
+      "feature": "op:checkCount non-negative integer assertion",
+      "expectedValid": true,
+      "expectedFindingId": null,
+      "scenario": {
+        "id": "DSL.TEST.CHECK_COUNT.PASS",
+        "surface": "N08",
+        "asset": "packages/gui3-tree/GUI3-N08-Tree-Atlas.html",
+        "steps": [
+          {
+            "op": "fill",
+            "target": {
+              "role": "searchbox",
+              "name": "Filter nodes"
+            },
+            "value": "none"
+          },
+          {
+            "op": "checkCount",
+            "target": {
+              "role": "treeitem"
+            },
+            "count": 0,
+            "fact": "dslZeroCount"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.OP.CHECK_COUNT.FAULT",
+      "variant": "fault",
+      "feature": "op:checkCount negative `count: -1`",
+      "expectedValid": false,
+      "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA",
+      "scenario": {
+        "id": "DSL.TEST.CHECK_COUNT.FAULT",
+        "surface": "N08",
+        "asset": "packages/gui3-tree/GUI3-N08-Tree-Atlas.html",
+        "steps": [
+          {
+            "op": "fill",
+            "target": {
+              "role": "searchbox",
+              "name": "Filter nodes"
+            },
+            "value": "none"
+          },
+          {
+            "op": "checkCount",
+            "target": {
+              "role": "treeitem"
+            },
+            "count": -1,
+            "fact": "dslBadCount"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.OP.SET_VIEWPORT.PASS",
+      "variant": "positive",
+      "feature": "op:setViewport >= 320px narrow floor",
+      "expectedValid": true,
+      "expectedFindingId": null,
+      "scenario": {
+        "id": "DSL.TEST.SET_VIEWPORT.PASS",
+        "surface": "N07",
+        "asset": "atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html",
+        "steps": [
+          {
+            "op": "setViewport",
+            "width": 320,
+            "height": 820
+          },
+          {
+            "op": "checkVisible",
+            "target": {
+              "role": "toolbar",
+              "name": "Capture actions"
+            },
+            "fact": "dslViewport320"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.OP.SET_VIEWPORT.FAULT",
+      "variant": "fault",
+      "feature": "op:setViewport below 320px minimum width",
+      "expectedValid": false,
+      "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA",
+      "scenario": {
+        "id": "DSL.TEST.SET_VIEWPORT.FAULT",
+        "surface": "N07",
+        "asset": "atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html",
+        "steps": [
+          {
+            "op": "setViewport",
+            "width": 200,
+            "height": 820
+          },
+          {
+            "op": "checkVisible",
+            "target": {
+              "role": "toolbar",
+              "name": "Capture actions"
+            },
+            "fact": "dslViewportTooNarrow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.OP.SET_THEME.PASS",
+      "variant": "positive",
+      "feature": "op:setTheme canonical GUI3 theme enum",
+      "expectedValid": true,
+      "expectedFindingId": null,
+      "scenario": {
+        "id": "DSL.TEST.SET_THEME.PASS",
+        "surface": "N06",
+        "asset": "packages/gui3-primitives/GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html",
+        "steps": [
+          {
+            "op": "setTheme",
+            "theme": "hc-dark"
+          },
+          {
+            "op": "checkVisible",
+            "target": {
+              "role": "button",
+              "name": "Inspect a signal"
+            },
+            "fact": "dslHcDarkRendered"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.OP.SET_THEME.FAULT",
+      "variant": "fault",
+      "feature": "op:setTheme unsupported theme `sepia`",
+      "expectedValid": false,
+      "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA",
+      "scenario": {
+        "id": "DSL.TEST.SET_THEME.FAULT",
+        "surface": "N06",
+        "asset": "packages/gui3-primitives/GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html",
+        "steps": [
+          {
+            "op": "setTheme",
+            "theme": "sepia"
+          },
+          {
+            "op": "checkVisible",
+            "target": {
+              "role": "button",
+              "name": "Inspect a signal"
+            },
+            "fact": "dslSepiaInvalid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.ROLE.SEPARATOR_SASH_KEYS.PASS",
+      "variant": "positive",
+      "feature": "role:separator + key:ArrowRight/ArrowLeft + attribute:aria-valuenow",
+      "expectedValid": true,
+      "expectedFindingId": null,
+      "scenario": {
+        "id": "DSL.TEST.SASH.PASS",
+        "surface": "N07",
+        "asset": "atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html",
+        "steps": [
+          {
+            "op": "press",
+            "target": {
+              "role": "separator",
+              "name": "Capture explorer width"
+            },
+            "key": "ArrowRight"
+          },
+          {
+            "op": "checkAttribute",
+            "target": {
+              "role": "separator",
+              "name": "Capture explorer width"
+            },
+            "attribute": "aria-valuenow",
+            "value": "244",
+            "fact": "dslSashValuenow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.ROLE.SEPARATOR_SASH_KEYS.FAULT",
+      "variant": "fault",
+      "feature": "unregistered role `slider` and unregistered key `PageUp`",
+      "expectedValid": false,
+      "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA",
+      "scenario": {
+        "id": "DSL.TEST.SASH.FAULT",
+        "surface": "N07",
+        "asset": "atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html",
+        "steps": [
+          {
+            "op": "press",
+            "target": {
+              "role": "slider",
+              "name": "Capture explorer width"
+            },
+            "key": "PageUp"
+          },
+          {
+            "op": "checkAttribute",
+            "target": {
+              "role": "slider",
+              "name": "Capture explorer width"
+            },
+            "attribute": "aria-valuenow",
+            "value": "244",
+            "fact": "dslSashFault"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.ROLE.COLUMNHEADER_SORT.PASS",
+      "variant": "positive",
+      "feature": "role:columnheader/table/grid/checkbox + attribute:aria-sort + exact:false",
+      "expectedValid": true,
+      "expectedFindingId": null,
+      "scenario": {
+        "id": "DSL.TEST.SORT.PASS",
+        "surface": "N10",
+        "asset": "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+        "steps": [
+          {
+            "op": "click",
+            "target": {
+              "role": "checkbox",
+              "name": "Select row 0"
+            }
+          },
+          {
+            "op": "checkAttribute",
+            "target": {
+              "role": "columnheader",
+              "name": "Row ID",
+              "exact": false
+            },
+            "attribute": "aria-sort",
+            "value": "ascending",
+            "fact": "dslSortAscending"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.ROLE.COLUMNHEADER_SORT.FAULT",
+      "variant": "fault",
+      "feature": "unregistered attribute `aria-sorted-direction` on columnheader",
+      "expectedValid": false,
+      "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA",
+      "scenario": {
+        "id": "DSL.TEST.SORT.FAULT",
+        "surface": "N10",
+        "asset": "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+        "steps": [
+          {
+            "op": "click",
+            "target": {
+              "role": "button",
+              "name": "Row ID"
+            }
+          },
+          {
+            "op": "checkAttribute",
+            "target": {
+              "role": "columnheader",
+              "name": "Row ID"
+            },
+            "attribute": "aria-sorted-direction",
+            "value": "ascending",
+            "fact": "dslSortFault"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.ATTR.ARIA_INVALID_AND_TOOLBAR.PASS",
+      "variant": "positive",
+      "feature": "attribute:aria-invalid & data-mode + role:region/status/link/table/grid",
+      "expectedValid": true,
+      "expectedFindingId": null,
+      "scenario": {
+        "id": "DSL.TEST.ARIA_INVALID.PASS",
+        "surface": "N09",
+        "asset": "packages/gui3-forms/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+        "steps": [
+          {
+            "op": "key",
+            "key": "Home"
+          },
+          {
+            "op": "checkAttribute",
+            "target": {
+              "role": "textbox",
+              "name": "Trigger threshold"
+            },
+            "attribute": "aria-invalid",
+            "value": "true",
+            "fact": "dslInvalidFlagged"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.ATTR.ARIA_INVALID_AND_TOOLBAR.FAULT",
+      "variant": "fault",
+      "feature": "checkAttribute missing required `attribute` property",
+      "expectedValid": false,
+      "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA",
+      "scenario": {
+        "id": "DSL.TEST.ARIA_INVALID.FAULT",
+        "surface": "N09",
+        "asset": "packages/gui3-forms/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+        "steps": [
+          {
+            "op": "key",
+            "key": "Home"
+          },
+          {
+            "op": "checkAttribute",
+            "target": {
+              "role": "textbox",
+              "name": "Trigger threshold"
+            },
+            "value": "true",
+            "fact": "dslMissingAttr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.TARGET.SELECTOR_DISCIPLINE.PASS",
+      "variant": "positive",
+      "feature": "target with testId and link/table/grid roles",
+      "expectedValid": true,
+      "expectedFindingId": null,
+      "scenario": {
+        "id": "DSL.TEST.TARGET.PASS",
+        "surface": "N11",
+        "asset": "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+        "steps": [
+          {
+            "op": "click",
+            "target": {
+              "role": "link",
+              "name": "Signal history host"
+            }
+          },
+          {
+            "op": "checkVisible",
+            "frame": "iframe",
+            "target": {
+              "testId": "host-runtime"
+            },
+            "fact": "dslTestIdVisible"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DSL.TARGET.SELECTOR_DISCIPLINE.FAULT",
+      "variant": "fault",
+      "feature": "empty target `{}` lacking role, text, or testId",
+      "expectedValid": false,
+      "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA",
+      "scenario": {
+        "id": "DSL.TEST.TARGET.FAULT",
+        "surface": "N11",
+        "asset": "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+        "steps": [
+          {
+            "op": "click",
+            "target": {}
+          },
+          {
+            "op": "checkVisible",
+            "target": {
+              "testId": "host-runtime"
+            },
+            "fact": "dslEmptyTarget"
+          }
+        ]
+      }
+    }
+  ]
+}

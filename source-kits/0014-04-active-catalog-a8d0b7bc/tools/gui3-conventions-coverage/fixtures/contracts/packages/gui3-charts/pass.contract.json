@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.CHARTS.PASS",
+  "variant": "positive",
+  "package": "@gui3/charts",
+  "version": "0.1.0",
+  "population": "formalPin",
+  "rules": [
+    "CHT-REQ-003",
+    "gui3/engine-decoupling",
+    "ARCH-02",
+    "ARCH-03"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./AreaChart",
+      "./BarChart",
+      "./Heatmap",
+      "./LineChart",
+      "./ScatterChart",
+      "./Sparkline",
+      "./echarts-options",
+      "./node.graph.json",
+      "./package.json",
+      "./registry",
+      "./registry/charts.registry.json",
+      "./registry/charts.registry.schema.json",
+      "./registry/node.graph.schema.json",
+      "./styles.css"
+    ],
+    "gui3Peers": {
+      "@gui3/tokens": "0.4.0",
+      "@gui3/ux-core": "0.1.0",
+      "@gui3/primitives": "0.1.0-alpha.2",
+      "@gui3/containers": "0.1.0-alpha.3"
+    },
+    "importedPackages": [
+      "@gui3/tokens",
+      "@gui3/ux-core",
+      "@gui3/primitives",
+      "@gui3/containers",
+      "echarts"
+    ],
+    "sampleSeries": [
+      0,
+      2,
+      4,
+      null,
+      3,
+      1
+    ],
+    "connectNulls": false
+  },
+  "evaluatedFacts": {
+    "exportsComplete": true,
+    "noTableImport": true,
+    "containersPeerExactAlpha3": true,
+    "nullGapDistinctFromZero": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.CHARTS.PUBLIC_CONTRACT",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "noTableImport": true,
+      "containersPeerExactAlpha3": true,
+      "nullGapDistinctFromZero": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "PASS",
+    "findingId": null,
+    "summary": "Formal pin @gui3/charts@0.1.0 exports all 15 subpaths, keeps zero @gui3/table imports, pins @gui3/containers@0.1.0-alpha.3 for shared hosts, and keeps 0 distinct from null missing-sample gaps."
+  }
+}

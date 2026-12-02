@@ -1,0 +1,16 @@
+GUI3 release verification [2026-11-30-r4]: FAILED (exit 1)
+  - outer_receipt: partial_blocked
+  - runtime_membership: blocked
+  - runtime_hashes: blocked
+  - packages: blocked
+  - demos: blocked
+  - compatibility: blocked
+  - references: blocked
+  - held_exclusions: blocked
+  - git_parity: failed
+  - drive_snapshot: failed
+  - strict_consumer_replay: untested
+[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N7-source-zip-other-tree/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip | expected="existing file for --runtime-zip" | observed="missing" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N7-source-zip-other-tree/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip' (--runtime-zip) was not found.
+[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N7-source-zip-other-tree/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle | expected="existing file for --bundle" | observed="missing" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N7-source-zip-other-tree/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle' (--bundle) was not found.
+[ERROR] REPO_ZIP_EXPECTED_TREE_MISMATCH | target=GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip | expected="20d8a05f2785d3a21c32559a1b9d2b5430042c0b" | observed="2ce48023a311d4c1219e8e675325c08116480d73" | Repository source ZIP Git tree OID differs from selection expectedTree.
+[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=16gphmlB051Q_r2I0ppPjEtKbuExsCQMC | expected=7796582 | observed=7789105 | Drive byte size mismatch for 'GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip' (16gphmlB051Q_r2I0ppPjEtKbuExsCQMC).

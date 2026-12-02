@@ -1,0 +1,172 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "N10 Tier 1 federated component and recipe registry",
+  "type": "object",
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "node",
+    "package",
+    "version",
+    "group",
+    "stage",
+    "entries",
+    "recipes",
+    "extensionPoints"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "./table.registry.schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "node": {
+      "const": "N10"
+    },
+    "package": {
+      "const": "@gui3/table"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "group": {
+      "const": "engines"
+    },
+    "stage": {
+      "const": "developer-candidate"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "entry",
+          "kind",
+          "gate"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entry": {
+            "const": "."
+          },
+          "kind": {
+            "enum": [
+              "component",
+              "query",
+              "mechanic"
+            ]
+          },
+          "gate": {
+            "const": "M6-Table"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 3
+    },
+    "recipes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "choices",
+          "files"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^register-(local|server)-(browse|edit)-(single|bulk)$"
+          },
+          "choices": {
+            "type": "object",
+            "required": [
+              "mode",
+              "intent",
+              "action"
+            ],
+            "properties": {
+              "mode": {
+                "enum": [
+                  "local",
+                  "server"
+                ]
+              },
+              "intent": {
+                "enum": [
+                  "browse",
+                  "edit"
+                ]
+              },
+              "action": {
+                "enum": [
+                  "single",
+                  "bulk"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "path",
+                "content"
+              ],
+              "properties": {
+                "path": {
+                  "const": "RegisterMap.tsx"
+                },
+                "content": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 8,
+      "maxItems": 8
+    },
+    "extensionPoints": {
+      "type": "object",
+      "required": [
+        "tier2",
+        "tier3"
+      ],
+      "properties": {
+        "tier2": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "tier3": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

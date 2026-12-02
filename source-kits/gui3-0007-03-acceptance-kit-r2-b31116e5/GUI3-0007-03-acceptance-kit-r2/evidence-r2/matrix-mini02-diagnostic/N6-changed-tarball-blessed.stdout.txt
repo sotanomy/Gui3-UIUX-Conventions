@@ -1,0 +1,16 @@
+GUI3 release verification [2026-11-30-r4-miniature]: FAILED (exit 1)
+  - outer_receipt: passed
+  - runtime_membership: passed
+  - runtime_hashes: passed
+  - packages: failed
+  - demos: passed
+  - compatibility: passed
+  - references: passed
+  - held_exclusions: passed
+  - git_parity: passed
+  - drive_snapshot: failed
+  - strict_consumer_replay: untested
+[ERROR] PACKAGE_TARBALL_HASH_MISMATCH | target=@gui3/charts@0.1.0 | expected="4d9ff4d10f80e474abfd6a71cdbe3db9dea77de9f1a29d27fc6847c12a35daf4" | observed="fe5b28baff85e362d2aefd3628c76cbaf2e5d12f0798175bf25c4185909fdc96" | Tarball SHA-256 mismatch for @gui3/charts@0.1.0 at 'packages/gui3-charts/gui3-charts-0.1.0.tgz'.
+[ERROR] MANIFEST_PACKAGE_HASH_MISMATCH | target=@gui3/charts@0.1.0 | expected="4d9ff4d10f80e474abfd6a71cdbe3db9dea77de9f1a29d27fc6847c12a35daf4" | observed="fe5b28baff85e362d2aefd3628c76cbaf2e5d12f0798175bf25c4185909fdc96" | release-manifest.json tarball hash mismatch for '@gui3/charts@0.1.0'.
+[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO | expected=9303 | observed=9302 | Drive byte size mismatch for 'GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip' (1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO).
+[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO | expected="f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54" | observed="21ede506899e89374f50bcacd8db66ccfc276a529218fb01adfe8a85df13841f" | Drive recorded SHA-256 mismatch for 'GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip' (1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO).

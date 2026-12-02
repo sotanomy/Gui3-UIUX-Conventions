@@ -1,0 +1,16 @@
+GUI3 release verification [2026-11-30-r4]: FAILED (exit 1)
+  - outer_receipt: partial_blocked
+  - runtime_membership: blocked
+  - runtime_hashes: blocked
+  - packages: blocked
+  - demos: blocked
+  - compatibility: blocked
+  - references: blocked
+  - held_exclusions: blocked
+  - git_parity: blocked
+  - drive_snapshot: failed
+  - strict_consumer_replay: untested
+[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5b-bridge-duplicated/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip | expected="existing file for --runtime-zip" | observed="missing" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5b-bridge-duplicated/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip' (--runtime-zip) was not found.
+[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5b-bridge-duplicated/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle | expected="existing file for --bundle" | observed="missing" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5b-bridge-duplicated/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle' (--bundle) was not found.
+[ERROR] DRIVE_DUPLICATE_PACKAGE_OBSERVATION | target=1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M | expected="single Drive folder under 1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7" | observed=[{"id": "1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M", "parentId": "1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7"}, {"id": "FIXTURE03-duplicate-bridge-folder", "parentId": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK"}] | Duplicate Drive folders observed for 'gui3-echarts-offline-bridge' (@gui3/echarts-offline-bridge@5.6.1).
+[ERROR] DRIVE_DUPLICATE_PACKAGE_OBSERVATION | target=gui3-echarts-offline-bridge-5.6.1.tgz | expected="single tarball in 1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M" | observed=[{"id": "1Kc4PlzjlbytBP4LOOP6vHlw6jZ2N0hJi", "parentId": "1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M"}, {"id": "FIXTURE03-dup-1Kc4PlzjlbytBP4LOOP6vHlw6jZ2N0hJi", "parentId": "FIXTURE03-duplicate-bridge-folder"}] | Duplicate tarball 'gui3-echarts-offline-bridge-5.6.1.tgz' observed in multiple Drive locations.

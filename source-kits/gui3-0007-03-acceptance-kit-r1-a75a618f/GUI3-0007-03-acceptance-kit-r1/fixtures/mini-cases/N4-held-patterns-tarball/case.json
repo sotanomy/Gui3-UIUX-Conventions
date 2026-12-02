@@ -1,0 +1,33 @@
+{
+  "expect": "fail",
+  "layer": "held package identity",
+  "blessed": true,
+  "log": [
+    "manifest: added file entry packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz (shape cloned from START-HERE.html)",
+    "manifest: fileCount 11 -> 12",
+    "SHA256SUMS.txt: rebuilt 13 entries",
+    "test-only outer receipt: GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip -> 19b5560ff590451af692923c927bc854d7243bb21c44c86d4e56af6d7f46a956"
+  ],
+  "change": "added held @gui3/patterns 0.1.0-alpha.1 tarball (sha256 be066edb8017f9b4e30ef3a0377766bfbc17599401a0660cdbafd135f460aaab) and rebuilt manifest, sums, receipt",
+  "mustMention": [
+    [
+      "@gui3/patterns",
+      "gui3-patterns",
+      "packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz"
+    ]
+  ],
+  "id": "N4-held-patterns-tarball",
+  "inputs": {
+    "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "1f9231d93a1feefdfc334803535eff0d21fbbb1fdcefc69ad0d340a877c3b4d5",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+    "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "19b5560ff590451af692923c927bc854d7243bb21c44c86d4e56af6d7f46a956",
+    "drive-inventory.json": "39aaae6dc96580640fb9c05368a769ef05d9cc96c4d5bba1c8953b1ac331ddf3"
+  },
+  "delivery": {
+    "receipt": "GUI3-Mini-Fixture-2026-11-30-m1.sha256",
+    "runtime": "GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip",
+    "repo": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip",
+    "bundle": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle"
+  }
+}

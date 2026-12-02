@@ -1,0 +1,110 @@
+[
+  {
+    "command": "git clone --quiet /mnt/data/gui3-governance-work/bundle.bundle /mnt/data/gui3-governance-work/clean-final-B",
+    "cwd": "/mnt/data/gui3-governance-work",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "01-base.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hosted": false
+  },
+  {
+    "command": "git bundle verify /mnt/data/gui3-governance-work/GUI3-Design-Governance-0.1.0-alpha.1.bundle",
+    "cwd": "/mnt/data/gui3-governance-work/clean-final-B",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "02-bundle.log",
+    "sha256": "bf6d921c5b83c1daa26bf005e95d4367933d903cb2aca1c269e3d7435b51fad8",
+    "hosted": false
+  },
+  {
+    "command": "git fetch --quiet /mnt/data/gui3-governance-work/GUI3-Design-Governance-0.1.0-alpha.1.bundle refs/heads/dev/design-governance-0.1.0-alpha.1",
+    "cwd": "/mnt/data/gui3-governance-work/clean-final-B",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "03-fetch.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hosted": false
+  },
+  {
+    "command": "git checkout --quiet --detach FETCH_HEAD",
+    "cwd": "/mnt/data/gui3-governance-work/clean-final-B",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "04-checkout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hosted": false
+  },
+  {
+    "command": "git rev-parse HEAD 'HEAD^{tree}' 'HEAD^'",
+    "cwd": "/mnt/data/gui3-governance-work/clean-final-B",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "05-identity.log",
+    "sha256": "d8b9f7a924c09f583340774c786be1a59142a3a94bc6baa21f46c05f96d354a9",
+    "hosted": false
+  },
+  {
+    "command": "npm ci --offline --strict-peer-deps --no-audit --no-fund",
+    "cwd": "/mnt/data/gui3-governance-work/clean-final-B/tools/design-governance",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "06-install.log",
+    "sha256": "84e8adcb1ff7760f95482981de87e135cb6bf0d05d255a18cf01acff65786cd1",
+    "hosted": false
+  },
+  {
+    "command": "npm test",
+    "cwd": "/mnt/data/gui3-governance-work/clean-final-B/tools/design-governance",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "07-unit.log",
+    "sha256": "b9674558865a987c9bd710491b49a7a74284c2695e1d3f544313b28952f459d1",
+    "hosted": false
+  },
+  {
+    "command": "npm run plan -- --role 03",
+    "cwd": "/mnt/data/gui3-governance-work/clean-final-B/tools/design-governance",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "08-role.log",
+    "sha256": "4598a5809072ee017474b6794bc450e314a51b1cccf54aac00f5397ca9456e75",
+    "hosted": false
+  },
+  {
+    "command": "npm run static -- --as-of 2026-12-02 --out /mnt/data/gui3-governance-work/evidence-final-B/static",
+    "cwd": "/mnt/data/gui3-governance-work/clean-final-B/tools/design-governance",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "09-static.log",
+    "sha256": "fcc465c5dee65308a548002cc85deb05b7a77bb212c709ff545bc3a8a0c51bbc",
+    "hosted": false
+  },
+  {
+    "command": "npm run verify -- --as-of 2026-12-02 --out /mnt/data/gui3-governance-work/evidence-final-B/pilot",
+    "cwd": "/mnt/data/gui3-governance-work/clean-final-B/tools/design-governance",
+    "exit": 1,
+    "expectedExit": 1,
+    "log": "10-pilot.log",
+    "sha256": "b6cdf3899c81983d9ff722631520adebb70c295fb684aa3bfa41f66e76a9bd2f",
+    "hosted": false
+  },
+  {
+    "command": "npm run adoption",
+    "cwd": "/mnt/data/gui3-governance-work/clean-final-B/tools/design-governance",
+    "exit": 1,
+    "expectedExit": 1,
+    "log": "11-adoption.log",
+    "sha256": "c455894f02081e06b093c3247f5dd00d21f3c16f1d8a740e2cbf546c402c80b5",
+    "hosted": false
+  },
+  {
+    "command": "git status --porcelain",
+    "cwd": "/mnt/data/gui3-governance-work/clean-final-B",
+    "exit": 0,
+    "expectedExit": 0,
+    "log": "13-drift.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hosted": false
+  }
+]

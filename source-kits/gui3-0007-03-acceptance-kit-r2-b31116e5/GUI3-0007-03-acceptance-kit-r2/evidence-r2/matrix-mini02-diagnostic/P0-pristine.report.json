@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "gui3-release-verification/v1",
+  "overallStatus": "passed",
+  "exitCode": 0,
+  "release": "2026-11-30-r4-miniature",
+  "inputsUntouched": true,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "inputs": {
+    "selection": {
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json",
+      "sha256": "8aa93be8b1eb429a2b8ff64a17e2919c7335aad63e83be96f0714cba7d9b192b"
+    },
+    "runtimeZip": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/P0-pristine/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip",
+      "exists": true,
+      "bytes": 9303,
+      "sha256": "f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54"
+    },
+    "repoZip": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/P0-pristine/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip",
+      "exists": true,
+      "bytes": 9434,
+      "sha256": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2"
+    },
+    "bundle": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/P0-pristine/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle",
+      "exists": true,
+      "bytes": 7205,
+      "sha256": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0"
+    },
+    "checksums": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/P0-pristine/release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256",
+      "exists": true,
+      "bytes": 388,
+      "sha256": "4af93bfc7c10eb95e23013a3093bcd7c291b9a7d8c3a36adf0655c4bf46d2922"
+    },
+    "driveInventory": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/P0-pristine/drive-inventory.json",
+      "exists": true,
+      "bytes": 6816,
+      "sha256": "f363ac12bf3894b43019454a96c9f7a03b800aec86ff07efbf90714cd20f2c81"
+    }
+  },
+  "sections": {
+    "outer_receipt": {
+      "status": "passed",
+      "receiptSha256": "4af93bfc7c10eb95e23013a3093bcd7c291b9a7d8c3a36adf0655c4bf46d2922",
+      "entries": {
+        "runtime_zip": {
+          "receiptFilename": "GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip",
+          "expectedSha256": "f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54",
+          "localFilename": "GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip",
+          "observedSha256": "f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54",
+          "bytes": 9303,
+          "status": "passed"
+        },
+        "repo_zip": {
+          "receiptFilename": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip",
+          "expectedSha256": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+          "localFilename": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip",
+          "observedSha256": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+          "bytes": 9434,
+          "status": "passed"
+        },
+        "bundle": {
+          "receiptFilename": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle",
+          "expectedSha256": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+          "localFilename": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle",
+          "observedSha256": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+          "bytes": 7205,
+          "status": "passed"
+        }
+      }
+    },
+    "runtime_membership": {
+      "status": "passed",
+      "totalMembers": 18,
+      "expectedMembers": 18,
+      "manifestListedMembers": 16
+    },
+    "runtime_hashes": {
+      "status": "passed",
+      "verifiedMemberHashes": 18
+    },
+    "packages": {
+      "status": "passed",
+      "selectedPackageCount": 4,
+      "verifiedIdentities": [
+        "@gui3/charts@0.1.0",
+        "@gui3/echarts-offline-bridge@5.6.1",
+        "@gui3/containers@0.1.0-alpha.4",
+        "@gui3/table@0.1.0-alpha.2"
+      ],
+      "formalPins": {
+        "@gui3/charts": "0.1.0"
+      }
+    },
+    "demos": {
+      "status": "passed",
+      "distinctDedicatedDemos": 4
+    },
+    "compatibility": {
+      "status": "passed",
+      "compatibilityArchives": [
+        "compatibility/gui3-containers-0.1.0-alpha.3.tgz"
+      ],
+      "lockedExternalPeerCount": 1
+    },
+    "references": {
+      "status": "passed",
+      "localReferenceAssets": [
+        "packages/gui3-table/gui3-table-atlas/Table-Atlas-2.7.3.html",
+        "packages/gui3-table/gui3-table-atlas/table-atlas-configured-table-2.7.3.tgz",
+        "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1.html",
+        "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1-source.zip"
+      ],
+      "optionalExternalAssets": [
+        "ui-container-atlas-v0.8.1-html.zip"
+      ]
+    },
+    "held_exclusions": {
+      "status": "passed",
+      "heldIdentitiesChecked": [
+        "@gui3/patterns@0.1.0-alpha.1"
+      ]
+    },
+    "git_parity": {
+      "tag": "release/repo-2026-11-30-r4",
+      "repoZipTrackedFiles": 16,
+      "repoZipTree": "71a15e1d3508e928b4d0efa399e93b51b5d61985",
+      "repoZipComment": "4c17d51b5d6de25e6657a7c523a8360da7c5e7d9",
+      "repoZipRootCheckExitCode": 0,
+      "advertisedRefs": [
+        "HEAD",
+        "refs/heads/main",
+        "refs/tags/release/repo-2026-11-30-r3.1",
+        "refs/tags/release/repo-2026-11-30-r4"
+      ],
+      "cloneDefaultBranch": "main",
+      "mainCommit": "4c17d51b5d6de25e6657a7c523a8360da7c5e7d9",
+      "peeledTagCommit": "4c17d51b5d6de25e6657a7c523a8360da7c5e7d9",
+      "bundleTree": "71a15e1d3508e928b4d0efa399e93b51b5d61985",
+      "bundleCloneRootCheckExitCode": 0,
+      "zipMatchesBundleTag": true,
+      "status": "passed"
+    },
+    "drive_snapshot": {
+      "status": "passed",
+      "observationMode": "offline_snapshot",
+      "capturedAt": "2026-11-30T12:00:00Z",
+      "observedItemCount": 28,
+      "liveDriveObservation": {
+        "status": "unverified",
+        "mode": "offline_no_credentials",
+        "detail": "Offline verifier performs zero live Google Drive API requests; Drive checks use the supplied dated snapshot."
+      }
+    },
+    "strict_consumer_replay": {
+      "status": "untested",
+      "detail": "Pass --run-strict-consumer to execute offline strict shared-host npm replay."
+    }
+  },
+  "findingCount": 0,
+  "findings": []
+}

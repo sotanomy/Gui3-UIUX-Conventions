@@ -1,0 +1,51 @@
+{
+  "name": "@gui3/containers",
+  "version": "0.1.0-alpha.4",
+  "description": "GUI3 feature-owned frames, tabbed panes, previews, dialogs and command surfaces",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./src/styles.css",
+    "./registry": "./registry/containers.registry.json",
+    "./registry/containers.registry.json": "./registry/containers.registry.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/styles.css",
+    "registry",
+    "node.graph.json",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
+    "@gui3/tokens": "^0.4.0",
+    "@gui3/ux-core": "^0.1.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@gui3/lint": "0.1.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": ">=5.9.0 <8"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-styles.mjs",
+    "lint": "gui3-lint --max-warnings 0 src",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build",
+    "check": "npm test && npm run lint"
+  },
+  "types": "./dist/index.d.ts"
+}

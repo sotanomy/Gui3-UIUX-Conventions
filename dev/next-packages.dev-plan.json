@@ -1,0 +1,84 @@
+{
+  "title": "GUI3 Dev package plan",
+  "asOf": "2026-11-29",
+  "canonical": {
+    "folder": "https://drive.google.com/drive/folders/1MBuoJuhYVL7c-zF_8RDiF15J5jlFuBpi",
+    "plan": "https://drive.google.com/file/d/1-WesMsbiz5gysP1YjCRiOaXJOdJPvwg7/view",
+    "planSha256": "3d63de0eaf313090d2c90705008dafc2b998a542e32c7b35dcf5ffb85c213e4c",
+    "releaseIndex": "https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit",
+    "masterIndex": "https://docs.google.com/document/d/1VWcmmd-CEQRXLwbeWdtt2qLfy_UHgTQbOfjpDrWNN0w/edit"
+  },
+  "readingOrder": "Load the canonical 17-node plan first. Use devCandidates to find subsequent Dev artifacts and recorded evidence. Resolve dependencies, package identities, geometry contracts and milestone criteria from the canonical sources. If the canonical hash changes, compare the two Dev entries before applying this dated snapshot.",
+  "nodeIds": [
+    "N00",
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N15",
+    "N16"
+  ],
+  "devCandidates": {
+    "N08": {
+      "package": "@gui3/tree",
+      "devVersion": "0.1.0-alpha.1",
+      "devStatus": "Developer candidate",
+      "packageUrl": "https://drive.google.com/file/d/10_mLBAom7SJUWyA5eEj6doIuZ_8Zw_qB/view",
+      "packageSha256": "12fb2dd9c6d5ff4b4454522dd15be828aa789ff7d627b3be029cd4b67026f7e7",
+      "developerKitUrl": "https://drive.google.com/file/d/1ut0P0SBTnzGjHmS9nD14AHJSOUMHeAxd/view",
+      "developerKitSha256": "9da54db5450ad1fd75f1aff114b5631772ba3ad4bb8e2c511834a3dbd9685fd7",
+      "reviewUrl": "https://drive.google.com/file/d/1GkBHf6yEeaWK_4EuGzSC6ke2RbdX6zwV/view",
+      "scope": "Chromium 158 and Firefox 146 covered eight offline scenarios on register, file and state trees. All 26 axe scans and eight browser/theme visual comparisons passed. A clean rebuild reproduced the tarball and Atlas.",
+      "openEvidence": "The 50,000-row full-range sweeps averaged 59.26 and 59.49 fps. Uninterrupted 60 fps on target hardware, manual assistive-technology and compact target-size review, approved visuals, and real Code-OSS primary and auxiliary windows remain open."
+    },
+    "N09": {
+      "package": "@gui3/forms",
+      "devVersion": "0.1.0-alpha.1",
+      "devStatus": "Developer candidate",
+      "packageUrl": "https://drive.google.com/file/d/1wcenSO3bLeNFAFz4ulh47XpFjgdx40zS/view",
+      "packageSha256": "9e24713b09d6d05c4d2d8e119aa4a073c58be123f52673892b37def323d305b8",
+      "developerKitUrl": "https://drive.google.com/file/d/1ZMrybRUVb1S3qVPsbZMjIYsqcfrIPPIk/view",
+      "developerKitSha256": "8e5d8d0fd1511c779c16ae19a7dac1e75bdf94b83abf4fcf54f128fe6d74563a",
+      "implementationPlan": "https://docs.google.com/document/d/1F1SJkbOkBW7PDzSdWhbuCogU-3rVwkreLSCUYwKfdpM/edit",
+      "originalReport": "https://docs.google.com/document/d/1iHmcSsf36cPJqH3IBkh6JYJgZCwpmzJKK-r5e4iSKQI/edit",
+      "scope": "The original standalone report records a Chromium 156 fixture, a 280 CSS pixel inspector and 960 geometry assertions in 48 profiles. Independent source checks passed TypeScript, GUI3 lint and six package tests.",
+      "openEvidence": "Alpha.1 leaves a field hidden when an error summary targets a collapsed inspector section. Source packaging also needs a reproducible lock and a byte-matching rebuild. M5 remains open."
+    }
+  },
+  "sharedAcceptance": {
+    "milestone": "M5",
+    "status": "Open",
+    "subjects": [
+      "N08",
+      "N09"
+    ],
+    "verificationPackage": "N13",
+    "hostIntegration": "N15",
+    "originalPublishedPair": {
+      "tree": "0.1.0-alpha.1",
+      "forms": "0.1.0-alpha.1"
+    },
+    "tested": "With the packed Tree and Forms, register ID 0 and its invalid field draft survived tree collapse and selection away and back. The committed value was preserved, and a visible error target received focus in Chromium and Firefox.",
+    "open": "The published Forms candidate leaves a collapsed error target hidden in both browsers. Replay the reviewed correction from a versioned package, then verify with native Code-OSS windows and assistive technology.",
+    "reviewEvidence": "https://drive.google.com/file/d/1cACkjM73FqObcSJLO1UjMso3yy4vEMBK/view?usp=drivesdk",
+    "reviewPatch": "The separate review build opened the collapsed section and focused the exact input in Chromium 158 and Firefox 146.",
+    "sourceRebuild": "Two source builds using the review lock matched each other. Seventeen emitted files differ from the published package. Bidirectional TypeScript checks and targeted runtime parity checks passed."
+  },
+  "parallelWork": {
+    "N08": "Measure 50,000 rows on the target host and inspect missed frame intervals.",
+    "N09": "Make summary-to-field navigation reveal a collapsed target and reproduce the source build.",
+    "N13": "Use the locked cross-package fixture and distinguish published candidates from patched runs. Replay the original historical N13 visual reference separately.",
+    "N15": "Exercise focus, reveal and cleanup in native primary and auxiliary windows.",
+    "N10_N11": "Table and Charts can prototype independently against their declared peers. Their M6 evidence remains separate."
+  }
+}

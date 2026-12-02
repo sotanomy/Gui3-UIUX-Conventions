@@ -1,0 +1,4033 @@
+{
+ "schema": "gui3.i0001.e03.host-precheck/1",
+ "status": "PRE-CHECK ONLY — not acceptance; no staged revision exists. Decision remains HOLD (no bytes staged by slot 04).",
+ "generatedAt": "2026-11-29T17:37:51.383Z",
+ "hostInputs": {
+  "host-offline.html": {
+   "driveFileId": "1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd",
+   "bytes": 488725,
+   "sha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+   "matchesSlot02Handoff": true,
+   "rebuiltCopyInSourceZipMatches": true
+  },
+  "host-source.zip": {
+   "driveFileId": "1mX6yVabVf1p63u7t5ZE5B0fzQUsMJb-j",
+   "bytes": 6175696,
+   "sha256": "3fa8f7f6cedd3e3552148a44ffcac14f004ddeb4a6460b96fd8593205d015336",
+   "matchesSlot02Handoff": true
+  },
+  "release-inputs.json (slot 01)": {
+   "driveFileId": "1Od3YLyahbffk4m3rUQrW7-BkVWKoU4AZ",
+   "sha256": "dafa9c97277aa0a48cc2586d6c0e3f2fc27c3f002713b713a40d8df95d40348d"
+  },
+  "runtimeFromBytes": {
+   "react": "19.2.0",
+   "echarts": "5.6.0-gui3-offline-bridge",
+   "renderer": "svg",
+   "label": "bridge-only"
+  }
+ },
+ "fixtureFromSource": "host/main.tsx: row 0 Core clock x[0..5] [0, 2, 4, null, 3, 1]; row 1 Bus clock x[0..5] [1, 3, 2, 4, 3, 5]; getRowId row.id; LineChart renderer=svg",
+ "method": "Mock chooser = v11 chooser with embedded n11 replaced by Charts Atlas 0.1.0 (67be13b8…) and embedded n10-n11 replaced by host-offline.html (9aa76f31…), so routes run through the real document.write path. Route keys and entry labels are v11 stand-ins; ID-HIST-n11 and ID-HIST-n10-n11 fail by construction.",
+ "browsers": {
+  "chromium": {
+   "version": "158.0.8127.36",
+   "blocked": null
+  },
+  "chromium-full": {
+   "version": "153.0.8010.12",
+   "blocked": null
+  },
+  "firefox": {
+   "version": null,
+   "blocked": "browserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1543/firefox/firefox"
+  }
+ },
+ "summary": {
+  "passed": 45,
+  "failed": 2,
+  "blocked": 1
+ },
+ "interpretation": [
+  "Host 9aa76f31 passes step 2 in Chromium headless shell 158.0.8127.36 and full Chromium 153.0.8010.12: both rows open by keyboard (Tab into grid, arrows, Enter); titles, SVG renderer and legend match; row 0 zero on the baseline, index 3 missing with the gap kept (2 segments), no invisible samples; data tables equal the fixture ('0.00', 'Missing sample'); every Escape returned focus to the exact originating button with ownerDocument.hasFocus().",
+  "Charts route 0.1.0: entry by keyboard from both entries, all six recipes' code equals charts.registry.json, readout and reload pass.",
+  "Layout 320/1280: no page overflow; host dialog 304 px wide inside a 320 px viewport. Palettes: host native Theme control; dialog card inherits data-gui3-theme (bg 3 distinct, stroke 4 distinct).",
+  "0 external requests, 0 page errors, 0 console errors in every check. Firefox blocked in this workspace.",
+  "F-1 (bridge SVG drops a lone post-gap sample) is not triggered by this fixture because both gap sides are multi-point runs. F-1 stays open against @gui3/echarts-offline-bridge; this host's pass is scoped to this fixture.",
+  "Route key mismatch to resolve before staging: slot 02 suggests ?atlas=n10-n11-0.1.0; slot 04 proposed ?atlas=n10-alpha.2-n11-0.1.0. Slot 04 owns the final key; acceptance will use the frozen one."
+ ],
+ "results": [
+  {
+   "id": "ID-ROUTE-charts",
+   "step": "identity",
+   "title": "?atlas=n11 resolves to the expected embedded bytes",
+   "expected": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+   "observed": {
+    "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+    "bytes": 408061,
+    "title": "GUI3 N11 Charts Decision Atlas (@gui3/charts 0.1.0)",
+    "runtime": {
+     "echarts": [],
+     "zrender": [],
+     "react": [
+      "19.2.0"
+     ],
+     "bridgeMentions": [],
+     "engineTag": [
+      "5.6.0-gui3-offline-bridge"
+     ],
+     "gui3Labels": [
+      "charts"
+     ]
+    }
+   },
+   "status": "passed"
+  },
+  {
+   "id": "ID-ROUTE-host",
+   "step": "identity",
+   "title": "?atlas=n10-n11 resolves to the expected embedded bytes",
+   "expected": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+   "observed": {
+    "sha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+    "bytes": 488725,
+    "title": "Signal history · GUI3",
+    "runtime": {
+     "echarts": [],
+     "zrender": [],
+     "react": [
+      "19.2.0"
+     ],
+     "bridgeMentions": [
+      "offline ECharts bridge"
+     ],
+     "engineTag": [
+      "5.6.0-gui3-offline-bridge"
+     ],
+     "gui3Labels": [
+      "table",
+      "charts"
+     ]
+    }
+   },
+   "status": "passed"
+  },
+  {
+   "id": "ID-HIST-n07",
+   "step": "identity",
+   "title": "Existing ?atlas=n07 payload is byte-identical to v11",
+   "expected": "4c4409bdd5ebe6029cc08b62705fd0b283bccb2f7063fd190fb5e03add24eaa2",
+   "observed": "4c4409bdd5ebe6029cc08b62705fd0b283bccb2f7063fd190fb5e03add24eaa2",
+   "status": "passed"
+  },
+  {
+   "id": "ID-HIST-n07-review",
+   "step": "identity",
+   "title": "Existing ?atlas=n07-review payload is byte-identical to v11",
+   "expected": "9a0a17105bba77bc4f9f7a1bc3dd03060b067559c26417449280e7579b799b7d",
+   "observed": "9a0a17105bba77bc4f9f7a1bc3dd03060b067559c26417449280e7579b799b7d",
+   "status": "passed"
+  },
+  {
+   "id": "ID-HIST-n13",
+   "step": "identity",
+   "title": "Existing ?atlas=n13 payload is byte-identical to v11",
+   "expected": "6b7f4fd4f4e539b690a1d212173f18577e6b2faabd3baf4c95ab21f9b1aeec4d",
+   "observed": "6b7f4fd4f4e539b690a1d212173f18577e6b2faabd3baf4c95ab21f9b1aeec4d",
+   "status": "passed"
+  },
+  {
+   "id": "ID-HIST-n08",
+   "step": "identity",
+   "title": "Existing ?atlas=n08 payload is byte-identical to v11",
+   "expected": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+   "observed": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+   "status": "passed"
+  },
+  {
+   "id": "ID-HIST-n09",
+   "step": "identity",
+   "title": "Existing ?atlas=n09 payload is byte-identical to v11",
+   "expected": "0311b4ba6bc7819b8bd22cacda1a7fa328621f715828ced68350421a90016c33",
+   "observed": "0311b4ba6bc7819b8bd22cacda1a7fa328621f715828ced68350421a90016c33",
+   "status": "passed"
+  },
+  {
+   "id": "ID-HIST-n08-n09",
+   "step": "identity",
+   "title": "Existing ?atlas=n08-n09 payload is byte-identical to v11",
+   "expected": "2c3bf93910ea21614d01c3ed22063cc5672edb4b4d12560cb337c7aeeb6eae3f",
+   "observed": "2c3bf93910ea21614d01c3ed22063cc5672edb4b4d12560cb337c7aeeb6eae3f",
+   "status": "passed"
+  },
+  {
+   "id": "ID-HIST-n08-n09-review",
+   "step": "identity",
+   "title": "Existing ?atlas=n08-n09-review payload is byte-identical to v11",
+   "expected": "223086df9468c8cddc24cb14a979ad17f5b042a6bcb3232d6b94647b9a7b4dd3",
+   "observed": "223086df9468c8cddc24cb14a979ad17f5b042a6bcb3232d6b94647b9a7b4dd3",
+   "status": "passed"
+  },
+  {
+   "id": "ID-HIST-n10",
+   "step": "identity",
+   "title": "Existing ?atlas=n10 payload is byte-identical to v11",
+   "expected": "cea83ccaff2d933395ca364a5ab9b74712d0fe8a4ee4bee1a6d061bcb1de06d4",
+   "observed": "cea83ccaff2d933395ca364a5ab9b74712d0fe8a4ee4bee1a6d061bcb1de06d4",
+   "status": "passed"
+  },
+  {
+   "id": "ID-HIST-n11",
+   "step": "identity",
+   "title": "Existing ?atlas=n11 payload is byte-identical to v11",
+   "expected": "8b63d121606a343077240a0579c760d24253ef32e127e320651951a4d61343b4",
+   "observed": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+   "status": "failed"
+  },
+  {
+   "id": "ID-HIST-n10-n11",
+   "step": "identity",
+   "title": "Existing ?atlas=n10-n11 payload is byte-identical to v11",
+   "expected": "ea5a822516d6aba1dfd0f6ca323e51d0509e97e8dd17ca21a580a98a7c986f02",
+   "observed": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+   "status": "failed"
+  },
+  {
+   "id": "ID-RUNTIME",
+   "step": "identity",
+   "title": "Runtime detected from the embedded bytes of each new route",
+   "expected": "React and ECharts engine strings recorded; bridge label present when the bridge is bundled",
+   "observed": {
+    "charts": {
+     "echarts": [],
+     "zrender": [],
+     "react": [
+      "19.2.0"
+     ],
+     "bridgeMentions": [],
+     "engineTag": [
+      "5.6.0-gui3-offline-bridge"
+     ],
+     "gui3Labels": [
+      "charts"
+     ]
+    },
+    "host": {
+     "echarts": [],
+     "zrender": [],
+     "react": [
+      "19.2.0"
+     ],
+     "bridgeMentions": [
+      "offline ECharts bridge"
+     ],
+     "engineTag": [
+      "5.6.0-gui3-offline-bridge"
+     ],
+     "gui3Labels": [
+      "table",
+      "charts"
+     ]
+    }
+   },
+   "status": "passed"
+  },
+  {
+   "id": "S1-OPEN-CHARTS #package=N11",
+   "step": 1,
+   "browser": "chromium",
+   "title": "Keyboard from #package=N11 opens the Charts route",
+   "expected": "?atlas=n11; marker \"@gui3/charts 0.1.0\"; 0 external requests; 0 page/console errors",
+   "startedAt": "2026-11-29T17:36:50.715Z",
+   "status": "passed",
+   "observed": {
+    "href": "?atlas=n11",
+    "url": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n11#trend",
+    "title": "GUI3 N11 Charts Decision Atlas (@gui3/charts 0.1.0)",
+    "tabPresses": 8,
+    "alphaLabelVisible": 0,
+    "recipe": {
+     "button": "Open LineChart for Trend over time or sample order",
+     "tabPresses": 8,
+     "cardTitle": "VRM rail transient trend (LineChart)",
+     "codeMatchesRegistry": true,
+     "keyboardReadout": "VDD_CORE, point tel-1, domain 0.200 ms, 0.916 V",
+     "dataTableRows": 64
+    },
+    "reload": {
+     "sameRoute": true
+    },
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-S1-_package_N11.png"
+   }
+  },
+  {
+   "id": "S1-OPEN-CHARTS #decision=chart-data",
+   "step": 1,
+   "browser": "chromium",
+   "title": "Keyboard from #decision=chart-data opens the Charts route",
+   "expected": "?atlas=n11; marker \"@gui3/charts 0.1.0\"; 0 external requests; 0 page/console errors",
+   "startedAt": "2026-11-29T17:36:52.494Z",
+   "status": "passed",
+   "observed": {
+    "href": "?atlas=n11",
+    "url": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n11#trend",
+    "title": "GUI3 N11 Charts Decision Atlas (@gui3/charts 0.1.0)",
+    "tabPresses": 15,
+    "alphaLabelVisible": 0,
+    "recipe": {
+     "button": "Open LineChart for Trend over time or sample order",
+     "tabPresses": 8,
+     "cardTitle": "VRM rail transient trend (LineChart)",
+     "codeMatchesRegistry": true,
+     "keyboardReadout": "VDD_CORE, point tel-1, domain 0.200 ms, 0.916 V",
+     "dataTableRows": 64
+    },
+    "reload": {
+     "sameRoute": true
+    },
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-S1-_decision_chart-data.png"
+   }
+  },
+  {
+   "id": "S1-RECIPES all six",
+   "step": 1,
+   "browser": "chromium",
+   "title": "Each registry decision opens its recipe and shows the registry code",
+   "expected": "6/6 recipes mount a chart card and render code identical to charts.registry.json",
+   "startedAt": "2026-11-29T17:36:53.778Z",
+   "status": "passed",
+   "observed": {
+    "recipes": [
+     {
+      "id": "trend",
+      "recipe": "line-telemetry-50k",
+      "component": "LineChart",
+      "tabPresses": 7,
+      "codeMatchesRegistry": true
+     },
+     {
+      "id": "comparison",
+      "recipe": "bar-category-comparison",
+      "component": "BarChart",
+      "tabPresses": 8,
+      "codeMatchesRegistry": true
+     },
+     {
+      "id": "magnitude",
+      "recipe": "area-accumulated-magnitude",
+      "component": "AreaChart",
+      "tabPresses": 9,
+      "codeMatchesRegistry": true
+     },
+     {
+      "id": "correlation",
+      "recipe": "scatter-correlation",
+      "component": "ScatterChart",
+      "tabPresses": 10,
+      "codeMatchesRegistry": true
+     },
+     {
+      "id": "matrix",
+      "recipe": "heatmap-matrix-intensity",
+      "component": "Heatmap",
+      "tabPresses": 11,
+      "codeMatchesRegistry": true
+     },
+     {
+      "id": "sparkline",
+      "recipe": "sparkline-compact-cell",
+      "component": "Sparkline",
+      "tabPresses": 12,
+      "codeMatchesRegistry": true
+     }
+    ],
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S1-RELOAD charts",
+   "step": 1,
+   "browser": "chromium",
+   "title": "Direct ?atlas=n11 opens and reloads offline",
+   "expected": "marker \"@gui3/charts 0.1.0\" before and after reload; 0 external; 0 errors",
+   "startedAt": "2026-11-29T17:36:54.964Z",
+   "status": "passed",
+   "observed": {
+    "titleBefore": "GUI3 N11 Charts Decision Atlas (@gui3/charts 0.1.0)",
+    "titleAfter": "GUI3 N11 Charts Decision Atlas (@gui3/charts 0.1.0)",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S1-RELOAD host",
+   "step": 1,
+   "browser": "chromium",
+   "title": "Direct ?atlas=n10-n11 opens and reloads offline",
+   "expected": "marker \"@gui3/table 0.1.0-alpha.2 · @gui3/charts 0.1.0 · SVG renderer · React 19.2.0 · offline ECharts bridge (5.6.0-gui3-offline-bridge)\" before and after reload; 0 external; 0 errors",
+   "startedAt": "2026-11-29T17:36:55.683Z",
+   "status": "passed",
+   "observed": {
+    "titleBefore": "Signal history · GUI3",
+    "titleAfter": "Signal history · GUI3",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S2-HOST rows 0,1",
+   "step": 2,
+   "browser": "chromium",
+   "title": "History row 0 then row 1: title, plotted series, zero, missing, exact focus return",
+   "expected": "each row: own title/series; zero on baseline; missing not plotted & gap kept; table matches fixture; after each Escape activeElement === originating button in its ownerDocument",
+   "startedAt": "2026-11-29T17:36:56.144Z",
+   "status": "passed",
+   "observed": {
+    "linkTabPresses": 16,
+    "url": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+    "passes": [
+     {
+      "mode": "plot",
+      "ok": true,
+      "rowId": 0,
+      "keyboard": {
+       "tabIntoGrid": 13,
+       "arrows": [
+        "ArrowRight"
+       ],
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       }
+      },
+      "initialFocusInDialog": {
+       "tag": "button",
+       "role": null,
+       "label": "Close Chart detail",
+       "href": null,
+       "inDialog": true
+      },
+      "chart": {
+       "dialogTitle": "Chart detail",
+       "title": "Core clock samples",
+       "renderer": "svg",
+       "status": "ready",
+       "legend": [
+        "Core clock"
+       ],
+       "cardBg": "rgb(255, 255, 255)",
+       "insideGui3Root": true,
+       "themeAttr": "light"
+      },
+      "plot": {
+       "pass": true,
+       "notes": [],
+       "zeroBaselinePx": 241.1428571428571,
+       "zeroLabelPresent": false,
+       "stroke": "#0969da",
+       "matchedSamples": 5,
+       "zeroPlotted": true,
+       "missingNotPlotted": [
+        true
+       ],
+       "segments": 2,
+       "expectedSegments": 2,
+       "gapPreserved": true,
+       "sampleVisibility": [
+        {
+         "index": 0,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 1,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 2,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 4,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 5,
+         "onSegment": true,
+         "marker": false
+        }
+       ],
+       "invisibleSamples": [],
+       "markerCount": 0,
+       "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6"
+      },
+      "data": null,
+      "dialogRect": {
+       "x": 368,
+       "y": 225,
+       "w": 544,
+       "h": 451,
+       "right": 912,
+       "cardRight": 903,
+       "viewport": 1280
+      },
+      "focusAfterEscape": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      },
+      "screenshot": "/home/claude/shots/precheck/chromium-row0-plot-1280.png"
+     },
+     {
+      "mode": "table",
+      "ok": true,
+      "rowId": 0,
+      "keyboard": {
+       "tabIntoGrid": 15,
+       "arrows": [],
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       }
+      },
+      "initialFocusInDialog": {
+       "tag": "button",
+       "role": null,
+       "label": "Close Chart detail",
+       "href": null,
+       "inDialog": true
+      },
+      "chart": {
+       "dialogTitle": "Chart detail",
+       "title": "Core clock samples",
+       "renderer": "svg",
+       "status": "ready",
+       "legend": [
+        "Core clock"
+       ],
+       "cardBg": "rgb(255, 255, 255)",
+       "insideGui3Root": true,
+       "themeAttr": "light"
+      },
+      "plot": null,
+      "data": {
+       "togglePresses": 3,
+       "rows": [
+        [
+         "0",
+         "0.00",
+         "0.00"
+        ],
+        [
+         "1",
+         "1.00",
+         "2.00"
+        ],
+        [
+         "2",
+         "2.00",
+         "4.00"
+        ],
+        [
+         "3",
+         "3.00",
+         "Missing sample"
+        ],
+        [
+         "4",
+         "4.00",
+         "3.00"
+        ],
+        [
+         "5",
+         "5.00",
+         "1.00"
+        ]
+       ],
+       "expected": [
+        [
+         "0",
+         "0.00",
+         "0.00"
+        ],
+        [
+         "1",
+         "1.00",
+         "2.00"
+        ],
+        [
+         "2",
+         "2.00",
+         "4.00"
+        ],
+        [
+         "3",
+         "3.00",
+         "Missing sample"
+        ],
+        [
+         "4",
+         "4.00",
+         "3.00"
+        ],
+        [
+         "5",
+         "5.00",
+         "1.00"
+        ]
+       ],
+       "equal": true
+      },
+      "dialogRect": {
+       "x": 368,
+       "y": 225,
+       "w": 544,
+       "h": 451,
+       "right": 912,
+       "cardRight": 903,
+       "viewport": 1280
+      },
+      "focusAfterEscape": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      },
+      "screenshot": "/home/claude/shots/precheck/chromium-row0-table-1280.png"
+     },
+     {
+      "mode": "plot",
+      "ok": true,
+      "rowId": 1,
+      "keyboard": {
+       "tabIntoGrid": 15,
+       "arrows": [
+        "ArrowDown"
+       ],
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       }
+      },
+      "initialFocusInDialog": {
+       "tag": "button",
+       "role": null,
+       "label": "Close Chart detail",
+       "href": null,
+       "inDialog": true
+      },
+      "chart": {
+       "dialogTitle": "Chart detail",
+       "title": "Bus clock samples",
+       "renderer": "svg",
+       "status": "ready",
+       "legend": [
+        "Bus clock"
+       ],
+       "cardBg": "rgb(255, 255, 255)",
+       "insideGui3Root": true,
+       "themeAttr": "light"
+      },
+      "plot": {
+       "pass": true,
+       "notes": [],
+       "zeroBaselinePx": 294.71428571428567,
+       "zeroLabelPresent": false,
+       "stroke": "#0969da",
+       "matchedSamples": 6,
+       "zeroPlotted": null,
+       "missingNotPlotted": [],
+       "segments": 1,
+       "expectedSegments": 1,
+       "gapPreserved": null,
+       "sampleVisibility": [
+        {
+         "index": 0,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 1,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 2,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 3,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 4,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 5,
+         "onSegment": true,
+         "marker": false
+        }
+       ],
+       "invisibleSamples": [],
+       "markerCount": 0,
+       "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9"
+      },
+      "data": null,
+      "dialogRect": {
+       "x": 368,
+       "y": 225,
+       "w": 544,
+       "h": 451,
+       "right": 912,
+       "cardRight": 903,
+       "viewport": 1280
+      },
+      "focusAfterEscape": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 1"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 1"
+       }
+      },
+      "screenshot": "/home/claude/shots/precheck/chromium-row1-plot-1280.png"
+     },
+     {
+      "mode": "table",
+      "ok": true,
+      "rowId": 1,
+      "keyboard": {
+       "tabIntoGrid": 15,
+       "arrows": [],
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       }
+      },
+      "initialFocusInDialog": {
+       "tag": "button",
+       "role": null,
+       "label": "Close Chart detail",
+       "href": null,
+       "inDialog": true
+      },
+      "chart": {
+       "dialogTitle": "Chart detail",
+       "title": "Bus clock samples",
+       "renderer": "svg",
+       "status": "ready",
+       "legend": [
+        "Bus clock"
+       ],
+       "cardBg": "rgb(255, 255, 255)",
+       "insideGui3Root": true,
+       "themeAttr": "light"
+      },
+      "plot": null,
+      "data": {
+       "togglePresses": 3,
+       "rows": [
+        [
+         "0",
+         "0.00",
+         "1.00"
+        ],
+        [
+         "1",
+         "1.00",
+         "3.00"
+        ],
+        [
+         "2",
+         "2.00",
+         "2.00"
+        ],
+        [
+         "3",
+         "3.00",
+         "4.00"
+        ],
+        [
+         "4",
+         "4.00",
+         "3.00"
+        ],
+        [
+         "5",
+         "5.00",
+         "5.00"
+        ]
+       ],
+       "expected": [
+        [
+         "0",
+         "0.00",
+         "1.00"
+        ],
+        [
+         "1",
+         "1.00",
+         "3.00"
+        ],
+        [
+         "2",
+         "2.00",
+         "2.00"
+        ],
+        [
+         "3",
+         "3.00",
+         "4.00"
+        ],
+        [
+         "4",
+         "4.00",
+         "3.00"
+        ],
+        [
+         "5",
+         "5.00",
+         "5.00"
+        ]
+       ],
+       "equal": true
+      },
+      "dialogRect": {
+       "x": 368,
+       "y": 225,
+       "w": 544,
+       "h": 451,
+       "right": 912,
+       "cardRight": 903,
+       "viewport": 1280
+      },
+      "focusAfterEscape": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 1"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 1"
+       }
+      },
+      "screenshot": "/home/claude/shots/precheck/chromium-row1-table-1280.png"
+     }
+    ],
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S2-HOST from package directory + reload",
+   "step": 2,
+   "browser": "chromium",
+   "title": "Host opens by keyboard from #package=N11; row 0 survives a reload",
+   "expected": "row 0 plot + exact focus return before and after reload",
+   "startedAt": "2026-11-29T17:37:01.399Z",
+   "status": "passed",
+   "observed": {
+    "beforeReload": {
+     "rowId": 0,
+     "keyboard": {
+      "tabIntoGrid": 13,
+      "arrows": [
+       "ArrowRight"
+      ],
+      "focusBeforeEnter": {
+       "tag": "td",
+       "role": "gridcell",
+       "label": "5/6 pts",
+       "href": null,
+       "inDialog": false
+      }
+     },
+     "initialFocusInDialog": {
+      "tag": "button",
+      "role": null,
+      "label": "Close Chart detail",
+      "href": null,
+      "inDialog": true
+     },
+     "chart": {
+      "dialogTitle": "Chart detail",
+      "title": "Core clock samples",
+      "renderer": "svg",
+      "status": "ready",
+      "legend": [
+       "Core clock"
+      ],
+      "cardBg": "rgb(255, 255, 255)",
+      "insideGui3Root": true,
+      "themeAttr": "light"
+     },
+     "plot": {
+      "pass": true,
+      "notes": [],
+      "zeroBaselinePx": 241.1428571428571,
+      "zeroLabelPresent": false,
+      "stroke": "#0969da",
+      "matchedSamples": 5,
+      "zeroPlotted": true,
+      "missingNotPlotted": [
+       true
+      ],
+      "segments": 2,
+      "expectedSegments": 2,
+      "gapPreserved": true,
+      "sampleVisibility": [
+       {
+        "index": 0,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 1,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 2,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 4,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 5,
+        "onSegment": true,
+        "marker": false
+       }
+      ],
+      "invisibleSamples": [],
+      "markerCount": 0,
+      "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6"
+     },
+     "data": null,
+     "dialogRect": {
+      "x": 368,
+      "y": 225,
+      "w": 544,
+      "h": 451,
+      "right": 912,
+      "cardRight": 903,
+      "viewport": 1280
+     },
+     "focusAfterEscape": {
+      "exact": true,
+      "connected": true,
+      "ownerDocumentHasFocus": true,
+      "ownerDocumentURL": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+      "ownerIsTopDocument": true,
+      "active": {
+       "tag": "button",
+       "label": "Open chart detail for History",
+       "rowLabel": "Select row 0"
+      },
+      "trigger": {
+       "tag": "button",
+       "label": "Open chart detail for History",
+       "rowLabel": "Select row 0"
+      }
+     },
+     "screenshot": "/home/claude/shots/precheck/chromium-row0-plot-1280.png"
+    },
+    "afterReload": {
+     "rowId": 0,
+     "keyboard": {
+      "tabIntoGrid": 13,
+      "arrows": [
+       "ArrowRight"
+      ],
+      "focusBeforeEnter": {
+       "tag": "td",
+       "role": "gridcell",
+       "label": "5/6 pts",
+       "href": null,
+       "inDialog": false
+      }
+     },
+     "initialFocusInDialog": {
+      "tag": "button",
+      "role": null,
+      "label": "Close Chart detail",
+      "href": null,
+      "inDialog": true
+     },
+     "chart": {
+      "dialogTitle": "Chart detail",
+      "title": "Core clock samples",
+      "renderer": "svg",
+      "status": "ready",
+      "legend": [
+       "Core clock"
+      ],
+      "cardBg": "rgb(255, 255, 255)",
+      "insideGui3Root": true,
+      "themeAttr": "light"
+     },
+     "plot": {
+      "pass": true,
+      "notes": [],
+      "zeroBaselinePx": 241.1428571428571,
+      "zeroLabelPresent": false,
+      "stroke": "#0969da",
+      "matchedSamples": 5,
+      "zeroPlotted": true,
+      "missingNotPlotted": [
+       true
+      ],
+      "segments": 2,
+      "expectedSegments": 2,
+      "gapPreserved": true,
+      "sampleVisibility": [
+       {
+        "index": 0,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 1,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 2,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 4,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 5,
+        "onSegment": true,
+        "marker": false
+       }
+      ],
+      "invisibleSamples": [],
+      "markerCount": 0,
+      "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6"
+     },
+     "data": null,
+     "dialogRect": {
+      "x": 368,
+      "y": 225,
+      "w": 544,
+      "h": 451,
+      "right": 912,
+      "cardRight": 903,
+      "viewport": 1280
+     },
+     "focusAfterEscape": {
+      "exact": true,
+      "connected": true,
+      "ownerDocumentHasFocus": true,
+      "ownerDocumentURL": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+      "ownerIsTopDocument": true,
+      "active": {
+       "tag": "button",
+       "label": "Open chart detail for History",
+       "rowLabel": "Select row 0"
+      },
+      "trigger": {
+       "tag": "button",
+       "label": "Open chart detail for History",
+       "rowLabel": "Select row 0"
+      }
+     },
+     "screenshot": "/home/claude/shots/precheck/chromium-row0-plot-1280.png"
+    },
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-ROUTE ?atlas=n10",
+   "step": 3,
+   "browser": "chromium",
+   "title": "historical route opens offline and reloads",
+   "expected": "marker {\"role\":\"heading\",\"name\":\"Register explorer\"}",
+   "startedAt": "2026-11-29T17:37:04.493Z",
+   "status": "passed",
+   "observed": {
+    "title": "GUI3 Table Atlas",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-ROUTE ?atlas=n09",
+   "step": 3,
+   "browser": "chromium",
+   "title": "unrelated route opens offline and reloads",
+   "expected": "marker {\"role\":\"heading\",\"name\":\"@gui3/forms 0.1.0-alpha.1\",\"regex\":true}",
+   "startedAt": "2026-11-29T17:37:05.091Z",
+   "status": "passed",
+   "observed": {
+    "title": "GUI3 · N09 Forms & Property Inspector Atlas (@gui3/forms 0.1.0-alpha.1)",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-LINKS historical entries",
+   "step": 3,
+   "browser": "chromium",
+   "title": "alpha.1 entry URLs remain in the chooser",
+   "expected": "?atlas=n11, ?atlas=n10-n11",
+   "startedAt": "2026-11-29T17:37:05.638Z",
+   "status": "passed",
+   "observed": {
+    "found": {
+     "#package=N11": [
+      {
+       "href": "?atlas=n11",
+       "count": 1,
+       "labels": [
+        "Open N11 Charts Atlas"
+       ]
+      },
+      {
+       "href": "?atlas=n10-n11",
+       "count": 1,
+       "labels": [
+        "Try N10 chart detail with N11"
+       ]
+      }
+     ],
+     "#decision=chart-data": [
+      {
+       "href": "?atlas=n11",
+       "count": 1,
+       "labels": [
+        "Open N11 Charts Atlas"
+       ]
+      },
+      {
+       "href": "?atlas=n10-n11",
+       "count": 1,
+       "labels": [
+        "Try N10 chart detail with N11"
+       ]
+      }
+     ]
+    },
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-LAYOUT",
+   "step": 3,
+   "browser": "chromium",
+   "width": 320,
+   "title": "Changed surfaces: no page overflow, new entries focus-visible, host dialog fits, focus returns",
+   "expected": "no horizontal page overflow; focused entry in viewport with ≥2 px outline; dialog within viewport; exact focus return",
+   "startedAt": "2026-11-29T17:37:05.857Z",
+   "status": "passed",
+   "observed": {
+    "surfaces": [
+     {
+      "surface": "#package=N11 → charts entry",
+      "overflow": {
+       "scrollWidth": 320,
+       "clientWidth": 320,
+       "innerWidth": 320,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 16,
+        "y": 376,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "#package=N11 → host entry",
+      "overflow": {
+       "scrollWidth": 320,
+       "clientWidth": 320,
+       "innerWidth": 320,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 16,
+        "y": 404,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "#decision=chart-data → charts entry",
+      "overflow": {
+       "scrollWidth": 320,
+       "clientWidth": 320,
+       "innerWidth": 320,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 16,
+        "y": 388,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "#decision=chart-data → host entry",
+      "overflow": {
+       "scrollWidth": 320,
+       "clientWidth": 320,
+       "innerWidth": 320,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 16,
+        "y": 416,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "charts route",
+      "overflow": {
+       "scrollWidth": 320,
+       "clientWidth": 320,
+       "innerWidth": 320,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(255, 255, 255)",
+       "bg": "rgb(31, 136, 61)",
+       "textContrast": 4.52,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 1.15,
+       "rect": {
+        "x": 15,
+        "y": 614,
+        "w": 290,
+        "h": 28
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "host route",
+      "overflow": {
+       "scrollWidth": 320,
+       "clientWidth": 320,
+       "innerWidth": 320,
+       "horizontalOverflow": false
+      },
+      "dialogRect": {
+       "x": 8,
+       "y": 170,
+       "w": 304,
+       "h": 461,
+       "right": 312,
+       "cardRight": 307,
+       "viewport": 320
+      },
+      "dialogFits": true,
+      "rowPass": {
+       "ok": true,
+       "focus": true,
+       "plot": true
+      }
+     }
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-layout-320.png",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-LAYOUT",
+   "step": 3,
+   "browser": "chromium",
+   "width": 1280,
+   "title": "Changed surfaces: no page overflow, new entries focus-visible, host dialog fits, focus returns",
+   "expected": "no horizontal page overflow; focused entry in viewport with ≥2 px outline; dialog within viewport; exact focus return",
+   "startedAt": "2026-11-29T17:37:08.050Z",
+   "status": "passed",
+   "observed": {
+    "surfaces": [
+     {
+      "surface": "#package=N11 → charts entry",
+      "overflow": {
+       "scrollWidth": 1280,
+       "clientWidth": 1280,
+       "innerWidth": 1280,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 80,
+        "y": 231,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "#package=N11 → host entry",
+      "overflow": {
+       "scrollWidth": 1280,
+       "clientWidth": 1280,
+       "innerWidth": 1280,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 237,
+        "y": 231,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "#decision=chart-data → charts entry",
+      "overflow": {
+       "scrollWidth": 1280,
+       "clientWidth": 1280,
+       "innerWidth": 1280,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 80,
+        "y": 477,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "#decision=chart-data → host entry",
+      "overflow": {
+       "scrollWidth": 1280,
+       "clientWidth": 1280,
+       "innerWidth": 1280,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 237,
+        "y": 477,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "charts route",
+      "overflow": {
+       "scrollWidth": 1280,
+       "clientWidth": 1280,
+       "innerWidth": 1280,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(255, 255, 255)",
+       "bg": "rgb(31, 136, 61)",
+       "textContrast": 4.52,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 1.15,
+       "rect": {
+        "x": 15,
+        "y": 380,
+        "w": 229,
+        "h": 28
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "host route",
+      "overflow": {
+       "scrollWidth": 1280,
+       "clientWidth": 1280,
+       "innerWidth": 1280,
+       "horizontalOverflow": false
+      },
+      "dialogRect": {
+       "x": 368,
+       "y": 175,
+       "w": 544,
+       "h": 451,
+       "right": 912,
+       "cardRight": 903,
+       "viewport": 1280
+      },
+      "dialogFits": true,
+      "rowPass": {
+       "ok": true,
+       "focus": true,
+       "plot": true
+      }
+     }
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-layout-1280.png",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-PALETTE",
+   "step": 3,
+   "browser": "chromium",
+   "palette": "light",
+   "title": "GitHub Light Default on changed surfaces",
+   "expected": "entry text ≥4.5:1, focus outline ≥2 px and ≥3:1, chart background follows palette, 0 errors",
+   "startedAt": "2026-11-29T17:37:10.237Z",
+   "status": "passed",
+   "observed": {
+    "items": [
+     {
+      "surface": "chart decision → charts entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 80,
+        "y": 477,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "chart decision → host entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 237,
+        "y": 477,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "charts route toolbar",
+      "mechanism": "page Theme control",
+      "m": {
+       "fg": "rgb(31, 35, 40)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 15.8,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 927,
+        "y": 626,
+        "w": 57,
+        "h": 28
+       },
+       "inViewport": true
+      },
+      "chartBg": "rgb(255, 255, 255)"
+     },
+     {
+      "surface": "host row 0",
+      "mechanism": "page Theme control",
+      "hostRootTheme": [
+       "light"
+      ],
+      "rowPass": {
+       "ok": true,
+       "focus": true,
+       "plot": true,
+       "stroke": "#0969da",
+       "dialogCardBg": "rgb(255, 255, 255)",
+       "dialogThemeAttr": "light",
+       "dialogInsideGui3Root": true
+      }
+     }
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-palette-light-decision.png",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-PALETTE",
+   "step": 3,
+   "browser": "chromium",
+   "palette": "dark",
+   "title": "One Dark Pro on changed surfaces",
+   "expected": "entry text ≥4.5:1, focus outline ≥2 px and ≥3:1, chart background follows palette, 0 errors",
+   "startedAt": "2026-11-29T17:37:12.559Z",
+   "status": "passed",
+   "observed": {
+    "items": [
+     {
+      "surface": "chart decision → charts entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(97, 175, 239)",
+       "bg": "rgb(40, 44, 52)",
+       "textContrast": 5.92,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(97, 175, 239)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.92,
+       "rect": {
+        "x": 80,
+        "y": 477,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "chart decision → host entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(97, 175, 239)",
+       "bg": "rgb(40, 44, 52)",
+       "textContrast": 5.92,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(97, 175, 239)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.92,
+       "rect": {
+        "x": 237,
+        "y": 477,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "charts route toolbar",
+      "mechanism": "page Theme control",
+      "m": {
+       "fg": "rgb(171, 178, 191)",
+       "bg": "rgb(40, 44, 52)",
+       "textContrast": 6.57,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(97, 175, 239)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.92,
+       "rect": {
+        "x": 927,
+        "y": 626,
+        "w": 57,
+        "h": 28
+       },
+       "inViewport": true
+      },
+      "chartBg": "rgb(40, 44, 52)"
+     },
+     {
+      "surface": "host row 0",
+      "mechanism": "page Theme control",
+      "hostRootTheme": [
+       "dark"
+      ],
+      "rowPass": {
+       "ok": true,
+       "focus": true,
+       "plot": true,
+       "stroke": "#61afef",
+       "dialogCardBg": "rgb(40, 44, 52)",
+       "dialogThemeAttr": "dark",
+       "dialogInsideGui3Root": true
+      }
+     }
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-palette-dark-decision.png",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-PALETTE",
+   "step": 3,
+   "browser": "chromium",
+   "palette": "hc-light",
+   "title": "High Contrast Light on changed surfaces",
+   "expected": "entry text ≥4.5:1, focus outline ≥2 px and ≥3:1, chart background follows palette, 0 errors",
+   "startedAt": "2026-11-29T17:37:14.788Z",
+   "status": "passed",
+   "observed": {
+    "items": [
+     {
+      "surface": "chart decision → charts entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(0, 0, 170)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 13.29,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(0, 0, 170)",
+        "shadow": "none"
+       },
+       "outlineContrast": 13.29,
+       "rect": {
+        "x": 80,
+        "y": 477,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "chart decision → host entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(0, 0, 170)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 13.29,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(0, 0, 170)",
+        "shadow": "none"
+       },
+       "outlineContrast": 13.29,
+       "rect": {
+        "x": 237,
+        "y": 477,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "charts route toolbar",
+      "mechanism": "page Theme control",
+      "m": {
+       "fg": "rgb(0, 0, 0)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 21,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(0, 0, 170)",
+        "shadow": "none"
+       },
+       "outlineContrast": 13.29,
+       "rect": {
+        "x": 927,
+        "y": 626,
+        "w": 57,
+        "h": 28
+       },
+       "inViewport": true
+      },
+      "chartBg": "rgb(255, 255, 255)"
+     },
+     {
+      "surface": "host row 0",
+      "mechanism": "page Theme control",
+      "hostRootTheme": [
+       "hc-light"
+      ],
+      "rowPass": {
+       "ok": true,
+       "focus": true,
+       "plot": true,
+       "stroke": "#002080",
+       "dialogCardBg": "rgb(255, 255, 255)",
+       "dialogThemeAttr": "hc-light",
+       "dialogInsideGui3Root": true
+      }
+     }
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-palette-hc-light-decision.png",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-PALETTE",
+   "step": 3,
+   "browser": "chromium",
+   "palette": "hc-dark",
+   "title": "High Contrast Dark on changed surfaces",
+   "expected": "entry text ≥4.5:1, focus outline ≥2 px and ≥3:1, chart background follows palette, 0 errors",
+   "startedAt": "2026-11-29T17:37:17.110Z",
+   "status": "passed",
+   "observed": {
+    "items": [
+     {
+      "surface": "chart decision → charts entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(111, 207, 255)",
+       "bg": "rgb(0, 0, 0)",
+       "textContrast": 12.05,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(252, 225, 0)",
+        "shadow": "none"
+       },
+       "outlineContrast": 15.91,
+       "rect": {
+        "x": 80,
+        "y": 477,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "chart decision → host entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(111, 207, 255)",
+       "bg": "rgb(0, 0, 0)",
+       "textContrast": 12.05,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(252, 225, 0)",
+        "shadow": "none"
+       },
+       "outlineContrast": 15.91,
+       "rect": {
+        "x": 237,
+        "y": 477,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "charts route toolbar",
+      "mechanism": "page Theme control",
+      "m": {
+       "fg": "rgb(255, 255, 255)",
+       "bg": "rgb(0, 0, 0)",
+       "textContrast": 21,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(252, 225, 0)",
+        "shadow": "none"
+       },
+       "outlineContrast": 15.91,
+       "rect": {
+        "x": 927,
+        "y": 626,
+        "w": 57,
+        "h": 28
+       },
+       "inViewport": true
+      },
+      "chartBg": "rgb(0, 0, 0)"
+     },
+     {
+      "surface": "host row 0",
+      "mechanism": "page Theme control",
+      "hostRootTheme": [
+       "hc-dark"
+      ],
+      "rowPass": {
+       "ok": true,
+       "focus": true,
+       "plot": true,
+       "stroke": "#6fcfff",
+       "dialogCardBg": "rgb(0, 0, 0)",
+       "dialogThemeAttr": "hc-dark",
+       "dialogInsideGui3Root": true
+      }
+     }
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-palette-hc-dark-decision.png",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-PALETTE-DISTINCT",
+   "step": 3,
+   "browser": "chromium",
+   "title": "Chart surfaces follow all four palettes (Charts route and host dialog)",
+   "expected": "distinct chart background per palette on the Charts route and in the host chart-detail dialog (≥3 of 4; HC Light may equal Light bg)",
+   "observed": {
+    "chartsRouteBg": 3,
+    "hostDialogBg": 3,
+    "hostStroke": 4,
+    "values": [
+     {
+      "browser": "chromium",
+      "palette": "light",
+      "chartsRouteBg": "rgb(255, 255, 255)",
+      "hostDialogBg": "rgb(255, 255, 255)",
+      "hostStroke": "#0969da"
+     },
+     {
+      "browser": "chromium",
+      "palette": "dark",
+      "chartsRouteBg": "rgb(40, 44, 52)",
+      "hostDialogBg": "rgb(40, 44, 52)",
+      "hostStroke": "#61afef"
+     },
+     {
+      "browser": "chromium",
+      "palette": "hc-light",
+      "chartsRouteBg": "rgb(255, 255, 255)",
+      "hostDialogBg": "rgb(255, 255, 255)",
+      "hostStroke": "#002080"
+     },
+     {
+      "browser": "chromium",
+      "palette": "hc-dark",
+      "chartsRouteBg": "rgb(0, 0, 0)",
+      "hostDialogBg": "rgb(0, 0, 0)",
+      "hostStroke": "#6fcfff"
+     }
+    ]
+   },
+   "status": "passed"
+  },
+  {
+   "id": "S1-OPEN-CHARTS #package=N11",
+   "step": 1,
+   "browser": "chromium-full",
+   "title": "Keyboard from #package=N11 opens the Charts route",
+   "expected": "?atlas=n11; marker \"@gui3/charts 0.1.0\"; 0 external requests; 0 page/console errors",
+   "startedAt": "2026-11-29T17:37:20.111Z",
+   "status": "passed",
+   "observed": {
+    "href": "?atlas=n11",
+    "url": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n11#trend",
+    "title": "GUI3 N11 Charts Decision Atlas (@gui3/charts 0.1.0)",
+    "tabPresses": 8,
+    "alphaLabelVisible": 0,
+    "recipe": {
+     "button": "Open LineChart for Trend over time or sample order",
+     "tabPresses": 8,
+     "cardTitle": "VRM rail transient trend (LineChart)",
+     "codeMatchesRegistry": true,
+     "keyboardReadout": "VDD_CORE, point tel-1, domain 0.200 ms, 0.916 V",
+     "dataTableRows": 64
+    },
+    "reload": {
+     "sameRoute": true
+    },
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-full-S1-_package_N11.png"
+   }
+  },
+  {
+   "id": "S1-OPEN-CHARTS #decision=chart-data",
+   "step": 1,
+   "browser": "chromium-full",
+   "title": "Keyboard from #decision=chart-data opens the Charts route",
+   "expected": "?atlas=n11; marker \"@gui3/charts 0.1.0\"; 0 external requests; 0 page/console errors",
+   "startedAt": "2026-11-29T17:37:21.973Z",
+   "status": "passed",
+   "observed": {
+    "href": "?atlas=n11",
+    "url": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n11#trend",
+    "title": "GUI3 N11 Charts Decision Atlas (@gui3/charts 0.1.0)",
+    "tabPresses": 15,
+    "alphaLabelVisible": 0,
+    "recipe": {
+     "button": "Open LineChart for Trend over time or sample order",
+     "tabPresses": 8,
+     "cardTitle": "VRM rail transient trend (LineChart)",
+     "codeMatchesRegistry": true,
+     "keyboardReadout": "VDD_CORE, point tel-1, domain 0.200 ms, 0.916 V",
+     "dataTableRows": 64
+    },
+    "reload": {
+     "sameRoute": true
+    },
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-full-S1-_decision_chart-data.png"
+   }
+  },
+  {
+   "id": "S1-RECIPES all six",
+   "step": 1,
+   "browser": "chromium-full",
+   "title": "Each registry decision opens its recipe and shows the registry code",
+   "expected": "6/6 recipes mount a chart card and render code identical to charts.registry.json",
+   "startedAt": "2026-11-29T17:37:23.358Z",
+   "status": "passed",
+   "observed": {
+    "recipes": [
+     {
+      "id": "trend",
+      "recipe": "line-telemetry-50k",
+      "component": "LineChart",
+      "tabPresses": 7,
+      "codeMatchesRegistry": true
+     },
+     {
+      "id": "comparison",
+      "recipe": "bar-category-comparison",
+      "component": "BarChart",
+      "tabPresses": 8,
+      "codeMatchesRegistry": true
+     },
+     {
+      "id": "magnitude",
+      "recipe": "area-accumulated-magnitude",
+      "component": "AreaChart",
+      "tabPresses": 9,
+      "codeMatchesRegistry": true
+     },
+     {
+      "id": "correlation",
+      "recipe": "scatter-correlation",
+      "component": "ScatterChart",
+      "tabPresses": 10,
+      "codeMatchesRegistry": true
+     },
+     {
+      "id": "matrix",
+      "recipe": "heatmap-matrix-intensity",
+      "component": "Heatmap",
+      "tabPresses": 11,
+      "codeMatchesRegistry": true
+     },
+     {
+      "id": "sparkline",
+      "recipe": "sparkline-compact-cell",
+      "component": "Sparkline",
+      "tabPresses": 12,
+      "codeMatchesRegistry": true
+     }
+    ],
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S1-RELOAD charts",
+   "step": 1,
+   "browser": "chromium-full",
+   "title": "Direct ?atlas=n11 opens and reloads offline",
+   "expected": "marker \"@gui3/charts 0.1.0\" before and after reload; 0 external; 0 errors",
+   "startedAt": "2026-11-29T17:37:24.570Z",
+   "status": "passed",
+   "observed": {
+    "titleBefore": "GUI3 N11 Charts Decision Atlas (@gui3/charts 0.1.0)",
+    "titleAfter": "GUI3 N11 Charts Decision Atlas (@gui3/charts 0.1.0)",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S1-RELOAD host",
+   "step": 1,
+   "browser": "chromium-full",
+   "title": "Direct ?atlas=n10-n11 opens and reloads offline",
+   "expected": "marker \"@gui3/table 0.1.0-alpha.2 · @gui3/charts 0.1.0 · SVG renderer · React 19.2.0 · offline ECharts bridge (5.6.0-gui3-offline-bridge)\" before and after reload; 0 external; 0 errors",
+   "startedAt": "2026-11-29T17:37:25.378Z",
+   "status": "passed",
+   "observed": {
+    "titleBefore": "Signal history · GUI3",
+    "titleAfter": "Signal history · GUI3",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S2-HOST rows 0,1",
+   "step": 2,
+   "browser": "chromium-full",
+   "title": "History row 0 then row 1: title, plotted series, zero, missing, exact focus return",
+   "expected": "each row: own title/series; zero on baseline; missing not plotted & gap kept; table matches fixture; after each Escape activeElement === originating button in its ownerDocument",
+   "startedAt": "2026-11-29T17:37:25.936Z",
+   "status": "passed",
+   "observed": {
+    "linkTabPresses": 16,
+    "url": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+    "passes": [
+     {
+      "mode": "plot",
+      "ok": true,
+      "rowId": 0,
+      "keyboard": {
+       "tabIntoGrid": 13,
+       "arrows": [
+        "ArrowRight"
+       ],
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       }
+      },
+      "initialFocusInDialog": {
+       "tag": "button",
+       "role": null,
+       "label": "Close Chart detail",
+       "href": null,
+       "inDialog": true
+      },
+      "chart": {
+       "dialogTitle": "Chart detail",
+       "title": "Core clock samples",
+       "renderer": "svg",
+       "status": "ready",
+       "legend": [
+        "Core clock"
+       ],
+       "cardBg": "rgb(255, 255, 255)",
+       "insideGui3Root": true,
+       "themeAttr": "light"
+      },
+      "plot": {
+       "pass": true,
+       "notes": [],
+       "zeroBaselinePx": 241.1428571428571,
+       "zeroLabelPresent": false,
+       "stroke": "#0969da",
+       "matchedSamples": 5,
+       "zeroPlotted": true,
+       "missingNotPlotted": [
+        true
+       ],
+       "segments": 2,
+       "expectedSegments": 2,
+       "gapPreserved": true,
+       "sampleVisibility": [
+        {
+         "index": 0,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 1,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 2,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 4,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 5,
+         "onSegment": true,
+         "marker": false
+        }
+       ],
+       "invisibleSamples": [],
+       "markerCount": 0,
+       "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6"
+      },
+      "data": null,
+      "dialogRect": {
+       "x": 368,
+       "y": 225,
+       "w": 544,
+       "h": 451,
+       "right": 912,
+       "cardRight": 903,
+       "viewport": 1280
+      },
+      "focusAfterEscape": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      },
+      "screenshot": "/home/claude/shots/precheck/chromium-row0-plot-1280.png"
+     },
+     {
+      "mode": "table",
+      "ok": true,
+      "rowId": 0,
+      "keyboard": {
+       "tabIntoGrid": 15,
+       "arrows": [],
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       }
+      },
+      "initialFocusInDialog": {
+       "tag": "button",
+       "role": null,
+       "label": "Close Chart detail",
+       "href": null,
+       "inDialog": true
+      },
+      "chart": {
+       "dialogTitle": "Chart detail",
+       "title": "Core clock samples",
+       "renderer": "svg",
+       "status": "ready",
+       "legend": [
+        "Core clock"
+       ],
+       "cardBg": "rgb(255, 255, 255)",
+       "insideGui3Root": true,
+       "themeAttr": "light"
+      },
+      "plot": null,
+      "data": {
+       "togglePresses": 3,
+       "rows": [
+        [
+         "0",
+         "0.00",
+         "0.00"
+        ],
+        [
+         "1",
+         "1.00",
+         "2.00"
+        ],
+        [
+         "2",
+         "2.00",
+         "4.00"
+        ],
+        [
+         "3",
+         "3.00",
+         "Missing sample"
+        ],
+        [
+         "4",
+         "4.00",
+         "3.00"
+        ],
+        [
+         "5",
+         "5.00",
+         "1.00"
+        ]
+       ],
+       "expected": [
+        [
+         "0",
+         "0.00",
+         "0.00"
+        ],
+        [
+         "1",
+         "1.00",
+         "2.00"
+        ],
+        [
+         "2",
+         "2.00",
+         "4.00"
+        ],
+        [
+         "3",
+         "3.00",
+         "Missing sample"
+        ],
+        [
+         "4",
+         "4.00",
+         "3.00"
+        ],
+        [
+         "5",
+         "5.00",
+         "1.00"
+        ]
+       ],
+       "equal": true
+      },
+      "dialogRect": {
+       "x": 368,
+       "y": 225,
+       "w": 544,
+       "h": 451,
+       "right": 912,
+       "cardRight": 903,
+       "viewport": 1280
+      },
+      "focusAfterEscape": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      },
+      "screenshot": "/home/claude/shots/precheck/chromium-row0-table-1280.png"
+     },
+     {
+      "mode": "plot",
+      "ok": true,
+      "rowId": 1,
+      "keyboard": {
+       "tabIntoGrid": 15,
+       "arrows": [
+        "ArrowDown"
+       ],
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       }
+      },
+      "initialFocusInDialog": {
+       "tag": "button",
+       "role": null,
+       "label": "Close Chart detail",
+       "href": null,
+       "inDialog": true
+      },
+      "chart": {
+       "dialogTitle": "Chart detail",
+       "title": "Bus clock samples",
+       "renderer": "svg",
+       "status": "ready",
+       "legend": [
+        "Bus clock"
+       ],
+       "cardBg": "rgb(255, 255, 255)",
+       "insideGui3Root": true,
+       "themeAttr": "light"
+      },
+      "plot": {
+       "pass": true,
+       "notes": [],
+       "zeroBaselinePx": 294.71428571428567,
+       "zeroLabelPresent": false,
+       "stroke": "#0969da",
+       "matchedSamples": 6,
+       "zeroPlotted": null,
+       "missingNotPlotted": [],
+       "segments": 1,
+       "expectedSegments": 1,
+       "gapPreserved": null,
+       "sampleVisibility": [
+        {
+         "index": 0,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 1,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 2,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 3,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 4,
+         "onSegment": true,
+         "marker": false
+        },
+        {
+         "index": 5,
+         "onSegment": true,
+         "marker": false
+        }
+       ],
+       "invisibleSamples": [],
+       "markerCount": 0,
+       "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9"
+      },
+      "data": null,
+      "dialogRect": {
+       "x": 368,
+       "y": 225,
+       "w": 544,
+       "h": 451,
+       "right": 912,
+       "cardRight": 903,
+       "viewport": 1280
+      },
+      "focusAfterEscape": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 1"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 1"
+       }
+      },
+      "screenshot": "/home/claude/shots/precheck/chromium-row1-plot-1280.png"
+     },
+     {
+      "mode": "table",
+      "ok": true,
+      "rowId": 1,
+      "keyboard": {
+       "tabIntoGrid": 15,
+       "arrows": [],
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       }
+      },
+      "initialFocusInDialog": {
+       "tag": "button",
+       "role": null,
+       "label": "Close Chart detail",
+       "href": null,
+       "inDialog": true
+      },
+      "chart": {
+       "dialogTitle": "Chart detail",
+       "title": "Bus clock samples",
+       "renderer": "svg",
+       "status": "ready",
+       "legend": [
+        "Bus clock"
+       ],
+       "cardBg": "rgb(255, 255, 255)",
+       "insideGui3Root": true,
+       "themeAttr": "light"
+      },
+      "plot": null,
+      "data": {
+       "togglePresses": 3,
+       "rows": [
+        [
+         "0",
+         "0.00",
+         "1.00"
+        ],
+        [
+         "1",
+         "1.00",
+         "3.00"
+        ],
+        [
+         "2",
+         "2.00",
+         "2.00"
+        ],
+        [
+         "3",
+         "3.00",
+         "4.00"
+        ],
+        [
+         "4",
+         "4.00",
+         "3.00"
+        ],
+        [
+         "5",
+         "5.00",
+         "5.00"
+        ]
+       ],
+       "expected": [
+        [
+         "0",
+         "0.00",
+         "1.00"
+        ],
+        [
+         "1",
+         "1.00",
+         "3.00"
+        ],
+        [
+         "2",
+         "2.00",
+         "2.00"
+        ],
+        [
+         "3",
+         "3.00",
+         "4.00"
+        ],
+        [
+         "4",
+         "4.00",
+         "3.00"
+        ],
+        [
+         "5",
+         "5.00",
+         "5.00"
+        ]
+       ],
+       "equal": true
+      },
+      "dialogRect": {
+       "x": 368,
+       "y": 225,
+       "w": 544,
+       "h": 451,
+       "right": 912,
+       "cardRight": 903,
+       "viewport": 1280
+      },
+      "focusAfterEscape": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 1"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 1"
+       }
+      },
+      "screenshot": "/home/claude/shots/precheck/chromium-row1-table-1280.png"
+     }
+    ],
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S2-HOST from package directory + reload",
+   "step": 2,
+   "browser": "chromium-full",
+   "title": "Host opens by keyboard from #package=N11; row 0 survives a reload",
+   "expected": "row 0 plot + exact focus return before and after reload",
+   "startedAt": "2026-11-29T17:37:31.203Z",
+   "status": "passed",
+   "observed": {
+    "beforeReload": {
+     "rowId": 0,
+     "keyboard": {
+      "tabIntoGrid": 13,
+      "arrows": [
+       "ArrowRight"
+      ],
+      "focusBeforeEnter": {
+       "tag": "td",
+       "role": "gridcell",
+       "label": "5/6 pts",
+       "href": null,
+       "inDialog": false
+      }
+     },
+     "initialFocusInDialog": {
+      "tag": "button",
+      "role": null,
+      "label": "Close Chart detail",
+      "href": null,
+      "inDialog": true
+     },
+     "chart": {
+      "dialogTitle": "Chart detail",
+      "title": "Core clock samples",
+      "renderer": "svg",
+      "status": "ready",
+      "legend": [
+       "Core clock"
+      ],
+      "cardBg": "rgb(255, 255, 255)",
+      "insideGui3Root": true,
+      "themeAttr": "light"
+     },
+     "plot": {
+      "pass": true,
+      "notes": [],
+      "zeroBaselinePx": 241.1428571428571,
+      "zeroLabelPresent": false,
+      "stroke": "#0969da",
+      "matchedSamples": 5,
+      "zeroPlotted": true,
+      "missingNotPlotted": [
+       true
+      ],
+      "segments": 2,
+      "expectedSegments": 2,
+      "gapPreserved": true,
+      "sampleVisibility": [
+       {
+        "index": 0,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 1,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 2,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 4,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 5,
+        "onSegment": true,
+        "marker": false
+       }
+      ],
+      "invisibleSamples": [],
+      "markerCount": 0,
+      "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6"
+     },
+     "data": null,
+     "dialogRect": {
+      "x": 368,
+      "y": 225,
+      "w": 544,
+      "h": 451,
+      "right": 912,
+      "cardRight": 903,
+      "viewport": 1280
+     },
+     "focusAfterEscape": {
+      "exact": true,
+      "connected": true,
+      "ownerDocumentHasFocus": true,
+      "ownerDocumentURL": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+      "ownerIsTopDocument": true,
+      "active": {
+       "tag": "button",
+       "label": "Open chart detail for History",
+       "rowLabel": "Select row 0"
+      },
+      "trigger": {
+       "tag": "button",
+       "label": "Open chart detail for History",
+       "rowLabel": "Select row 0"
+      }
+     },
+     "screenshot": "/home/claude/shots/precheck/chromium-row0-plot-1280.png"
+    },
+    "afterReload": {
+     "rowId": 0,
+     "keyboard": {
+      "tabIntoGrid": 13,
+      "arrows": [
+       "ArrowRight"
+      ],
+      "focusBeforeEnter": {
+       "tag": "td",
+       "role": "gridcell",
+       "label": "5/6 pts",
+       "href": null,
+       "inDialog": false
+      }
+     },
+     "initialFocusInDialog": {
+      "tag": "button",
+      "role": null,
+      "label": "Close Chart detail",
+      "href": null,
+      "inDialog": true
+     },
+     "chart": {
+      "dialogTitle": "Chart detail",
+      "title": "Core clock samples",
+      "renderer": "svg",
+      "status": "ready",
+      "legend": [
+       "Core clock"
+      ],
+      "cardBg": "rgb(255, 255, 255)",
+      "insideGui3Root": true,
+      "themeAttr": "light"
+     },
+     "plot": {
+      "pass": true,
+      "notes": [],
+      "zeroBaselinePx": 241.1428571428571,
+      "zeroLabelPresent": false,
+      "stroke": "#0969da",
+      "matchedSamples": 5,
+      "zeroPlotted": true,
+      "missingNotPlotted": [
+       true
+      ],
+      "segments": 2,
+      "expectedSegments": 2,
+      "gapPreserved": true,
+      "sampleVisibility": [
+       {
+        "index": 0,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 1,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 2,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 4,
+        "onSegment": true,
+        "marker": false
+       },
+       {
+        "index": 5,
+        "onSegment": true,
+        "marker": false
+       }
+      ],
+      "invisibleSamples": [],
+      "markerCount": 0,
+      "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6"
+     },
+     "data": null,
+     "dialogRect": {
+      "x": 368,
+      "y": 225,
+      "w": 544,
+      "h": 451,
+      "right": 912,
+      "cardRight": 903,
+      "viewport": 1280
+     },
+     "focusAfterEscape": {
+      "exact": true,
+      "connected": true,
+      "ownerDocumentHasFocus": true,
+      "ownerDocumentURL": "file:///home/claude/mock/mock-chooser-precheck-host.html?atlas=n10-n11",
+      "ownerIsTopDocument": true,
+      "active": {
+       "tag": "button",
+       "label": "Open chart detail for History",
+       "rowLabel": "Select row 0"
+      },
+      "trigger": {
+       "tag": "button",
+       "label": "Open chart detail for History",
+       "rowLabel": "Select row 0"
+      }
+     },
+     "screenshot": "/home/claude/shots/precheck/chromium-row0-plot-1280.png"
+    },
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-ROUTE ?atlas=n10",
+   "step": 3,
+   "browser": "chromium-full",
+   "title": "historical route opens offline and reloads",
+   "expected": "marker {\"role\":\"heading\",\"name\":\"Register explorer\"}",
+   "startedAt": "2026-11-29T17:37:34.338Z",
+   "status": "passed",
+   "observed": {
+    "title": "GUI3 Table Atlas",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-ROUTE ?atlas=n09",
+   "step": 3,
+   "browser": "chromium-full",
+   "title": "unrelated route opens offline and reloads",
+   "expected": "marker {\"role\":\"heading\",\"name\":\"@gui3/forms 0.1.0-alpha.1\",\"regex\":true}",
+   "startedAt": "2026-11-29T17:37:35.073Z",
+   "status": "passed",
+   "observed": {
+    "title": "GUI3 · N09 Forms & Property Inspector Atlas (@gui3/forms 0.1.0-alpha.1)",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-LINKS historical entries",
+   "step": 3,
+   "browser": "chromium-full",
+   "title": "alpha.1 entry URLs remain in the chooser",
+   "expected": "?atlas=n11, ?atlas=n10-n11",
+   "startedAt": "2026-11-29T17:37:35.658Z",
+   "status": "passed",
+   "observed": {
+    "found": {
+     "#package=N11": [
+      {
+       "href": "?atlas=n11",
+       "count": 1,
+       "labels": [
+        "Open N11 Charts Atlas"
+       ]
+      },
+      {
+       "href": "?atlas=n10-n11",
+       "count": 1,
+       "labels": [
+        "Try N10 chart detail with N11"
+       ]
+      }
+     ],
+     "#decision=chart-data": [
+      {
+       "href": "?atlas=n11",
+       "count": 1,
+       "labels": [
+        "Open N11 Charts Atlas"
+       ]
+      },
+      {
+       "href": "?atlas=n10-n11",
+       "count": 1,
+       "labels": [
+        "Try N10 chart detail with N11"
+       ]
+      }
+     ]
+    },
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-LAYOUT",
+   "step": 3,
+   "browser": "chromium-full",
+   "width": 320,
+   "title": "Changed surfaces: no page overflow, new entries focus-visible, host dialog fits, focus returns",
+   "expected": "no horizontal page overflow; focused entry in viewport with ≥2 px outline; dialog within viewport; exact focus return",
+   "startedAt": "2026-11-29T17:37:35.993Z",
+   "status": "passed",
+   "observed": {
+    "surfaces": [
+     {
+      "surface": "#package=N11 → charts entry",
+      "overflow": {
+       "scrollWidth": 320,
+       "clientWidth": 320,
+       "innerWidth": 320,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 16,
+        "y": 376,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "#package=N11 → host entry",
+      "overflow": {
+       "scrollWidth": 320,
+       "clientWidth": 320,
+       "innerWidth": 320,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 16,
+        "y": 404,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "#decision=chart-data → charts entry",
+      "overflow": {
+       "scrollWidth": 320,
+       "clientWidth": 320,
+       "innerWidth": 320,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 16,
+        "y": 388,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "#decision=chart-data → host entry",
+      "overflow": {
+       "scrollWidth": 320,
+       "clientWidth": 320,
+       "innerWidth": 320,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 16,
+        "y": 416,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "charts route",
+      "overflow": {
+       "scrollWidth": 320,
+       "clientWidth": 320,
+       "innerWidth": 320,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(255, 255, 255)",
+       "bg": "rgb(31, 136, 61)",
+       "textContrast": 4.52,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 1.15,
+       "rect": {
+        "x": 15,
+        "y": 614,
+        "w": 290,
+        "h": 28
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "host route",
+      "overflow": {
+       "scrollWidth": 320,
+       "clientWidth": 320,
+       "innerWidth": 320,
+       "horizontalOverflow": false
+      },
+      "dialogRect": {
+       "x": 8,
+       "y": 170,
+       "w": 304,
+       "h": 461,
+       "right": 312,
+       "cardRight": 307,
+       "viewport": 320
+      },
+      "dialogFits": true,
+      "rowPass": {
+       "ok": true,
+       "focus": true,
+       "plot": true
+      }
+     }
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-full-layout-320.png",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-LAYOUT",
+   "step": 3,
+   "browser": "chromium-full",
+   "width": 1280,
+   "title": "Changed surfaces: no page overflow, new entries focus-visible, host dialog fits, focus returns",
+   "expected": "no horizontal page overflow; focused entry in viewport with ≥2 px outline; dialog within viewport; exact focus return",
+   "startedAt": "2026-11-29T17:37:38.410Z",
+   "status": "passed",
+   "observed": {
+    "surfaces": [
+     {
+      "surface": "#package=N11 → charts entry",
+      "overflow": {
+       "scrollWidth": 1280,
+       "clientWidth": 1280,
+       "innerWidth": 1280,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 80,
+        "y": 231,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "#package=N11 → host entry",
+      "overflow": {
+       "scrollWidth": 1280,
+       "clientWidth": 1280,
+       "innerWidth": 1280,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 237,
+        "y": 231,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "#decision=chart-data → charts entry",
+      "overflow": {
+       "scrollWidth": 1280,
+       "clientWidth": 1280,
+       "innerWidth": 1280,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 80,
+        "y": 477,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "#decision=chart-data → host entry",
+      "overflow": {
+       "scrollWidth": 1280,
+       "clientWidth": 1280,
+       "innerWidth": 1280,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 237,
+        "y": 477,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "charts route",
+      "overflow": {
+       "scrollWidth": 1280,
+       "clientWidth": 1280,
+       "innerWidth": 1280,
+       "horizontalOverflow": false
+      },
+      "entry": {
+       "fg": "rgb(255, 255, 255)",
+       "bg": "rgb(31, 136, 61)",
+       "textContrast": 4.52,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 1.15,
+       "rect": {
+        "x": 15,
+        "y": 380,
+        "w": 229,
+        "h": 28
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "host route",
+      "overflow": {
+       "scrollWidth": 1280,
+       "clientWidth": 1280,
+       "innerWidth": 1280,
+       "horizontalOverflow": false
+      },
+      "dialogRect": {
+       "x": 368,
+       "y": 175,
+       "w": 544,
+       "h": 451,
+       "right": 912,
+       "cardRight": 903,
+       "viewport": 1280
+      },
+      "dialogFits": true,
+      "rowPass": {
+       "ok": true,
+       "focus": true,
+       "plot": true
+      }
+     }
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-full-layout-1280.png",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-PALETTE",
+   "step": 3,
+   "browser": "chromium-full",
+   "palette": "light",
+   "title": "GitHub Light Default on changed surfaces",
+   "expected": "entry text ≥4.5:1, focus outline ≥2 px and ≥3:1, chart background follows palette, 0 errors",
+   "startedAt": "2026-11-29T17:37:40.911Z",
+   "status": "passed",
+   "observed": {
+    "items": [
+     {
+      "surface": "chart decision → charts entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 80,
+        "y": 477,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "chart decision → host entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(9, 105, 218)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 5.19,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 237,
+        "y": 477,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "charts route toolbar",
+      "mechanism": "page Theme control",
+      "m": {
+       "fg": "rgb(31, 35, 40)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 15.8,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(9, 105, 218)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.19,
+       "rect": {
+        "x": 927,
+        "y": 626,
+        "w": 57,
+        "h": 28
+       },
+       "inViewport": true
+      },
+      "chartBg": "rgb(255, 255, 255)"
+     },
+     {
+      "surface": "host row 0",
+      "mechanism": "page Theme control",
+      "hostRootTheme": [
+       "light"
+      ],
+      "rowPass": {
+       "ok": true,
+       "focus": true,
+       "plot": true,
+       "stroke": "#0969da",
+       "dialogCardBg": "rgb(255, 255, 255)",
+       "dialogThemeAttr": "light",
+       "dialogInsideGui3Root": true
+      }
+     }
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-full-palette-light-decision.png",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-PALETTE",
+   "step": 3,
+   "browser": "chromium-full",
+   "palette": "dark",
+   "title": "One Dark Pro on changed surfaces",
+   "expected": "entry text ≥4.5:1, focus outline ≥2 px and ≥3:1, chart background follows palette, 0 errors",
+   "startedAt": "2026-11-29T17:37:43.480Z",
+   "status": "passed",
+   "observed": {
+    "items": [
+     {
+      "surface": "chart decision → charts entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(97, 175, 239)",
+       "bg": "rgb(40, 44, 52)",
+       "textContrast": 5.92,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(97, 175, 239)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.92,
+       "rect": {
+        "x": 80,
+        "y": 477,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "chart decision → host entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(97, 175, 239)",
+       "bg": "rgb(40, 44, 52)",
+       "textContrast": 5.92,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(97, 175, 239)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.92,
+       "rect": {
+        "x": 237,
+        "y": 477,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "charts route toolbar",
+      "mechanism": "page Theme control",
+      "m": {
+       "fg": "rgb(171, 178, 191)",
+       "bg": "rgb(40, 44, 52)",
+       "textContrast": 6.57,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(97, 175, 239)",
+        "shadow": "none"
+       },
+       "outlineContrast": 5.92,
+       "rect": {
+        "x": 927,
+        "y": 626,
+        "w": 57,
+        "h": 28
+       },
+       "inViewport": true
+      },
+      "chartBg": "rgb(40, 44, 52)"
+     },
+     {
+      "surface": "host row 0",
+      "mechanism": "page Theme control",
+      "hostRootTheme": [
+       "dark"
+      ],
+      "rowPass": {
+       "ok": true,
+       "focus": true,
+       "plot": true,
+       "stroke": "#61afef",
+       "dialogCardBg": "rgb(40, 44, 52)",
+       "dialogThemeAttr": "dark",
+       "dialogInsideGui3Root": true
+      }
+     }
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-full-palette-dark-decision.png",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-PALETTE",
+   "step": 3,
+   "browser": "chromium-full",
+   "palette": "hc-light",
+   "title": "High Contrast Light on changed surfaces",
+   "expected": "entry text ≥4.5:1, focus outline ≥2 px and ≥3:1, chart background follows palette, 0 errors",
+   "startedAt": "2026-11-29T17:37:46.217Z",
+   "status": "passed",
+   "observed": {
+    "items": [
+     {
+      "surface": "chart decision → charts entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(0, 0, 170)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 13.29,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(0, 0, 170)",
+        "shadow": "none"
+       },
+       "outlineContrast": 13.29,
+       "rect": {
+        "x": 80,
+        "y": 477,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "chart decision → host entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(0, 0, 170)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 13.29,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(0, 0, 170)",
+        "shadow": "none"
+       },
+       "outlineContrast": 13.29,
+       "rect": {
+        "x": 237,
+        "y": 477,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "charts route toolbar",
+      "mechanism": "page Theme control",
+      "m": {
+       "fg": "rgb(0, 0, 0)",
+       "bg": "rgb(255, 255, 255)",
+       "textContrast": 21,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(0, 0, 170)",
+        "shadow": "none"
+       },
+       "outlineContrast": 13.29,
+       "rect": {
+        "x": 927,
+        "y": 626,
+        "w": 57,
+        "h": 28
+       },
+       "inViewport": true
+      },
+      "chartBg": "rgb(255, 255, 255)"
+     },
+     {
+      "surface": "host row 0",
+      "mechanism": "page Theme control",
+      "hostRootTheme": [
+       "hc-light"
+      ],
+      "rowPass": {
+       "ok": true,
+       "focus": true,
+       "plot": true,
+       "stroke": "#002080",
+       "dialogCardBg": "rgb(255, 255, 255)",
+       "dialogThemeAttr": "hc-light",
+       "dialogInsideGui3Root": true
+      }
+     }
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-full-palette-hc-light-decision.png",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-PALETTE",
+   "step": 3,
+   "browser": "chromium-full",
+   "palette": "hc-dark",
+   "title": "High Contrast Dark on changed surfaces",
+   "expected": "entry text ≥4.5:1, focus outline ≥2 px and ≥3:1, chart background follows palette, 0 errors",
+   "startedAt": "2026-11-29T17:37:48.678Z",
+   "status": "passed",
+   "observed": {
+    "items": [
+     {
+      "surface": "chart decision → charts entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(111, 207, 255)",
+       "bg": "rgb(0, 0, 0)",
+       "textContrast": 12.05,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(252, 225, 0)",
+        "shadow": "none"
+       },
+       "outlineContrast": 15.91,
+       "rect": {
+        "x": 80,
+        "y": 477,
+        "w": 141,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "chart decision → host entry",
+      "mechanism": "data-gui3-theme on 1 .gui3-root",
+      "m": {
+       "fg": "rgb(111, 207, 255)",
+       "bg": "rgb(0, 0, 0)",
+       "textContrast": 12.05,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(252, 225, 0)",
+        "shadow": "none"
+       },
+       "outlineContrast": 15.91,
+       "rect": {
+        "x": 237,
+        "y": 477,
+        "w": 182,
+        "h": 24
+       },
+       "inViewport": true
+      }
+     },
+     {
+      "surface": "charts route toolbar",
+      "mechanism": "page Theme control",
+      "m": {
+       "fg": "rgb(255, 255, 255)",
+       "bg": "rgb(0, 0, 0)",
+       "textContrast": 21,
+       "focused": true,
+       "focusVisible": true,
+       "outline": {
+        "style": "solid",
+        "width": 2,
+        "color": "rgb(252, 225, 0)",
+        "shadow": "none"
+       },
+       "outlineContrast": 15.91,
+       "rect": {
+        "x": 927,
+        "y": 626,
+        "w": 57,
+        "h": 28
+       },
+       "inViewport": true
+      },
+      "chartBg": "rgb(0, 0, 0)"
+     },
+     {
+      "surface": "host row 0",
+      "mechanism": "page Theme control",
+      "hostRootTheme": [
+       "hc-dark"
+      ],
+      "rowPass": {
+       "ok": true,
+       "focus": true,
+       "plot": true,
+       "stroke": "#6fcfff",
+       "dialogCardBg": "rgb(0, 0, 0)",
+       "dialogThemeAttr": "hc-dark",
+       "dialogInsideGui3Root": true
+      }
+     }
+    ],
+    "screenshot": "/home/claude/shots/precheck/chromium-full-palette-hc-dark-decision.png",
+    "externalRequests": [],
+    "failedLocalRequests": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "localRequests": [
+     "file:///home/claude/mock/mock-chooser-precheck-host.html"
+    ]
+   }
+  },
+  {
+   "id": "S3-PALETTE-DISTINCT",
+   "step": 3,
+   "browser": "chromium-full",
+   "title": "Chart surfaces follow all four palettes (Charts route and host dialog)",
+   "expected": "distinct chart background per palette on the Charts route and in the host chart-detail dialog (≥3 of 4; HC Light may equal Light bg)",
+   "observed": {
+    "chartsRouteBg": 3,
+    "hostDialogBg": 3,
+    "hostStroke": 4,
+    "values": [
+     {
+      "browser": "chromium-full",
+      "palette": "light",
+      "chartsRouteBg": "rgb(255, 255, 255)",
+      "hostDialogBg": "rgb(255, 255, 255)",
+      "hostStroke": "#0969da"
+     },
+     {
+      "browser": "chromium-full",
+      "palette": "dark",
+      "chartsRouteBg": "rgb(40, 44, 52)",
+      "hostDialogBg": "rgb(40, 44, 52)",
+      "hostStroke": "#61afef"
+     },
+     {
+      "browser": "chromium-full",
+      "palette": "hc-light",
+      "chartsRouteBg": "rgb(255, 255, 255)",
+      "hostDialogBg": "rgb(255, 255, 255)",
+      "hostStroke": "#002080"
+     },
+     {
+      "browser": "chromium-full",
+      "palette": "hc-dark",
+      "chartsRouteBg": "rgb(0, 0, 0)",
+      "hostDialogBg": "rgb(0, 0, 0)",
+      "hostStroke": "#6fcfff"
+     }
+    ]
+   },
+   "status": "passed"
+  },
+  {
+   "id": "ENV-BROWSER",
+   "step": "environment",
+   "browser": "firefox",
+   "title": "Launch fresh firefox",
+   "expected": "browser launches",
+   "observed": "browserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1543/firefox/firefox",
+   "status": "blocked"
+  }
+ ]
+}

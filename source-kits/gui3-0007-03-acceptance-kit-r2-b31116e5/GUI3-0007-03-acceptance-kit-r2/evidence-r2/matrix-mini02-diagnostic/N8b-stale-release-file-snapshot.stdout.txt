@@ -1,0 +1,13 @@
+GUI3 release verification [2026-11-30-r4-miniature]: FAILED (exit 1)
+  - outer_receipt: passed
+  - runtime_membership: passed
+  - runtime_hashes: passed
+  - packages: passed
+  - demos: passed
+  - compatibility: passed
+  - references: passed
+  - held_exclusions: passed
+  - git_parity: passed
+  - drive_snapshot: failed
+  - strict_consumer_replay: untested
+[ERROR] DRIVE_RELEASES_MEMBERSHIP_MISMATCH | target=1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM | expected=["GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256", "GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip", "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle", "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip"] | observed={"count": 5, "files": ["GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip", "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip", "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle", "GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256", "GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256"], "extra": [{"id": "FIXTURE03-stale-release-file", "title": "GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256"}], "missing": []} | Drive releases folder '1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM' must contain exactly the 4 current release files.

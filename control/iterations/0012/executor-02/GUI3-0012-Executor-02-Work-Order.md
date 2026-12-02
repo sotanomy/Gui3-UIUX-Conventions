@@ -1,0 +1,8 @@
+# GUI3 Iteration 0012 | Executor 02
+Gemini Carbon B | Adapters, scenarios and CI
+
+Read the [0012 plan](https://docs.google.com/document/d/1SV2uiAx0F6-MTKV3lIv_NZnrwmOo8k9tWKHIfOIbru4/edit), [Dev operator guide](https://docs.google.com/document/d/1nacWU0cLGfHWEGn3Eur-Y9ScyFxCys7dZ6Vawh4H74I/edit), [Latest developer standard](https://docs.google.com/document/d/15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18/edit) and [0011 work orders](https://docs.google.com/document/d/1oXSf9CHWB-X4XImhfvRzpH9D1DHuKNFbARH6coU_cJk/edit). Download the immutable kit from the [Dev candidate](https://drive.google.com/drive/folders/1YHn9p9gzA1riushAoViup0SZX95W6f5A). Before editing, verify the posted SHA-256, base, candidate commit and tree. Treat 0011 as a dependency for any overlapping runner or scenario.
+
+Run `npm run plan -- --role 02`, `npm test` and `npm run static`. Use 01's case contract. Reuse @gui3/lint, @gui3/qa, Playwright, axe, Style Dictionary and Knip. Add new actions via the scenario schema and Playwright adapter. Connect 0011's released runner via an adapter after 04 verifies its freeze. Investigate N13's historical runner, fonts and aria-required-children with the package owner. Supply a versioned fix or reproducible qualification profile, plus broken/restored controls. Prepare the PR and merge_group job from config/ci/design-governance.yml. Leave baseline approval with 03. File your scoped source patch, exact toolchain, commands, exit codes, digests and artifacts for 04.
+
+[File your handoff here](https://drive.google.com/drive/folders/1IU4J5UToovX1ZkaRgfENDEJpxiX5OYiI) · [Shared assignment](https://docs.google.com/document/d/1SV2uiAx0F6-MTKV3lIv_NZnrwmOo8k9tWKHIfOIbru4/edit)

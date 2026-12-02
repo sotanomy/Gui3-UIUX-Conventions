@@ -1,0 +1,33 @@
+{
+  "expect": "fail",
+  "layer": "Drive ownership (snapshot)",
+  "blessed": false,
+  "log": [
+    "snapshot: cloned bridge folder as FIXTURE03-duplicate-bridge-folder",
+    "snapshot: duplicate parent -> mini-latest-root",
+    "snapshot: cloned child mini-lat-bridge-html under duplicate",
+    "snapshot: cloned child mini-lat-bridge-tgz under duplicate"
+  ],
+  "change": "second gui3-echarts-offline-bridge folder (with copied children) at the Latest root",
+  "mustMention": [
+    [
+      "FIXTURE03-duplicate-bridge-folder",
+      "duplicate",
+      "more than one"
+    ]
+  ],
+  "id": "N5b-bridge-duplicated",
+  "inputs": {
+    "release/GUI3-Mini-2026-11-30-r4.sha256": "009820d81967bc0e1483bf20c70b0503f79c37977b6a663b258cba714448e21d",
+    "release/GUI3-Mini-Repository-2026-11-30-r4.bundle": "7844387e2db1c60fa52491078eebab34fdeb5e1b24a0b33ace6cb62d30d3b8a1",
+    "release/GUI3-Mini-Repository-2026-11-30-r4.zip": "2d258dd5d0b4d6be6c4a00b35dc2de825bb26264ba49f58a0de6ce6e28a5f61b",
+    "release/GUI3-Mini-Working-Release-2026-11-30-r4.zip": "8c2a2674f61867c16e52b68e711d087793fc4acb73c8f3bc54d957248221a684",
+    "drive-inventory.json": "497f6bcea42951dee0638f9d040e6196675fb9ebbdff073ccab45d47f917cbbe"
+  },
+  "delivery": {
+    "receipt": "GUI3-Mini-2026-11-30-r4.sha256",
+    "runtime": "GUI3-Mini-Working-Release-2026-11-30-r4.zip",
+    "repo": "GUI3-Mini-Repository-2026-11-30-r4.zip",
+    "bundle": "GUI3-Mini-Repository-2026-11-30-r4.bundle"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.TOKENS.FAULT",
+  "variant": "fault",
+  "package": "@gui3/tokens",
+  "version": "0.4.0",
+  "population": "formalPin",
+  "rules": [
+    "TOK-REQ-006",
+    "TOK-REQ-008",
+    "GOV-COV-001"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./tokens.css"
+    ],
+    "focusRingToken": {
+      "css": "--gui3-focus-ring",
+      "alias": "{color.nonexistent.focusCycle}",
+      "host": [],
+      "modes": {
+        "light": "#0969da",
+        "dark": "#4d78cc"
+      }
+    },
+    "selectorRoot": ":root",
+    "aliasCycle": [
+      "focus-ring",
+      "color.nonexistent.focusCycle",
+      "focus-ring"
+    ]
+  },
+  "evaluatedFacts": {
+    "exportsComplete": false,
+    "aliasesResolvedAndAcyclic": false,
+    "vscodeHostPrecedence": false,
+    "rootScopedAcrossFourThemes": false
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.TOKENS.DTCG_ALIAS_AND_THEME_PARITY",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "aliasesResolvedAndAcyclic": true,
+      "vscodeHostPrecedence": true,
+      "rootScopedAcrossFourThemes": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "FAIL",
+    "findingId": "FINDING.N03.INVALID_TOKEN_ALIAS",
+    "summary": "Introduces broken/cyclic DTCG token alias {color.nonexistent.focusCycle}, drops hcLight/hcDark theme modes and --vscode-focusBorder precedence, and leaks selectors onto global :root."
+  }
+}

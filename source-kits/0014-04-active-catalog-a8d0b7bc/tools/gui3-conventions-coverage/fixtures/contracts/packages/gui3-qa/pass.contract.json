@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.QA.PASS",
+  "variant": "positive",
+  "package": "@gui3/qa",
+  "version": "0.1.0-alpha.1",
+  "population": "workingSelection",
+  "rules": [
+    "QA-REQ-001",
+    "QA-REQ-002",
+    "QA-REQ-003",
+    "QA-REQ-004"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./a11y",
+      "./browser",
+      "./contrast",
+      "./fixtures",
+      "./fonts/custom-icons.css",
+      "./fonts/custom-icons.woff2",
+      "./fonts/gui3-icon.css",
+      "./geometry",
+      "./host",
+      "./matrix",
+      "./node.graph.json",
+      "./package.json",
+      "./report",
+      "./styles.css",
+      "./visual"
+    ],
+    "recordedEnvironment": "browser-standalone",
+    "nativeCodeOssStatus": "OPEN",
+    "visualDriftBudgetRatio": 0.001,
+    "observedLightPlusDrift": 0.022606,
+    "visualN13Disposition": "HOLD"
+  },
+  "evaluatedFacts": {
+    "exportsComplete": true,
+    "honestHostScope": true,
+    "visualDriftBudgetStrict": true,
+    "openVisualN13StatusHold": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.QA.HONEST_SCOPE_AND_VISUAL_BUDGET",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "honestHostScope": true,
+      "visualDriftBudgetStrict": true,
+      "openVisualN13StatusHold": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "PASS",
+    "findingId": null,
+    "summary": "@gui3/qa@0.1.0-alpha.1 exports all 16 subpaths, separates standalone browser vs window.open vs native Code-OSS host evidence, enforces <0.1% pixel drift budget, and renders open VISUAL.N13 (2.2606% drift) as HOLD."
+  }
+}

@@ -1,0 +1,812 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-11-29",
+  "sources": {
+    "releaseIndex": "https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit?usp=drivesdk",
+    "plan": "https://drive.google.com/file/d/1-WesMsbiz5gysP1YjCRiOaXJOdJPvwg7/view?usp=drivesdk",
+    "devFolder": "https://drive.google.com/drive/folders/1V2QR-DZICpkcZUn6XgkXxY4Qk_OlccWq",
+    "masterPlan": "https://docs.google.com/document/d/1VWcmmd-CEQRXLwbeWdtt2qLfy_UHgTQbOfjpDrWNN0w/edit?usp=drivesdk",
+    "workbenchContract": "https://drive.google.com/file/d/1KCUxokMjh1IIjHo2IMh0T6tcq5jnP1gc/view?usp=drivesdk"
+  },
+  "interpretation": "Latest Standard supplies package contracts, theme tokens and geometry. Dev adds N08 Tree and N09 Forms alpha candidates. Both await M5 review. The directory shows declared graph edges and npm peer ranges separately.",
+  "nodes": [
+    {
+      "id": "N00",
+      "name": "@gui3/graph",
+      "title": "Package graph",
+      "status": "planned",
+      "version": null,
+      "summary": "Validate package ownership and build order across the 17 nodes.",
+      "dependencies": {
+        "runtime": [],
+        "peer": [],
+        "dev": []
+      },
+      "gates": [
+        "M0"
+      ],
+      "deliveryIndependent": true,
+      "sourceUrl": "https://docs.google.com/document/d/1VWcmmd-CEQRXLwbeWdtt2qLfy_UHgTQbOfjpDrWNN0w/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/12TVrxH9_PfDzqFUQYPEKe8qanJm-kt2l/view?usp=drivesdk",
+      "artifactUrl": null,
+      "npm": null,
+      "acceptance": {
+        "task": "Resolve the 17 manifests, then exercise the validator with an unknown dependency and a cycle.",
+        "expected": "Valid relationships resolve across every node. An unknown ID and a cycle each produce an actionable failure.",
+        "evidence": "The matrix was checked against all 17 Drive manifests. A released N00 validator build and its negative fixtures remain unverified.",
+        "scenarioId": null
+      }
+    },
+    {
+      "id": "N01",
+      "name": "@gui3/standards",
+      "title": "Workbench standards",
+      "status": "released",
+      "version": "0.4.1",
+      "summary": "Choose where a control belongs and which geometry and focus rules its host owns.",
+      "dependencies": {
+        "runtime": [],
+        "peer": [],
+        "dev": []
+      },
+      "gates": [
+        "M0"
+      ],
+      "deliveryIndependent": true,
+      "sourceUrl": "https://docs.google.com/document/d/1UEafUTq-jz0zLRmpVitMIPSH-Gcc5GqQMvdEgwY_JeM/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/1-e3mVawMz5_PAfEuXFFu1ahoz41HX4SZ/view?usp=drivesdk",
+      "artifactUrl": "https://drive.google.com/file/d/1f2TVV4jDlMYQJ-zJBsBxxFZm7mHfLKJ3/view?usp=drivesdk",
+      "npm": {
+        "name": "@gui3/standards",
+        "version": "0.4.1",
+        "dependencies": {},
+        "peerDependencies": {},
+        "optionalPeers": []
+      },
+      "acceptance": {
+        "task": "Compare a compact action with the same action in comfortable and touch density.",
+        "expected": "The action remains reachable at 24, 32 and 44 CSS px minimum targets. The glyph retains its optical size.",
+        "evidence": "The Atlas demonstrates the target rule with a packed N06 control. The released N01 document defines workbench geometry.",
+        "scenarioId": "host-touch-target"
+      },
+      "referenceTitle": "Workbench Reviewer"
+    },
+    {
+      "id": "N02",
+      "name": "@gui3/icons-meta",
+      "title": "Icon distributions",
+      "status": "reference",
+      "version": null,
+      "summary": "Choose stable icon names, visual assets and attribution for host integration.",
+      "dependencies": {
+        "runtime": [
+          "N01"
+        ],
+        "peer": [],
+        "dev": []
+      },
+      "gates": [
+        "MI-0",
+        "MI-1",
+        "MI-2"
+      ],
+      "deliveryIndependent": true,
+      "sourceUrl": "https://docs.google.com/document/d/1VWcmmd-CEQRXLwbeWdtt2qLfy_UHgTQbOfjpDrWNN0w/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/1QO7qeJ-Qf0IwpntKO9Cm3PDrHtftXp-p/view?usp=drivesdk",
+      "artifactUrl": null,
+      "npm": null,
+      "acceptance": {
+        "task": "Resolve a typed glyph name in the host, then compare its stable ID, glyph and notice across the four specified distributions.",
+        "expected": "Font, SVG, font-family and metadata consumers resolve matching identities and preserve origin notices.",
+        "evidence": "The Atlas exercises the N05 icon adapter. Icon Atlas 6.5.2 supplies reference artwork and integration files. Four-distribution MI-2 parity is pending.",
+        "scenarioId": "icon-inspect"
+      },
+      "referenceTitle": "Icon Atlas",
+      "distributions": [
+        "@gui3/icons-font",
+        "@gui3/icons-svg",
+        "@gui3/fonts",
+        "@gui3/icons-meta"
+      ]
+    },
+    {
+      "id": "N03",
+      "name": "@gui3/tokens",
+      "title": "Theme and density tokens",
+      "status": "released",
+      "version": "0.4.0",
+      "summary": "Apply semantic color and geometry roles across host-scoped surfaces.",
+      "dependencies": {
+        "runtime": [
+          "N01",
+          "N02"
+        ],
+        "peer": [],
+        "dev": []
+      },
+      "gates": [
+        "M2"
+      ],
+      "deliveryIndependent": true,
+      "sourceUrl": "https://docs.google.com/document/d/1dpFdbsIZ-p-CmT51RNIjpWRs88HqjvKamzUwU4oojks/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/1kTshkEW-NYaKxVMYMXRsNfHlmEScdPDT/view?usp=drivesdk",
+      "artifactUrl": "https://drive.google.com/file/d/1gKg0XQOK5X6SMjX5p8oDyusraSgGc0of/view?usp=drivesdk",
+      "npm": {
+        "name": "@gui3/tokens",
+        "version": "0.4.0",
+        "dependencies": {},
+        "peerDependencies": {},
+        "optionalPeers": []
+      },
+      "acceptance": {
+        "task": "Override a focus role in one pane, open its popover and restore the inherited value.",
+        "expected": "Only that pane and its popover track the override. The sibling retains its original focus role.",
+        "evidence": "Runnable with the released N03 token stylesheet. Native host theme propagation requires separate verification.",
+        "scenarioId": "host-token-portal"
+      }
+    },
+    {
+      "id": "N04",
+      "name": "@gui3/lint",
+      "title": "Lint rules",
+      "status": "released",
+      "version": "0.1.0",
+      "summary": "Enforce primitive use, scoped selectors and shared design-token bindings.",
+      "dependencies": {
+        "runtime": [
+          "N01",
+          "N02",
+          "N03"
+        ],
+        "peer": [],
+        "dev": []
+      },
+      "gates": [
+        "M2"
+      ],
+      "deliveryIndependent": true,
+      "sourceUrl": "https://docs.google.com/document/d/1VWcmmd-CEQRXLwbeWdtt2qLfy_UHgTQbOfjpDrWNN0w/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/14758oTkXT1YuNtN7ZoBOJ1b91CrNtmTA/view?usp=drivesdk",
+      "artifactUrl": "https://drive.google.com/file/d/1xI9O7ENEfZ-75V7v742lxsAuXaUV0Xzb/view?usp=drivesdk",
+      "npm": {
+        "name": "@gui3/lint",
+        "version": "0.1.0",
+        "dependencies": {
+          "@typescript-eslint/parser": "^8.0.0",
+          "eslint": "^10.16.0",
+          "postcss-selector-parser": "^7.1.0",
+          "postcss-value-parser": "^4.2.0",
+          "stylelint": "^17.16.0",
+          "typescript": "~5.9.3"
+        },
+        "peerDependencies": {
+          "@gui3/tokens": "^0.4.0 || ^1.0.0",
+          "@gui3/standards": "^0.4.1 || ^1.0.0",
+          "@gui3/icons-meta": "*"
+        },
+        "optionalPeers": [
+          "@gui3/tokens",
+          "@gui3/standards",
+          "@gui3/icons-meta"
+        ]
+      },
+      "acceptance": {
+        "task": "Lint a candidate with a raw consumer button, an unscoped selector and a raw dimension, then run the same check after correcting them.",
+        "expected": "The three classes of violation are reported and the corrected source passes with no warnings.",
+        "evidence": "The released N04 CLI is bundled with the developer kit. Its output applies to the files passed to the command.",
+        "scenarioId": null
+      }
+    },
+    {
+      "id": "N05",
+      "name": "@gui3/ux-core",
+      "title": "Headless interaction and icons",
+      "status": "released",
+      "version": "0.1.0",
+      "summary": "Use press, focus, overlay and icon behavior beneath reusable components.",
+      "dependencies": {
+        "runtime": [
+          "N02",
+          "N03"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "gates": [
+        "M1",
+        "M3"
+      ],
+      "deliveryIndependent": false,
+      "sourceUrl": "https://docs.google.com/document/d/1VsO-Qi_RcsTjOqT8jtGMdYWPI3yXtrTf2CAI3Tm26cI/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/1DwuD4vuuAQASxk5cWl2wytFWr0ynsZ0X/view?usp=drivesdk",
+      "artifactUrl": "https://drive.google.com/file/d/1ScKcdfqAwNw7o3ixVykwdgzl1pvuV4kZ/view?usp=drivesdk",
+      "npm": {
+        "name": "@gui3/ux-core",
+        "version": "0.1.0",
+        "dependencies": {},
+        "peerDependencies": {
+          "@gui3/tokens": "^0.4.0",
+          "react": "^18.2.0 || ^19.0.0",
+          "react-dom": "^18.2.0 || ^19.0.0"
+        },
+        "optionalPeers": [
+          "@gui3/tokens"
+        ]
+      },
+      "acceptance": {
+        "task": "Open two nested layers, dismiss the top layer and continue to its surviving trigger.",
+        "expected": "Escape dismisses one layer at a time. Keyboard focus returns in the correct document.",
+        "evidence": "The N06 overlay demo runs on N05. Native Code-OSS auxiliary-window disposal and upstream icon distribution parity have separate gates.",
+        "scenarioId": "popover-nested"
+      },
+      "referenceTitle": "UX Core Atlas"
+    },
+    {
+      "id": "N06",
+      "name": "@gui3/primitives",
+      "title": "Primitives",
+      "status": "candidate",
+      "version": "0.1.0-alpha.2",
+      "summary": "Choose a reusable command, field, selection control, feedback indicator or anchored overlay.",
+      "dependencies": {
+        "runtime": [
+          "N02",
+          "N03",
+          "N05"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "gates": [
+        "M3"
+      ],
+      "deliveryIndependent": false,
+      "sourceUrl": "https://docs.google.com/document/d/1u3lQJK324t2cS991Fp0OeeCooWnIXnOf/edit?usp=drivesdk&ouid=111787059483450456582&rtpof=true&sd=true",
+      "manifestUrl": "https://drive.google.com/file/d/1S4s7jn4erMwJAfw_CYLrEZqKkv8uXDWF/view?usp=drivesdk",
+      "artifactUrl": "https://drive.google.com/file/d/1g1eupe4aeYnqnnFEL2NmbeAAuSt67nsF/view?usp=drivesdk",
+      "npm": {
+        "name": "@gui3/primitives",
+        "version": "0.1.0-alpha.2",
+        "dependencies": {},
+        "peerDependencies": {
+          "@gui3/tokens": "^0.4.0",
+          "@gui3/ux-core": "^0.1.0",
+          "react": "^18.2.0 || ^19.0.0",
+          "react-dom": "^18.2.0 || ^19.0.0"
+        },
+        "optionalPeers": []
+      },
+      "acceptance": {
+        "task": "Use the keyboard to search a picker, preview its highlighted option, then cancel or commit.",
+        "expected": "Cancel restores the previous selection. Commit applies the chosen ID once and the control remains labelled.",
+        "evidence": "The packed alpha.2 registry has 18 controls. Browser evidence covers 72 Atlas scenarios. M3 still includes visual, contrast and host sign-off.",
+        "scenarioId": "combo-search"
+      }
+    },
+    {
+      "id": "N07",
+      "name": "@gui3/containers",
+      "title": "Containers",
+      "status": "candidate",
+      "version": "0.1.0-alpha.3",
+      "summary": "Allocate panes, preserve content across tabs and sections, and present commands or previews in the active window.",
+      "dependencies": {
+        "runtime": [
+          "N03",
+          "N05",
+          "N06"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "gates": [
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "sourceUrl": "https://docs.google.com/document/d/1QzllqXYlvZ79Q7Gq_vOYFpQXotaJV-Lt/edit?usp=drivesdk&ouid=111787059483450456582&rtpof=true&sd=true",
+      "manifestUrl": "https://drive.google.com/file/d/1xXZN1e94dAubYrvFRI-AEl2bAKBoNAh2/view?usp=drivesdk",
+      "artifactUrl": "https://drive.google.com/file/d/14pEmh4rJcBEpr-IIuxAv6aAX4xBpUDZQ/view?usp=drivesdk",
+      "npm": {
+        "name": "@gui3/containers",
+        "version": "0.1.0-alpha.3",
+        "dependencies": {},
+        "peerDependencies": {
+          "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
+          "@gui3/tokens": "^0.4.0",
+          "@gui3/ux-core": "^0.1.0",
+          "react": "^18.2.0 || ^19.0.0",
+          "react-dom": "^18.2.0 || ^19.0.0"
+        },
+        "optionalPeers": []
+      },
+      "acceptance": {
+        "task": "Pin the preview of A, select B in the editor, expand the preview, then close it.",
+        "expected": "The preview keeps A and its scroll position. B stays selected and focus returns to the trigger or its documented fallback.",
+        "evidence": "The released alpha.3 passes the pinned-subject journey and 960 geometry checks per engine. Its expanded static preview can overflow without keyboard access. A separate review build corrects that issue. M5 still needs native host evidence and Tree/Forms integration.",
+        "scenarioId": null
+      },
+      "referenceTitle": "UI Container Atlas",
+      "review": {
+        "file": "?atlas=n07",
+        "historicalLabel": "N06 and N07 alpha.2 verification · 28 Nov 2026",
+        "historicalUrl": "https://drive.google.com/file/d/1i_4iu5JO0VovtSIU83Ltwlzx0cA0Kbk7/view?usp=drivesdk",
+        "scenarios": [
+          {
+            "id": "preview",
+            "label": "Pinned preview"
+          },
+          {
+            "id": "panes",
+            "label": "Pane resizing"
+          },
+          {
+            "id": "tabs",
+            "label": "Tabs and sections"
+          },
+          {
+            "id": "commands",
+            "label": "Shared commands"
+          },
+          {
+            "id": "layers",
+            "label": "Nested overlays"
+          },
+          {
+            "id": "windows",
+            "label": "Window scope"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N08",
+      "name": "@gui3/tree",
+      "title": "Tree",
+      "status": "candidate",
+      "version": "0.1.0-alpha.1",
+      "summary": "Use the Dev Tree candidate for virtualized hierarchies with independent keyboard focus, expansion and stable selection.",
+      "dependencies": {
+        "runtime": [
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "gates": [
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "sourceUrl": "https://docs.google.com/document/d/1VsO-Qi_RcsTjOqT8jtGMdYWPI3yXtrTf2CAI3Tm26cI/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/11dPE1OLNPdOFDUiatRtRg8y2-r6dNWCm/view?usp=drivesdk",
+      "artifactUrl": "https://drive.google.com/drive/folders/16AcIa-JTOt40ASnexvDF8TW3mzVOhhS1",
+      "npm": {
+        "name": "@gui3/tree",
+        "version": "0.1.0-alpha.1",
+        "dependencies": {},
+        "peerDependencies": {
+          "@gui3/ux-core": "0.1.0",
+          "@gui3/primitives": "0.1.0-alpha.2",
+          "@gui3/containers": "0.1.0-alpha.3",
+          "react": "^18.2.0 || ^19.0.0",
+          "react-dom": "^18.2.0 || ^19.0.0"
+        },
+        "optionalPeers": []
+      },
+      "acceptance": {
+        "task": "Focus a descendant in a 50,000-node tree, collapse its ancestor, then expand and navigate back.",
+        "expected": "The focus moves to a visible row and the selection is resolved by stable ID across virtualization and collapse.",
+        "evidence": "The standalone Dev Atlas exercises the packed Tree with a 50,000-node register snapshot. Try collapse and restore, then inspect the expanded scale scenario. The developer kit records browser observations and the outstanding M5 checks.",
+        "scenarioId": null
+      },
+      "devReview": {
+        "file": "?atlas=n08#collapse",
+        "label": "Open N08 Tree Atlas",
+        "scale": "?atlas=n08#scale"
+      }
+    },
+    {
+      "id": "N09",
+      "name": "@gui3/forms",
+      "title": "Forms",
+      "status": "candidate",
+      "version": "0.1.0-alpha.1",
+      "summary": "Build a schema-based property inspector with independently editable drafts, numeric and hexadecimal fields, array actions and a validation summary.",
+      "dependencies": {
+        "runtime": [
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "gates": [
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "sourceUrl": "https://docs.google.com/document/d/1VsO-Qi_RcsTjOqT8jtGMdYWPI3yXtrTf2CAI3Tm26cI/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/1aZTjNmCnkKTSwImp5IT8iVvV9OCLrFyC/view?usp=drivesdk",
+      "artifactUrl": "https://drive.google.com/drive/folders/1NxIL-6JueWLKQKeE1IH9e404bVM0ReHY",
+      "npm": {
+        "name": "@gui3/forms",
+        "version": "0.1.0-alpha.1",
+        "peerDependencies": {
+          "@gui3/containers": "0.1.0-alpha.2 || 0.1.0-alpha.3",
+          "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
+          "@gui3/tokens": "^0.4.0",
+          "@gui3/ux-core": "^0.1.0",
+          "react": "^18.2.0 || ^19.0.0",
+          "react-dom": "^18.2.0 || ^19.0.0"
+        },
+        "dependencies": {},
+        "optionalPeers": []
+      },
+      "acceptance": {
+        "task": "In a 280 px inspector, type an invalid numeric draft and activate the corresponding summary error.",
+        "expected": "The previous committed value survives. The draft remains editable and the summary sends focus to the exact field.",
+        "evidence": "The released N08/N09 pairing retains register 0 and its invalid draft when a bank collapses. The 280 px error summary focuses an open field in Chromium and Firefox. The released Forms summary leaves a collapsed inspector section closed. The review patch has a separate replay.",
+        "scenarioId": null
+      }
+    },
+    {
+      "id": "N10",
+      "name": "@gui3/table",
+      "title": "Table",
+      "status": "candidate",
+      "version": "0.1.0-alpha.1",
+      "summary": "Choose a data grid for sorting, filtering, typed cells and selection across pages.",
+      "dependencies": {
+        "runtime": [],
+        "peer": [
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "gates": [
+        "M6-Table"
+      ],
+      "deliveryIndependent": true,
+      "sourceUrl": "https://docs.google.com/document/d/1FXUV4RRQkq8FYvwYqTQMssxsTK0oftLngSqEIi7hXdM/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/1Nm87FRa8SbLxKzLH_y3dbHtHXWm_83oS/view?usp=drivesdk",
+      "artifactUrl": "https://drive.google.com/drive/folders/1wOJQ4X4SVnHsCPKAz4k4BR2HWxgqTLy7",
+      "npm": {
+        "name": "@gui3/table",
+        "version": "0.1.0-alpha.1",
+        "dependencies": {
+          "@tanstack/react-table": "9.3.1",
+          "@tanstack/react-virtual": "3.14.28",
+          "@tanstack/react-store": "0.11.4",
+          "@tanstack/store": "0.11.3"
+        },
+        "peerDependencies": {
+          "@gui3/tokens": "0.4.0",
+          "@gui3/ux-core": "0.1.0",
+          "@gui3/primitives": "0.1.0-alpha.2",
+          "@gui3/containers": "0.1.0-alpha.3",
+          "react": "^18.2.0 || ^19.0.0",
+          "react-dom": "^18.2.0 || ^19.0.0"
+        },
+        "optionalPeers": []
+      },
+      "acceptance": {
+        "task": "Retain selected rows across pages, compare client and server sorting, and measure 100,000-row scrolling and a 2,000-row sort.",
+        "expected": "Selection follows stable row IDs. Each sort owner returns the expected order and the specified workloads produce reproducible measurements.",
+        "evidence": "The versioned Dev candidate includes an offline Atlas and packed-consumer verification. M6-Table remains open on the 100,000-row scrolling and Tier 1 gzip budgets. See the verification report for measured timings, browser versions and test scope.",
+        "scenarioId": "wf-selection-actions"
+      },
+      "referenceTitle": "Table Atlas",
+      "engineReview": {
+        "file": "?atlas=n10",
+        "label": "Open N10 Table Atlas"
+      }
+    },
+    {
+      "id": "N11",
+      "name": "@gui3/charts",
+      "title": "Charts",
+      "status": "candidate",
+      "version": "0.1.0-alpha.1",
+      "summary": "Use a chart engine for plotted series, linked axes, brushes and keyboard readouts.",
+      "dependencies": {
+        "runtime": [],
+        "peer": [
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "gates": [
+        "M6-Charts"
+      ],
+      "deliveryIndependent": true,
+      "sourceUrl": "https://docs.google.com/document/d/1FXUV4RRQkq8FYvwYqTQMssxsTK0oftLngSqEIi7hXdM/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/1lcC3H9-X20AarHUZiNAP9_PaZcFduTZC/view?usp=drivesdk",
+      "artifactUrl": "https://drive.google.com/drive/folders/1gW9HfTTGs4IIxS6Rr4sA68E1_Kwee8H3",
+      "npm": {
+        "name": "@gui3/charts",
+        "version": "0.1.0-alpha.1",
+        "dependencies": {},
+        "peerDependencies": {
+          "@gui3/tokens": "0.4.0",
+          "@gui3/ux-core": "0.1.0",
+          "@gui3/primitives": "0.1.0-alpha.2",
+          "@gui3/containers": "0.1.0-alpha.3",
+          "echarts": "^5.5.0 || ^6.0.0",
+          "react": "^18.2.0 || ^19.0.0",
+          "react-dom": "^18.2.0 || ^19.0.0"
+        },
+        "optionalPeers": []
+      },
+      "acceptance": {
+        "task": "Brush a 50,000-point series, change theme and navigate the selected point by keyboard.",
+        "expected": "Brush, zoom and series selection persist. Each point has a keyboard-accessible readout and the workload records performance.",
+        "evidence": "Six offline chart recipes ship with the alpha.1 archive. The demo uses the delivered ECharts bridge. M6-Charts remains open.",
+        "scenarioId": "wf-sync-charts"
+      },
+      "engineReview": {
+        "file": "?atlas=n11",
+        "label": "Open N11 Charts Atlas"
+      }
+    },
+    {
+      "id": "N12",
+      "name": "@gui3/patterns",
+      "title": "Patterns",
+      "status": "planned",
+      "version": null,
+      "summary": "Combine trees, forms, tables or charts into a reusable workbench workflow.",
+      "dependencies": {
+        "runtime": [
+          "N07",
+          "N08",
+          "N09",
+          "N10",
+          "N11"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "gates": [
+        "M7"
+      ],
+      "deliveryIndependent": false,
+      "sourceUrl": "https://docs.google.com/document/d/1Kw5XP4PkhjXp6WAR5Jo8RIqMqa_yu3vKW95zBo2e-Ww/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/1mdVfwP7Lbm4nnbukIAwJcFfSIPfmIMvm/view?usp=drivesdk",
+      "artifactUrl": null,
+      "npm": null,
+      "acceptance": {
+        "task": "Select an entity, pin it in an inspector and navigate the linked tree, table and chart.",
+        "expected": "Each participating view keeps the same subject identity until the operator explicitly changes or unpins it.",
+        "evidence": "The pinned-inspector fixture demonstrates the interaction with N06 controls. Cross-engine N12 acceptance requires the feature packages.",
+        "scenarioId": "wf-pinned-inspection"
+      }
+    },
+    {
+      "id": "N13",
+      "name": "@gui3/qa",
+      "title": "QA",
+      "status": "candidate",
+      "version": "0.1.0-alpha.1",
+      "summary": "Test installed packages together and attribute each result to the actual browser or native host.",
+      "dependencies": {
+        "runtime": [
+          "N05",
+          "N06"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "gates": [
+        "M4"
+      ],
+      "deliveryIndependent": true,
+      "sourceUrl": "https://docs.google.com/document/d/1Kw5XP4PkhjXp6WAR5Jo8RIqMqa_yu3vKW95zBo2e-Ww/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/1570V-JglO2wgmBMEHXCElcmurFpfsXfx/view?usp=drivesdk",
+      "artifactUrl": "https://drive.google.com/file/d/1okgT5L-gNnpWFgOyoYKRHnQx4UFeUfJK/view?usp=drivesdk",
+      "npm": {
+        "name": "@gui3/qa",
+        "version": "0.1.0-alpha.1",
+        "dependencies": {},
+        "peerDependencies": {
+          "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2 || ^0.1.0",
+          "@gui3/tokens": "^0.4.0",
+          "@gui3/ux-core": "^0.1.0",
+          "react": "^18.2.0 || ^19.0.0",
+          "react-dom": "^18.2.0 || ^19.0.0"
+        },
+        "optionalPeers": [
+          "@gui3/tokens",
+          "react",
+          "react-dom"
+        ]
+      },
+      "acceptance": {
+        "task": "Choose the packed build, record the host and versions, then reproduce the original issue and compare it with the source correction.",
+        "expected": "Evidence identifies the versions, fixture, environment and outcome separately for each run.",
+        "evidence": "The archived standalone report used N06 alpha.2 and N07 alpha.2. The current N07 alpha.3 replay passes 960 geometry checks per browser. The original N13 static tablist and React fixture source both require corrections. The visual baseline and native Code-OSS M4 checks remain open.",
+        "scenarioId": "popover-documents"
+      }
+    },
+    {
+      "id": "N14",
+      "name": "@gui3/gallery",
+      "title": "Gallery",
+      "status": "planned",
+      "version": null,
+      "summary": "Assemble package registries into a browsable gallery with code handoff and review.",
+      "dependencies": {
+        "runtime": [
+          "N02",
+          "N03",
+          "N06",
+          "N07",
+          "N08",
+          "N09",
+          "N10",
+          "N11",
+          "N12"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "gates": [
+        "M4",
+        "M7"
+      ],
+      "deliveryIndependent": false,
+      "sourceUrl": "https://docs.google.com/document/d/1Kw5XP4PkhjXp6WAR5Jo8RIqMqa_yu3vKW95zBo2e-Ww/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/1PuL0PAlr8cFuZe4SZgBdVAQTyZ1OPPFU/view?usp=drivesdk",
+      "artifactUrl": null,
+      "npm": null,
+      "acceptance": {
+        "task": "Choose a control from a package registry, copy its recipe into a clean host, then run the advertised behavior.",
+        "expected": "The copied recipe resolves its declared dependencies and reproduces the specimen. Its source and review evidence remain linked.",
+        "evidence": "This Atlas is an N06 consumer with review/export. Multi-package registries and copied-recipe parity belong to N14 M4/M7.",
+        "scenarioId": null
+      }
+    },
+    {
+      "id": "N15",
+      "name": "@gui3/codeoss-bridge",
+      "title": "Code-OSS bridge",
+      "status": "planned",
+      "version": null,
+      "summary": "Mount web controls in native workbench windows and route focus, tokens and shortcuts to the owning window.",
+      "dependencies": {
+        "runtime": [
+          "N02",
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "gates": [
+        "M0.5",
+        "M3",
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "sourceUrl": "https://docs.google.com/document/d/1SZf9w7er0mNISB_nAGbmoVDB1rvax0C5gKp_RFDtOrw/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/1z-BoaWtBbyP8Zly29mS4Kuot7lZY0627/view?usp=drivesdk",
+      "artifactUrl": null,
+      "npm": null,
+      "acceptance": {
+        "task": "Open overlapping layers in a secondary native Code-OSS window, close that window, and use the primary window again.",
+        "expected": "The native bridge disposes listeners and portals in the closed window, restores keyboard ownership and preserves primary-window state.",
+        "evidence": "The related N06 fixture isolates two browser documents. Native secondary-window mount, keyboard ownership and disposal require N15 evidence.",
+        "scenarioId": "popover-documents"
+      }
+    },
+    {
+      "id": "N16",
+      "name": "@gui3/codeoss-app",
+      "title": "Code-OSS application",
+      "status": "planned",
+      "version": null,
+      "summary": "Integrate the native bridge, engines and workbench patterns in a fork pilot.",
+      "dependencies": {
+        "runtime": [
+          "N02",
+          "N10",
+          "N11",
+          "N12",
+          "N15"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "gates": [
+        "M0.5",
+        "M8"
+      ],
+      "deliveryIndependent": false,
+      "sourceUrl": "https://docs.google.com/document/d/1SZf9w7er0mNISB_nAGbmoVDB1rvax0C5gKp_RFDtOrw/edit?usp=drivesdk",
+      "manifestUrl": "https://drive.google.com/file/d/1L4gIjiLvTb3epZvoWm6KXlFxztpLhIY_/view?usp=drivesdk",
+      "artifactUrl": null,
+      "npm": null,
+      "acceptance": {
+        "task": "Open a pilot workspace in the target Code-OSS build, invoke a packaged feature, then close and reopen its pane.",
+        "expected": "The native feature mounts, handles commands and survives the reopen cycle. Record the target build, operating system and parity findings.",
+        "evidence": "The Web Atlas exercises candidate behavior. M0.5 host feasibility and the M8 fork pilot require a native build.",
+        "scenarioId": null
+      }
+    }
+  ],
+  "references": [
+    {
+      "title": "Icon Atlas",
+      "version": "6.5.2",
+      "url": "https://gui3-icon-atlas.duongtu.chatgpt.site",
+      "artifactUrl": "https://drive.google.com/file/d/11h-pIQIbJJVbdiSzL6-D4XBZj3A5ENzs/view?usp=drivesdk",
+      "note": "Preview 6.5.2 uses artwork 6.5.0 and integration CSS 6.5.1. N02 distribution parity remains open."
+    },
+    {
+      "title": "UI Container Atlas",
+      "version": "0.8.1",
+      "url": "https://ui-container-atlas.duongtu.chatgpt.site",
+      "artifactUrl": "https://drive.google.com/file/d/1KH0livG0BJ3c9GmTBnwpWo27Z2mgGdk9/view?usp=drivesdk",
+      "note": "Review authored container states and copy design context. N07 owns the installable layout components."
+    },
+    {
+      "title": "Table Atlas",
+      "version": "2.7.3",
+      "url": "https://tanstack-table-package-atlas.duongtu.chatgpt.site",
+      "artifactUrl": "https://drive.google.com/file/d/1FdWl3hmOdNDoekRogliU7ghtx_-N273E/view?usp=drivesdk",
+      "note": "Its installable React recipe is @table-atlas/configured-table@2.7.3. The independent @gui3/table node has its own M6 acceptance."
+    },
+    {
+      "title": "UX Core Atlas",
+      "version": "0.2.0",
+      "url": "https://gui3-ux-core-atlas.duongtu.chatgpt.site/",
+      "artifactUrl": "https://drive.google.com/file/d/1wJOWGECXkblMtyssfaef3GT8z_zL_wbs/view?usp=drivesdk",
+      "note": "Fourteen public APIs from @gui3/ux-core@0.1.0. The published catalog also links to the N06 Atlas."
+    },
+    {
+      "title": "Workbench Reviewer",
+      "version": "0.4.3",
+      "url": "https://gui3-workbench-reviewer.duongtu.chatgpt.site",
+      "artifactUrl": "https://drive.google.com/file/d/1vJOKPeQ7Rk3JRXMVKMDnbrt5CVzsdEqE/view?usp=drivesdk",
+      "note": "Use this viewer to inspect the N01 0.4.1 geometry and token contract."
+    }
+  ]
+}

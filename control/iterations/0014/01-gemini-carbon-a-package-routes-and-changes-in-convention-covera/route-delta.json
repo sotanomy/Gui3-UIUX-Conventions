@@ -1,0 +1,2228 @@
+{
+  "schemaVersion": "1.0.0",
+  "iteration": "0014",
+  "slot": "01",
+  "executor": "Gemini Carbon A",
+  "role": "Package routes and changes in convention coverage",
+  "observedDate": "2026-12-02",
+  "governanceRule": "GOV-COV-001",
+  "catalogStatus": {
+    "catalogUpdateRequired": false,
+    "activeCatalogSchemaVersion": "1.1.0",
+    "activeCatalogCommit": "a39a7a6561cba074f4f510c468a856d6ecd0b3e0",
+    "activeCatalogTree": "cd2a7bc5473b827d21be26988c7c2b947c599d46",
+    "parentReleaseCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+    "parentReleaseTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+    "catalogIndexFileSha256": "8617c8ceffca7fa2c0c52461d57ba80937cdede738e523d35dfcac2a0ce22751",
+    "catalogCanonicalFilesDigestSha256": "b7d0ce797fce4843777bd37d38ba70163495d3d58f7dbf422da87b5d4951bbc4",
+    "reason": "All 13 r5 package identities, versions, 26 installer/Atlas SHA-256 digests, shared-host compatibility @gui3/containers@0.1.0-alpha.3, held N12 @gui3/patterns@0.1.0-alpha.1, single companion @gui3/echarts-offline-bridge@5.6.1 placement, and stable case IDs in frozen v1.1.0 match package-routes.r5.json, Control reconciliation sheets, and the r5 runtime ZIP with zero discrepancies. Frozen v1.1.0 remains immutable for Executor 02 and Executor 04."
+  },
+  "environment": {
+    "os": "Linux 6.12.105+ x86_64",
+    "node": "v18.20.4",
+    "npm": "9.2.0",
+    "python": "3.11.2",
+    "git": "2.39.5",
+    "scopeNote": "Local read-only byte-route verification, Git catalog replay, and local GOV-COV-001 delta/fixture verification (QA-REQ-004 honest scope). Byte matches establish artifact identity only; Chromium/Firefox execution, N11 scrollable-region-focusable axe checks, VISUAL.N13 adjudication, native Code-OSS windows, and hosted CI gates carry separate evidence."
+  },
+  "inputRevisions": {
+    "assignmentDoc": {
+      "driveId": "1wk7wWjBSSAS514_gtfrNAlPiCvkXM1cqZvYLtt8mils",
+      "url": "https://docs.google.com/document/d/1wk7wWjBSSAS514_gtfrNAlPiCvkXM1cqZvYLtt8mils/edit",
+      "modifiedTime": "2026-12-02T06:10:09.798Z",
+      "etag": "MjAyNi0xMi0wMlQwNjoxMDowOS43OTha"
+    },
+    "iteration0014Blueprint": {
+      "driveId": "1JHem110HYAn7Ud89MN_Yy3PhreJcfDCJj0-YWHou_i8",
+      "url": "https://docs.google.com/document/d/1JHem110HYAn7Ud89MN_Yy3PhreJcfDCJj0-YWHou_i8/edit",
+      "modifiedTime": "2026-12-02T06:10:34.330Z"
+    },
+    "devOperatorGuide": {
+      "driveId": "1SwrYbiBW7SXhPAm8DMZSWZd3kYUYChPcF53NpLE8wKU",
+      "url": "https://docs.google.com/document/d/1SwrYbiBW7SXhPAm8DMZSWZd3kYUYChPcF53NpLE8wKU/edit",
+      "modifiedTime": "2026-12-02T05:40:45.304Z"
+    },
+    "controlReconciliationRegister": {
+      "spreadsheetId": "1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I",
+      "url": "https://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit",
+      "modifiedTime": "2026-12-02T06:11:46.061Z",
+      "sheetsVerified": [
+        "Distribution",
+        "Demo Atlases",
+        "Register",
+        "Observed",
+        "Root sync",
+        "Refresh"
+      ]
+    },
+    "canonicalGovCov001Standard": {
+      "driveId": "15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+      "url": "https://docs.google.com/document/d/15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18/edit#heading=h.hv5lyv6szre2",
+      "modifiedTime": "2026-12-01T23:02:09.821Z",
+      "recordedRevision": "AHj4eMTs51BXWJHS24i1Rm8KK4oZvcOBtI_Z7ies-tRpjkPcA_Qi5qEX5-e9hHA_TrVN50EzhapCMza9AAifRMExkRB41Fk8EY4aXOy2-7E"
+    },
+    "packageRoutesR5": {
+      "driveId": "1z4pnRxTOgP8AmW1p9sT3j_HC5GN5mWME",
+      "url": "https://drive.google.com/file/d/1z4pnRxTOgP8AmW1p9sT3j_HC5GN5mWME/view",
+      "filename": "package-routes.r5.json",
+      "bytes": 15803,
+      "sha256": "4937f4fd95bcbf79863003fc65fc8c1d28be21815d5b69812fec116e6d613772"
+    },
+    "verifyPackageRoutesScript": {
+      "driveId": "1crzX7-DkDDfRsfeig0_qNRhlrapxT1-y",
+      "url": "https://drive.google.com/file/d/1crzX7-DkDDfRsfeig0_qNRhlrapxT1-y/view",
+      "filename": "verify-package-routes.py",
+      "bytes": 3369,
+      "sha256": "c6046c5dcfc97ff25969b0dcce0442888a0df5f98e30a891ea5c845a6457edfc"
+    },
+    "plannerRouteReplayReceipt": {
+      "driveId": "1EhrDxALFc-SGeSGAPMkfwILeWi-rwIKJ",
+      "url": "https://drive.google.com/file/d/1EhrDxALFc-SGeSGAPMkfwILeWi-rwIKJ/view",
+      "filename": "package-route-replay.r5.json",
+      "bytes": 1566,
+      "sha256": "32ab94bf9b4f4bdbb7bd02afa5d049498171c0caebf0d0600f18c8258a297c0b"
+    },
+    "releasedR5RuntimeZip": {
+      "driveId": "1hLHr2B9NfN-hxf_i_Idy_Cn2TouemEJG",
+      "url": "https://drive.google.com/file/d/1hLHr2B9NfN-hxf_i_Idy_Cn2TouemEJG/view",
+      "replayChunksFolderUrl": "https://drive.google.com/drive/folders/1LHUzFZHgrjyzvgTA33EHpqLWECMWiGBX",
+      "filename": "GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip",
+      "uniqueZipMembers": 105,
+      "bytes": 93302884,
+      "sha256": "72359fb765457c19493fa38a268a6df01273bda0d39bcc8f24e83d897274ea39"
+    },
+    "releasedR5GitBundle": {
+      "driveId": "1s5FyED4fxDISB662z1lupTVjZjY_buLT",
+      "url": "https://drive.google.com/file/d/1s5FyED4fxDISB662z1lupTVjZjY_buLT/view",
+      "replayPartsFolderUrl": "https://drive.google.com/drive/folders/1zYV05qOSK7X5M8ZAjluDVmWpYITCIcnG",
+      "filename": "GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle",
+      "tag": "release/repo-2026-12-01-r5",
+      "commit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "tree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+      "packageCatalogPath": "config/package-catalog.json",
+      "packageCatalogSha256": "8971ca0b53b149f7f575726fcf112ac35cd2e383c8944f0fc2c41755b565ecc6",
+      "bytes": 22312256,
+      "sha256": "e7461b1b288b17b6f9ca171fa715b7a1de8dade3a0a621f80a0253f165b72d32"
+    },
+    "filedConventionChangeEvidenceZip": {
+      "driveId": "1B5an_CDHxb8dUABox4QcfKszXf3yl4B0",
+      "url": "https://drive.google.com/file/d/1B5an_CDHxb8dUABox4QcfKszXf3yl4B0/view",
+      "filename": "GUI3-Iteration-0013-Reference-Replay-Evidence.zip",
+      "referencedTestsKitDriveId": "1N-yl7r9RQpkkS0UQZ5C5CiF7vQ6MBMVo",
+      "referencedTestsKitUrl": "https://drive.google.com/file/d/1N-yl7r9RQpkkS0UQZ5C5CiF7vQ6MBMVo/view",
+      "referencedTestsKitBytes": 3563152,
+      "referencedTestsKitSha256": "2bb1f687b3495205bc041f20f4689f7b23026c52a2feed6b6ae70089555666ae",
+      "bytes": 31546,
+      "sha256": "a0ac310f333dd6b88d94f34d2023dde41bd68da4b09792241441666832b202bd"
+    },
+    "incrementalCoverageCheckerZip": {
+      "driveId": "1OpPDBNpgjiZw49rSSKEySInU0r66UBSp",
+      "url": "https://drive.google.com/file/d/1OpPDBNpgjiZw49rSSKEySInU0r66UBSp/view",
+      "filename": "GUI3-Incremental-Coverage-0.1.0-alpha.1.zip",
+      "bytes": 50840,
+      "sha256": "d3d18387931742563e846724951b50cd72ccfa4d9914f933d60ed4838e313da5"
+    },
+    "frozenCatalogV110": {
+      "receiptDocUrl": "https://docs.google.com/document/d/1utL61GNGWyiDtl49YsG4IPf3DHqsc9sRK_zfZzgdR0k/edit",
+      "patchDriveId": "1MxANBVu9NOg2xBoK0MvmY34LGp68-GhD",
+      "patchUrl": "https://drive.google.com/file/d/1MxANBVu9NOg2xBoK0MvmY34LGp68-GhD/view",
+      "patchFilename": "0013-01-conventions-coverage-catalog-v1.1.0.patch",
+      "patchBytes": 665291,
+      "patchSha256": "80b8b2ee3d0c039018932fd35986d8ff76667c523b4a1b2df02a65e40c224bab",
+      "manifestDriveId": "16FnsmIClMvoCacVcXskA70ADs8qvKEKc",
+      "manifestUrl": "https://drive.google.com/file/d/16FnsmIClMvoCacVcXskA70ADs8qvKEKc/view",
+      "manifestFilename": "0013-01-frozen-manifest-v1.1.0.json",
+      "manifestBytes": 51662,
+      "manifestSha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958",
+      "interfaceDriveId": "13yzqu35pnE6cT9Ozw9GwW1wAhaT1J_6Z",
+      "interfaceUrl": "https://drive.google.com/file/d/13yzqu35pnE6cT9Ozw9GwW1wAhaT1J_6Z/view",
+      "interfaceFilename": "0013-01-interface-and-case-ids-v1.1.0.json",
+      "interfaceBytes": 26385,
+      "interfaceSha256": "1731253d372f29cb248b1c61ef303f7e0ccf0c46eb99a117167bac7bd963ef49",
+      "commit": "a39a7a6561cba074f4f510c468a856d6ecd0b3e0",
+      "tree": "cd2a7bc5473b827d21be26988c7c2b947c599d46",
+      "ownedFilesAdded": 71
+    }
+  },
+  "packageRouteReconciliation": {
+    "summary": {
+      "selectedPackages": 13,
+      "formalPins": 5,
+      "workingSelections": 7,
+      "scopedBridgeSelections": 1,
+      "devFilesDownloadedAndVerified": 26,
+      "zipMembersVerified": 105,
+      "releaseOnlyChecksPassed": 31,
+      "releasePlusDevChecksPassed": 57,
+      "discrepancies": 0
+    },
+    "packages": [
+      {
+        "name": "@gui3/atlas-framework",
+        "controlKey": "gui3-atlas-framework",
+        "node": null,
+        "version": "0.1.0-alpha.1",
+        "population": "workingSelection",
+        "selection": "Selected working alpha",
+        "formalPin": null,
+        "accountableRole": "Atlas Framework owner",
+        "devOwnerFolderId": "1Sysi_FOVacRO1Zgw2tesLqZ-PJK9G2mV",
+        "installer": {
+          "devFileId": "1Pcd9H9xQUksm03Dr8qf2-hiPdx7HGSPm",
+          "devFolderId": "1qHaDSSFZILDw5IK3OcPGs-yMz8cZ8Uil",
+          "latestFileId": "1xTAKqctanHyoJ7ZM1Di1NH7ezofDxF8J",
+          "devFilename": "gui3-atlas-framework-0.1.0-alpha.1.tgz",
+          "zipMember": "packages/gui3-atlas-framework/gui3-atlas-framework-0.1.0-alpha.1.tgz",
+          "bytes": 128165,
+          "sha256": "586562476e5bc697260705d6d72266336146de9b8f0f2bba7ca4419ea925950c",
+          "embeddedPackageJsonVerified": "@gui3/atlas-framework@0.1.0-alpha.1",
+          "byteCheckStatus": "MATCH"
+        },
+        "dedicatedAtlas": {
+          "devFileId": "1hp3IddUdSMb_ziEsywmSNVbCwu33vvy5",
+          "devFolderId": "1qHaDSSFZILDw5IK3OcPGs-yMz8cZ8Uil",
+          "latestFileId": "1Pzjx1ucNtAYZsexkCtzz6WLnHrp3vAwj",
+          "devFilename": "GUI3-Atlas-Framework-Demo.html",
+          "zipMember": "packages/gui3-atlas-framework/GUI3-Atlas-Framework-Demo.html",
+          "bytes": 290974,
+          "sha256": "4675482c50695f0a66376ab098b68384f1db5848912bb76f331815547a879d12",
+          "byteCheckStatus": "MATCH"
+        },
+        "hostCompatibility": null,
+        "gui3Peers": {
+          "@gui3/tokens": "0.4.0",
+          "@gui3/ux-core": "0.1.0"
+        },
+        "affectedSelectedPackagesOnChange": [
+          "@gui3/atlas-framework"
+        ],
+        "stableCases": {
+          "controls": [
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY"
+          ],
+          "contractPassCaseId": "CONTRACT.ATLAS_FRAMEWORK.PASS",
+          "contractFaultCaseId": "CONTRACT.ATLAS_FRAMEWORK.FAULT",
+          "expectedFaultFindingId": "FINDING.ATLAS.UNREGISTERED_CASE_OR_PEER_MISMATCH",
+          "uiJourneyIds": [],
+          "manualRequirementIds": []
+        },
+        "retainedReferenceEvidence": {
+          "referenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+          "controlEvidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+          "artifactIdentityOnlyNote": "Byte match establishes Dev/Latest/ZIP artifact identity only; browser, accessibility, visual, native Code-OSS, and hosted CI gates retain separate evidence."
+        }
+      },
+      {
+        "name": "@gui3/charts",
+        "controlKey": "gui3-charts",
+        "node": "N11",
+        "version": "0.1.0",
+        "population": "formalPin",
+        "selection": "Mature pin",
+        "formalPin": "0.1.0",
+        "accountableRole": "N11 owner + release coordinator",
+        "devOwnerFolderId": "1tY5Yq17kO7_04wegnAAtmHIKz28YOE5B",
+        "installer": {
+          "devFileId": "19vkXedZBvfUhDrpcAJbZRrxqbirUEYT_",
+          "devFolderId": "1kY2sRcXb0fJLZVFbOeTlUO13lHmLW2sZ",
+          "latestFileId": "1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC",
+          "devFilename": "gui3-charts-0.1.0.tgz",
+          "zipMember": "packages/gui3-charts/gui3-charts-0.1.0.tgz",
+          "bytes": 38238,
+          "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+          "embeddedPackageJsonVerified": "@gui3/charts@0.1.0",
+          "byteCheckStatus": "MATCH"
+        },
+        "dedicatedAtlas": {
+          "devFileId": "1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3",
+          "devFolderId": "1kY2sRcXb0fJLZVFbOeTlUO13lHmLW2sZ",
+          "latestFileId": "1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C",
+          "devFilename": "GUI3-Charts-Atlas-0.1.0.html",
+          "zipMember": "packages/gui3-charts/GUI3-Charts-Atlas-0.1.0.html",
+          "bytes": 408061,
+          "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+          "byteCheckStatus": "MATCH"
+        },
+        "hostCompatibility": "Charts 0.1.0 requires Containers alpha.3 exactly in a shared host.",
+        "gui3Peers": {
+          "@gui3/tokens": "0.4.0",
+          "@gui3/ux-core": "0.1.0",
+          "@gui3/primitives": "0.1.0-alpha.2",
+          "@gui3/containers": "0.1.0-alpha.3"
+        },
+        "affectedSelectedPackagesOnChange": [
+          "@gui3/charts"
+        ],
+        "stableCases": {
+          "controls": [
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "UI.SURFACES.CHROMIUM",
+            "UI.SURFACES.FIREFOX"
+          ],
+          "contractPassCaseId": "CONTRACT.CHARTS.PASS",
+          "contractFaultCaseId": "CONTRACT.CHARTS.FAULT",
+          "expectedFaultFindingId": "FINDING.N11.DATA_GAP_OR_COUPLING_VIOLATION",
+          "uiJourneyIds": [
+            "N11.BOUNDARY.SPARSE_ZERO_VS_NULL"
+          ],
+          "manualRequirementIds": [
+            "MANUAL.N11.PHYSICAL_60HZ_AND_CODEOSS"
+          ]
+        },
+        "retainedReferenceEvidence": {
+          "referenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+          "controlEvidenceUrl": "https://drive.google.com/file/d/1oinnZyogfVR8USxys_H4BPlv-GLcNa-l/view",
+          "artifactIdentityOnlyNote": "Byte match establishes Dev/Latest/ZIP artifact identity only; browser, accessibility, visual, native Code-OSS, and hosted CI gates retain separate evidence."
+        }
+      },
+      {
+        "name": "@gui3/containers",
+        "controlKey": "gui3-containers",
+        "node": "N07",
+        "version": "0.1.0-alpha.5",
+        "population": "workingSelection",
+        "selection": "Selected working alpha",
+        "formalPin": null,
+        "accountableRole": "N07 owner",
+        "devOwnerFolderId": "1J8Kk-BLEO8fCxeivqEWq4nsnhr0loqgj",
+        "installer": {
+          "devFileId": "1SMftB4SXm6MSU-O9YUt5qD--3HjNEhcL",
+          "devFolderId": "1J8Kk-BLEO8fCxeivqEWq4nsnhr0loqgj",
+          "latestFileId": "1IbQZsjtkGsZ5HDi7Y96u7pXhsIwHcuqX",
+          "devFilename": "gui3-containers-0.1.0-alpha.5.tgz",
+          "zipMember": "packages/gui3-containers/gui3-containers-0.1.0-alpha.5.tgz",
+          "bytes": 24793,
+          "sha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+          "embeddedPackageJsonVerified": "@gui3/containers@0.1.0-alpha.5",
+          "byteCheckStatus": "MATCH"
+        },
+        "dedicatedAtlas": {
+          "devFileId": "1I7cOFffXHsm221aPeMOBQQeSfaoHl34T",
+          "devFolderId": "1J8Kk-BLEO8fCxeivqEWq4nsnhr0loqgj",
+          "latestFileId": "1-oeLefBKo0dmJ8xECmTC6_-5XQEQJG5q",
+          "devFilename": "GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+          "zipMember": "packages/gui3-containers/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+          "bytes": 319677,
+          "sha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+          "byteCheckStatus": "MATCH"
+        },
+        "hostCompatibility": "Standalone alpha.5. Shared workbenches with Charts, Tree, Table or Forms continue to use alpha.3.",
+        "gui3Peers": {
+          "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
+          "@gui3/tokens": "^0.4.0",
+          "@gui3/ux-core": "^0.1.0"
+        },
+        "affectedSelectedPackagesOnChange": [
+          "@gui3/containers"
+        ],
+        "stableCases": {
+          "controls": [
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "UI.SURFACES.CHROMIUM",
+            "UI.SURFACES.FIREFOX",
+            "UI.WORKBENCH.CHROMIUM",
+            "UI.WORKBENCH.FIREFOX"
+          ],
+          "contractPassCaseId": "CONTRACT.CONTAINERS.PASS",
+          "contractFaultCaseId": "CONTRACT.CONTAINERS.FAULT",
+          "expectedFaultFindingId": "FINDING.N07.UNSUPPORTED_HOST_COMPATIBILITY_SUBSTITUTION",
+          "uiJourneyIds": [
+            "N07.SASH.TOOLBAR_BREAKPOINTS",
+            "N07.WORKSPACE"
+          ],
+          "manualRequirementIds": [
+            "MANUAL.N07.CODEOSS_AUX_WINDOW"
+          ]
+        },
+        "retainedReferenceEvidence": {
+          "referenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+          "controlEvidenceUrl": "https://docs.google.com/document/d/1CAQfL3vp_FFs8Dt3G3VrCGPFemAauZd0/edit?usp=drivesdk&ouid=111787059483450456582&rtpof=true&sd=true",
+          "artifactIdentityOnlyNote": "Byte match establishes Dev/Latest/ZIP artifact identity only; browser, accessibility, visual, native Code-OSS, and hosted CI gates retain separate evidence."
+        }
+      },
+      {
+        "name": "@gui3/echarts-offline-bridge",
+        "controlKey": "gui3-echarts-offline-bridge",
+        "node": "N11-BRIDGE",
+        "version": "5.6.1",
+        "population": "scopedBridgeSelection",
+        "selection": "Scoped SVG acceptance",
+        "formalPin": null,
+        "accountableRole": "N11 integration owner",
+        "devOwnerFolderId": "1UGZO7K8dAqyOum_3MgDzQQdqOPPHhVKQ",
+        "installer": {
+          "devFileId": "1lNKwihYJIHeDtHgjZUYap-mgT622wNQJ",
+          "devFolderId": "1ZKqYcWtrY-Xsa6lzxW5ISBfLPzlFp7cc",
+          "latestFileId": "1Kc4PlzjlbytBP4LOOP6vHlw6jZ2N0hJi",
+          "devFilename": "gui3-echarts-offline-bridge-5.6.1.tgz",
+          "zipMember": "packages/gui3-echarts-offline-bridge/gui3-echarts-offline-bridge-5.6.1.tgz",
+          "bytes": 14743,
+          "sha256": "afce9a2ee455003f364bedd0f29891c13c8510d38d9c292b5eb22bf121012f9b",
+          "embeddedPackageJsonVerified": "@gui3/echarts-offline-bridge@5.6.1",
+          "byteCheckStatus": "MATCH"
+        },
+        "dedicatedAtlas": {
+          "devFileId": "1B-FOaPMvqRay6m1JPv6LVxGtEn0m8rXc",
+          "devFolderId": "1ZKqYcWtrY-Xsa6lzxW5ISBfLPzlFp7cc",
+          "latestFileId": "1q-IaMzNkyTMsp3n262IMFEV8K531udM5",
+          "devFilename": "GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+          "zipMember": "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+          "bytes": 353398,
+          "sha256": "6a45dbf6348af53d6ca17861dd06312459cf2efea314c225d56f757632c64c28",
+          "byteCheckStatus": "MATCH"
+        },
+        "hostCompatibility": null,
+        "gui3Peers": {},
+        "affectedSelectedPackagesOnChange": [
+          "@gui3/echarts-offline-bridge"
+        ],
+        "stableCases": {
+          "controls": [
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "UI.SURFACES.CHROMIUM",
+            "UI.SURFACES.FIREFOX"
+          ],
+          "contractPassCaseId": "CONTRACT.ECHARTS_BRIDGE.PASS",
+          "contractFaultCaseId": "CONTRACT.ECHARTS_BRIDGE.FAULT",
+          "expectedFaultFindingId": "FINDING.BRIDGE.IDENTITY_OR_ISOLATED_SAMPLE_REGRESSION",
+          "uiJourneyIds": [
+            "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY"
+          ],
+          "manualRequirementIds": []
+        },
+        "retainedReferenceEvidence": {
+          "referenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+          "controlEvidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+          "artifactIdentityOnlyNote": "Byte match establishes Dev/Latest/ZIP artifact identity only; browser, accessibility, visual, native Code-OSS, and hosted CI gates retain separate evidence."
+        }
+      },
+      {
+        "name": "@gui3/forms",
+        "controlKey": "gui3-forms",
+        "node": "N09",
+        "version": "0.1.0-alpha.2",
+        "population": "workingSelection",
+        "selection": "Selected working alpha",
+        "formalPin": null,
+        "accountableRole": "N09 owner",
+        "devOwnerFolderId": "1NxIL-6JueWLKQKeE1IH9e404bVM0ReHY",
+        "installer": {
+          "devFileId": "1ydYaWsWMhLpCGjiDmZU-WIQyyTJczqs-",
+          "devFolderId": "1LSz5VbgR7F-Rj0JlcTBPD8v5eHilLbcW",
+          "latestFileId": "1M3QbCEyqJR_4CjXyKDi6vNdDo5Vf18ny",
+          "devFilename": "gui3-forms-0.1.0-alpha.2.tgz",
+          "zipMember": "packages/gui3-forms/gui3-forms-0.1.0-alpha.2.tgz",
+          "bytes": 19047,
+          "sha256": "b264a9379ccf24199c98f757c9fc1797717e412ca98b7891c80d67e43a02f3d6",
+          "embeddedPackageJsonVerified": "@gui3/forms@0.1.0-alpha.2",
+          "byteCheckStatus": "MATCH"
+        },
+        "dedicatedAtlas": {
+          "devFileId": "18bNUkkizpZX89z5ZSyyTrUv4nnAoqAFN",
+          "devFolderId": "1LSz5VbgR7F-Rj0JlcTBPD8v5eHilLbcW",
+          "latestFileId": "12dp-VLZWHkSb-7szWqEUPqMN44JGVtqz",
+          "devFilename": "GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+          "zipMember": "packages/gui3-forms/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+          "bytes": 877913,
+          "sha256": "044611126a84ea73603237d2d9413e097198ccfb9419f971e872e242fb52db70",
+          "byteCheckStatus": "MATCH"
+        },
+        "hostCompatibility": "Forms alpha.2 accepts Containers alpha.2 or alpha.3. Use alpha.3 for the shared workbench.",
+        "gui3Peers": {
+          "@gui3/containers": "0.1.0-alpha.2 || 0.1.0-alpha.3",
+          "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
+          "@gui3/tokens": "^0.4.0",
+          "@gui3/ux-core": "^0.1.0"
+        },
+        "affectedSelectedPackagesOnChange": [
+          "@gui3/forms"
+        ],
+        "stableCases": {
+          "controls": [
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "UI.SURFACES.CHROMIUM",
+            "UI.SURFACES.FIREFOX"
+          ],
+          "contractPassCaseId": "CONTRACT.FORMS.PASS",
+          "contractFaultCaseId": "CONTRACT.FORMS.FAULT",
+          "expectedFaultFindingId": "FINDING.N09.DRAFT_BOUNDARY_OR_EXPORT_VIOLATION",
+          "uiJourneyIds": [
+            "N09.DRAFT.RESET_DISCARD",
+            "N09.VALIDATION.SUMMARY_REPAIR"
+          ],
+          "manualRequirementIds": [
+            "MANUAL.N09.NATIVE_HOST_AND_AT"
+          ]
+        },
+        "retainedReferenceEvidence": {
+          "referenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+          "controlEvidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+          "artifactIdentityOnlyNote": "Byte match establishes Dev/Latest/ZIP artifact identity only; browser, accessibility, visual, native Code-OSS, and hosted CI gates retain separate evidence."
+        }
+      },
+      {
+        "name": "@gui3/lint",
+        "controlKey": "gui3-lint",
+        "node": "N04",
+        "version": "0.1.0",
+        "population": "formalPin",
+        "selection": "Mature pin",
+        "formalPin": "0.1.0",
+        "accountableRole": "Release coordinator",
+        "devOwnerFolderId": "1IXB7WVKT20T6Mh5lOzoiB2Y_Ssple9eF",
+        "installer": {
+          "devFileId": "1mGAXK08wc1Tvp8eIe9YiI9YIF6CWuuts",
+          "devFolderId": "1IXB7WVKT20T6Mh5lOzoiB2Y_Ssple9eF",
+          "latestFileId": "1xI9O7ENEfZ-75V7v742lxsAuXaUV0Xzb",
+          "devFilename": "gui3-lint-0.1.0.tgz",
+          "zipMember": "packages/gui3-lint/gui3-lint-0.1.0.tgz",
+          "bytes": 21002,
+          "sha256": "ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51",
+          "embeddedPackageJsonVerified": "@gui3/lint@0.1.0",
+          "byteCheckStatus": "MATCH"
+        },
+        "dedicatedAtlas": {
+          "devFileId": "1A5OJWKRIHxNtBsemZlPNw_nCoS6U-uOh",
+          "devFolderId": "1IXB7WVKT20T6Mh5lOzoiB2Y_Ssple9eF",
+          "latestFileId": "1UmKl9ioGwhuF4RM4Lu25o0e2CzEpJiB3",
+          "devFilename": "GUI3-Lint-0.1.0-Rule-Atlas-1.0.0.html",
+          "zipMember": "packages/gui3-lint/GUI3-Lint-0.1.0-Rule-Atlas-1.0.0.html",
+          "bytes": 267867,
+          "sha256": "5bb79905ed050cd9e7e97a83767e85a38ccb0c317333335b27acc13d9b31924d",
+          "byteCheckStatus": "MATCH"
+        },
+        "hostCompatibility": null,
+        "gui3Peers": {
+          "@gui3/tokens": "^0.4.0 || ^1.0.0",
+          "@gui3/standards": "^0.4.1 || ^1.0.0",
+          "@gui3/icons-meta": "*"
+        },
+        "affectedSelectedPackagesOnChange": [
+          "@gui3/lint"
+        ],
+        "stableCases": {
+          "controls": [
+            "ARCH.IMPORTS",
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "STYLE.CONTRACT"
+          ],
+          "contractPassCaseId": "CONTRACT.LINT.PASS",
+          "contractFaultCaseId": "CONTRACT.LINT.FAULT",
+          "expectedFaultFindingId": "FINDING.N04.LINT_POLICY_VIOLATION",
+          "uiJourneyIds": [],
+          "manualRequirementIds": []
+        },
+        "retainedReferenceEvidence": {
+          "referenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+          "controlEvidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+          "artifactIdentityOnlyNote": "Byte match establishes Dev/Latest/ZIP artifact identity only; browser, accessibility, visual, native Code-OSS, and hosted CI gates retain separate evidence."
+        }
+      },
+      {
+        "name": "@gui3/primitives",
+        "controlKey": "gui3-primitives",
+        "node": "N06",
+        "version": "0.1.0-alpha.2",
+        "population": "workingSelection",
+        "selection": "Selected working alpha",
+        "formalPin": null,
+        "accountableRole": "N06 owner",
+        "devOwnerFolderId": "1qrqDQmOlGBqaaLyg_wTLc0PgDmS7WWu-",
+        "installer": {
+          "devFileId": "1I5AmYH0u0Qs-gYcgPykfZV5Gq3Ommg6M",
+          "devFolderId": "1qrqDQmOlGBqaaLyg_wTLc0PgDmS7WWu-",
+          "latestFileId": "1_EIVn_G4RBsF1kxdOZefpQ3ZWkbMYelj",
+          "devFilename": "gui3-primitives-0.1.0-alpha.2.tgz",
+          "zipMember": "packages/gui3-primitives/gui3-primitives-0.1.0-alpha.2.tgz",
+          "bytes": 40015,
+          "sha256": "2fe4ae5fa609c3d8458a6b1e31e2f8b1ecec86267cad1315ba171d4c45dfc428",
+          "embeddedPackageJsonVerified": "@gui3/primitives@0.1.0-alpha.2",
+          "byteCheckStatus": "MATCH"
+        },
+        "dedicatedAtlas": {
+          "devFileId": "1tqZ9-ny9LKcGti3IodshyKBgNw_f65b1",
+          "devFolderId": "1qrqDQmOlGBqaaLyg_wTLc0PgDmS7WWu-",
+          "latestFileId": "18k6OzfJAF_UOOaxa8YiKVn7-RWfpoUJ7",
+          "devFilename": "GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html",
+          "zipMember": "packages/gui3-primitives/GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html",
+          "bytes": 315486,
+          "sha256": "497ae61b9bf8311ff0019ab9e7c0f398b3a387046eb4172c8c13ff3d1484254a",
+          "byteCheckStatus": "MATCH"
+        },
+        "hostCompatibility": null,
+        "gui3Peers": {
+          "@gui3/tokens": "^0.4.0",
+          "@gui3/ux-core": "^0.1.0"
+        },
+        "affectedSelectedPackagesOnChange": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "stableCases": {
+          "controls": [
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "STYLE.CONTRACT",
+            "UI.SURFACES.CHROMIUM",
+            "UI.SURFACES.FIREFOX"
+          ],
+          "contractPassCaseId": "CONTRACT.PRIMITIVES.PASS",
+          "contractFaultCaseId": "CONTRACT.PRIMITIVES.FAULT",
+          "expectedFaultFindingId": "FINDING.N06.MISSING_EXPORT_OR_ACCESSIBLE_LABEL",
+          "uiJourneyIds": [
+            "N06.COMBOBOX.KEYBOARD",
+            "N06.POPOVER.FOCUS_RETURN",
+            "STARTER.REGISTER"
+          ],
+          "manualRequirementIds": [
+            "MANUAL.N06.ASSISTIVE_TECH"
+          ]
+        },
+        "retainedReferenceEvidence": {
+          "referenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+          "controlEvidenceUrl": "https://drive.google.com/file/d/1ASJGwxu2F0qy3oz2k1xI7YED6F3zk1dQ/view",
+          "artifactIdentityOnlyNote": "Byte match establishes Dev/Latest/ZIP artifact identity only; browser, accessibility, visual, native Code-OSS, and hosted CI gates retain separate evidence."
+        }
+      },
+      {
+        "name": "@gui3/qa",
+        "controlKey": "gui3-qa",
+        "node": "N13",
+        "version": "0.1.0-alpha.1",
+        "population": "workingSelection",
+        "selection": "Selected working alpha",
+        "formalPin": null,
+        "accountableRole": "N13 owner",
+        "devOwnerFolderId": "1_BO2TqOGCF6ixcndD3hNVwyk0FJp828z",
+        "installer": {
+          "devFileId": "1M74dnZR1Xc8lLmJB8Ejp1UOyr0IfswYV",
+          "devFolderId": "1_BO2TqOGCF6ixcndD3hNVwyk0FJp828z",
+          "latestFileId": "1rMhVFg4SRbaK6zUE4LR4JiQWPukd5W2n",
+          "devFilename": "gui3-qa-0.1.0-alpha.1.tgz",
+          "zipMember": "packages/gui3-qa/gui3-qa-0.1.0-alpha.1.tgz",
+          "bytes": 210814,
+          "sha256": "af1ad29b20490988d6d226d675640e63acfe9f10cdd325222975746991b1fbec",
+          "embeddedPackageJsonVerified": "@gui3/qa@0.1.0-alpha.1",
+          "byteCheckStatus": "MATCH"
+        },
+        "dedicatedAtlas": {
+          "devFileId": "1bvYK6fASp1KIGuGJZqCZ9M4CEbhXIOj7",
+          "devFolderId": "1_BO2TqOGCF6ixcndD3hNVwyk0FJp828z",
+          "latestFileId": "1SGuCk0xrWkRItMlVlxtPRsR1I9F30SXZ",
+          "devFilename": "GUI3-N13-QA-Conformance-Atlas.html",
+          "zipMember": "packages/gui3-qa/GUI3-N13-QA-Conformance-Atlas.html",
+          "bytes": 435418,
+          "sha256": "6b7f4fd4f4e539b690a1d212173f18577e6b2faabd3baf4c95ab21f9b1aeec4d",
+          "byteCheckStatus": "MATCH"
+        },
+        "hostCompatibility": null,
+        "gui3Peers": {
+          "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2 || ^0.1.0",
+          "@gui3/tokens": "^0.4.0",
+          "@gui3/ux-core": "^0.1.0"
+        },
+        "affectedSelectedPackagesOnChange": [
+          "@gui3/qa"
+        ],
+        "stableCases": {
+          "controls": [
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "UI.WORKBENCH.CHROMIUM",
+            "UI.WORKBENCH.FIREFOX",
+            "VISUAL.N13"
+          ],
+          "contractPassCaseId": "CONTRACT.QA.PASS",
+          "contractFaultCaseId": "CONTRACT.QA.FAULT",
+          "expectedFaultFindingId": "FINDING.N13.DISHONEST_SCOPE_OR_SUPPRESSED_VISUAL_HOLD",
+          "uiJourneyIds": [],
+          "manualRequirementIds": [
+            "MANUAL.HOST.WINDOWS_NATIVE_SHELL",
+            "MANUAL.N13.VISUAL_BASELINE_ADJUDICATION"
+          ]
+        },
+        "retainedReferenceEvidence": {
+          "referenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+          "controlEvidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+          "artifactIdentityOnlyNote": "Byte match establishes Dev/Latest/ZIP artifact identity only; browser, accessibility, visual, native Code-OSS, and hosted CI gates retain separate evidence."
+        }
+      },
+      {
+        "name": "@gui3/standards",
+        "controlKey": "gui3-standards",
+        "node": "N01",
+        "version": "0.4.1",
+        "population": "formalPin",
+        "selection": "Mature pin",
+        "formalPin": "0.4.1",
+        "accountableRole": "Release coordinator",
+        "devOwnerFolderId": "1geKgVdB68LaYw9TOUAUIYbr5M6bz6_az",
+        "installer": {
+          "devFileId": "1X3RQtFnsdZd2bhGeD2_KxSjujNJ612R4",
+          "devFolderId": "1geKgVdB68LaYw9TOUAUIYbr5M6bz6_az",
+          "latestFileId": "1f2TVV4jDlMYQJ-zJBsBxxFZm7mHfLKJ3",
+          "devFilename": "gui3-standards-0.4.1.tgz",
+          "zipMember": "packages/gui3-standards/gui3-standards-0.4.1.tgz",
+          "bytes": 53528,
+          "sha256": "5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08",
+          "embeddedPackageJsonVerified": "@gui3/standards@0.4.1",
+          "byteCheckStatus": "MATCH"
+        },
+        "dedicatedAtlas": {
+          "devFileId": "1wapy9Rj8I22MKmj2SXth5i-g9T8FZiyh",
+          "devFolderId": "1geKgVdB68LaYw9TOUAUIYbr5M6bz6_az",
+          "latestFileId": "1GYB0nNVZUrKQ6Ax8Paq01JTBz-yJjzzJ",
+          "devFilename": "GUI3-Standards-Demo-Atlas-0.4.1.html",
+          "zipMember": "packages/gui3-standards/GUI3-Standards-Demo-Atlas-0.4.1.html",
+          "bytes": 160042,
+          "sha256": "98491de0a63c0204a49ddd83da85a817471c19ec1cfce030385ab60d22d33397",
+          "byteCheckStatus": "MATCH"
+        },
+        "hostCompatibility": null,
+        "gui3Peers": {},
+        "affectedSelectedPackagesOnChange": [
+          "@gui3/lint",
+          "@gui3/standards"
+        ],
+        "stableCases": {
+          "controls": [
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY"
+          ],
+          "contractPassCaseId": "CONTRACT.STANDARDS.PASS",
+          "contractFaultCaseId": "CONTRACT.STANDARDS.FAULT",
+          "expectedFaultFindingId": "FINDING.N01.STANDARDS_CONTRACT_BREACH",
+          "uiJourneyIds": [],
+          "manualRequirementIds": []
+        },
+        "retainedReferenceEvidence": {
+          "referenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+          "controlEvidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+          "artifactIdentityOnlyNote": "Byte match establishes Dev/Latest/ZIP artifact identity only; browser, accessibility, visual, native Code-OSS, and hosted CI gates retain separate evidence."
+        }
+      },
+      {
+        "name": "@gui3/table",
+        "controlKey": "gui3-table",
+        "node": "N10",
+        "version": "0.1.0-alpha.2",
+        "population": "workingSelection",
+        "selection": "Selected working alpha",
+        "formalPin": null,
+        "accountableRole": "N10 owner",
+        "devOwnerFolderId": "1Znl2kfY8SyznPDXUwCmVpEjMytJmqvit",
+        "installer": {
+          "devFileId": "1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl",
+          "devFolderId": "13_uJlr8gFjjSowE2fT2aXia5t2lEPuY3",
+          "latestFileId": "1R-Y-IDWP4vZ0_8GDgh98LUT4krFrVaeg",
+          "devFilename": "gui3-table-0.1.0-alpha.2.tgz",
+          "zipMember": "packages/gui3-table/gui3-table-0.1.0-alpha.2.tgz",
+          "bytes": 35231,
+          "sha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+          "embeddedPackageJsonVerified": "@gui3/table@0.1.0-alpha.2",
+          "byteCheckStatus": "MATCH"
+        },
+        "dedicatedAtlas": {
+          "devFileId": "1PZKVL8mK13QRwntZTT8bsQq6NcZh-1JW",
+          "devFolderId": "13_uJlr8gFjjSowE2fT2aXia5t2lEPuY3",
+          "latestFileId": "1T4eeMGjJOsYUg_tqVuiMtNtKTBqp3qKB",
+          "devFilename": "GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+          "zipMember": "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+          "bytes": 495667,
+          "sha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+          "byteCheckStatus": "MATCH"
+        },
+        "hostCompatibility": "Table alpha.2 requires Containers alpha.3 exactly.",
+        "gui3Peers": {
+          "@gui3/tokens": "0.4.0",
+          "@gui3/ux-core": "0.1.0",
+          "@gui3/primitives": "0.1.0-alpha.2",
+          "@gui3/containers": "0.1.0-alpha.3"
+        },
+        "affectedSelectedPackagesOnChange": [
+          "@gui3/table"
+        ],
+        "stableCases": {
+          "controls": [
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "UI.SURFACES.CHROMIUM",
+            "UI.SURFACES.FIREFOX"
+          ],
+          "contractPassCaseId": "CONTRACT.TABLE.PASS",
+          "contractFaultCaseId": "CONTRACT.TABLE.FAULT",
+          "expectedFaultFindingId": "FINDING.N10.STANDALONE_BOUNDARY_OR_SELECTION_SCOPE_VIOLATION",
+          "uiJourneyIds": [
+            "N10.BULK.SELECTION_AND_CHART_RETURN",
+            "N10.QUERY.SORT_FILTER_ZERO"
+          ],
+          "manualRequirementIds": [
+            "MANUAL.N10.M6_TABLE_AT_AND_NATIVE"
+          ]
+        },
+        "retainedReferenceEvidence": {
+          "referenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+          "controlEvidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+          "artifactIdentityOnlyNote": "Byte match establishes Dev/Latest/ZIP artifact identity only; browser, accessibility, visual, native Code-OSS, and hosted CI gates retain separate evidence."
+        }
+      },
+      {
+        "name": "@gui3/tokens",
+        "controlKey": "gui3-tokens",
+        "node": "N03",
+        "version": "0.4.0",
+        "population": "formalPin",
+        "selection": "Mature pin",
+        "formalPin": "0.4.0",
+        "accountableRole": "Release coordinator",
+        "devOwnerFolderId": "1b0Ujcd5D0vdoTO6uF7-NUw07rdcaELin",
+        "installer": {
+          "devFileId": "1orjRFiBy4EgKT4Gbxoal1J7Aa1pBPxYW",
+          "devFolderId": "1b0Ujcd5D0vdoTO6uF7-NUw07rdcaELin",
+          "latestFileId": "1gKg0XQOK5X6SMjX5p8oDyusraSgGc0of",
+          "devFilename": "gui3-tokens-0.4.0.tgz",
+          "zipMember": "packages/gui3-tokens/gui3-tokens-0.4.0.tgz",
+          "bytes": 43656,
+          "sha256": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d",
+          "embeddedPackageJsonVerified": "@gui3/tokens@0.4.0",
+          "byteCheckStatus": "MATCH"
+        },
+        "dedicatedAtlas": {
+          "devFileId": "1pihdH3SJuwGA2qhX6iXFZF3G8ypxmdkc",
+          "devFolderId": "1b0Ujcd5D0vdoTO6uF7-NUw07rdcaELin",
+          "latestFileId": "1M1IF3cbhqyqkbgFenIlcCxYMvfnXyOHa",
+          "devFilename": "GUI3-N03-Tokens-0.4.0-Atlas.html",
+          "zipMember": "packages/gui3-tokens/GUI3-N03-Tokens-0.4.0-Atlas.html",
+          "bytes": 282985,
+          "sha256": "54959320e7eca2b1fba33043d33902ff7f8766a48b7c7e3956791029725b76d7",
+          "byteCheckStatus": "MATCH"
+        },
+        "hostCompatibility": null,
+        "gui3Peers": {},
+        "affectedSelectedPackagesOnChange": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/lint",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tokens",
+          "@gui3/tree",
+          "@gui3/ux-core"
+        ],
+        "stableCases": {
+          "controls": [
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "TOKENS.BUILD"
+          ],
+          "contractPassCaseId": "CONTRACT.TOKENS.PASS",
+          "contractFaultCaseId": "CONTRACT.TOKENS.FAULT",
+          "expectedFaultFindingId": "FINDING.N03.INVALID_TOKEN_ALIAS",
+          "uiJourneyIds": [],
+          "manualRequirementIds": []
+        },
+        "retainedReferenceEvidence": {
+          "referenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+          "controlEvidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+          "artifactIdentityOnlyNote": "Byte match establishes Dev/Latest/ZIP artifact identity only; browser, accessibility, visual, native Code-OSS, and hosted CI gates retain separate evidence."
+        }
+      },
+      {
+        "name": "@gui3/tree",
+        "controlKey": "gui3-tree",
+        "node": "N08",
+        "version": "0.1.0-alpha.1",
+        "population": "workingSelection",
+        "selection": "Selected working alpha",
+        "formalPin": null,
+        "accountableRole": "N08 owner",
+        "devOwnerFolderId": "16AcIa-JTOt40ASnexvDF8TW3mzVOhhS1",
+        "installer": {
+          "devFileId": "10_mLBAom7SJUWyA5eEj6doIuZ_8Zw_qB",
+          "devFolderId": "16AcIa-JTOt40ASnexvDF8TW3mzVOhhS1",
+          "latestFileId": "1S3dVFKOSTtFtgrhXXJAjXS1vMVRAGIBs",
+          "devFilename": "gui3-tree-0.1.0-alpha.1.tgz",
+          "zipMember": "packages/gui3-tree/gui3-tree-0.1.0-alpha.1.tgz",
+          "bytes": 32323,
+          "sha256": "12fb2dd9c6d5ff4b4454522dd15be828aa789ff7d627b3be029cd4b67026f7e7",
+          "embeddedPackageJsonVerified": "@gui3/tree@0.1.0-alpha.1",
+          "byteCheckStatus": "MATCH"
+        },
+        "dedicatedAtlas": {
+          "devFileId": "1GkBHf6yEeaWK_4EuGzSC6ke2RbdX6zwV",
+          "devFolderId": "16AcIa-JTOt40ASnexvDF8TW3mzVOhhS1",
+          "latestFileId": "1HhzdHKzwAI13A24A-MWweNyhq2Wkq_Vp",
+          "devFilename": "GUI3-N08-Tree-Atlas.html",
+          "zipMember": "packages/gui3-tree/GUI3-N08-Tree-Atlas.html",
+          "bytes": 449173,
+          "sha256": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+          "byteCheckStatus": "MATCH"
+        },
+        "hostCompatibility": "Tree alpha.1 requires Containers alpha.3 exactly.",
+        "gui3Peers": {
+          "@gui3/ux-core": "0.1.0",
+          "@gui3/primitives": "0.1.0-alpha.2",
+          "@gui3/containers": "0.1.0-alpha.3"
+        },
+        "affectedSelectedPackagesOnChange": [
+          "@gui3/tree"
+        ],
+        "stableCases": {
+          "controls": [
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "UI.SURFACES.CHROMIUM",
+            "UI.SURFACES.FIREFOX"
+          ],
+          "contractPassCaseId": "CONTRACT.TREE.PASS",
+          "contractFaultCaseId": "CONTRACT.TREE.FAULT",
+          "expectedFaultFindingId": "FINDING.N08.PEER_OR_SNAPSHOT_INVARIANT_FAILURE",
+          "uiJourneyIds": [
+            "N08.COLLAPSE.ZERO_SELECTION",
+            "N08.FILTER.EXPANSION_ORDER"
+          ],
+          "manualRequirementIds": [
+            "MANUAL.N08.SCREEN_READER_AND_60FPS_HW"
+          ]
+        },
+        "retainedReferenceEvidence": {
+          "referenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+          "controlEvidenceUrl": "https://drive.google.com/file/d/1ut0P0SBTnzGjHmS9nD14AHJSOUMHeAxd/view",
+          "artifactIdentityOnlyNote": "Byte match establishes Dev/Latest/ZIP artifact identity only; browser, accessibility, visual, native Code-OSS, and hosted CI gates retain separate evidence."
+        }
+      },
+      {
+        "name": "@gui3/ux-core",
+        "controlKey": "gui3-ux-core",
+        "node": "N05",
+        "version": "0.1.0",
+        "population": "formalPin",
+        "selection": "Mature pin",
+        "formalPin": "0.1.0",
+        "accountableRole": "Release coordinator",
+        "devOwnerFolderId": "1oQGGuyDtyDZ6qvQXES4n1rp4l9wfRBld",
+        "installer": {
+          "devFileId": "153vqmrO0lGkQ0lNvEvb76LdnGwJEkolW",
+          "devFolderId": "1oQGGuyDtyDZ6qvQXES4n1rp4l9wfRBld",
+          "latestFileId": "1ScKcdfqAwNw7o3ixVykwdgzl1pvuV4kZ",
+          "devFilename": "gui3-ux-core-0.1.0.tgz",
+          "zipMember": "packages/gui3-ux-core/gui3-ux-core-0.1.0.tgz",
+          "bytes": 278797,
+          "sha256": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf",
+          "embeddedPackageJsonVerified": "@gui3/ux-core@0.1.0",
+          "byteCheckStatus": "MATCH"
+        },
+        "dedicatedAtlas": {
+          "devFileId": "1WKTSRjf1YH_gUrWqFAycslb3EFqq2WTS",
+          "devFolderId": "1oQGGuyDtyDZ6qvQXES4n1rp4l9wfRBld",
+          "latestFileId": "1wJOWGECXkblMtyssfaef3GT8z_zL_wbs",
+          "devFilename": "GUI3-UX-Core-Atlas-0.2.0.html",
+          "zipMember": "packages/gui3-ux-core/GUI3-UX-Core-Atlas-0.2.0.html",
+          "bytes": 1341077,
+          "sha256": "9e351a04bc399caf1bbed264ef3e41102b3232ded6dcd65257250c3209894d7e",
+          "byteCheckStatus": "MATCH"
+        },
+        "hostCompatibility": null,
+        "gui3Peers": {
+          "@gui3/tokens": "^0.4.0"
+        },
+        "affectedSelectedPackagesOnChange": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree",
+          "@gui3/ux-core"
+        ],
+        "stableCases": {
+          "controls": [
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY"
+          ],
+          "contractPassCaseId": "CONTRACT.UX_CORE.PASS",
+          "contractFaultCaseId": "CONTRACT.UX_CORE.FAULT",
+          "expectedFaultFindingId": "FINDING.N05.PORTAL_AND_EXPORT_CONTRACT_VIOLATION",
+          "uiJourneyIds": [],
+          "manualRequirementIds": []
+        },
+        "retainedReferenceEvidence": {
+          "referenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+          "controlEvidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+          "artifactIdentityOnlyNote": "Byte match establishes Dev/Latest/ZIP artifact identity only; browser, accessibility, visual, native Code-OSS, and hosted CI gates retain separate evidence."
+        }
+      }
+    ],
+    "containersHostDependency": {
+      "standaloneSelection": {
+        "name": "@gui3/containers",
+        "version": "0.1.0-alpha.5",
+        "devFileId": "1SMftB4SXm6MSU-O9YUt5qD--3HjNEhcL",
+        "latestFileId": "1IbQZsjtkGsZ5HDi7Y96u7pXhsIwHcuqX",
+        "zipMember": "packages/gui3-containers/gui3-containers-0.1.0-alpha.5.tgz",
+        "bytes": 24793,
+        "sha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+        "dedicatedAtlasDevFileId": "1I7cOFffXHsm221aPeMOBQQeSfaoHl34T",
+        "dedicatedAtlasLatestFileId": "1-oeLefBKo0dmJ8xECmTC6_-5XQEQJG5q",
+        "dedicatedAtlasZipMember": "packages/gui3-containers/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+        "dedicatedAtlasBytes": 319677,
+        "dedicatedAtlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+        "affectedSelectedPackagesOnStandaloneChange": [
+          "@gui3/containers"
+        ]
+      },
+      "sharedHostCompatibilityCopy": {
+        "name": "@gui3/containers",
+        "version": "0.1.0-alpha.3",
+        "devFileId": "1GlRtShg2iV5puicPvqebmjLNnml5mIK0",
+        "latestFileId": "1iZVd0OgGReGnDla2Ko--J81e5-sazYaV",
+        "zipMember": "compatibility/gui3-containers-0.1.0-alpha.3.tgz",
+        "bytes": 17997,
+        "sha256": "fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e",
+        "usedBy": [
+          "@gui3/charts",
+          "@gui3/tree",
+          "@gui3/table",
+          "@gui3/forms"
+        ],
+        "peerRanges": {
+          "@gui3/charts@0.1.0": "0.1.0-alpha.3",
+          "@gui3/tree@0.1.0-alpha.1": "0.1.0-alpha.3",
+          "@gui3/table@0.1.0-alpha.2": "0.1.0-alpha.3",
+          "@gui3/forms@0.1.0-alpha.2": "0.1.0-alpha.2 || 0.1.0-alpha.3"
+        },
+        "affectedSelectedPackagesOnCompatibilityChange": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "guardContractCases": [
+          "CONTRACT.CONTAINERS.PASS",
+          "CONTRACT.CONTAINERS.FAULT"
+        ],
+        "guardFaultFindingId": "FINDING.N07.UNSUPPORTED_HOST_COMPATIBILITY_SUBSTITUTION"
+      }
+    },
+    "heldPatternsEntry": {
+      "node": "N12",
+      "name": "@gui3/patterns",
+      "version": "0.1.0-alpha.1",
+      "distributionDisposition": "Hold (EXCLUDED from selected 13 packages and r5 runtime ZIP)",
+      "accountableRole": "N12 owner + independent QA",
+      "devOwnerFolderId": "1DijZoM3nQ1R4S4OZKHHBm34odR0dzB5Z",
+      "stagingFolderId": "1RLUALHpQijTt_rohwZuFmAfc9LqH63eD",
+      "stagedTarballFileId": "1vzy4ggORV-Hsuhx6zaRQ9y9mvR7TkQGb",
+      "stagedTarballSha256": "be066edb8017f9b4e30ef3a0377766bfbc17599401a0660cdbafd135f460aaab",
+      "devMarkedPreviewFileId": "1ZLEdctnY7zocMi-u2PsndcRtqBlGnKl_",
+      "devMarkedPreviewSha256": "75cee37dc5273ff0e707c15899ad4d09cfb45a9d867576e02a335746b9a44ebc",
+      "stagedDemoUrl": "https://drive.google.com/file/d/1OVr9ldZ3-8bhuhrP01JIW848TZoJIW4h/view",
+      "decisionUrl": "https://drive.google.com/file/d/1iJXHWsTTlXNTGuO0IDHEP-rxpdqbZP9T/view",
+      "reason": "Copied recipe H-1 keyboard navigation, H-2 scroll continuity, H-3 host styling. No previous working distribution identified.",
+      "routeCheckAssertion": "@gui3/patterns excluded from selected packages === true",
+      "catalogLeakGuardFindingId": "FINDING.COV.HELD_PACKAGE_LEAKED"
+    },
+    "offlineBridgeSingleReleasePlacement": {
+      "package": "@gui3/echarts-offline-bridge",
+      "version": "5.6.1",
+      "runtimeIdentity": "5.6.1-gui3-offline-bridge",
+      "consumerAlias": "echarts@npm:@gui3/echarts-offline-bridge@5.6.1",
+      "registeredReleaseParentPackage": "@gui3/charts",
+      "latestParentFolderId": "1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7",
+      "latestCompanionFolderId": "1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M",
+      "matchingDirectCompanionFoldersInLatestStandard": 1,
+      "latestTarballFileId": "1Kc4PlzjlbytBP4LOOP6vHlw6jZ2N0hJi",
+      "latestAtlasFileId": "1q-IaMzNkyTMsp3n262IMFEV8K531udM5",
+      "devOwnerFolderId": "1UGZO7K8dAqyOum_3MgDzQQdqOPPHhVKQ",
+      "devVersionFolderId": "1ZKqYcWtrY-Xsa6lzxW5ISBfLPzlFp7cc",
+      "devTarballFileId": "1lNKwihYJIHeDtHgjZUYap-mgT622wNQJ",
+      "devAtlasFileId": "1B-FOaPMvqRay6m1JPv6LVxGtEn0m8rXc",
+      "zipTarballMember": "packages/gui3-echarts-offline-bridge/gui3-echarts-offline-bridge-5.6.1.tgz",
+      "zipAtlasMember": "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+      "stableCases": [
+        "CONTRACT.ECHARTS_BRIDGE.PASS",
+        "CONTRACT.ECHARTS_BRIDGE.FAULT",
+        "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY"
+      ]
+    },
+    "routeVerificationRuns": [
+      {
+        "id": "ROUTE.01.RELEASE_ZIP_ONLY",
+        "description": "Verify frozen r5 runtime ZIP against package-routes.r5.json (31 checks).",
+        "command": "python3 verify-package-routes.py package-routes.r5.json GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip",
+        "expected": {
+          "exit": 0,
+          "status": "MATCH",
+          "checks": 31,
+          "failed": []
+        },
+        "observed": {
+          "exit": 0,
+          "checks": 31,
+          "failed": [],
+          "status": "MATCH"
+        }
+      },
+      {
+        "id": "ROUTE.02.RELEASE_AND_26_DEV_FILES",
+        "description": "Verify frozen r5 runtime ZIP plus all 26 downloaded original Dev installers and Atlases (57 checks).",
+        "command": "python3 verify-package-routes.py package-routes.r5.json GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip --dev-dir dev-files",
+        "expected": {
+          "exit": 0,
+          "status": "MATCH",
+          "checks": 57,
+          "failed": []
+        },
+        "observed": {
+          "exit": 0,
+          "checks": 57,
+          "failed": [],
+          "status": "MATCH"
+        }
+      },
+      {
+        "id": "ROUTE.03.WRONG_SAME_FAMILY_ATLAS_HOLD",
+        "description": "Negative control: substitute @gui3/echarts-offline-bridge Atlas HTML (1B-FOaPMvqRay6m1JPv6LVxGtEn0m8rXc) for @gui3/charts dedicated Atlas HTML (1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3).",
+        "package": "@gui3/charts",
+        "targetArtifact": "GUI3-Charts-Atlas-0.1.0.html",
+        "expectedSourceId": "1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3",
+        "expectedBytes": 408061,
+        "expectedSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+        "substitutedSourceId": "1B-FOaPMvqRay6m1JPv6LVxGtEn0m8rXc",
+        "substitutedFilename": "GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+        "observedBytes": 353398,
+        "observedSha256": "6a45dbf6348af53d6ca17861dd06312459cf2efea314c225d56f757632c64c28",
+        "replayCommand": "rm -rf dev-bad-atlas && cp -r dev-files dev-bad-atlas && cp dev-files/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html dev-bad-atlas/GUI3-Charts-Atlas-0.1.0.html && python3 verify-package-routes.py package-routes.r5.json GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip --dev-dir dev-bad-atlas",
+        "expected": {
+          "exit": 1,
+          "status": "HOLD",
+          "checks": 57,
+          "failedCheck": "@gui3/charts atlas in Dev"
+        },
+        "observed": {
+          "exit": 1,
+          "checks": 57,
+          "failed": [
+            {
+              "actual": [
+                353398,
+                "6a45dbf6348af53d6ca17861dd06312459cf2efea314c225d56f757632c64c28"
+              ],
+              "check": "@gui3/charts atlas in Dev",
+              "expected": [
+                408061,
+                "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4"
+              ],
+              "ok": false
+            }
+          ],
+          "status": "HOLD"
+        }
+      },
+      {
+        "id": "ROUTE.04.WRONG_SAME_FAMILY_TARBALL_HOLD",
+        "description": "Negative control: substitute shared-host compatibility @gui3/containers@0.1.0-alpha.3 tarball (1GlRtShg2iV5puicPvqebmjLNnml5mIK0) for standalone @gui3/containers@0.1.0-alpha.5 tarball (1SMftB4SXm6MSU-O9YUt5qD--3HjNEhcL).",
+        "package": "@gui3/containers",
+        "targetArtifact": "gui3-containers-0.1.0-alpha.5.tgz",
+        "expectedSourceId": "1SMftB4SXm6MSU-O9YUt5qD--3HjNEhcL",
+        "expectedBytes": 24793,
+        "expectedSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+        "substitutedSourceId": "1GlRtShg2iV5puicPvqebmjLNnml5mIK0",
+        "substitutedFilename": "gui3-containers-0.1.0-alpha.3.tgz",
+        "observedBytes": 17997,
+        "observedSha256": "fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e",
+        "replayCommand": "rm -rf dev-bad-tarball && cp -r dev-files dev-bad-tarball && cp gui3-containers-0.1.0-alpha.3-dev.tgz dev-bad-tarball/gui3-containers-0.1.0-alpha.5.tgz && python3 verify-package-routes.py package-routes.r5.json GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip --dev-dir dev-bad-tarball",
+        "expected": {
+          "exit": 1,
+          "status": "HOLD",
+          "checks": 57,
+          "failedCheck": "@gui3/containers installer in Dev"
+        },
+        "observed": {
+          "exit": 1,
+          "checks": 57,
+          "failed": [
+            {
+              "actual": [
+                17997,
+                "fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e"
+              ],
+              "check": "@gui3/containers installer in Dev",
+              "expected": [
+                24793,
+                "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926"
+              ],
+              "ok": false
+            }
+          ],
+          "status": "HOLD"
+        }
+      },
+      {
+        "id": "ROUTE.05.MISSING_DEV_ATLAS_HOLD",
+        "description": "Negative control: remove GUI3-Charts-Atlas-0.1.0.html from Dev directory to verify missing-artifact reporting.",
+        "package": "@gui3/charts",
+        "targetArtifact": "GUI3-Charts-Atlas-0.1.0.html",
+        "expectedSourceId": "1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3",
+        "expectedBytes": 408061,
+        "expectedSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+        "observedBytes": null,
+        "observedSha256": null,
+        "replayCommand": "rm -rf dev-missing-atlas && cp -r dev-files dev-missing-atlas && rm -f dev-missing-atlas/GUI3-Charts-Atlas-0.1.0.html && python3 verify-package-routes.py package-routes.r5.json GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip --dev-dir dev-missing-atlas",
+        "expected": {
+          "exit": 1,
+          "status": "HOLD",
+          "checks": 57,
+          "failedCheck": "@gui3/charts atlas in Dev"
+        },
+        "observed": {
+          "exit": 1,
+          "checks": 57,
+          "failed": [
+            {
+              "actual": null,
+              "check": "@gui3/charts atlas in Dev",
+              "expected": [
+                408061,
+                "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4"
+              ],
+              "ok": false
+            }
+          ],
+          "status": "HOLD"
+        }
+      }
+    ]
+  },
+  "conventionDeltaMapping": {
+    "filedDeltaInput": {
+      "evidenceArchiveDriveId": "1B5an_CDHxb8dUABox4QcfKszXf3yl4B0",
+      "evidenceArchiveSha256": "a0ac310f333dd6b88d94f34d2023dde41bd68da4b09792241441666832b202bd",
+      "baseInventoryMember": "delta-evidence/latest-previous.json",
+      "baseInventoryFileCount": 167,
+      "headInventoryMember": "delta-evidence/latest-coverage.json",
+      "headInventoryFileCount": 170,
+      "pilotBaseStamp": "9ca8203e63d935d7519904163be3a2bc13d05ebd9b345a224e8bc307cde070f2",
+      "pilotHeadStamp": "dae54cceb70191b766547be5360ba67010d48c47848582e81eec82b228c67d22",
+      "v110BaseStamp": "a3697ac593ee18df189f0e9f230cc75937271fef84b4d39260f4614a5dcb919d",
+      "v110HeadStamp": "64801cf6daa95de12e65e913350004bf1551ba3df22ecee7ed93b36b4a83aae1",
+      "changeCounts": {
+        "added": 3,
+        "changed": 1,
+        "retired": 0
+      },
+      "priorCanonicalRuleStep": {
+        "key": "source:15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+        "label": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+        "sourceRevisionBefore": "AHj4eMRkbuDr-04d8OYM9YiiSfRuTithuglcYsFDSO87c89Hi2wI_jaZYmmn1RA_J4ZJE_OJWfgQEysQ0UQW3wBN3wsAwa95MEdtkvhSxcY",
+        "sourceRevisionAfter": "AHj4eMTs51BXWJHS24i1Rm8KK4oZvcOBtI_Z7ies-tRpjkPcA_Qi5qEX5-e9hHA_TrVN50EzhapCMza9AAifRMExkRB41Fk8EY4aXOy2-7E",
+        "pilotStampTransition": "56d30eb9a91a0516a5b10d32e946629111aa04c1ec64a490e2f25561fd1e0325 -> 9ca8203e63d935d7519904163be3a2bc13d05ebd9b345a224e8bc307cde070f2"
+      }
+    },
+    "pilotVsV110Resolution": {
+      "pilotUnboundPackagesCount": 8,
+      "pilotUnboundPackages": [
+        "@gui3/atlas-framework",
+        "@gui3/charts",
+        "@gui3/echarts-offline-bridge",
+        "@gui3/forms",
+        "@gui3/standards",
+        "@gui3/table",
+        "@gui3/tree",
+        "@gui3/ux-core"
+      ],
+      "v110UnboundPackagesCount": 0,
+      "v110UnboundPackages": [],
+      "v110RegistryCounts": {
+        "controls": 12,
+        "packageBindings": 49,
+        "packages": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "scenarios": 13
+      }
+    },
+    "changedEntries": [
+      {
+        "key": "source:1N-yl7r9RQpkkS0UQZ5C5CiF7vQ6MBMVo",
+        "kind": "added",
+        "driveId": "1N-yl7r9RQpkkS0UQZ5C5CiF7vQ6MBMVo",
+        "url": "https://drive.google.com/file/d/1N-yl7r9RQpkkS0UQZ5C5CiF7vQ6MBMVo/view",
+        "label": "GUI3-Conventions-Coverage-r5-Reference-Tests.zip",
+        "inventoryRecordDigestAfter": "c5fd64b73a65c38349b212ea1e8083d5e59bcbb89bba2c8012713f285645b6ce",
+        "sourceRevision": {
+          "before": null,
+          "after": "2bb1f687b3495205bc041f20f4689f7b23026c52a2feed6b6ae70089555666ae"
+        },
+        "owner": "01",
+        "rules": [
+          "GOV-COV-001",
+          "STD-REQ-001",
+          "STD-REQ-004",
+          "STD-REQ-007",
+          "TOK-REQ-006",
+          "TOK-REQ-008",
+          "QA-REQ-001",
+          "QA-REQ-002",
+          "QA-REQ-003",
+          "QA-REQ-004",
+          "COMP-03",
+          "MECH-03",
+          "ARCH-02",
+          "ARCH-03"
+        ],
+        "disposition": "cover",
+        "surface": "ui",
+        "packageScope": "*",
+        "affectedPackages": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/echarts-offline-bridge",
+          "@gui3/forms",
+          "@gui3/lint",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/standards",
+          "@gui3/table",
+          "@gui3/tokens",
+          "@gui3/tree",
+          "@gui3/ux-core"
+        ],
+        "routedControls": [
+          "ARCH.IMPORTS",
+          "GOV.COVERAGE.DELTA",
+          "PKG.CONTRACTS",
+          "PKG.IDENTITY",
+          "STYLE.CONTRACT",
+          "TOKENS.BUILD",
+          "UI.SURFACES.CHROMIUM",
+          "UI.SURFACES.FIREFOX",
+          "UI.WORKBENCH.CHROMIUM",
+          "UI.WORKBENCH.FIREFOX",
+          "VISUAL.N13"
+        ],
+        "stableContractCaseIds": [
+          "CONTRACT.ATLAS_FRAMEWORK.PASS",
+          "CONTRACT.ATLAS_FRAMEWORK.FAULT",
+          "CONTRACT.CHARTS.PASS",
+          "CONTRACT.CHARTS.FAULT",
+          "CONTRACT.CONTAINERS.PASS",
+          "CONTRACT.CONTAINERS.FAULT",
+          "CONTRACT.ECHARTS_BRIDGE.PASS",
+          "CONTRACT.ECHARTS_BRIDGE.FAULT",
+          "CONTRACT.FORMS.PASS",
+          "CONTRACT.FORMS.FAULT",
+          "CONTRACT.LINT.PASS",
+          "CONTRACT.LINT.FAULT",
+          "CONTRACT.PRIMITIVES.PASS",
+          "CONTRACT.PRIMITIVES.FAULT",
+          "CONTRACT.QA.PASS",
+          "CONTRACT.QA.FAULT",
+          "CONTRACT.STANDARDS.PASS",
+          "CONTRACT.STANDARDS.FAULT",
+          "CONTRACT.TABLE.PASS",
+          "CONTRACT.TABLE.FAULT",
+          "CONTRACT.TOKENS.PASS",
+          "CONTRACT.TOKENS.FAULT",
+          "CONTRACT.TREE.PASS",
+          "CONTRACT.TREE.FAULT",
+          "CONTRACT.UX_CORE.PASS",
+          "CONTRACT.UX_CORE.FAULT"
+        ],
+        "stableUiJourneyCaseIds": [
+          "N06.COMBOBOX.KEYBOARD",
+          "N06.POPOVER.FOCUS_RETURN",
+          "N07.SASH.TOOLBAR_BREAKPOINTS",
+          "N07.WORKSPACE",
+          "N08.COLLAPSE.ZERO_SELECTION",
+          "N08.FILTER.EXPANSION_ORDER",
+          "N09.DRAFT.RESET_DISCARD",
+          "N09.VALIDATION.SUMMARY_REPAIR",
+          "N10.BULK.SELECTION_AND_CHART_RETURN",
+          "N10.QUERY.SORT_FILTER_ZERO",
+          "N11.BOUNDARY.SPARSE_ZERO_VS_NULL",
+          "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY",
+          "STARTER.REGISTER"
+        ],
+        "manualRequirementIds": [
+          "MANUAL.N06.ASSISTIVE_TECH",
+          "MANUAL.N07.CODEOSS_AUX_WINDOW",
+          "MANUAL.N08.SCREEN_READER_AND_60FPS_HW",
+          "MANUAL.N09.NATIVE_HOST_AND_AT",
+          "MANUAL.N10.M6_TABLE_AT_AND_NATIVE",
+          "MANUAL.N11.PHYSICAL_60HZ_AND_CODEOSS",
+          "MANUAL.N13.VISUAL_BASELINE_ADJUDICATION",
+          "MANUAL.HOST.WINDOWS_NATIVE_SHELL"
+        ],
+        "referenceSubSuiteBreakdown": [
+          {
+            "referenceSuite": "node.standards (10 cases)",
+            "rules": [
+              "STD-REQ-001",
+              "STD-REQ-004",
+              "STD-REQ-007"
+            ],
+            "directPackages": [
+              "@gui3/standards"
+            ],
+            "affectedPackages": [
+              "@gui3/lint",
+              "@gui3/standards"
+            ],
+            "stableCaseIds": [
+              "CONTRACT.STANDARDS.PASS",
+              "CONTRACT.STANDARDS.FAULT",
+              "CONTRACT.LINT.PASS",
+              "CONTRACT.LINT.FAULT"
+            ],
+            "referenceOutcomeRetained": "10/10 PASS at r5 6db2fa4720dd21761ae8a3631e52c732efa4282a"
+          },
+          {
+            "referenceSuite": "node.tokens (14 cases)",
+            "rules": [
+              "TOK-REQ-006",
+              "TOK-REQ-008"
+            ],
+            "directPackages": [
+              "@gui3/tokens"
+            ],
+            "affectedPackages": [
+              "@gui3/atlas-framework",
+              "@gui3/charts",
+              "@gui3/containers",
+              "@gui3/forms",
+              "@gui3/lint",
+              "@gui3/primitives",
+              "@gui3/qa",
+              "@gui3/table",
+              "@gui3/tokens",
+              "@gui3/tree",
+              "@gui3/ux-core"
+            ],
+            "stableCaseIds": [
+              "TOKENS.BUILD",
+              "CONTRACT.TOKENS.PASS",
+              "CONTRACT.TOKENS.FAULT"
+            ],
+            "referenceOutcomeRetained": "14/14 PASS at r5 6db2fa4720dd21761ae8a3631e52c732efa4282a"
+          },
+          {
+            "referenceSuite": "node.geometry (2 cases)",
+            "rules": [
+              "MECH-03",
+              "COMP-01"
+            ],
+            "directPackages": [
+              "@gui3/ux-core"
+            ],
+            "affectedPackages": [
+              "@gui3/atlas-framework",
+              "@gui3/charts",
+              "@gui3/containers",
+              "@gui3/forms",
+              "@gui3/primitives",
+              "@gui3/qa",
+              "@gui3/table",
+              "@gui3/tree",
+              "@gui3/ux-core"
+            ],
+            "stableCaseIds": [
+              "CONTRACT.UX_CORE.PASS",
+              "CONTRACT.UX_CORE.FAULT",
+              "N06.POPOVER.FOCUS_RETURN"
+            ],
+            "referenceOutcomeRetained": "2/2 PASS at r5 6db2fa4720dd21761ae8a3631e52c732efa4282a"
+          },
+          {
+            "referenceSuite": "node.qa (7 cases)",
+            "rules": [
+              "QA-REQ-001",
+              "QA-REQ-002",
+              "QA-REQ-003",
+              "QA-REQ-004",
+              "PRM-REQ-004"
+            ],
+            "directPackages": [
+              "@gui3/qa"
+            ],
+            "affectedPackages": [
+              "@gui3/qa"
+            ],
+            "stableCaseIds": [
+              "CONTRACT.QA.PASS",
+              "CONTRACT.QA.FAULT",
+              "VISUAL.N13",
+              "STARTER.REGISTER"
+            ],
+            "referenceOutcomeRetained": "7/7 Node simulations PASS; VISUAL.N13 retained on HOLD (>0.1% 4-theme drift + archived hc-dark aria-required-children)"
+          },
+          {
+            "referenceSuite": "node.tree (7 cases)",
+            "rules": [
+              "COMP-03",
+              "MECH-03"
+            ],
+            "directPackages": [
+              "@gui3/tree"
+            ],
+            "affectedPackages": [
+              "@gui3/tree"
+            ],
+            "stableCaseIds": [
+              "CONTRACT.TREE.PASS",
+              "CONTRACT.TREE.FAULT",
+              "N08.COLLAPSE.ZERO_SELECTION",
+              "N08.FILTER.EXPANSION_ORDER"
+            ],
+            "referenceOutcomeRetained": "7/7 Node tree model cases PASS at r5 6db2fa4720dd21761ae8a3631e52c732efa4282a"
+          },
+          {
+            "referenceSuite": "node.sash (4 cases) + browser.workbench (6 scenarios + 4 axe scans) + browser.nested (N07.WORKSPACE)",
+            "rules": [
+              "COMP-03",
+              "STD-REQ-004",
+              "MECH-03",
+              "ARCH-03"
+            ],
+            "directPackages": [
+              "@gui3/containers"
+            ],
+            "affectedPackagesStandaloneAlpha5": [
+              "@gui3/containers"
+            ],
+            "affectedPackagesSharedHostAlpha3": [
+              "@gui3/charts",
+              "@gui3/containers",
+              "@gui3/forms",
+              "@gui3/table",
+              "@gui3/tree"
+            ],
+            "stableCaseIds": [
+              "CONTRACT.CONTAINERS.PASS",
+              "CONTRACT.CONTAINERS.FAULT",
+              "UI.WORKBENCH.CHROMIUM",
+              "UI.WORKBENCH.FIREFOX",
+              "N07.WORKSPACE",
+              "N07.SASH.TOOLBAR_BREAKPOINTS"
+            ],
+            "referenceOutcomeRetained": "4/4 sash Node cases PASS; 7/7 Container Atlas journeys PASS in Chromium 145.0.7632.6 and Firefox 146.0.1 with 0 axe violations at 320px and 1200px"
+          },
+          {
+            "referenceSuite": "node.release (12 cases)",
+            "rules": [
+              "ARCH-02",
+              "ARCH-03",
+              "GOV-COV-001"
+            ],
+            "directPackages": [
+              "@gui3/atlas-framework",
+              "@gui3/charts",
+              "@gui3/containers",
+              "@gui3/echarts-offline-bridge",
+              "@gui3/forms",
+              "@gui3/lint",
+              "@gui3/primitives",
+              "@gui3/qa",
+              "@gui3/standards",
+              "@gui3/table",
+              "@gui3/tokens",
+              "@gui3/tree",
+              "@gui3/ux-core"
+            ],
+            "affectedPackages": [
+              "@gui3/atlas-framework",
+              "@gui3/charts",
+              "@gui3/containers",
+              "@gui3/echarts-offline-bridge",
+              "@gui3/forms",
+              "@gui3/lint",
+              "@gui3/primitives",
+              "@gui3/qa",
+              "@gui3/standards",
+              "@gui3/table",
+              "@gui3/tokens",
+              "@gui3/tree",
+              "@gui3/ux-core"
+            ],
+            "stableCaseIds": [
+              "PKG.IDENTITY",
+              "PKG.CONTRACTS",
+              "CONTRACT.ATLAS_FRAMEWORK.PASS",
+              "CONTRACT.ATLAS_FRAMEWORK.FAULT",
+              "CONTRACT.CHARTS.PASS",
+              "CONTRACT.CHARTS.FAULT",
+              "CONTRACT.CONTAINERS.PASS",
+              "CONTRACT.CONTAINERS.FAULT",
+              "CONTRACT.ECHARTS_BRIDGE.PASS",
+              "CONTRACT.ECHARTS_BRIDGE.FAULT",
+              "CONTRACT.FORMS.PASS",
+              "CONTRACT.FORMS.FAULT",
+              "CONTRACT.LINT.PASS",
+              "CONTRACT.LINT.FAULT",
+              "CONTRACT.PRIMITIVES.PASS",
+              "CONTRACT.PRIMITIVES.FAULT",
+              "CONTRACT.QA.PASS",
+              "CONTRACT.QA.FAULT",
+              "CONTRACT.STANDARDS.PASS",
+              "CONTRACT.STANDARDS.FAULT",
+              "CONTRACT.TABLE.PASS",
+              "CONTRACT.TABLE.FAULT",
+              "CONTRACT.TOKENS.PASS",
+              "CONTRACT.TOKENS.FAULT",
+              "CONTRACT.TREE.PASS",
+              "CONTRACT.TREE.FAULT",
+              "CONTRACT.UX_CORE.PASS",
+              "CONTRACT.UX_CORE.FAULT"
+            ],
+            "referenceOutcomeRetained": "12/12 release-checker regressions PASS at r5 6db2fa4720dd21761ae8a3631e52c732efa4282a"
+          }
+        ],
+        "expectedOutcome": {
+          "mappingStatus": "MAPPED",
+          "requiredRun": "full",
+          "contracts": "13 PASS + 13 FAULT caught with exact expectedFindingId",
+          "uiJourneys": "13 journeys PASS in Chromium and Firefox on Executor 02's v1.1.0-rebased runner (N11 scrollable-region-focusable enabled)",
+          "visualGate": "VISUAL.N13 remains HOLD until qualified <=0.1% across all 4 themes and archived hc-dark ARIA issue is resolved"
+        }
+      },
+      {
+        "key": "source:1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+        "kind": "added",
+        "driveId": "1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+        "url": "https://docs.google.com/document/d/1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8/edit",
+        "label": "00. GUI3 conventions coverage — Run the tests and develop new cases",
+        "inventoryRecordDigestAfter": "4e09aaf153f63eda9a8040ce9b433a45f67ac5f8e49fc536ab1357f5f29fdf55",
+        "sourceRevision": {
+          "before": null,
+          "after": "AHj4eMQZo_hJpmGSNlHqYp4bQP8TB1n5vqszC80LuwtTSxzySaneDbgNQqj9Lz-UsWi5j7eUcrv0aabN3jCvFhzoIVS3cwBi9J3vslNeJG8"
+        },
+        "owner": "01",
+        "rules": [
+          "GOV-COV-001"
+        ],
+        "disposition": "cover",
+        "surface": "non-ui",
+        "packageScope": "*",
+        "affectedPackages": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/echarts-offline-bridge",
+          "@gui3/forms",
+          "@gui3/lint",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/standards",
+          "@gui3/table",
+          "@gui3/tokens",
+          "@gui3/tree",
+          "@gui3/ux-core"
+        ],
+        "routedControls": [
+          "GOV.COVERAGE.DELTA",
+          "PKG.CONTRACTS",
+          "PKG.IDENTITY"
+        ],
+        "stableContractCaseIds": [
+          "CONTRACT.ATLAS_FRAMEWORK.PASS",
+          "CONTRACT.ATLAS_FRAMEWORK.FAULT",
+          "CONTRACT.CHARTS.PASS",
+          "CONTRACT.CHARTS.FAULT",
+          "CONTRACT.CONTAINERS.PASS",
+          "CONTRACT.CONTAINERS.FAULT",
+          "CONTRACT.ECHARTS_BRIDGE.PASS",
+          "CONTRACT.ECHARTS_BRIDGE.FAULT",
+          "CONTRACT.FORMS.PASS",
+          "CONTRACT.FORMS.FAULT",
+          "CONTRACT.LINT.PASS",
+          "CONTRACT.LINT.FAULT",
+          "CONTRACT.PRIMITIVES.PASS",
+          "CONTRACT.PRIMITIVES.FAULT",
+          "CONTRACT.QA.PASS",
+          "CONTRACT.QA.FAULT",
+          "CONTRACT.STANDARDS.PASS",
+          "CONTRACT.STANDARDS.FAULT",
+          "CONTRACT.TABLE.PASS",
+          "CONTRACT.TABLE.FAULT",
+          "CONTRACT.TOKENS.PASS",
+          "CONTRACT.TOKENS.FAULT",
+          "CONTRACT.TREE.PASS",
+          "CONTRACT.TREE.FAULT",
+          "CONTRACT.UX_CORE.PASS",
+          "CONTRACT.UX_CORE.FAULT"
+        ],
+        "stableUiJourneyCaseIds": [],
+        "expectedOutcome": {
+          "mappingStatus": "MAPPED",
+          "requiredRun": "full",
+          "faultProof": "Removing this row causes coverage-delta.mjs check to exit 1 with mappingStatus HOLD and problem 'Missing mapping: source:1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8'."
+        }
+      },
+      {
+        "key": "source:1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+        "kind": "added",
+        "driveId": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+        "url": "https://drive.google.com/drive/folders/1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+        "label": "gui3-conventions-coverage",
+        "inventoryRecordDigestAfter": "cdc014b1bf1e0b8f0c4c972ef4bba882e90a9cfd529d71841dfbb21274821a3c",
+        "sourceRevision": {
+          "before": null,
+          "after": "cdc014b1bf1e0b8f0c4c972ef4bba882e90a9cfd529d71841dfbb21274821a3c"
+        },
+        "owner": "GUI3 governance planner",
+        "rules": [
+          "GOV-COV-001"
+        ],
+        "disposition": "editorial",
+        "noBehaviorChange": "Folder placement gives developers a stable entry point. All tests and new guide content are mapped under their own file identities.",
+        "affectedPackages": [],
+        "stableContractCaseIds": [],
+        "stableUiJourneyCaseIds": [],
+        "retainedReferenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "expectedOutcome": {
+          "mappingStatus": "MAPPED",
+          "behaviorImpact": "none"
+        }
+      },
+      {
+        "key": "source:1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+        "kind": "changed",
+        "driveId": "1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+        "url": "https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit",
+        "label": "00. GUI3 Latest Standard – Release Index",
+        "inventoryRecordDigestBefore": "4df768c79bb43235df230609fc785f9ec7861b56f333f3af80f7ad3e76e22103",
+        "inventoryRecordDigestAfter": "87a59bc4b206b5d11024454a3677f17fdca3e47de9d7eb88c67f9adfbe3ea0f1",
+        "sourceRevision": {
+          "before": "AHj4eMS4OUGnWB7D3f1QR-AEvRtbxi72cdFImRNXX-sHKkHbGrhZLN2eNP8y9xdeGb51EpnRNa-lsUD-2efGBtTsJNt6txkQAVcKCI4WrCo",
+          "after": "AHj4eMRpn6b3D9qM6LA4Dn2mPCD2pnhLP89wc1Ig4wagOrRrvgyVKcabTmgWJhLWrZZb1qK0BqHauTgBcz4gaLLhdai2zpn8QODHW03AVb0"
+        },
+        "owner": "GUI3 governance planner",
+        "rules": [
+          "GOV-COV-001"
+        ],
+        "disposition": "editorial",
+        "noBehaviorChange": "Link and scope summary only. Existing package selections, download identities and product behavior remain as published.",
+        "affectedPackages": [],
+        "stableContractCaseIds": [],
+        "stableUiJourneyCaseIds": [],
+        "retainedReferenceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "expectedOutcome": {
+          "mappingStatus": "MAPPED",
+          "behaviorImpact": "none"
+        }
+      }
+    ],
+    "retainedReferenceResults": {
+      "releaseTag": "release/repo-2026-12-01-r5",
+      "releaseCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "referenceEvidenceZipDriveId": "1B5an_CDHxb8dUABox4QcfKszXf3yl4B0",
+      "referenceEvidenceZipSha256": "a0ac310f333dd6b88d94f34d2023dde41bd68da4b09792241441666832b202bd",
+      "referenceTestsZipDriveId": "1N-yl7r9RQpkkS0UQZ5C5CiF7vQ6MBMVo",
+      "referenceTestsZipSha256": "2bb1f687b3495205bc041f20f4689f7b23026c52a2feed6b6ae70089555666ae",
+      "preservedBaselineOutcomes": {
+        "namedNodeCasesPassed": 56,
+        "containerAtlasBrowserJourneysPassed": "7 unique journeys (14 replays) in Chromium 145.0.7632.6 and Firefox 146.0.1",
+        "workbenchAxeScansPassed": "4 scans (320 CSS px and 1200 CSS px in Chromium and Firefox) with 0 violations",
+        "incrementalCheckerRegressionsPassed": 17,
+        "openHoldsCarriedForward": [
+          "VISUAL.N13 (2.2533%-2.2826% four-theme pixel drift vs 0.1% budget + archived hc-dark aria-required-children, owner 03 / renderer 02)",
+          "N12 @gui3/patterns@0.1.0-alpha.1 (H-1 keyboard navigation, H-2 scroll continuity, H-3 host styling, excluded from Latest Standard)",
+          "F-03-006 / F-03-008 / F-03-009 (Executor 02 runner rebase onto v1.1.0 a39a7a65, Node 24 Chromium+Firefox replay, and N11 scrollable-region-focusable axe check)",
+          "8 manual-only native Code-OSS / physical 60Hz / assistive-technology gates (MANUAL.*)"
+        ]
+      }
+    }
+  },
+  "localFixtureProofs": {
+    "positiveMappedV110": {
+      "id": "COV.01.V110_MAPPED",
+      "fixtureSha256": "d4c6f842f339250cf1877f6cf036d0db696da673f4f9f4ce6ae54f986004daa8",
+      "command": "node checker/coverage-delta.mjs check --base delta-evidence/latest-previous.json --head delta-evidence/latest-coverage.json --base-kit v110_registry_view --head-kit v110_registry_view --decisions fixtures/v110-coverage-decisions.json",
+      "expected": {
+        "exit": 0,
+        "mappingStatus": "MAPPED",
+        "packagesWithoutTargetedBindings": [],
+        "problems": []
+      },
+      "observed": {
+        "exit": 0,
+        "outputSha256": "8646fdee362fdac9b71946f15c21ac4875513bad1850901de05872e7b90e3f27",
+        "result": {
+          "affectedPackages": [
+            "@gui3/atlas-framework",
+            "@gui3/charts",
+            "@gui3/containers",
+            "@gui3/echarts-offline-bridge",
+            "@gui3/forms",
+            "@gui3/lint",
+            "@gui3/primitives",
+            "@gui3/qa",
+            "@gui3/standards",
+            "@gui3/table",
+            "@gui3/tokens",
+            "@gui3/tree",
+            "@gui3/ux-core"
+          ],
+          "allPackages": true,
+          "base": "a3697ac593ee18df189f0e9f230cc75937271fef84b4d39260f4614a5dcb919d",
+          "changeCounts": {
+            "added": 3,
+            "changed": 1,
+            "retired": 0
+          },
+          "checks": [
+            "ARCH.IMPORTS",
+            "GOV.COVERAGE.DELTA",
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "STYLE.CONTRACT",
+            "TOKENS.BUILD",
+            "UI.SURFACES.CHROMIUM",
+            "UI.SURFACES.FIREFOX",
+            "UI.WORKBENCH.CHROMIUM",
+            "UI.WORKBENCH.FIREFOX",
+            "VISUAL.N13"
+          ],
+          "commands": [
+            "node --test coverage-delta.test.mjs git-input.test.mjs retention.test.mjs",
+            "npm run verify"
+          ],
+          "directPackages": [],
+          "fullPilotBeforeAdoption": "npm run verify",
+          "head": "64801cf6daa95de12e65e913350004bf1551ba3df22ecee7ed93b36b4a83aae1",
+          "mappingStatus": "MAPPED",
+          "packagesWithoutTargetedBindings": [],
+          "problems": [],
+          "qualification": "Not evaluated by this mapping check",
+          "registryCounts": {
+            "after": {
+              "controls": 12,
+              "packageBindings": 49,
+              "packages": 13,
+              "requiredByProfile": {
+                "changed": 3,
+                "full": 12,
+                "pilot": 9,
+                "static": 6
+              },
+              "scenarios": 13
+            },
+            "before": {
+              "controls": 12,
+              "packageBindings": 49,
+              "packages": 13,
+              "requiredByProfile": {
+                "changed": 3,
+                "full": 12,
+                "pilot": 9,
+                "static": 6
+              },
+              "scenarios": 13
+            }
+          },
+          "requiredRun": "full",
+          "retired": [],
+          "rule": "GOV-COV-001",
+          "scenarios": [
+            "N06.COMBOBOX.KEYBOARD",
+            "N06.POPOVER.FOCUS_RETURN",
+            "N07.SASH.TOOLBAR_BREAKPOINTS",
+            "N07.WORKSPACE",
+            "N08.COLLAPSE.ZERO_SELECTION",
+            "N08.FILTER.EXPANSION_ORDER",
+            "N09.DRAFT.RESET_DISCARD",
+            "N09.VALIDATION.SUMMARY_REPAIR",
+            "N10.BULK.SELECTION_AND_CHART_RETURN",
+            "N10.QUERY.SORT_FILTER_ZERO",
+            "N11.BOUNDARY.SPARSE_ZERO_VS_NULL",
+            "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY",
+            "STARTER.REGISTER"
+          ],
+          "schema": 1
+        }
+      }
+    },
+    "unmappedConventionChange": {
+      "id": "COV.02.UNMAPPED_ENTRY_DETECTED",
+      "description": "Local fixture omitting source:1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8 from v1.1.0 decision rows proves an unmapped convention change fails closed with HOLD (exit 1).",
+      "fixtureSha256": "c635caf66c0e1f0ed1cc3e20bf3c3d4dcbef544d770fc0ddbf99a93e14e0793a",
+      "command": "node checker/coverage-delta.mjs check --base delta-evidence/latest-previous.json --head delta-evidence/latest-coverage.json --base-kit v110_registry_view --head-kit v110_registry_view --decisions fixtures/v110-unmapped-entry-decisions.json",
+      "expected": {
+        "exit": 1,
+        "mappingStatus": "HOLD",
+        "problems": [
+          "Missing mapping: source:1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8"
+        ]
+      },
+      "observed": {
+        "exit": 1,
+        "outputSha256": "10ddb2970d0f4723ce2037c021946d8dbf34bcaf842e00d1c8ac6ae7cc1c4f53",
+        "result": {
+          "affectedPackages": [
+            "@gui3/atlas-framework",
+            "@gui3/charts",
+            "@gui3/containers",
+            "@gui3/echarts-offline-bridge",
+            "@gui3/forms",
+            "@gui3/lint",
+            "@gui3/primitives",
+            "@gui3/qa",
+            "@gui3/standards",
+            "@gui3/table",
+            "@gui3/tokens",
+            "@gui3/tree",
+            "@gui3/ux-core"
+          ],
+          "allPackages": true,
+          "base": "a3697ac593ee18df189f0e9f230cc75937271fef84b4d39260f4614a5dcb919d",
+          "changeCounts": {
+            "added": 3,
+            "changed": 1,
+            "retired": 0
+          },
+          "checks": [
+            "ARCH.IMPORTS",
+            "GOV.COVERAGE.DELTA",
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "STYLE.CONTRACT",
+            "TOKENS.BUILD",
+            "UI.SURFACES.CHROMIUM",
+            "UI.SURFACES.FIREFOX",
+            "UI.WORKBENCH.CHROMIUM",
+            "UI.WORKBENCH.FIREFOX",
+            "VISUAL.N13"
+          ],
+          "commands": [
+            "node --test coverage-delta.test.mjs git-input.test.mjs retention.test.mjs",
+            "npm run verify"
+          ],
+          "directPackages": [],
+          "fullPilotBeforeAdoption": "npm run verify",
+          "head": "64801cf6daa95de12e65e913350004bf1551ba3df22ecee7ed93b36b4a83aae1",
+          "mappingStatus": "HOLD",
+          "packagesWithoutTargetedBindings": [],
+          "problems": [
+            "Missing mapping: source:1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8"
+          ],
+          "qualification": "Not evaluated by this mapping check",
+          "registryCounts": {
+            "after": {
+              "controls": 12,
+              "packageBindings": 49,
+              "packages": 13,
+              "requiredByProfile": {
+                "changed": 3,
+                "full": 12,
+                "pilot": 9,
+                "static": 6
+              },
+              "scenarios": 13
+            },
+            "before": {
+              "controls": 12,
+              "packageBindings": 49,
+              "packages": 13,
+              "requiredByProfile": {
+                "changed": 3,
+                "full": 12,
+                "pilot": 9,
+                "static": 6
+              },
+              "scenarios": 13
+            }
+          },
+          "requiredRun": "full",
+          "retired": [],
+          "rule": "GOV-COV-001",
+          "scenarios": [
+            "N06.COMBOBOX.KEYBOARD",
+            "N06.POPOVER.FOCUS_RETURN",
+            "N07.SASH.TOOLBAR_BREAKPOINTS",
+            "N07.WORKSPACE",
+            "N08.COLLAPSE.ZERO_SELECTION",
+            "N08.FILTER.EXPANSION_ORDER",
+            "N09.DRAFT.RESET_DISCARD",
+            "N09.VALIDATION.SUMMARY_REPAIR",
+            "N10.BULK.SELECTION_AND_CHART_RETURN",
+            "N10.QUERY.SORT_FILTER_ZERO",
+            "N11.BOUNDARY.SPARSE_ZERO_VS_NULL",
+            "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY",
+            "STARTER.REGISTER"
+          ],
+          "schema": 1
+        }
+      }
+    },
+    "retiredOrReplacedCaseWithStaleMapping": {
+      "id": "COV.04A.RETIRED_CASE_STALE_MAPPING_DETECTED",
+      "description": "Local head registry replaces N08.FILTER.EXPANSION_ORDER with N08.FILTER.EXPANSION_ORDER_V2; stale handoff still referencing N08.FILTER.EXPANSION_ORDER in cases[], using stale disposition 'cover' on the retired case instead of 'retired' with an independent reviewer, leaving retired observations/successor unmapped, and retaining an obsolete key case:N07.LEGACY_STALE_CASE fails closed with HOLD (exit 1).",
+      "mutatedScenariosSha256": "0e97b9a67c89d1635d7ef32ee1c94010c49a7413e9fcf5005855dca167bcd926",
+      "deltaOutputSha256": "04b696a9ca08032bc817434fb8e053d57959fcfae596451fa71e82324a849dd0",
+      "fixtureSha256": "d1fbb489524065b592ea27c33fffa91f88265fa3a1e400cbcbea60a18fb09885",
+      "command": "node checker/coverage-delta.mjs check --base delta-evidence/latest-previous.json --head delta-evidence/latest-coverage.json --base-kit v110_registry_view --head-kit fixtures/v110-retired-case-head-kit --decisions fixtures/v110-retired-case-stale-mapping.json",
+      "expected": {
+        "exit": 1,
+        "mappingStatus": "HOLD",
+        "expectedDetectedProblems": [
+          "Missing mapping: case:N08.FILTER.EXPANSION_ORDER_V2",
+          "Missing mapping: observation:N08.FILTER.EXPANSION_ORDER:n08ClearedFilterPreservedExpansionAndOrder",
+          "Missing mapping: observation:N08.FILTER.EXPANSION_ORDER:n08FilterEmptyOnNoMatch",
+          "Missing mapping: observation:N08.FILTER.EXPANSION_ORDER:n08FilterProjectedPath",
+          "Missing mapping: observation:N08.FILTER.EXPANSION_ORDER_V2:n08ClearedFilterPreservedExpansionAndOrderV2",
+          "Missing mapping: observation:N08.FILTER.EXPANSION_ORDER_V2:n08FilterEmptyOnNoMatch",
+          "Missing mapping: observation:N08.FILTER.EXPANSION_ORDER_V2:n08FilterProjectedPath",
+          "Unexpected mapping: case:N07.LEGACY_STALE_CASE",
+          "case:N08.FILTER.EXPANSION_ORDER — Removal needs an independent reviewer and a filed decision reference",
+          "source:1N-yl7r9RQpkkS0UQZ5C5CiF7vQ6MBMVo — Unknown scenario"
+        ]
+      },
+      "observed": {
+        "exit": 1,
+        "outputSha256": "42148febebbfab56078d92642474603136f454969186247815b89a2e258c9937",
+        "result": {
+          "affectedPackages": [
+            "@gui3/atlas-framework",
+            "@gui3/charts",
+            "@gui3/containers",
+            "@gui3/echarts-offline-bridge",
+            "@gui3/forms",
+            "@gui3/lint",
+            "@gui3/primitives",
+            "@gui3/qa",
+            "@gui3/standards",
+            "@gui3/table",
+            "@gui3/tokens",
+            "@gui3/tree",
+            "@gui3/ux-core"
+          ],
+          "allPackages": true,
+          "base": "a3697ac593ee18df189f0e9f230cc75937271fef84b4d39260f4614a5dcb919d",
+          "changeCounts": {
+            "added": 7,
+            "changed": 1,
+            "retired": 4
+          },
+          "checks": [
+            "ARCH.IMPORTS",
+            "GOV.COVERAGE.DELTA",
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "STYLE.CONTRACT",
+            "TOKENS.BUILD",
+            "UI.SURFACES.CHROMIUM",
+            "UI.SURFACES.FIREFOX",
+            "UI.WORKBENCH.CHROMIUM",
+            "UI.WORKBENCH.FIREFOX",
+            "VISUAL.N13"
+          ],
+          "commands": [
+            "node --test coverage-delta.test.mjs git-input.test.mjs retention.test.mjs",
+            "npm run verify"
+          ],
+          "directPackages": [],
+          "fullPilotBeforeAdoption": "npm run verify",
+          "head": "7d09498abf6c6c1f19a26b1925cf8c17923aee056084bc240e7bc725de97c253",
+          "mappingStatus": "HOLD",
+          "packagesWithoutTargetedBindings": [],
+          "problems": [
+            "Missing mapping: case:N08.FILTER.EXPANSION_ORDER_V2",
+            "Missing mapping: observation:N08.FILTER.EXPANSION_ORDER:n08ClearedFilterPreservedExpansionAndOrder",
+            "Missing mapping: observation:N08.FILTER.EXPANSION_ORDER:n08FilterEmptyOnNoMatch",
+            "Missing mapping: observation:N08.FILTER.EXPANSION_ORDER:n08FilterProjectedPath",
+            "Missing mapping: observation:N08.FILTER.EXPANSION_ORDER_V2:n08ClearedFilterPreservedExpansionAndOrderV2",
+            "Missing mapping: observation:N08.FILTER.EXPANSION_ORDER_V2:n08FilterEmptyOnNoMatch",
+            "Missing mapping: observation:N08.FILTER.EXPANSION_ORDER_V2:n08FilterProjectedPath",
+            "Unexpected mapping: case:N07.LEGACY_STALE_CASE",
+            "case:N08.FILTER.EXPANSION_ORDER — Removal needs an independent reviewer and a filed decision reference",
+            "source:1N-yl7r9RQpkkS0UQZ5C5CiF7vQ6MBMVo — Unknown scenario"
+          ],
+          "qualification": "Not evaluated by this mapping check",
+          "registryCounts": {
+            "after": {
+              "controls": 12,
+              "packageBindings": 49,
+              "packages": 13,
+              "requiredByProfile": {
+                "changed": 3,
+                "full": 12,
+                "pilot": 9,
+                "static": 6
+              },
+              "scenarios": 13
+            },
+            "before": {
+              "controls": 12,
+              "packageBindings": 49,
+              "packages": 13,
+              "requiredByProfile": {
+                "changed": 3,
+                "full": 12,
+                "pilot": 9,
+                "static": 6
+              },
+              "scenarios": 13
+            }
+          },
+          "requiredRun": "full",
+          "retired": [],
+          "rule": "GOV-COV-001",
+          "scenarios": [],
+          "schema": 1
+        }
+      }
+    },
+    "retiredCaseStalePreRetirementStamp": {
+      "id": "COV.04B.RETIRED_CASE_STALE_STAMP_DETECTED",
+      "description": "Replaying the pre-retirement v1.1.0 decision file (head 64801cf6...) against the retired-case head registry (head 7d09498a...) fails closed with exit 2.",
+      "fixtureSha256": "d4c6f842f339250cf1877f6cf036d0db696da673f4f9f4ce6ae54f986004daa8",
+      "command": "node checker/coverage-delta.mjs check --base delta-evidence/latest-previous.json --head delta-evidence/latest-coverage.json --base-kit v110_registry_view --head-kit fixtures/v110-retired-case-head-kit --decisions fixtures/v110-coverage-decisions.json",
+      "expected": {
+        "exit": 2,
+        "stderr": "HOLD: Coverage record refers to a different comparison"
+      },
+      "observed": {
+        "exit": 2,
+        "stderr": "HOLD: Coverage record refers to a different comparison"
+      }
+    },
+    "retiredCaseIndependentlyReviewedControl": {
+      "id": "COV.04C.RETIRED_CASE_REVIEWED_REPLACEMENT_CONTROL",
+      "description": "Control fixture supplying disposition 'retired', owner '01' != reviewer '03', decisionRef, and successor 'N08.FILTER.EXPANSION_ORDER_V2' resolves cleanly to MAPPED (exit 0) and escalates requiredRun to 'full'.",
+      "fixtureSha256": "cdce6feddfc8528f34855f3265ebff9b7fc4e614ccd1d6a1f94234a6db5e7908",
+      "command": "node checker/coverage-delta.mjs check --base delta-evidence/latest-previous.json --head delta-evidence/latest-coverage.json --base-kit v110_registry_view --head-kit fixtures/v110-retired-case-head-kit --decisions fixtures/v110-retired-case-reviewed-replacement.json",
+      "expected": {
+        "exit": 0,
+        "mappingStatus": "MAPPED",
+        "requiredRun": "full",
+        "retiredCount": 4
+      },
+      "observed": {
+        "exit": 0,
+        "outputSha256": "b03d86a98841c8f3a57fbb9876963cc201e5bde1cd0c7807e5c75db6cf71becc",
+        "result": {
+          "affectedPackages": [
+            "@gui3/atlas-framework",
+            "@gui3/charts",
+            "@gui3/containers",
+            "@gui3/echarts-offline-bridge",
+            "@gui3/forms",
+            "@gui3/lint",
+            "@gui3/primitives",
+            "@gui3/qa",
+            "@gui3/standards",
+            "@gui3/table",
+            "@gui3/tokens",
+            "@gui3/tree",
+            "@gui3/ux-core"
+          ],
+          "allPackages": true,
+          "base": "a3697ac593ee18df189f0e9f230cc75937271fef84b4d39260f4614a5dcb919d",
+          "changeCounts": {
+            "added": 7,
+            "changed": 1,
+            "retired": 4
+          },
+          "checks": [
+            "ARCH.IMPORTS",
+            "GOV.COVERAGE.DELTA",
+            "PKG.CONTRACTS",
+            "PKG.IDENTITY",
+            "STYLE.CONTRACT",
+            "TOKENS.BUILD",
+            "UI.SURFACES.CHROMIUM",
+            "UI.SURFACES.FIREFOX",
+            "UI.WORKBENCH.CHROMIUM",
+            "UI.WORKBENCH.FIREFOX",
+            "VISUAL.N13"
+          ],
+          "commands": [
+            "node --test coverage-delta.test.mjs git-input.test.mjs retention.test.mjs",
+            "npm run verify"
+          ],
+          "directPackages": [
+            "@gui3/tree"
+          ],
+          "fullPilotBeforeAdoption": "npm run verify",
+          "head": "7d09498abf6c6c1f19a26b1925cf8c17923aee056084bc240e7bc725de97c253",
+          "mappingStatus": "MAPPED",
+          "packagesWithoutTargetedBindings": [],
+          "problems": [],
+          "qualification": "Not evaluated by this mapping check",
+          "registryCounts": {
+            "after": {
+              "controls": 12,
+              "packageBindings": 49,
+              "packages": 13,
+              "requiredByProfile": {
+                "changed": 3,
+                "full": 12,
+                "pilot": 9,
+                "static": 6
+              },
+              "scenarios": 13
+            },
+            "before": {
+              "controls": 12,
+              "packageBindings": 49,
+              "packages": 13,
+              "requiredByProfile": {
+                "changed": 3,
+                "full": 12,
+                "pilot": 9,
+                "static": 6
+              },
+              "scenarios": 13
+            }
+          },
+          "requiredRun": "full",
+          "retired": [
+            "case:N08.FILTER.EXPANSION_ORDER",
+            "observation:N08.FILTER.EXPANSION_ORDER:n08ClearedFilterPreservedExpansionAndOrder",
+            "observation:N08.FILTER.EXPANSION_ORDER:n08FilterEmptyOnNoMatch",
+            "observation:N08.FILTER.EXPANSION_ORDER:n08FilterProjectedPath"
+          ],
+          "rule": "GOV-COV-001",
+          "scenarios": [
+            "N06.COMBOBOX.KEYBOARD",
+            "N06.POPOVER.FOCUS_RETURN",
+            "N07.SASH.TOOLBAR_BREAKPOINTS",
+            "N07.WORKSPACE",
+            "N08.COLLAPSE.ZERO_SELECTION",
+            "N08.FILTER.EXPANSION_ORDER_V2",
+            "N09.DRAFT.RESET_DISCARD",
+            "N09.VALIDATION.SUMMARY_REPAIR",
+            "N10.BULK.SELECTION_AND_CHART_RETURN",
+            "N10.QUERY.SORT_FILTER_ZERO",
+            "N11.BOUNDARY.SPARSE_ZERO_VS_NULL",
+            "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY",
+            "STARTER.REGISTER"
+          ],
+          "schema": 1
+        }
+      }
+    }
+  }
+}

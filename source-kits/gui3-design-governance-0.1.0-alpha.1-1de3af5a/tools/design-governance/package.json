@@ -1,0 +1,40 @@
+{
+  "name": "gui3-design-governance",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "scripts": {
+    "plan": "node scripts/govern.mjs plan",
+    "static": "node scripts/govern.mjs run --profile static",
+    "verify": "node scripts/govern.mjs run --profile pilot",
+    "case": "node scripts/govern.mjs run --case",
+    "browsers": "playwright install chromium firefox",
+    "test": "node --test tests/*.test.mjs",
+    "adoption": "node scripts/adoption.mjs"
+  },
+  "dependencies": {
+    "@gui3/lint": "file:assets/tarballs/gui3-lint-0.1.0.tgz",
+    "@gui3/primitives": "file:assets/tarballs/gui3-primitives-0.1.0-alpha.2.tgz",
+    "@gui3/qa": "file:assets/tarballs/gui3-qa-0.1.0-alpha.1.tgz",
+    "@gui3/standards": "file:assets/tarballs/gui3-standards-0.4.1.tgz",
+    "@gui3/tokens": "file:assets/tarballs/gui3-tokens-0.4.0.tgz",
+    "@gui3/ux-core": "file:assets/tarballs/gui3-ux-core-0.1.0.tgz",
+    "@types/react": "19.2.0",
+    "@types/react-dom": "19.2.0",
+    "ajv": "8.20.0",
+    "axe-core": "4.14.1",
+    "eslint": "10.16.0",
+    "fflate": "0.8.2",
+    "knip": "6.49.0",
+    "playwright": "1.62.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "style-dictionary": "5.8.0",
+    "stylelint": "17.16.0",
+    "tar": "7.5.11",
+    "typescript": "5.9.3"
+  }
+}

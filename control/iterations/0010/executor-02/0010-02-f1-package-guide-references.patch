@@ -1,0 +1,469 @@
+From 9211088feec272a5383b0157c2b2ba9f5d6deee8 Mon Sep 17 00:00:00 2001
+From: "Executor 02 (Gemini Carbon B)" <executor02@gui3.local>
+Date: Tue, 1 Dec 2026 10:07:21 +0000
+Subject: [PATCH] fix(consistency): validate package guide links and
+ nearest-manifest scripts (F1)
+
+---
+ tools/consistency/check-guidelines.mjs       |   8 +-
+ tools/consistency/check-guidelines.test.mjs  |  53 +++++
+ tools/consistency/consistency-gates.test.mjs |  59 ++++++
+ tools/consistency/guideline-references.mjs   | 212 +++++++++++++++----
+ 4 files changed, 290 insertions(+), 42 deletions(-)
+
+diff --git a/tools/consistency/check-guidelines.mjs b/tools/consistency/check-guidelines.mjs
+index 058206e..0b82bfc 100644
+--- a/tools/consistency/check-guidelines.mjs
++++ b/tools/consistency/check-guidelines.mjs
+@@ -197,11 +197,9 @@ export function checkGuidelines(directory) {
+     if (entrypoints.includes(file)) checkEntrypoint(file, lines, warn);
+     if (file === index) checkRouter(root, rows, activeRoleFiles, warn);
+     for (const { line, text, shell } of rows) {
+-      if (file.startsWith('.agent/') || entrypoints.includes(file)) {
+-        checkReferences({ root, file, text, shell, warn: (check, msg) => warn(line, check, msg) });
+-        if (file === 'CLAUDE.md' && /^@(?:\.\/)?\.claude\//.test(text)) {
+-          checkReferences({ root, file, text: '[hook](' + text.slice(1) + ')', shell: false, warn: (check, msg) => warn(line, check, msg) });
+-        }
++      checkReferences({ root, file, text, shell, warn: (check, msg) => warn(line, check, msg) });
++      if (basename(file) === 'CLAUDE.md' && /^@(?:\.\/)?\.claude\//.test(text)) {
++        checkReferences({ root, file, text: '[hook](' + text.slice(1) + ')', shell: false, warn: (check, msg) => warn(line, check, msg) });
+       }
+       if (shell || !text.trim()) continue;
+       if (file !== constitution) {
+diff --git a/tools/consistency/check-guidelines.test.mjs b/tools/consistency/check-guidelines.test.mjs
+index e727987..b8bdd12 100644
+--- a/tools/consistency/check-guidelines.test.mjs
++++ b/tools/consistency/check-guidelines.test.mjs
+@@ -126,6 +126,59 @@ test('npm/pnpm scripts and Node entrypoints are checked with the correct package
+   assert.equal(errors.filter(row => row.check === 'path').length, 1);
+ });
+ 
++test('in-scope package guides validate guide-relative links, nearest-manifest scripts with root fallback, and explicit --prefix/-C without fallback', t => {
++  const f = fixture(t);
++  f.write('lefthook.yml', 'pre-commit: {}\n');
++  f.write('packages/one/package.json', JSON.stringify({ scripts: { lint: 'node scripts/lint.mjs', 'test:pkg': 'node --test' } }));
++  f.write('packages/one/src/Widget.tsx', 'export const Widget = () => null;\n');
++  f.write('packages/one/scripts/lint.mjs', 'void 0;\n');
++  f.write('packages/two/package.json', JSON.stringify({ scripts: { build: 'node build.mjs' } }));
++  f.write('packages/two/build.mjs', 'void 0;\n');
++
++  // Valid guide-relative links, local scripts, root-fallback scripts, and explicit --prefix/-C commands pass
++  f.write(
++    'packages/one/AGENTS.md',
++    [
++      '# Package one guide',
++      'Inspect [Widget](src/Widget.tsx) and [root constitution](../../.agent/CONSTITUTION.md).',
++      'Run `npm run lint`, `pnpm test:pkg`, `npm run verify:all`, `pnpm verify:all`, and `node scripts/lint.mjs`.',
++      'Cross-package checks: `npm --prefix packages/two run build` and `pnpm -C ../two run build`.',
++    ].join('\n') + '\n'
++  );
++  f.write(
++    'packages/no-manifest/AGENTS.md',
++    '# Guide without local package.json\nRun `npm run verify:all` and `npm run test`.\n'
++  );
++  assert.deepEqual(f.check(), []);
++
++  // Guide-relative link must NOT fall back to repo root (lefthook.yml exists only at root)
++  f.write('packages/one/AGENTS.md', '# Package one guide\nBroken local link: [root file](lefthook.yml)\n');
++  let errors = f.check();
++  assert.equal(errors.length, 1);
++  assert.equal(errors[0].file, 'packages/one/AGENTS.md');
++  assert.equal(errors[0].check, 'path');
++
++  // Missing guide-relative link and missing bare script both fail on the package guide
++  f.write(
++    'packages/one/AGENTS.md',
++    '# Package one guide\n[missing](src/DoesNotExist-0010.tsx)\nRun `npm run verify:nonexistent-0010`.\n'
++  );
++  errors = f.check();
++  assert.deepEqual(errors.map(r => [r.file, r.check, r.line]), [
++    ['packages/one/AGENTS.md', 'path', 2],
++    ['packages/one/AGENTS.md', 'command', 3],
++  ]);
++
++  // Explicit --prefix and -C do NOT fall back to root scripts when target manifest omits them
++  f.write(
++    'packages/one/AGENTS.md',
++    '# Package one guide\nRun `npm --prefix packages/one run verify:all` and `pnpm -C packages/two run verify:all`.\n'
++  );
++  errors = f.check();
++  assert.equal(errors.length, 2);
++  assert.ok(errors.every(r => r.file === 'packages/one/AGENTS.md' && r.check === 'command'));
++});
++
+ test('platform imports are bound to the canonical file and a Claude-only hook must exist', t => {
+   const f = fixture(t);
+   f.append('CLAUDE.md', '@./.claude/check-hook.md');
+diff --git a/tools/consistency/consistency-gates.test.mjs b/tools/consistency/consistency-gates.test.mjs
+index b6fb63a..3ac32be 100644
+--- a/tools/consistency/consistency-gates.test.mjs
++++ b/tools/consistency/consistency-gates.test.mjs
+@@ -12,6 +12,7 @@ import { runVerifyFast } from './verify-fast.mjs';
+ import { runVerifyUi } from './verify-ui.mjs';
+ 
+ const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
++const guidelinesCli = fileURLToPath(new URL('./check-guidelines.mjs', import.meta.url));
+ 
+ function makeTempRepoCopy() {
+   const tmp = mkdtempSync(join(tmpdir(), 'gui3-gates-test-'));
+@@ -28,6 +29,7 @@ function makeTempRepoCopy() {
+     'plans-specs',
+     'packages',
+     'compatibility',
++    'development',
+     'tools',
+     '.githooks',
+     '.github',
+@@ -138,6 +140,63 @@ test('same-file and cross-file duplicate definitions fail while repeated referen
+   }
+ });
+ 
++test('package playbook acceptance controls in packages/gui3-containers/AGENTS.md enforce [path] and [command] with nearest-manifest and explicit --prefix/-C semantics', () => {
++  const tmp = makeTempRepoCopy();
++  try {
++    const containerAgents = join(tmp, 'packages/gui3-containers/AGENTS.md');
++    const origContainerAgents = readFileSync(containerAgents, 'utf8');
++    const runCli = () => spawnSync(process.execPath, [guidelinesCli, '--root', tmp], { encoding: 'utf8' });
++
++    // Case 1: [recipe](src/NestedActivityBar.tsx) -> exit 0
++    writeFileSync(containerAgents, origContainerAgents + '\n[recipe](src/NestedActivityBar.tsx)\n', 'utf8');
++    let res = runCli();
++    assert.equal(res.status, 0, res.stderr);
++    writeFileSync(containerAgents, origContainerAgents, 'utf8');
++
++    // Case 2: [recipe](src/DoesNotExist-0010.tsx) -> exit 1 with [path]
++    writeFileSync(containerAgents, origContainerAgents + '\n[recipe](src/DoesNotExist-0010.tsx)\n', 'utf8');
++    res = runCli();
++    assert.equal(res.status, 1);
++    assert.match(res.stderr, /packages\/gui3-containers\/AGENTS\.md:\d+ \[path\].*DoesNotExist-0010\.tsx.*Hint:/);
++    writeFileSync(containerAgents, origContainerAgents, 'utf8');
++
++    // Case 3: `npm run test` -> exit 0
++    writeFileSync(containerAgents, origContainerAgents + '\n`npm run test`\n', 'utf8');
++    res = runCli();
++    assert.equal(res.status, 0, res.stderr);
++    writeFileSync(containerAgents, origContainerAgents, 'utf8');
++
++    // Case 4: `npm run verify:nonexistent-0010` -> exit 1 with [command]
++    writeFileSync(containerAgents, origContainerAgents + '\n`npm run verify:nonexistent-0010`\n', 'utf8');
++    res = runCli();
++    assert.equal(res.status, 1);
++    assert.match(res.stderr, /packages\/gui3-containers\/AGENTS\.md:\d+ \[command\].*verify:nonexistent-0010.*Hint:/);
++    writeFileSync(containerAgents, origContainerAgents, 'utf8');
++
++    // Nearest-manifest package-only script, bare root-fallback script, and explicit --prefix / -C non-fallback controls
++    const lintAgents = join(tmp, 'packages/gui3-lint/AGENTS.md');
++    const origLintAgents = readFileSync(lintAgents, 'utf8');
++    writeFileSync(lintAgents, origLintAgents + '\nRun `pnpm run bench` and `npm run verify:all`.\n', 'utf8');
++    res = runCli();
++    assert.equal(res.status, 0, res.stderr);
++    writeFileSync(lintAgents, origLintAgents, 'utf8');
++
++    writeFileSync(containerAgents, origContainerAgents + '\n`npm --prefix packages/gui3-containers run verify:all`\n', 'utf8');
++    res = runCli();
++    assert.equal(res.status, 1);
++    assert.match(res.stderr, /packages\/gui3-containers\/AGENTS\.md:\d+ \[command\].*verify:all/);
++    writeFileSync(containerAgents, origContainerAgents, 'utf8');
++
++    writeFileSync(containerAgents, origContainerAgents + '\n`pnpm -C ../gui3-lint run verify:all`\n', 'utf8');
++    res = runCli();
++    assert.equal(res.status, 1);
++    assert.match(res.stderr, /packages\/gui3-containers\/AGENTS\.md:\d+ \[command\].*verify:all/);
++    writeFileSync(containerAgents, origContainerAgents, 'utf8');
++  } finally {
++    rmSync(tmp, { recursive: true, force: true });
++  }
++});
++
+ test('verify:handoff rejects empty four-heading report and accepts substantive four-heading report', () => {
+   const emptyFile = join(repoRoot, 'tools/consistency/fixtures/handoff/empty-four-headings.md');
+   const passingFile = join(repoRoot, 'tools/consistency/fixtures/handoff/passing-handoff.md');
+diff --git a/tools/consistency/guideline-references.mjs b/tools/consistency/guideline-references.mjs
+index 5b05875..d9b4905 100644
+--- a/tools/consistency/guideline-references.mjs
++++ b/tools/consistency/guideline-references.mjs
+@@ -76,6 +76,49 @@ function looksLikePath(value) {
+   return rootFiles.has(value) || /^(?:\.{1,2}\/|\/|[\w.-]+\/[\w.*?/#-]+)/.test(value);
+ }
+ 
++function nearestManifest(root, startDir) {
++  let current = startDir;
++  while (inside(root, current)) {
++    const candidate = resolve(current, 'package.json');
++    if (existsSync(candidate) && statSync(candidate).isFile() && inside(root, realpathSync(candidate))) {
++      return candidate;
++    }
++    if (current === root) break;
++    const parent = dirname(current);
++    if (parent === current) break;
++    current = parent;
++  }
++  return null;
++}
++
++function isRepoBin(root, command) {
++  const dirs = [root];
++  const packagesDir = resolve(root, 'packages');
++  if (existsSync(packagesDir) && statSync(packagesDir).isDirectory()) {
++    for (const entry of readdirSync(packagesDir, { withFileTypes: true })) {
++      if (entry.isDirectory()) dirs.push(resolve(packagesDir, entry.name));
++    }
++  }
++  for (const dir of dirs) {
++    const manifestPath = resolve(dir, 'package.json');
++    if (!existsSync(manifestPath) || !statSync(manifestPath).isFile()) continue;
++    try {
++      const pkg = JSON.parse(readFileSync(manifestPath, 'utf8'));
++      if (typeof pkg.bin === 'string' && pkg.name) {
++        const binName = pkg.name.replace(/^@[^/]+\//, '');
++        const binTarget = resolve(dir, pkg.bin);
++        if (binName === command && existsSync(binTarget) && inside(root, realpathSync(binTarget))) return true;
++      } else if (pkg.bin && typeof pkg.bin === 'object' && Object.hasOwn(pkg.bin, command) && typeof pkg.bin[command] === 'string') {
++        const binTarget = resolve(dir, pkg.bin[command]);
++        if (existsSync(binTarget) && inside(root, realpathSync(binTarget))) return true;
++      }
++    } catch {
++      // Manifest syntax issues are reported when resolving scripts against that manifest.
++    }
++  }
++  return false;
++}
++
+ export function markdownTargets(line) {
+   // File links support a title, angle-bracket paths with spaces and one level of filename parentheses.
+   const target = /\]\(\s*(?:<([^>]+)>|((?:[^\s()\\]|\\.|\([^()\s]*\))+))(?:\s+(?:"[^"]*"|'[^']*'|\([^()]*\)))?\s*\)/g;
+@@ -90,7 +133,13 @@ function shellTokens(command) {
+ }
+ 
+ export function checkReferences({ root, file, text, shell, warn }) {
+-  function checkPath(value, base) {
++  const guideDir = resolve(root, dirname(file));
++  const localManifest = nearestManifest(root, guideDir);
++  const rootManifest = resolve(root, 'package.json');
++  const hasRootManifest = existsSync(rootManifest) && statSync(rootManifest).isFile() && inside(root, realpathSync(rootManifest));
++  const packageDir = localManifest ? dirname(localManifest) : root;
++
++  function checkPath(value, bases) {
+     if (!value || value.startsWith('#') || (external.test(value) && !/^file:/i.test(value))) return;
+     let path;
+     try {
+@@ -100,91 +149,180 @@ export function checkReferences({ root, file, text, shell, warn }) {
+       return;
+     }
+     if (!path) return;
+-    const target = resolve(base, path);
+-    if (!inside(root, target) || isAbsolute(path) || /^file:/i.test(path)) {
++    if (isAbsolute(path) || /^file:/i.test(path)) {
++      warn('path', 'Expected a path inside the repository: ' + value + '. Hint: Replace with a repository-relative path.');
++      return;
++    }
++    const baseList = [...new Set(Array.isArray(bases) ? bases : [bases])];
++    const inRepoTargets = baseList.map(base => resolve(base, path)).filter(target => inside(root, target));
++    if (!inRepoTargets.length) {
+       warn('path', 'Expected a path inside the repository: ' + value + '. Hint: Replace with a repository-relative path.');
+       return;
+     }
+-    const candidates = path.includes('*') ? resolveGlob(relative(root, target).split(sep).join('/'), root) : [target];
+-    if (!candidates.some(p => existsSync(p) && inside(root, realpathSync(p)))) {
++    const matched = inRepoTargets.some(target => {
++      const candidates = path.includes('*')
++        ? resolveGlob(relative(root, target).split(sep).join('/'), root)
++        : [target];
++      return candidates.some(p => existsSync(p) && inside(root, realpathSync(p)));
++    });
++    if (!matched) {
+       warn('path', 'Missing repository target ' + value + '. Hint: Fix the path or create the referenced file inside the repository ([OUT-04]).');
+     }
+   }
+ 
+-  function checkCommand(segment, explicit) {
++  function resolveDirectoryArg(rawDir, bases, fallbackBase) {
++    const baseList = [...new Set(bases)];
++    for (const candidateBase of baseList) {
++      const target = resolve(candidateBase, rawDir);
++      if (inside(root, target) && existsSync(target)) return target;
++    }
++    return resolve(fallbackBase, rawDir);
++  }
++
++  function validateManifestScript(manifest, command, run, script, fallbackManifest = null) {
++    const candidates = fallbackManifest && fallbackManifest !== manifest ? [manifest, fallbackManifest] : [manifest];
++    let matchedManifest = null;
++    for (const candidate of candidates) {
++      const relCandidate = relative(root, candidate).split(sep).join('/');
++      try {
++        const { scripts = {} } = JSON.parse(readFileSync(candidate, 'utf8'));
++        if (Object.hasOwn(scripts, script)) {
++          matchedManifest = candidate;
++          break;
++        }
++      } catch (error) {
++        warn('command', 'Cannot read ' + relCandidate + ': ' + error.message + '. Hint: Ensure ' + relCandidate + ' contains valid JSON.');
++        return;
++      }
++    }
++    const relPrimary = relative(root, manifest).split(sep).join('/');
++    if (!matchedManifest) {
++      const scopeDesc = candidates.length > 1 ? relPrimary + ' (or root package.json)' : relPrimary;
++      warn('command', 'Undefined package script ' + script + ' in ' + scopeDesc + '. Hint: Define "' + script + '" under "scripts" in ' + relPrimary + ' or update the documented command.');
++    } else if (!run && command === 'npm' && !['test', 'start', 'stop', 'restart'].includes(script)) {
++      warn('command', 'Use npm run ' + script + ' for a package script. Hint: Replace "npm ' + script + '" with "npm run ' + script + '".');
++    }
++  }
++
++  function checkCommand(segment, explicit, state) {
+     const [command, ...args] = shellTokens(segment.trim().replace(/^\$\s+/, ''));
+     if (!command) return;
+-    if (!shellTools.has(command)) {
++    if (!shellTools.has(command) && !isRepoBin(root, command)) {
+       if (explicit && !command.startsWith('#')) {
+         warn('command', 'Unrecognized documented command ' + command + '. Hint: Use a declared npm/pnpm script or supported repository tool.');
+       }
+       return;
+     }
+     if (command === 'cd') {
+-      if (args[0]) checkPath(args[0], root);
++      if (args[0]) {
++        const cdBases = args[0].startsWith('./') || args[0].startsWith('../')
++          ? [state.dir]
++          : (state.cdExplicit ? [state.dir] : [packageDir, guideDir, root]);
++        checkPath(args[0], cdBases);
++        const resolved = resolveDirectoryArg(args[0], cdBases, cdBases[0]);
++        if (inside(root, resolved) && existsSync(resolved) && statSync(resolved).isDirectory()) {
++          state.dir = resolved;
++          state.cdExplicit = true;
++        }
++      }
+       return;
+     }
+     if (!managers.has(command)) {
+       if (command !== 'git' && command !== 'npx' && command !== 'lefthook') {
+         for (const arg of args) {
+-          if (looksLikePath(arg) || /^[\w.-]+\.(?:mjs|cjs|js|py)$/.test(arg)) checkPath(arg, root);
++          if (looksLikePath(arg) || /^[\w.-]+\.(?:mjs|cjs|js|py)$/.test(arg)) {
++            const argBases = arg.startsWith('./') || arg.startsWith('../')
++              ? [state.dir]
++              : (state.cdExplicit ? [state.dir] : [packageDir, guideDir, root]);
++            checkPath(arg, argBases);
++          }
+         }
+       }
+       return;
+     }
+-    // npm/pnpm scripts resolve against the root manifest unless an explicit package directory is given.
+-    const prefix = args.findIndex(arg => ['--prefix', '--dir', '-C'].includes(arg));
+-    const base = prefix >= 0 && args[prefix + 1] ? resolve(root, args[prefix + 1]) : root;
+-    if (prefix >= 0) {
+-      if (!args[prefix + 1]) {
+-        warn('command', 'Missing package directory in ' + segment + '. Hint: Pass a valid directory after ' + args[prefix] + '.');
++
++    // Preserve explicit --prefix / --dir / -C handling; bare scripts resolve against the nearest manifest with root fallback.
++    let explicitDir = null;
++    const eqPrefixIdx = args.findIndex(arg => /^(?:--prefix|--dir)=/.test(arg));
++    const sepPrefixIdx = args.findIndex(arg => ['--prefix', '--dir', '-C'].includes(arg));
++    if (eqPrefixIdx >= 0 && (sepPrefixIdx < 0 || eqPrefixIdx < sepPrefixIdx)) {
++      const [flag, ...rest] = args[eqPrefixIdx].split('=');
++      const rawDir = rest.join('=');
++      if (!rawDir) {
++        warn('command', 'Missing package directory in ' + segment + '. Hint: Pass a valid directory after ' + flag + '=.');
+         return;
+       }
+-      checkPath(args[prefix + 1], root);
+-      args.splice(prefix, 2);
++      explicitDir = rawDir;
++      args.splice(eqPrefixIdx, 1);
++    } else if (sepPrefixIdx >= 0) {
++      if (!args[sepPrefixIdx + 1]) {
++        warn('command', 'Missing package directory in ' + segment + '. Hint: Pass a valid directory after ' + args[sepPrefixIdx] + '.');
++        return;
++      }
++      explicitDir = args[sepPrefixIdx + 1];
++      args.splice(sepPrefixIdx, 2);
+     }
+-    if (!inside(root, base)) return;
++
++    if (explicitDir !== null) {
++      const prefixBases = explicitDir.startsWith('./') || explicitDir.startsWith('../')
++        ? [state.dir]
++        : (state.cdExplicit ? [state.dir, root] : [root, packageDir, guideDir]);
++      checkPath(explicitDir, prefixBases);
++      const base = resolveDirectoryArg(explicitDir, prefixBases, prefixBases[0]);
++      if (!inside(root, base)) return;
++      const run = args[0] === 'run' || args[0] === 'run-script';
++      const script = run ? args[1] : args[0];
++      if (!script || script.startsWith('-') || (!run && builtins.has(script))) return;
++      const manifest = resolve(base, 'package.json');
++      if (!existsSync(manifest) || !statSync(manifest).isFile()) {
++        warn('command', 'No package.json for ' + segment + '. Hint: Point --prefix/-C to a directory with a package.json manifest.');
++        return;
++      }
++      validateManifestScript(manifest, command, run, script, null);
++      return;
++    }
++
+     const run = args[0] === 'run' || args[0] === 'run-script';
+     const script = run ? args[1] : args[0];
+     if (!script || script.startsWith('-') || (!run && builtins.has(script))) return;
+-    const manifest = resolve(base, 'package.json');
+-    const relManifest = relative(root, manifest).split(sep).join('/');
+-    if (!existsSync(manifest) || !statSync(manifest).isFile()) {
+-      warn('command', 'No package.json for ' + segment + '. Hint: Point --prefix/-C to a directory with a package.json manifest.');
++    if (state.cdExplicit) {
++      const cdManifest = nearestManifest(root, state.dir);
++      if (!cdManifest) {
++        warn('command', 'No package.json for ' + segment + '. Hint: Point cd/--prefix/-C to a directory with a package.json manifest.');
++        return;
++      }
++      validateManifestScript(cdManifest, command, run, script, null);
+       return;
+     }
+-    try {
+-      const { scripts = {} } = JSON.parse(readFileSync(manifest, 'utf8'));
+-      if (!Object.hasOwn(scripts, script)) {
+-        warn('command', 'Undefined package script ' + script + ' in ' + relManifest + '. Hint: Define "' + script + '" under "scripts" in ' + relManifest + ' or update the documented command.');
+-      } else if (!run && command === 'npm' && !['test', 'start', 'stop', 'restart'].includes(script)) {
+-        warn('command', 'Use npm run ' + script + ' for a package script. Hint: Replace "npm ' + script + '" with "npm run ' + script + '".');
+-      }
+-    } catch (error) {
+-      warn('command', 'Cannot read ' + relManifest + ': ' + error.message + '. Hint: Ensure ' + relManifest + ' contains valid JSON.');
++    if (!localManifest) {
++      warn('command', 'No package.json for ' + segment + '. Hint: Add a package.json manifest or pass --prefix/-C.');
++      return;
+     }
++    validateManifestScript(localManifest, command, run, script, hasRootManifest ? rootManifest : null);
+   }
+ 
+   function checkSnippet(snippet, isShell) {
+     const value = snippet.trim();
+     const first = value.replace(/^\$\s+/, '').split(/\s+/, 1)[0];
+-    if (isShell || shellTools.has(first) || /^\$\s/.test(value) || /^[\w-]+\s+--[a-z]/.test(value)) {
+-      for (const segment of value.split(/\s*(?:&&|\|\||;)\s*/)) checkCommand(segment, true);
++    if (isShell || shellTools.has(first) || isRepoBin(root, first) || /^\$\s/.test(value) || /^[\w-]+\s+--[a-z]/.test(value)) {
++      const state = { dir: guideDir, cdExplicit: false };
++      for (const segment of value.split(/\s*(?:&&|\|\||;)\s*/)) checkCommand(segment, true, state);
+     } else if (looksLikePath(value)) {
+-      checkPath(value, value.startsWith('./') || value.startsWith('../') ? resolve(root, dirname(file)) : root);
++      const bases = value.startsWith('./') || value.startsWith('../') ? [guideDir] : [packageDir, guideDir, root];
++      checkPath(value, bases);
+     }
+   }
+ 
+   if (shell) { checkSnippet(text, true); return; }
+-  for (const target of markdownTargets(text)) checkPath(target, resolve(root, dirname(file)));
++  for (const target of markdownTargets(text)) checkPath(target, [guideDir]);
+   // A link's label can be illustrative. The destination, not the label, is the checked path.
+   const prose = text.replace(/\[([^\]]*)\]\(/g, (_all, label) => '[' + label.replace(/`/g, '') + '](');
+   for (const [, snippet] of prose.matchAll(/`([^`\n]+)`/g)) checkSnippet(snippet, false);
+   const unformatted = text.replace(/`[^`]*`|\[[^\]]*\]\([^\n]*?\)|https?:\/\/\S+/g, ' ');
+   for (const token of unformatted.matchAll(/(?:^|[\s(])((?:\.agent|\.github|\.githooks|tools|packages|config|docs|plans-specs|references)\/[\w./*?%-]+)/g)) {
+-    checkPath(token[1].replace(/\.+$/, ''), root);
++    checkPath(token[1].replace(/\.+$/, ''), [packageDir, guideDir, root]);
+   }
+-  for (const match of unformatted.matchAll(/\b(?:npm|pnpm)\s+run(?:-script)?\s+[\w:@-]+|\bpnpm\s+[\w-]+:[\w:-]+/g)) {
++  for (const match of unformatted.matchAll(/\b(?:npm|pnpm)(?:\s+(?:--prefix|--dir|-C)(?:=|\s+)\S+)?\s+run(?:-script)?\s+[\w:@-]+|\bpnpm(?:\s+(?:--dir|-C)(?:=|\s+)\S+)?\s+[\w-]+:[\w:-]+/g)) {
+     checkSnippet(match[0], true);
+   }
+ }
+-- 
+2.39.5
+

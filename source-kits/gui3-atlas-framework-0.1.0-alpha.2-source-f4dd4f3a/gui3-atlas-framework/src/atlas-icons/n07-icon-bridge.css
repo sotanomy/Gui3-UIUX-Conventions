@@ -1,0 +1,41 @@
+.gui3-root .gui3-nested-more > svg,
+.gui3-root .gui3-nested-overflow > svg,
+.gui3-root [data-atlas-overflow="true"] > svg,
+.gui3-root .gui3-nested-pin > svg,
+.gui3-root [data-part="trigger"] > svg {
+  display: none;
+}
+
+.gui3-root .gui3-nested-more::before,
+.gui3-root .gui3-nested-overflow::before,
+.gui3-root [data-atlas-overflow="true"]::before,
+.gui3-root .gui3-nested-pin::before,
+.gui3-root [data-part="trigger"]::before {
+  font-family: var(--gui3-font-icon);
+  font-size: var(--gui3-icon-size);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  color: currentColor;
+}
+
+.gui3-root .gui3-nested-more::before {
+  content: "\eab4";
+}
+
+.gui3-root .gui3-nested-overflow::before,
+.gui3-root [data-atlas-overflow="true"]::before {
+  content: "\ea7c";
+}
+
+.gui3-root .gui3-nested-pin::before {
+  content: "\eb2b";
+}
+
+.gui3-root .gui3-nested-pin[aria-pressed="true"]::before {
+  content: "\eba0";
+}
+
+.gui3-root [data-part="trigger"]::before {
+  content: "\eb51";
+}

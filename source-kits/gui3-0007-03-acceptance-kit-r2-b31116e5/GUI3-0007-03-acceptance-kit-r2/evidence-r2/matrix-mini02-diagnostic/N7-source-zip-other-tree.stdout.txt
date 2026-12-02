@@ -1,0 +1,16 @@
+GUI3 release verification [2026-11-30-r4-miniature]: FAILED (exit 1)
+  - outer_receipt: passed
+  - runtime_membership: passed
+  - runtime_hashes: passed
+  - packages: passed
+  - demos: passed
+  - compatibility: passed
+  - references: passed
+  - held_exclusions: passed
+  - git_parity: failed
+  - drive_snapshot: failed
+  - strict_consumer_replay: untested
+[ERROR] REPO_ZIP_EXPECTED_TREE_MISMATCH | target=GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip | expected="71a15e1d3508e928b4d0efa399e93b51b5d61985" | observed="6784f98da4e350a94dca1542cabf5aa7918248f0" | Repository source ZIP Git tree OID differs from selection expectedTree.
+[ERROR] REPO_ZIP_GIT_TREE_MISMATCH | target=README.md | expected={"gitTree": "71a15e1d3508e928b4d0efa399e93b51b5d61985", "gitBlob": "4a3612cfc615e714e4edb80222b4481e7f1b13bd"} | observed={"zipTree": "6784f98da4e350a94dca1542cabf5aa7918248f0", "zipBlob": "da33ccd1a6e231d61cb274b52fb9145b974da77b"} | Repository source ZIP bytes differ from refs/tags/release/repo-2026-11-30-r4 at 'README.md'.
+[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=16gphmlB051Q_r2I0ppPjEtKbuExsCQMC | expected=9434 | observed=9469 | Drive byte size mismatch for 'GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip' (16gphmlB051Q_r2I0ppPjEtKbuExsCQMC).
+[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=16gphmlB051Q_r2I0ppPjEtKbuExsCQMC | expected="0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2" | observed="e4ba364eb4d1a5ded278836281686cde29b2335516ce015b20776cc381ae458d" | Drive recorded SHA-256 mismatch for 'GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip' (16gphmlB051Q_r2I0ppPjEtKbuExsCQMC).

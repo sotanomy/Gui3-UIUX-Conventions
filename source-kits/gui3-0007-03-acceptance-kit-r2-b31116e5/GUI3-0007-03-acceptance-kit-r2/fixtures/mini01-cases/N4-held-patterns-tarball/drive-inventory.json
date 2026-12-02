@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "gui3.drive-inventory.v1",
+  "snapshotDate": "2026-11-30",
+  "capturedAtUtc": "2026-11-30T12:48:47Z",
+  "scope": {
+    "latestStandardRootId": "mini-latest-root",
+    "releasesFolderId": "mini-releases-folder"
+  },
+  "bridgeOwnershipObservation": {
+    "chartsFolderId": "mini-folder-charts",
+    "bridgeFolderId": "mini-folder-bridge",
+    "observedBridgeParentId": "mini-folder-charts",
+    "bridgeFoldersUnderLatestRoot": 0,
+    "totalBridgeFoldersInLatestSubtree": 1,
+    "verifiedSingleNestedBridge": true
+  },
+  "folders": [
+    {
+      "driveId": "mini-latest-root",
+      "title": "Latest Standard",
+      "parentId": null,
+      "role": "latest_standard_root"
+    },
+    {
+      "driveId": "mini-releases-folder",
+      "title": "releases",
+      "parentId": "mini-latest-root",
+      "role": "release_downloads_folder",
+      "expectedDirectFileCount": 4
+    },
+    {
+      "driveId": "mini-folder-charts",
+      "title": "gui3-charts",
+      "parentId": "mini-latest-root",
+      "role": "selected_package_folder",
+      "packageKey": "gui3-charts"
+    },
+    {
+      "driveId": "mini-folder-bridge",
+      "title": "gui3-echarts-offline-bridge",
+      "parentId": "mini-folder-charts",
+      "role": "nested_companion_package_folder",
+      "packageKey": "gui3-echarts-offline-bridge"
+    },
+    {
+      "driveId": "mini-folder-containers",
+      "title": "gui3-containers",
+      "parentId": "mini-latest-root",
+      "role": "selected_package_folder",
+      "packageKey": "gui3-containers"
+    },
+    {
+      "driveId": "mini-folder-ui-container-atlas",
+      "title": "gui3-ui-container-atlas",
+      "parentId": "mini-folder-containers",
+      "role": "nested_adopted_design_reference_folder",
+      "packageKey": "gui3-ui-container-atlas"
+    }
+  ],
+  "files": [
+    {
+      "driveId": "mini-rt-zip",
+      "title": "GUI3-Mini-Working-Release-2026-11-30-r4.zip",
+      "parentId": "mini-releases-folder",
+      "role": "release_runtime_zip",
+      "zipDisposition": "release_download",
+      "bytes": 27890,
+      "sha256": "2c81ba51a1f185ca8102c28d9bd2797f21721841bbab62074c0bb001bff89419"
+    },
+    {
+      "driveId": "mini-repo-zip",
+      "title": "GUI3-Mini-Repository-2026-11-30-r4.zip",
+      "parentId": "mini-releases-folder",
+      "role": "release_repository_source_zip",
+      "zipDisposition": "release_download",
+      "bytes": 2256,
+      "sha256": "2d258dd5d0b4d6be6c4a00b35dc2de825bb26264ba49f58a0de6ce6e28a5f61b"
+    },
+    {
+      "driveId": "mini-bundle",
+      "title": "GUI3-Mini-Repository-2026-11-30-r4.bundle",
+      "parentId": "mini-releases-folder",
+      "role": "release_git_bundle",
+      "zipDisposition": "release_download",
+      "bytes": 1697,
+      "sha256": "7844387e2db1c60fa52491078eebab34fdeb5e1b24a0b33ace6cb62d30d3b8a1"
+    },
+    {
+      "driveId": "mini-sha256",
+      "title": "GUI3-Mini-2026-11-30-r4.sha256",
+      "parentId": "mini-releases-folder",
+      "role": "release_external_sha256_receipt",
+      "zipDisposition": "release_download",
+      "bytes": 323,
+      "sha256": "009820d81967bc0e1483bf20c70b0503f79c37977b6a663b258cba714448e21d"
+    },
+    {
+      "driveId": "mini-lat-charts-tgz",
+      "title": "gui3-charts-0.1.0.tgz",
+      "parentId": "mini-folder-charts",
+      "role": "selected_package_tarball",
+      "zipDisposition": "included_stored",
+      "zipMember": "packages/gui3-charts/gui3-charts-0.1.0.tgz",
+      "bytes": 271,
+      "sha256": "30cfb5b83185edf0fc1f878a5f0a54c84205d160ad9b6fc4927344b9a23056ba"
+    },
+    {
+      "driveId": "mini-lat-charts-html",
+      "title": "GUI3-Charts-Atlas-0.1.0.html",
+      "parentId": "mini-folder-charts",
+      "role": "dedicated_package_demo_html",
+      "zipDisposition": "included_stored",
+      "zipMember": "packages/gui3-charts/GUI3-Charts-Atlas-0.1.0.html",
+      "bytes": 91,
+      "sha256": "9fdbc238875f21239e9b93103f63ef3b24c1ccedd68c57416210ac9bd5da533f"
+    },
+    {
+      "driveId": "mini-lat-bridge-tgz",
+      "title": "gui3-echarts-offline-bridge-5.6.1.tgz",
+      "parentId": "mini-folder-bridge",
+      "role": "selected_package_tarball",
+      "zipDisposition": "included_stored",
+      "zipMember": "packages/gui3-echarts-offline-bridge/gui3-echarts-offline-bridge-5.6.1.tgz",
+      "bytes": 247,
+      "sha256": "943319f9acf035eac02ad2f4bae6e888cbb270495032d8e23de3a60ad0ec77c4"
+    },
+    {
+      "driveId": "mini-lat-bridge-html",
+      "title": "GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+      "parentId": "mini-folder-bridge",
+      "role": "dedicated_package_demo_html",
+      "zipDisposition": "included_stored",
+      "zipMember": "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+      "bytes": 91,
+      "sha256": "98be2ab6885a94b10b7c7ccf70e067db71e0dd4ffad96bf4319dc21ff0b49112"
+    },
+    {
+      "driveId": "mini-lat-containers-a3",
+      "title": "gui3-containers-0.1.0-alpha.3.tgz",
+      "parentId": "mini-folder-containers",
+      "role": "shared_host_compatibility_tarball",
+      "zipDisposition": "included_stored",
+      "zipMember": "compatibility/gui3-containers-0.1.0-alpha.3.tgz",
+      "bytes": 244,
+      "sha256": "36f2f78c7758efd46514db1af062592106f753dd552b36655ab83e0bd4c74cca"
+    },
+    {
+      "driveId": "mini-ui-html",
+      "title": "ui-container-atlas-v0.8.1.html",
+      "parentId": "mini-folder-ui-container-atlas",
+      "role": "adopted_reference_interactive_html",
+      "zipDisposition": "included_stored",
+      "zipMember": "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1.html",
+      "bytes": 95,
+      "sha256": "aca3540d4e42e5555f58fb5e6bbf28d056263adb034c8bc54b9ab02ee81f51fc"
+    },
+    {
+      "driveId": "mini-ui-src",
+      "title": "ui-container-atlas-v0.8.1-source.zip",
+      "parentId": "mini-folder-ui-container-atlas",
+      "role": "adopted_reference_source_archive",
+      "zipDisposition": "included_stored",
+      "zipMember": "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1-source.zip",
+      "bytes": 161,
+      "sha256": "3d390395a6621602152bbd1b05a2602e982546cb2a0b3a54d62691caef4bb25d"
+    },
+    {
+      "driveId": "mini-ui-ext-zip",
+      "title": "ui-container-atlas-v0.8.1-html.zip",
+      "parentId": "mini-folder-ui-container-atlas",
+      "role": "external_optional_static_site_export",
+      "zipDisposition": "external_optional_reference",
+      "zipMember": null,
+      "bytes": 25962112,
+      "sha256": "33d45fd25df57116e26674dc7a45cf600ec2f0e25344c6c180de95dab198a834"
+    }
+  ]
+}

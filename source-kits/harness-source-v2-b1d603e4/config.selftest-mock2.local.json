@@ -1,0 +1,132 @@
+{
+ "label": "harness self-test v2: MOCK chooser = v11 with n11 -> Charts Atlas 0.1.0 bytes and n10-n11 -> slot 02 host-offline.html bytes. Rehearsal only, not acceptance evidence.",
+ "chooser": "/tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/mock/mock-chooser-both-swapped.html",
+ "chooserIdentity": {
+  "driveFileId": "17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb",
+  "name": "GUI3-Dev-Package-Decision-Atlas-N11-alpha.1.html"
+ },
+ "historicalChooser": "/tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/hist/GUI3-Dev-Package-Decision-Atlas-N11-alpha.1.html",
+ "browsers": [
+  "chromium",
+  "chromium-full",
+  "firefox"
+ ],
+ "entries": [
+  "#package=N11",
+  "#decision=chart-data"
+ ],
+ "widths": [
+  320,
+  1280
+ ],
+ "routes": {
+  "charts": {
+   "atlas": "n11",
+   "link": "Open N11 Charts Atlas",
+   "marker": "@gui3/charts 0.1.0",
+   "expectSha": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+   "forbid": "@gui3/charts 0.1.0-alpha.1"
+  },
+  "host": {
+   "atlas": "n10-n11",
+   "link": "Try N10 chart detail with N11",
+   "marker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.0-gui3-offline-bridge)",
+   "expectSha": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7"
+  }
+ },
+ "recipe": {
+  "button": "Open LineChart for Trend over time or sample order",
+  "codeProbe": "TelemetryLineExample",
+  "registryCode": null,
+  "recipeId": "trend"
+ },
+ "fixture": [
+  {
+   "rowId": 0,
+   "title": "Core clock samples",
+   "series": "Core clock",
+   "renderer": "svg",
+   "x": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "pointIds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "values": [
+    0,
+    2,
+    4,
+    null,
+    3,
+    1
+   ]
+  },
+  {
+   "rowId": 1,
+   "title": "Bus clock samples",
+   "series": "Bus clock",
+   "renderer": "svg",
+   "x": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "pointIds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "values": [
+    1,
+    3,
+    2,
+    4,
+    3,
+    5
+   ]
+  }
+ ],
+ "historical": [
+  {
+   "atlas": "n10",
+   "marker": {
+    "role": "heading",
+    "name": "Register explorer"
+   }
+  }
+ ],
+ "unrelated": {
+  "atlas": "n09",
+  "kind": "unrelated",
+  "marker": {
+   "role": "heading",
+   "name": "@gui3/forms 0.1.0-alpha.1",
+   "regex": true
+  }
+ },
+ "historicalLinks": [
+  {
+   "href": "?atlas=n11"
+  },
+  {
+   "href": "?atlas=n10-n11"
+  }
+ ],
+ "registry": "/tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/reg/charts.registry.json"
+}

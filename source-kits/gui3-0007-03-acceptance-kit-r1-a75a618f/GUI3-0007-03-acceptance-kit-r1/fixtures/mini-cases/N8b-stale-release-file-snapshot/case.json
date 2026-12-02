@@ -1,0 +1,29 @@
+{
+  "expect": "fail",
+  "layer": "four-file delivery (Drive snapshot)",
+  "blessed": false,
+  "log": [
+    "snapshot: added GUI3-Mini-Fixture-2026-11-30-m0.sha256 as FIXTURE03-stale-release-file under releases"
+  ],
+  "change": "old release file listed in the releases folder snapshot",
+  "mustMention": [
+    [
+      "GUI3-Mini-Fixture-2026-11-30-m0.sha256",
+      "FIXTURE03-stale-release-file"
+    ]
+  ],
+  "id": "N8b-stale-release-file-snapshot",
+  "inputs": {
+    "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "871150652b4a56da5b477d47e90a241d89deb2d6cab44497d14f47d46c1653b7",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+    "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "a40b43d55e3864c9c1c8dfe4a58f6f0a8c80f5ab55e538d3f10a98420bf4161e",
+    "drive-inventory.json": "8d586eab9da004e7f8be215fc34a80c78f0377c34eabc0a58548c2cd70142eb6"
+  },
+  "delivery": {
+    "receipt": "GUI3-Mini-Fixture-2026-11-30-m1.sha256",
+    "runtime": "GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip",
+    "repo": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip",
+    "bundle": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle"
+  }
+}

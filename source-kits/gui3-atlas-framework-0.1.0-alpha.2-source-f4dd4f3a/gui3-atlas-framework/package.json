@@ -1,0 +1,62 @@
+{
+  "name": "@gui3/atlas-framework",
+  "version": "0.1.0-alpha.2",
+  "description": "A GUI3 workbench for demonstrating UI conventions with interactive cases.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./src/styles.css",
+    "./registry": "./registry/atlas-framework.registry.json",
+    "./package.json": "./package.json",
+    "./casebook": "./casebook/registry.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "registry",
+    "README.md",
+    "casebook/registry.json",
+    "casebook/AUTHORING.md",
+    "casebook/index.html",
+    "casebook/pages",
+    "gui3-atlas-framework.html"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "@gui3/containers": "0.1.0-alpha.5",
+    "@gui3/primitives": "0.1.0-alpha.2",
+    "@gui3/tokens": "0.4.0",
+    "@gui3/ux-core": "0.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@gui3/containers": "file:../vendor/gui3-containers-0.1.0-alpha.5.tgz",
+    "@gui3/primitives": "file:../vendor/gui3-primitives-0.1.0-alpha.2.tgz",
+    "@gui3/tokens": "file:../vendor/gui3-tokens-0.4.0.tgz",
+    "@gui3/ux-core": "file:../vendor/gui3-ux-core-0.1.0.tgz",
+    "react": "file:../vendor/react-19.2.0.tgz",
+    "react-dom": "file:../vendor/react-dom-19.2.0.tgz",
+    "scheduler": "file:../vendor/scheduler-0.27.0.tgz",
+    "@types/react": "file:../vendor/types-react-19.2.5.tgz",
+    "@types/react-dom": "file:../vendor/types-react-dom-19.2.3.tgz",
+    "csstype": "file:../vendor/csstype-3.2.4.tgz",
+    "esbuild-wasm": "file:../vendor/esbuild-wasm-0.28.2.tgz",
+    "typescript": "file:../vendor/typescript-5.9.3.tgz"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-portable-icons.mjs",
+    "casebook": "node casebook/build.mjs",
+    "demo": "node demo/build.mjs",
+    "test": "node --test test/shell/shell-state.test.mjs && node scripts/test-owner-preflight.mjs",
+    "test:browser": "node test/integrated-browser.mjs",
+    "test:legacy-demo": "node test/demo.mjs",
+    "test:casebook": "node casebook/verify.mjs",
+    "prepack": "npm run build && npm run casebook && node scripts/build-packed-live.mjs"
+  }
+}

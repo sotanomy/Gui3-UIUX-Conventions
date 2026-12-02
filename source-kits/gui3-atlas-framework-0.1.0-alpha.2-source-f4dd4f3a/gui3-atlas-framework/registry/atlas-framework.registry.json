@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "package": "@gui3/atlas-framework",
+  "version": "0.1.0-alpha.2",
+  "stage": "developer-candidate",
+  "bindingStandard": "https://drive.google.com/drive/folders/1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+  "releaseIndex": "https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit",
+  "designReference": "https://ui-container-atlas.duongtu.chatgpt.site",
+  "entries": [
+    {
+      "name": "AtlasFrame",
+      "entry": ".",
+      "kind": "component",
+      "slots": [
+        "titlebar",
+        "activitybar",
+        "explorer",
+        "editor",
+        "inspector",
+        "statusbar"
+      ]
+    },
+    {
+      "name": "ConventionAtlas",
+      "entry": ".",
+      "kind": "component",
+      "caseType": "AtlasCase",
+      "stateType": "AtlasState",
+      "caseRoute": "#case={caseId}",
+      "stateRoute": "#case={caseId}&state={stateId}"
+    },
+    {
+      "name": "AtlasShell",
+      "entry": ".",
+      "kind": "component",
+      "slots": [
+        "titlebar",
+        "explorer",
+        "editor",
+        "inspector",
+        "statusbar"
+      ],
+      "layout": "beside-then-after"
+    },
+    {
+      "name": "useAtlasStateBrowser",
+      "entry": ".",
+      "kind": "hook",
+      "caseRoute": "#case={caseId}",
+      "stateRoute": "#case={caseId}&state={stateId}"
+    }
+  ],
+  "casebook": "./casebook/registry.json",
+  "pinSource": {
+    "geometry": "0.4.1",
+    "tokens": "0.4.0",
+    "uxCore": "0.1.0",
+    "containersStandalone": "0.1.0-alpha.5",
+    "primitives": "0.1.0-alpha.2",
+    "iconAtlas": "6.5.2"
+  },
+  "sharedHostCompatibility": {
+    "containers": "0.1.0-alpha.3",
+    "changes": "none",
+    "consumers": [
+      "@gui3/charts",
+      "@gui3/tree",
+      "@gui3/table",
+      "@gui3/forms"
+    ]
+  }
+}

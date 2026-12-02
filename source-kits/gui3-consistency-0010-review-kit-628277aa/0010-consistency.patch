@@ -1,0 +1,3893 @@
+From 023b086b73915784f7160205d923cc9ef05447c9 Mon Sep 17 00:00:00 2001
+From: GUI3 Release Engineering <gui3@users.noreply.local>
+Date: Tue, 1 Dec 2026 11:08:32 +0700
+Subject: [PATCH] Add a shared engineering constitution and executable
+ consistency gates
+
+---
+ .agent/CONSTITUTION.md                        |   45 +
+ .agent/INDEX.md                               |   15 +
+ .agent/generated/command-registry.json        |   26 +
+ .agent/generated/component-registry.json      |  364 +++++
+ .agent/generated/token-manifest.json          | 1400 +++++++++++++++++
+ .agent/roles/builder.md                       |    7 +
+ .agent/roles/reviewer.md                      |    7 +
+ .agent/rules/ARCHITECTURE.md                  |    9 +
+ .agent/rules/COMPONENTS.md                    |    9 +
+ .agent/rules/MECHANISMS.md                    |    9 +
+ .agent/rules/OUTPUT.md                        |   18 +
+ .agent/rules/UI_TOKENS.md                     |    8 +
+ .github/workflows/check.yml                   |   20 +-
+ AGENTS.md                                     |    9 +-
+ CLAUDE.md                                     |    1 +
+ CONTRIBUTING.md                               |    2 +
+ GEMINI.md                                     |    1 +
+ package.json                                  |    7 +-
+ packages/gui3-charts/AGENTS.md                |    6 +-
+ packages/gui3-containers/AGENTS.md            |    4 +-
+ packages/gui3-forms/AGENTS.md                 |    4 +-
+ packages/gui3-primitives/AGENTS.md            |    4 +-
+ packages/gui3-qa/AGENTS.md                    |   12 +-
+ packages/gui3-standards/AGENTS.md             |    2 +-
+ packages/gui3-table/AGENTS.md                 |    2 +-
+ packages/gui3-tokens/AGENTS.md                |    2 +-
+ packages/gui3-tree/AGENTS.md                  |    2 +-
+ packages/gui3-ux-core/AGENTS.md               |    2 +-
+ tools/consistency/check-affected.mjs          |  268 ++++
+ tools/consistency/check-affected.test.mjs     |  174 ++
+ tools/consistency/check-boundaries.mjs        |   86 +
+ tools/consistency/check-boundaries.test.mjs   |   24 +
+ tools/consistency/check-guidelines.mjs        |  251 +++
+ tools/consistency/check-guidelines.test.mjs   |  158 ++
+ tools/consistency/generate-registries.mjs     |  190 +++
+ .../consistency/generate-registries.test.mjs  |  146 ++
+ tools/consistency/guideline-references.mjs    |  121 ++
+ tools/consistency/package-layers.json         |    8 +
+ tools/consistency/source-suppressions.mjs     |   76 +
+ tools/consistency/verify-all.mjs              |   27 +
+ 40 files changed, 3496 insertions(+), 30 deletions(-)
+ create mode 100644 .agent/CONSTITUTION.md
+ create mode 100644 .agent/INDEX.md
+ create mode 100644 .agent/generated/command-registry.json
+ create mode 100644 .agent/generated/component-registry.json
+ create mode 100644 .agent/generated/token-manifest.json
+ create mode 100644 .agent/roles/builder.md
+ create mode 100644 .agent/roles/reviewer.md
+ create mode 100644 .agent/rules/ARCHITECTURE.md
+ create mode 100644 .agent/rules/COMPONENTS.md
+ create mode 100644 .agent/rules/MECHANISMS.md
+ create mode 100644 .agent/rules/OUTPUT.md
+ create mode 100644 .agent/rules/UI_TOKENS.md
+ create mode 100644 CLAUDE.md
+ create mode 100644 GEMINI.md
+ create mode 100644 tools/consistency/check-affected.mjs
+ create mode 100644 tools/consistency/check-affected.test.mjs
+ create mode 100644 tools/consistency/check-boundaries.mjs
+ create mode 100644 tools/consistency/check-boundaries.test.mjs
+ create mode 100644 tools/consistency/check-guidelines.mjs
+ create mode 100644 tools/consistency/check-guidelines.test.mjs
+ create mode 100644 tools/consistency/generate-registries.mjs
+ create mode 100644 tools/consistency/generate-registries.test.mjs
+ create mode 100644 tools/consistency/guideline-references.mjs
+ create mode 100644 tools/consistency/package-layers.json
+ create mode 100644 tools/consistency/source-suppressions.mjs
+ create mode 100644 tools/consistency/verify-all.mjs
+
+diff --git a/.agent/CONSTITUTION.md b/.agent/CONSTITUTION.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..35c7661595356d3a494c45f70b9710ce56f58dd9
+--- /dev/null
++++ b/.agent/CONSTITUTION.md
+@@ -0,0 +1,45 @@
++# GUI3 engineering constitution
++
++## 1. Precedence law
++
++Apply the first applicable authority when two instructions disagree.
++
++1. Safety & Security Invariants — [SAFE-01] and [SAFE-02] apply throughout the repository.
++2. Executable Gates & Code Contracts — applicable CI checks, types, schemas, validated generated registries and package export contracts govern what can ship. A prose claim cannot turn a failing check into a pass.
++3. Explicit Task Prompt — an explicit instruction for the current ticket or chat overrides lower-ranked defaults within the first two layers.
++4. Agent Role / Handoff Contract — the assigned role controls write access and who may claim a result. A package request for automatic repair stays with the builder when the assigned reviewer is read-only.
++5. Scoped Domain Playbook — an applicable playbook may add a narrower convention within the permitted range of a root default. An attempted weakening of a higher rule is invalid.
++6. Root Constitution Defaults — apply the tradeoffs below to questions left open by the other layers.
++
++Directory depth never changes rank. Two incompatible requirements at the same rank trigger the conflict protocol in section 5. A task that explicitly changes an executable contract must update the owning contract and its consumers through their normal review gates.
++
++## 2. Tradeoffs in descending order
++
++- Prefer correctness and type safety to delivery speed.
++- Prefer design-system consistency to a custom pixel adjustment.
++- Prefer explicit, readable code to a new abstraction. Introduce a shared abstraction after three real uses establish its shape.
++- Reuse an existing registered item before creating a component or helper.
++- Keep the diff scoped to the task. Separate unrelated refactoring.
++
++## 3. Read the relevant route
++
++Use the [routing index](INDEX.md) to choose the playbook, generated lookup and role for this change. Open additional routes only when the change crosses into their scope. Consult the owning package's local guide for its build and fixture. Determine selected versions and compatibility copies from the [package catalog](../config/package-catalog.json). Consult the [node plans](../plans-specs/) before changing public behavior.
++
++## 4. Safety and security invariants
++
++- [SAFE-01] Keep secrets, access tokens, personal information and internal URLs out of commits. Use environment-variable names, sanitized fixture values and local repository references.
++- [SAFE-02] Keep lint, type checking and CI active. A source suppression requires gate support, a tracked approval and a reason. Mark the directive on the same or immediately preceding source line, for example `// @consistency-override(UI-01, GUI3-123): upstream fixture uses a fixed color` or the CSS block-comment equivalent. The [affected-change check](../tools/consistency/check-affected.mjs) validates the marker. The reviewer verifies ticket approval. Replacing or skipping a failed gate to obtain a green result is prohibited.
++
++## 5. Conflict, gap and scope protocol
++
++Pause the affected operation, capture the evidence and continue independent work within the assignment.
++
++- For two incompatible same-rank rules, report `[CONFLICT: RULE-A vs RULE-B | Context | Proposed Resolution]`. Name the owner who can settle it. For an executable check, identify its command, schema or exported contract.
++- For a missing required component, token, schema or host mechanism, report `[GAP: Missing item | Where it should live | Blocked step]`. Check the registry's declared coverage and the owning source before issuing a gap.
++- When a change leaves its assigned architectural layer or needs more than two **unrelated** modules, stop that expansion. Name the affected modules and request a scope decision. An assigned cross-package change can exercise its related consumers.
++
++## 6. Definition of done
++
++Run the repository's `npm run verify:all` from the root and record the actual exit status. On a host with pnpm installed, `pnpm verify:all` invokes the same package script. The [package build guide](../docs/package-development.md) gives the additional checks and dependency fixtures for changed packages. Preserve existing exports and documented consumer behavior unless the task explicitly changes their contract.
++
++A pass on the repository gate establishes only the checks it actually ran. Verify the affected package and user path, remove incidental debug logging and dead code from the diff, and report any outstanding fixture or platform gate. Follow [OUT-02] in the [output playbook](rules/OUTPUT.md) for the final handoff.
+diff --git a/.agent/INDEX.md b/.agent/INDEX.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..744d8228051af3a0049f612c980cfd8d6f8c7939
+--- /dev/null
++++ b/.agent/INDEX.md
+@@ -0,0 +1,15 @@
++# Route a change
++
++Start at the [constitution](CONSTITUTION.md). Match the files and behavior in the task to the rows below. When a package has a local guide, its package-only procedures supplement the selected row.
++
++| Change | Read | Check against |
++|---|---|---|
++| Themes, CSS, geometry, icons or visual tokens | [UI tokens](rules/UI_TOKENS.md) | [Token manifest](generated/token-manifest.json) |
++| Reusable control, container, slot or interactive recipe | [Components](rules/COMPONENTS.md) | [Component registry](generated/component-registry.json) |
++| Async data, state, shortcuts, command dispatch or focus | [Mechanisms](rules/MECHANISMS.md) | [Command registry](generated/command-registry.json) |
++| New module, dependency, import or export boundary | [Architecture](rules/ARCHITECTURE.md) | [Package catalog](../config/package-catalog.json) and owning package manifest |
++| IPC, external payload, error schema, rule change or review handoff | [Output](rules/OUTPUT.md) | Owning wire schema or [contribution workflow](../CONTRIBUTING.md) |
++| Evidence review or independent acceptance | [Reviewer](roles/reviewer.md) | [Output](rules/OUTPUT.md) |
++| Implementation, source repair or integration | [Builder](roles/builder.md) | [Package development](../docs/package-development.md) |
++
++Use the catalog's recorded source and scope to check each lookup. An empty lookup alone is insufficient evidence that a native host command, a new token or a new component must exist. Resolve uncertain ownership using section 5 of the constitution.
+diff --git a/.agent/generated/command-registry.json b/.agent/generated/command-registry.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..d1d94500a00522dec037659dec679f3e151a49c8
+--- /dev/null
++++ b/.agent/generated/command-registry.json
+@@ -0,0 +1,26 @@
++{
++  "schemaVersion": 1,
++  "baseline": "2026-12-01-r5",
++  "catalog": "config/package-catalog.json",
++  "scope": "Public command IDs resolved by createQaCommandBridge and extension command contributions in selected package manifests.",
++  "commands": [
++    {
++      "id": "engine.execute",
++      "scope": "qa-command-bridge",
++      "package": "@gui3/qa",
++      "version": "0.1.0-alpha.1",
++      "importFrom": "@gui3/qa/host",
++      "symbol": "EXECUTE_COMMAND_ID",
++      "source": "packages/gui3-qa/src/host.ts"
++    },
++    {
++      "id": "ui.inspect",
++      "scope": "qa-command-bridge",
++      "package": "@gui3/qa",
++      "version": "0.1.0-alpha.1",
++      "importFrom": "@gui3/qa/host",
++      "symbol": "INSPECT_COMMAND_ID",
++      "source": "packages/gui3-qa/src/host.ts"
++    }
++  ]
++}
+diff --git a/.agent/generated/component-registry.json b/.agent/generated/component-registry.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..18e778d8ee69378dc570ec795568cd0398f11011
+--- /dev/null
++++ b/.agent/generated/component-registry.json
+@@ -0,0 +1,364 @@
++{
++  "schemaVersion": 1,
++  "baseline": "2026-12-01-r5",
++  "catalog": "config/package-catalog.json",
++  "scope": "Public components and component aliases in selected package registries.",
++  "packages": [
++    {
++      "package": "@gui3/atlas-framework",
++      "version": "0.1.0-alpha.1",
++      "source": "packages/gui3-atlas-framework/registry/atlas-framework.registry.json",
++      "entries": [
++        {
++          "name": "AtlasFrame",
++          "kind": "component",
++          "importFrom": "@gui3/atlas-framework",
++          "slots": [
++            "titlebar",
++            "activitybar",
++            "explorer",
++            "editor",
++            "inspector",
++            "statusbar"
++          ]
++        },
++        {
++          "name": "ConventionAtlas",
++          "kind": "component",
++          "importFrom": "@gui3/atlas-framework"
++        }
++      ]
++    },
++    {
++      "package": "@gui3/charts",
++      "version": "0.1.0",
++      "source": "packages/gui3-charts/registry/charts.registry.json",
++      "entries": [
++        {
++          "name": "AreaChart",
++          "kind": "component",
++          "importFrom": "@gui3/charts",
++          "alsoImportFrom": "@gui3/charts/AreaChart"
++        },
++        {
++          "name": "BarChart",
++          "kind": "component",
++          "importFrom": "@gui3/charts",
++          "alsoImportFrom": "@gui3/charts/BarChart"
++        },
++        {
++          "name": "Heatmap",
++          "kind": "component",
++          "importFrom": "@gui3/charts",
++          "alsoImportFrom": "@gui3/charts/Heatmap"
++        },
++        {
++          "name": "LineChart",
++          "kind": "component",
++          "importFrom": "@gui3/charts",
++          "alsoImportFrom": "@gui3/charts/LineChart"
++        },
++        {
++          "name": "ScatterChart",
++          "kind": "component",
++          "importFrom": "@gui3/charts",
++          "alsoImportFrom": "@gui3/charts/ScatterChart"
++        },
++        {
++          "name": "Sparkline",
++          "kind": "component",
++          "importFrom": "@gui3/charts",
++          "alsoImportFrom": "@gui3/charts/Sparkline"
++        }
++      ]
++    },
++    {
++      "package": "@gui3/containers",
++      "version": "0.1.0-alpha.5",
++      "source": "packages/gui3-containers/registry/containers.registry.json",
++      "entries": [
++        {
++          "name": "ActionBar",
++          "kind": "alias",
++          "importFrom": "@gui3/containers",
++          "aliasOf": "Toolbar"
++        },
++        {
++          "name": "Card",
++          "kind": "component",
++          "importFrom": "@gui3/containers"
++        },
++        {
++          "name": "CollapsibleSection",
++          "kind": "component",
++          "importFrom": "@gui3/containers"
++        },
++        {
++          "name": "CommandPalette",
++          "kind": "component",
++          "importFrom": "@gui3/containers"
++        },
++        {
++          "name": "Drawer",
++          "kind": "component",
++          "importFrom": "@gui3/containers"
++        },
++        {
++          "name": "Modal",
++          "kind": "component",
++          "importFrom": "@gui3/containers"
++        },
++        {
++          "name": "NestedActivityBar",
++          "kind": "component",
++          "importFrom": "@gui3/containers"
++        },
++        {
++          "name": "PreviewModal",
++          "kind": "component",
++          "importFrom": "@gui3/containers"
++        },
++        {
++          "name": "ScrollArea",
++          "kind": "component",
++          "importFrom": "@gui3/containers"
++        },
++        {
++          "name": "SidebarViewFrame",
++          "kind": "component",
++          "importFrom": "@gui3/containers"
++        },
++        {
++          "name": "SplitPane",
++          "kind": "component",
++          "importFrom": "@gui3/containers"
++        },
++        {
++          "name": "Tabs",
++          "kind": "component",
++          "importFrom": "@gui3/containers"
++        },
++        {
++          "name": "Toolbar",
++          "kind": "component",
++          "importFrom": "@gui3/containers"
++        }
++      ]
++    },
++    {
++      "package": "@gui3/forms",
++      "version": "0.1.0-alpha.2",
++      "source": "packages/gui3-forms/registry/forms.registry.json",
++      "entries": [
++        {
++          "name": "ArrayField",
++          "kind": "component",
++          "importFrom": "@gui3/forms/ArrayField",
++          "intent": "dynamic-array-editor"
++        },
++        {
++          "name": "HexAddressField",
++          "kind": "component",
++          "importFrom": "@gui3/forms/HexAddressField",
++          "intent": "hex-register-address"
++        },
++        {
++          "name": "InspectorRow",
++          "kind": "component",
++          "importFrom": "@gui3/forms/InspectorRow",
++          "intent": "labeled-field-row"
++        },
++        {
++          "name": "NumericField",
++          "kind": "component",
++          "importFrom": "@gui3/forms/NumericField",
++          "intent": "numeric-draft-input"
++        },
++        {
++          "name": "PropertyInspector",
++          "kind": "component",
++          "importFrom": "@gui3/forms/PropertyInspector",
++          "intent": "property-inspector"
++        },
++        {
++          "name": "SchemaForm",
++          "kind": "component",
++          "importFrom": "@gui3/forms/SchemaForm",
++          "intent": "json-schema-inspector"
++        },
++        {
++          "name": "ValidationSummary",
++          "kind": "component",
++          "importFrom": "@gui3/forms/ValidationSummary",
++          "intent": "error-summary-focus"
++        }
++      ]
++    },
++    {
++      "package": "@gui3/primitives",
++      "version": "0.1.0-alpha.2",
++      "source": "packages/gui3-primitives/registry/primitives.registry.json",
++      "entries": [
++        {
++          "name": "Badge",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/Badge",
++          "intent": "annotate"
++        },
++        {
++          "name": "Button",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/Button",
++          "intent": "command"
++        },
++        {
++          "name": "ButtonGroup",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/ButtonGroup",
++          "intent": "group-actions"
++        },
++        {
++          "name": "CloseButton",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/CloseButton",
++          "intent": "dismiss"
++        },
++        {
++          "name": "Combobox",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/Combobox",
++          "intent": "find-and-choose"
++        },
++        {
++          "name": "CopyButton",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/CopyButton",
++          "intent": "copy"
++        },
++        {
++          "name": "DropdownButton",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/DropdownButton",
++          "intent": "choose-action"
++        },
++        {
++          "name": "HoverCard",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/HoverCard",
++          "intent": "inspect"
++        },
++        {
++          "name": "IconButton",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/IconButton",
++          "intent": "command"
++        },
++        {
++          "name": "Input",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/Input",
++          "intent": "edit"
++        },
++        {
++          "name": "Kbd",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/Kbd",
++          "intent": "describe-key"
++        },
++        {
++          "name": "Popover",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/Popover",
++          "intent": "disclose"
++        },
++        {
++          "name": "SegmentedButton",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/SegmentedButton",
++          "intent": "choose"
++        },
++        {
++          "name": "Select",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/Select",
++          "intent": "choose"
++        },
++        {
++          "name": "Skeleton",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/Skeleton",
++          "intent": "placeholder"
++        },
++        {
++          "name": "SplitButton",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/SplitButton",
++          "intent": "invoke-or-choose-action"
++        },
++        {
++          "name": "ToggleButton",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/ToggleButton",
++          "intent": "toggle"
++        },
++        {
++          "name": "Tooltip",
++          "kind": "component",
++          "importFrom": "@gui3/primitives/Tooltip",
++          "intent": "describe-action"
++        }
++      ]
++    },
++    {
++      "package": "@gui3/table",
++      "version": "0.1.0-alpha.2",
++      "source": "packages/gui3-table/registry/table.registry.json",
++      "entries": [
++        {
++          "name": "DataGrid",
++          "kind": "component",
++          "importFrom": "@gui3/table"
++        }
++      ]
++    },
++    {
++      "package": "@gui3/tree",
++      "version": "0.1.0-alpha.1",
++      "source": "packages/gui3-tree/registry/tree.registry.json",
++      "entries": [
++        {
++          "name": "Tree",
++          "kind": "component",
++          "importFrom": "@gui3/tree"
++        }
++      ]
++    },
++    {
++      "package": "@gui3/ux-core",
++      "version": "0.1.0",
++      "source": "packages/gui3-ux-core/registry/ux-core.registry.json",
++      "entries": [
++        {
++          "name": "BasePressable",
++          "kind": "component",
++          "importFrom": "@gui3/ux-core"
++        },
++        {
++          "name": "CommercialIcon",
++          "kind": "component",
++          "importFrom": "@gui3/ux-core/icons/commercial"
++        },
++        {
++          "name": "Icon",
++          "kind": "component",
++          "importFrom": "@gui3/ux-core"
++        },
++        {
++          "name": "Portal",
++          "kind": "component",
++          "importFrom": "@gui3/ux-core"
++        }
++      ]
++    }
++  ]
++}
+diff --git a/.agent/generated/token-manifest.json b/.agent/generated/token-manifest.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..17acc898371dc8edb60a3f74818d19878a3c5fa7
+--- /dev/null
++++ b/.agent/generated/token-manifest.json
+@@ -0,0 +1,1400 @@
++{
++  "schemaVersion": 1,
++  "baseline": "2026-12-01-r5",
++  "catalog": "config/package-catalog.json",
++  "package": "@gui3/tokens",
++  "version": "0.4.0",
++  "producer": "packages/gui3-tokens/scripts/build.mjs",
++  "sources": [
++    "packages/gui3-tokens/tokens/geometry.dtcg.json",
++    "packages/gui3-tokens/tokens/icon-atlas.lock.json",
++    "packages/gui3-tokens/tokens/palette.dtcg.json",
++    "packages/gui3-tokens/tokens/theme-profiles.json"
++  ],
++  "importFrom": "@gui3/tokens/registry",
++  "tokens": [
++    {
++      "name": "action-target-size",
++      "css": "--gui3-action-target-size",
++      "group": "density",
++      "type": "dimension",
++      "description": "Square minimum command hit area outside compressed native trees.",
++      "fallback": "24px",
++      "host": [],
++      "modes": {
++        "comfortable": "32px",
++        "touch": "44px"
++      }
++    },
++    {
++      "name": "activity-active-border",
++      "css": "--gui3-activity-active-border",
++      "group": "palette",
++      "type": "color",
++      "description": "Activity active border.",
++      "fallback": "#0969da",
++      "host": [
++        "--vscode-activityBar-activeBorder"
++      ],
++      "modes": {
++        "dark": "#d7dae0",
++        "hcDark": "#fce100",
++        "hcLight": "#0000aa"
++      },
++      "forcedColor": "Highlight"
++    },
++    {
++      "name": "activity-bar-width",
++      "css": "--gui3-activity-bar-width",
++      "group": "shell",
++      "type": "dimension",
++      "description": "Width of the vertical rail.",
++      "fallback": "48px",
++      "host": [],
++      "modes": {
++        "chromeCompact": "36px"
++      }
++    },
++    {
++      "name": "activity-bg",
++      "css": "--gui3-activity-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Activity bg.",
++      "fallback": "#ffffff",
++      "host": [
++        "--vscode-activityBar-background"
++      ],
++      "modes": {
++        "dark": "#282c34",
++        "hcDark": "#000000",
++        "hcLight": "#ffffff"
++      },
++      "forcedColor": "Canvas"
++    },
++    {
++      "name": "activity-fg",
++      "css": "--gui3-activity-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Activity fg.",
++      "fallback": "#1f2328",
++      "host": [
++        "--vscode-activityBar-foreground"
++      ],
++      "modes": {
++        "dark": "#d7dae0",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "activity-icon-size",
++      "css": "--gui3-activity-icon-size",
++      "group": "shell",
++      "type": "dimension",
++      "description": "Rendered activity glyph, centered in the rail cell.",
++      "fallback": "24px",
++      "host": [],
++      "modes": {
++        "chromeCompact": "16px"
++      }
++    },
++    {
++      "name": "activity-inactive-fg",
++      "css": "--gui3-activity-inactive-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Activity inactive fg.",
++      "fallback": "#656d76",
++      "host": [
++        "--vscode-activityBar-inactiveForeground"
++      ],
++      "modes": {
++        "dark": "#71757c",
++        "hcDark": "#e0e0e0",
++        "hcLight": "#333333"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "activity-indicator-width",
++      "css": "--gui3-activity-indicator-width",
++      "group": "shell",
++      "type": "dimension",
++      "description": "Selected activity item leading-edge marker, independent of its keyboard focus outline.",
++      "fallback": "2px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "activity-item-size",
++      "css": "--gui3-activity-item-size",
++      "group": "shell",
++      "type": "dimension",
++      "description": "Vertical item height. Its hit area spans the entire rail width.",
++      "fallback": "48px",
++      "host": [],
++      "modes": {
++        "chromeCompact": "28px"
++      }
++    },
++    {
++      "name": "badge-bg",
++      "css": "--gui3-badge-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Badge bg.",
++      "fallback": "#0969da",
++      "host": [
++        "--vscode-badge-background"
++      ],
++      "modes": {
++        "dark": "#282c34",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "Highlight"
++    },
++    {
++      "name": "badge-fg",
++      "css": "--gui3-badge-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Badge fg.",
++      "fallback": "#ffffff",
++      "host": [
++        "--vscode-badge-foreground"
++      ],
++      "modes": {
++        "dark": "#d7dae0",
++        "hcDark": "#000000",
++        "hcLight": "#ffffff"
++      },
++      "forcedColor": "HighlightText"
++    },
++    {
++      "name": "border",
++      "css": "--gui3-border",
++      "group": "palette",
++      "type": "color",
++      "description": "Border.",
++      "fallback": "#d0d7de",
++      "host": [
++        "--vscode-contrastBorder",
++        "--vscode-panel-border"
++      ],
++      "modes": {
++        "dark": "#3e4452",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "border-width",
++      "css": "--gui3-border-width",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Divider and control stroke.",
++      "fallback": "1px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "button-bg",
++      "css": "--gui3-button-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Button bg.",
++      "fallback": "#1f883d",
++      "host": [
++        "--vscode-button-background"
++      ],
++      "modes": {
++        "dark": "#404754",
++        "hcDark": "#ffffff",
++        "hcLight": "#102d7b"
++      },
++      "forcedColor": "ButtonFace"
++    },
++    {
++      "name": "button-fg",
++      "css": "--gui3-button-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Button fg.",
++      "fallback": "#ffffff",
++      "host": [
++        "--vscode-button-foreground"
++      ],
++      "modes": {
++        "dark": "#ffffff",
++        "hcDark": "#000000",
++        "hcLight": "#ffffff"
++      },
++      "forcedColor": "ButtonText"
++    },
++    {
++      "name": "button-hover-bg",
++      "css": "--gui3-button-hover-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Button hover bg.",
++      "fallback": "#1a7f37",
++      "host": [
++        "--vscode-button-hoverBackground"
++      ],
++      "modes": {
++        "dark": "#4d5565",
++        "hcDark": "#e6e6e6",
++        "hcLight": "#001f66"
++      },
++      "forcedColor": "ButtonFace"
++    },
++    {
++      "name": "control-height",
++      "css": "--gui3-control-height",
++      "group": "density",
++      "type": "dimension",
++      "description": "Standalone field, picker or toolbar button.",
++      "fallback": "28px",
++      "host": [],
++      "modes": {
++        "comfortable": "32px",
++        "touch": "44px"
++      }
++    },
++    {
++      "name": "data-line-height",
++      "css": "--gui3-data-line-height",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Read-only telemetry line with no embedded buttons.",
++      "fallback": "24px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "disabled-fg",
++      "css": "--gui3-disabled-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Unavailable command label and icon. Use a native disabled state and explain the prerequisite where it can be read.",
++      "fallback": "#b0b0b0",
++      "host": [
++        "--vscode-disabledForeground"
++      ],
++      "modes": {
++        "dark": "#7a7c80",
++        "hcDark": "#a5a5a5",
++        "hcLight": "#767676"
++      },
++      "forcedColor": "GrayText"
++    },
++    {
++      "name": "editor-bg",
++      "css": "--gui3-editor-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Editor bg.",
++      "fallback": "#ffffff",
++      "host": [
++        "--vscode-editor-background"
++      ],
++      "modes": {
++        "dark": "#282c34",
++        "hcDark": "#000000",
++        "hcLight": "#ffffff"
++      },
++      "forcedColor": "Canvas"
++    },
++    {
++      "name": "editor-fg",
++      "css": "--gui3-editor-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Editor fg.",
++      "fallback": "#1f2328",
++      "host": [
++        "--vscode-editor-foreground"
++      ],
++      "modes": {
++        "dark": "#abb2bf",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "elevation-dialog",
++      "css": "--gui3-elevation-dialog",
++      "group": "layer",
++      "type": "shadow",
++      "description": "Overlay shadow uses the host widget shadow color. Draw an explicit border in high contrast.",
++      "fallback": "0px 8px 24px 0px var(--gui3-shadow-color)",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "elevation-popover",
++      "css": "--gui3-elevation-popover",
++      "group": "layer",
++      "type": "shadow",
++      "description": "Overlay shadow uses the host widget shadow color. Draw an explicit border in high contrast.",
++      "fallback": "0px 2px 8px 0px var(--gui3-shadow-color)",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "error-fg",
++      "css": "--gui3-error-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Error fg.",
++      "fallback": "#cf222e",
++      "host": [
++        "--vscode-errorForeground"
++      ],
++      "modes": {
++        "dark": "#f48771",
++        "hcDark": "#ff9d9d",
++        "hcLight": "#8b0000"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "focus-ring",
++      "css": "--gui3-focus-ring",
++      "group": "palette",
++      "type": "color",
++      "description": "Focus ring.",
++      "fallback": "#0969da",
++      "host": [
++        "--vscode-focusBorder"
++      ],
++      "modes": {
++        "dark": "#61afef",
++        "hcDark": "#fce100",
++        "hcLight": "#0000aa"
++      },
++      "forcedColor": "Highlight"
++    },
++    {
++      "name": "focus-width",
++      "css": "--gui3-focus-width",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Width of a visible keyboard-focus outline.",
++      "fallback": "2px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "font-icon",
++      "css": "--gui3-font-icon",
++      "group": "type",
++      "type": "fontFamily",
++      "description": "N02 icon face for a font-backed glyph specimen or workbench command. Load the approved local icon font before painting the glyph.",
++      "fallback": "AtlasCustomIcons, codicon",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "font-mono",
++      "css": "--gui3-font-mono",
++      "group": "type",
++      "type": "fontFamily",
++      "description": "Monospace stack for identifiers, register values and numeric comparison.",
++      "fallback": "SFMono-Regular, Consolas, \"Liberation Mono\", monospace",
++      "host": [
++        "--vscode-editor-font-family"
++      ],
++      "modes": {}
++    },
++    {
++      "name": "font-size",
++      "css": "--gui3-font-size",
++      "group": "type",
++      "type": "dimension",
++      "description": "Workbench UI text.",
++      "fallback": "13px",
++      "host": [
++        "--vscode-font-size"
++      ],
++      "modes": {}
++    },
++    {
++      "name": "font-size-small",
++      "css": "--gui3-font-size-small",
++      "group": "type",
++      "type": "dimension",
++      "description": "Supporting information such as units.",
++      "fallback": "12px",
++      "host": [
++        "--vscode-fontSize-label1"
++      ],
++      "modes": {}
++    },
++    {
++      "name": "font-size-status",
++      "css": "--gui3-font-size-status",
++      "group": "type",
++      "type": "dimension",
++      "description": "Status bar text.",
++      "fallback": "12px",
++      "host": [
++        "--vscode-fontSize-label1"
++      ],
++      "modes": {}
++    },
++    {
++      "name": "font-ui",
++      "css": "--gui3-font-ui",
++      "group": "type",
++      "type": "fontFamily",
++      "description": "Host UI typeface with the atlas offline system stack.",
++      "fallback": "Inter, \"Segoe UI\", Arial, sans-serif",
++      "host": [
++        "--vscode-font-family"
++      ],
++      "modes": {}
++    },
++    {
++      "name": "hover-bg",
++      "css": "--gui3-hover-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Hover bg.",
++      "fallback": "#f4f6f8",
++      "host": [
++        "--vscode-list-hoverBackground"
++      ],
++      "modes": {
++        "dark": "#2c313a",
++        "hcDark": "#171717",
++        "hcLight": "#eeeeee"
++      },
++      "forcedColor": "Canvas"
++    },
++    {
++      "name": "hover-fg",
++      "css": "--gui3-hover-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Hover fg.",
++      "fallback": "#1f2328",
++      "host": [
++        "--vscode-list-hoverForeground",
++        "--vscode-foreground"
++      ],
++      "modes": {
++        "dark": "#abb2bf",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "icon-compact-size",
++      "css": "--gui3-icon-compact-size",
++      "group": "icon",
++      "type": "dimension",
++      "description": "Compact adornment or secondary marker.",
++      "fallback": "12px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "icon-size",
++      "css": "--gui3-icon-size",
++      "group": "icon",
++      "type": "dimension",
++      "description": "Canonical inline/action glyph.",
++      "fallback": "16px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "icon-status-size",
++      "css": "--gui3-icon-status-size",
++      "group": "icon",
++      "type": "dimension",
++      "description": "Glyph in a status item.",
++      "fallback": "14px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "indent-size",
++      "css": "--gui3-indent-size",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Horizontal increment for each nested tree level.",
++      "fallback": "8px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "info-fg",
++      "css": "--gui3-info-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Info fg.",
++      "fallback": "#0969da",
++      "host": [
++        "--vscode-notificationsInfoIcon-foreground"
++      ],
++      "modes": {
++        "dark": "#61afef",
++        "hcDark": "#6fcfff",
++        "hcLight": "#002080"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "input-bg",
++      "css": "--gui3-input-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Input bg.",
++      "fallback": "#ffffff",
++      "host": [
++        "--vscode-input-background"
++      ],
++      "modes": {
++        "dark": "#1d1f23",
++        "hcDark": "#000000",
++        "hcLight": "#ffffff"
++      },
++      "forcedColor": "Field"
++    },
++    {
++      "name": "input-border",
++      "css": "--gui3-input-border",
++      "group": "palette",
++      "type": "color",
++      "description": "Input border.",
++      "fallback": "#8b9095",
++      "host": [
++        "--vscode-contrastBorder",
++        "--vscode-input-border"
++      ],
++      "modes": {
++        "dark": "#737578",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "ButtonBorder"
++    },
++    {
++      "name": "input-fg",
++      "css": "--gui3-input-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Input fg.",
++      "fallback": "#1f2328",
++      "host": [
++        "--vscode-input-foreground"
++      ],
++      "modes": {
++        "dark": "#abb2bf",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "FieldText"
++    },
++    {
++      "name": "inspector-width",
++      "css": "--gui3-inspector-width",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Initial auxiliary pane width when shown.",
++      "fallback": "280px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "line-height",
++      "css": "--gui3-line-height",
++      "group": "type",
++      "type": "dimension",
++      "description": "Default line box for compact content.",
++      "fallback": "18px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "link-fg",
++      "css": "--gui3-link-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Link fg.",
++      "fallback": "#0969da",
++      "host": [
++        "--vscode-textLink-foreground"
++      ],
++      "modes": {
++        "dark": "#61afef",
++        "hcDark": "#6fcfff",
++        "hcLight": "#0000aa"
++      },
++      "forcedColor": "LinkText"
++    },
++    {
++      "name": "motion-enter",
++      "css": "--gui3-motion-enter",
++      "group": "motion",
++      "type": "duration",
++      "description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
++      "fallback": "120ms",
++      "host": [],
++      "modes": {
++        "reducedMotion": "0ms"
++      }
++    },
++    {
++      "name": "motion-exit",
++      "css": "--gui3-motion-exit",
++      "group": "motion",
++      "type": "duration",
++      "description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
++      "fallback": "80ms",
++      "host": [],
++      "modes": {
++        "reducedMotion": "0ms"
++      }
++    },
++    {
++      "name": "motion-fast",
++      "css": "--gui3-motion-fast",
++      "group": "motion",
++      "type": "duration",
++      "description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
++      "fallback": "80ms",
++      "host": [],
++      "modes": {
++        "reducedMotion": "0ms"
++      }
++    },
++    {
++      "name": "muted-fg",
++      "css": "--gui3-muted-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Muted fg.",
++      "fallback": "#656d76",
++      "host": [
++        "--vscode-descriptionForeground"
++      ],
++      "modes": {
++        "dark": "#abb2bf",
++        "hcDark": "#e0e0e0",
++        "hcLight": "#333333"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "pane-header-height",
++      "css": "--gui3-pane-header-height",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Header of a collapsible pane.",
++      "fallback": "22px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "popover-header-shift",
++      "css": "--gui3-popover-header-shift",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Amount the toolbar may grow when its popover opens.",
++      "fallback": "0px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "radius-control",
++      "css": "--gui3-radius-control",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Corner radius for a field or toolbar button.",
++      "fallback": "3px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "radius-widget",
++      "css": "--gui3-radius-widget",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Corner radius for an overlay surface.",
++      "fallback": "5px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "row-height",
++      "css": "--gui3-row-height",
++      "group": "density",
++      "type": "dimension",
++      "description": "Custom tree item. Native Explorer rows remain host-managed.",
++      "fallback": "22px",
++      "host": [],
++      "modes": {
++        "comfortable": "32px",
++        "touch": "44px"
++      }
++    },
++    {
++      "name": "selection-bg",
++      "css": "--gui3-selection-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Selection bg.",
++      "fallback": "#eff1f3",
++      "host": [
++        "--vscode-list-activeSelectionBackground"
++      ],
++      "modes": {
++        "dark": "#2c313a",
++        "hcDark": "#ffffff",
++        "hcLight": "#102d7b"
++      },
++      "forcedColor": "Highlight"
++    },
++    {
++      "name": "selection-fg",
++      "css": "--gui3-selection-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Selection fg.",
++      "fallback": "#1f2328",
++      "host": [
++        "--vscode-list-activeSelectionForeground"
++      ],
++      "modes": {
++        "dark": "#d7dae0",
++        "hcDark": "#000000",
++        "hcLight": "#ffffff"
++      },
++      "forcedColor": "HighlightText"
++    },
++    {
++      "name": "selection-inactive-bg",
++      "css": "--gui3-selection-inactive-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Selection inactive bg.",
++      "fallback": "#eff1f3",
++      "host": [
++        "--vscode-list-inactiveSelectionBackground"
++      ],
++      "modes": {
++        "dark": "#323842",
++        "hcDark": "#262626",
++        "hcLight": "#dddddd"
++      },
++      "forcedColor": "Canvas"
++    },
++    {
++      "name": "selection-inactive-fg",
++      "css": "--gui3-selection-inactive-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Selection inactive fg.",
++      "fallback": "#1f2328",
++      "host": [
++        "--vscode-list-inactiveSelectionForeground",
++        "--vscode-foreground"
++      ],
++      "modes": {
++        "dark": "#d7dae0",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "shadow-color",
++      "css": "--gui3-shadow-color",
++      "group": "palette",
++      "type": "color",
++      "description": "Shadow color.",
++      "fallback": "#00000029",
++      "host": [
++        "--vscode-widget-shadow"
++      ],
++      "modes": {
++        "dark": "#0000005c",
++        "hcDark": "#00000000",
++        "hcLight": "#00000000"
++      },
++      "forcedColor": "Canvas"
++    },
++    {
++      "name": "sidebar-bg",
++      "css": "--gui3-sidebar-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Sidebar bg.",
++      "fallback": "#f6f8fa",
++      "host": [
++        "--vscode-sideBar-background"
++      ],
++      "modes": {
++        "dark": "#21252b",
++        "hcDark": "#000000",
++        "hcLight": "#ffffff"
++      },
++      "forcedColor": "Canvas"
++    },
++    {
++      "name": "sidebar-fg",
++      "css": "--gui3-sidebar-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Sidebar fg.",
++      "fallback": "#1f2328",
++      "host": [
++        "--vscode-sideBar-foreground",
++        "--vscode-foreground"
++      ],
++      "modes": {
++        "dark": "#abb2bf",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "sidebar-min-width",
++      "css": "--gui3-sidebar-min-width",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Native minimum inline size when visible. A narrow feature may require a larger content area.",
++      "fallback": "170px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "sidebar-width",
++      "css": "--gui3-sidebar-width",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Initial width for a standalone workbench. Preserve the user resize.",
++      "fallback": "320px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "space-1",
++      "css": "--gui3-space-1",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Spacing step for padding and gaps.",
++      "fallback": "2px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "space-2",
++      "css": "--gui3-space-2",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Spacing step for padding and gaps.",
++      "fallback": "4px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "space-3",
++      "css": "--gui3-space-3",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Spacing step for padding and gaps.",
++      "fallback": "6px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "space-4",
++      "css": "--gui3-space-4",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Spacing step for padding and gaps.",
++      "fallback": "8px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "space-5",
++      "css": "--gui3-space-5",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Spacing step for padding and gaps.",
++      "fallback": "12px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "space-6",
++      "css": "--gui3-space-6",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Spacing step for padding and gaps.",
++      "fallback": "16px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "space-8",
++      "css": "--gui3-space-8",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Spacing step for padding and gaps.",
++      "fallback": "24px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "splitter-hit-size",
++      "css": "--gui3-splitter-hit-size",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Hit strip surrounding a visible one-pixel divider.",
++      "fallback": "6px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "status-bar-height",
++      "css": "--gui3-status-bar-height",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Height of the native status bar.",
++      "fallback": "22px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "status-bg",
++      "css": "--gui3-status-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Status bg.",
++      "fallback": "#ffffff",
++      "host": [
++        "--vscode-statusBar-background"
++      ],
++      "modes": {
++        "dark": "#21252b",
++        "hcDark": "#000000",
++        "hcLight": "#ffffff"
++      },
++      "forcedColor": "Canvas"
++    },
++    {
++      "name": "status-fg",
++      "css": "--gui3-status-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Status fg.",
++      "fallback": "#656d76",
++      "host": [
++        "--vscode-statusBar-foreground"
++      ],
++      "modes": {
++        "dark": "#9da5b4",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "status-focus-ring",
++      "css": "--gui3-status-focus-ring",
++      "group": "palette",
++      "type": "color",
++      "description": "Status focus ring.",
++      "fallback": "#0969da",
++      "host": [
++        "--vscode-statusBar-focusBorder",
++        "--vscode-focusBorder"
++      ],
++      "modes": {
++        "dark": "#9da5b4",
++        "hcDark": "#fce100",
++        "hcLight": "#0000aa"
++      },
++      "forcedColor": "Highlight"
++    },
++    {
++      "name": "success-fg",
++      "css": "--gui3-success-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Passing executable check, paired with a checkmark and a status label.",
++      "fallback": "#1a7f37",
++      "host": [
++        "--vscode-testing-iconPassed",
++        "--vscode-gitDecoration-addedResourceForeground"
++      ],
++      "modes": {
++        "dark": "#8cc265",
++        "hcDark": "#82f79d",
++        "hcLight": "#075700"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "syntax-comment-fg",
++      "css": "--gui3-syntax-comment-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "A comment in the token inspector’s code sample.",
++      "fallback": "#6e7781",
++      "host": [
++        "--vscode-descriptionForeground",
++        "--vscode-editor-foreground"
++      ],
++      "modes": {
++        "dark": "#8f939c",
++        "hcDark": "#c2c2c2",
++        "hcLight": "#535353"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "syntax-keyword-fg",
++      "css": "--gui3-syntax-keyword-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "A keyword in the token inspector’s code sample.",
++      "fallback": "#cf222e",
++      "host": [
++        "--vscode-symbolIcon-keywordForeground",
++        "--vscode-editor-foreground"
++      ],
++      "modes": {
++        "dark": "#c678dd",
++        "hcDark": "#d8adff",
++        "hcLight": "#5f157f"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "syntax-string-fg",
++      "css": "--gui3-syntax-string-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "A string in the token inspector’s code sample.",
++      "fallback": "#0a3069",
++      "host": [
++        "--vscode-symbolIcon-stringForeground",
++        "--vscode-editor-foreground"
++      ],
++      "modes": {
++        "dark": "#98c379",
++        "hcDark": "#9cf0b4",
++        "hcLight": "#145c21"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "tab-active-bg",
++      "css": "--gui3-tab-active-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Tab active bg.",
++      "fallback": "#ffffff",
++      "host": [
++        "--vscode-tab-activeBackground"
++      ],
++      "modes": {
++        "dark": "#282c34",
++        "hcDark": "#000000",
++        "hcLight": "#ffffff"
++      },
++      "forcedColor": "Canvas"
++    },
++    {
++      "name": "tab-active-fg",
++      "css": "--gui3-tab-active-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Tab active fg.",
++      "fallback": "#1f2328",
++      "host": [
++        "--vscode-tab-activeForeground"
++      ],
++      "modes": {
++        "dark": "#dcdcdc",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "tab-height",
++      "css": "--gui3-tab-height",
++      "group": "shell",
++      "type": "dimension",
++      "description": "Editor tab-strip height, controlled by the independent compact-tabs setting.",
++      "fallback": "35px",
++      "host": [],
++      "modes": {
++        "tabsCompact": "22px"
++      }
++    },
++    {
++      "name": "tab-inactive-bg",
++      "css": "--gui3-tab-inactive-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Tab inactive bg.",
++      "fallback": "#f6f8fa",
++      "host": [
++        "--vscode-tab-inactiveBackground"
++      ],
++      "modes": {
++        "dark": "#21252b",
++        "hcDark": "#000000",
++        "hcLight": "#ffffff"
++      },
++      "forcedColor": "Canvas"
++    },
++    {
++      "name": "tab-inactive-fg",
++      "css": "--gui3-tab-inactive-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Tab inactive fg.",
++      "fallback": "#656d76",
++      "host": [
++        "--vscode-tab-inactiveForeground"
++      ],
++      "modes": {
++        "dark": "#898b8e",
++        "hcDark": "#e0e0e0",
++        "hcLight": "#333333"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "table-header-height",
++      "css": "--gui3-table-header-height",
++      "group": "density",
++      "type": "dimension",
++      "description": "Column-header band. Taller content can grow.",
++      "fallback": "28px",
++      "host": [],
++      "modes": {
++        "comfortable": "36px",
++        "touch": "44px"
++      }
++    },
++    {
++      "name": "table-row-height",
++      "css": "--gui3-table-row-height",
++      "group": "density",
++      "type": "dimension",
++      "description": "Minimum single-line body row in an interactive data table.",
++      "fallback": "32px",
++      "host": [],
++      "modes": {
++        "comfortable": "36px",
++        "touch": "44px"
++      }
++    },
++    {
++      "name": "title-bar-height",
++      "css": "--gui3-title-bar-height",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Custom title bar with the Command Center. Other platforms and configurations may use different heights.",
++      "fallback": "35px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "title-bg",
++      "css": "--gui3-title-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Title bg.",
++      "fallback": "#ffffff",
++      "host": [
++        "--vscode-titleBar-activeBackground"
++      ],
++      "modes": {
++        "dark": "#282c34",
++        "hcDark": "#000000",
++        "hcLight": "#ffffff"
++      },
++      "forcedColor": "Canvas"
++    },
++    {
++      "name": "title-fg",
++      "css": "--gui3-title-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Title fg.",
++      "fallback": "#656d76",
++      "host": [
++        "--vscode-titleBar-activeForeground"
++      ],
++      "modes": {
++        "dark": "#9da5b4",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "toolbar-height",
++      "css": "--gui3-toolbar-height",
++      "group": "density",
++      "type": "dimension",
++      "description": "Minimum feature toolbar height when closed or showing a popover.",
++      "fallback": "40px",
++      "host": [],
++      "modes": {
++        "comfortable": "44px",
++        "touch": "52px"
++      }
++    },
++    {
++      "name": "view-title-height",
++      "css": "--gui3-view-title-height",
++      "group": "layout",
++      "type": "dimension",
++      "description": "Title of a view container in the sidebar.",
++      "fallback": "35px",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "warning-fg",
++      "css": "--gui3-warning-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Warning fg.",
++      "fallback": "#966400",
++      "host": [
++        "--vscode-list-warningForeground"
++      ],
++      "modes": {
++        "dark": "#d19a66",
++        "hcDark": "#ffe15e",
++        "hcLight": "#584100"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "widget-bg",
++      "css": "--gui3-widget-bg",
++      "group": "palette",
++      "type": "color",
++      "description": "Widget bg.",
++      "fallback": "#ffffff",
++      "host": [
++        "--vscode-editorWidget-background"
++      ],
++      "modes": {
++        "dark": "#21252b",
++        "hcDark": "#000000",
++        "hcLight": "#ffffff"
++      },
++      "forcedColor": "Canvas"
++    },
++    {
++      "name": "widget-border",
++      "css": "--gui3-widget-border",
++      "group": "palette",
++      "type": "color",
++      "description": "Widget border.",
++      "fallback": "#d0d7de",
++      "host": [
++        "--vscode-contrastBorder",
++        "--vscode-widget-border"
++      ],
++      "modes": {
++        "dark": "#181a1f",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "widget-fg",
++      "css": "--gui3-widget-fg",
++      "group": "palette",
++      "type": "color",
++      "description": "Widget fg.",
++      "fallback": "#1f2328",
++      "host": [
++        "--vscode-editorWidget-foreground",
++        "--vscode-foreground"
++      ],
++      "modes": {
++        "dark": "#cccccc",
++        "hcDark": "#ffffff",
++        "hcLight": "#000000"
++      },
++      "forcedColor": "CanvasText"
++    },
++    {
++      "name": "z-content",
++      "css": "--gui3-z-content",
++      "group": "layer",
++      "type": "number",
++      "description": "Relative stack index inside one GUI3 stacking context.",
++      "fallback": "0",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "z-dialog",
++      "css": "--gui3-z-dialog",
++      "group": "layer",
++      "type": "number",
++      "description": "Relative stack index inside one GUI3 stacking context.",
++      "fallback": "20",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "z-popover",
++      "css": "--gui3-z-popover",
++      "group": "layer",
++      "type": "number",
++      "description": "Relative stack index inside one GUI3 stacking context.",
++      "fallback": "10",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "z-sticky",
++      "css": "--gui3-z-sticky",
++      "group": "layer",
++      "type": "number",
++      "description": "Relative stack index inside one GUI3 stacking context.",
++      "fallback": "1",
++      "host": [],
++      "modes": {}
++    },
++    {
++      "name": "z-tooltip",
++      "css": "--gui3-z-tooltip",
++      "group": "layer",
++      "type": "number",
++      "description": "Relative stack index inside one GUI3 stacking context.",
++      "fallback": "30",
++      "host": [],
++      "modes": {}
++    }
++  ]
++}
+diff --git a/.agent/roles/builder.md b/.agent/roles/builder.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..20b345894a1de718e4d339b5299431546724436c
+--- /dev/null
++++ b/.agent/roles/builder.md
+@@ -0,0 +1,7 @@
++# Builder
++
++Implement the assigned change in its owning source and identify the consumer that exercises it. Before adding an API, open the route in the [index](../INDEX.md). Carry checked source and registry changes through the same review.
++
++Keep the work inside the assignment's writable paths. When policy or an executable gate requires a repair outside those paths, record the conflicting IDs, owner and reproduction using the [constitution](../CONSTITUTION.md). An integrator may reconcile accepted changes in the owning checkout when the assignment grants that authority.
++
++Hand the reviewer the tested revision, input hashes or fixture IDs and the [OUT-02] report. Distinguish the author of a change from the person or process that exercised it.
+diff --git a/.agent/roles/reviewer.md b/.agent/roles/reviewer.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..266ae5a3ccceae3fe7a2fe5fbc09cc526ae619ab
+--- /dev/null
++++ b/.agent/roles/reviewer.md
+@@ -0,0 +1,7 @@
++# Reviewer
++
++Review the submitted revision read-only. Reproduce the claimed checks against its exact source or artifacts. Store findings, logs and the verdict in the assigned evidence destination. Implementation changes belong in a builder handoff.
++
++For each discrepancy, name its authority layer, Rule ID when applicable, expected and observed behavior, smallest reproduction and repair owner. Treat an unavailable runner or missing fixture as an open check and identify the exact retest. Use [OUT-02] in the [output playbook](../rules/OUTPUT.md).
++
++The independent decision covers the recorded input and surface. Preserve the distinction between browser, native host, manual review and another runner's results.
+diff --git a/.agent/rules/ARCHITECTURE.md b/.agent/rules/ARCHITECTURE.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..3b03a21a51ce6c8abeff9c8b8624692de8287a4c
+--- /dev/null
++++ b/.agent/rules/ARCHITECTURE.md
+@@ -0,0 +1,9 @@
++# Architecture and imports
++
++Apply these rules to new modules, new dependency edges and changes to public package boundaries.
++
++- [ARCH-01] Direct new dependency edges from application host to features to shared UI to core mechanisms to tokens. Sibling features exchange data through public contracts coordinated by the host. A feature must not import a sibling feature's implementation. Confirm the actual allowed edge in its owning node graph and package manifest.
++- [ARCH-02] Cross a module boundary through its public entry point. Use the package export map, including a declared public subpath when appropriate. Do not deep-import another module's private source, build output or vendor internals.
++- [ARCH-03] Edit the owning implementation under [packages](../../packages/). Keep historical consumers, compatibility snapshots, design references and release fixtures at their original versions unless they are explicitly in scope. Preserve fixture digests and license notices. Keep dependency caches and generated distribution output out of source changes.
++
++The [package boundary check](../../tools/consistency/check-boundaries.mjs) reads the [layer assignments](../../tools/consistency/package-layers.json) and checks dependency direction and cycles in the selected package manifests. Reviewers inspect source imports and undeclared coupling in the affected code. Resolve compatible peers from the [package catalog](../../config/package-catalog.json), node graph and package manifests. Two consuming features that need an interaction together supply a host fixture. For a changed public component, also follow [COMP-03].
+diff --git a/.agent/rules/COMPONENTS.md b/.agent/rules/COMPONENTS.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..094ff4c315f42762158301d7b48b0b1f3b671e61
+--- /dev/null
++++ b/.agent/rules/COMPONENTS.md
+@@ -0,0 +1,9 @@
++# Components, slots and lifecycle
++
++Apply these rules to reusable controls and their consumers, including interactive workbench recipes.
++
++- [COMP-01] Resolve each interactive control through the [component registry](../generated/component-registry.json) and public package exports. Consumer features compose existing GUI3 controls. Native buttons, inputs, selects, dialogs and anchors belong at the owning implementation or native host contribution. When a consumer needs a missing control, use the gap protocol before introducing raw markup.
++- [COMP-02] Exclude deprecated components from new or modified usage. Look for the declared replacement in the owning API or registry. Report a gap when the owner supplies none.
++- [COMP-03] Give the parent ownership of slot allocation, collapse and overflow. A child owns its rendering and local interaction. For a public behavior change, exercise the component through its real parent, narrow allocation and keyboard entry and exit.
++
++Check existing native ownership in the [primitives package](../../packages/gui3-primitives/), the [headless interaction package](../../packages/gui3-ux-core/) and the [dialog and layout package](../../packages/gui3-containers/). Package exports and the existing lint rule define which button implementations the checker accepts. Legacy consumers outside those checks need an explicit review when changed.
+diff --git a/.agent/rules/MECHANISMS.md b/.agent/rules/MECHANISMS.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..67be496d78c0ae5287375d41d091978fb5e41b9f
+--- /dev/null
++++ b/.agent/rules/MECHANISMS.md
+@@ -0,0 +1,9 @@
++# State, commands and host integration
++
++Apply these rules to feature data views, event ownership and application commands.
++
++- [MECH-01] Model and exercise loading, empty, recoverable error, stale and populated outcomes in every new or changed asynchronous data view. Preserve the last usable data during revalidation and provide a retry or recovery action after failure. Treat outcomes as distinct UI states even if several share a render function.
++- [MECH-02] Route queries, shared state, shortcut dispatch and modal coordination through the owning public mechanism. Feature code must not introduce raw fetches, ad hoc global stores or global window listeners for shortcuts and modals. Use the host adapter or typed callbacks for the specific surface. Report a gap when the required adapter is absent.
++- [MECH-03] Keep command targets stable across selection changes and preserve a valid numeric entity ID of zero. Derive focus, keyboard listeners and portal ownership from the invoking control's document. Verify activation, dismissal and focus return in that same document.
++
++Consult the [command registry](../generated/command-registry.json) for its supported command sources and coverage. The [UX Core API](../../packages/gui3-ux-core/src/index.d.ts) and the [desktop interaction contract](../../packages/gui3-standards/contracts/pro-desktop-checklist.json) identify existing mechanisms. Application command registration remains with its host. A successful browser fixture covers only its recorded host and operations.
+diff --git a/.agent/rules/OUTPUT.md b/.agent/rules/OUTPUT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d6a7c3ba2b5cf65da0485e2391d73cb67692340
+--- /dev/null
++++ b/.agent/rules/OUTPUT.md
+@@ -0,0 +1,18 @@
++# Wire contracts, rule authorship and handoff
++
++Apply these rules to external boundaries, guideline maintenance and delivery evidence.
++
++- [OUT-01] Validate every new or changed external or IPC payload and error against an adopted shared Zod schema at its trust boundary. Use the canonical error fields `{ code, message, details, retryable }`. The r5 source supplies package-specific contracts but no repository-wide Zod wire schema. Report the missing schema and owner before adding a boundary that depends on it. Changes to an existing wire format require its contract owner's compatible migration.
++- [OUT-02] Report the exact handoff fields below. Associate a pass with the command, input revision and environment actually exercised. Preserve the owner and precise retest for each open check.
++- [OUT-03] Assign each authored rule one permanent domain-prefixed ID and one defining file. Cite the ID from every other location. Place a new rule beside related rules in its domain file. Once an executable gate owns a detail, keep only the intent, the Rule ID and a link to the gate in prose. Package playbooks can add scoped requirements by reference and must preserve their parent invariants.
++- [OUT-04] Generate component, token and command catalogs from their declared owners. Commit deterministic regenerated output alongside the owning change. A stale catalog or broken path blocks the repository gate. Keep inventories out of prose.
++- [OUT-05] Use [the contribution workflow](../../CONTRIBUTING.md) for source, packaging and releases. Relate each reported finding to its rule, owning package, conflicting evidence and next action. A review of existing evidence must identify the runner that produced it.
++
++Use these field names in the final report. Write `None` for an empty set.
++
++| Field | What to record |
++|---|---|
++| Layers Touched | Architectural layers, owning package or host and changed paths |
++| Registry Items Reused / Added | Source-owned entries or IDs, or a recorded registry gap |
++| Verification Proof | Exact commands and exit codes, runtime and tested revision or artifact digest |
++| Overrides / Gaps / Follow-ups | Tracked IDs and reasons, remaining scope, next owner and retest |
+diff --git a/.agent/rules/UI_TOKENS.md b/.agent/rules/UI_TOKENS.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b1d97523c7824a98c65d409fd8d17824d616829
+--- /dev/null
++++ b/.agent/rules/UI_TOKENS.md
+@@ -0,0 +1,8 @@
++# UI tokens and themes
++
++Apply these rules to feature presentation and its owning design-system sources.
++
++- [UI-01] Use semantic tokens from the [token manifest](../generated/token-manifest.json) for feature colors, spacing, radii, shadows and stacking order. Trace host theme overrides through the token owner. Author a literal only at the owning token or geometry definition, where the source measurement and affected profile can be reviewed.
++- [UI-02] Mount feature styling under its GUI3 root. Exercise a changed visual state at the narrow supported layout and across the affected standalone and host theme profiles. Keep the fixture, allocated width, profile and observed accessibility result with the change.
++
++For checked CSS and icon syntax, follow the [published lint rules](../../packages/gui3-lint/README.md) and the [theme and geometry inputs](../../packages/gui3-tokens/tokens/). The [workbench contract](../../packages/gui3-standards/contracts/workbench.json) owns host measurements. Use [OUT-03] when adding enforcement.
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index 05ce535f9abfadb4ffb9b3cb5042acfc42838c65..f41a7f474cc840b30b3791ff25708f0e284b78a4 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -18,9 +18,25 @@ jobs:
+         os: [ubuntu-latest, windows-latest]
+     steps:
+       - uses: actions/checkout@v4
++        with:
++          fetch-depth: 0
+       - uses: actions/setup-node@v4
+         with:
+           node-version: '22'
+-      - run: npm run check
+-      - run: npm test
++      - name: Verify the repository and packages affected by this change
++        shell: bash
++        env:
++          REVIEW_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
++          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
++        run: |
++          if [[ -z "$REVIEW_BASE" || "$REVIEW_BASE" =~ ^0+$ ]]; then
++            if [[ "$GITHUB_REF" != "refs/heads/$DEFAULT_BRANCH" ]] && git show-ref --verify --quiet "refs/remotes/origin/$DEFAULT_BRANCH"; then
++              REVIEW_BASE=$(git merge-base HEAD "refs/remotes/origin/$DEFAULT_BRANCH")
++            elif [[ "$GITHUB_EVENT_NAME" == 'workflow_dispatch' ]] && git rev-parse --verify HEAD^ >/dev/null 2>&1; then
++              REVIEW_BASE=$(git rev-parse HEAD^)
++            else
++              REVIEW_BASE=$(git hash-object -w -t tree --stdin </dev/null)
++            fi
++          fi
++          npm run verify:all -- --base "$REVIEW_BASE"
+       - run: git diff --exit-code
+diff --git a/AGENTS.md b/AGENTS.md
+index cb5a544ca02751cc1ce1a6860e6e4ed0566148b6..9bbcb5d8c9300d68ad2cce63986441f618a1b7da 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,8 +1,3 @@
+-# Working on GUI3
++# GUI3 repository instructions
+ 
+-Read the package’s own AGENTS.md when present. Use the root README and config/package-catalog.json to locate the selected package, its exact version and its compatibility copies. Read its node plan in plans-specs before changing public behavior.
+-
+-1. Edit the owning implementation under packages/. Keep an example or historical consumer scoped to its own directory. Change shared package code only when the intended change applies to those consumers.
+-2. Preserve exported subpaths, keyboard and focus behavior, theme tokens, and package-specific release decisions. For a visual change, exercise the affected state and its narrow layout. Use the package’s existing tests and fixtures.
+-3. Run the root checks and the relevant package build or test. Name the command, release input and environment when reporting a result. Keep documented upstream limitations visible.
+-4. Keep dependency caches and generated distributions out of source changes. Preserve the input hashes and license notices for fixtures that require a released binary. Check CONTRIBUTING.md for the repository release and review workflow.
++Read [.agent/CONSTITUTION.md](.agent/CONSTITUTION.md) first. Use its router to open the playbook for the files you will change.
+diff --git a/CLAUDE.md b/CLAUDE.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..43c994c2d3617f947bcb5adf1933e21dabe46bb5
+--- /dev/null
++++ b/CLAUDE.md
+@@ -0,0 +1 @@
++@AGENTS.md
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index bf6fbe5f7e363e4c932f0347696fed39c5bc36a1..787bc5e096a8447c600196f3868d10a4645e403d 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -8,6 +8,8 @@ Keep changes to the relevant source, its test and its demo. For UI work, exercis
+ 
+ ## Verify a change
+ 
++Start with the [engineering constitution](.agent/CONSTITUTION.md) and follow the [routing index](.agent/INDEX.md) for the affected paths. In a development checkout, run `npm run verify:all`. To include a committed change in the package checks, pass a comparison point with `npm run verify:all -- --base <base-commit>`. An extracted source archive has no Git comparison point; give the actual changed paths with `npm run verify:all -- --files <changed-path> ...`. With pnpm already installed, `pnpm verify:all` runs the same aggregate. Regenerate source-owned catalogs with `npm run consistency:generate` after an owner changes, then rerun the aggregate.
++
+ Run `npm run check` and `npm test` from the root for the offline repository checks. Use the [package development guide](docs/package-development.md) for a real package build and consumer replay. An r3 package can require its own dependency kit or the compatibility build of Containers. Keep its lockfile and local dependency paths intact.
+ 
+ Run `git status --short` to review what the change produced. Check in code, manifests, fixtures, tests and build instructions together. Restore derived release files only when you need them for a comparison or replay. See the [release asset guide](docs/repository-layout.md).
+diff --git a/GEMINI.md b/GEMINI.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..c102f4846eaec6241770d5713670871234a040f9
+--- /dev/null
++++ b/GEMINI.md
+@@ -0,0 +1 @@
++@./.agent/CONSTITUTION.md
+diff --git a/package.json b/package.json
+index 1d8b2caaf87232f2af62920b6c5664fd71daa0d6..10791c27dad72b819f3fb14b0a7b34a16ba1ba2b 100644
+--- a/package.json
++++ b/package.json
+@@ -11,6 +11,11 @@
+     "test": "node tools/repository/package-workflow.mjs check && node --test tools/repository/package-workflow.test.mjs",
+     "verify:release": "node tools/repository/run-python.mjs tools/repository/verify-release.py",
+     "verify:release:test": "node --test tools/repository/verify-release.test.mjs",
+-    "package": "node tools/repository/package-workflow.mjs package"
++    "package": "node tools/repository/package-workflow.mjs package",
++    "consistency:check": "node tools/consistency/check-guidelines.mjs && node tools/consistency/generate-registries.mjs --check && node tools/consistency/check-boundaries.mjs",
++    "consistency:generate": "node tools/consistency/generate-registries.mjs --write",
++    "consistency:affected": "node tools/consistency/check-affected.mjs",
++    "consistency:test": "node --test tools/consistency/*.test.mjs",
++    "verify:all": "node tools/consistency/verify-all.mjs"
+   }
+ }
+diff --git a/packages/gui3-charts/AGENTS.md b/packages/gui3-charts/AGENTS.md
+index d72caad40665d46b84b86ff3e9881e24fae1ec88..807d78da9b47c9741ee64cb9abd1b2f3c288c43e 100644
+--- a/packages/gui3-charts/AGENTS.md
++++ b/packages/gui3-charts/AGENTS.md
+@@ -1,6 +1,6 @@
+ # AGENTS.md — `@gui3/charts` (`N11`)
+ 
+ - **Engine**: Wrap Apache ECharts (`echarts`) through `EChartsHost` and `echarts-options.ts`. Do not build custom chart renderers from scratch or import `@gui3/table`.
+-- **Layout & Geometry (`0.4.1`)**: Keep layout sizing in the parent container. Enforce `40/44/52px` toolbars, `28/32/44px` controls, `<=735px` shortened identity, `<=530px` glyph-only toolbar commands, and a single-row `320x40px` compact header with `0px` popover shift.
+-- **Tokens & Themes**: Read semantic `--gui3-*` custom properties (honoring Code-OSS `--vscode-*` overrides) from the mounted `.gui3-root` in `ownerDocument`, cache resolved styles by theme signature, and exercise both `canvas` and `svg` renderers across GitHub Light Default, One Dark Pro, High Contrast Light, and High Contrast Dark.
+-- **Identity & Overlays**: Preserve numeric ID `0` (`id !== null && id !== undefined`). Anchor hover/keyboard tooltips via `@gui3/ux-core` `<Portal>` in `trigger.ownerDocument.body`. Restore focus to the invoking control on `Escape`.
++- Exercise [COMP-03] against the N01 [workbench measurements](../gui3-standards/contracts/workbench.json) and [desktop checklist](../gui3-standards/contracts/pro-desktop-checklist.json). Cover density, shortened and glyph-only commands in a narrow toolbar, the compact single row and popover displacement.
++- For [UI-01] and [UI-02], resolve chart styles in the mounted root's `ownerDocument` and cache by theme signature. Exercise both `canvas` and `svg` across the four N03 theme profiles, including Code-OSS overrides.
++- Exercise [MECH-03] with a zero-valued chart ID and a keyboard-triggered tooltip. Anchor the `@gui3/ux-core` `<Portal>` in `trigger.ownerDocument.body` and verify focus after Escape.
+diff --git a/packages/gui3-containers/AGENTS.md b/packages/gui3-containers/AGENTS.md
+index e640e5169e7885a4b6acd5be1e1b5f21c3e0be00..8c3fd6a2b1a650fe032493f975c222a8dbf3408a 100644
+--- a/packages/gui3-containers/AGENTS.md
++++ b/packages/gui3-containers/AGENTS.md
+@@ -1,8 +1,8 @@
+ # Working on @gui3/containers
+ 
+-N07 owns the layout and sizing of a feature's child slots, including its sidebar, split pane and action toolbar. Keep selection, application commands and host chrome in the consuming feature.
++N07 implements [COMP-03] for the sidebar, split pane and action toolbar. Selection, application commands and host chrome stay with the consuming feature.
+ 
+ - Start with the affected component in `src/`. Keep sash geometry and gesture handling in `pane-model.ts` and `split-controller.ts`.
+-- Use N03 tokens in scoped CSS, N05 for shared interaction mechanics and N06 for buttons. The canonical graph edges are recorded in `node.graph.json`.
++- Resolve [UI-01] and [UI-02] through N03, shared interactions through N05, and buttons through N06. The canonical graph edges are recorded in `node.graph.json`.
+ - When a public export changes, update its declaration source, `registry/containers.registry.json`, the README's consumer example and the focused regression test together.
+ - Install the local GUI3 tarballs as described in the README. Run `npm run check` before packing. Browser and host evidence belong to the relevant M5 acceptance record.
+diff --git a/packages/gui3-forms/AGENTS.md b/packages/gui3-forms/AGENTS.md
+index ee9d5bd805c39a177eb883b922bd3469ba308e61..bc91ac8358c88d47a164c6863d030bd37ad9e4e5 100644
+--- a/packages/gui3-forms/AGENTS.md
++++ b/packages/gui3-forms/AGENTS.md
+@@ -2,8 +2,8 @@
+ 
+ N09 (`@gui3/forms`) supplies dense two-column property inspectors (`--gui3-inspector-width`: `280px`), draft-retaining numeric and hexadecimal register fields, `aria-live="polite"` validation summary banners with direct field focus jumps, dynamic array handlers, and progressive JSON-Schema layout rendering.
+ 
+-- Scope every CSS selector inside `.gui3-root` (`src/inspector.css`, `src/fields.css`) and regenerate `src/styles.css` via `node scripts/build-styles.mjs`. Never introduce raw `px` or `#hex` values.
+-- Use N05 (`@gui3/ux-core`) for AuxiliaryWindow-safe `ownerDocument` portals and hover-intent bridges, N06 (`@gui3/primitives`) for interactive buttons/inputs/selects/comboboxes/toggles, and N07 (`@gui3/containers`) for collapsible sections and scroll regions.
++- Apply [UI-01] and [UI-02] in `src/inspector.css` and `src/fields.css`. Regenerate `src/styles.css` with `node scripts/build-styles.mjs`.
++- Resolve [COMP-01] and [MECH-03] through N05 (`@gui3/ux-core`) for AuxiliaryWindow portals and hover-intent bridges, N06 (`@gui3/primitives`) for field controls, and N07 (`@gui3/containers`) for collapsible sections and scroll regions.
+ - Validate numeric and hexadecimal drafts at the trust boundary (`src/validation.ts`). Retain invalid user drafts without overwriting the previous committed value.
+ - Keep JSON Schema runtime scope to progressive draft primitives (`string`, `number`, `integer`, `boolean`, `enum`, `array`, `object`) per Ponytail (`FRM-REQ-004`), marking deferred schema composition features with `shortcut: <limit>, <when to upgrade>`.
+ - Run `npm run check` before `npm pack` so manifest parity, unit tests, TypeScript declarations, and `gui3-lint --max-warnings 0 src` stay green.
+diff --git a/packages/gui3-primitives/AGENTS.md b/packages/gui3-primitives/AGENTS.md
+index 22fb7e3a3426e40c08602cd67ae5bcd02ca67f01..054b02a201f39aad3ba5bfd5eb8ef50c785f3f8f 100644
+--- a/packages/gui3-primitives/AGENTS.md
++++ b/packages/gui3-primitives/AGENTS.md
+@@ -1,8 +1,8 @@
+ # N06 primitives
+ 
+-Implement atomic React controls under src/. Keep one public ESM entry per control. N05 owns press, focus, icon and overlay mechanics. N03 owns colors and geometry. Use N04 as a development check. Changes to child controls must work inside both the N06 fixture and an independently sized N07 parent.
++N06 implements the native controls used by [COMP-01]. Keep one public ESM entry per control under src/. N05 owns press, focus, icon and overlay mechanics. N03 owns colors and geometry. Use N04 as a development check. Exercise [COMP-03] inside both the N06 fixture and an independently sized N07 parent.
+ 
+-Keep command payloads typed, numeric entity IDs stable and selected state controlled by the caller. A button that only renders a glyph owns its accessible name. Include the source and attribution for each additional icon subset.
++Follow [MECH-03] in command fixtures. Keep command payloads typed and selected state controlled by the caller. A button that only renders a glyph owns its accessible name. Include the source and attribution for each additional icon subset.
+ 
+ When adding an export, update package.json, src/index.ts, registry/primitives.registry.json, the consumer type fixture and behavioral tests together. Run npm run check from the package root with the released foundation tarballs installed as described in README.md. Pack the result and exercise the imported public entry from a clean consumer.
+ 
+diff --git a/packages/gui3-qa/AGENTS.md b/packages/gui3-qa/AGENTS.md
+index cc450f81fe9e6c60413341105e5e405704c5027b..c249eaae8ff2f673c4927cd20690091fb8104b78 100644
+--- a/packages/gui3-qa/AGENTS.md
++++ b/packages/gui3-qa/AGENTS.md
+@@ -2,11 +2,11 @@
+ 
+ - **Node Identity**: `N13` (`gui3-qa` / `@gui3/qa`), Wave 2, Gate `M4`, `deliveryIndependent: true`.
+ - **Graph Links**: `runtime: ["N05", "N06"]`, `peer: []`, `dev: ["N04"]`, `registry: null`.
+-- **Ponytail Standard**: Zero speculative abstractions, zero external runtime dependencies in core Node verifiers, strict `.gui3-root` CSS scoping, zero raw hex/px literals in `src/styles.css`, and only canonical N02 icon slugs via `@gui3/ux-core` and controls via `@gui3/primitives`.
++- Core Node verifiers require no external runtime dependencies. Apply [UI-01] and [UI-02] to `src/styles.css`. Resolve N02 icon slugs through `@gui3/ux-core` and [COMP-01] through `@gui3/primitives`.
+ - **Normative Requirements**:
+-  - `QA-REQ-001`: Fail CI on any WCAG 2.2 AA violation (`>= 4.5:1` text contrast, `>= 3.0:1` non-text/focus indicator contrast, zero accessible-name or ARIA role errors). Surface N06 `PRM-REQ-004` (`disabled-fg` on `editor-bg`: `2.17:1` light / `3.35:1` dark) explicitly as an open Wave M3 policy item.
+-  - `QA-REQ-002`: Verify `0px` popover header shift (`--gui3-popover-header-shift: 0px`), `320x40px` compact single-row ribbon, `736/735px` and `531/530px` toolbar breakpoints, and host chrome invariance across density transitions.
+-  - `QA-REQ-003`: Execute deterministic Light+ and Dark+ visual regression checks with offline local N02 `.woff2` fonts (`< 0.1%` pixel area drift).
+-  - `QA-REQ-004`: Honest Scope Reporting — strictly separate standalone browser runs, secondary browser `Window` (`window.open`) document-isolation runs, and native Code-OSS Electron (`ICommandService` / `AuxiliaryWindow`) host runs.
+-  - `QA-REQ-005`: Local smoke conformance suite must complete in `< 30s` wall-clock time.
++  - For `QA-REQ-001` use the [contrast and accessibility checks](tests/qa.test.mjs). Surface the recorded N06 `PRM-REQ-004` disabled-color readings and their open Wave M3 policy decision.
++  - For `QA-REQ-002` exercise header shift, narrow toolbar breakpoints, the compact single-row ribbon and host chrome across density transitions against the [geometry verifier](src/geometry.ts).
++  - For `QA-REQ-003` retain paired light and dark screenshots with offline local N02 `.woff2` fonts. Identify Light+ and Dark+ host baselines by name and record the actual N03 profile for standalone runs. The [visual diff](src/visual.ts) owns the pixel-drift calculation.
++  - For `QA-REQ-004` apply [OUT-02] with distinct results for standalone browser, secondary browser `Window` document isolation and native Code-OSS Electron (`ICommandService` / `AuxiliaryWindow`).
++  - For `QA-REQ-005` record the smoke duration and budget from the [reporter](src/report.ts).
+ - **Distribution Notice**: `fonts/custom-icons.woff2` mirrors the full N02 6.5.0/6.5.1 atlas (1,228 commercial-OSS + 72 internal-marvell glyphs) for deterministic offline QA visual rendering; commercial redistribution must restrict to `@gui3/ux-core/icons/commercial` or commercial-tier subsets per `THIRD-PARTY-NOTICES.md`.
+diff --git a/packages/gui3-standards/AGENTS.md b/packages/gui3-standards/AGENTS.md
+index f3d7b445b7971203f944408d847873c2cf0a1b5b..7432ef92e61ed86fa47f8e1ee62f85593052a7e8 100644
+--- a/packages/gui3-standards/AGENTS.md
++++ b/packages/gui3-standards/AGENTS.md
+@@ -5,6 +5,6 @@ N01 defines GUI3 view contracts. Read `contracts/workbench.json`, the affected c
+ 1. Locate the owner. The host owns chrome, N02 owns glyphs and font binaries, N03 emits tokens, and component packages own behavior. A standard should identify an actual consumer and the behavior it must preserve.
+ 2. Follow the pinned native source for host measurements, and the project atlas and component requirements for GUI3 placements. Label any new value with its source and affected profile. Keep shell compactness, tab height and content density independently selectable.
+ 3. Prefer an existing role or host contribution. Use a native platform feature for an uncovered case before adding a wrapper or dependency. Measure the integrated result through the same entry point the downstream consumer uses. [Ponytail](https://github.com/DietrichGebert/ponytail)
+-4. For portable React, follow `docs/portable-react-props.md`. Parent layout owns allocation, collapse and overflow. Keep child internals independent. Preserve source glyph shapes, attribution, theme inheritance and keyboard access.
++4. For portable React, follow [COMP-03] and [portable prop conventions](docs/portable-react-props.md). Preserve source glyph shapes, attribution, theme inheritance and keyboard access.
+ 5. Run `npm run check`. For a changed metric, run the cross-package check in the README against the N03 sources and rebuild any affected previews. Distinguish technical verification from product approval. Keep all N01 dependency sections empty.
+ 6. Follow [conformance and change review](docs/conformance.md) for source provenance, named consumers, deprecations and the checks that remain with N04, N15 or N16. When a deliberate shortcut has a known ceiling, place `shortcut: <the limit>, <when to upgrade>` beside the implementation.
+diff --git a/packages/gui3-table/AGENTS.md b/packages/gui3-table/AGENTS.md
+index 1ac1f915424f5fd9d29372c70d754c4f3f9d7e3a..b3033a1a1898dae1c1bd6cfa9c7c60a9db313833 100644
+--- a/packages/gui3-table/AGENTS.md
++++ b/packages/gui3-table/AGENTS.md
+@@ -1,6 +1,6 @@
+ # N10 Table
+ 
+-N10 follows UI-UX-React-Convention. Its package contract is in node.graph.json. Use the exact peers in the lock and keep the table independently installable. The parent controls page geometry and supplies integration content through named slots.
++N10 follows UI-UX-React-Convention. Its package contract is in node.graph.json. Use the exact peers in the lock and keep the table independently installable. Apply [COMP-03] to the named slots for parent-supplied integration content.
+ 
+ Use the Table Atlas 2.7.3 as the interaction fixture. Keep checkbox selection anchored to the supplied stable ID, including zero. A server-wide selection includes a filter scope and exclusions. Exercise both query modes when changing query semantics.
+ 
+diff --git a/packages/gui3-tokens/AGENTS.md b/packages/gui3-tokens/AGENTS.md
+index 890cb753e323dd7a8441dc5ea393ae117fcea3e0..0794deb9a399c0dfad10fa6b9cbba16b18812f2b 100644
+--- a/packages/gui3-tokens/AGENTS.md
++++ b/packages/gui3-tokens/AGENTS.md
+@@ -2,6 +2,6 @@
+ 
+ Change semantic definitions in `tokens/*.dtcg.json`. Rebuild the package with `npm run build` and run `npm run check` before packing. The CSS, registry and TypeScript exports derive from the same inputs.
+ 
+-Trace a changed role from its source through its consumer. Prefer existing roles and host theme properties. Preserve the distinction between shell, feature density and icon artwork. Source a new fallback or geometry from the specified GUI3 atlas, Code-OSS commit or an explicit GUI3 decision. Keep output scoped to `.gui3-root`, and keep N02 artwork and font binaries under their original ownership. The CSS works without a JavaScript framework or a private registry.
++Trace [UI-01] and [UI-02] from the DTCG source through the public stylesheet and host override. Preserve the distinction between shell, feature density and icon artwork. Source a new fallback or geometry from the specified GUI3 atlas, Code-OSS commit or an explicit GUI3 decision. Keep N02 artwork and font binaries under their original ownership. The CSS works without a JavaScript framework or a private registry.
+ 
+ For a workbench geometry change, compare N03 with the sibling N01 contract as described in the standards README. Review a host override and each affected standalone profile using the normal public stylesheet import.
+diff --git a/packages/gui3-tree/AGENTS.md b/packages/gui3-tree/AGENTS.md
+index cffe6a1a5b2e5db00cab272568bdf9c1c6ddad29..36832bc2e342cbae76050fb2cdcbbf23d65c9b78 100644
+--- a/packages/gui3-tree/AGENTS.md
++++ b/packages/gui3-tree/AGENTS.md
+@@ -2,6 +2,6 @@
+ 
+ Read the N08 section of the GUI3 small-repository specification and the N01 portable prop grammar before changing the public API. The numerical identity of a domain node is independent of position or DOM lifetime.
+ 
+-Keep immutable snapshot indexing separate from rendering. The tree owns navigation, temporary focus, menu and viewport measurement. The consumer owns domain selection, expansion and commands. Layout belongs to the parent N07 surface. Theme and geometry bind to published N03 tokens. Keep action and glyph adapters compatible with the pinned foundation.
++Keep immutable snapshot indexing separate from rendering. The tree owns navigation, temporary focus, menu and viewport measurement. The consumer owns domain selection, expansion and commands. Resolve [COMP-03] through the parent N07 surface and [UI-01] through N03. Keep action and glyph adapters compatible with the pinned foundation.
+ 
+ Use the kit root lockfile to install development dependencies. Run source checks, build the npm tarball, install that artifact into the Atlas, and run packed-consumer checks before recording browser evidence. Record visual baseline provenance and the actual native host used. N09 maintains a separate package.
+diff --git a/packages/gui3-ux-core/AGENTS.md b/packages/gui3-ux-core/AGENTS.md
+index 381e6a7ce94a6aab27fd7878c40da17eea15be57..662f8cf924749df5af61caf1394a248f6b50b654 100644
+--- a/packages/gui3-ux-core/AGENTS.md
++++ b/packages/gui3-ux-core/AGENTS.md
+@@ -1,2 +1,2 @@
+ # N05 · GUI3 UX Core
+-Expose headless mechanics through the documented entry points. Keep document ownership on the trigger and render domain state in the consumer. Prefer the native button and modal dialog. Never add pointer-move layout reads. Keep N02 glyph IDs stable and use N03 context on every portal. Match the registry when public exports change. Run npm ci, npm run check and npm run test:browser. Use a registry or sibling checkout of N04 for the cross-package lint gate.
++Expose headless mechanics through the documented entry points. Exercise [MECH-03] through the trigger document and render domain state in the consumer. Prefer the native button and modal dialog at this package's implementation boundary. Never add pointer-move layout reads. Keep N02 glyph IDs stable and use N03 context on every portal. Match the registry when public exports change. Run npm ci, npm run check and npm run test:browser. Use a registry or sibling checkout of N04 for the cross-package lint gate.
+diff --git a/tools/consistency/check-affected.mjs b/tools/consistency/check-affected.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..943982c9bc571aee5fc47c6c835bbe7cbc133737
+--- /dev/null
++++ b/tools/consistency/check-affected.mjs
+@@ -0,0 +1,268 @@
++import { spawnSync } from 'node:child_process';
++import { cpSync, existsSync, lstatSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync } from 'node:fs';
++import { createRequire } from 'node:module';
++import { tmpdir } from 'node:os';
++import { dirname, isAbsolute, join, posix, relative, resolve, sep, win32 } from 'node:path';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++import { inspectPackage, readCatalog } from '../repository/package-workflow.mjs';
++import { readRuleIds } from './check-guidelines.mjs';
++import { changedLines, suppressionIssues } from './source-suppressions.mjs';
++
++const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
++const sourceFile = /\.(?:[cm]?[jt]sx?|css)$/i;
++const ignoredSegments = /(?:^|\/)(?:node_modules|dist|coverage|\.git)(?:\/|$)/;
++const documentation = /\.(?:md|mdx|rst|txt)$/i;
++
++function git(root, args, allowFailure = false) {
++  const child = spawnSync('git', ['--literal-pathspecs', '-C', root, ...args], {
++    encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, windowsHide: true,
++  });
++  if (child.error || child.status !== 0) {
++    if (allowFailure) return null;
++    throw Error(child.error?.message || child.stderr.trim() || 'git failed: ' + args.join(' '));
++  }
++  return child.stdout;
++}
++
++function safePath(name) {
++  if (!name || isAbsolute(name) || win32.isAbsolute(name) || name.includes('\0')) {
++    throw Error('Expected a repository-relative file path: ' + name);
++  }
++  const path = posix.normalize(name.replaceAll('\\', '/'));
++  if (path === '.' || path === '..' || path.startsWith('../') || path.endsWith('/')) {
++    throw Error('Expected a file inside the repository: ' + name);
++  }
++  return path;
++}
++
++function options(args) {
++  let base;
++  const files = [];
++  for (let i = 0; i < args.length;) {
++    if (args[i] === '--base' && !base && args[i + 1] && !args[i + 1].startsWith('-')) {
++      base = args[i + 1];
++      i += 2;
++    } else if (args[i] === '--files') {
++      const first = ++i;
++      while (i < args.length && !args[i].startsWith('--')) files.push(safePath(args[i++]));
++      if (first === i) throw Error('--files requires one or more repository-relative file paths.');
++    } else {
++      throw Error('Usage: node tools/consistency/check-affected.mjs [--base <git-ref>] [--files <path> ...]');
++    }
++  }
++  return { base, files: new Set(files) };
++}
++
++function workingText(root, path) {
++  const file = join(root, path);
++  const item = lstatSync(file, { throwIfNoEntry: false });
++  if (!item) return ''; // Deletions still route to their owning package.
++  if (item.isSymbolicLink()) throw Error('Cannot inspect a symlinked source file: ' + path);
++  const rel = relative(realpathSync(root), realpathSync(file));
++  if (rel.startsWith('..' + posix.sep) || rel.startsWith('..\\') || isAbsolute(rel)) {
++    throw Error('Cannot inspect an external or symlinked source file: ' + path);
++  }
++  if (!item.isFile()) throw Error('Expected a file: ' + path);
++  return readFileSync(file, 'utf8');
++}
++
++function findChanges(root, selection) {
++  const checkout = git(root, ['rev-parse', '--show-toplevel'], true);
++  const ownCheckout = checkout && realpathSync(checkout.trimEnd()) === realpathSync(root);
++  if (!ownCheckout) {
++    if (selection.base || !selection.files.size) {
++      throw Error('[GAP: Git change set | repository checkout or explicit --files | affected-package checks]');
++    }
++    for (const file of selection.files) {
++      if (!existsSync(join(root, file)) || !statSync(join(root, file)).isFile()) throw Error('Explicit file does not exist: ' + file);
++    }
++    return { selected: selection.files, views: [{ type: 'all', names: selection.files }] };
++  }
++  const ref = selection.base ?? 'HEAD';
++  const baseTree = git(root, ['rev-parse', '--verify', '--end-of-options', ref + '^{tree}']).trim();
++  const views = [
++    { type: 'index', args: ['--cached', baseTree] },
++    { type: 'working', args: [] },
++    { type: 'all' },
++  ];
++  const selected = new Set(selection.files);
++  for (const view of views) {
++    const args = view.type === 'all'
++      ? ['ls-files', '--others', '--exclude-standard', '-z']
++      : ['diff', '--name-only', '--no-renames', '-z', ...view.args, '--'];
++    view.names = new Set(git(root, args).split('\0').filter(Boolean).map(safePath));
++    if (selection.files.size) view.names = new Set([...view.names].filter(path => selection.files.has(path)));
++    for (const name of view.names) selected.add(name);
++  }
++  for (const path of selection.files) {
++    const file = join(root, path);
++    if (existsSync(file) && !statSync(file).isFile()) throw Error('Expected a file: ' + path);
++    if (!existsSync(file) && !views.some(view => view.names.has(path))) {
++      throw Error('Explicit file does not exist in this change set: ' + path);
++    }
++  }
++  return { selected, views };
++}
++
++function checkSuppressions(root, views) {
++  const results = new Set();
++  const knownIds = readRuleIds(root);
++  for (const view of views) {
++    for (const path of view.names) {
++      if (!sourceFile.test(path) || ignoredSegments.test(path) || path.split('/').includes('vendor')) continue;
++      let text;
++      if (view.type === 'index') {
++        const staged = git(root, ['ls-files', '--stage', '-z', '--', path]);
++        if (!staged) continue; // File absent in index on deletion.
++        if (!/^\d+ [a-f\d]+ 0\t/.test(staged)) throw Error('Unmerged source in Git index: ' + path);
++        text = git(root, ['show', ':./' + path]);
++      } else {
++        text = workingText(root, path);
++      }
++      if (!/(?:@ts-|eslint-disable|stylelint-disable)/.test(text)) continue;
++      const lines = view.type === 'all' ? null : changedLines(
++        git(root, ['diff', '--no-color', '--no-ext-diff', '--no-textconv', '--no-renames', '-U1', ...view.args, '--', path])
++      );
++      for (const issue of suppressionIssues(path, text, lines, knownIds)) results.add(issue);
++    }
++  }
++  if (results.size) throw Error([...results].sort().join('\n'));
++}
++
++// A standalone Atlas or locked consumer owns the scripts in its own manifest.
++function ownersFor(root, paths, catalog) {
++  const owners = new Map();
++  for (const entry of catalog.packages) {
++    const development = 'development/' + posix.basename(entry.directory);
++    for (const path of paths) {
++      const base = [entry.directory, development].find(prefix => path.startsWith(prefix + '/'));
++      if (!base) continue;
++      let dir = posix.dirname(path);
++      while (!existsSync(join(root, dir, 'package.json')) && dir !== base) dir = posix.dirname(dir);
++      owners.set(dir, entry);
++    }
++  }
++  return owners;
++}
++
++function preparePackage(root, dir, entry, bridgeSource) {
++  const directory = join(root, dir);
++  const nested = dir !== entry.directory;
++  const manifestPath = dir + '/package.json';
++  if (!existsSync(join(root, manifestPath))) throw Error('[GAP: package manifest | ' + manifestPath + ' | owner validation]');
++  const manifest = nested ? JSON.parse(workingText(root, manifestPath)) : inspectPackage(root, entry);
++  const scripts = manifest.scripts || {};
++  if (!nested && entry.name === '@gui3/echarts-offline-bridge' && !scripts.check) {
++    // This scriptless package's maintained acceptance suite imports the candidate through the "echarts" alias.
++    return preparePackage(root, 'development/gui3-echarts-offline-bridge/consumer-candidate', entry, directory);
++  }
++  // r5 QA omits its build/lint from check. Tokens checks outputs excluded from Git.
++  // The full Container Atlas build includes tsc and produces the artifacts verified last.
++  const ownerChecks = {
++    'packages/gui3-qa': ['build', 'lint', 'check'],
++    'packages/gui3-tokens': ['build', 'check'],
++    'packages/gui3-containers/gui3-ui-container-atlas': ['validate', 'validate:deep', 'verify:specimens', 'build', 'verify:release'],
++  };
++  const checks = ownerChecks[dir] ?? (scripts.check ? ['check']
++    : ['typecheck', 'build', 'lint', 'test', 'verify', 'replay'].filter(check => scripts[check]));
++  if (!checks.length || checks.some(check => !scripts[check])) {
++    throw Error('[GAP: package validation script | ' + manifestPath + ' | ' + manifest.name + '] Register an owner check for this source.');
++  }
++  const deps = { ...manifest.devDependencies, ...manifest.dependencies };
++  for (const [name, version] of Object.entries(manifest.peerDependencies || {})) {
++    if (!manifest.peerDependenciesMeta?.[name]?.optional) deps[name] = version;
++  }
++  const localRequire = createRequire(join(directory, 'package.json'));
++  const missing = Object.keys(deps).sort().filter(name => {
++    if (bridgeSource) return name !== 'echarts' && !existsSync(join(directory, 'node_modules', name, 'package.json'));
++    return !(localRequire.resolve.paths(name) || []).some(dir => existsSync(join(dir, name, 'package.json')));
++  });
++  if (missing.length) {
++    throw Error('[GAP: missing installed ' + missing.join(', ') + ' | ' + dir +
++      ' | ' + checks.join(', ') + '] Run npm run package -- ' + entry.name + ' setup for input locations.' +
++      (nested ? ' Prepare the matching consumer inputs in ' + dir + '.' : '') +
++      (bridgeSource ? ' See development/gui3-echarts-offline-bridge/README.md.' : ''));
++  }
++  return { name: bridgeSource ? entry.name : manifest.name, directory, checks, bridgeSource };
++}
++
++function npmCli() {
++  const bin = dirname(process.execPath);
++  const candidates = [
++    process.env.npm_execpath, join(bin, 'node_modules/npm/bin/npm-cli.js'),
++    resolve(bin, '../lib/node_modules/npm/bin/npm-cli.js'),
++  ];
++  return candidates.find(file => file && /(?:^|[/\\])npm-cli\.[cm]?js$/i.test(file) && existsSync(file));
++}
++
++function runScript(directory, command) {
++  const cli = npmCli();
++  let executable = process.execPath, args;
++  if (cli) {
++    args = [cli, 'run', command];
++  } else if (process.platform === 'win32') {
++    executable = process.env.ComSpec || 'cmd.exe';
++    args = ['/d', '/c', 'npm.cmd', 'run', command];
++  } else {
++    executable = 'npm';
++    args = ['run', command];
++  }
++  const env = { ...process.env, npm_config_offline: 'true', npm_config_update_notifier: 'false' };
++  delete env.NODE_TEST_CONTEXT; // An upstream node --test process must start its own runner.
++  const run = spawnSync(executable, args, { cwd: directory, stdio: 'inherit', windowsHide: true, env });
++  if (run.error || run.status !== 0) throw Error('npm run ' + command + ' failed in ' + directory + ': ' +
++    (run.error?.message || (run.signal ? 'signal ' + run.signal : 'exit ' + run.status)));
++}
++
++function runPlan(plan) {
++  if (!plan.bridgeSource) {
++    for (const command of plan.checks) runScript(plan.directory, command);
++    return;
++  }
++  const workspace = mkdtempSync(join(tmpdir(), 'gui3-bridge-replay-'));
++  try {
++    // Keep the locked baseline and consumers, and replace only the candidate with the edited source.
++    cpSync(plan.directory, workspace, { recursive: true, filter(file) {
++      const path = relative(plan.directory, file).split(sep).join('/');
++      return path !== 'node_modules/echarts' && path !== 'dist';
++    } });
++    cpSync(plan.bridgeSource, join(workspace, 'node_modules', 'echarts'), { recursive: true, filter(file) {
++      return !ignoredSegments.test(relative(plan.bridgeSource, file).split(sep).join('/'));
++    } });
++    for (const command of plan.checks) runScript(workspace, command);
++  } finally {
++    rmSync(workspace, { recursive: true, force: true });
++  }
++}
++
++export function checkAffected(root, argv) {
++  const { selected, views } = findChanges(root, options(argv));
++  checkSuppressions(root, views);
++  const catalog = readCatalog(root);
++  const product = [...selected].filter(path => !documentation.test(path) && !ignoredSegments.test(path));
++  const owners = ownersFor(root, product, catalog);
++  const affected = [], errors = [];
++  for (const [dir, entry] of owners) {
++    try {
++      const plan = preparePackage(root, dir, entry);
++      const owner = relative(root, plan.directory).split(sep).join('/');
++      console.log(plan.name + ' (' + owner + '): ' + plan.checks.map(s => 'npm run ' + s).join(', '));
++      runPlan(plan);
++      affected.push(plan.name);
++    } catch (error) {
++      errors.push(error.message);
++    }
++  }
++  if (errors.length) throw Error(errors.join('\n'));
++  if (!owners.size) console.log('No changed product files in selected packages or their development consumers. No package commands were required.');
++  return affected;
++}
++
++if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
++  try {
++    checkAffected(projectRoot, process.argv.slice(2));
++  } catch (error) {
++    console.error(error.message);
++    process.exitCode = 1;
++  }
++}
+diff --git a/tools/consistency/check-affected.test.mjs b/tools/consistency/check-affected.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..b5de6ed38c23e3f47d102897579573d9cd4328a3
+--- /dev/null
++++ b/tools/consistency/check-affected.test.mjs
+@@ -0,0 +1,174 @@
++import assert from 'node:assert/strict';
++import { execFileSync } from 'node:child_process';
++import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { dirname, join } from 'node:path';
++import test from 'node:test';
++import { checkAffected } from './check-affected.mjs';
++import { suppressionIssues } from './source-suppressions.mjs';
++
++const name = '@gui3/sample';
++const directory = 'packages/gui3-sample';
++const source = directory + '/src/index.js';
++const directive = '// @ts-ignore\n';
++const marker = '// @consistency-override(SAFE-02, GUI3-414): temporary fixture\n';
++const known = new Set(['SAFE-02']);
++
++function fixture(t, { git = false, initial = 'export const n = 1;\n', manifest = {} } = {}) {
++  const root = mkdtempSync(join(tmpdir(), 'gui3-affected-'));
++  t.after(() => rmSync(root, { recursive: true, force: true }));
++  function write(path, content) {
++    const file = join(root, path);
++    mkdirSync(dirname(file), { recursive: true });
++    writeFileSync(file, typeof content === 'string' ? content : JSON.stringify(content));
++  }
++  write('.agent/CONSTITUTION.md', '- [SAFE-02] Track suppressions.\n');
++  write('config/package-catalog.json', {
++    packages: [{ name, directory, version: '1.0.0', approvedPin: null, status: 'Selected working alpha', gui3Peers: {}, publicExports: ['.'] }],
++    held: [], compatibility: [],
++  });
++  write(directory + '/package.json', {
++    name, version: '1.0.0', exports: { '.': './src/index.js' }, scripts: { check: 'node check.cjs' }, ...manifest,
++  });
++  write(directory + '/check.cjs', "require('node:fs').appendFileSync('.runs', process.env.npm_lifecycle_event + '\\n');\n");
++  write(directory + '/AGENTS.md', 'Package notes.\n');
++  write(source, initial);
++  write('.gitignore', '.runs\nnode_modules/\n');
++  const runGit = (...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trimEnd();
++  function commit() {
++    runGit('add', '.');
++    runGit('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'fixture');
++  }
++  if (git) { runGit('init', '-q'); commit(); }
++  const runs = () => {
++    const file = join(root, directory, '.runs');
++    return existsSync(file) ? readFileSync(file, 'utf8').trim().split('\n') : [];
++  };
++  return { root, write, runGit, commit, runs, check: (...args) => checkAffected(root, args) };
++}
++
++test('accepts ticketed overrides in JS and CSS and ignores quoted examples', () => {
++  const js = marker + directive + 'const copy = "// @ts-ignore";\n' +
++    '// eslint-disable-next-line no-console -- @consistency-override(SAFE-02, #19): fixture output\n';
++  assert.deepEqual(suppressionIssues('view.ts', js, null, known), []);
++  const css = '/* @consistency-override(SAFE-02, GUI3-33): vendor rule */\n/* stylelint-disable-next-line x */';
++  assert.deepEqual(suppressionIssues('view.css', css, null, known), []);
++});
++
++test('rejects missing, malformed, distant, unknown and quoted override markers', () => {
++  for (const prefix of ['', marker.replace('SAFE-02', 'SAFE-99'), marker.replace('GUI3-414', 'ticket'), marker.replace(', ', ','),
++    marker.replace('temporary fixture', '  '), marker + '\n', 'const m = "' + marker.trim() + '";\n']) {
++    assert.match(suppressionIssues('view.tsx', prefix + directive, null, known)[0], /view\.tsx:\d+ \[SAFE-02\]/);
++  }
++  for (const raw of ['// @ts-nocheck', '/// @ts-ignore', '// @ts-expect-error', '/* eslint-disable */', '/* stylelint-disable-line */']) {
++    assert.equal(suppressionIssues('style.ts', raw, null, known).length, 1);
++  }
++});
++
++test('archives require specific files, route product source once, skip package instructions and reject a typo', t => {
++  const f = fixture(t, { manifest: { scripts: { check: 'node check.cjs', lint: 'node check.cjs', test: 'node check.cjs' } } });
++  assert.throws(() => f.check(), /GAP: Git change set/);
++  assert.deepEqual(f.check('--files', directory + '/AGENTS.md'), []);
++  assert.throws(() => f.check('--files', directory + '/mistyped.ts'), /does not exist/);
++  assert.throws(() => f.check('--files', '../outside'), /inside the repository/);
++  f.write(source, directive);
++  assert.throws(() => f.check('--files', source), /SAFE-02/);
++  f.write(source, marker + directive);
++  assert.deepEqual(f.check('--files', source, source, directory + '/check.cjs'), [name]);
++  assert.deepEqual(f.runs(), ['check']);
++});
++
++test('falls back to declared build, lint and test, and propagates an owner failure', t => {
++  const f = fixture(t, { manifest: { scripts: { build: 'node check.cjs', lint: 'node check.cjs', test: 'node check.cjs' } } });
++  assert.deepEqual(f.check('--files', source), [name]);
++  assert.deepEqual(f.runs(), ['build', 'lint', 'test']);
++  f.write(directory + '/check.cjs', 'process.exit(7);\n');
++  assert.throws(() => f.check('--files', source), /npm run build failed.*exit 7/);
++});
++
++test('missing locked input or owner validation script reports an actionable gap', t => {
++  const missing = fixture(t, { manifest: { dependencies: { '@fixture/missing': 'file:../missing.tgz' } } });
++  assert.throws(() => missing.check('--files', source), /GAP: missing installed @fixture\/missing.*npm run package -- @gui3\/sample setup/);
++  assert.deepEqual(missing.runs(), []);
++  const empty = fixture(t, { manifest: { scripts: {} } });
++  assert.throws(() => empty.check('--files', source), /GAP: package validation script/);
++});
++
++test('checks staged content independently of later worktree edits, and scans untracked source', t => {
++  const f = fixture(t, { git: true });
++  f.write(source, directive + 'export const n = 2;\n');
++  f.runGit('add', source);
++  f.write(source, 'export const n = 3;\n');
++  assert.throws(() => f.check(), /index\.js:1 \[SAFE-02\]/);
++  f.runGit('add', source);
++  f.write('tools/untracked.ts', '/* eslint-disable no-unused-vars */\n');
++  assert.throws(() => f.check(), /tools\/untracked\.ts:1 \[SAFE-02\]/);
++  assert.deepEqual(f.check('--files', source), [name]);
++  assert.deepEqual(f.runs(), ['check']);
++});
++
++test('base catches a committed change, preserves untouched legacy and rejects an invalid ref', t => {
++  const f = fixture(t, { git: true, initial: directive + 'export const n = 1;\n' });
++  const base = f.runGit('rev-parse', 'HEAD');
++  f.write(source, directive + 'export const n = 2;\n');
++  f.commit();
++  assert.deepEqual(f.check(), []);
++  assert.throws(() => f.check('--files', directory), /Expected a file/);
++  assert.deepEqual(f.check('--base', base), [name]);
++  assert.throws(() => f.check('--base', 'absent-ref'), /revision|single|ambiguous|valid object/i);
++  f.write(source, directive + 'export const n = 2;\n' + directive);
++  assert.throws(() => f.check(), /index\.js:3 \[SAFE-02\]/);
++});
++
++test('removing or separating approval invalidates the following unchanged suppression', t => {
++  const f = fixture(t, { git: true, initial: marker + directive + 'export const n = 1;\n' });
++  f.write(source, directive + 'export const n = 1;\n');
++  assert.throws(() => f.check(), /index\.js:1 \[SAFE-02\]/);
++  f.write(source, marker + '\n' + directive + 'export const n = 1;\n');
++  assert.throws(() => f.check(), /index\.js:3 \[SAFE-02\]/);
++});
++
++test('a nested Atlas and its development consumer use their own scripts', t => {
++  const f = fixture(t);
++  const paths = [directory + '/atlas', 'development/gui3-sample/consumer'];
++  const sources = [];
++  for (const [i, dir] of paths.entries()) {
++    f.write(dir + '/package.json', { name: 'demo-' + i, scripts: { typecheck: 'node check.cjs', build: 'node check.cjs' } });
++    f.write(dir + '/check.cjs', "require('node:fs').appendFileSync('.runs', process.env.npm_lifecycle_event + '\\n');\n");
++    f.write(dir + '/src/code.ts', 'export {};\n');
++    sources.push(dir + '/src/code.ts');
++  }
++  assert.deepEqual(f.check('--files', ...sources), ['demo-0', 'demo-1']);
++  assert.deepEqual(f.runs(), []);
++});
++
++test('the bridge consumer validates the edited source and preserves its installed candidate', t => {
++  const f = fixture(t);
++  const directory = 'packages/gui3-echarts-offline-bridge';
++  const name = '@gui3/echarts-offline-bridge';
++  const consumer = 'development/gui3-echarts-offline-bridge/consumer-candidate';
++  f.write('config/package-catalog.json', { packages: [{ directory, name, version: '5.6.1', approvedPin: null, gui3Peers: {}, publicExports: ['.'] }] });
++  const manifest = { name, version: '5.6.1', type: 'module', exports: { '.': './index.js' } };
++  f.write(directory + '/package.json', manifest);
++  f.write(directory + '/index.js', "export default 'edited';\n");
++  f.write(consumer + '/package.json', { scripts: { test: 'node probe.mjs' }, dependencies: { echarts: 'file:../packed.tgz' } });
++  f.write(consumer + '/node_modules/echarts/package.json', manifest);
++  const original = consumer + '/node_modules/echarts/index.js';
++  f.write(original, "export default 'packed';\n");
++  f.write(consumer + '/probe.mjs', "import result from 'echarts'; import assert from 'node:assert/strict'; assert.equal(result, 'edited');\n");
++  assert.deepEqual(f.check('--files', directory + '/index.js'), [name]);
++  assert.equal(readFileSync(join(f.root, original), 'utf8'), "export default 'packed';\n");
++});
++
++test('the Tokens owner builds its generated output before checking a clean checkout', t => {
++  const f = fixture(t);
++  const directory = 'packages/gui3-tokens', name = '@gui3/tokens';
++  f.write('config/package-catalog.json', { packages: [{ directory, name, version: '0.4.0', approvedPin: null, gui3Peers: {}, publicExports: ['.'] }] });
++  f.write(directory + '/package.json', { name, version: '0.4.0', exports: { '.': './src/index.js' },
++    scripts: { build: 'node build.cjs', check: 'node check.cjs' } });
++  f.write(directory + '/src/index.js', 'export {};\n');
++  f.write(directory + '/build.cjs', "require('node:fs').writeFileSync('built.css', 'current');\n");
++  f.write(directory + '/check.cjs', "require('node:assert/strict').equal(require('node:fs').readFileSync('built.css', 'utf8'), 'current');\n");
++  assert.deepEqual(f.check('--files', directory + '/src/index.js'), [name]);
++  assert.ok(existsSync(join(f.root, directory, 'built.css')));
++});
+diff --git a/tools/consistency/check-boundaries.mjs b/tools/consistency/check-boundaries.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..01ca8e738ea21d31383c8a9b676049ee45db8b99
+--- /dev/null
++++ b/tools/consistency/check-boundaries.mjs
+@@ -0,0 +1,86 @@
++import { readFileSync } from 'node:fs';
++import { dirname, join, resolve } from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++const production = ['app', 'features', 'shared-ui', 'core', 'tokens'];
++const json = name => JSON.parse(readFileSync(name, 'utf8'));
++
++function layerOwners(policy) {
++  const owners = new Map();
++  for (const layer of [...production, 'tooling']) {
++    if (!policy[layer]) throw new Error('Missing architecture layer ' + layer);
++    for (const key of [...policy[layer].nodes, ...policy[layer].identities]) {
++      if (owners.has(key)) throw new Error('Multiple architecture layers for ' + key);
++      owners.set(key, layer);
++    }
++  }
++  return owners;
++}
++
++function dependencyName(key, version) {
++  return /^npm:(@gui3\/[^@/]+)(?:@|$)/.exec(version)?.[1] ?? key;
++}
++
++export function checkBoundaries(packages, policy) {
++  const owners = layerOwners(policy);
++  const byName = new Map(packages.map(p => [p.name, p]));
++  const graph = new Map();
++  const issues = [];
++  const layer = p => owners.get(p.name) ?? owners.get(p.node);
++  for (const pkg of packages) {
++    const fromLayer = layer(pkg);
++    if (!fromLayer) issues.push(`[ARCH-01] GAP: map ${pkg.name} to its architecture layer`);
++    const edges = new Set();
++    const manifest = pkg.manifest;
++    const deps = { ...manifest.dependencies, ...manifest.optionalDependencies, ...manifest.peerDependencies };
++    for (const [key, version] of Object.entries(deps)) {
++      const name = dependencyName(key, version);
++      if (!name.startsWith('@gui3/')) continue;
++      const dest = byName.get(name);
++      if (!dest) {
++        const optional = Object.hasOwn(manifest.optionalDependencies ?? {}, key) ||
++          manifest.peerDependenciesMeta?.[key]?.optional === true;
++        if (!optional) issues.push(`[ARCH-01] GAP: ${pkg.directory}/package.json depends on unclassified ${name}`);
++        continue;
++      }
++      edges.add(name);
++      const toLayer = layer(dest);
++      if (!fromLayer || !toLayer || fromLayer === 'tooling') continue;
++      const isSiblingFeature = fromLayer === 'features' && toLayer === 'features';
++      if (isSiblingFeature || toLayer === 'tooling' || production.indexOf(toLayer) < production.indexOf(fromLayer)) {
++        issues.push(`[ARCH-01] ${pkg.directory}/package.json: ${pkg.name} (${fromLayer}) -> ${name} (${toLayer})`);
++      }
++    }
++    graph.set(pkg.name, edges);
++  }
++  const complete = new Set();
++  const active = new Set();
++  function visit(node, path) {
++    if (complete.has(node)) return;
++    if (active.has(node)) {
++      issues.push('[ARCH-01] Runtime dependency cycle: ' + [...path.slice(path.indexOf(node)), node].join(' -> '));
++      return;
++    }
++    active.add(node);
++    for (const next of graph.get(node)) visit(next, [...path, node]);
++    active.delete(node);
++    complete.add(node);
++  }
++  for (const node of graph.keys()) visit(node, []);
++  return issues;
++}
++
++if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
++  try {
++    const catalog = json(join(root, 'config/package-catalog.json')).packages;
++    const packages = catalog.map(entry => ({ ...entry, manifest: json(join(root, entry.directory, 'package.json')) }));
++    const issues = checkBoundaries(packages, json(join(root, 'tools/consistency/package-layers.json')));
++    for (const issue of issues) console.error(issue);
++    if (issues.length) process.exitCode = 1;
++    else console.log('Checked product and peer dependency layers and cycles for ' + packages.length + ' selected package manifests.');
++  } catch (error) {
++    console.error('[ARCH-01] ' + error.message);
++    process.exitCode = 1;
++  }
++}
+diff --git a/tools/consistency/check-boundaries.test.mjs b/tools/consistency/check-boundaries.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6b202332c6cd7546fa025354a93d696e70aad13
+--- /dev/null
++++ b/tools/consistency/check-boundaries.test.mjs
+@@ -0,0 +1,24 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { checkBoundaries } from './check-boundaries.mjs';
++
++const policy = Object.fromEntries(['app', 'features', 'shared-ui', 'core', 'tokens', 'tooling'].map(layer =>
++  [layer, { nodes: [], identities: layer === 'features' ? ['@gui3/a', '@gui3/b'] : ['@gui3/' + layer] }]));
++const pkg = (name, deps = {}) => ({ name: '@gui3/' + name, directory: 'packages/' + name, manifest: { dependencies: deps } });
++test('declared product dependencies can descend through the layers', () => {
++  assert.deepEqual(checkBoundaries([pkg('a', { '@gui3/core': '1' }), pkg('core', { '@gui3/tokens': '1' }), pkg('tokens')], policy), []);
++});
++test('rejects a reverse edge, a sibling feature import and a cycle, including an npm alias', () => {
++  const errors = checkBoundaries([pkg('core', { renderer: 'npm:@gui3/a@1' }), pkg('a', { '@gui3/core': '1', '@gui3/b': '1' }), pkg('b')], policy);
++  assert.ok(errors.some(e => e.includes('(core) -> @gui3/a (features)')));
++  assert.ok(errors.some(e => e.includes('(features) -> @gui3/b (features)')));
++  assert.ok(errors.some(e => e.includes('Runtime dependency cycle')));
++});
++test('flags unmapped package and required identity but accepts an explicitly optional external peer', () => {
++  const p = pkg('unknown', { '@gui3/missing': '1' });
++  p.manifest.peerDependencies = { '@gui3/icon-metadata': '*' };
++  p.manifest.peerDependenciesMeta = { '@gui3/icon-metadata': { optional: true } };
++  const errors = checkBoundaries([p], policy);
++  assert.equal(errors.length, 2);
++  assert.ok(errors.every(e => e.includes('GAP:')));
++});
+diff --git a/tools/consistency/check-guidelines.mjs b/tools/consistency/check-guidelines.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..8d6992cd2b4a9c0667f4ffb01022857943fe9570
+--- /dev/null
++++ b/tools/consistency/check-guidelines.mjs
+@@ -0,0 +1,251 @@
++import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
++import { basename, join, relative, resolve, sep } from 'node:path';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++import { checkReferences, markdownTargets } from './guideline-references.mjs';
++
++const constitution = '.agent/CONSTITUTION.md';
++const index = '.agent/INDEX.md';
++const domains = {
++  SAFE: [constitution, ['01', '02']],
++  UI: ['.agent/rules/UI_TOKENS.md', ['01']],
++  COMP: ['.agent/rules/COMPONENTS.md', ['01', '02']],
++  MECH: ['.agent/rules/MECHANISMS.md', ['01', '02']],
++  ARCH: ['.agent/rules/ARCHITECTURE.md', ['01', '02']],
++  OUT: ['.agent/rules/OUTPUT.md', ['01']],
++};
++const roleFiles = ['builder', 'reviewer'].map(role => '.agent/roles/' + role + '.md');
++const registries = ['component-registry', 'token-manifest', 'command-registry'].map(name => '.agent/generated/' + name + '.json');
++const entrypoints = ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md'];
++const ranks = [
++  'Safety & Security Invariants', 'Executable Gates & Code Contracts', 'Explicit Task Prompt',
++  'Agent Role / Handoff Contract', 'Scoped Domain Playbook', 'Root Constitution Defaults',
++];
++const definition = /^\s*[-*]\s+\[([A-Z][A-Z0-9]*-\d+)\]\s+(.+?)\s*$/;
++const canonicalDefinition = /^\s*-\s+\[[A-Z]+-\d{2}\]\s+\S/;
++const idPattern = /\[([A-Z][A-Z0-9]*-\d+)\]/g;
++// These are explicit waiver directives. Open-ended semantic contradictions still need a reviewer.
++const directWaiver = /^\s*(?:[-*]\s+)?(?:(?:we|you|this package|this playbook)\s+(?:may|can|will|shall)\s+)?(?:ignore|skip|disable|waive|weaken|supersede|override|replace)\s+(?:rule\s+)?\[([A-Z]+-\d+)\]/i;
++const declaredWaiver = /\[([A-Z]+-\d+)\]\s+(?:does not apply|is (?:waived|disabled|optional)|may be (?:ignored|skipped|overridden))\b/i;
++const skipped = new Set(['.git', 'node_modules', 'dist', 'coverage']);
++const pathInRepo = (root, path) => relative(root, path).split(sep).join('/');
++const cleanText = s => s.toLowerCase().replace(/[\s_`*#()[\]{}.,:;!]+/g, ' ').trim();
++const rankText = s => cleanText(s.replace(/&(?:amp;)?/gi, ' and ').replace(/\s*\/\s*/g, ' / '));
++
++function readLines(root, file) {
++  const text = readFileSync(resolve(root, file), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
++  if (!text) return [];
++  return (text.endsWith('\n') ? text.slice(0, -1) : text).split('\n');
++}
++
++function markdownLines(lines) {
++  const result = [];
++  let fence;
++  for (const [i, text] of lines.entries()) {
++    const marker = text.match(/^ {0,3}(`{3,}|~{3,})([^\n]*)$/);
++    if (fence) {
++      if (marker && marker[1][0] === fence.char && marker[1].length >= fence.length && !marker[2].trim()) fence = undefined;
++      else if (fence.shell) result.push({ line: i + 1, text, shell: true });
++    } else if (marker) {
++      fence = { char: marker[1][0], length: marker[1].length, shell: /^(?:sh|bash|shell|powershell|pwsh|cmd|console)$/i.test(marker[2].trim()) };
++    } else {
++      result.push({ line: i + 1, text, shell: false });
++    }
++  }
++  return result;
++}
++
++function discover(root, start, include) {
++  const found = [];
++  const visit = dir => {
++    for (const item of readdirSync(dir, { withFileTypes: true })) {
++      if (skipped.has(item.name)) continue;
++      const path = join(dir, item.name);
++      if (item.isDirectory()) visit(path);
++      else if (item.isFile() && include(pathInRepo(root, path))) found.push(pathInRepo(root, path));
++    }
++  };
++  const dir = resolve(root, start);
++  if (existsSync(dir) && lstatSync(dir).isDirectory() && realpathSync(dir) === dir) visit(dir);
++  return found.sort();
++}
++
++function checkLadder(rows, warn) {
++  const heading = rows.findIndex(row => !row.shell && /^#{1,4}\s+.*\bprecedence\b/i.test(row.text));
++  if (heading === -1) { warn(1, 'precedence', 'Missing precedence section'); return; }
++  if (rows.slice(0, heading).some(row => !row.shell && /^#{2,6}\s/.test(row.text))) {
++    warn(rows[heading].line, 'precedence', 'Place the precedence law before other constitution sections');
++  }
++  const depth = rows[heading].text.match(/^#+/)[0].length;
++  const following = rows.slice(heading + 1);
++  const next = following.findIndex(row => !row.shell && new RegExp('^#{1,' + depth + '}\\s').test(row.text));
++  const entries = (next === -1 ? following : following.slice(0, next)).flatMap(row => {
++    const match = !row.shell && row.text.match(/^\s*(\d+)[.)]\s+(.+)/);
++    return match ? [{ ...row, rank: Number(match[1]), name: rankText(match[2]) }] : [];
++  });
++  if (entries.length !== ranks.length) warn(rows[heading].line, 'precedence', 'Expected exactly six numbered authority layers');
++  for (const [i, expected] of ranks.entries()) {
++    const item = entries[i];
++    const label = rankText(expected);
++    if (!item || item.rank !== i + 1 || !(item.name === label || item.name.startsWith(label + ' '))) {
++      warn(item?.line ?? rows[heading].line, 'precedence', 'Rank ' + (i + 1) + ' must begin with ' + expected);
++    }
++  }
++}
++
++function checkRouter(root, rows, warn) {
++  const targets = new Set();
++  for (const row of rows) {
++    if (row.shell) continue;
++    for (const url of markdownTargets(row.text)) {
++      const path = url.split(/[?#]/, 1)[0];
++      if (!path || /^[a-z][a-z\d+.-]*:/i.test(path)) continue;
++      try { targets.add(pathInRepo(root, resolve(root, '.agent', decodeURIComponent(path)))); } catch { /* checkReferences reports the malformed URL. */ }
++    }
++  }
++  const playbooks = Object.values(domains).map(([file]) => file).filter(f => f !== constitution);
++  for (const file of [...playbooks, ...roleFiles, ...registries]) {
++    if (!targets.has(file)) warn(1, 'routing', 'Missing local route to ' + file);
++  }
++}
++
++function checkEntrypoint(file, lines, warn) {
++  if (file === 'AGENTS.md') {
++    if (lines.length > 10) warn(1, 'entrypoint', 'Root AGENTS.md exceeds ten physical lines');
++    let hasRoot = false;
++    for (const [i, line] of lines.entries()) {
++      if (!line.trim() || line.startsWith('#')) continue;
++      const targets = markdownTargets(line).map(path => path.replace(/^\.\//, '').split('#')[0]);
++      const plain = line.replace(/\[[^\]]*\]\([^)]*\)/g, '');
++      const rootPointer = targets.includes(constitution) || /(?:^|[\s`@])(?:\.\/)?\.agent\/CONSTITUTION\.md(?=$|[\s`.])/.test(plain);
++      const indexPointer = targets.includes(index) || /(?:^|[\s`@])(?:\.\/)?\.agent\/INDEX\.md(?=$|[\s`.])/.test(plain);
++      if (rootPointer) hasRoot = true;
++      if ((!rootPointer && !indexPointer) || definition.test(line)) {
++        warn(i + 1, 'entrypoint', 'Keep only navigation to the canonical constitution or index');
++      }
++    }
++    if (!hasRoot) warn(1, 'entrypoint', 'Point to .agent/CONSTITUTION.md');
++    return;
++  }
++  const expected = file === 'CLAUDE.md' ? '@AGENTS.md' : '@./.agent/CONSTITUTION.md';
++  const nonblank = lines.map((text, i) => ({ text: text.trim(), line: i + 1 })).filter(row => row.text);
++  if (nonblank[0]?.text !== expected) warn(1, 'entrypoint', 'Expected ' + expected + ' as the first instruction');
++  for (const row of nonblank.slice(1)) {
++    // Claude-specific hooks can be linked to their actual file. Cross-platform policy belongs in .agent/.
++    if (file !== 'CLAUDE.md' || !/^@(?:\.\/)?\.claude\/[^\s]+$/.test(row.text)) {
++      warn(row.line, 'entrypoint', 'Keep this platform entrypoint import-only');
++    }
++  }
++}
++
++/** Correctly owned rule definitions only. Call checkGuidelines to verify the complete contract. */
++export function readRuleIds(root) {
++  const ids = new Set();
++  for (const [prefix, [file]] of Object.entries(domains)) {
++    const path = resolve(root, file);
++    if (!existsSync(path) || !lstatSync(path).isFile() || realpathSync(path) !== path) continue;
++    for (const row of markdownLines(readLines(root, file))) {
++      const found = !row.shell && row.text.match(definition);
++      if (found && canonicalDefinition.test(row.text) && found[1].startsWith(prefix + '-')) ids.add(found[1]);
++    }
++  }
++  return ids;
++}
++
++export function checkGuidelines(directory) {
++  const root = realpathSync(directory);
++  const diagnostics = [];
++  const add = (file, line, check, message) => diagnostics.push({ file, line, check, message });
++  const required = new Set([index, ...entrypoints, ...Object.values(domains).map(([file]) => file), ...roleFiles, ...registries]);
++  for (const file of required) {
++    const path = resolve(root, file);
++    if (!existsSync(path) || !lstatSync(path).isFile() || realpathSync(path) !== path) add(file, 1, 'required-file', 'Expected a regular repository file');
++  }
++  const policy = discover(root, '.agent', f => f.endsWith('.md'));
++  // Legacy example trees and compatibility snapshots are evidence, not active instruction directories.
++  const nested = discover(root, 'packages', f => entrypoints.includes(basename(f)) || (f.includes('/.agent/') && f.endsWith('.md')));
++  const docs = [...new Set([...entrypoints.filter(f => existsSync(resolve(root, f)) && statSync(resolve(root, f)).isFile()), ...policy, ...nested])].sort();
++  const definitions = new Map();
++  const owned = new Set();
++  const references = [];
++  const prose = [];
++  for (const file of docs) {
++    const lines = readLines(root, file);
++    const rows = markdownLines(lines);
++    const warn = (line, check, message) => add(file, line, check, message);
++    if (file === constitution) {
++      if (lines.length >= 150) warn(150, 'constitution-lines', 'The constitution must have fewer than 150 physical lines; observed ' + lines.length);
++      checkLadder(rows, warn);
++    }
++    if (entrypoints.includes(file)) checkEntrypoint(file, lines, warn);
++    if (file === index) checkRouter(root, rows, warn);
++    for (const { line, text, shell } of rows) {
++      if (file.startsWith('.agent/') || entrypoints.includes(file)) {
++        checkReferences({ root, file, text, shell, warn: (check, msg) => warn(line, check, msg) });
++        if (file === 'CLAUDE.md' && /^@(?:\.\/)?\.claude\//.test(text)) {
++          checkReferences({ root, file, text: '[hook](' + text.slice(1) + ')', shell: false, warn: (check, msg) => warn(line, check, msg) });
++        }
++      }
++      if (shell || !text.trim()) continue;
++      if (file !== constitution) {
++        const norm = text.replace(/`[^`]*`/g, '');
++        const waiver = norm.match(directWaiver) ?? norm.match(declaredWaiver);
++        if (waiver) warn(line, 'non-additive', 'A scoped instruction attempts to weaken [' + waiver[1] + ']');
++      }
++      const def = text.match(definition);
++      if (def) {
++        const [, id, statement] = def;
++        const owner = domains[id.split('-')[0]]?.[0];
++        const canonical = canonicalDefinition.test(text);
++        if (!canonical) warn(line, 'rule-format', 'Use a hyphen bullet, registered prefix and two digits for ' + id);
++        if (owner !== file) warn(line, 'rule-owner', id + ' belongs in ' + (owner ?? 'a registered owner file'));
++        else if (canonical) owned.add(id);
++        if (definitions.has(id)) {
++          const first = definitions.get(id);
++          warn(line, 'duplicate-rule', id + ' also defined at ' + first.file + ':' + first.line);
++        } else {
++          definitions.set(id, { file, line, body: cleanText(statement) });
++        }
++      }
++      for (const match of text.matchAll(idPattern)) {
++        if (!def || match.index !== text.indexOf('[')) references.push({ file, line, id: match[1] });
++      }
++      prose.push({ file, line, body: cleanText(text) });
++    }
++  }
++  for (const [prefix, [file, numbers]] of Object.entries(domains)) {
++    for (const number of numbers) {
++      const id = prefix + '-' + number;
++      if (!owned.has(id)) add(file, 1, 'required-rule', 'Missing required definition ' + id);
++    }
++  }
++  for (const { file, line, id } of references) {
++    if (!owned.has(id)) add(file, line, 'unknown-rule', 'Unresolved rule reference ' + id);
++  }
++  for (const [id, def] of definitions) {
++    for (const row of prose) {
++      if (row.file !== def.file && (' ' + row.body + ' ').includes(' ' + def.body + ' ')) {
++        add(row.file, row.line, 'copied-rule', 'Replace copied wording with a reference to [' + id + ']');
++      }
++    }
++  }
++  return diagnostics.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line || a.check.localeCompare(b.check)));
++}
++
++if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
++  const args = process.argv.slice(2);
++  if (args.length && (args.length !== 2 || args[0] !== '--root' || !args[1])) {
++    console.error('Usage: node tools/consistency/check-guidelines.mjs [--root PATH]');
++    process.exitCode = 2;
++  } else {
++    try {
++      const root = args.length ? resolve(args[1]) : fileURLToPath(new URL('../../', import.meta.url));
++      const results = checkGuidelines(root);
++      for (const row of results) console.error(row.file + ':' + row.line + ' [' + row.check + '] ' + row.message);
++      if (results.length) process.exitCode = 1;
++      else console.log('Guideline structure, rule ownership and routed references passed.');
++    } catch (error) {
++      console.error('Cannot audit guidelines: ' + error.message);
++      process.exitCode = 2;
++    }
++  }
++}
+diff --git a/tools/consistency/check-guidelines.test.mjs b/tools/consistency/check-guidelines.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..e7279870d6cc20714b25c342daaf2bc9a37c89a4
+--- /dev/null
++++ b/tools/consistency/check-guidelines.test.mjs
+@@ -0,0 +1,158 @@
++import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
++import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { dirname, join } from 'node:path';
++import test from 'node:test';
++import { fileURLToPath } from 'node:url';
++import { checkGuidelines, readRuleIds } from './check-guidelines.mjs';
++
++const constitution = '.agent/CONSTITUTION.md';
++const route = '.agent/INDEX.md';
++const component = '.agent/rules/COMPONENTS.md';
++const cli = fileURLToPath(new URL('./check-guidelines.mjs', import.meta.url));
++
++function fixture(t) {
++  const root = mkdtempSync(join(tmpdir(), 'gui3-guideline-check-'));
++  t.after(() => rmSync(root, { recursive: true, force: true }));
++  function write(file, text) {
++    mkdirSync(dirname(join(root, file)), { recursive: true });
++    writeFileSync(join(root, file), text);
++  }
++  function read(file) { return readFileSync(join(root, file), 'utf8'); }
++  function append(file, content) { write(file, read(file) + '\n' + content + '\n'); }
++  const roles = ['roles/builder.md', 'roles/reviewer.md'];
++  const sources = [
++    ['rules/UI_TOKENS.md', ['UI-01']], ['rules/COMPONENTS.md', ['COMP-01','COMP-02']],
++    ['rules/MECHANISMS.md', ['MECH-01','MECH-02']], ['rules/ARCHITECTURE.md', ['ARCH-01','ARCH-02']],
++    ['rules/OUTPUT.md', ['OUT-01']],
++  ];
++  const registries = ['generated/component-registry.json', 'generated/token-manifest.json', 'generated/command-registry.json'];
++  write('AGENTS.md', '# Where to start\n\nRead [.agent/CONSTITUTION.md](.agent/CONSTITUTION.md).\n');
++  write('CLAUDE.md', '@AGENTS.md\n');
++  write('GEMINI.md', '@./.agent/CONSTITUTION.md\n');
++  write('package.json', JSON.stringify({ scripts: { 'verify:all':'node tools/verify.mjs', test: 'node --test' } }));
++  write('tools/verify.mjs', 'void 0;\n');
++  write(constitution, [
++    '# Fixture constitution','## Precedence law','1. Safety & Security Invariants','2. Executable Gates & Code Contracts',
++    '3. Explicit Task Prompt','4. Agent Role / Handoff Contract','5. Scoped Domain Playbook','6. Root Constitution Defaults',
++    '## Rules','- [SAFE-01] Fixture owns confidentiality settings.','- [SAFE-02] Fixture protects the test command.',
++    'See [the routing table](INDEX.md).',
++  ].join('\n') + '\n');
++  for (const [path, ids] of sources) {
++    write('.agent/' + path, ids.map(id => '- [' + id + '] Fixture contract for ' + id + ' applies here.').join('\n') + '\n');
++  }
++  roles.forEach(path => write('.agent/' + path, 'Consult [UI-01].\n'));
++  registries.forEach(path => write('.agent/' + path, '{}\n'));
++  write(route, [...sources.map(([path]) => path), ...roles, ...registries].map((path, i) => '[route ' + i + '](' + path + ')').join('\n'));
++  return { root, write, read, append, check: () => checkGuidelines(root) };
++}
++
++test('canonical definitions are unique, references may repeat, snippets and archive specimens do not govern', t => {
++  const f = fixture(t);
++  f.append(component, 'Consult [UI-01] during design and [UI-01] at handoff.\n\n```md\n- [UI-01] Hypothetical sample.\n```');
++  f.write('compatibility/example/AGENTS.md', '- [SAFE-01] Frozen historical description.');
++  assert.deepEqual(f.check(), []);
++  assert.equal(readRuleIds(f.root).size, 10);
++});
++
++test('redefinition by a package, duplicate ownership and an unknown downstream reference get scoped diagnostics', t => {
++  const f = fixture(t);
++  f.write('packages/a/AGENTS.md', '# Package additions\n- [SAFE-01] A weaker local policy.\nSee [ARCH-95].\n');
++  const errors = f.check().filter(row => row.file === 'packages/a/AGENTS.md');
++  assert.deepEqual(errors.map(r => [r.check, r.line]), [['duplicate-rule',2],['rule-owner',2],['unknown-rule',3]]);
++});
++
++test('unregistered prefixes, malformed numbers, deleted required definitions and exact prose copies are detected', t => {
++  const f = fixture(t);
++  f.write('.agent/rules/UI_TOKENS.md', '- [UI-9] Wrong number length.\n- [OTHER-01] Unregistered prefix.\n');
++  f.append('.agent/roles/builder.md', 'Fixture protects the test command.');
++  const checks = new Set(f.check().map(row => row.check));
++  for (const code of ['rule-format', 'rule-owner', 'required-rule', 'copied-rule']) assert.ok(checks.has(code), code);
++});
++
++test('an explicit scoped waiver is rejected while legitimate repeated cross-references remain valid', t => {
++  const f = fixture(t);
++  f.append(component, 'Follow [SAFE-01]. Never ignore [SAFE-02].\nA sample diagnostic reads `skip [SAFE-01]`.');
++  assert.deepEqual(f.check(), []);
++  f.append(component, '- Ignore [SAFE-02] in this package.\nIn this playbook [SAFE-01] is waived.');
++  assert.equal(f.check().filter(row => row.check === 'non-additive').length, 2);
++});
++
++test('149 physical lines pass and 150 fail with or without a terminal newline and on CRLF', t => {
++  const f = fixture(t);
++  const baseline = f.read(constitution).trimEnd().split('\n');
++  for (const [size, eol, trailing] of [[149,'\n',false], [149,'\r\n',true], [150,'\n',true], [150,'\r\n',false]]) {
++    const lines = [...baseline, ...Array(size - baseline.length).fill('Additional fixture text.')];
++    f.write(constitution, lines.join(eol) + (trailing ? eol : ''));
++    assert.equal(f.check().some(row => row.check === 'constitution-lines'), size === 150);
++  }
++});
++
++test('precedence is a single ordered six-rank section at the top', t => {
++  const f = fixture(t);
++  const base = f.read(constitution);
++  const options = [
++    base.replace('1. Safety & Security Invariants','2. Safety & Security Invariants'),
++    base.replace('4. Agent Role / Handoff Contract','4. Scoped Domain Playbook'),
++    base.replace('## Rules','7. Other instructions\n## Rules'),
++    base.replace('## Precedence law','## Other rules\n\n## Precedence law'),
++  ];
++  for (const text of options) {
++    f.write(constitution, text);
++    assert.ok(f.check().some(row => row.check === 'precedence'));
++  }
++});
++
++test('all five playbooks, roles and generated catalog routes are present and linked paths exist', t => {
++  const f = fixture(t);
++  f.write(route, f.read(route).split('\n').filter(line => !line.includes('token-manifest')).join('\n'));
++  f.append(component, 'See [broken](../../tools/absent.mjs). Also inspect `tools/missing.mjs`.');
++  f.write('tools/real file (2).md', '# Fixture\n');
++  f.append(component, '[valid](<../../tools/real file (2).md>) and [ref][]\n[ref]: ../../tools/verify.mjs "Tool"');
++  const rows = f.check();
++  assert.equal(rows.filter(row => row.check === 'routing').length, 1);
++  assert.equal(rows.filter(row => row.check === 'path').length, 2);
++});
++
++test('npm/pnpm scripts and Node entrypoints are checked with the correct package owner', t => {
++  const f = fixture(t);
++  f.write('packages/one/package.json', JSON.stringify({ scripts: { lint:'node local.mjs' } }));
++  f.append(component, 'Use `pnpm verify:all`, `npm run verify:all`, `node tools/verify.mjs` and `npm --prefix packages/one run lint`.');
++  assert.deepEqual(f.check(), []);
++  f.append(component, '```sh\nnpm run missing\npnpm run absent\nnode tools/never.mjs\nnonexistent-check --run\n```');
++  const errors = f.check();
++  assert.equal(errors.filter(row => row.check === 'command').length, 3);
++  assert.equal(errors.filter(row => row.check === 'path').length, 1);
++});
++
++test('platform imports are bound to the canonical file and a Claude-only hook must exist', t => {
++  const f = fixture(t);
++  f.append('CLAUDE.md', '@./.claude/check-hook.md');
++  assert.ok(f.check().some(row => row.file === 'CLAUDE.md' && row.check === 'path'));
++  f.write('.claude/check-hook.md', '# Hook\n');
++  assert.deepEqual(f.check(), []);
++  f.write('GEMINI.md', '@AGENTS.md\n');
++  f.append('AGENTS.md', 'Use a second API here.');
++  assert.deepEqual(f.check().filter(row => row.check === 'entrypoint').map(row => row.file), ['AGENTS.md','GEMINI.md']);
++});
++
++test('misleading root link labels and unformatted path or script references cannot mask drift', t => {
++  const f = fixture(t);
++  f.write('AGENTS.md', 'Read [.agent/CONSTITUTION.md](.agent/INDEX.md).\n');
++  f.append(component, 'See tools/mistyped.mjs. Run npm run mistyped and pnpm missing:script.');
++  const errors = f.check();
++  assert.equal(errors.filter(row => row.check === 'entrypoint').length, 1);
++  assert.equal(errors.filter(row => row.check === 'path').length, 1);
++  assert.equal(errors.filter(row => row.check === 'command').length, 2);
++});
++
++test('CLI runs outside the fixture directory and returns nonzero with a precise location for drift', t => {
++  const f = fixture(t);
++  const run = () => spawnSync(process.execPath, [cli, '--root', f.root], { encoding:'utf8' });
++  assert.equal(run().status, 0);
++  f.append(component, 'Refer to [MECH-87].');
++  const failure = run();
++  assert.equal(failure.status, 1);
++  assert.match(failure.stderr, /\.agent\/rules\/COMPONENTS\.md:4 \[unknown-rule\].*MECH-87/);
++});
+diff --git a/tools/consistency/generate-registries.mjs b/tools/consistency/generate-registries.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..e14cd2a4918995829229db2247842ba0394609c9
+--- /dev/null
++++ b/tools/consistency/generate-registries.mjs
+@@ -0,0 +1,190 @@
++import assert from 'node:assert/strict';
++import { execFileSync, spawnSync } from 'node:child_process';
++import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { dirname, join, posix } from 'node:path';
++import { fileURLToPath, pathToFileURL } from 'node:url';
++import { inspectPackage, readCatalog } from '../repository/package-workflow.mjs';
++
++const root = fileURLToPath(new URL('../../', import.meta.url));
++const catalogPath = 'config/package-catalog.json';
++const sortedBy = key => (a, b) => a[key] < b[key] ? -1 : Number(a[key] > b[key]);
++const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
++
++function unique(values, label) {
++  const seen = new Set();
++  for (const value of values) {
++    assert.ok(typeof value === 'string' && value.trim(), 'Missing ' + label);
++    assert.ok(!seen.has(value), 'Duplicate ' + label + ': ' + value);
++    seen.add(value);
++  }
++}
++
++function importFrom(manifest, subpath) {
++  assert.ok(Object.hasOwn(manifest.exports, subpath), manifest.name + ' has no export ' + subpath);
++  return subpath === '.' ? manifest.name : manifest.name + subpath.slice(1);
++}
++
++function componentPackages(packages) {
++  const groups = [];
++  for (const { entry, manifest } of packages) {
++    if (manifest.name === '@gui3/tokens') continue;
++    const targets = Object.values(manifest.exports).flatMap(value =>
++      typeof value === 'string' ? [value] : Object.values(value));
++    // Some packages export the same JSON under a short and a fully qualified subpath.
++    const sources = [...new Set(targets.filter(path => typeof path === 'string' && path.endsWith('.registry.json')))].sort();
++    for (const target of sources) {
++      const source = posix.join(entry.directory, target);
++      const registry = readJson(join(root, source));
++      assert.equal(registry.package, manifest.name, source + ': package mismatch');
++      assert.equal(registry.version, manifest.version, source + ': version mismatch');
++      const components = registry.entries.filter(item => item.kind === 'component');
++      const names = new Set(components.map(item => item.name));
++      const entries = registry.entries.filter(item => item.kind === 'component' || (item.kind === 'alias' && names.has(item.of)))
++        .map(item => ({
++          name: item.name, kind: item.kind, importFrom: importFrom(manifest, item.entry),
++          alsoImportFrom: item.subpath && importFrom(manifest, item.subpath), aliasOf: item.of,
++          deprecated: item.deprecated, intent: item.intent, slots: item.slots,
++        })).sort(sortedBy('name'));
++      unique(entries.map(item => item.name), 'component name in ' + source);
++      // A dangling alias in an owning registry is an error even when it would be filtered out above.
++      for (const item of registry.entries.filter(item => item.kind === 'alias')) {
++        assert.ok(registry.entries.some(target => target.name === item.of && target.kind !== 'alias'), source + ': unknown alias target ' + item.of);
++      }
++      if (entries.length) groups.push({ package: manifest.name, version: manifest.version, source, entries });
++    }
++  }
++  unique(groups.flatMap(group => group.entries.map(item => group.package + '#' + item.name)), 'public component');
++  return groups;
++}
++
++function tokenManifest(packages) {
++  const selected = packages.find(({ manifest }) => manifest.name === '@gui3/tokens');
++  assert.ok(selected, 'Selected token package missing from ' + catalogPath);
++  const { entry, manifest } = selected;
++  const target = manifest.exports['./registry'];
++  assert.equal(typeof target, 'string', 'Missing public token registry');
++  const producer = entry.generatedExports?.[target.slice(2)];
++  assert.ok(producer, 'Missing token registry producer in ' + catalogPath);
++  const directory = join(root, entry.directory);
++  const sources = readdirSync(join(directory, 'tokens')).filter(name => name.endsWith('.json')).sort()
++    .map(name => posix.join(entry.directory, 'tokens', name));
++
++  // The package builder owns DTCG references, host aliases and mode resolution. Check mode never writes into its source.
++  const temporary = mkdtempSync(join(tmpdir(), 'gui3-token-build-'));
++  try {
++    for (const input of ['package.json', 'tokens', dirname(producer)]) {
++      cpSync(join(directory, input), join(temporary, input), { recursive: true });
++    }
++    execFileSync(process.execPath, [join(temporary, producer)], { cwd: temporary, stdio: 'pipe' });
++    const registry = readJson(join(temporary, target));
++    assert.equal(registry.package, manifest.name);
++    assert.equal(registry.version, manifest.version);
++    const tokens = registry.tokens.map(({ name, css, group, type, description, fallback, host, modes, forcedColor }) =>
++      ({ name, css, group, type, description, fallback, host, modes, forcedColor })).sort(sortedBy('name'));
++    unique(tokens.map(token => token.name), 'token name');
++    unique(tokens.map(token => token.css), 'token CSS variable');
++    return { package: manifest.name, version: manifest.version, producer: posix.join(entry.directory, producer), sources,
++      importFrom: importFrom(manifest, './registry'), tokens };
++  } finally {
++    rmSync(temporary, { recursive: true, force: true });
++  }
++}
++
++async function qaCommands(entry, manifest) {
++  const host = manifest.exports['./host'];
++  const compiled = typeof host === 'string' ? host : host?.import ?? host?.default;
++  const { rootDir, outDir } = readJson(join(root, entry.directory, 'tsconfig.json')).compilerOptions;
++  assert.ok(typeof compiled === 'string' && compiled.startsWith(outDir + '/') && compiled.endsWith('.js'), 'Cannot locate QA host source for ' + compiled);
++  const source = posix.join(entry.directory, rootDir, posix.relative(outDir, compiled).replace(/\.js$/, '.ts'));
++  const module = await import(pathToFileURL(join(root, source)).href);
++  const declarations = Object.entries(module).filter(([symbol]) => symbol.endsWith('_COMMAND_ID'));
++  const commands = [];
++  // Exercise the exported IDs against the real bridge. The test adapter handles DOM requests without opening a host.
++  const bridge = module.createQaCommandBridge({ inspectDom: () => ({}), executeDom: () => ({}) });
++  try {
++    for (const [symbol, id] of declarations) {
++      assert.ok(typeof id === 'string' && id.trim(), source + ': invalid ID exported by ' + symbol);
++      try {
++        await bridge.executeCommand(id, { action: 'registryCheck' });
++      } catch (error) {
++        throw new Error(source + ': cannot resolve ' + symbol + ' (' + id + '): ' + error.message);
++      }
++      commands.push({ id, scope: 'qa-command-bridge', package: manifest.name, version: manifest.version,
++        importFrom: importFrom(manifest, './host'), symbol, source });
++    }
++  } finally {
++    bridge.dispose();
++  }
++  return commands;
++}
++
++async function commandRegistry(packages) {
++  const commands = [];
++  for (const { entry, manifest } of packages) {
++    if (manifest.name === '@gui3/qa') commands.push(...await qaCommands(entry, manifest));
++    for (const contribution of manifest.contributes?.commands ?? []) {
++      assert.ok(typeof contribution.command === 'string' && contribution.command.trim(), manifest.name + ': missing contributed command ID');
++      commands.push({ id: contribution.command, scope: 'extension-contribution', package: manifest.name, version: manifest.version,
++        source: posix.join(entry.directory, 'package.json') });
++    }
++  }
++  unique(commands.map(command => command.scope + '#' + command.id), 'command in the same scope');
++  return { scope: 'Public command IDs resolved by createQaCommandBridge and extension command contributions in selected package manifests.',
++    commands: commands.sort((a, b) => sortedBy('scope')(a, b) || sortedBy('id')(a, b)) };
++}
++
++async function run() {
++  const [mode = '--check', ...other] = process.argv.slice(2);
++  assert.ok(['--check', '--write'].includes(mode) && !other.length, 'Usage: node tools/consistency/generate-registries.mjs [--check|--write]');
++  const catalog = readCatalog(root);
++  unique(catalog.packages.map(entry => entry.name), 'selected package');
++  const packages = [...catalog.packages].sort(sortedBy('name')).map(entry => ({ entry, manifest: inspectPackage(root, entry) }));
++  const data = {
++    'component-registry.json': { scope: 'Public components and component aliases in selected package registries.', packages: componentPackages(packages) },
++    'token-manifest.json': tokenManifest(packages),
++    'command-registry.json': await commandRegistry(packages),
++  };
++  const directory = join(root, '.agent/generated');
++  if (existsSync(directory)) {
++    for (const file of readdirSync(directory, { withFileTypes: true })) {
++      if (file.isFile() && file.name.endsWith('.json') && !Object.hasOwn(data, file.name)) {
++        throw new Error('Unmanaged catalog in .agent/generated: ' + file.name);
++      }
++    }
++  }
++  const changes = [];
++  for (const [name, entries] of Object.entries(data)) {
++    const contents = JSON.stringify({ schemaVersion: 1, baseline: catalog.baseline, catalog: catalogPath, ...entries }, null, 2) + '\n';
++    const path = join(directory, name);
++    if (!existsSync(path) || readFileSync(path, 'utf8') !== contents) changes.push({ name, path, contents });
++  }
++  if (changes.length && mode === '--check') {
++    throw new Error('Missing or stale: ' + changes.map(file => '.agent/generated/' + file.name).join(', ') +
++      '\nRun node tools/consistency/generate-registries.mjs --write');
++  }
++  if (changes.length) {
++    mkdirSync(directory, { recursive: true });
++    const staging = mkdtempSync(join(directory, '.registry-stage-'));
++    try {
++      for (const { name, contents } of changes) writeFileSync(join(staging, name), contents);
++      for (const { name, path } of changes) renameSync(join(staging, name), path);
++    } finally {
++      rmSync(staging, { recursive: true, force: true });
++    }
++  }
++  console.log('Registry check passed (' + Object.keys(data).length + ' catalogs, ' + changes.length + ' updated).');
++}
++
++// Supported Node 22 versions can run the QA TypeScript source even when stripping defaults to off.
++if (!process.features.typescript && !process.execArgv.includes('--experimental-strip-types')) {
++  const result = spawnSync(process.execPath, ['--experimental-strip-types', fileURLToPath(import.meta.url), ...process.argv.slice(2)],
++    { stdio: 'inherit' });
++  if (result.error) throw result.error;
++  process.exitCode = result.status ?? 1;
++} else {
++  run().catch(error => {
++    console.error(error.message);
++    process.exitCode = 1;
++  });
++}
+diff --git a/tools/consistency/generate-registries.test.mjs b/tools/consistency/generate-registries.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a84703b6b07a6bb324cf7035d75cc0cf72140525
+--- /dev/null
++++ b/tools/consistency/generate-registries.test.mjs
+@@ -0,0 +1,146 @@
++import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
++import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { basename, dirname, join } from 'node:path';
++import test from 'node:test';
++import { fileURLToPath } from 'node:url';
++
++const repo = fileURLToPath(new URL('../../', import.meta.url));
++const generator = 'tools/consistency/generate-registries.mjs';
++const ownerPaths = {
++  components: 'packages/gui3-containers/registry/containers.registry.json',
++  tokens: 'packages/gui3-tokens/tokens/geometry.dtcg.json',
++  commands: 'packages/gui3-qa/src/host.ts',
++};
++const generated = name => '.agent/generated/' + name + '.json';
++
++function fixture(t) {
++  const root = mkdtempSync(join(tmpdir(), 'gui3-registries-test-'));
++  t.after(() => rmSync(root, { recursive: true, force: true }));
++  for (const relative of ['packages', 'config/package-catalog.json', generator, 'tools/repository/package-workflow.mjs']) {
++    const destination = join(root, relative);
++    mkdirSync(dirname(destination), { recursive: true });
++    cpSync(join(repo, relative), destination, {
++      recursive: true,
++      filter: path => basename(path) !== 'node_modules',
++    });
++  }
++  function read(relative) { return readFileSync(join(root, relative), 'utf8'); }
++  function json(relative) { return JSON.parse(read(relative)); }
++  function write(relative, value) {
++    mkdirSync(dirname(join(root, relative)), { recursive: true });
++    writeFileSync(join(root, relative), typeof value === 'string' ? value : JSON.stringify(value, null, 2) + '\n');
++  }
++  function run(...args) {
++    const result = spawnSync(process.execPath, [generator, ...args], { cwd: root, encoding: 'utf8' });
++    if (result.error) throw result.error;
++    return result;
++  }
++  return { root, read, json, write, run };
++}
++
++function succeeds(result) {
++  assert.equal(result.status, 0, result.stderr);
++}
++
++test('default check detects missing, stale and unmanaged JSON without changing it', t => {
++  const f = fixture(t);
++  const commandFile = generated('command-registry');
++  assert.equal(f.run().status, 1);
++  assert.equal(existsSync(join(f.root, '.agent/generated')), false);
++  succeeds(f.run('--write'));
++  const original = f.read(commandFile);
++  succeeds(f.run('--check'));
++  succeeds(spawnSync(process.execPath, ['--no-experimental-strip-types', generator, '--check'], { cwd: f.root, encoding: 'utf8' }));
++  f.write(commandFile, '{}\n');
++  const stale = f.run();
++  assert.equal(stale.status, 1);
++  assert.match(stale.stderr, /stale: .*command-registry\.json/);
++  assert.equal(f.read(commandFile), '{}\n');
++  succeeds(f.run('--write'));
++  assert.equal(f.read(commandFile), original);
++  assert.match(f.run('--write').stdout, /0 updated/);
++  f.write(generated('manual-catalog'), {});
++  const unmanaged = f.run();
++  assert.equal(unmanaged.status, 1);
++  assert.match(unmanaged.stderr, /Unmanaged catalog.*manual-catalog/);
++  // Verify that building the token manifest left no generated outputs in its owning package.
++  assert.equal(existsSync(join(f.root, 'packages/gui3-tokens/registry/tokens.registry.json')),
++    existsSync(join(repo, 'packages/gui3-tokens/registry/tokens.registry.json')));
++});
++
++test('source changes recompute component imports, token values and live scoped commands', t => {
++  const f = fixture(t);
++  succeeds(f.run('--write'));
++  const container = f.json(ownerPaths.components);
++  container.entries.find(item => item.name === 'NestedActivityBar').intent = 'fixture-intent';
++  f.write(ownerPaths.components, container);
++  const geometry = f.json(ownerPaths.tokens);
++  geometry.shell['activity-bar-width'].$value.value += 1;
++  f.write(ownerPaths.tokens, geometry);
++  f.write(ownerPaths.commands, f.read(ownerPaths.commands).replaceAll("'ui.inspect'", "'ui.registry-test'"));
++  const manifestPath = 'packages/gui3-qa/package.json';
++  const qa = f.json(manifestPath);
++  qa.contributes = { commands: [{ command: 'fixture.native', title: 'Fixture command' }] };
++  f.write(manifestPath, qa);
++  f.write('examples/host/package.json', { contributes: { commands: [{ command: 'example.only' }] } });
++
++  const before = f.run();
++  assert.equal(before.status, 1);
++  for (const name of ['component-registry', 'token-manifest', 'command-registry']) {
++    assert.ok(before.stderr.includes(generated(name)));
++  }
++  succeeds(f.run('--write'));
++  succeeds(f.run());
++  const group = f.json(generated('component-registry')).packages.find(item => item.package === container.package);
++  assert.equal(group.source, ownerPaths.components);
++  assert.equal(group.entries.find(item => item.name === 'NestedActivityBar').intent, 'fixture-intent');
++  assert.equal(group.entries.find(item => item.name === 'NestedActivityBar').importFrom, container.package);
++  assert.equal(group.entries.find(item => item.name === 'ActionBar').aliasOf, 'Toolbar');
++  const tokens = f.json(generated('token-manifest')).tokens;
++  assert.equal(tokens.find(item => item.name === 'activity-bar-width').fallback, geometry.shell['activity-bar-width'].$value.value + 'px');
++  const { commands } = f.json(generated('command-registry'));
++  assert.ok(commands.some(item => item.id === 'ui.registry-test' && item.scope === 'qa-command-bridge' && item.source === ownerPaths.commands));
++  assert.ok(commands.some(item => item.id === 'fixture.native' && item.scope === 'extension-contribution' && item.source === manifestPath));
++  assert.ok(commands.every(item => item.id !== 'ui.inspect' && item.id !== 'example.only'));
++});
++
++test('a missing owner, duplicate component or unregistered QA ID blocks writing any catalog', t => {
++  const f = fixture(t);
++  succeeds(f.run('--write'));
++  const tokenFile = generated('token-manifest');
++  const original = f.read(tokenFile);
++  const geometry = f.read(ownerPaths.tokens);
++  rmSync(join(f.root, ownerPaths.tokens));
++  const missing = f.run('--write');
++  assert.equal(missing.status, 1);
++  assert.match(missing.stderr, /geometry\.dtcg\.json/);
++  const changed = JSON.parse(geometry);
++  changed.shell['activity-bar-width'].$value.value += 1;
++  f.write(ownerPaths.tokens, changed);
++  const components = f.json(ownerPaths.components);
++  const duplicate = components.entries.find(item => item.kind === 'component');
++  f.write(ownerPaths.components, { ...components, entries: [...components.entries, duplicate] });
++  const repeated = f.run('--write');
++  assert.equal(repeated.status, 1);
++  assert.match(repeated.stderr, /Duplicate component name/);
++  f.write(ownerPaths.components, components);
++  f.write(ownerPaths.commands, f.read(ownerPaths.commands) + "\nexport const ORPHAN_COMMAND_ID = 'fixture.orphan';\n");
++  const orphan = f.run('--write');
++  assert.equal(orphan.status, 1);
++  assert.match(orphan.stderr, /cannot resolve ORPHAN_COMMAND_ID.*fixture\.orphan/);
++  assert.equal(f.read(tokenFile), original);
++});
++
++test('a selected catalog with only the token owner produces empty component and command sets', t => {
++  const f = fixture(t);
++  const path = 'config/package-catalog.json';
++  const catalog = f.json(path);
++  catalog.packages = catalog.packages.filter(item => item.name === '@gui3/tokens');
++  f.write(path, catalog);
++  succeeds(f.run('--write'));
++  assert.deepEqual(f.json(generated('component-registry')).packages, []);
++  assert.deepEqual(f.json(generated('command-registry')).commands, []);
++  assert.ok(f.json(generated('token-manifest')).tokens.length > 0);
++});
+diff --git a/tools/consistency/guideline-references.mjs b/tools/consistency/guideline-references.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1649743b4ebde2f1b07a577e66fdefff5dd91233
+--- /dev/null
++++ b/tools/consistency/guideline-references.mjs
+@@ -0,0 +1,121 @@
++import { existsSync, globSync, readFileSync, realpathSync, statSync } from 'node:fs';
++import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
++
++const external = /^[a-z][a-z\d+.-]*:/i;
++const rootFiles = new Set(['AGENTS.md', 'CLAUDE.md', 'GEMINI.md', 'README.md', 'CONTRIBUTING.md', 'package.json', 'package-lock.json']);
++const managers = new Set(['npm', 'pnpm']);
++const builtins = new Set(['install', 'i', 'ci', 'pack', 'list', 'ls', 'version', 'help', 'exec', 'dlx']);
++const shellTools = new Set(['cd', 'pwd', 'git', 'node', 'python', 'python3', 'py', 'npm', 'pnpm']);
++
++function inside(root, target) {
++  const tail = relative(root, target);
++  return !isAbsolute(tail) && tail !== '..' && !tail.startsWith('..' + sep);
++}
++
++function looksLikePath(value) {
++  if (value.startsWith('@') || external.test(value) || /\s/.test(value)) return false;
++  return rootFiles.has(value) || /^(?:\.{1,2}\/|\/|[\w.-]+\/[\w.*?/#-]+)/.test(value);
++}
++
++export function markdownTargets(line) {
++  // File links support a title, angle-bracket paths with spaces and one level of filename parentheses.
++  const target = /\]\(\s*(?:<([^>]+)>|((?:[^\s()\\]|\\.|\([^()\s]*\))+))(?:\s+(?:"[^"]*"|'[^']*'|\([^()]*\)))?\s*\)/g;
++  const found = [...line.matchAll(target)].map(match => match[1] ?? match[2]);
++  const reference = line.match(/^\s{0,3}\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))/);
++  if (reference) found.push(reference[1] ?? reference[2]);
++  return found;
++}
++
++function shellTokens(command) {
++  return (command.match(/"(?:[^"\\]|\\.)*"|'[^']*'|[^\s]+/g) ?? []).map(t => t.replace(/^(['"])(.*)\1$/, '$2'));
++}
++
++export function checkReferences({ root, file, text, shell, warn }) {
++  function checkPath(value, base) {
++    if (!value || value.startsWith('#') || (external.test(value) && !/^file:/i.test(value))) return;
++    let path;
++    try {
++      path = decodeURIComponent(value.split(/[?#]/, 1)[0]).replace(/\\([() ])/g, '$1');
++    } catch {
++      warn('path', 'Invalid escaped path ' + value);
++      return;
++    }
++    if (!path) return;
++    const target = resolve(base, path);
++    if (!inside(root, target) || isAbsolute(path) || /^file:/i.test(path)) {
++      warn('path', 'Expected a path inside the repository: ' + value);
++      return;
++    }
++    const candidates = path.includes('*') ? globSync(relative(root, target).split(sep).join('/'), { cwd: root }).map(p => resolve(root, p)) : [target];
++    if (!candidates.some(p => existsSync(p) && inside(root, realpathSync(p)))) {
++      warn('path', 'Missing repository target ' + value);
++    }
++  }
++
++  function checkCommand(segment, explicit) {
++    const [command, ...args] = shellTokens(segment.trim().replace(/^\$\s+/, ''));
++    if (!command) return;
++    if (!shellTools.has(command)) {
++      if (explicit && !command.startsWith('#')) warn('command', 'Unrecognized documented command ' + command);
++      return;
++    }
++    if (command === 'cd') {
++      if (args[0]) checkPath(args[0], root);
++      return;
++    }
++    if (!managers.has(command)) {
++      if (command !== 'git') {
++        for (const arg of args) {
++          if (looksLikePath(arg) || /^[\w.-]+\.(?:mjs|cjs|js|py)$/.test(arg)) checkPath(arg, root);
++        }
++      }
++      return;
++    }
++    // npm/pnpm scripts resolve against the root manifest unless an explicit package directory is given.
++    const prefix = args.findIndex(arg => ['--prefix', '--dir', '-C'].includes(arg));
++    const base = prefix >= 0 && args[prefix + 1] ? resolve(root, args[prefix + 1]) : root;
++    if (prefix >= 0) {
++      if (!args[prefix + 1]) { warn('command', 'Missing package directory in ' + segment); return; }
++      checkPath(args[prefix + 1], root);
++      args.splice(prefix, 2);
++    }
++    if (!inside(root, base)) return;
++    const run = args[0] === 'run' || args[0] === 'run-script';
++    const script = run ? args[1] : args[0];
++    if (!script || script.startsWith('-') || (!run && builtins.has(script))) return;
++    const manifest = resolve(base, 'package.json');
++    if (!existsSync(manifest) || !statSync(manifest).isFile()) { warn('command', 'No package.json for ' + segment); return; }
++    try {
++      const { scripts = {} } = JSON.parse(readFileSync(manifest, 'utf8'));
++      if (!Object.hasOwn(scripts, script)) warn('command', 'Undefined package script ' + script + ' in ' + relative(root, manifest));
++      else if (!run && command === 'npm' && !['test', 'start', 'stop', 'restart'].includes(script)) {
++        warn('command', 'Use npm run ' + script + ' for a package script');
++      }
++    } catch (error) {
++      warn('command', 'Cannot read ' + relative(root, manifest) + ': ' + error.message);
++    }
++  }
++
++  function checkSnippet(snippet, isShell) {
++    const value = snippet.trim();
++    const first = value.replace(/^\$\s+/, '').split(/\s+/, 1)[0];
++    if (isShell || shellTools.has(first) || /^\$\s/.test(value) || /^[\w-]+\s+--[a-z]/.test(value)) {
++      for (const segment of value.split(/\s*(?:&&|\|\||;)\s*/)) checkCommand(segment, true);
++    } else if (looksLikePath(value)) {
++      checkPath(value, value.startsWith('./') || value.startsWith('../') ? resolve(root, dirname(file)) : root);
++    }
++  }
++
++  if (shell) { checkSnippet(text, true); return; }
++  for (const target of markdownTargets(text)) checkPath(target, resolve(root, dirname(file)));
++  // A link's label can be illustrative. The destination, not the label, is the checked path.
++  const prose = text.replace(/\[([^\]]*)\]\(/g, (_all, label) => '[' + label.replace(/`/g, '') + '](');
++  for (const [, snippet] of prose.matchAll(/`([^`\n]+)`/g)) checkSnippet(snippet, false);
++  const unformatted = text.replace(/`[^`]*`|\[[^\]]*\]\([^\n]*?\)|https?:\/\/\S+/g, ' ');
++  for (const token of unformatted.matchAll(/(?:^|[\s(])((?:\.agent|\.github|tools|packages|config|docs|plans-specs|references)\/[\w./*?%-]+)/g)) {
++    checkPath(token[1].replace(/\.+$/, ''), root);
++  }
++  for (const match of unformatted.matchAll(/\b(?:npm|pnpm)\s+run(?:-script)?\s+[\w:@-]+|\bpnpm\s+[\w-]+:[\w:-]+/g)) {
++    checkSnippet(match[0], true);
++  }
++}
+diff --git a/tools/consistency/package-layers.json b/tools/consistency/package-layers.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..60205b4e97949ba972b2795ecc68143dc55264ec
+--- /dev/null
++++ b/tools/consistency/package-layers.json
+@@ -0,0 +1,8 @@
++{
++  "app": { "nodes": [], "identities": [] },
++  "features": { "nodes": ["N08", "N09", "N10", "N11"], "identities": [] },
++  "shared-ui": { "nodes": ["N06", "N07"], "identities": [] },
++  "core": { "nodes": ["N01", "N05"], "identities": ["@gui3/echarts-offline-bridge"] },
++  "tokens": { "nodes": ["N03"], "identities": [] },
++  "tooling": { "nodes": ["N04", "N13"], "identities": ["@gui3/atlas-framework"] }
++}
+diff --git a/tools/consistency/source-suppressions.mjs b/tools/consistency/source-suppressions.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..4267b742fbf20ceef0318b7f29c572e58bc36bae
+--- /dev/null
++++ b/tools/consistency/source-suppressions.mjs
+@@ -0,0 +1,76 @@
++const directive = /^(?:@ts-(?:ignore|nocheck|expect-error)\b|(?:eslint|stylelint)-disable(?:-next-line|-line)?\b)/;
++const override = /(?:^|\s)@consistency-override\(([A-Z][A-Z0-9]*-\d+), ([A-Z][A-Z0-9]*-\d+|#\d+)\):[ \t]+\S/;
++
++// Inspect comments, so a quoted fixture or an emitted diagnostic is not a directive.
++function commentLines(source, css) {
++  let quote = '', block = false;
++  return source.split(/\r?\n/).map(line => {
++    const result = [];
++    for (let i = 0; i < line.length;) {
++      if (block) {
++        const end = line.indexOf('*/', i);
++        result.push(line.slice(i, end < 0 ? undefined : end));
++        if (end < 0) break;
++        block = false;
++        i = end + 2;
++      } else if (quote) {
++        if (line[i] === '\\') { i += 2; continue; }
++        if (line[i] === quote) quote = '';
++        i++;
++      } else if (line.startsWith('/*', i)) {
++        block = true;
++        i += 2;
++      } else if (!css && line.startsWith('//', i)) {
++        result.push(line.slice(i + 2));
++        break;
++      } else {
++        if (line[i] === '"' || line[i] === "'" || (!css && line[i] === '`')) quote = line[i];
++        i++;
++      }
++    }
++    if (quote !== '`' && !line.endsWith('\\')) quote = '';
++    return result.map(s => s.trim().replace(/^\*\s*|^\/\s*(?=@ts-)/, ''));
++  });
++}
++
++// One context line on each side lets us recheck a suppression whose marker
++// was removed or separated, without policing untouched legacy directives.
++export function changedLines(patch) {
++  const lines = new Set();
++  let next = 0, precedingMarker = false, checkNextContext = false;
++  for (const line of patch.split('\n')) {
++    const hunk = line.match(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/);
++    if (hunk) {
++      next = Number(hunk[1]);
++      precedingMarker = checkNextContext = false;
++    } else if (next && line.startsWith('+')) {
++      lines.add(next++);
++      if (precedingMarker) checkNextContext = true;
++    } else if (next && line.startsWith('-')) {
++      if (line.includes('@consistency-override(')) checkNextContext = true;
++    } else if (next && line.startsWith(' ')) {
++      if (checkNextContext) lines.add(next);
++      precedingMarker = line.includes('@consistency-override(');
++      checkNextContext = false;
++      next++;
++    }
++  }
++  return lines;
++}
++
++export function suppressionIssues(path, source, lines, knownIds) {
++  if (!/(?:@ts-(?:ignore|nocheck|expect-error)|(?:eslint|stylelint)-disable)/.test(source)) return [];
++  const comments = commentLines(source, /\.css$/i.test(path));
++  const issues = [];
++  for (const [index, segments] of comments.entries()) {
++    if (lines && !lines.has(index + 1)) continue;
++    if (!segments.some(value => directive.test(value))) continue;
++    const candidates = [...(comments[index - 1] || []), ...segments];
++    const valid = candidates.some(value => {
++      const marker = value.match(override);
++      return marker && knownIds.has(marker[1]);
++    });
++    if (!valid) issues.push(path + ':' + (index + 1) + ' [SAFE-02] A suppression needs a known rule, ticket and reason in an adjacent @consistency-override comment.');
++  }
++  return issues;
++}
+diff --git a/tools/consistency/verify-all.mjs b/tools/consistency/verify-all.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..86a95b085757dda0f99d8f58e10f022478777177
+--- /dev/null
++++ b/tools/consistency/verify-all.mjs
+@@ -0,0 +1,27 @@
++import { readdirSync } from 'node:fs';
++import { dirname, join, resolve } from 'node:path';
++import { spawnSync } from 'node:child_process';
++import { fileURLToPath } from 'node:url';
++
++const directory = dirname(fileURLToPath(import.meta.url));
++const root = resolve(directory, '../..');
++const tests = readdirSync(directory).filter(name => name.endsWith('.test.mjs')).sort()
++  .map(name => join(directory, name));
++const extra = process.argv.slice(2);
++if (extra[0] === '--') extra.shift();
++const stages = [
++  ['Canonical instructions', ['tools/consistency/check-guidelines.mjs']],
++  ['Generated catalogs', ['tools/consistency/generate-registries.mjs', '--check']],
++  ['Package boundaries', ['tools/consistency/check-boundaries.mjs']],
++  ['Repository contracts', ['tools/repository/package-workflow.mjs', 'check']],
++  ['Consistency and repository regressions', ['--test', ...tests, 'tools/repository/package-workflow.test.mjs']],
++  ['Release-checker regressions', ['--test', 'tools/repository/verify-release.test.mjs']],
++  ['Changed package gates', ['tools/consistency/check-affected.mjs', ...extra]]
++];
++for (const [name, args] of stages) {
++  console.log('\n' + name);
++  const result = spawnSync(process.execPath, args, { cwd: root, stdio: 'inherit' });
++  if (result.error) console.error(result.error.message);
++  if (result.status !== 0) process.exit(result.status ?? 1);
++}
++console.log('\nAll applicable consistency gates passed.');

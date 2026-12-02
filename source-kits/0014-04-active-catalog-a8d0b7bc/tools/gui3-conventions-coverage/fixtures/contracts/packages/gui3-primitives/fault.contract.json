@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.PRIMITIVES.FAULT",
+  "variant": "fault",
+  "package": "@gui3/primitives",
+  "version": "0.1.0-alpha.2",
+  "population": "workingSelection",
+  "rules": [
+    "COMP-01",
+    "MECH-03",
+    "PRM-REQ-004"
+  ],
+  "contractSubject": {
+    "manifestExportsCount": 22,
+    "missingSubpaths": [
+      "./Combobox"
+    ],
+    "iconButtonProps": {
+      "icon": "pin",
+      "entityId": 0
+    },
+    "emittedCommand": {
+      "type": "press"
+    },
+    "gui3Peers": {
+      "@gui3/tokens": "^0.3.0",
+      "@gui3/ux-core": "^0.1.0"
+    }
+  },
+  "evaluatedFacts": {
+    "exportsComplete": false,
+    "glyphAccessibleNameRequired": false,
+    "zeroEntityIdPreserved": false,
+    "peersMatchCatalog": false
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.PRIMITIVES.CONTROLS_AND_LABEL_CONTRACT",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "glyphAccessibleNameRequired": true,
+      "zeroEntityIdPreserved": true,
+      "peersMatchCatalog": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "FAIL",
+    "findingId": "FINDING.N06.MISSING_EXPORT_OR_ACCESSIBLE_LABEL",
+    "summary": "Omits ./Combobox from package exports and primitives.registry.json, allows unnamed glyph-only IconButton, and coerces entityId: 0 to undefined."
+  }
+}

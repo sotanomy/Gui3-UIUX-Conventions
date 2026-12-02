@@ -1,0 +1,18 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/opt/node-tools/')('playwright');
+const [,, kit] = process.argv;
+const b = await chromium.launch(); const ctx = await b.newContext({viewport:{width:1440,height:900}, offline:true});
+const p = await ctx.newPage(); const f = ()=>p.evaluate(()=>{const a=document.activeElement; return a?.tagName+' '+(a?.getAttribute('aria-label')||a?.textContent||'').trim().slice(0,40)});
+await p.goto('file://'+kit+'/START-HERE.html'); await p.waitForTimeout(400);
+await p.getByRole('button', {name:'Find state'}).click(); console.log('after Find focus:', await f());
+await p.keyboard.type('Preserved draft'); await p.waitForTimeout(200);
+console.log('results:', await p.getByRole('region', {name:'Find a state'}).ariaSnapshot().catch(e=>'?'+e));
+await p.keyboard.press('Enter'); await p.waitForTimeout(300);
+console.log('after Enter URL', p.url().split('#')[1], 'focus', await f(), 'draft', await p.getByRole('textbox', {name:/Draft byte/}).inputValue());
+await p.getByRole('button', {name:'Pin state'}).click(); await p.waitForTimeout(200);
+console.log('pin btn now:', await p.getByRole('button', {name:/pin/i}).allInnerTexts());
+await p.goto('file://'+kit+'/START-HERE.html#case=dialog-return&state=ready'); await p.waitForTimeout(400);
+console.log('DIALOG case preview:', (await p.locator('article').ariaSnapshot()).slice(0,1500));
+console.log('inspector:', (await p.getByRole('complementary', {name:'State inspector'}).ariaSnapshot()).slice(0,800));
+await p.goto('file://'+kit+'/reference/released/gui3-atlas-framework.html#case=dialog-return&state=ready'); await p.waitForTimeout(400);
+console.log('DIALOG case released:', (await p.getByRole('tabpanel').ariaSnapshot()).slice(0,1200), 'URL', p.url().split('#')[1]);
+await b.close();

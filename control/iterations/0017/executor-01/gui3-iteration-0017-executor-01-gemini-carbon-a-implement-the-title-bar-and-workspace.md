@@ -1,0 +1,41 @@
+# Build the title bar and command navigation
+
+## GUI3 Iteration 0017 \| Executor 01 \| Gemini Carbon A
+
+Implement TB-01 through TB-04 from the pinned r5 fixture. Build the workspace/file and dirty title, command and file search, Back/Forward, View and reversible layout actions. Use the exact opener for Escape and keep narrow actions keyboard reachable. Own only the titlebar subtree and its local tests. File 01-titlebar-preview.zip and 01-titlebar-contract.json independently, then 01-titlebar.patch and 01-titlebar-handoff.json with hashes, scoped script/Playwright results and region crops.  
+[Full execution plan](../../gui3-execution-plan-iteration-0017-atlas-framework-make-the-vs-code-title-bar-and-sta.md)     [File outputs in 01](.)     [Iteration status register](../../gui3-iteration-handoffs-status-and-evidence.md)
+
+# Start independently
+
+Extract the 385,834-byte start kit and run node verify-start.mjs with Node 24\. SHA-256 fa9d53a45e7ddabe77447bed1bface712b2046f66b624c60d5fd0c9733225fa8. It contains replay-baseline.cjs, observed PNGs, an engine/profile manifest, a shared TypeScript boundary, fixture.json, case-matrix.json and a source crosswalk.  
+[Verified start kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0017-Start-Kit.zip)     [Release HTML and states](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Atlas-Framework-Offline.zip)     [Release source](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Atlas-Framework-Developer-Kit.zip)     [Offline React dependencies and fixtures](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0015-Atlas-Design-Review.zip)     [R5 source transport](../../0013/shared-input-r5-full-git-bundle-in-four-parts-for-independent-repl)     [Prior status and output register](../../gui3-iteration-handoffs-status-and-evidence.md)  
+Build from GUI3 r5 6db2fa4720dd21761ae8a3631e52c732efa4282a, tree a388390d65d9bb4f3720c91554321b701d8497e8, and the selected package @gui3/atlas-framework@0.1.0-alpha.1. Source TSX lives under packages/gui3-atlas-framework. The existing public AtlasFrame already accepts titlebar and statusbar content. ConventionAtlas currently supplies their contents. Preserve the existing default exports, case navigation, theme and density, static casebook, and region ownership.  
+Assigned cases: TB-01 through TB-04. Your first deliverable is 01-titlebar-preview.zip and 01-titlebar-contract.json. Your final filing is 01-titlebar.patch and 01-titlebar-handoff.json.
+
+## Write scope
+
+Own additions under packages/gui3-atlas-framework/src/workbench/titlebar/ with associated scoped tests and a specimen in that subtree. Submit the patch relative to r5. 04 owns the normal demo entry, public exports, shared types and registry. Use the WorkbenchPorts declarations from the kit and an isolated fixture adapter for your first run.
+
+## Build the interaction
+
+Use the pinned BrowserTitlebarPart, CommandCenterControl and WindowTitle and the existing Container Atlas WorkbenchTitlebar.tsx and @gui3/containers CommandPalette as references. Inspect their actual focus and dismissal contracts. Implement pointer, Enter and keyboard shortcuts for file and command modes. Dispatch the real command through the host adapter; preserve existing Find state or an equivalent reachable case-search action.
+
+## Reproduce the exact history and title states
+
+Start in Chip-X with signals.ts. Open timing.ts, make and save a fixture edit, then visit signals.ts and exercise Back/Forward with caret restoration. After Back, open notes.txt and confirm Forward disables. Capture opener focus on cancellation and the activated editor on acceptance. Test a disabled endpoint without changing history.
+
+## Layout and native scope
+
+Display and restore Explorer, Panel and the whole status bar through View/Layout. Check widths and themes without losing the current draft or focus. Include a name and keyboard path for each compact overflow action. Record platform-dependent caption buttons, drag/no-drag regions, double-click and menu variations in the host crosswalk; implement native dispatch only through a real available host service.
+
+## Acceptance and filing
+
+File the working isolated preview, its editable TSX, the source-to-command crosswalk, direct input revisions, fixture, own test results and required crops. A visible icon, matching label or working external demo cannot establish command success. After the first filing, supply an additive patch, byte counts, SHA-256 and a handoff for 04\. Any unmet host or visual row retains its reason and owner.
+
+# Evidence and acceptance
+
+For every scoped case file the subject version and SHA, source and output links, script command and exit, behavioral expectation and observation, and visual status. Instrument the changed executable source and report covered/total lines and branches per named file with uncovered ranges. Preserve baseline, candidate and difference crops, stable locators, bounds, viewport, DPR, engine/version, theme, focus, threshold and reviewer. Retain a context shot for each flow. Preserve independent results of FAIL, BLOCKED and NEEDS\_BASELINE with a next owner.  
+Use the same fixture, externally visible command behavior and the applicable Code-OSS rule in every submission. Check the expected regions and retained focus at 320, 960 and 1440 CSS px and in light, dark and both high-contrast themes. Collect independent Windows evidence for host-level claims.  
+[Development router v7](../../../skills/01.-gui3-shared-prompt-context-v7-engineering-constitution-and-task-routing.md)     [GOV-COV-001](../../../../latest-standard/gui3-plans-specs/gui3-development-standard-rule-ownership-routed-checks-and-handoff.md)     [Geometry contract](../../../../latest-standard/gui3-standards/workbench.json)     [Semantic tokens](../../../../latest-standard/gui3-plans-specs/gui3-wave-summary-rollups/n03.-gui3-tokens-sota-high-quality-performance-ponytail-spec.md)     [GUI3 Icon Atlas 6.5.2](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-app-icon-atlas-v6.5.2-source.zip)     [GUI3 fork/host specification](../../../../latest-standard/gui3-plans-specs/04.-gui3-code-oss-bridge-fork-delivery-specs-n15n16.md)  
+[Code-OSS title bar](https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/browser/parts/titlebar/titlebarPart.ts)     [Command Center](https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/browser/parts/titlebar/commandCenterControl.ts)     [Native Windows title bar](https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/electron-browser/parts/titlebar/titlebarPart.ts)     [Status item model](https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/browser/parts/statusbar/statusbarModel.ts)     [Status keyboard actions](https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/browser/parts/statusbar/statusbarActions.ts)     [Editor status commands](https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/browser/parts/editor/editorStatus.ts)  
+[Design reference for the title bar](https://ui-container-atlas.duongtu.chatgpt.site/#container=codeoss.title-bar&state=default&tab=preview)     [Design reference for the status bar](https://ui-container-atlas.duongtu.chatgpt.site/#container=codeoss.status-bar&state=default&tab=preview)     [Actual current bar screenshots](../GUI3-0017-Title-and-Status-Bars.png)     [Existing test and screenshot kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0016-Evidence-Kit.zip)     [Published r5 test harness](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Conventions-Coverage-r5-Reference-Tests.zip)     [Inspect 0015 freeze](../../0015/executor-04/04-integrated-freeze.json)

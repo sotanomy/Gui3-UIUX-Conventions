@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "gui3-release-verification/v1",
+  "overallStatus": "passed",
+  "exitCode": 0,
+  "release": "2026-12-01-r5",
+  "inputsUntouched": true,
+  "environment": {
+    "python": "3.12.14",
+    "platform": "linux"
+  },
+  "inputs": {
+    "selection": {
+      "path": "suite-r5/controls/GUI3-r5-selection.json",
+      "sha256": "70f03e36ed8216756d96598d191549f5116823fb28cfc7fbe22b1bb8c0695421"
+    },
+    "runtimeZip": {
+      "supplied": true,
+      "path": "suite-r5/qa/published-downloads/GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip",
+      "exists": true,
+      "bytes": 93302884,
+      "sha256": "72359fb765457c19493fa38a268a6df01273bda0d39bcc8f24e83d897274ea39"
+    },
+    "repoZip": {
+      "supplied": true,
+      "path": "suite-r5/qa/published-downloads/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip",
+      "exists": true,
+      "bytes": 7976065,
+      "sha256": "11fabd5405cc5c7a0132e56be96ac65192934007e1d2f3a442ba110776190c57"
+    },
+    "bundle": {
+      "supplied": true,
+      "path": "suite-r5/qa/published-downloads/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle",
+      "exists": true,
+      "bytes": 22312256,
+      "sha256": "e7461b1b288b17b6f9ca171fa715b7a1de8dade3a0a621f80a0253f165b72d32"
+    },
+    "checksums": {
+      "supplied": true,
+      "path": "suite-r5/qa/published-downloads/GUI3-Latest-Standard-2026-12-01-r5.sha256",
+      "exists": true,
+      "bytes": 358,
+      "sha256": "b96ee0a8103e9c0e23028feccd541a0b08cdddbcdfbe7a21feb57b59998a7c0a"
+    },
+    "driveInventory": {
+      "supplied": true,
+      "path": "suite-r5/controls/GUI3-r5-drive-inventory.json",
+      "exists": true,
+      "bytes": 41293,
+      "sha256": "a2f15fc7e4141d6f4401adc0379e92f9e46122e0197d8ce9b4f1045529aadd82"
+    }
+  },
+  "sections": {
+    "outer_receipt": {
+      "status": "passed",
+      "receiptSha256": "b96ee0a8103e9c0e23028feccd541a0b08cdddbcdfbe7a21feb57b59998a7c0a",
+      "entries": {
+        "runtime_zip": {
+          "receiptFilename": "GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip",
+          "expectedSha256": "72359fb765457c19493fa38a268a6df01273bda0d39bcc8f24e83d897274ea39",
+          "localFilename": "GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip",
+          "observedSha256": "72359fb765457c19493fa38a268a6df01273bda0d39bcc8f24e83d897274ea39",
+          "bytes": 93302884,
+          "status": "passed"
+        },
+        "repo_zip": {
+          "receiptFilename": "GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip",
+          "expectedSha256": "11fabd5405cc5c7a0132e56be96ac65192934007e1d2f3a442ba110776190c57",
+          "localFilename": "GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip",
+          "observedSha256": "11fabd5405cc5c7a0132e56be96ac65192934007e1d2f3a442ba110776190c57",
+          "bytes": 7976065,
+          "status": "passed"
+        },
+        "bundle": {
+          "receiptFilename": "GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle",
+          "expectedSha256": "e7461b1b288b17b6f9ca171fa715b7a1de8dade3a0a621f80a0253f165b72d32",
+          "localFilename": "GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle",
+          "observedSha256": "e7461b1b288b17b6f9ca171fa715b7a1de8dade3a0a621f80a0253f165b72d32",
+          "bytes": 22312256,
+          "status": "passed"
+        }
+      }
+    },
+    "runtime_membership": {
+      "status": "passed",
+      "totalMembers": 105,
+      "expectedMembers": 105,
+      "manifestListedMembers": 103
+    },
+    "runtime_hashes": {
+      "status": "passed",
+      "verifiedMemberHashes": 105
+    },
+    "packages": {
+      "status": "passed",
+      "selectedPackageCount": 13,
+      "verifiedIdentities": [
+        "@gui3/atlas-framework@0.1.0-alpha.1",
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/echarts-offline-bridge@5.6.1",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/lint@0.1.0",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/standards@0.4.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tokens@0.4.0",
+        "@gui3/tree@0.1.0-alpha.1",
+        "@gui3/ux-core@0.1.0"
+      ],
+      "formalPins": {
+        "@gui3/charts": "0.1.0",
+        "@gui3/lint": "0.1.0",
+        "@gui3/standards": "0.4.1",
+        "@gui3/tokens": "0.4.0",
+        "@gui3/ux-core": "0.1.0"
+      }
+    },
+    "demos": {
+      "status": "passed",
+      "distinctDedicatedDemos": 13
+    },
+    "compatibility": {
+      "status": "passed",
+      "compatibilityArchives": [
+        "compatibility/gui3-containers-0.1.0-alpha.3.tgz"
+      ],
+      "lockedExternalPeerCount": 10
+    },
+    "references": {
+      "status": "passed",
+      "localReferenceAssets": [
+        "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1.html",
+        "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1-source.zip",
+        "packages/gui3-table/gui3-table-atlas/table-atlas-configured-table-2.7.3.tgz"
+      ],
+      "optionalExternalAssets": [
+        "ui-container-atlas-v0.8.1-html.zip"
+      ]
+    },
+    "held_exclusions": {
+      "status": "passed",
+      "heldIdentitiesChecked": [
+        "@gui3/patterns@0.1.0-alpha.1"
+      ]
+    },
+    "git_parity": {
+      "tag": "release/repo-2026-12-01-r5",
+      "repoZipTrackedFiles": 2113,
+      "repoZipTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+      "repoZipComment": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "repoZipRootCheckExitCode": 0,
+      "advertisedRefs": [
+        "HEAD",
+        "refs/heads/main",
+        "refs/tags/release/repo-2026-11-30-r3.1",
+        "refs/tags/release/repo-2026-11-30-r4",
+        "refs/tags/release/repo-2026-12-01-r4.1",
+        "refs/tags/release/repo-2026-12-01-r5",
+        "refs/tags/release/source-2026-11-30-r3"
+      ],
+      "cloneDefaultBranch": "main",
+      "mainCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "peeledTagCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "bundleTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+      "bundleCloneRootCheckExitCode": 0,
+      "zipMatchesBundleTag": true,
+      "status": "passed"
+    },
+    "drive_snapshot": {
+      "status": "passed",
+      "observationMode": "offline_snapshot",
+      "capturedAt": "2026-11-30T19:00:06Z",
+      "observedItemCount": 112,
+      "liveDriveObservation": {
+        "status": "unverified",
+        "mode": "offline_no_credentials",
+        "detail": "Offline verifier performs zero live Google Drive API requests; Drive checks use the supplied dated snapshot."
+      }
+    },
+    "strict_consumer_replay": {
+      "status": "passed",
+      "exitCode": 0
+    }
+  },
+  "findingCount": 0,
+  "findings": []
+}

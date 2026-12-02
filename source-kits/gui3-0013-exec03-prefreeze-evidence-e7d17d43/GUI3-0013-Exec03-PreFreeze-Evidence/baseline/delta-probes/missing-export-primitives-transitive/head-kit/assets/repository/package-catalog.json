@@ -1,0 +1,422 @@
+{
+  "baseline": "2026-12-01-r5",
+  "repositoryTag": "release/repo-2026-12-01-r5",
+  "previousRepositoryTag": "release/repo-2026-12-01-r4.1",
+  "runtimeArchive": "GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip",
+  "distributionRegister": "https://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit#gid=480263902",
+  "releaseFiles": "https://drive.google.com/drive/folders/1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM",
+  "releaseIndex": "https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit",
+  "packages": [
+    {
+      "name": "@gui3/atlas-framework",
+      "version": "0.1.0-alpha.1",
+      "status": "Selected working alpha",
+      "directory": "packages/gui3-atlas-framework",
+      "approvedPin": null,
+      "packageSha256": "586562476e5bc697260705d6d72266336146de9b8f0f2bba7ca4419ea925950c",
+      "publicExports": [
+        ".",
+        "./casebook",
+        "./package.json",
+        "./registry",
+        "./styles.css"
+      ],
+      "gui3Peers": {
+        "@gui3/tokens": "0.4.0",
+        "@gui3/ux-core": "0.1.0"
+      },
+      "selectionRecord": {
+        "accountableRole": "Atlas Framework owner",
+        "demonstratedUse": "The register draft, dialog focus return and track-settings examples passed. The React source tab exposed the code and returned to live preview offline.",
+        "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"
+      }
+    },
+    {
+      "name": "@gui3/charts",
+      "version": "0.1.0",
+      "status": "Mature pin",
+      "directory": "packages/gui3-charts",
+      "approvedPin": "0.1.0",
+      "packageSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "publicExports": [
+        ".",
+        "./AreaChart",
+        "./BarChart",
+        "./Heatmap",
+        "./LineChart",
+        "./ScatterChart",
+        "./Sparkline",
+        "./echarts-options",
+        "./node.graph.json",
+        "./package.json",
+        "./registry",
+        "./registry/charts.registry.json",
+        "./registry/charts.registry.schema.json",
+        "./registry/node.graph.schema.json",
+        "./styles.css"
+      ],
+      "gui3Peers": {
+        "@gui3/tokens": "0.4.0",
+        "@gui3/ux-core": "0.1.0",
+        "@gui3/primitives": "0.1.0-alpha.2",
+        "@gui3/containers": "0.1.0-alpha.3"
+      },
+      "node": "N11",
+      "selectionRecord": {
+        "accountableRole": "N11 owner + release coordinator",
+        "demonstratedUse": "In offline Chromium, the Table control exposed the first 64 samples of the 50,000-sample LineChart with three rail values and point IDs. Native rendering and physical cadence have separate gates.",
+        "evidenceUrl": "https://drive.google.com/file/d/1oinnZyogfVR8USxys_H4BPlv-GLcNa-l/view",
+        "hostCompatibility": "Charts 0.1.0 requires Containers alpha.3 exactly in a shared host."
+      }
+    },
+    {
+      "name": "@gui3/containers",
+      "version": "0.1.0-alpha.5",
+      "status": "Selected working alpha",
+      "directory": "packages/gui3-containers",
+      "approvedPin": null,
+      "packageSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "publicExports": [
+        ".",
+        "./package.json",
+        "./registry",
+        "./registry/containers.registry.json",
+        "./styles.css"
+      ],
+      "gui3Peers": {
+        "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
+        "@gui3/tokens": "^0.4.0",
+        "@gui3/ux-core": "^0.1.0"
+      },
+      "node": "N07",
+      "selectionRecord": {
+        "accountableRole": "N07 owner",
+        "demonstratedUse": "Code-OSS-style vertical group selection and per-group horizontal views, pinning, overflow and keyboard focus. Seven Container Atlas routes passed offline in Chromium and Firefox.",
+        "evidenceUrl": "https://docs.google.com/document/d/1CAQfL3vp_FFs8Dt3G3VrCGPFemAauZd0/edit?usp=drivesdk&ouid=111787059483450456582&rtpof=true&sd=true",
+        "hostCompatibility": "Standalone alpha.5. Shared workbenches with Charts, Tree, Table or Forms continue to use alpha.3."
+      }
+    },
+    {
+      "name": "@gui3/echarts-offline-bridge",
+      "version": "5.6.1",
+      "status": "Scoped SVG acceptance",
+      "directory": "packages/gui3-echarts-offline-bridge",
+      "approvedPin": null,
+      "packageSha256": "afce9a2ee455003f364bedd0f29891c13c8510d38d9c292b5eb22bf121012f9b",
+      "publicExports": [
+        ".",
+        "./package.json"
+      ],
+      "gui3Peers": {},
+      "selectionRecord": {
+        "accountableRole": "N11 integration owner",
+        "demonstratedUse": "Chromium at 320 and 1280 px exercised the SVG cases, accessible table, row 1 History and exact Escape focus return. Canvas F-1c remains open.",
+        "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"
+      }
+    },
+    {
+      "name": "@gui3/forms",
+      "version": "0.1.0-alpha.2",
+      "status": "Selected working alpha",
+      "directory": "packages/gui3-forms",
+      "approvedPin": null,
+      "packageSha256": "b264a9379ccf24199c98f757c9fc1797717e412ca98b7891c80d67e43a02f3d6",
+      "publicExports": [
+        ".",
+        "./ArrayField",
+        "./HexAddressField",
+        "./InspectorRow",
+        "./NumericField",
+        "./PropertyInspector",
+        "./SchemaForm",
+        "./ValidationSummary",
+        "./package.json",
+        "./registry",
+        "./registry/forms.registry.json",
+        "./schema",
+        "./styles.css",
+        "./validation"
+      ],
+      "gui3Peers": {
+        "@gui3/containers": "0.1.0-alpha.2 || 0.1.0-alpha.3",
+        "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
+        "@gui3/tokens": "^0.4.0",
+        "@gui3/ux-core": "^0.1.0"
+      },
+      "node": "N09",
+      "selectionRecord": {
+        "accountableRole": "N09 owner",
+        "demonstratedUse": "All routes run against supported Containers alpha.3. Strict empty-cache install locked 14 packages. Both browsers exercised field validation, array edits, theme/density and exact hidden-field focus at 320 and 1040 px.",
+        "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+        "hostCompatibility": "Forms alpha.2 accepts Containers alpha.2 or alpha.3. Use alpha.3 for the shared workbench."
+      }
+    },
+    {
+      "name": "@gui3/lint",
+      "version": "0.1.0",
+      "status": "Mature pin",
+      "directory": "packages/gui3-lint",
+      "approvedPin": "0.1.0",
+      "packageSha256": "ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51",
+      "publicExports": [
+        ".",
+        "./eslint",
+        "./eslint-config",
+        "./registry",
+        "./stylelint",
+        "./stylelint-config"
+      ],
+      "gui3Peers": {
+        "@gui3/tokens": "^0.4.0 || ^1.0.0",
+        "@gui3/standards": "^0.4.1 || ^1.0.0",
+        "@gui3/icons-meta": "*"
+      },
+      "node": "N04",
+      "selectionRecord": {
+        "accountableRole": "Release coordinator",
+        "demonstratedUse": "Three fixture repairs reproduced six CLI errors dropping to zero. Both browsers exercised six before/after states and keyboard diagnostic targets. The Atlas edition is 1.0.0 for package 0.1.0.",
+        "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"
+      }
+    },
+    {
+      "name": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "status": "Selected working alpha",
+      "directory": "packages/gui3-primitives",
+      "approvedPin": null,
+      "packageSha256": "2fe4ae5fa609c3d8458a6b1e31e2f8b1ecec86267cad1315ba171d4c45dfc428",
+      "publicExports": [
+        ".",
+        "./Badge",
+        "./Button",
+        "./ButtonGroup",
+        "./CloseButton",
+        "./CopyButton",
+        "./DropdownButton",
+        "./HoverCard",
+        "./IconButton",
+        "./Input",
+        "./Kbd",
+        "./Popover",
+        "./SegmentedButton",
+        "./Select",
+        "./Skeleton",
+        "./SplitButton",
+        "./ToggleButton",
+        "./Tooltip",
+        "./package.json",
+        "./registry",
+        "./registry/primitives.registry.json",
+        "./styles.css"
+      ],
+      "gui3Peers": {
+        "@gui3/tokens": "^0.4.0",
+        "@gui3/ux-core": "^0.1.0"
+      },
+      "node": "N06",
+      "selectionRecord": {
+        "accountableRole": "N06 owner",
+        "demonstratedUse": "The package-specific Signal Inspector exercised signal selection and pinning, the split command and nested overlays with focus return. Chromium and Firefox each passed 14 cases, including eight automated accessibility scans.",
+        "evidenceUrl": "https://drive.google.com/file/d/1ASJGwxu2F0qy3oz2k1xI7YED6F3zk1dQ/view"
+      }
+    },
+    {
+      "name": "@gui3/qa",
+      "version": "0.1.0-alpha.1",
+      "status": "Selected working alpha",
+      "directory": "packages/gui3-qa",
+      "approvedPin": null,
+      "packageSha256": "af1ad29b20490988d6d226d675640e63acfe9f10cdd325222975746991b1fbec",
+      "publicExports": [
+        ".",
+        "./a11y",
+        "./browser",
+        "./contrast",
+        "./fixtures",
+        "./fonts/custom-icons.css",
+        "./fonts/custom-icons.woff2",
+        "./fonts/gui3-icon.css",
+        "./geometry",
+        "./host",
+        "./matrix",
+        "./node.graph.json",
+        "./package.json",
+        "./report",
+        "./styles.css",
+        "./visual"
+      ],
+      "gui3Peers": {
+        "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2 || ^0.1.0",
+        "@gui3/tokens": "^0.4.0",
+        "@gui3/ux-core": "^0.1.0"
+      },
+      "node": "N13",
+      "selectionRecord": {
+        "accountableRole": "N13 owner",
+        "demonstratedUse": "All five conformance tabs and the 736 px and 530 px geometry controls worked offline. The historical visual baseline and native M4 checks remain open.",
+        "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"
+      }
+    },
+    {
+      "name": "@gui3/standards",
+      "version": "0.4.1",
+      "status": "Mature pin",
+      "directory": "packages/gui3-standards",
+      "approvedPin": "0.4.1",
+      "packageSha256": "5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08",
+      "publicExports": [
+        "./node.graph.json",
+        "./pro-desktop-checklist.json",
+        "./workbench.json"
+      ],
+      "gui3Peers": {},
+      "node": "N01",
+      "selectionRecord": {
+        "accountableRole": "Release coordinator",
+        "demonstratedUse": "Opened the live workbench, filtered the 20 contract metrics to tab height (35 px) and opened command-scope detail in the 27-item desktop checklist.",
+        "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"
+      }
+    },
+    {
+      "name": "@gui3/table",
+      "version": "0.1.0-alpha.2",
+      "status": "Selected working alpha",
+      "directory": "packages/gui3-table",
+      "approvedPin": null,
+      "packageSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "publicExports": [
+        ".",
+        "./node.graph.json",
+        "./package.json",
+        "./registry/node.graph.schema.json",
+        "./registry/table.registry.json",
+        "./registry/table.registry.schema.json",
+        "./styles.css"
+      ],
+      "gui3Peers": {
+        "@gui3/tokens": "0.4.0",
+        "@gui3/ux-core": "0.1.0",
+        "@gui3/primitives": "0.1.0-alpha.2",
+        "@gui3/containers": "0.1.0-alpha.3"
+      },
+      "node": "N10",
+      "selectionRecord": {
+        "accountableRole": "N10 owner",
+        "demonstratedUse": "The package Atlas passed four offline interactions across the source and capabilities panels and the empty and ready grid. Timing, bundle size, native and manual accessibility checks remain open.",
+        "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+        "hostCompatibility": "Table alpha.2 requires Containers alpha.3 exactly."
+      }
+    },
+    {
+      "name": "@gui3/tokens",
+      "version": "0.4.0",
+      "status": "Mature pin",
+      "directory": "packages/gui3-tokens",
+      "approvedPin": "0.4.0",
+      "packageSha256": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d",
+      "publicExports": [
+        ".",
+        "./geometry.dtcg.json",
+        "./package.json",
+        "./palette.dtcg.json",
+        "./profiles",
+        "./registry",
+        "./registry/tokens.registry.json",
+        "./tokens.css"
+      ],
+      "gui3Peers": {},
+      "node": "N03",
+      "generatedExports": {
+        "dist/index.d.ts": "scripts/build.mjs",
+        "dist/index.mjs": "scripts/build.mjs",
+        "dist/tokens.css": "scripts/build.mjs",
+        "registry/tokens.registry.json": "scripts/build.mjs"
+      },
+      "selectionRecord": {
+        "accountableRole": "Release coordinator",
+        "demonstratedUse": "Chromium and Firefox exercised four palettes, runtime override and reset, registry filters and 44 px touch density at 320 and 1040 px. Disabled-text contrast remains profile-specific.",
+        "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"
+      }
+    },
+    {
+      "name": "@gui3/tree",
+      "version": "0.1.0-alpha.1",
+      "status": "Selected working alpha",
+      "directory": "packages/gui3-tree",
+      "approvedPin": null,
+      "packageSha256": "12fb2dd9c6d5ff4b4454522dd15be828aa789ff7d627b3be029cd4b67026f7e7",
+      "publicExports": [
+        ".",
+        "./node.graph.json",
+        "./package.json",
+        "./registry",
+        "./registry/tree.registry.json",
+        "./styles.css"
+      ],
+      "gui3Peers": {
+        "@gui3/ux-core": "0.1.0",
+        "@gui3/primitives": "0.1.0-alpha.2",
+        "@gui3/containers": "0.1.0-alpha.3"
+      },
+      "node": "N08",
+      "selectionRecord": {
+        "accountableRole": "N08 owner",
+        "demonstratedUse": "The 50,000-row Tree exercised keyboard navigation, selection and virtual row windows in both browsers. The independent replay reached 2,880 targets. Sustained target-hardware frame timing remains open.",
+        "evidenceUrl": "https://drive.google.com/file/d/1ut0P0SBTnzGjHmS9nD14AHJSOUMHeAxd/view",
+        "hostCompatibility": "Tree alpha.1 requires Containers alpha.3 exactly."
+      }
+    },
+    {
+      "name": "@gui3/ux-core",
+      "version": "0.1.0",
+      "status": "Mature pin",
+      "directory": "packages/gui3-ux-core",
+      "approvedPin": "0.1.0",
+      "packageSha256": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf",
+      "publicExports": [
+        ".",
+        "./dom",
+        "./icons",
+        "./icons/commercial",
+        "./package.json",
+        "./registry",
+        "./registry/ux-core.registry.json"
+      ],
+      "gui3Peers": {
+        "@gui3/tokens": "^0.4.0"
+      },
+      "node": "N05",
+      "selectionRecord": {
+        "accountableRole": "Release coordinator",
+        "demonstratedUse": "In offline Chromium, Quick Open exposed the public API search. Escape closed the dialog. The 0.2.0 Atlas kit vendors the exact UX Core 0.1.0 tarball.",
+        "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"
+      }
+    }
+  ],
+  "compatibility": [
+    {
+      "name": "@gui3/containers",
+      "version": "0.1.0-alpha.3",
+      "archive": "compatibility/gui3-containers-0.1.0-alpha.3.tgz",
+      "sha256": "fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e",
+      "usedBy": [
+        "@gui3/charts",
+        "@gui3/tree",
+        "@gui3/table",
+        "@gui3/forms"
+      ],
+      "reason": "Charts, Table and Tree pin alpha.3. Forms accepts alpha.2 or alpha.3. The combined strict-peer replay used alpha.3 for all four.",
+      "directory": "compatibility/gui3-containers-0.1.0-alpha.3"
+    }
+  ],
+  "held": [
+    {
+      "node": "N12",
+      "name": "@gui3/patterns",
+      "version": "0.1.0-alpha.1",
+      "reason": "Copied recipe H-1 keyboard navigation, H-2 scroll continuity, H-3 host styling. No previous working distribution identified.",
+      "devAtlasUrl": "https://drive.google.com/file/d/1OVr9ldZ3-8bhuhrP01JIW848TZoJIW4h/view",
+      "decisionUrl": "https://drive.google.com/file/d/1iJXHWsTTlXNTGuO0IDHEP-rxpdqbZP9T/view"
+    }
+  ]
+}

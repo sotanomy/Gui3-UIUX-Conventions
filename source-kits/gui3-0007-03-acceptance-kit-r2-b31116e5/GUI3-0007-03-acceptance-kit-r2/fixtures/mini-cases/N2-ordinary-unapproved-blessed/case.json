@@ -1,0 +1,32 @@
+{
+  "expect": "fail",
+  "layer": "selection membership (no Dev filename pattern)",
+  "blessed": true,
+  "log": [
+    "manifest: added file entry packages/gui3-table/notes.md (shape cloned from packages/gui3-table/gui3-table-0.1.0-alpha.2.tgz)",
+    "manifest: fileCount 11 -> 12",
+    "SHA256SUMS.txt: rebuilt 13 entries",
+    "test-only outer receipt: GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip -> 9a9e3d14105d94357ad6152e6741f246d5997e40d3021aeba758f95d2b87ae69",
+    "test-only snapshot: releases/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip node(s) ['MINI-release-file-0'] digest/bytes set to the candidate file"
+  ],
+  "change": "added innocuous packages/gui3-table/notes.md and rebuilt manifest, sums, receipt",
+  "mustMention": [
+    [
+      "packages/gui3-table/notes.md"
+    ]
+  ],
+  "id": "N2-ordinary-unapproved-blessed",
+  "inputs": {
+    "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "a4a0aadae7a5858179f34b51d7fd7f6c5ec6dfcde27cbe1119505232ebe444fa",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+    "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "9a9e3d14105d94357ad6152e6741f246d5997e40d3021aeba758f95d2b87ae69",
+    "drive-inventory.json": "90caa1f1bd33325d3fba1bd8c80fe80d9b29abd10e11aafea82e30223829bc3a"
+  },
+  "delivery": {
+    "receipt": "GUI3-Mini-Fixture-2026-11-30-m1.sha256",
+    "runtime": "GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip",
+    "repo": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip",
+    "bundle": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle"
+  }
+}

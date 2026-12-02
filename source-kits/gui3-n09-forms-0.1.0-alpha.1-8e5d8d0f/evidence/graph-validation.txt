@@ -1,0 +1,29 @@
+
+GUI3 Graph Validation (17 flat nodes)
+====================================================
+  [OK] Unique IDs, repos, and packages verified.
+  [OK] Zero broken links or self-dependencies.
+  [OK] Domain isolation verified (N02 icons, N10 table, N11 charts).
+  [OK] Runtime + Peer graph is strictly acyclic (DAG).
+  [OK] Full graph (Runtime + Peer + Dev) is strictly acyclic (DAG).
+
+Topological Build Order (Runtime + Peer):
+  L0  N00  gui3-graph              (@gui3/graph)
+  L0  N01  gui3-standards          (@gui3/standards)
+  L1  N02  gui3-icons              (@gui3/icons-meta)
+  L2  N03  gui3-tokens             (@gui3/tokens)
+  L3  N04  gui3-lint               (@gui3/lint)
+  L3  N05  gui3-ux-core            (@gui3/ux-core)
+  L4  N06  gui3-primitives         (@gui3/primitives)
+  L5  N07  gui3-containers         (@gui3/containers)
+  L6  N08  gui3-tree               (@gui3/tree)
+  L6  N09  gui3-forms              (@gui3/forms)
+  L6  N10  gui3-table              (@gui3/table)
+  L6  N11  gui3-charts             (@gui3/charts)
+  L7  N12  gui3-patterns           (@gui3/patterns)
+  L5  N13  gui3-qa                 (@gui3/qa)
+  L8  N14  gui3-gallery            (@gui3/gallery)
+  L6  N15  gui3-codeoss-bridge     (@gui3/codeoss-bridge)
+  L8  N16  codeoss-gui3            (@gui3/codeoss-app)
+
+Verified source/gui3-forms/node.graph.json matches canonical N00 graph.json N09 manifest.

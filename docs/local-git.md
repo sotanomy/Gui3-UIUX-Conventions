@@ -1,12 +1,12 @@
 # Use the GUI3 repository release locally
 
-Use the **r5 Git bundle** for a clonable history and the **r5 repository ZIP** for the same editable source tree. The 1 December r5 release includes Containers alpha.5, its seven-scenario Atlas source and the existing release checker. The tagged commit descends from repository r4.1. [Download both source files and the r5 runtime](https://drive.google.com/drive/folders/1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM).
+Use the **r5 Git bundle** for a clonable history and the **r5 repository ZIP** for the same editable source tree. The 1 December r5 release includes Containers alpha.5, its seven-scenario Atlas source and the existing release checker. The tagged commit descends from repository r4.1. [Download both source files and the r5 runtime](../latest-standard/releases).
 
 The published history starts with the repository-relative files extracted from the 30 November 2026 r3 source package, tagged `release/source-2026-11-30-r3`. Tag `release/repo-2026-11-30-r3.1` identifies the developer checkout built on that baseline. This reconstructs the published source history. Your private branch history stays in your own repository. Revision r3.1 introduced the native repository format. Tag `release/repo-2026-11-30-r4` adds the 30 November r4 consumer selection, live v6 workflow sources, and a matching source delivery. Repository edition `release/repo-2026-12-01-r4.1` adds the release checker accepted in Iteration 0007. The r5 tag descends from r4.1 and updates standalone Containers to alpha.5.
 
 ## Check the current downloads
 
-Download the runtime ZIP, source ZIP, Git bundle and checksum file from [Latest Standard/releases](https://drive.google.com/drive/folders/1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM) into the same directory. Open PowerShell in that directory to check the three file digests before importing the source.
+Download the runtime ZIP, source ZIP, Git bundle and checksum file from [Latest Standard/releases](../latest-standard/releases) into the same directory. Open PowerShell in that directory to check the three file digests before importing the source.
 
 ```powershell
 $receipt = 'GUI3-Latest-Standard-2026-12-01-r5.sha256'
@@ -111,14 +111,14 @@ The release checker evaluates the specific delivery identified by an independent
 
 ### Repeat the accepted Iteration 0007 check
 
-The Iteration 0007 rehearsal checked the original 30 November r4 delivery, before the repository r4.1 source edition was published. Put the four original files listed below in an empty `release-inputs` directory, the two frozen Control JSONs in a sibling `controls` directory, and the generated report outside both. Run the checker from the r4.1 checkout. The [acceptance record](https://drive.google.com/file/d/1d_TZqoWBq1EImgJZKvxiM4P2ocKQLP4a/view) records the tested scope.
+The Iteration 0007 rehearsal checked the original 30 November r4 delivery, before the repository r4.1 source edition was published. Put the four original files listed below in an empty `release-inputs` directory, the two frozen Control JSONs in a sibling `controls` directory, and the generated report outside both. Run the checker from the r4.1 checkout. The [acceptance record](../control/iterations/0007/executor-03/GUI3-0007-03-final-acceptance.md) records the tested scope.
 
 | Original r4 input | Source |
 |---|---|
-| Runtime ZIP | [r4 consumer software and demos](https://drive.google.com/file/d/1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO/view) |
-| Source ZIP | [30 November r4 source snapshot](https://drive.google.com/file/d/16gphmlB051Q_r2I0ppPjEtKbuExsCQMC/view) |
-| Git bundle | [30 November r4 repository history](https://drive.google.com/file/d/1a1V0EXuRfc5N2UKzGhaev2HqzV7h224_/view) |
-| Three-file checksum receipt | [30 November r4 receipt](https://drive.google.com/file/d/1s1Oci0fCBXqMGAk1MWYf5QhJ8m7KH4Kp/view) |
+| Runtime ZIP | [r4 consumer software and demos](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip) |
+| Source ZIP | [30 November r4 source snapshot](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip) |
+| Git bundle | [30 November r4 repository history](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle) |
+| Three-file checksum receipt | [30 November r4 receipt](../dev/previous-dev-releases/gui3-previous-releases/GUI3-Latest-Standard-2026-11-30-r4.sha256) |
 | Independent selection and dated observation | Obtain `selection-r4-v2.json` and `drive-inventory-v2.json` from the inventory owner through the approved Control channel. The release archives exclude these internal records. |
 
 The v2 Control pair is scoped to the original source and receipt. It will report a mismatch if given the r4.1 repository files. For current downloads, use the r5 receipt above. A complete check of a different delivery requires its own independent selection and dated observation.

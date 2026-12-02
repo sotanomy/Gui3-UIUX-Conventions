@@ -1,0 +1,1167 @@
+{
+  "schemaVersion": "1.1.0",
+  "previousFrozenRevision": {
+    "schemaVersion": "1.0.0",
+    "commit": "0631330d757de420f1b406b37d705339e4c2d2d3",
+    "tree": "cf3b4b0e647e9491ee7d2c4a576f5dab674cdf62",
+    "manifestDriveId": "1OjbzbQkI3XwWvTGDToZNQAc5hZo5rtih",
+    "manifestSha256": "6c13c8b9c25c0acb5dcb12fcde4bead5930ff7ae1a1e0f6c99afc36db8dffb5a",
+    "patchDriveId": "1d38UXDfbSpeHwIvr-UG2XaJ7LcN02uth",
+    "patchSha256": "c6b661927bad8b9dc22ecdb1b2d57a5b32784701995f468666175ca2ad9dcff6"
+  },
+  "iteration": "0013",
+  "slot": "01",
+  "executor": "Gemini Carbon A",
+  "role": "Rule and case catalog",
+  "status": "FROZEN_FOR_02_AND_04",
+  "outputFolderUrl": "https://drive.google.com/drive/folders/1JxLIBeyVqPkjEKMm6QV3MOST_wciGNzm",
+  "assignmentDocUrl": "https://docs.google.com/document/d/1KEFyTV4O3Ayj-ToHs2yDPqP3-Aky6DCQtMYXKRFDYVw/edit",
+  "sharedPlanUrl": "https://docs.google.com/document/d/1Wez4MROkaiJWai8qQMn67FI66p8q-iYREoLObgzUl68/edit",
+  "qaPreFreezeMatrixAligned": {
+    "markdownUrl": "https://drive.google.com/file/d/1-DGYl8AQk1-ojCIbBQ0EyMYyKviGgIaL/view",
+    "jsonUrl": "https://drive.google.com/file/d/1tySztfdJa5pgK-k5FTmZvggL3iFu0oJR/view",
+    "findingsClosedInCatalogScope": [
+      "F-03-001 (realpathSync CLI entrypoint resolution on validate-catalog.mjs)",
+      "F-03-002 (version-scoped standalone alpha.5 vs compatibility alpha.3 dependency graph + X03-INC-09/10/11)",
+      "F-03-003 / G09 (explicit DSL extension interface + strict per-op schema + 18 passing/failing DSL validation cases)",
+      "X03-INJ-13 & X03-INJ-14 (dynamic 14th package fail-closed check + held @gui3/patterns leak rejection)",
+      "F-03-005 / G12 (VISUAL.N13 explicitly preserved as HOLD until qualified <=0.1% across 4 themes)"
+    ]
+  },
+  "earlyCaseIdsArtifact": {
+    "file": "0013-01-early-case-ids.json",
+    "driveId": "1Mb1kMFOsF2C6hzeUd9QuS3PyjA7zTr9D",
+    "url": "https://drive.google.com/file/d/1Mb1kMFOsF2C6hzeUd9QuS3PyjA7zTr9D/view?usp=drivesdk",
+    "bytes": 17630,
+    "sha256": "ed46ab8e38233438887edd6b6ca3ac55b1b7ac562a8545eb1ca7c08f891cd8e7"
+  },
+  "earlyCaseIdsSummaryMd": {
+    "file": "0013-01-early-case-ids.md",
+    "driveId": "1rl8sbmOSzQge3IRMeHUh8vt2KXDkA4DL",
+    "url": "https://drive.google.com/file/d/1rl8sbmOSzQge3IRMeHUh8vt2KXDkA4DL/view?usp=drivesdk",
+    "bytes": 7499,
+    "sha256": "e1a62f833a4e473638889215bf675830d16c6995bc70f983b1ce562226d8a6d1"
+  },
+  "interfaceAndCaseIdsV11Artifact": {
+    "file": "0013-01-interface-and-case-ids-v1.1.0.json",
+    "bytes": 26385,
+    "sha256": "1731253d372f29cb248b1c61ef303f7e0ccf0c46eb99a117167bac7bd963ef49"
+  },
+  "git": {
+    "baseTag": "release/repo-2026-12-01-r5",
+    "base": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+    "parent": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+    "baseTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+    "commit": "a39a7a6561cba074f4f510c468a856d6ecd0b3e0",
+    "tree": "cd2a7bc5473b827d21be26988c7c2b947c599d46",
+    "author": "Gemini Carbon A (Executor 01) <executor-01@gui3.local>",
+    "authorTimestamp": "Wed, 2 Dec 2026 05:20:00 +0000",
+    "ownedRoots": [
+      "tools/gui3-conventions-coverage/catalog/",
+      "tools/gui3-conventions-coverage/fixtures/contracts/"
+    ],
+    "changedPathsCount": 71,
+    "changedPaths": [
+      "tools/gui3-conventions-coverage/catalog/README.md",
+      "tools/gui3-conventions-coverage/catalog/contract-cases.json",
+      "tools/gui3-conventions-coverage/catalog/controls.json",
+      "tools/gui3-conventions-coverage/catalog/dependency-graph.json",
+      "tools/gui3-conventions-coverage/catalog/dsl-extensions.json",
+      "tools/gui3-conventions-coverage/catalog/index.json",
+      "tools/gui3-conventions-coverage/catalog/manual-requirements.json",
+      "tools/gui3-conventions-coverage/catalog/package-coverage.json",
+      "tools/gui3-conventions-coverage/catalog/package-populations.json",
+      "tools/gui3-conventions-coverage/catalog/required.json",
+      "tools/gui3-conventions-coverage/catalog/rules.json",
+      "tools/gui3-conventions-coverage/catalog/scenarios.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/catalog-index.schema.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/contract-cases.schema.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/contract-fixture.schema.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/controls.schema.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/dependency-graph.schema.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/dsl-extension-cases.schema.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/dsl-extensions.schema.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/incremental-fixture.schema.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/manual-requirements.schema.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/package-coverage.schema.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/package-populations.schema.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/rules.schema.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/scenarios.schema.json",
+      "tools/gui3-conventions-coverage/catalog/schemas/ui-journeys.schema.json",
+      "tools/gui3-conventions-coverage/catalog/ui-journeys.json",
+      "tools/gui3-conventions-coverage/catalog/validate-catalog.mjs",
+      "tools/gui3-conventions-coverage/fixtures/contracts/dsl/dsl-extension-cases.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/01-no-change.fixture.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/02-nested-convention-added.fixture.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/03-direct-and-transitive-consumers.fixture.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/04-unrelated-package.fixture.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/05-unknown-scope.fixture.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/06-missing-mapping.fixture.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/07-renamed-rule.fixture.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/08-retired-assertion.fixture.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/09-replacement-or-retirement-decision.fixture.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/10-worked-example-new-convention.fixture.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/11-wrong-host-pin-compatibility-drift.fixture.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/12-compatibility-copy-alpha3-impact.fixture.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/13-standalone-containers-alpha5-impact.fixture.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/worked-example/README.md",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/worked-example/fault.tooltip-escape.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/incremental/worked-example/pass.tooltip-escape.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-atlas-framework/fault.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-atlas-framework/pass.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-charts/fault.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-charts/pass.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-containers/fault.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-containers/pass.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-echarts-offline-bridge/fault.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-echarts-offline-bridge/pass.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-forms/fault.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-forms/pass.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-lint/fault.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-lint/pass.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-primitives/fault.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-primitives/pass.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-qa/fault.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-qa/pass.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-standards/fault.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-standards/pass.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-table/fault.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-table/pass.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tokens/fault.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tokens/pass.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tree/fault.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tree/pass.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-ux-core/fault.contract.json",
+      "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-ux-core/pass.contract.json"
+    ]
+  },
+  "patch": {
+    "file": "0013-01-conventions-coverage-catalog-v1.1.0.patch",
+    "bytes": 665291,
+    "sha256": "80b8b2ee3d0c039018932fd35986d8ff76667c523b4a1b2df02a65e40c224bab"
+  },
+  "immutableSourceInputsVerified": {
+    "r5RepositoryZip": {
+      "file": "GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip",
+      "url": "https://drive.google.com/file/d/1NV3xLhzwAxmqHtVnmqwqviMVpLcRWZFj/view?usp=drivesdk",
+      "bytes": 7976065,
+      "sha256": "11fabd5405cc5c7a0132e56be96ac65192934007e1d2f3a442ba110776190c57"
+    },
+    "r5FullGitBundle": {
+      "file": "GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle",
+      "url": "https://drive.google.com/file/d/1s5FyED4fxDISB662z1lupTVjZjY_buLT/view",
+      "bytes": 22312256,
+      "sha256": "e7461b1b288b17b6f9ca171fa715b7a1de8dade3a0a621f80a0253f165b72d32"
+    },
+    "r5ReferenceTestsZip": {
+      "file": "GUI3-Conventions-Coverage-r5-Reference-Tests.zip",
+      "url": "https://drive.google.com/file/d/1N-yl7r9RQpkkS0UQZ5C5CiF7vQ6MBMVo/view",
+      "bytes": 3563152,
+      "sha256": "2bb1f687b3495205bc041f20f4689f7b23026c52a2feed6b6ae70089555666ae"
+    },
+    "incrementalCheckerZip": {
+      "file": "GUI3-Incremental-Coverage-0.1.0-alpha.1.zip",
+      "url": "https://drive.google.com/file/d/1OpPDBNpgjiZw49rSSKEySInU0r66UBSp/view",
+      "bytes": 33344,
+      "sha256": "d3d18387931742563e846724951b50cd72ccfa4d9914f933d60ed4838e313da5"
+    },
+    "sixLayerPilotZip": {
+      "file": "GUI3-Design-Governance-0.1.0-alpha.1.zip",
+      "url": "https://drive.google.com/file/d/1fkkCEQ64oQFwAA6a-kp-cLPbTVBAYSqg/view",
+      "bytes": 6272756,
+      "sha256": "1de3af5ae115a5df02eee869c42170e5e564d3e855e99d19034fdc2f619e406d"
+    },
+    "govCov001StandardDoc": {
+      "url": "https://docs.google.com/document/d/15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18/edit#heading=h.hv5lyv6szre2",
+      "revision": "AHj4eMTs51BXWJHS24i1Rm8KK4oZvcOBtI_Z7ies-tRpjkPcA_Qi5qEX5-e9hHA_TrVN50EzhapCMza9AAifRMExkRB41Fk8EY4aXOy2-7E"
+    }
+  },
+  "catalogIndexIdentity": {
+    "path": "tools/gui3-conventions-coverage/catalog/index.json",
+    "bytes": 19123,
+    "sha256": "8617c8ceffca7fa2c0c52461d57ba80937cdede738e523d35dfcac2a0ce22751",
+    "counts": {
+      "selectedPackages": 13,
+      "formalPins": 5,
+      "workingSelections": 7,
+      "scopedBridgeSelections": 1,
+      "compatibilityCopies": 1,
+      "heldCandidates": 1,
+      "contractCases": 26,
+      "positiveContractCases": 13,
+      "faultContractCases": 13,
+      "dslValidationCases": 18,
+      "uiJourneysTotal": 13,
+      "uiSurfaceJourneysN06ToN11": 12,
+      "manualRequirements": 8,
+      "incrementalFixtures": 13,
+      "controls": 12
+    }
+  },
+  "fixtureInventory": {
+    "packageContractCases": [
+      {
+        "id": "CONTRACT.ATLAS_FRAMEWORK.PASS",
+        "qaMatrixRef": "X03-PKG-01",
+        "variant": "positive",
+        "package": "@gui3/atlas-framework",
+        "version": "0.1.0-alpha.1",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-atlas-framework/pass.contract.json",
+        "fixtureSha256": "0308c42051b8493a5aea01399ef78db01e0003618d7fc36aac90103522ca266b",
+        "expectedStatus": "PASS",
+        "expectedFindingId": null
+      },
+      {
+        "id": "CONTRACT.ATLAS_FRAMEWORK.FAULT",
+        "qaMatrixRef": "X03-PKG-01",
+        "variant": "fault",
+        "package": "@gui3/atlas-framework",
+        "version": "0.1.0-alpha.1",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-atlas-framework/fault.contract.json",
+        "fixtureSha256": "926c66757274411910dd9de2cdf79cda4161313cf6d93b0b1a1251640c63210b",
+        "expectedStatus": "FAIL",
+        "expectedFindingId": "FINDING.ATLAS.UNREGISTERED_CASE_OR_PEER_MISMATCH"
+      },
+      {
+        "id": "CONTRACT.CHARTS.PASS",
+        "qaMatrixRef": "X03-PKG-02",
+        "variant": "positive",
+        "package": "@gui3/charts",
+        "version": "0.1.0",
+        "population": "formalPin",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-charts/pass.contract.json",
+        "fixtureSha256": "3a41607693b253a2fd80f860b624b30c2e288a9584207e1bd3dfaf9b5220981b",
+        "expectedStatus": "PASS",
+        "expectedFindingId": null
+      },
+      {
+        "id": "CONTRACT.CHARTS.FAULT",
+        "qaMatrixRef": "X03-PKG-02",
+        "variant": "fault",
+        "package": "@gui3/charts",
+        "version": "0.1.0",
+        "population": "formalPin",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-charts/fault.contract.json",
+        "fixtureSha256": "1e72338a96dcfe6128029cf5fa21d7657b3b1ca82d656acf936deb3aaa2c72b7",
+        "expectedStatus": "FAIL",
+        "expectedFindingId": "FINDING.N11.DATA_GAP_OR_COUPLING_VIOLATION"
+      },
+      {
+        "id": "CONTRACT.CONTAINERS.PASS",
+        "qaMatrixRef": "X03-PKG-03",
+        "variant": "positive",
+        "package": "@gui3/containers",
+        "version": "0.1.0-alpha.5",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-containers/pass.contract.json",
+        "fixtureSha256": "d41ac5a01e3c581b5b73c9c14db4c5dbb5d3a3349f578d05044a2e7db5d3d59c",
+        "expectedStatus": "PASS",
+        "expectedFindingId": null
+      },
+      {
+        "id": "CONTRACT.CONTAINERS.FAULT",
+        "qaMatrixRef": "X03-PKG-03",
+        "variant": "fault",
+        "package": "@gui3/containers",
+        "version": "0.1.0-alpha.5",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-containers/fault.contract.json",
+        "fixtureSha256": "056bb6f7331bb0d4912436e408f7b46dbd769b0a09c288376850ea3126b00154",
+        "expectedStatus": "FAIL",
+        "expectedFindingId": "FINDING.N07.UNSUPPORTED_HOST_COMPATIBILITY_SUBSTITUTION"
+      },
+      {
+        "id": "CONTRACT.ECHARTS_BRIDGE.PASS",
+        "qaMatrixRef": "X03-PKG-04",
+        "variant": "positive",
+        "package": "@gui3/echarts-offline-bridge",
+        "version": "5.6.1",
+        "population": "scopedBridgeSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-echarts-offline-bridge/pass.contract.json",
+        "fixtureSha256": "a6a8a298c19065716657031dd193b253ae3675221bc2104bf051ce5f9df20660",
+        "expectedStatus": "PASS",
+        "expectedFindingId": null
+      },
+      {
+        "id": "CONTRACT.ECHARTS_BRIDGE.FAULT",
+        "qaMatrixRef": "X03-PKG-04",
+        "variant": "fault",
+        "package": "@gui3/echarts-offline-bridge",
+        "version": "5.6.1",
+        "population": "scopedBridgeSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-echarts-offline-bridge/fault.contract.json",
+        "fixtureSha256": "6b11f05c4a10f7a0cff2616cd571c9386640c108da9d82fc6422370db2da5a91",
+        "expectedStatus": "FAIL",
+        "expectedFindingId": "FINDING.BRIDGE.IDENTITY_OR_ISOLATED_SAMPLE_REGRESSION"
+      },
+      {
+        "id": "CONTRACT.FORMS.PASS",
+        "qaMatrixRef": "X03-PKG-05",
+        "variant": "positive",
+        "package": "@gui3/forms",
+        "version": "0.1.0-alpha.2",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-forms/pass.contract.json",
+        "fixtureSha256": "dc582cd29e7fd25a82add57dbb33fb1616107140f49b91f45e78acf1d7f41f07",
+        "expectedStatus": "PASS",
+        "expectedFindingId": null
+      },
+      {
+        "id": "CONTRACT.FORMS.FAULT",
+        "qaMatrixRef": "X03-PKG-05",
+        "variant": "fault",
+        "package": "@gui3/forms",
+        "version": "0.1.0-alpha.2",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-forms/fault.contract.json",
+        "fixtureSha256": "3663c6257984a0a98f78cfcb6033166a39277406386d39ce45090698f25fa980",
+        "expectedStatus": "FAIL",
+        "expectedFindingId": "FINDING.N09.DRAFT_BOUNDARY_OR_EXPORT_VIOLATION"
+      },
+      {
+        "id": "CONTRACT.LINT.PASS",
+        "qaMatrixRef": "X03-PKG-06",
+        "variant": "positive",
+        "package": "@gui3/lint",
+        "version": "0.1.0",
+        "population": "formalPin",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-lint/pass.contract.json",
+        "fixtureSha256": "196bc58ea04716bc8220de96fe13a2565d5cab4d4ce8ca02e4d24d46a45895fe",
+        "expectedStatus": "PASS",
+        "expectedFindingId": null
+      },
+      {
+        "id": "CONTRACT.LINT.FAULT",
+        "qaMatrixRef": "X03-PKG-06",
+        "variant": "fault",
+        "package": "@gui3/lint",
+        "version": "0.1.0",
+        "population": "formalPin",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-lint/fault.contract.json",
+        "fixtureSha256": "f1e26ad6e2fcfbf8676213f1f905ff2c4e3d54c15f32bbd9d6ae1f232652ba38",
+        "expectedStatus": "FAIL",
+        "expectedFindingId": "FINDING.N04.LINT_POLICY_VIOLATION"
+      },
+      {
+        "id": "CONTRACT.PRIMITIVES.PASS",
+        "qaMatrixRef": "X03-PKG-07",
+        "variant": "positive",
+        "package": "@gui3/primitives",
+        "version": "0.1.0-alpha.2",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-primitives/pass.contract.json",
+        "fixtureSha256": "4c9f2645c38da82eeb0ee4fbaf600d83ecc42b3d4db95649b3b16146a53947d4",
+        "expectedStatus": "PASS",
+        "expectedFindingId": null
+      },
+      {
+        "id": "CONTRACT.PRIMITIVES.FAULT",
+        "qaMatrixRef": "X03-PKG-07",
+        "variant": "fault",
+        "package": "@gui3/primitives",
+        "version": "0.1.0-alpha.2",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-primitives/fault.contract.json",
+        "fixtureSha256": "b928a41fe429bd4b985a2fff0c87866dbbc013e4ef48cd2086c95f8b2d6d184d",
+        "expectedStatus": "FAIL",
+        "expectedFindingId": "FINDING.N06.MISSING_EXPORT_OR_ACCESSIBLE_LABEL"
+      },
+      {
+        "id": "CONTRACT.QA.PASS",
+        "qaMatrixRef": "X03-PKG-08",
+        "variant": "positive",
+        "package": "@gui3/qa",
+        "version": "0.1.0-alpha.1",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-qa/pass.contract.json",
+        "fixtureSha256": "46c00aac6621087f5fb507444d043f306479e1c438721c84bf8afa0eece6f0ca",
+        "expectedStatus": "PASS",
+        "expectedFindingId": null
+      },
+      {
+        "id": "CONTRACT.QA.FAULT",
+        "qaMatrixRef": "X03-PKG-08",
+        "variant": "fault",
+        "package": "@gui3/qa",
+        "version": "0.1.0-alpha.1",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-qa/fault.contract.json",
+        "fixtureSha256": "cc4a8024059764d26e608c4b382b511ff808ee0b85884ec8666f81a84ce475bb",
+        "expectedStatus": "FAIL",
+        "expectedFindingId": "FINDING.N13.DISHONEST_SCOPE_OR_SUPPRESSED_VISUAL_HOLD"
+      },
+      {
+        "id": "CONTRACT.STANDARDS.PASS",
+        "qaMatrixRef": "X03-PKG-09",
+        "variant": "positive",
+        "package": "@gui3/standards",
+        "version": "0.4.1",
+        "population": "formalPin",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-standards/pass.contract.json",
+        "fixtureSha256": "32771d0dd385ca3c1c84c58cb0f848c4b0e40db2d56e7acb3ece0189fb2f935f",
+        "expectedStatus": "PASS",
+        "expectedFindingId": null
+      },
+      {
+        "id": "CONTRACT.STANDARDS.FAULT",
+        "qaMatrixRef": "X03-PKG-09",
+        "variant": "fault",
+        "package": "@gui3/standards",
+        "version": "0.4.1",
+        "population": "formalPin",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-standards/fault.contract.json",
+        "fixtureSha256": "b792b8692265d439b15f114001a97f20b88aa0616f039da54e65088b11a3efe5",
+        "expectedStatus": "FAIL",
+        "expectedFindingId": "FINDING.N01.STANDARDS_CONTRACT_BREACH"
+      },
+      {
+        "id": "CONTRACT.TABLE.PASS",
+        "qaMatrixRef": "X03-PKG-10",
+        "variant": "positive",
+        "package": "@gui3/table",
+        "version": "0.1.0-alpha.2",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-table/pass.contract.json",
+        "fixtureSha256": "27c795f4db47dde1e72477294fa7a68b79e06ea90d2c0b5cff38102b2148ca4b",
+        "expectedStatus": "PASS",
+        "expectedFindingId": null
+      },
+      {
+        "id": "CONTRACT.TABLE.FAULT",
+        "qaMatrixRef": "X03-PKG-10",
+        "variant": "fault",
+        "package": "@gui3/table",
+        "version": "0.1.0-alpha.2",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-table/fault.contract.json",
+        "fixtureSha256": "ae71094888ebbefd5452beee38b72c39427b665a01fd27f3265b1e0a992cd531",
+        "expectedStatus": "FAIL",
+        "expectedFindingId": "FINDING.N10.STANDALONE_BOUNDARY_OR_SELECTION_SCOPE_VIOLATION"
+      },
+      {
+        "id": "CONTRACT.TOKENS.PASS",
+        "qaMatrixRef": "X03-PKG-11",
+        "variant": "positive",
+        "package": "@gui3/tokens",
+        "version": "0.4.0",
+        "population": "formalPin",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tokens/pass.contract.json",
+        "fixtureSha256": "7c24a8584291e483b9c3b3a87bc1cf6b919f0871d80b4453b8dd087a94c90086",
+        "expectedStatus": "PASS",
+        "expectedFindingId": null
+      },
+      {
+        "id": "CONTRACT.TOKENS.FAULT",
+        "qaMatrixRef": "X03-PKG-11",
+        "variant": "fault",
+        "package": "@gui3/tokens",
+        "version": "0.4.0",
+        "population": "formalPin",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tokens/fault.contract.json",
+        "fixtureSha256": "7568da39f63e4ad6fae0d0204a25c18f9ebba1de791efcc15fcf242c93f24ab2",
+        "expectedStatus": "FAIL",
+        "expectedFindingId": "FINDING.N03.INVALID_TOKEN_ALIAS"
+      },
+      {
+        "id": "CONTRACT.TREE.PASS",
+        "qaMatrixRef": "X03-PKG-12",
+        "variant": "positive",
+        "package": "@gui3/tree",
+        "version": "0.1.0-alpha.1",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tree/pass.contract.json",
+        "fixtureSha256": "ee9c5bb9d14757d07203df0efd4f09230c252f8f9a3d10f99975f2f92aa1fda4",
+        "expectedStatus": "PASS",
+        "expectedFindingId": null
+      },
+      {
+        "id": "CONTRACT.TREE.FAULT",
+        "qaMatrixRef": "X03-PKG-12",
+        "variant": "fault",
+        "package": "@gui3/tree",
+        "version": "0.1.0-alpha.1",
+        "population": "workingSelection",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tree/fault.contract.json",
+        "fixtureSha256": "eb115a0fa84b1278670bb68a30dc19e2d0ff4f3a1bd24144b3e9458d6829f0d2",
+        "expectedStatus": "FAIL",
+        "expectedFindingId": "FINDING.N08.PEER_OR_SNAPSHOT_INVARIANT_FAILURE"
+      },
+      {
+        "id": "CONTRACT.UX_CORE.PASS",
+        "qaMatrixRef": "X03-PKG-13",
+        "variant": "positive",
+        "package": "@gui3/ux-core",
+        "version": "0.1.0",
+        "population": "formalPin",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-ux-core/pass.contract.json",
+        "fixtureSha256": "cb48746dc500821cef243fdcb7005420fbd2b1401f5009cb4970c0fe5d23ba72",
+        "expectedStatus": "PASS",
+        "expectedFindingId": null
+      },
+      {
+        "id": "CONTRACT.UX_CORE.FAULT",
+        "qaMatrixRef": "X03-PKG-13",
+        "variant": "fault",
+        "package": "@gui3/ux-core",
+        "version": "0.1.0",
+        "population": "formalPin",
+        "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-ux-core/fault.contract.json",
+        "fixtureSha256": "e0a0e3f5468ed7dce56ee8aa88f4fb25b51810bf5e46ac0a8a73621e16a612cc",
+        "expectedStatus": "FAIL",
+        "expectedFindingId": "FINDING.N05.PORTAL_AND_EXPORT_CONTRACT_VIOLATION"
+      }
+    ],
+    "dslValidationCases": [
+      {
+        "id": "DSL.OP.FILL.PASS",
+        "variant": "positive",
+        "feature": "op:fill + role:searchbox/textbox",
+        "expectedValid": true,
+        "expectedFindingId": null
+      },
+      {
+        "id": "DSL.OP.FILL.FAULT",
+        "variant": "fault",
+        "feature": "op:fill missing required string `value`",
+        "expectedValid": false,
+        "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA"
+      },
+      {
+        "id": "DSL.OP.CHECK_VALUE.PASS",
+        "variant": "positive",
+        "feature": "op:checkValue + frame:iframe + role:textbox",
+        "expectedValid": true,
+        "expectedFindingId": null
+      },
+      {
+        "id": "DSL.OP.CHECK_VALUE.FAULT",
+        "variant": "fault",
+        "feature": "op:checkValue omitting `fact` and passing non-string `value`",
+        "expectedValid": false,
+        "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA"
+      },
+      {
+        "id": "DSL.OP.CHECK_COUNT.PASS",
+        "variant": "positive",
+        "feature": "op:checkCount non-negative integer assertion",
+        "expectedValid": true,
+        "expectedFindingId": null
+      },
+      {
+        "id": "DSL.OP.CHECK_COUNT.FAULT",
+        "variant": "fault",
+        "feature": "op:checkCount negative `count: -1`",
+        "expectedValid": false,
+        "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA"
+      },
+      {
+        "id": "DSL.OP.SET_VIEWPORT.PASS",
+        "variant": "positive",
+        "feature": "op:setViewport >= 320px narrow floor",
+        "expectedValid": true,
+        "expectedFindingId": null
+      },
+      {
+        "id": "DSL.OP.SET_VIEWPORT.FAULT",
+        "variant": "fault",
+        "feature": "op:setViewport below 320px minimum width",
+        "expectedValid": false,
+        "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA"
+      },
+      {
+        "id": "DSL.OP.SET_THEME.PASS",
+        "variant": "positive",
+        "feature": "op:setTheme canonical GUI3 theme enum",
+        "expectedValid": true,
+        "expectedFindingId": null
+      },
+      {
+        "id": "DSL.OP.SET_THEME.FAULT",
+        "variant": "fault",
+        "feature": "op:setTheme unsupported theme `sepia`",
+        "expectedValid": false,
+        "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA"
+      },
+      {
+        "id": "DSL.ROLE.SEPARATOR_SASH_KEYS.PASS",
+        "variant": "positive",
+        "feature": "role:separator + key:ArrowRight/ArrowLeft + attribute:aria-valuenow",
+        "expectedValid": true,
+        "expectedFindingId": null
+      },
+      {
+        "id": "DSL.ROLE.SEPARATOR_SASH_KEYS.FAULT",
+        "variant": "fault",
+        "feature": "unregistered role `slider` and unregistered key `PageUp`",
+        "expectedValid": false,
+        "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA"
+      },
+      {
+        "id": "DSL.ROLE.COLUMNHEADER_SORT.PASS",
+        "variant": "positive",
+        "feature": "role:columnheader/table/grid/checkbox + attribute:aria-sort + exact:false",
+        "expectedValid": true,
+        "expectedFindingId": null
+      },
+      {
+        "id": "DSL.ROLE.COLUMNHEADER_SORT.FAULT",
+        "variant": "fault",
+        "feature": "unregistered attribute `aria-sorted-direction` on columnheader",
+        "expectedValid": false,
+        "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA"
+      },
+      {
+        "id": "DSL.ATTR.ARIA_INVALID_AND_TOOLBAR.PASS",
+        "variant": "positive",
+        "feature": "attribute:aria-invalid & data-mode + role:region/status/link/table/grid",
+        "expectedValid": true,
+        "expectedFindingId": null
+      },
+      {
+        "id": "DSL.ATTR.ARIA_INVALID_AND_TOOLBAR.FAULT",
+        "variant": "fault",
+        "feature": "checkAttribute missing required `attribute` property",
+        "expectedValid": false,
+        "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA"
+      },
+      {
+        "id": "DSL.TARGET.SELECTOR_DISCIPLINE.PASS",
+        "variant": "positive",
+        "feature": "target with testId and link/table/grid roles",
+        "expectedValid": true,
+        "expectedFindingId": null
+      },
+      {
+        "id": "DSL.TARGET.SELECTOR_DISCIPLINE.FAULT",
+        "variant": "fault",
+        "feature": "empty target `{}` lacking role, text, or testId",
+        "expectedValid": false,
+        "expectedFindingId": "FINDING.DSL.INVALID_STEP_SCHEMA"
+      }
+    ],
+    "uiJourneys": [
+      {
+        "id": "N06.COMBOBOX.KEYBOARD",
+        "qaMatrixRef": "X03-UI-N06-1",
+        "surface": "N06",
+        "package": "@gui3/primitives",
+        "version": "0.1.0-alpha.2",
+        "atlas": "packages/gui3-primitives/GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html",
+        "route": "",
+        "atlasSha256": "497ae61b9bf8311ff0019ab9e7c0f398b3a387046eb4172c8c13ff3d1484254a",
+        "observedFacts": [
+          "n06ComboboxFocused",
+          "n06ComboboxEscapePreserved",
+          "n06ComboboxCommittedSampleValid"
+        ],
+        "expectedFaultFindingId": "FINDING.UI.N06.COMBOBOX_KEYBOARD_CONTRACT"
+      },
+      {
+        "id": "N06.POPOVER.FOCUS_RETURN",
+        "qaMatrixRef": "X03-UI-N06-2",
+        "surface": "N06",
+        "package": "@gui3/primitives",
+        "version": "0.1.0-alpha.2",
+        "atlas": "packages/gui3-primitives/GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html",
+        "route": "",
+        "atlasSha256": "497ae61b9bf8311ff0019ab9e7c0f398b3a387046eb4172c8c13ff3d1484254a",
+        "observedFacts": [
+          "n06NestedDialogEscapeFocusedRestore",
+          "n06PopoverEscapeFocusedTrigger"
+        ],
+        "expectedFaultFindingId": "FINDING.UI.N06.POPOVER_FOCUS_RETURN_LOST"
+      },
+      {
+        "id": "N07.WORKSPACE",
+        "qaMatrixRef": "X03-UI-N07-1",
+        "surface": "N07",
+        "package": "@gui3/containers",
+        "version": "0.1.0-alpha.5",
+        "atlas": "packages/gui3-containers/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+        "route": "",
+        "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+        "observedFacts": [
+          "restoredSearch",
+          "focusReturned"
+        ],
+        "expectedFaultFindingId": "FINDING.UI.N07.NESTED_ACTIVITY_MEMORY_OR_FOCUS"
+      },
+      {
+        "id": "N07.SASH.TOOLBAR_BREAKPOINTS",
+        "qaMatrixRef": "X03-UI-N07-2",
+        "surface": "N07",
+        "package": "@gui3/containers",
+        "version": "0.1.0-alpha.5",
+        "atlas": "atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html",
+        "route": "#panes",
+        "atlasSha256": "5f1695a410ef51cf28a8a68316c346c4562d95bc45c8f49d88aca2141e13e0e9",
+        "observedFacts": [
+          "n07SashKeyboardResized",
+          "n07SashArrowLeftRestored",
+          "n07ToolbarShortAt735",
+          "n07ToolbarIconsAt530And320"
+        ],
+        "expectedFaultFindingId": "FINDING.UI.N07.SASH_OR_TOOLBAR_BREAKPOINT_DRIFT"
+      },
+      {
+        "id": "N08.COLLAPSE.ZERO_SELECTION",
+        "qaMatrixRef": "X03-UI-N08-1",
+        "surface": "N08",
+        "package": "@gui3/tree",
+        "version": "0.1.0-alpha.1",
+        "atlas": "packages/gui3-tree/GUI3-N08-Tree-Atlas.html",
+        "route": "#collapse",
+        "atlasSha256": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+        "observedFacts": [
+          "n08SelectedZeroBeforeCollapse",
+          "n08CollapsedFocusVisibleAncestor",
+          "n08RetainedZeroSelection",
+          "n08RecoveredZeroSelectionAfterExpand"
+        ],
+        "expectedFaultFindingId": "FINDING.UI.N08.COLLAPSE_FOCUS_OR_ZERO_ID_LOST"
+      },
+      {
+        "id": "N08.FILTER.EXPANSION_ORDER",
+        "qaMatrixRef": "X03-UI-N08-2",
+        "surface": "N08",
+        "package": "@gui3/tree",
+        "version": "0.1.0-alpha.1",
+        "atlas": "packages/gui3-tree/GUI3-N08-Tree-Atlas.html",
+        "route": "#filter",
+        "atlasSha256": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+        "observedFacts": [
+          "n08FilterProjectedPath",
+          "n08FilterEmptyOnNoMatch",
+          "n08ClearedFilterPreservedExpansionAndOrder"
+        ],
+        "expectedFaultFindingId": "FINDING.UI.N08.FILTER_MUTATED_EXPANSION_OR_ORDER"
+      },
+      {
+        "id": "N09.VALIDATION.SUMMARY_REPAIR",
+        "qaMatrixRef": "X03-UI-N09-1",
+        "surface": "N09",
+        "package": "@gui3/forms",
+        "version": "0.1.0-alpha.2",
+        "atlas": "packages/gui3-forms/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+        "route": "#focus",
+        "atlasSha256": "044611126a84ea73603237d2d9413e097198ccfb9419f971e872e242fb52db70",
+        "observedFacts": [
+          "n09SummaryRevealedCollapsedZeroEntityField",
+          "n09RepairClearedInvalidAndCommitted"
+        ],
+        "expectedFaultFindingId": "FINDING.UI.N09.COLLAPSED_VALIDATION_FOCUS_FAILURE"
+      },
+      {
+        "id": "N09.DRAFT.RESET_DISCARD",
+        "qaMatrixRef": "X03-UI-N09-2",
+        "surface": "N09",
+        "package": "@gui3/forms",
+        "version": "0.1.0-alpha.2",
+        "atlas": "packages/gui3-forms/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+        "route": "#inspector",
+        "atlasSha256": "044611126a84ea73603237d2d9413e097198ccfb9419f971e872e242fb52db70",
+        "observedFacts": [
+          "n09InvalidDraftRetainedCommitted",
+          "n09DiscardOrEscapeRestoredVisibleValue"
+        ],
+        "expectedFaultFindingId": "FINDING.UI.N09.DRAFT_DISCARD_VISIBLE_VALUE_MISMATCH"
+      },
+      {
+        "id": "N10.QUERY.SORT_FILTER_ZERO",
+        "qaMatrixRef": "X03-UI-N10-1",
+        "surface": "N10",
+        "package": "@gui3/table",
+        "version": "0.1.0-alpha.2",
+        "atlas": "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+        "route": "#local-browse-bulk",
+        "atlasSha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+        "observedFacts": [
+          "n10ColumnHeaderAriaSortAscending",
+          "n10ColumnHeaderAriaSortDescending",
+          "n10SortedAndFilteredRowZero",
+          "n10ResetRestoredRowCount"
+        ],
+        "expectedFaultFindingId": "FINDING.UI.N10.ZERO_ID_SORT_OR_FILTER_FAILURE"
+      },
+      {
+        "id": "N10.BULK.SELECTION_AND_CHART_RETURN",
+        "qaMatrixRef": "X03-UI-N10-2",
+        "surface": "N10",
+        "package": "@gui3/table",
+        "version": "0.1.0-alpha.2",
+        "atlas": "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+        "route": "#local-browse-bulk",
+        "atlasSha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+        "observedFacts": [
+          "n10BulkSelectionOutcomeVerified",
+          "n10ChartDialogEscapeReturnedFocus"
+        ],
+        "expectedFaultFindingId": "FINDING.UI.N10.BULK_ACTION_OR_CHART_DIALOG_FOCUS_LOSS"
+      },
+      {
+        "id": "N11.BOUNDARY.SPARSE_ZERO_VS_NULL",
+        "qaMatrixRef": "X03-UI-N11-1",
+        "surface": "N11",
+        "package": "@gui3/charts",
+        "version": "0.1.0",
+        "atlas": "packages/gui3-charts/GUI3-Charts-Atlas-0.1.0.html",
+        "route": "#sparse",
+        "atlasSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+        "observedFacts": [
+          "n11SparseZeroDistinctFromNullGap",
+          "n11KeyboardReadoutAnnouncedPoint"
+        ],
+        "expectedFaultFindingId": "FINDING.UI.N11.NULL_GAP_RENDERED_AS_ZERO"
+      },
+      {
+        "id": "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY",
+        "qaMatrixRef": "X03-UI-N11-2",
+        "surface": "N11",
+        "package": "@gui3/echarts-offline-bridge",
+        "version": "5.6.1",
+        "atlas": "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+        "route": "#host",
+        "atlasSha256": "6a45dbf6348af53d6ca17861dd06312459cf2efea314c225d56f757632c64c28",
+        "observedFacts": [
+          "n11BridgeDistinctIdentityVerified",
+          "n11IsolatedZeroSvgAndHostEscapeReturnedFocus"
+        ],
+        "expectedFaultFindingId": "FINDING.UI.N11.BRIDGE_IDENTITY_OR_ACCESSIBLE_VIEW_FAILURE"
+      },
+      {
+        "id": "STARTER.REGISTER",
+        "qaMatrixRef": "PILOT-STARTER-REGISTER",
+        "surface": "STARTER",
+        "package": "@gui3/primitives",
+        "version": "0.1.0-alpha.2",
+        "atlas": "assets/starter/preview/index.html",
+        "route": "",
+        "atlasSha256": "d20ee32f2ed9364c26123eab0644c6a612fbd33147767aab398a330e79272c3c",
+        "observedFacts": [
+          "inspectedZero"
+        ],
+        "expectedFaultFindingId": "FINDING.UI.STARTER.ZERO_REGISTER_NOT_INSPECTED"
+      }
+    ],
+    "manualRequirements": [
+      {
+        "id": "MANUAL.N06.ASSISTIVE_TECH",
+        "package": "@gui3/primitives",
+        "surface": "N06",
+        "layer": 5,
+        "rules": [
+          "PRM-REQ-004",
+          "QA-REQ-004"
+        ],
+        "owner": "N06 owner",
+        "evidenceMode": "manual-assistive-tech",
+        "status": "MANUAL_REQUIRED",
+        "reason": "Live NVDA, VoiceOver, and Orca speech output ordering and OS-level CJK IME composition candidate windows cannot be verified by headless Playwright DOM/AX tree snapshots alone.",
+        "verificationTrigger": "Required before closing Wave M3 assistive-technology and disabled-text contrast sign-off."
+      },
+      {
+        "id": "MANUAL.N07.CODEOSS_AUX_WINDOW",
+        "package": "@gui3/containers",
+        "surface": "N07",
+        "layer": 5,
+        "rules": [
+          "MECH-03",
+          "QA-REQ-004"
+        ],
+        "owner": "N07 owner + Host integration owner",
+        "evidenceMode": "native-codeoss-host",
+        "status": "MANUAL_REQUIRED",
+        "reason": "Native Code-OSS 1.140.0 Electron AuxiliaryWindow OS window-manager focus handoff and ICommandService global keybinding routing cannot be certified from standalone browser window.open popups.",
+        "verificationTrigger": "Required when qualifying native Code-OSS workbench host integration under M5."
+      },
+      {
+        "id": "MANUAL.N08.SCREEN_READER_AND_60FPS_HW",
+        "package": "@gui3/tree",
+        "surface": "N08",
+        "layer": 5,
+        "rules": [
+          "COMP-03",
+          "QA-REQ-004"
+        ],
+        "owner": "N08 owner",
+        "evidenceMode": "physical-display-cadence",
+        "status": "MANUAL_REQUIRED",
+        "reason": "Sustained uninterrupted 60 fps physical hardware scrolling over 50,000 virtualized tree rows and live screen-reader announcement cadence require physical desktop GPU/display and live AT.",
+        "verificationTrigger": "Required before promoting @gui3/tree from working alpha to a formal maturity pin."
+      },
+      {
+        "id": "MANUAL.N09.NATIVE_HOST_AND_AT",
+        "package": "@gui3/forms",
+        "surface": "N09",
+        "layer": 5,
+        "rules": [
+          "FRM-REQ-003",
+          "QA-REQ-004"
+        ],
+        "owner": "N09 owner",
+        "evidenceMode": "manual-assistive-tech",
+        "status": "MANUAL_REQUIRED",
+        "reason": "Polite aria-live ValidationSummary spoken feedback timing during collapsed-section reveal and native Code-OSS inspector pane docking require human AT and Electron host trials.",
+        "verificationTrigger": "Required before closing M5 integrated Tree + Forms host sign-off."
+      },
+      {
+        "id": "MANUAL.N10.M6_TABLE_AT_AND_NATIVE",
+        "package": "@gui3/table",
+        "surface": "N10",
+        "layer": 5,
+        "rules": [
+          "STD-REQ-004",
+          "QA-REQ-004"
+        ],
+        "owner": "N10 owner",
+        "evidenceMode": "manual-assistive-tech",
+        "status": "MANUAL_REQUIRED",
+        "reason": "M6-Table live assistive-technology grid cell navigation review, native Code-OSS host window checks, and 15 KB gzip / 100k-row target-hardware budget adjudication remain open outside headless browser runs.",
+        "verificationTrigger": "Required before closing M6-Table and promoting @gui3/table to a formal maturity pin."
+      },
+      {
+        "id": "MANUAL.N11.PHYSICAL_60HZ_AND_CODEOSS",
+        "package": "@gui3/charts",
+        "surface": "N11",
+        "layer": 5,
+        "rules": [
+          "CHT-REQ-003",
+          "QA-REQ-004"
+        ],
+        "owner": "N11 owner + release coordinator",
+        "evidenceMode": "physical-display-cadence",
+        "status": "MANUAL_REQUIRED",
+        "reason": "Physical 60 Hz v-sync GPU cadence over 50,000-point pan/zoom traces, native Code-OSS AuxiliaryWindow rendering, and manual screen-reader telemetry review (M6-Charts) cannot be satisfied by software-composited headless browsers.",
+        "verificationTrigger": "Required to close open M6-Charts host and physical display gates."
+      },
+      {
+        "id": "MANUAL.N13.VISUAL_BASELINE_ADJUDICATION",
+        "package": "@gui3/qa",
+        "surface": "N13",
+        "layer": 5,
+        "rules": [
+          "QA-REQ-003",
+          "QA-REQ-004"
+        ],
+        "owner": "Executor 03 (Claude Opus 5.5) + N13 owner",
+        "evidenceMode": "visual-baseline-adjudication",
+        "status": "HOLD",
+        "reason": "VISUAL.N13 four-theme captures differ by 2.2533%-2.2826% (>0.1% budget) under Chrome for Testing 156 and archived hc-dark reports aria-required-children; human/independent reviewer baseline disposition is mandatory before clearing HOLD.",
+        "verificationTrigger": "Required before adopting VISUAL.N13 as a blocking green gate."
+      },
+      {
+        "id": "MANUAL.HOST.WINDOWS_NATIVE_SHELL",
+        "package": "@gui3/qa",
+        "surface": "HOST",
+        "layer": 4,
+        "rules": [
+          "QA-REQ-004",
+          "GOV-COV-001"
+        ],
+        "owner": "Executor 02 + Executor 04",
+        "evidenceMode": "native-windows-shell",
+        "status": "MANUAL_REQUIRED",
+        "reason": "Native Windows PowerShell command execution, drive-letter file:// URLs, and DirectWrite font metrics cannot be inferred from Linux container replays and must be recorded in their own host evidence field.",
+        "verificationTrigger": "Required when claiming native Windows workstation parity on a release receipt."
+      }
+    ],
+    "incrementalFixtures": [
+      {
+        "id": "INC.01.NO_CHANGE",
+        "qaMatrixRef": "X03-INC-01",
+        "category": "no-change",
+        "mappingStatus": "NO_CHANGE",
+        "requiredRun": "none",
+        "affectedPackages": []
+      },
+      {
+        "id": "INC.02.NESTED_CONVENTION_ADDED",
+        "qaMatrixRef": "X03-INC-12",
+        "category": "nested-convention-added",
+        "mappingStatus": "HOLD",
+        "requiredRun": "full",
+        "affectedPackages": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ]
+      },
+      {
+        "id": "INC.03.DIRECT_AND_TRANSITIVE_CONSUMERS",
+        "qaMatrixRef": "X03-INC-02",
+        "category": "direct-and-transitive-consumers",
+        "mappingStatus": "HOLD",
+        "requiredRun": "full",
+        "affectedPackages": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree",
+          "@gui3/ux-core"
+        ]
+      },
+      {
+        "id": "INC.04.UNRELATED_PACKAGE",
+        "qaMatrixRef": "X03-INC-03",
+        "category": "unrelated-package",
+        "mappingStatus": "HOLD",
+        "requiredRun": "full",
+        "affectedPackages": [
+          "@gui3/lint"
+        ]
+      },
+      {
+        "id": "INC.05.UNKNOWN_SCOPE",
+        "qaMatrixRef": "X03-INC-04",
+        "category": "unknown-scope",
+        "mappingStatus": "MAPPED",
+        "requiredRun": "full",
+        "affectedPackages": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/echarts-offline-bridge",
+          "@gui3/forms",
+          "@gui3/lint",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/standards",
+          "@gui3/table",
+          "@gui3/tokens",
+          "@gui3/tree",
+          "@gui3/ux-core"
+        ]
+      },
+      {
+        "id": "INC.06.MISSING_MAPPING",
+        "qaMatrixRef": "X03-INC-05",
+        "category": "missing-mapping",
+        "mappingStatus": "HOLD",
+        "requiredRun": "full",
+        "affectedPackages": []
+      },
+      {
+        "id": "INC.07.RENAMED_RULE",
+        "qaMatrixRef": "X03-INC-13",
+        "category": "renamed-rule",
+        "mappingStatus": "MAPPED",
+        "requiredRun": "full",
+        "affectedPackages": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/lint",
+          "@gui3/standards",
+          "@gui3/table",
+          "@gui3/tree"
+        ]
+      },
+      {
+        "id": "INC.08.RETIRED_ASSERTION",
+        "qaMatrixRef": "X03-INC-06",
+        "category": "retired-assertion",
+        "mappingStatus": "HOLD",
+        "requiredRun": "full",
+        "affectedPackages": []
+      },
+      {
+        "id": "INC.09.REPLACEMENT_OR_RETIREMENT_DECISION",
+        "qaMatrixRef": "X03-INC-07",
+        "category": "replacement-or-retirement-decision",
+        "mappingStatus": "HOLD",
+        "requiredRun": "full",
+        "affectedPackages": []
+      },
+      {
+        "id": "INC.10.WORKED_EXAMPLE_NEW_CONVENTION",
+        "qaMatrixRef": "X03-INC-12",
+        "category": "worked-example-new-convention",
+        "mappingStatus": "MAPPED",
+        "requiredRun": "affected",
+        "affectedPackages": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ]
+      },
+      {
+        "id": "INC.11.WRONG_HOST_PIN_COMPAT_DRIFT",
+        "qaMatrixRef": "X03-INC-09",
+        "category": "wrong-host-compatibility-pin",
+        "mappingStatus": "HOLD",
+        "requiredRun": "full",
+        "affectedPackages": []
+      },
+      {
+        "id": "INC.12.COMPATIBILITY_ALPHA3_IMPACT",
+        "qaMatrixRef": "X03-INC-10",
+        "category": "compatibility-copy-version-impact",
+        "mappingStatus": "MAPPED",
+        "requiredRun": "affected",
+        "affectedPackages": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/table",
+          "@gui3/tree"
+        ]
+      },
+      {
+        "id": "INC.13.STANDALONE_ALPHA5_VERSIONED_IMPACT",
+        "qaMatrixRef": "X03-INC-11",
+        "category": "standalone-version-scoped-impact",
+        "mappingStatus": "MAPPED",
+        "requiredRun": "affected",
+        "affectedPackages": [
+          "@gui3/containers"
+        ]
+      }
+    ]
+  },
+  "validationCommandsAndExits": [
+    {
+      "command": "GIT_COMMITTER_NAME=\"Gemini Carbon A (Executor 01)\" GIT_COMMITTER_EMAIL=\"executor-01@gui3.local\" git am --committer-date-is-author-date 0013-01-conventions-coverage-catalog-v1.1.0.patch",
+      "exitCode": 0,
+      "verifiedOutcome": "Reconstructs candidate tree cd2a7bc5473b827d21be26988c7c2b947c599d46 (and commit a39a7a6561cba074f4f510c468a856d6ecd0b3e0 when applied on r5 parent 6db2fa4720dd21761ae8a3631e52c732efa4282a) with 71 added paths strictly inside Executor 01 owned roots."
+    },
+    {
+      "command": "node tools/gui3-conventions-coverage/catalog/validate-catalog.mjs",
+      "exitCode": 0,
+      "verifiedOutcome": "VALID gui3-conventions-coverage catalog v1.1.0: 13 packages (13 PASS + 13 FAULT contracts), 18 DSL cases (9 PASS + 9 FAULT), 13 UI journeys across N06-N11 + starter, 8 manual requirements, 13 GOV-COV-001 incremental fixtures."
+    },
+    {
+      "command": "node tools/gui3-conventions-coverage/catalog/validate-catalog.mjs --verify-negative-controls --json",
+      "exitCode": 0,
+      "verifiedOutcome": "Verifies dynamic 14th package fail-closed check (FINDING.COV.UNCOVERED_SELECTED_PACKAGE), held @gui3/patterns leak detection (FINDING.COV.HELD_PACKAGE_LEAKED), contract tamper rejection, and malformed DSL step rejection."
+    },
+    {
+      "command": "ln -s $(pwd)/tools/gui3-conventions-coverage/catalog /tmp/sym-cat && node /tmp/sym-cat/validate-catalog.mjs --verify-negative-controls --json",
+      "exitCode": 0,
+      "verifiedOutcome": "Byte-identical JSON summary via symlinked invocation; invalid flag via symlink exits 1 (closes F-03-001)."
+    },
+    {
+      "command": "npm run packages && npm run check && npm test && npm run verify:release:test",
+      "exitCode": 0,
+      "verifiedOutcome": "13 r5 package identities intact; 5/5 package-workflow tests PASS; 12/12 verify-release tests PASS."
+    },
+    {
+      "command": "node coverage-delta.mjs diff --base base-inventory.json --head base-inventory.json --base-kit <v1.1.0-kit> --head-kit <v1.1.0-kit>",
+      "exitCode": 0,
+      "verifiedOutcome": "Live GUI3-Incremental-Coverage-0.1.0-alpha.1 ingests v1.1.0 controls.json, scenarios.json, required.json, and package-coverage.json cleanly (13 packages, 12 controls, 13 scenarios, 0 spurious diffs)."
+    }
+  ]
+}

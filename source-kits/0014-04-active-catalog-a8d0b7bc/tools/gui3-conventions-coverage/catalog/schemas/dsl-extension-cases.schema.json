@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gui3.local/schemas/conventions-coverage/v1.1/dsl-extension-cases.schema.json",
+  "title": "GUI3 Scenario DSL Positive and Fault Schema Validation Cases",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "cases"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1.0"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 18,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "variant",
+          "feature",
+          "expectedValid",
+          "expectedFindingId",
+          "scenario"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^DSL\\.[A-Z0-9_.]+\\.(PASS|FAULT)$"
+          },
+          "variant": {
+            "enum": [
+              "positive",
+              "fault"
+            ]
+          },
+          "feature": {
+            "type": "string",
+            "minLength": 5
+          },
+          "expectedValid": {
+            "type": "boolean"
+          },
+          "expectedFindingId": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^FINDING\\.DSL\\.[A-Z0-9_]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scenario": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

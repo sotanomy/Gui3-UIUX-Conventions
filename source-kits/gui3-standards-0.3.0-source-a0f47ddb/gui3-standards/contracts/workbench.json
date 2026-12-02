@@ -1,0 +1,364 @@
+{
+  "version": "0.3.0",
+  "node": "N01",
+  "units": "CSS px at 100% zoom",
+  "baseline": "Code-OSS 1.140.0 classic vertical workbench",
+  "sources": {
+    "codeoss": "https://github.com/microsoft/vscode/tree/07f806f999227108933c2e30515b26eecc1fda74",
+    "atlas": "https://drive.google.com/file/d/1pUss4WigBN1ZmEEG8g2r_OPljdsKVLKi/view",
+    "table": "https://docs.google.com/document/d/1PN2JlOsr0F4xyDGY7mmkHZqWnD1HzqHdr7IVgz7ec7A/edit",
+    "props": "https://docs.google.com/document/d/1Q1isHmvnO0DWUsIUczr6DSvU8DF23mhtl_Kv3SX9P5o/edit",
+    "fork": "https://docs.google.com/document/d/1itbKbRSZm4dpidD0KA96j2fTMiSQoRgz32pQ7SIBNMc/edit",
+    "gui3": "../docs/workbench-standard.md"
+  },
+  "metrics": {
+    "activity-bar-width": {
+      "default": 48,
+      "chromeCompact": 36,
+      "source": "codeoss"
+    },
+    "activity-item-size": {
+      "default": 48,
+      "chromeCompact": 28,
+      "source": "codeoss"
+    },
+    "activity-icon-size": {
+      "default": 24,
+      "chromeCompact": 16,
+      "source": "atlas"
+    },
+    "tab-height": {
+      "default": 35,
+      "tabsCompact": 22,
+      "source": "codeoss"
+    },
+    "sidebar-min-width": {
+      "default": 170,
+      "source": "codeoss"
+    },
+    "sidebar-width": {
+      "default": 320,
+      "source": "gui3"
+    },
+    "view-title-height": {
+      "default": 35,
+      "source": "codeoss"
+    },
+    "pane-header-height": {
+      "default": 22,
+      "source": "codeoss"
+    },
+    "status-bar-height": {
+      "default": 22,
+      "source": "codeoss"
+    },
+    "icon-size": {
+      "default": 16,
+      "source": "atlas"
+    },
+    "icon-compact-size": {
+      "default": 12,
+      "source": "atlas"
+    },
+    "icon-status-size": {
+      "default": 14,
+      "source": "atlas"
+    },
+    "row-height": {
+      "default": 22,
+      "comfortable": 32,
+      "touch": 44,
+      "source": "codeoss"
+    },
+    "table-row-height": {
+      "default": 32,
+      "comfortable": 36,
+      "touch": 44,
+      "source": "table"
+    },
+    "control-height": {
+      "default": 28,
+      "comfortable": 32,
+      "touch": 44,
+      "source": "atlas"
+    },
+    "action-target-size": {
+      "default": 24,
+      "comfortable": 32,
+      "touch": 44,
+      "source": "gui3"
+    },
+    "toolbar-height": {
+      "default": 40,
+      "comfortable": 44,
+      "touch": 52,
+      "source": "atlas"
+    },
+    "table-header-height": {
+      "default": 28,
+      "comfortable": 36,
+      "touch": 44,
+      "source": "gui3"
+    },
+    "data-line-height": {
+      "default": 24,
+      "source": "gui3"
+    },
+    "popover-header-shift": {
+      "default": 0,
+      "source": "atlas"
+    }
+  },
+  "tableToolbar": {
+    "paneWidths": {
+      "shortenIdentityAt": 735,
+      "glyphLabelsAt": 530,
+      "minimumFixture": 320
+    },
+    "glyphs": {
+      "Search": "search",
+      "Filter": "filter",
+      "Sort": "sort-precedence",
+      "Group": "list-tree",
+      "Display": "settings",
+      "More": "ellipsis",
+      "Inspect row": "inspect",
+      "Copy row": "copy"
+    }
+  },
+  "consumers": {
+    "N02": "gui3-icons",
+    "N03": "gui3-tokens",
+    "N06": "gui3-primitives",
+    "N07": "gui3-containers",
+    "N08": "gui3-tree",
+    "N10": "gui3-table",
+    "N11": "gui3-charts",
+    "N15": "gui3-codeoss-bridge",
+    "N16": "codeoss-gui3"
+  },
+  "metricUsage": {
+    "activity-bar-width": {
+      "axis": "activityBar",
+      "consumers": [
+        "N03",
+        "N16"
+      ],
+      "modeSources": {
+        "chromeCompact": "codeoss"
+      }
+    },
+    "activity-item-size": {
+      "axis": "activityBar",
+      "consumers": [
+        "N03",
+        "N16"
+      ],
+      "modeSources": {
+        "chromeCompact": "codeoss"
+      }
+    },
+    "activity-icon-size": {
+      "axis": "activityBar",
+      "consumers": [
+        "N03",
+        "N02",
+        "N16"
+      ],
+      "modeSources": {
+        "chromeCompact": "codeoss"
+      }
+    },
+    "tab-height": {
+      "axis": "editorTabs",
+      "consumers": [
+        "N03",
+        "N16"
+      ],
+      "modeSources": {
+        "tabsCompact": "codeoss"
+      }
+    },
+    "sidebar-min-width": {
+      "axis": "fixed",
+      "consumers": [
+        "N03",
+        "N07",
+        "N16"
+      ]
+    },
+    "sidebar-width": {
+      "axis": "fixed",
+      "consumers": [
+        "N03",
+        "N07"
+      ]
+    },
+    "view-title-height": {
+      "axis": "fixed",
+      "consumers": [
+        "N03",
+        "N07",
+        "N15"
+      ]
+    },
+    "pane-header-height": {
+      "axis": "fixed",
+      "consumers": [
+        "N03",
+        "N07",
+        "N15"
+      ]
+    },
+    "status-bar-height": {
+      "axis": "fixed",
+      "consumers": [
+        "N03",
+        "N16"
+      ]
+    },
+    "icon-size": {
+      "axis": "fixed",
+      "consumers": [
+        "N03",
+        "N02",
+        "N06"
+      ]
+    },
+    "icon-compact-size": {
+      "axis": "fixed",
+      "consumers": [
+        "N03",
+        "N02",
+        "N06"
+      ]
+    },
+    "icon-status-size": {
+      "axis": "fixed",
+      "consumers": [
+        "N03",
+        "N02",
+        "N15"
+      ]
+    },
+    "row-height": {
+      "axis": "contentDensity",
+      "consumers": [
+        "N03",
+        "N08"
+      ],
+      "modeSources": {
+        "comfortable": "gui3",
+        "touch": "gui3"
+      }
+    },
+    "table-row-height": {
+      "axis": "contentDensity",
+      "consumers": [
+        "N03",
+        "N10"
+      ],
+      "modeSources": {
+        "comfortable": "gui3",
+        "touch": "gui3"
+      }
+    },
+    "control-height": {
+      "axis": "contentDensity",
+      "consumers": [
+        "N03",
+        "N06",
+        "N10"
+      ],
+      "modeSources": {
+        "comfortable": "gui3",
+        "touch": "gui3"
+      }
+    },
+    "action-target-size": {
+      "axis": "contentDensity",
+      "consumers": [
+        "N03",
+        "N06"
+      ],
+      "modeSources": {
+        "comfortable": "gui3",
+        "touch": "gui3"
+      }
+    },
+    "toolbar-height": {
+      "axis": "contentDensity",
+      "consumers": [
+        "N03",
+        "N07",
+        "N10"
+      ],
+      "modeSources": {
+        "comfortable": "gui3",
+        "touch": "gui3"
+      }
+    },
+    "table-header-height": {
+      "axis": "contentDensity",
+      "consumers": [
+        "N03",
+        "N10"
+      ],
+      "modeSources": {
+        "comfortable": "gui3",
+        "touch": "gui3"
+      }
+    },
+    "data-line-height": {
+      "axis": "fixed",
+      "consumers": [
+        "N03",
+        "N11"
+      ]
+    },
+    "popover-header-shift": {
+      "axis": "fixed",
+      "consumers": [
+        "N03",
+        "N10"
+      ]
+    }
+  },
+  "iconAtlas": {
+    "version": "6.5.0",
+    "folder": "https://drive.google.com/drive/folders/1sw13H8Z7mmgipXKlTmwJMtPaGPBvuGnh",
+    "sourceArchiveSha256": "4668a2ca8455b77898d51ac201d4bbf973a66d28446fedbd57ee354d162b8d63",
+    "viewBox": [
+      0,
+      0,
+      1200,
+      1200
+    ],
+    "placements": {
+      "chipWorkspace": {
+        "slug": "register-database",
+        "metric": "activity-icon-size",
+        "id": 1236,
+        "codepoint": "0xF6D0",
+        "license": "MIT",
+        "pathSha256": "c970d12c18f432fbfb07c01f2f381f7b1efedcf610838a13a2e7397f8b0b198d"
+      },
+      "registerSpec": {
+        "slug": "systemrdl-spec",
+        "metric": "icon-size",
+        "id": 1239,
+        "codepoint": "0xF6D3",
+        "license": "MIT",
+        "pathSha256": "613281cfe0f6f45d9ec1cd5250b9c4150c9e5260fc43d6625a5b45c7c1bd9279"
+      },
+      "addressMap": {
+        "slug": "address-map-table",
+        "metric": "icon-size",
+        "id": 1238,
+        "codepoint": "0xF6D2",
+        "license": "MIT",
+        "pathSha256": "0391835c1babc0183f8b1bce6168876f5935b550d7031cf6a741a467ab5e498d"
+      }
+    }
+  }
+}

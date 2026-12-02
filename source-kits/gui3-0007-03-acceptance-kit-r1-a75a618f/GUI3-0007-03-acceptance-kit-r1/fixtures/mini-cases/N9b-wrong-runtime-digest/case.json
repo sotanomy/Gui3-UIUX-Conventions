@@ -1,0 +1,29 @@
+{
+  "expect": "fail",
+  "layer": "outer receipt",
+  "blessed": false,
+  "log": [
+    "outer receipt: GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip last hex digit changed"
+  ],
+  "change": "incorrect outer digest for the runtime ZIP",
+  "mustMention": [
+    [
+      "GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip"
+    ]
+  ],
+  "checksumLayerExpected": true,
+  "id": "N9b-wrong-runtime-digest",
+  "inputs": {
+    "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "c8b69b0788bdad7b9dceab2b2b714d3aa51a8bba4eea6e431185ac243aae6677",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+    "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "a40b43d55e3864c9c1c8dfe4a58f6f0a8c80f5ab55e538d3f10a98420bf4161e",
+    "drive-inventory.json": "39aaae6dc96580640fb9c05368a769ef05d9cc96c4d5bba1c8953b1ac331ddf3"
+  },
+  "delivery": {
+    "receipt": "GUI3-Mini-Fixture-2026-11-30-m1.sha256",
+    "runtime": "GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip",
+    "repo": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip",
+    "bundle": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle"
+  }
+}

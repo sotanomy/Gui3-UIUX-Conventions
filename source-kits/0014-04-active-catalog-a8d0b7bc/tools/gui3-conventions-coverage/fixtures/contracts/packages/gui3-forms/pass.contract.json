@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.FORMS.PASS",
+  "variant": "positive",
+  "package": "@gui3/forms",
+  "version": "0.1.0-alpha.2",
+  "population": "workingSelection",
+  "rules": [
+    "FRM-REQ-001",
+    "FRM-REQ-002",
+    "FRM-REQ-003",
+    "FRM-REQ-004"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./ArrayField",
+      "./HexAddressField",
+      "./InspectorRow",
+      "./NumericField",
+      "./PropertyInspector",
+      "./SchemaForm",
+      "./ValidationSummary",
+      "./package.json",
+      "./registry",
+      "./registry/forms.registry.json",
+      "./schema",
+      "./styles.css",
+      "./validation"
+    ],
+    "committedThreshold": 128,
+    "invalidDraft": "17",
+    "postDraftCommittedThreshold": 128,
+    "validationIssue": {
+      "fieldId": "threshold",
+      "controlId": "sf-threshold",
+      "entityId": 0
+    }
+  },
+  "evaluatedFacts": {
+    "exportsComplete": true,
+    "committedValuePreservedOnInvalidDraft": true,
+    "issueTargetsControlId": true,
+    "zeroEntityIdPreserved": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.FORMS.TRUST_BOUNDARY_AND_EXPORTS",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "committedValuePreservedOnInvalidDraft": true,
+      "issueTargetsControlId": true,
+      "zeroEntityIdPreserved": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "PASS",
+    "findingId": null,
+    "summary": "@gui3/forms@0.1.0-alpha.2 exports all 14 documented subpaths, preserves committed value 128 when invalid draft '17' (not a multiple of 16) is entered, and binds controlId + entityId 0 on ValidationSummary issues."
+  }
+}

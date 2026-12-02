@@ -1,0 +1,393 @@
+{
+  "schema": "gui3-0013-exec03-prefreeze-addendum/1",
+  "addendum": 1,
+  "asOf": "2026-12-02",
+  "phase": "PRE-FREEZE — 04 has not filed a frozen kit (04 output folder holds only its assignment)",
+  "decision": null,
+  "supplements": {
+    "expected-matrix.pre-freeze.json": "cae0ff1d0f60f016617598c6c1b5ce8b130621a39dbeee5b824241087e361b95",
+    "expected-matrix.pre-freeze.md": "6fe1688574142beab5f34e2a62c88d0da005a80082745a1c089a2893180367a7",
+    "note": "Original pre-registered expectations are unchanged; this addendum only adds verified facts and owner-ID mappings."
+  },
+  "r5Parts": [
+    {
+      "name": "GUI3-r5-full-bundle-part-01-of-04.zip",
+      "driveId": "1l64TPEZXzfbAcDv0OEHT1eFmfUUAjZ9s",
+      "bytes": 6004205,
+      "sha256": "4d1e13c3cc9dfa9fce4727e8f8c96e8335d4724821753b9703c3a37575110071",
+      "member": "r5-part-01.bin 6,000,000 B 09dd6a9f… OK"
+    },
+    {
+      "name": "GUI3-r5-full-bundle-part-02-of-04.zip",
+      "driveId": "1pV-uHrB39YmoCpLFYVuHFdwwZm2UrYCL",
+      "bytes": 6000126,
+      "sha256": "51421e76da8b652b8b97c299073799b653ebeb53c6b0f6f3254bae55c1963cf5",
+      "member": "r5-part-02.bin 6,000,000 B 72e1df7e… OK"
+    },
+    {
+      "name": "GUI3-r5-full-bundle-part-03-of-04.zip",
+      "driveId": "103Vark_-qrK6msZwgNaVfIN1Z1b7P7oH",
+      "bytes": 6000126,
+      "sha256": "cb5eba79e1935b802ff463d81fdda3fe2c3cde1c3a6ea4ffbb9bd45d7df480fc",
+      "member": "r5-part-03.bin 6,000,000 B e5f63d4c… OK"
+    },
+    {
+      "name": "GUI3-r5-full-bundle-part-04-of-04.zip",
+      "driveId": "1ObMJp_zyvXuwGfamZtexffcJz4dQuNMu",
+      "bytes": 4312382,
+      "sha256": "618ebb60b69202baa5e426f5bedecfc56f3b174f34dfdecaff5940e3ed3b7c28",
+      "member": "r5-part-04.bin 4,312,256 B 6aa97346… OK"
+    }
+  ],
+  "identityChecks": [
+    {
+      "what": "r5 full bundle (cat of 4 parts, not the supplied reassembler)",
+      "stated": "e7461b1b… 22,312,256 B",
+      "observed": "e7461b1b… 22,312,256 B",
+      "result": "MATCH"
+    },
+    {
+      "what": "r5 tag commit / tree",
+      "stated": "6db2fa47… / a388390d…",
+      "observed": "6db2fa47… / a388390d…; clean worktree",
+      "result": "MATCH"
+    },
+    {
+      "what": "G01 rehearsal: pilot incremental bundle on r5",
+      "stated": "80d6e765… / a0bdde8d… / parent 6db2fa47…; 84 paths",
+      "observed": "80d6e765… / a0bdde8d… / parent 6db2fa47…; 84 paths, equal to freeze.json, all under tools/design-governance/",
+      "result": "MATCH"
+    },
+    {
+      "what": "01 v1.1.0 patch bytes",
+      "stated": "80b8b2ee… 665,291 B",
+      "observed": "80b8b2ee… 665,291 B",
+      "result": "MATCH"
+    },
+    {
+      "what": "01 v1.1.0 tree / parent / scope",
+      "stated": "cd2a7bc5… / 6db2fa47… / 71 paths in owned roots",
+      "observed": "cd2a7bc5… / 6db2fa47… / 71 paths, 0 outside catalog/ + fixtures/contracts/",
+      "result": "MATCH"
+    },
+    {
+      "what": "01 v1.1.0 commit via 01's documented git am replay (signing disabled)",
+      "stated": "a39a7a6561cba074f4f510c468a856d6ecd0b3e0",
+      "observed": "a39a7a6561cba074f4f510c468a856d6ecd0b3e0",
+      "result": "MATCH"
+    },
+    {
+      "what": "01 v1.0.0 (archived) patch bytes / tree",
+      "stated": "c6b66192… / cf3b4b0e…",
+      "observed": "c6b66192… / cf3b4b0e…",
+      "result": "MATCH"
+    },
+    {
+      "what": "01 v1.0.0 commit via documented replay (signing disabled)",
+      "stated": "0631330d757de420f1b406b37d705339e4c2d2d3",
+      "observed": "0631330d757de420f1b406b37d705339e4c2d2d3",
+      "result": "MATCH"
+    },
+    {
+      "what": "02 bundle bytes",
+      "stated": "c758a740… 6,405,582 B",
+      "observed": "c758a740… 6,405,582 B",
+      "result": "MATCH"
+    },
+    {
+      "what": "02 bundle verify on r5 + 01 v1.0.0",
+      "stated": "prerequisite 0631330d",
+      "observed": "git bundle verify: okay",
+      "result": "MATCH"
+    },
+    {
+      "what": "02 commit / tree / parent",
+      "stated": "c7140d0b… / a4639b7a… / 0631330d…",
+      "observed": "c7140d0b… / a4639b7a… / 0631330d…",
+      "result": "MATCH"
+    },
+    {
+      "what": "Ancestry: 01 final v1.1.0 (a39a7a65) ⊂ 02 (c7140d0b)?",
+      "stated": "required by 04's integration precondition",
+      "observed": "git merge-base --is-ancestor → exit 1 (NO); v1.0.0 → exit 0; merge-base = r5 6db2fa47",
+      "result": "FAIL (F-03-006)"
+    },
+    {
+      "what": "02 scope",
+      "stated": "71 paths in runner/, tests/, fixtures/browser/, package.json, lock",
+      "observed": "71 paths, 0 outside 02's owned roots",
+      "result": "MATCH"
+    },
+    {
+      "what": "02 catalog content vs 01 final",
+      "stated": "02 receipt binds catalog commit 0631330d (v1.0.0)",
+      "observed": "02 tree catalog = v1.0.0 tree byte-for-byte; vs v1.1.0: 69 files, +649 / −5,826",
+      "result": "STALE CATALOG (F-03-006)"
+    }
+  ],
+  "ownerIdMap": {
+    "source": "0013-01-interface-and-case-ids-v1.1.0.json (SHA-256 1731253d…, matches 01 receipt); 13/13 pairs match the verified catalog identity, digest and pin; 26 unique case IDs",
+    "packagePairs": [
+      {
+        "qaRef": "X03-PKG-01",
+        "package": "@gui3/atlas-framework",
+        "passCaseId": "CONTRACT.ATLAS_FRAMEWORK.PASS",
+        "faultCaseId": "CONTRACT.ATLAS_FRAMEWORK.FAULT",
+        "expectedFaultFindingId": "FINDING.ATLAS.UNREGISTERED_CASE_OR_PEER_MISMATCH"
+      },
+      {
+        "qaRef": "X03-PKG-02",
+        "package": "@gui3/charts",
+        "passCaseId": "CONTRACT.CHARTS.PASS",
+        "faultCaseId": "CONTRACT.CHARTS.FAULT",
+        "expectedFaultFindingId": "FINDING.N11.DATA_GAP_OR_COUPLING_VIOLATION"
+      },
+      {
+        "qaRef": "X03-PKG-03",
+        "package": "@gui3/containers",
+        "passCaseId": "CONTRACT.CONTAINERS.PASS",
+        "faultCaseId": "CONTRACT.CONTAINERS.FAULT",
+        "expectedFaultFindingId": "FINDING.N07.UNSUPPORTED_HOST_COMPATIBILITY_SUBSTITUTION"
+      },
+      {
+        "qaRef": "X03-PKG-04",
+        "package": "@gui3/echarts-offline-bridge",
+        "passCaseId": "CONTRACT.ECHARTS_BRIDGE.PASS",
+        "faultCaseId": "CONTRACT.ECHARTS_BRIDGE.FAULT",
+        "expectedFaultFindingId": "FINDING.BRIDGE.IDENTITY_OR_ISOLATED_SAMPLE_REGRESSION"
+      },
+      {
+        "qaRef": "X03-PKG-05",
+        "package": "@gui3/forms",
+        "passCaseId": "CONTRACT.FORMS.PASS",
+        "faultCaseId": "CONTRACT.FORMS.FAULT",
+        "expectedFaultFindingId": "FINDING.N09.DRAFT_BOUNDARY_OR_EXPORT_VIOLATION"
+      },
+      {
+        "qaRef": "X03-PKG-06",
+        "package": "@gui3/lint",
+        "passCaseId": "CONTRACT.LINT.PASS",
+        "faultCaseId": "CONTRACT.LINT.FAULT",
+        "expectedFaultFindingId": "FINDING.N04.LINT_POLICY_VIOLATION"
+      },
+      {
+        "qaRef": "X03-PKG-07",
+        "package": "@gui3/primitives",
+        "passCaseId": "CONTRACT.PRIMITIVES.PASS",
+        "faultCaseId": "CONTRACT.PRIMITIVES.FAULT",
+        "expectedFaultFindingId": "FINDING.N06.MISSING_EXPORT_OR_ACCESSIBLE_LABEL"
+      },
+      {
+        "qaRef": "X03-PKG-08",
+        "package": "@gui3/qa",
+        "passCaseId": "CONTRACT.QA.PASS",
+        "faultCaseId": "CONTRACT.QA.FAULT",
+        "expectedFaultFindingId": "FINDING.N13.DISHONEST_SCOPE_OR_SUPPRESSED_VISUAL_HOLD"
+      },
+      {
+        "qaRef": "X03-PKG-09",
+        "package": "@gui3/standards",
+        "passCaseId": "CONTRACT.STANDARDS.PASS",
+        "faultCaseId": "CONTRACT.STANDARDS.FAULT",
+        "expectedFaultFindingId": "FINDING.N01.STANDARDS_CONTRACT_BREACH"
+      },
+      {
+        "qaRef": "X03-PKG-10",
+        "package": "@gui3/table",
+        "passCaseId": "CONTRACT.TABLE.PASS",
+        "faultCaseId": "CONTRACT.TABLE.FAULT",
+        "expectedFaultFindingId": "FINDING.N10.STANDALONE_BOUNDARY_OR_SELECTION_SCOPE_VIOLATION"
+      },
+      {
+        "qaRef": "X03-PKG-11",
+        "package": "@gui3/tokens",
+        "passCaseId": "CONTRACT.TOKENS.PASS",
+        "faultCaseId": "CONTRACT.TOKENS.FAULT",
+        "expectedFaultFindingId": "FINDING.N03.INVALID_TOKEN_ALIAS"
+      },
+      {
+        "qaRef": "X03-PKG-12",
+        "package": "@gui3/tree",
+        "passCaseId": "CONTRACT.TREE.PASS",
+        "faultCaseId": "CONTRACT.TREE.FAULT",
+        "expectedFaultFindingId": "FINDING.N08.PEER_OR_SNAPSHOT_INVARIANT_FAILURE"
+      },
+      {
+        "qaRef": "X03-PKG-13",
+        "package": "@gui3/ux-core",
+        "passCaseId": "CONTRACT.UX_CORE.PASS",
+        "faultCaseId": "CONTRACT.UX_CORE.FAULT",
+        "expectedFaultFindingId": "FINDING.N05.PORTAL_AND_EXPORT_CONTRACT_VIOLATION"
+      }
+    ],
+    "uiJourneys": [
+      {
+        "qaRef": "X03-UI-N06-1",
+        "journeyId": "N06.COMBOBOX.KEYBOARD"
+      },
+      {
+        "qaRef": "X03-UI-N06-2",
+        "journeyId": "N06.POPOVER.FOCUS_RETURN"
+      },
+      {
+        "qaRef": "X03-UI-N07-1",
+        "journeyId": "N07.WORKSPACE"
+      },
+      {
+        "qaRef": "X03-UI-N07-2",
+        "journeyId": "N07.SASH.TOOLBAR_BREAKPOINTS"
+      },
+      {
+        "qaRef": "X03-UI-N08-1",
+        "journeyId": "N08.COLLAPSE.ZERO_SELECTION"
+      },
+      {
+        "qaRef": "X03-UI-N08-2",
+        "journeyId": "N08.FILTER.EXPANSION_ORDER"
+      },
+      {
+        "qaRef": "X03-UI-N09-1",
+        "journeyId": "N09.VALIDATION.SUMMARY_REPAIR"
+      },
+      {
+        "qaRef": "X03-UI-N09-2",
+        "journeyId": "N09.DRAFT.RESET_DISCARD"
+      },
+      {
+        "qaRef": "X03-UI-N10-1",
+        "journeyId": "N10.QUERY.SORT_FILTER_ZERO"
+      },
+      {
+        "qaRef": "X03-UI-N10-2",
+        "journeyId": "N10.BULK.SELECTION_AND_CHART_RETURN"
+      },
+      {
+        "qaRef": "X03-UI-N11-1",
+        "journeyId": "N11.BOUNDARY.SPARSE_ZERO_VS_NULL"
+      },
+      {
+        "qaRef": "X03-UI-N11-2",
+        "journeyId": "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY"
+      },
+      {
+        "qaRef": "PILOT-STARTER-REGISTER",
+        "journeyId": "STARTER.REGISTER"
+      }
+    ],
+    "incrementalFixtureIds": [
+      "INC.01.NO_CHANGE",
+      "INC.02.NESTED_CONVENTION_ADDED",
+      "INC.03.DIRECT_AND_TRANSITIVE_CONSUMERS",
+      "INC.04.UNRELATED_PACKAGE",
+      "INC.05.UNKNOWN_SCOPE",
+      "INC.06.MISSING_MAPPING",
+      "INC.07.RENAMED_RULE",
+      "INC.08.RETIRED_ASSERTION",
+      "INC.09.REPLACEMENT_OR_RETIREMENT_DECISION",
+      "INC.10.WORKED_EXAMPLE_NEW_CONVENTION",
+      "INC.11.WRONG_HOST_PIN_COMPAT_DRIFT",
+      "INC.12.COMPATIBILITY_ALPHA3_IMPACT",
+      "INC.13.STANDALONE_ALPHA5_VERSIONED_IMPACT"
+    ],
+    "manualRequirementIds": [
+      "MANUAL.N06.ASSISTIVE_TECH",
+      "MANUAL.N07.CODEOSS_AUX_WINDOW",
+      "MANUAL.N08.SCREEN_READER_AND_60FPS_HW",
+      "MANUAL.N09.NATIVE_HOST_AND_AT",
+      "MANUAL.N10.M6_TABLE_AT_AND_NATIVE",
+      "MANUAL.N11.PHYSICAL_60HZ_AND_CODEOSS",
+      "MANUAL.N13.VISUAL_BASELINE_ADJUDICATION",
+      "MANUAL.HOST.WINDOWS_NATIVE_SHELL"
+    ]
+  },
+  "atlasReferenceDigests": [
+    {
+      "file": "GUI3-Charts-Atlas-0.1.0.html",
+      "bytes": 408061,
+      "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "source": "1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3 (embeds @gui3/containers@0.1.0-alpha.3; NOT 'Charts-Atlas-0.1.0.html' 408,085 B)"
+    },
+    {
+      "file": "GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+      "bytes": 353398,
+      "sha256": "6a45dbf6348af53d6ca17861dd06312459cf2efea314c225d56f757632c64c28",
+      "source": "1q-IaMzNkyTMsp3n262IMFEV8K531udM5"
+    },
+    {
+      "file": "GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html",
+      "bytes": 315486,
+      "sha256": "497ae61b9bf8311ff0019ab9e7c0f398b3a387046eb4172c8c13ff3d1484254a",
+      "source": "18k6OzfJAF_UOOaxa8YiKVn7-RWfpoUJ7"
+    },
+    {
+      "file": "GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+      "bytes": 319677,
+      "sha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "source": "in 1ffl4xGcirfHiM_VT92jx1BW-hu0cKErB (cca81e5d…)"
+    },
+    {
+      "file": "GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html",
+      "bytes": 337260,
+      "sha256": "5f1695a410ef51cf28a8a68316c346c4562d95bc45c8f49d88aca2141e13e0e9",
+      "source": "in 1ffl4xGcirfHiM_VT92jx1BW-hu0cKErB (cca81e5d…)"
+    },
+    {
+      "file": "GUI3-N08-Tree-Atlas.html",
+      "bytes": 449173,
+      "sha256": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+      "source": "1HhzdHKzwAI13A24A-MWweNyhq2Wkq_Vp"
+    },
+    {
+      "file": "GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+      "bytes": 877913,
+      "sha256": "044611126a84ea73603237d2d9413e097198ccfb9419f971e872e242fb52db70",
+      "source": "18bNUkkizpZX89z5ZSyyTrUv4nnAoqAFN"
+    },
+    {
+      "file": "GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+      "bytes": 495667,
+      "sha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+      "source": "1T4eeMGjJOsYUg_tqVuiMtNtKTBqp3qKB"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-03-004",
+      "status": "RESOLVED for the 03 environment",
+      "owner": "04",
+      "summary": "r5 now supplied as four ≤6.1 MB parts; reassembled bytes, tag commit and tree verified independently.",
+      "replay": "cat r5-part-01.bin r5-part-02.bin r5-part-03.bin r5-part-04.bin > r5.bundle && sha256sum r5.bundle && git clone -q --branch release/repo-2026-12-01-r5 r5.bundle r5 && git -C r5 rev-parse HEAD 'HEAD^{tree}'",
+      "closes": "Closed: e7461b1b… / 6db2fa47… / a388390d…."
+    },
+    {
+      "id": "F-03-006",
+      "status": "OPEN — freeze precondition not met (blocks 04 integration, hence G01)",
+      "owner": "02 (rebase the runner onto 01 v1.1.0 and re-file); 04 returns the mismatch before freezing",
+      "summary": "02's runner commit c7140d0b descends from 01's archived v1.0.0 catalog (0631330d), not 01's final v1.1.0 (a39a7a65, tree cd2a7bc5). 02's catalog/fixtures are byte-identical to v1.0.0 and differ from v1.1.0 in 69 files. 04's assignment requires 02's receipt to identify exactly 01's final catalog commit and digest. 02's runner has therefore never executed against the frozen v1.1.0 catalog (version-scoped graph, DSL extension contract, symlink-safe validator).",
+      "replay": "git clone -q r5.bundle r && cd r && export GIT_COMMITTER_NAME='Gemini Carbon A (Executor 01)' GIT_COMMITTER_EMAIL='executor-01@gui3.local' && git checkout -q --detach 6db2fa4720dd21761ae8a3631e52c732efa4282a && git -c commit.gpgsign=false am -q --committer-date-is-author-date ../0013-01-conventions-coverage-catalog-v1.1.0.patch && git checkout -q --detach 6db2fa4720dd21761ae8a3631e52c732efa4282a && git -c commit.gpgsign=false am -q --committer-date-is-author-date ../0013-01-conventions-coverage-catalog.patch && git fetch -q ../0013-02-conventions-coverage-runner.bundle HEAD && git merge-base --is-ancestor a39a7a6561cba074f4f510c468a856d6ecd0b3e0 FETCH_HEAD; echo exit=$?   # observed exit=1 (expected 0); catalog diff a39a7a65..c7140d0b: 69 files, +649/-5826",
+      "closes": "02 files a commit whose first parent is 01's final catalog commit (or a bundle with r5 as sole prerequisite containing it), the diff above is empty, and 02's receipt names that commit and digest."
+    },
+    {
+      "id": "F-03-008",
+      "status": "OPEN — evidence gap to be closed at review (G08/G10)",
+      "owner": "02",
+      "summary": "02's recorded runs used Node v18.20.4 (requirement: Node 24) and HeadlessChromium 156.0.8078.73; Firefox was BLOCKED (ENV.BROWSER_UNAVAILABLE). No owner Firefox evidence exists for any of the 12 journeys. 03's replay on the freeze will be the first Firefox execution (Firefox 146.0.1, Chromium 145.0.7632.6 from the pinned playwright-core 1.58.2, Node 24.22.3).",
+      "replay": "(at review) node <frozen kit>/... npm run coverage:full -- --out <new dir>   # every journey must report chromium PASS and firefox PASS; BLOCKED or SKIP on a required engine is a HOLD",
+      "closes": "All 12 journeys PASS in both engines on the frozen kit with Node 24."
+    },
+    {
+      "id": "F-03-009",
+      "status": "OPEN — to verify at review (G08/G10)",
+      "owner": "02 (adapter scoping) / N11 owner (product fix)",
+      "summary": "02 reports axe 'scrollable-region-focusable' on GUI3-Charts-Atlas-0.1.0.html (.gui3-chart-table-wrap without tabindex) as 'advisory' while reporting the N11 journeys as PASS. The plan requires axe = 0 for each journey's scoped scan; a rule or region exclusion without a recorded override (owner, age, reason) is a suppression.",
+      "replay": "(at review) grep -rn \"scrollable-region-focusable\\|disableRules\\|exclude\" <frozen kit>/tools/gui3-conventions-coverage/runner <frozen kit>/tools/gui3-conventions-coverage/fixtures/browser   # then rerun N11.BOUNDARY.SPARSE_ZERO_VS_NULL with the exclusion removed",
+      "closes": "The N11 scan includes the chart table region and reports 0 violations, or the exclusion is a recorded override with owner and age and the journey is reported as HOLD, not PASS."
+    }
+  ],
+  "environmentNote": "03's container sets commit.gpgsign=true globally; an early reconstruction therefore produced signed commits with different IDs. That artefact was caught and retracted before filing. Every 03 reconstruction (owner patches and the freeze) uses `git -c commit.gpgsign=false`.",
+  "freezeStillRequires": [
+    "F-03-006 closed (02 rebased onto 01 v1.1.0, receipt naming a39a7a65 and its digest)",
+    "04 integration, pre-review gates, compact kit, and filing of kit URL/bytes/SHA-256/commit/tree in 04's folder",
+    "Kit ≤ 10 MB or split into ≤ 9 MB parts with whole-file SHA-256"
+  ]
+}

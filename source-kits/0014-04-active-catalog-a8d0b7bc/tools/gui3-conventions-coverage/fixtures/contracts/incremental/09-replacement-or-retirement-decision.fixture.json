@@ -1,0 +1,384 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "INC.09.REPLACEMENT_OR_RETIREMENT_DECISION",
+  "category": "replacement-or-retirement-decision",
+  "rule": "GOV-COV-001",
+  "description": "Provides an independently reviewed replacement/retirement decision (owner '01' != reviewer '03', filed decisionRef and successor) preserving old case IDs and prior evidence while escalating requiredRun to 'full'; verifies self-review ('01' == '01') is rejected with HOLD.",
+  "preservedCaseIds": [
+    "N07.WORKSPACE",
+    "STARTER.REGISTER",
+    "CONTRACT.PRIMITIVES.PASS",
+    "CONTRACT.PRIMITIVES.FAULT",
+    "CONTRACT.CONTAINERS.PASS",
+    "CONTRACT.CONTAINERS.FAULT",
+    "CONTRACT.TOKENS.PASS",
+    "CONTRACT.TOKENS.FAULT"
+  ],
+  "preservedEvidenceRefs": [
+    {
+      "caseId": "N07.WORKSPACE",
+      "originalRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "evidenceUrl": "https://docs.google.com/document/d/1CAQfL3vp_FFs8Dt3G3VrCGPFemAauZd0/edit"
+    },
+    {
+      "caseId": "STARTER.REGISTER",
+      "originalRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "atlasSha256": "d20ee32f2ed9364c26123eab0644c6a612fbd33147767aab398a330e79272c3c",
+      "evidenceUrl": "https://drive.google.com/file/d/1B5an_CDHxb8dUABox4QcfKszXf3yl4B0/view"
+    }
+  ],
+  "baseSnapshot": {
+    "driveInventory": {
+      "schema": 1,
+      "rootId": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+      "files": [
+        {
+          "id": "15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-01T18:00:00.000Z"
+        },
+        {
+          "id": "1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "00. GUI3 Latest Standard – Release Index",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:00.000Z"
+        },
+        {
+          "id": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "gui3-conventions-coverage",
+          "type": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+          "parent": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "name": "00. GUI3 conventions coverage — Run the tests and develop new cases",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:12.568Z"
+        }
+      ]
+    },
+    "registryMutations": []
+  },
+  "headSnapshot": {
+    "driveInventory": {
+      "schema": 1,
+      "rootId": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+      "files": [
+        {
+          "id": "15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-01T18:00:00.000Z"
+        },
+        {
+          "id": "1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "00. GUI3 Latest Standard – Release Index",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:00.000Z"
+        },
+        {
+          "id": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "gui3-conventions-coverage",
+          "type": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+          "parent": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "name": "00. GUI3 conventions coverage — Run the tests and develop new cases",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:12.568Z"
+        }
+      ]
+    },
+    "registryMutations": [
+      "Retired assertion:TOKENS.BUILD:matchesPublished with successor CONTRACT.TOKENS.PASS and reviewer 03",
+      "Retired observation:N07.WORKSPACE:focusReturned with independent decisionRef and reviewer 03"
+    ]
+  },
+  "decisions": {
+    "schema": 1,
+    "base": "2a55d5486a722aeec93f623da99edaa4bf2f76fcd044ca0cf8000989ed0e57d2",
+    "head": "caf6d74e536e0cbae279d0e9ba9c66968be7fdcd8eae6fa683d3e3e6874caadd",
+    "rows": [
+      {
+        "key": "assertion:TOKENS.BUILD:matchesPublished",
+        "rules": [
+          "TOK-REQ-008",
+          "GOV-COV-001"
+        ],
+        "owner": "01",
+        "reviewer": "03",
+        "decisionRef": "decision://0013/tokens-matches-published-superseded",
+        "successor": "CONTRACT.TOKENS.PASS (ASSERT.TOKENS.DTCG_ALIAS_AND_THEME_PARITY)",
+        "reason": "Superseded by full DTCG/CSS/ESM/registry byte check in CONTRACT.TOKENS.PASS; prior evidence retained.",
+        "disposition": "retired"
+      },
+      {
+        "key": "control:TOKENS.BUILD",
+        "rules": [
+          "TOK-REQ-008"
+        ],
+        "owner": "01",
+        "reason": "Updated TOKENS.BUILD assertion schema alongside explicit successor CONTRACT.TOKENS.PASS.",
+        "disposition": "cover",
+        "surface": "non-ui",
+        "packages": [
+          "@gui3/tokens"
+        ],
+        "checks": [
+          "TOKENS.BUILD",
+          "PKG.CONTRACTS"
+        ],
+        "cases": [],
+        "expected": "Style Dictionary builds 48px shell-width deterministically across two runs and CONTRACT.TOKENS.PASS verifies published CSS parity.",
+        "fault": "Cyclic or mismatched DTCG alias fails TOKENS.BUILD and CONTRACT.TOKENS.FAULT."
+      },
+      {
+        "key": "observation:N07.WORKSPACE:focusReturned",
+        "rules": [
+          "MECH-03",
+          "GOV-COV-001"
+        ],
+        "owner": "01",
+        "reviewer": "03",
+        "decisionRef": "decision://0013/n07-focus-split-to-dedicated-assertion",
+        "successor": "N06.POPOVER.FOCUS_RETURN + N07.WORKSPACEchooserFocus",
+        "retirementReason": "Demonstrates independently reviewed observation replacement while retaining prior r5 nested-workspace.json evidence.",
+        "reason": "Reviewed replacement of single step fact with explicit independent QA sign-off and full-run escalation.",
+        "disposition": "retired"
+      },
+      {
+        "key": "case:N07.WORKSPACE",
+        "rules": [
+          "COMP-03",
+          "MECH-03"
+        ],
+        "owner": "01",
+        "reason": "Route updated N07.WORKSPACE scenario across both browser engines.",
+        "disposition": "cover",
+        "surface": "ui",
+        "packages": [
+          "@gui3/containers"
+        ],
+        "checks": [
+          "UI.WORKBENCH.CHROMIUM",
+          "UI.WORKBENCH.FIREFOX"
+        ],
+        "cases": [
+          "N07.WORKSPACE"
+        ],
+        "expected": "Workspace -> Search -> Analysis -> Workspace restores Search in Chromium and Firefox.",
+        "fault": "Losing L2 group selection memory fails restoredSearch."
+      }
+    ]
+  },
+  "expectedDelta": {
+    "schema": 1,
+    "rule": "GOV-COV-001",
+    "base": "2a55d5486a722aeec93f623da99edaa4bf2f76fcd044ca0cf8000989ed0e57d2",
+    "head": "caf6d74e536e0cbae279d0e9ba9c66968be7fdcd8eae6fa683d3e3e6874caadd",
+    "git": null,
+    "registryCounts": {
+      "before": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      },
+      "after": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      }
+    },
+    "sources": {
+      "before": 4,
+      "after": 4
+    },
+    "changeCounts": {
+      "added": 0,
+      "changed": 1,
+      "retired": 1
+    },
+    "changes": [
+      {
+        "key": "assertion:UI.WORKBENCH.CHROMIUM:focusReturned",
+        "kind": "retired",
+        "label": "assertion:UI.WORKBENCH.CHROMIUM:focusReturned",
+        "from": "02e70d99380d0cc184f95bd0d4c286c1c4d5e530ba725618c6321376ec9480b9",
+        "to": null
+      },
+      {
+        "key": "control:UI.WORKBENCH.CHROMIUM",
+        "kind": "changed",
+        "label": "control:UI.WORKBENCH.CHROMIUM",
+        "from": "8cf6f30a5eff94c2b1993d85d93394bc89dd9df4207f801ee22f55f7237167de",
+        "to": "63f5eb82ceb9f3adabec210cbb6cca7f3339b0cb8478498b4fcc4c0908743411"
+      }
+    ]
+  },
+  "expectedRouting": {
+    "schema": 1,
+    "rule": "GOV-COV-001",
+    "base": "2a55d5486a722aeec93f623da99edaa4bf2f76fcd044ca0cf8000989ed0e57d2",
+    "head": "caf6d74e536e0cbae279d0e9ba9c66968be7fdcd8eae6fa683d3e3e6874caadd",
+    "changeCounts": {
+      "added": 0,
+      "changed": 1,
+      "retired": 1
+    },
+    "registryCounts": {
+      "before": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      },
+      "after": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      }
+    },
+    "mappingStatus": "HOLD",
+    "problems": [
+      "Missing mapping: assertion:UI.WORKBENCH.CHROMIUM:focusReturned",
+      "Missing mapping: control:UI.WORKBENCH.CHROMIUM",
+      "Unexpected mapping: assertion:TOKENS.BUILD:matchesPublished",
+      "Unexpected mapping: case:N07.WORKSPACE",
+      "Unexpected mapping: control:TOKENS.BUILD",
+      "Unexpected mapping: observation:N07.WORKSPACE:focusReturned"
+    ],
+    "retired": [],
+    "requiredRun": "full",
+    "allPackages": false,
+    "commands": [
+      "npm run coverage:full"
+    ],
+    "fullSuiteBeforeAdoption": "npm run coverage:full",
+    "directPackages": [],
+    "affectedPackages": [],
+    "packagesWithoutTargetedBindings": [],
+    "checks": [],
+    "scenarios": []
+  },
+  "negativeCompanionCheck": {
+    "description": "Self-approved retirement (owner === reviewer === '01') is rejected with HOLD.",
+    "decisions": {
+      "schema": 1,
+      "base": "cfd35300078766bc482007884e5d5ce7f2fef4e814491d1463742d4ce38d294a",
+      "head": "459525a4ad46b4afc94e1d25a77063ebca220ee10efd4fd45bcb0e0f70b5b955",
+      "rows": [
+        {
+          "key": "assertion:TOKENS.BUILD:matchesPublished",
+          "rules": [
+            "TOK-REQ-008",
+            "GOV-COV-001"
+          ],
+          "owner": "01",
+          "reviewer": "01",
+          "decisionRef": "decision://0013/tokens-matches-published-superseded",
+          "successor": "CONTRACT.TOKENS.PASS (ASSERT.TOKENS.DTCG_ALIAS_AND_THEME_PARITY)",
+          "reason": "Superseded by full DTCG/CSS/ESM/registry byte check in CONTRACT.TOKENS.PASS; prior evidence retained.",
+          "disposition": "retired"
+        },
+        {
+          "key": "control:TOKENS.BUILD",
+          "rules": [
+            "TOK-REQ-008"
+          ],
+          "owner": "01",
+          "reason": "Updated TOKENS.BUILD assertion schema alongside explicit successor CONTRACT.TOKENS.PASS.",
+          "disposition": "cover",
+          "surface": "non-ui",
+          "packages": [
+            "@gui3/tokens"
+          ],
+          "checks": [
+            "TOKENS.BUILD",
+            "PKG.CONTRACTS"
+          ],
+          "cases": [],
+          "expected": "Style Dictionary builds 48px shell-width deterministically across two runs and CONTRACT.TOKENS.PASS verifies published CSS parity.",
+          "fault": "Cyclic or mismatched DTCG alias fails TOKENS.BUILD and CONTRACT.TOKENS.FAULT."
+        },
+        {
+          "key": "observation:N07.WORKSPACE:focusReturned",
+          "rules": [
+            "MECH-03",
+            "GOV-COV-001"
+          ],
+          "owner": "01",
+          "reviewer": "03",
+          "decisionRef": "decision://0013/n07-focus-split-to-dedicated-assertion",
+          "successor": "N06.POPOVER.FOCUS_RETURN + N07.WORKSPACEchooserFocus",
+          "retirementReason": "Demonstrates independently reviewed observation replacement while retaining prior r5 nested-workspace.json evidence.",
+          "reason": "Reviewed replacement of single step fact with explicit independent QA sign-off and full-run escalation.",
+          "disposition": "retired"
+        },
+        {
+          "key": "case:N07.WORKSPACE",
+          "rules": [
+            "COMP-03",
+            "MECH-03"
+          ],
+          "owner": "01",
+          "reason": "Route updated N07.WORKSPACE scenario across both browser engines.",
+          "disposition": "cover",
+          "surface": "ui",
+          "packages": [
+            "@gui3/containers"
+          ],
+          "checks": [
+            "UI.WORKBENCH.CHROMIUM",
+            "UI.WORKBENCH.FIREFOX"
+          ],
+          "cases": [
+            "N07.WORKSPACE"
+          ],
+          "expected": "Workspace -> Search -> Analysis -> Workspace restores Search in Chromium and Firefox.",
+          "fault": "Losing L2 group selection memory fails restoredSearch."
+        }
+      ]
+    },
+    "expectedMappingStatus": "HOLD",
+    "expectedProblems": [
+      "assertion:TOKENS.BUILD:matchesPublished — Removal needs an independent reviewer and a filed decision reference"
+    ]
+  },
+  "qaMatrixRef": "X03-INC-07"
+}

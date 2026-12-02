@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "initialView": "EVO",
+  "targetView": "L17",
+  "object": {
+    "id": 0,
+    "label": "Remote Clients"
+  },
+  "otherObject": {
+    "id": 1,
+    "label": "Local Client"
+  },
+  "layers": [
+    {
+      "id": 0,
+      "label": "Signals",
+      "visible": true
+    },
+    {
+      "id": 1,
+      "label": "Annotations",
+      "visible": true
+    }
+  ],
+  "tracks": [
+    {
+      "id": 0,
+      "label": "Clock"
+    },
+    {
+      "id": 1,
+      "label": "Data"
+    }
+  ],
+  "cases": [
+    {
+      "id": "a16-workbench-lookup",
+      "initialState": "home",
+      "states": [
+        "home",
+        "l17",
+        "remote-clients"
+      ]
+    },
+    {
+      "id": "a16-canvas-layers",
+      "initialState": "layer-zero",
+      "states": [
+        "layer-zero",
+        "hidden",
+        "restored"
+      ]
+    },
+    {
+      "id": "a16-trace-tracks",
+      "initialState": "both",
+      "states": [
+        "both",
+        "pinned",
+        "filtered",
+        "cleared"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "start": "Picker closed, EVO active, focus on the command-center button.",
+      "action": "Open quick navigation, enter L17 and activate the matched result.",
+      "end": "L17 is the active view and the picker is closed."
+    },
+    {
+      "id": "T2",
+      "start": "L17 active, focus on the visible command-center button.",
+      "action": "Open the picker from its button and dismiss with Escape.",
+      "end": "L17 remains active and the exact invoking button regains visible keyboard focus."
+    },
+    {
+      "id": "T3",
+      "start": "L17 active, inspector closed.",
+      "action": "Open the Remote Clients node information. Repeat by keyboard, dismiss and continue from its origin.",
+      "end": "Remote Clients is named in the inspector and the reviewer logs the focus destination."
+    }
+  ]
+}

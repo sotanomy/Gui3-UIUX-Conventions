@@ -1,0 +1,29 @@
+{
+  "expect": "fail",
+  "layer": "four-file delivery (Drive snapshot)",
+  "blessed": false,
+  "log": [
+    "snapshot: added GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256 as FIXTURE03-stale-release-file under releases"
+  ],
+  "change": "old release file listed in the releases folder snapshot",
+  "mustMention": [
+    [
+      "GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256",
+      "FIXTURE03-stale-release-file"
+    ]
+  ],
+  "id": "N8b-stale-release-file-snapshot",
+  "inputs": {
+    "release/GUI3-Mini-2026-11-30-r4.sha256": "009820d81967bc0e1483bf20c70b0503f79c37977b6a663b258cba714448e21d",
+    "release/GUI3-Mini-Repository-2026-11-30-r4.bundle": "7844387e2db1c60fa52491078eebab34fdeb5e1b24a0b33ace6cb62d30d3b8a1",
+    "release/GUI3-Mini-Repository-2026-11-30-r4.zip": "2d258dd5d0b4d6be6c4a00b35dc2de825bb26264ba49f58a0de6ce6e28a5f61b",
+    "release/GUI3-Mini-Working-Release-2026-11-30-r4.zip": "8c2a2674f61867c16e52b68e711d087793fc4acb73c8f3bc54d957248221a684",
+    "drive-inventory.json": "a4228e279fd577828f07e9f88888bba03d9b70e85f76606633573645a97048d3"
+  },
+  "delivery": {
+    "receipt": "GUI3-Mini-2026-11-30-r4.sha256",
+    "runtime": "GUI3-Mini-Working-Release-2026-11-30-r4.zip",
+    "repo": "GUI3-Mini-Repository-2026-11-30-r4.zip",
+    "bundle": "GUI3-Mini-Repository-2026-11-30-r4.bundle"
+  }
+}

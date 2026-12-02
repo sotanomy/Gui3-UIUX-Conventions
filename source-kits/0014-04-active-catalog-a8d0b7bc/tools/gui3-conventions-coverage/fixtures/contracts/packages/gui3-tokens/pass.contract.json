@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.TOKENS.PASS",
+  "variant": "positive",
+  "package": "@gui3/tokens",
+  "version": "0.4.0",
+  "population": "formalPin",
+  "rules": [
+    "TOK-REQ-006",
+    "TOK-REQ-008",
+    "GOV-COV-001"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./geometry.dtcg.json",
+      "./package.json",
+      "./palette.dtcg.json",
+      "./profiles",
+      "./registry",
+      "./registry/tokens.registry.json",
+      "./tokens.css"
+    ],
+    "focusRingToken": {
+      "css": "--gui3-focus-ring",
+      "host": [
+        "--vscode-focusBorder"
+      ],
+      "modes": {
+        "light": "#0969da",
+        "dark": "#4d78cc",
+        "hcLight": "#0f4a85",
+        "hcDark": "#f38518"
+      }
+    },
+    "shellActivityBarWidth": "48px",
+    "selectorRoot": ".gui3-root",
+    "aliasCycle": null
+  },
+  "evaluatedFacts": {
+    "exportsComplete": true,
+    "aliasesResolvedAndAcyclic": true,
+    "vscodeHostPrecedence": true,
+    "rootScopedAcrossFourThemes": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.TOKENS.DTCG_ALIAS_AND_THEME_PARITY",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "aliasesResolvedAndAcyclic": true,
+      "vscodeHostPrecedence": true,
+      "rootScopedAcrossFourThemes": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "PASS",
+    "findingId": null,
+    "summary": "Formal pin @gui3/tokens@0.4.0 exports all 8 subpaths, builds deterministic 48px shell-width and acyclic DTCG aliases, resolves --vscode-* overrides ahead of fallbacks across all 4 themes, and scopes CSS to .gui3-root."
+  }
+}

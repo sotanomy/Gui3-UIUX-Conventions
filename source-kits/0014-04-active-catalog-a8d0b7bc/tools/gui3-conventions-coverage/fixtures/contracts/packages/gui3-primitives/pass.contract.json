@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.PRIMITIVES.PASS",
+  "variant": "positive",
+  "package": "@gui3/primitives",
+  "version": "0.1.0-alpha.2",
+  "population": "workingSelection",
+  "rules": [
+    "COMP-01",
+    "MECH-03",
+    "PRM-REQ-004"
+  ],
+  "contractSubject": {
+    "manifestExportsCount": 23,
+    "atomicControlSubpaths": [
+      "./Badge",
+      "./Button",
+      "./ButtonGroup",
+      "./CloseButton",
+      "./Combobox",
+      "./CopyButton",
+      "./DropdownButton",
+      "./HoverCard",
+      "./IconButton",
+      "./Input",
+      "./Kbd",
+      "./Popover",
+      "./SegmentedButton",
+      "./Select",
+      "./Skeleton",
+      "./SplitButton",
+      "./ToggleButton",
+      "./Tooltip"
+    ],
+    "iconButtonProps": {
+      "icon": "pin",
+      "aria-label": "Pin inspector",
+      "entityId": 0
+    },
+    "emittedCommand": {
+      "type": "press",
+      "entityId": 0
+    },
+    "gui3Peers": {
+      "@gui3/tokens": "^0.4.0",
+      "@gui3/ux-core": "^0.1.0"
+    }
+  },
+  "evaluatedFacts": {
+    "exportsComplete": true,
+    "glyphAccessibleNameRequired": true,
+    "zeroEntityIdPreserved": true,
+    "peersMatchCatalog": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.PRIMITIVES.CONTROLS_AND_LABEL_CONTRACT",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "glyphAccessibleNameRequired": true,
+      "zeroEntityIdPreserved": true,
+      "peersMatchCatalog": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "PASS",
+    "findingId": null,
+    "summary": "@gui3/primitives@0.1.0-alpha.2 exports all 23 subpaths (including all 18 Wave 2 atomic controls), enforces accessible names on glyph-only IconButton, and preserves numeric entityId: 0 in command payloads."
+  }
+}

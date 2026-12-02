@@ -1,0 +1,227 @@
+diff -u -r bridge-parent-5.6.0/index.js gui3-echarts-offline-bridge-5.6.1/index.js
+--- bridge-parent-5.6.0/index.js
++++ gui3-echarts-offline-bridge-5.6.1/index.js
+@@ -1,5 +1,5 @@
+ /**
+- * @gui3/echarts-offline-bridge v0.1.0-alpha.1
++ * @gui3/echarts-offline-bridge v5.6.1
+  * Air-gapped test & preview runtime implementing the Apache ECharts (echarts) init/instance API
+  * across both 'canvas' and 'svg' renderers. Automatically delegates to upstream globalThis.echarts
+  * whenever present in the host environment.
+@@ -1236,6 +1236,30 @@
+     ctx.restore();
+   }
+ 
++  _drawSvgSymbol(sym, px, py, r, color, bg, extraAttrs = '') {
++    const pxs = px.toFixed(1);
++    const pys = py.toFixed(1);
++    const rs = Number(r.toFixed(2));
++    const fill = bg && bg !== 'transparent' && bg !== 'none' ? bg : color;
++    if (sym === 'rect') {
++      return '<rect transform="translate(' + pxs + ' ' + pys + ')" x="' + (-rs) + '" y="' + (-rs) + '" width="' + (rs * 2) + '" height="' + (rs * 2) + '" fill="' + fill + '" stroke="' + color + '" stroke-width="1.75"' + extraAttrs + '/>';
++    }
++    if (sym === 'roundRect') {
++      const rx = Number((rs * 0.45).toFixed(2));
++      return '<rect transform="translate(' + pxs + ' ' + pys + ')" x="' + (-rs) + '" y="' + (-rs) + '" width="' + (rs * 2) + '" height="' + (rs * 2) + '" rx="' + rx + '" fill="' + fill + '" stroke="' + color + '" stroke-width="1.75"' + extraAttrs + '/>';
++    }
++    if (sym === 'diamond') {
++      const d = Number((rs * 1.2).toFixed(2));
++      return '<path transform="translate(' + pxs + ' ' + pys + ')" d="M0 ' + (-d) + 'L' + d + ' 0L0 ' + d + 'L' + (-d) + ' 0Z" fill="' + fill + '" stroke="' + color + '" stroke-width="1.75"' + extraAttrs + '/>';
++    }
++    if (sym === 'triangle') {
++      const top = Number((rs * 1.2).toFixed(2));
++      const dx = Number((rs * 1.15).toFixed(2));
++      return '<path transform="translate(' + pxs + ' ' + pys + ')" d="M0 ' + (-top) + 'L' + dx + ' ' + rs + 'L' + (-dx) + ' ' + rs + 'Z" fill="' + fill + '" stroke="' + color + '" stroke-width="1.75"' + extraAttrs + '/>';
++    }
++    return '<circle cx="' + pxs + '" cy="' + pys + '" r="' + rs + '" fill="' + fill + '" stroke="' + color + '" stroke-width="1.75"' + extraAttrs + '/>';
++  }
++
+   _renderSvg(L) {
+     const svg = this._svg;
+     if (!svg) return;
+@@ -1254,7 +1278,11 @@
+     const fontSize = xAxis.axisLabel?.fontSize || 11;
+ 
+     const parts = [];
+-    const defs = ['<clipPath id="' + this._id + '_clip"><rect x="' + L.left + '" y="' + L.top + '" width="' + L.plotW + '" height="' + L.plotH + '"/></clipPath>'];
++    const symPad = 5;
++    const defs = [
++      '<clipPath id="' + this._id + '_clip"><rect x="' + L.left + '" y="' + L.top + '" width="' + L.plotW + '" height="' + L.plotH + '"/></clipPath>',
++      '<clipPath id="' + this._id + '_sym_clip"><rect x="' + Math.max(0, L.left - symPad) + '" y="' + Math.max(0, L.top - symPad) + '" width="' + (L.plotW + symPad * 2) + '" height="' + (L.plotH + symPad * 2) + '"/></clipPath>',
++    ];
+ 
+     if (L.showAxes) {
+       if (L.yType !== 'category') {
+@@ -1291,6 +1319,7 @@
+     }
+ 
+     const plotParts = [];
++    const symbolParts = [];
+     const seriesArr = Array.isArray(opt.series) ? opt.series : [];
+     const barSeries = seriesArr.filter(s => s && s.type === 'bar' && this._legendSelected[s.name] !== false);
+     const barGroups = barSeries.some(s => s.stack) ? 1 : Math.max(1, barSeries.length);
+@@ -1363,61 +1392,119 @@
+         const r = Math.max(2.5, (typeof s.symbolSize === 'number' ? s.symbolSize : 7) / 2);
+         for (let i = 0; i < data.length; i++) {
+           const v = data[i]?.value ?? data[i];
+-          if (!Array.isArray(v) || v[1] == null || v[0] < L.xMin || v[0] > L.xMax) continue;
++          if (!Array.isArray(v) || v[1] == null || !Number.isFinite(v[1]) || v[0] < L.xMin || v[0] > L.xMax) continue;
+           const [px, py] = this.convertToPixel('grid', v);
+           plotParts.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + r + '" fill="' + withAlpha(color, 0.38) + '" stroke="' + color + '" stroke-width="1.5"/>');
+         }
+         continue;
+       }
+ 
+-      // Line / Area in SVG (LTTB capped for DOM responsiveness)
++      // Line / Area in SVG (LTTB capped for DOM responsiveness; preserves isolated samples & IDs)
+       let pairs = [];
+       for (let i = 0; i < data.length; i++) {
+         const raw = data[i];
+-        const v = raw && typeof raw === 'object' && !Array.isArray(raw) && 'value' in raw ? raw.value : raw;
++        const isObj = raw && typeof raw === 'object' && !Array.isArray(raw);
++        const v = isObj && 'value' in raw ? raw.value : raw;
++        const pointId = isObj ? (raw.pointId ?? raw.id ?? i) : i;
+         const vx = Array.isArray(v) ? v[0] : i;
+         const vy = Array.isArray(v) ? v[1] : v;
+         if (L.xType !== 'category' && (vx < L.xMin || vx > L.xMax)) continue;
+-        if (vy == null || !Number.isFinite(vy)) pairs.push([vx, null, 0]);
++        if (vy == null || !Number.isFinite(vy)) pairs.push([vx, null, 0, i, pointId]);
+         else if (s.stack) {
+           const base = stackAccum.get(s.stack + ':' + i) || 0;
+           const top = base + vy;
+           stackAccum.set(s.stack + ':' + i, top);
+-          pairs.push([vx, top, base]);
+-        } else pairs.push([vx, vy, Math.max(0, L.yMin)]);
++          pairs.push([vx, top, base, i, pointId]);
++        } else pairs.push([vx, vy, Math.max(0, L.yMin), i, pointId]);
+       }
+       if (pairs.length > Math.max(450, L.plotW * 1.5)) {
+         pairs = lttbPairs(pairs, Math.max(450, Math.floor(L.plotW * 1.25)));
+       }
+-      const dashAttr = Array.isArray(s.lineStyle?.type) ? ' stroke-dasharray="' + s.lineStyle.type.join(' ') + '"' : '';
++      const dashVal = Array.isArray(s.lineStyle?.type)
++        ? s.lineStyle.type.join(' ')
++        : s.lineStyle?.type === 'dashed'
++          ? '6 4'
++          : s.lineStyle?.type === 'dotted'
++            ? '2 3'
++            : '';
++      const dashAttr = dashVal ? ' stroke-dasharray="' + dashVal + '"' : '';
+       let d = '';
+       let pen = false;
++      let prevPy = 0;
++      let validCount = 0;
+       for (let k = 0; k < pairs.length; k++) {
+         if (pairs[k][1] == null) { if (!s.connectNulls) pen = false; continue; }
++        validCount++;
+         const [px, py] = this.convertToPixel('grid', [pairs[k][0], pairs[k][1]]);
+-        d += (pen ? 'L' : 'M') + px.toFixed(1) + ' ' + py.toFixed(1);
+-        pen = true;
++        if (!pen) {
++          d += 'M' + px.toFixed(1) + ' ' + py.toFixed(1);
++          pen = true;
++        } else if (s.step) {
++          d += 'L' + px.toFixed(1) + ' ' + prevPy.toFixed(1) + 'L' + px.toFixed(1) + ' ' + py.toFixed(1);
++        } else {
++          d += 'L' + px.toFixed(1) + ' ' + py.toFixed(1);
++        }
++        prevPy = py;
+       }
+       if (s.areaStyle && pairs.length >= 2) {
+-        const valid = pairs.filter(p => p[1] != null);
+-        if (valid.length >= 2) {
++        const fillAttr = s.itemStyle?.decal ? 'url(#' + patId + ')' : withAlpha(color, s.areaStyle.opacity ?? 0.22);
++        let seg = [];
++        const flushSvgArea = () => {
++          if (seg.length < 2) { seg = []; return; }
+           let ad = '';
+-          for (let k = 0; k < valid.length; k++) {
+-            const [px, py] = this.convertToPixel('grid', [valid[k][0], valid[k][1]]);
+-            ad += (k === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1);
++          let prevAreaPy = 0;
++          for (let k = 0; k < seg.length; k++) {
++            const [px, py] = this.convertToPixel('grid', [seg[k][0], seg[k][1]]);
++            if (k === 0) ad += 'M' + px.toFixed(1) + ' ' + py.toFixed(1);
++            else if (s.step) ad += 'L' + px.toFixed(1) + ' ' + prevAreaPy.toFixed(1) + 'L' + px.toFixed(1) + ' ' + py.toFixed(1);
++            else ad += 'L' + px.toFixed(1) + ' ' + py.toFixed(1);
++            prevAreaPy = py;
+           }
+-          for (let k = valid.length - 1; k >= 0; k--) {
+-            const [px, by] = this.convertToPixel('grid', [valid[k][0], valid[k][2] ?? 0]);
++          for (let k = seg.length - 1; k >= 0; k--) {
++            const [px, by] = this.convertToPixel('grid', [seg[k][0], seg[k][2] ?? 0]);
+             ad += 'L' + px.toFixed(1) + ' ' + by.toFixed(1);
+           }
+           ad += 'Z';
+-          const fillAttr = s.itemStyle?.decal ? 'url(#' + patId + ')' : withAlpha(color, s.areaStyle.opacity ?? 0.22);
+           plotParts.push('<path d="' + ad + '" fill="' + fillAttr + '"/>');
++          seg = [];
++        };
++        for (let k = 0; k < pairs.length; k++) {
++          if (pairs[k][1] == null) {
++            if (!s.connectNulls) flushSvgArea();
++          } else {
++            seg.push(pairs[k]);
++          }
+         }
++        flushSvgArea();
+       }
+       if (d) {
+         plotParts.push('<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + (s.lineStyle?.width ?? 2) + '"' + dashAttr + '/>');
+       }
++      if (validCount > 0) {
++        const showAllSymbols = Boolean(s.showSymbol) && pairs.length <= 300;
++        const sym = s.symbol || 'circle';
++        const r = Math.max(2.5, (typeof s.symbolSize === 'number' ? s.symbolSize : 6) / 2);
++        const markerBg = opt.backgroundColor && opt.backgroundColor !== 'transparent' && opt.backgroundColor !== 'none'
++          ? opt.backgroundColor
++          : color;
++        const escAttr = (val) => String(val).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
++        const seriesIdAttr = escAttr(s.id ?? sIdx);
++        for (let k = 0; k < pairs.length; k++) {
++          if (pairs[k][1] == null) continue;
++          const hasLeft = k > 0 && pairs[k - 1][1] != null;
++          const hasRight = k + 1 < pairs.length && pairs[k + 1][1] != null;
++          const isIsolated = s.connectNulls ? validCount === 1 : (!hasLeft && !hasRight);
++          if (!showAllSymbols && !isIsolated) continue;
++          const [px, py] = this.convertToPixel('grid', [pairs[k][0], pairs[k][1]]);
++          const metaAttrs =
++            ' data-series-index="' + sIdx + '"' +
++            ' data-series-id="' + seriesIdAttr + '"' +
++            ' data-data-index="' + pairs[k][3] + '"' +
++            ' data-point-id="' + escAttr(pairs[k][4]) + '"' +
++            ' data-isolated="' + (isIsolated ? 'true' : 'false') + '"';
++          symbolParts.push(this._drawSvgSymbol(sym, px, py, r, color, markerBg, metaAttrs));
++        }
++      }
+     }
+ 
+     // Brush in SVG
+@@ -1437,7 +1524,8 @@
+     svg.innerHTML =
+       '<defs>' + defs.join('') + '</defs>' +
+       parts.join('') +
+-      '<g clip-path="url(#' + this._id + '_clip)">' + plotParts.join('') + '</g>';
++      '<g clip-path="url(#' + this._id + '_clip)">' + plotParts.join('') + '</g>' +
++      (symbolParts.length > 0 ? '<g clip-path="url(#' + this._id + '_sym_clip)">' + symbolParts.join('') + '</g>' : '');
+   }
+ 
+   dispose() {
+@@ -1480,5 +1568,5 @@
+ export function use() {}
+ export function connect() {}
+ export function disconnect() {}
+-export const version = '5.6.0-gui3-offline-bridge';
++export const version = '5.6.1-gui3-offline-bridge';
+ export default { init, getInstanceByDom, use, connect, disconnect, version };
+diff -u -r bridge-parent-5.6.0/package.json gui3-echarts-offline-bridge-5.6.1/package.json
+--- bridge-parent-5.6.0/package.json
++++ gui3-echarts-offline-bridge-5.6.1/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@gui3/echarts-offline-bridge",
+-  "version": "5.6.0",
++  "version": "5.6.1",
+   "description": "Air-gapped offline test & preview adapter for the Apache ECharts (echarts) init/instance API (Canvas + SVG), delegating to globalThis.echarts when upstream Apache ECharts is loaded.",
+   "type": "module",
+   "main": "./index.js",

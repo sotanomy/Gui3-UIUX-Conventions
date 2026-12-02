@@ -1,0 +1,36 @@
+{
+  "expect": "fail",
+  "layer": "package tarball identity (independent selection)",
+  "blessed": true,
+  "log": [
+    "packages/gui3-charts/gui3-charts-0.1.0.tgz: package/index.js byte 0 case-flipped; sha256 4d9ff4d10f80e474abfd6a71cdbe3db9dea77de9f1a29d27fc6847c12a35daf4 -> fe5b28baff85e362d2aefd3628c76cbaf2e5d12f0798175bf25c4185909fdc96",
+    "manifest: packages/gui3-charts/gui3-charts-0.1.0.tgz sha256 4d9ff4d10f80e474abfd6a71cdbe3db9dea77de9f1a29d27fc6847c12a35daf4 -> fe5b28baff85e362d2aefd3628c76cbaf2e5d12f0798175bf25c4185909fdc96 (all references)",
+    "SHA256SUMS.txt: rebuilt 17 entries",
+    "test-only outer receipt: GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip -> 21ede506899e89374f50bcacd8db66ccfc276a529218fb01adfe8a85df13841f",
+    "test-only snapshot: releases/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip node(s) ['1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO'] digest/bytes set to the candidate file"
+  ],
+  "change": "one byte changed inside packages/gui3-charts/gui3-charts-0.1.0.tgz (same name/version); all candidate digests, sums and receipt updated",
+  "mustMention": [
+    [
+      "@gui3/charts",
+      "packages/gui3-charts/gui3-charts-0.1.0.tgz"
+    ],
+    [
+      "4d9ff4d10f80e474abfd6a71cdbe3db9dea77de9f1a29d27fc6847c12a35daf4"
+    ]
+  ],
+  "id": "N6-changed-tarball-blessed",
+  "inputs": {
+    "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "7b07bdea31362c1ab76e9c722fb27405746de86832fde3b5724e8f01dd041de4",
+    "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "21ede506899e89374f50bcacd8db66ccfc276a529218fb01adfe8a85df13841f",
+    "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+    "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+    "drive-inventory.json": "4dcd135a8f868f5b87673fb5dd3c649e28505e52ab69df878819305db7a583d9"
+  },
+  "delivery": {
+    "receipt": "GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256",
+    "runtime": "GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip",
+    "repo": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip",
+    "bundle": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.1.0",
+  "rules": [
+    {
+      "id": "GOV-COV-001",
+      "domain": "governance",
+      "layer": 4,
+      "owner": "GUI3 governance planner + 01",
+      "definingSource": "https://docs.google.com/document/d/15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18/edit#heading=h.hv5lyv6szre2",
+      "sourceRevision": "AHj4eMTs51BXWJHS24i1Rm8KK4oZvcOBtI_Z7ies-tRpjkPcA_Qi5qEX5-e9hHA_TrVN50EzhapCMza9AAifRMExkRB41Fk8EY4aXOy2-7E",
+      "summary": "Every convention, token, component contract, package, host, or Atlas interaction change carries stable rule/case mappings, passing and faulty examples, affected consumers, and retirement provenance in the same handoff."
+    },
+    {
+      "id": "STD-REQ-001",
+      "domain": "standards",
+      "layer": 1,
+      "owner": "Release coordinator",
+      "definingSource": "packages/gui3-standards/docs/conformance.md",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Keep shell compactness, Activity Bar sizing, editor tab height, and feature content density independently selectable."
+    },
+    {
+      "id": "STD-REQ-004",
+      "domain": "standards",
+      "layer": 1,
+      "owner": "Release coordinator",
+      "definingSource": "packages/gui3-standards/contracts/workbench.json",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Enforce compact 100% zoom geometry (22px tree row, 32px table row, 28px control, 40px toolbar) and toolbar transitions at 735px (short), 530px (icons), and 320px single-row minimum."
+    },
+    {
+      "id": "STD-REQ-007",
+      "domain": "standards",
+      "layer": 3,
+      "owner": "Release coordinator",
+      "definingSource": "packages/gui3-standards/package.json",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Keep runtime, dev, peer, optional, and bundled dependency sections empty in @gui3/standards."
+    },
+    {
+      "id": "TOK-REQ-006",
+      "domain": "tokens",
+      "layer": 1,
+      "owner": "Release coordinator",
+      "definingSource": "packages/gui3-tokens/tokens/palette.dtcg.json",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Resolve semantic --gui3-* roles through Code-OSS --vscode-* host variables first across GitHub Light Default, One Dark Pro, High Contrast Light, and High Contrast Dark."
+    },
+    {
+      "id": "TOK-REQ-008",
+      "domain": "tokens",
+      "layer": 1,
+      "owner": "Release coordinator",
+      "definingSource": "packages/gui3-tokens/tokens/geometry.dtcg.json",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Scope published CSS declarations to .gui3-root and keep DTCG, CSS, ESM exports, and tokens.registry.json acyclic and byte-consistent."
+    },
+    {
+      "id": "LNT-REQ-001",
+      "domain": "lint",
+      "layer": 2,
+      "owner": "Release coordinator",
+      "definingSource": "packages/gui3-lint/src/stylelint-config.mjs",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Reject literal hex/px values (gui3/no-raw-values), unknown or deprecated tokens (gui3/known-token, gui3/deprecated-token), and unscoped selectors (gui3/root-scope)."
+    },
+    {
+      "id": "LNT-REQ-003",
+      "domain": "lint",
+      "layer": 3,
+      "owner": "Release coordinator",
+      "definingSource": "packages/gui3-lint/src/eslint-config.mjs",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Require public GUI3 package entrypoints (gui3/public-host-imports), @gui3/primitives Button (gui3/primitive-button), registered N02 icons (gui3/valid-icon), and ownerDocument portals (gui3/owner-document-portal)."
+    },
+    {
+      "id": "PRM-REQ-004",
+      "domain": "primitives",
+      "layer": 5,
+      "owner": "N06 owner",
+      "definingSource": "packages/gui3-primitives/docs/control-standard.md",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Track standalone disabled-fg contrast (2.17:1 light / 3.35:1 dark) explicitly as an open M3 policy item while enforcing >=4.5:1 active text and >=3.0:1 indicator contrast."
+    },
+    {
+      "id": "FRM-REQ-001",
+      "domain": "forms",
+      "layer": 2,
+      "owner": "N09 owner",
+      "definingSource": "packages/gui3-forms/README.md",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Render two-column 280px (--gui3-inspector-width) property inspectors scoped inside .gui3-root with zero horizontal overflow at 320px."
+    },
+    {
+      "id": "FRM-REQ-002",
+      "domain": "forms",
+      "layer": 3,
+      "owner": "N09 owner",
+      "definingSource": "packages/gui3-forms/src/validation.ts",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Validate numeric and hexadecimal register drafts at the trust boundary, retaining invalid raw user input without overwriting the committed value and supporting Escape/discard revert."
+    },
+    {
+      "id": "FRM-REQ-003",
+      "domain": "forms",
+      "layer": 5,
+      "owner": "N09 owner",
+      "definingSource": "packages/gui3-forms/src/ValidationSummary.tsx",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Expand collapsed ancestor sections and focus the exact offending input in trigger.ownerDocument on ValidationSummary activation, preserving numeric entityId 0."
+    },
+    {
+      "id": "FRM-REQ-004",
+      "domain": "forms",
+      "layer": 3,
+      "owner": "N09 owner",
+      "definingSource": "packages/gui3-forms/src/schema.ts",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Keep progressive JSON Schema runtime validation scoped to string/number/integer/boolean/enum/array/object with explicit Ponytail shortcut markers."
+    },
+    {
+      "id": "CHT-REQ-003",
+      "domain": "charts",
+      "layer": 5,
+      "owner": "N11 owner + release coordinator",
+      "definingSource": "packages/gui3-charts/src/series-cues.ts",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Preserve distinct series cues, numeric pointId/seriesId 0, and strict distinction between valid 0.00 samples and null missing-data gaps across Canvas, SVG, and accessible data tables."
+    },
+    {
+      "id": "gui3/engine-decoupling",
+      "domain": "charts",
+      "layer": 3,
+      "owner": "N11 integration owner",
+      "definingSource": "packages/gui3-charts/scripts/lint.mjs",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Keep @gui3/charts decoupled from @gui3/table and preserve @gui3/echarts-offline-bridge@5.6.1 as a distinct npm package identity."
+    },
+    {
+      "id": "QA-REQ-001",
+      "domain": "qa",
+      "layer": 5,
+      "owner": "N13 owner",
+      "definingSource": "packages/gui3-qa/AGENTS.md",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Fail on WCAG 2.2 AA contrast or ARIA violations while explicitly surfacing open PRM-REQ-004 disabled-text contrast."
+    },
+    {
+      "id": "QA-REQ-002",
+      "domain": "qa",
+      "layer": 5,
+      "owner": "N13 owner",
+      "definingSource": "packages/gui3-qa/AGENTS.md",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Enforce 0px popover header shift, 320x40px compact single-row ribbon, and 736/735px & 531/530px toolbar breakpoints."
+    },
+    {
+      "id": "QA-REQ-003",
+      "domain": "qa",
+      "layer": 5,
+      "owner": "Executor 03 + N13 owner",
+      "definingSource": "packages/gui3-qa/AGENTS.md",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Enforce <0.1% pixel drift budget across the four theme scenes and hold VISUAL.N13 until baseline differences are independently adjudicated."
+    },
+    {
+      "id": "QA-REQ-004",
+      "domain": "qa",
+      "layer": 4,
+      "owner": "N13 owner",
+      "definingSource": "packages/gui3-qa/AGENTS.md",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Honest Scope Reporting: separate standalone browser runs, secondary window.open runs, local simulations, hosted CI runs, and native Code-OSS / assistive-technology evidence."
+    },
+    {
+      "id": "COMP-01",
+      "domain": "components",
+      "layer": 3,
+      "owner": "N06 owner",
+      "definingSource": "packages/gui3-primitives/AGENTS.md",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Expose atomic controls via public subpaths and require an accessible name on every glyph-only control."
+    },
+    {
+      "id": "COMP-03",
+      "domain": "components",
+      "layer": 3,
+      "owner": "N07 / N08 / N10 owners",
+      "definingSource": "packages/gui3-containers/AGENTS.md",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Keep slot sizing, collapse, and responsive overflow owned by the parent container while child controls preserve selection and keyboard state."
+    },
+    {
+      "id": "MECH-03",
+      "domain": "mechanisms",
+      "layer": 5,
+      "owner": "N05 / N06 / N07 / N08 / N10 / N11 owners",
+      "definingSource": "packages/gui3-ux-core/AGENTS.md",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Preserve numeric entity/row/node/point ID 0, mount portals in trigger.ownerDocument.body, and restore focus to the invoking control on Escape."
+    },
+    {
+      "id": "ARCH-02",
+      "domain": "architecture",
+      "layer": 3,
+      "owner": "Release coordinator",
+      "definingSource": "config/package-catalog.json",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Match packed package.json exports, strict peer ranges, and published component/recipe registries with config/package-catalog.json."
+    },
+    {
+      "id": "ARCH-03",
+      "domain": "architecture",
+      "layer": 3,
+      "owner": "N07 owner + Release coordinator",
+      "definingSource": "config/package-catalog.json",
+      "sourceRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "summary": "Use @gui3/containers@0.1.0-alpha.5 for standalone NestedActivityBar hosts and retain @gui3/containers@0.1.0-alpha.3 compatibility tarball for shared Charts, Tree, Table, and Forms hosts until peer-qualified upgrades ship."
+    }
+  ]
+}

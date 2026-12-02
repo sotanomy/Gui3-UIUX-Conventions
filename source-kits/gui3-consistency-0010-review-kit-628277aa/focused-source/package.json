@@ -1,0 +1,21 @@
+{
+  "name": "gui3-uiux-conventions",
+  "private": true,
+  "description": "Developer commands for the GUI3 package source repository",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "packages": "node tools/repository/package-workflow.mjs list",
+    "check": "node tools/repository/package-workflow.mjs check",
+    "test": "node tools/repository/package-workflow.mjs check && node --test tools/repository/package-workflow.test.mjs",
+    "verify:release": "node tools/repository/run-python.mjs tools/repository/verify-release.py",
+    "verify:release:test": "node --test tools/repository/verify-release.test.mjs",
+    "package": "node tools/repository/package-workflow.mjs package",
+    "consistency:check": "node tools/consistency/check-guidelines.mjs && node tools/consistency/generate-registries.mjs --check && node tools/consistency/check-boundaries.mjs",
+    "consistency:generate": "node tools/consistency/generate-registries.mjs --write",
+    "consistency:affected": "node tools/consistency/check-affected.mjs",
+    "consistency:test": "node --test tools/consistency/*.test.mjs",
+    "verify:all": "node tools/consistency/verify-all.mjs"
+  }
+}

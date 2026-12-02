@@ -1,0 +1,308 @@
+[
+  {
+    "componentId": "gui3.component.icon-action",
+    "owner": "01",
+    "exportName": "IconButton",
+    "npmName": "@gui3/primitives",
+    "packageKey": "gui3-primitives",
+    "selectedVersion": "0.1.0-alpha.2",
+    "parentContainer": "codeoss.editor-actions",
+    "action": "Click or press Enter on a named icon action.",
+    "expected": "The same command ID is emitted once. The disabled state suppresses it.",
+    "stateIds": [
+      "ready",
+      "focused",
+      "disabled"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.icon-action&state=ready"
+  },
+  {
+    "componentId": "gui3.component.toggle-view",
+    "owner": "01",
+    "exportName": "ToggleButton",
+    "npmName": "@gui3/primitives",
+    "packageKey": "gui3-primitives",
+    "selectedVersion": "0.1.0-alpha.2",
+    "parentContainer": "codeoss.view-actions",
+    "action": "Toggle a view option with Space and toggle again.",
+    "expected": "The controlled value, accessible pressed state and restored value agree.",
+    "stateIds": [
+      "off",
+      "on",
+      "restored"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.toggle-view&state=off"
+  },
+  {
+    "componentId": "gui3.component.split-action",
+    "owner": "01",
+    "exportName": "SplitButton",
+    "npmName": "@gui3/primitives",
+    "packageKey": "gui3-primitives",
+    "selectedVersion": "0.1.0-alpha.2",
+    "parentContainer": "codeoss.title-bar",
+    "action": "Use the primary action, then select a different menu action.",
+    "expected": "The command log distinguishes the primary and menu IDs and restores focus.",
+    "stateIds": [
+      "ready",
+      "menu-open",
+      "chosen"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.split-action&state=ready"
+  },
+  {
+    "componentId": "gui3.component.find-option",
+    "owner": "01",
+    "exportName": "Combobox",
+    "npmName": "@gui3/primitives",
+    "packageKey": "gui3-primitives",
+    "selectedVersion": "0.1.0-alpha.2",
+    "parentContainer": "codeoss.quick-pick",
+    "action": "Type a filter, navigate the results and accept one.",
+    "expected": "Only the accepted option commits. A no-match query has a visible empty result.",
+    "stateIds": [
+      "closed",
+      "filtered",
+      "empty",
+      "committed"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.find-option&state=closed"
+  },
+  {
+    "componentId": "gui3.component.status-tip",
+    "owner": "01",
+    "exportName": "Tooltip",
+    "npmName": "@gui3/primitives",
+    "packageKey": "gui3-primitives",
+    "selectedVersion": "0.1.0-alpha.2",
+    "parentContainer": "codeoss.status-bar",
+    "action": "Focus a status action, read its description and dismiss it.",
+    "expected": "The action stays reachable and the tooltip does not intercept keyboard focus.",
+    "stateIds": [
+      "hidden",
+      "focused-visible",
+      "dismissed"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.status-tip&state=hidden"
+  },
+  {
+    "componentId": "gui3.component.action-popover",
+    "owner": "01",
+    "exportName": "Popover",
+    "npmName": "@gui3/primitives",
+    "packageKey": "gui3-primitives",
+    "selectedVersion": "0.1.0-alpha.2",
+    "parentContainer": "codeoss.context-view",
+    "action": "Open a control in a popover, act inside it and dismiss with Escape.",
+    "expected": "The value is preserved, Escape dismisses, and focus returns to its trigger.",
+    "stateIds": [
+      "closed",
+      "open",
+      "returned"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.action-popover&state=closed"
+  },
+  {
+    "componentId": "gui3.component.editor-tabs",
+    "owner": "01",
+    "exportName": "Tabs",
+    "npmName": "@gui3/containers",
+    "packageKey": "gui3-containers",
+    "selectedVersion": "0.1.0-alpha.5",
+    "parentContainer": "codeoss.editor-tabs",
+    "action": "Use arrows and the package activation contract to choose an editor tab.",
+    "expected": "Selection, panel identity and roving focus match the package contract.",
+    "stateIds": [
+      "first-active",
+      "second-focused",
+      "second-active"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.editor-tabs&state=first-active"
+  },
+  {
+    "componentId": "gui3.component.command-picker",
+    "owner": "01",
+    "exportName": "CommandPalette",
+    "npmName": "@gui3/containers",
+    "packageKey": "gui3-containers",
+    "selectedVersion": "0.1.0-alpha.5",
+    "parentContainer": "codeoss.command-palette",
+    "action": "Open the picker, filter and invoke one command, then reopen and cancel.",
+    "expected": "The chosen command runs once and dismissal restores the invoker.",
+    "stateIds": [
+      "open",
+      "filtered",
+      "invoked",
+      "cancelled"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.command-picker&state=open"
+  },
+  {
+    "componentId": "gui3.component.layer-tree",
+    "owner": "02",
+    "exportName": "Tree",
+    "npmName": "@gui3/tree",
+    "packageKey": "gui3-tree",
+    "selectedVersion": "0.1.0-alpha.1",
+    "parentContainer": "artcraft.layer-stack",
+    "action": "Expand a group, select a child with the keyboard and collapse the group.",
+    "expected": "Selected identity and visible focus are recorded across expansion and collapse.",
+    "stateIds": [
+      "collapsed",
+      "expanded",
+      "child-selected"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.layer-tree&state=collapsed"
+  },
+  {
+    "componentId": "gui3.component.property-number",
+    "owner": "02",
+    "exportName": "NumericField",
+    "npmName": "@gui3/forms",
+    "packageKey": "gui3-forms",
+    "selectedVersion": "0.1.0-alpha.2",
+    "parentContainer": "gui3.decision-inspector",
+    "action": "Enter an invalid value, correct it and commit.",
+    "expected": "An invalid draft cannot change the committed engineering value.",
+    "stateIds": [
+      "valid",
+      "invalid-draft",
+      "corrected"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.property-number&state=valid"
+  },
+  {
+    "componentId": "gui3.component.hex-address",
+    "owner": "02",
+    "exportName": "HexAddressField",
+    "npmName": "@gui3/forms",
+    "packageKey": "gui3-forms",
+    "selectedVersion": "0.1.0-alpha.2",
+    "parentContainer": "gui3.source-browser",
+    "action": "Enter a malformed address, then commit a valid hexadecimal address.",
+    "expected": "The validation feedback is associated with the field and the final value matches the public API.",
+    "stateIds": [
+      "initial",
+      "invalid-draft",
+      "committed"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.hex-address&state=initial"
+  },
+  {
+    "componentId": "gui3.component.layer-values",
+    "owner": "02",
+    "exportName": "ArrayField",
+    "npmName": "@gui3/forms",
+    "packageKey": "gui3-forms",
+    "selectedVersion": "0.1.0-alpha.2",
+    "parentContainer": "artcraft.layer-stack",
+    "action": "Add an item and remove a different item using its controls.",
+    "expected": "The intended identities and remaining values agree after both operations.",
+    "stateIds": [
+      "initial",
+      "added",
+      "removed"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.layer-values&state=initial"
+  },
+  {
+    "componentId": "gui3.component.property-inspector",
+    "owner": "02",
+    "exportName": "PropertyInspector",
+    "npmName": "@gui3/forms",
+    "packageKey": "gui3-forms",
+    "selectedVersion": "0.1.0-alpha.2",
+    "parentContainer": "artcraft.shot-framer",
+    "action": "Edit a property, expose a validation error and focus its field from the summary.",
+    "expected": "The invalid draft and focus target survive the inspector layout change.",
+    "stateIds": [
+      "clean",
+      "invalid",
+      "corrected"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.property-inspector&state=clean"
+  },
+  {
+    "componentId": "gui3.component.signal-grid",
+    "owner": "02",
+    "exportName": "DataGrid",
+    "npmName": "@gui3/table",
+    "packageKey": "gui3-table",
+    "selectedVersion": "0.1.0-alpha.2",
+    "parentContainer": "gui3.routing-matrix",
+    "action": "Select two signal rows, including the row whose ID is zero, and inspect the selection.",
+    "expected": "The selected set and inspector agree after sorting. Both IDs survive reordering.",
+    "stateIds": [
+      "initial",
+      "multiselected",
+      "sorted"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.signal-grid&state=initial"
+  },
+  {
+    "componentId": "gui3.component.signal-trace",
+    "owner": "02",
+    "exportName": "LineChart",
+    "npmName": "@gui3/charts",
+    "packageKey": "gui3-charts",
+    "selectedVersion": "0.1.0",
+    "parentContainer": "gui3.sequence-lanes",
+    "action": "Inspect a sample, then switch the fixture to a no-data trace.",
+    "expected": "The inspected value and accessible summary agree with the fixture. Empty state is distinct.",
+    "stateIds": [
+      "populated",
+      "inspected",
+      "empty"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.signal-trace&state=populated"
+  },
+  {
+    "componentId": "gui3.component.routing-heatmap",
+    "owner": "02",
+    "exportName": "Heatmap",
+    "npmName": "@gui3/charts",
+    "packageKey": "gui3-charts",
+    "selectedVersion": "0.1.0",
+    "parentContainer": "gui3.topology-canvas",
+    "action": "Inspect a matrix cell, change the fixture to sparse data, then restore it.",
+    "expected": "The cell value and accessible summary track the selected fixture.",
+    "stateIds": [
+      "populated",
+      "sparse",
+      "restored"
+    ],
+    "status": "PLANNED",
+    "implementation": "package export in a controlled React/TSX fixture",
+    "route": "#component=gui3.component.routing-heatmap&state=populated"
+  }
+]

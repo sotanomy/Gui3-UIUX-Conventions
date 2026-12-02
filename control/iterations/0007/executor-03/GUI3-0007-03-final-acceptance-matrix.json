@@ -1,0 +1,248 @@
+{
+  "status": "ACCEPT for local adoption",
+  "verificationTimestampUtc": "2026-11-30T16:55:46+00:00",
+  "revisions": {
+    "Pre-integration": {
+      "commit": "dc63dd37e0119723065f63fdf8ad3fdce2add024",
+      "tree": "b19b23f26e6594750af165910ca9fb7367a1ac1f",
+      "selectionSha256": "639958978b0f2312ef2b874be0502b544c4fa9875c1850e64f5c96b0add25752",
+      "snapshotSha256": "73a940f6a9e9b553ee7da2441638a406e265151d45f7629c2c264e53c604165a",
+      "checkerSha256": "7a3086e9e3b734149bd90761bec58abfd9f54180c98f9249b26ec5f3b54b955e"
+    },
+    "Integrated": {
+      "commit": "16a746aec5b0225f3a33c6a2b7e3da401d70457e",
+      "tree": "facde3e0e221abe9e064ffc7116d95a394e3c104",
+      "selectionSha256": "639958978b0f2312ef2b874be0502b544c4fa9875c1850e64f5c96b0add25752",
+      "snapshotSha256": "73a940f6a9e9b553ee7da2441638a406e265151d45f7629c2c264e53c604165a",
+      "checkerSha256": "7a3086e9e3b734149bd90761bec58abfd9f54180c98f9249b26ec5f3b54b955e"
+    }
+  },
+  "resultAtBothRevisions": [
+    {
+      "fixture": "r4",
+      "case": "N1-raw-bridge-qa-blessed",
+      "exit": 1,
+      "requiredDiagnostic": "UNAPPROVED_RUNTIME_MEMBER",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "r4",
+      "case": "N2-ordinary-unapproved-blessed",
+      "exit": 1,
+      "requiredDiagnostic": "UNAPPROVED_RUNTIME_MEMBER",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "r4",
+      "case": "N3-missing-demo",
+      "exit": 1,
+      "requiredDiagnostic": "MISSING_DEDICATED_DEMO",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "r4",
+      "case": "N4-held-patterns-tarball",
+      "exit": 1,
+      "requiredDiagnostic": "HELD_PACKAGE_PRESENT",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "r4",
+      "case": "N5a-bridge-misplaced-parent",
+      "exit": 1,
+      "requiredDiagnostic": "DRIVE_BRIDGE_PARENT_MISMATCH",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "r4",
+      "case": "N5b-bridge-duplicated",
+      "exit": 1,
+      "requiredDiagnostic": "DRIVE_DUPLICATE_PACKAGE_OBSERVATION",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "r4",
+      "case": "N6-changed-tarball-blessed",
+      "exit": 1,
+      "requiredDiagnostic": "PACKAGE_TARBALL_HASH_MISMATCH",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "r4",
+      "case": "N7-source-zip-other-tree",
+      "exit": 1,
+      "requiredDiagnostic": "REPO_ZIP_EXPECTED_TREE_MISMATCH",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "r4",
+      "case": "N8a-stale-release-file-local",
+      "exit": 1,
+      "requiredDiagnostic": "EXTRA_RELEASE_DIR_ARTIFACT",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "r4",
+      "case": "N8b-stale-release-file-snapshot",
+      "exit": 1,
+      "requiredDiagnostic": "DRIVE_RELEASES_MEMBERSHIP_MISMATCH",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "r4",
+      "case": "N9a-swapped-outer-digests",
+      "exit": 1,
+      "requiredDiagnostic": "OUTER_RECEIPT_HASH_MISMATCH",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "r4",
+      "case": "N9b-wrong-runtime-digest",
+      "exit": 1,
+      "requiredDiagnostic": "OUTER_RECEIPT_HASH_MISMATCH",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "r4",
+      "case": "P0-pristine",
+      "exit": 0,
+      "requiredDiagnostic": "pass without findings",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "mini",
+      "case": "N1-raw-bridge-qa-blessed",
+      "exit": 1,
+      "requiredDiagnostic": "UNAPPROVED_RUNTIME_MEMBER",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "mini",
+      "case": "N2-ordinary-unapproved-blessed",
+      "exit": 1,
+      "requiredDiagnostic": "UNAPPROVED_RUNTIME_MEMBER",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "mini",
+      "case": "N3-missing-demo",
+      "exit": 1,
+      "requiredDiagnostic": "MISSING_DEDICATED_DEMO",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "mini",
+      "case": "N4-held-patterns-tarball",
+      "exit": 1,
+      "requiredDiagnostic": "HELD_PACKAGE_PRESENT",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "mini",
+      "case": "N5a-bridge-misplaced-parent",
+      "exit": 1,
+      "requiredDiagnostic": "DRIVE_BRIDGE_PARENT_MISMATCH",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "mini",
+      "case": "N5b-bridge-duplicated",
+      "exit": 1,
+      "requiredDiagnostic": "DRIVE_DUPLICATE_PACKAGE_OBSERVATION",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "mini",
+      "case": "N6-changed-tarball-blessed",
+      "exit": 1,
+      "requiredDiagnostic": "PACKAGE_TARBALL_HASH_MISMATCH",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "mini",
+      "case": "N7-source-zip-other-tree",
+      "exit": 1,
+      "requiredDiagnostic": "REPO_ZIP_EXPECTED_TREE_MISMATCH",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "mini",
+      "case": "N8a-stale-release-file-local",
+      "exit": 1,
+      "requiredDiagnostic": "EXTRA_RELEASE_DIR_ARTIFACT",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "mini",
+      "case": "N8b-stale-release-file-snapshot",
+      "exit": 1,
+      "requiredDiagnostic": "DRIVE_RELEASES_MEMBERSHIP_MISMATCH",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "mini",
+      "case": "N9a-swapped-outer-digests",
+      "exit": 1,
+      "requiredDiagnostic": "OUTER_RECEIPT_HASH_MISMATCH",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "mini",
+      "case": "N9b-wrong-runtime-digest",
+      "exit": 1,
+      "requiredDiagnostic": "OUTER_RECEIPT_HASH_MISMATCH",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "mini",
+      "case": "P0-pristine",
+      "exit": 0,
+      "requiredDiagnostic": "pass without findings",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "supplement",
+      "case": "X1-approved-css-changed-blessed",
+      "exit": 1,
+      "requiredDiagnostic": "SELECTION_MEMBER_HASH_MISMATCH",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    },
+    {
+      "fixture": "supplement",
+      "case": "X2-historical-drive-observation",
+      "exit": 1,
+      "requiredDiagnostic": "DRIVE_INVENTORY_UNVERIFIED",
+      "observedRequiredDiagnostic": true,
+      "inputsUntouched": true
+    }
+  ],
+  "environment": "Linux, Python 3.12.14, Git 2.56.1, Node 24.22.3 and npm 11.19.1. Each case ran in an isolated network namespace. Windows PowerShell was not exercised.",
+  "strictHost": "The published r4 runtime ZIP passed a separate isolated-network strict-peer-deps installation from an empty cache. Npm installed 19 packages. The four public consumers shared Containers 0.1.0-alpha.3. The smoke exercised tree projection, numeric table ID selection, chart brushing, numeric validation and combined React rendering."
+}

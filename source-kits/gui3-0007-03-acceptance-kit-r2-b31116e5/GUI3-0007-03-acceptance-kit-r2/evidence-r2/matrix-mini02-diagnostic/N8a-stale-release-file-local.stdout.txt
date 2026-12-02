@@ -1,0 +1,22 @@
+GUI3 release verification [2026-11-30-r4-miniature]: FAILED (exit 1)
+  - outer_receipt: blocked
+  - runtime_membership: blocked
+  - runtime_hashes: blocked
+  - packages: blocked
+  - demos: blocked
+  - compatibility: blocked
+  - references: blocked
+  - held_exclusions: blocked
+  - git_parity: blocked
+  - drive_snapshot: passed
+  - strict_consumer_replay: untested
+[ERROR] AMBIGUOUS_RELEASE_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release | expected="1 external .sha256 checksum file (or pass --checksums)" | observed=["GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256", "GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256"] | Multiple .sha256 files found in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'; specify --checksums.
+[ERROR] EXTRA_RELEASE_DIR_ARTIFACT | target=GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256 | expected="absent (only the 4 current release files belong in the release directory)" | observed="GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256" | Unexpected extra release file 'GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256' in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'.
+[ERROR] EXTRA_RELEASE_DIR_ARTIFACT | target=GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip | expected="absent (only the 4 current release files belong in the release directory)" | observed="GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip" | Unexpected extra release file 'GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip' in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'.
+[ERROR] EXTRA_RELEASE_DIR_ARTIFACT | target=GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256 | expected="absent (only the 4 current release files belong in the release directory)" | observed="GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256" | Unexpected extra release file 'GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256' in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'.
+[ERROR] EXTRA_RELEASE_DIR_ARTIFACT | target=GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle | expected="absent (only the 4 current release files belong in the release directory)" | observed="GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle" | Unexpected extra release file 'GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle' in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'.
+[ERROR] EXTRA_RELEASE_DIR_ARTIFACT | target=GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip | expected="absent (only the 4 current release files belong in the release directory)" | observed="GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip" | Unexpected extra release file 'GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip' in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'.
+[ERROR] MISSING_REQUIRED_INPUT | target=--runtime-zip | expected="file path supplied explicitly or via --release-dir" | observed="omitted" | Required input --runtime-zip was not provided.
+[ERROR] MISSING_REQUIRED_INPUT | target=--repo-zip | expected="file path supplied explicitly or via --release-dir" | observed="omitted" | Required input --repo-zip was not provided.
+[ERROR] MISSING_REQUIRED_INPUT | target=--bundle | expected="file path supplied explicitly or via --release-dir" | observed="omitted" | Required input --bundle was not provided.
+[ERROR] MISSING_REQUIRED_INPUT | target=--checksums | expected="file path supplied explicitly or via --release-dir" | observed="omitted" | Required input --checksums was not provided.

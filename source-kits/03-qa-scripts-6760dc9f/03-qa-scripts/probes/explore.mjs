@@ -1,0 +1,13 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/opt/node-tools/')('playwright');
+const [,, file, hash=''] = process.argv;
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport:{width:1440,height:900}, offline:true });
+const p = await ctx.newPage();
+const reqs=[]; p.on('request', r=>{ if(!r.url().startsWith('file:')&&!r.url().startsWith('data:')) reqs.push(r.url())});
+const errs=[]; p.on('pageerror', e=>errs.push(String(e)));
+await p.goto('file://'+file+hash); await p.waitForTimeout(800);
+const snap = await p.locator('body').ariaSnapshot();
+console.log(snap.slice(0, 7000));
+console.log('URL', p.url(), 'focus', await p.evaluate(()=>document.activeElement?.outerHTML.slice(0,120)));
+console.log('reqs', reqs, 'errs', errs);
+await b.close();

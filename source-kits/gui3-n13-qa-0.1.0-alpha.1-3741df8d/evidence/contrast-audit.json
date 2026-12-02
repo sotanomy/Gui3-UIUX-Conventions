@@ -1,0 +1,125 @@
+{
+  "registryChecks": 256,
+  "minTextRatio": 4.5019,
+  "minIndicatorRatio": 3.025,
+  "renderedChecks": [
+    {
+      "background": "rgb(255, 255, 255)",
+      "foreground": "rgb(31, 35, 40)",
+      "id": "editor-light",
+      "kind": "text",
+      "theme": "light",
+      "minimum": 4.5,
+      "ratio": 15.7976,
+      "status": "pass"
+    },
+    {
+      "background": "rgb(31, 136, 61)",
+      "foreground": "rgb(255, 255, 255)",
+      "id": "primary-btn-light",
+      "kind": "text",
+      "theme": "light",
+      "minimum": 4.5,
+      "ratio": 4.5187,
+      "status": "watch"
+    },
+    {
+      "background": "rgb(40, 44, 52)",
+      "foreground": "rgb(171, 178, 191)",
+      "id": "editor-dark",
+      "kind": "text",
+      "theme": "dark",
+      "minimum": 4.5,
+      "ratio": 6.5677,
+      "status": "pass"
+    },
+    {
+      "background": "rgb(64, 71, 84)",
+      "foreground": "rgb(255, 255, 255)",
+      "id": "primary-btn-dark",
+      "kind": "text",
+      "theme": "dark",
+      "minimum": 4.5,
+      "ratio": 9.3445,
+      "status": "pass"
+    },
+    {
+      "background": "rgb(255, 255, 255)",
+      "foreground": "rgb(0, 0, 0)",
+      "id": "editor-hc-light",
+      "kind": "text",
+      "theme": "hc-light",
+      "minimum": 4.5,
+      "ratio": 21,
+      "status": "pass"
+    },
+    {
+      "background": "rgb(16, 45, 123)",
+      "foreground": "rgb(255, 255, 255)",
+      "id": "primary-btn-hc-light",
+      "kind": "text",
+      "theme": "hc-light",
+      "minimum": 4.5,
+      "ratio": 12.4748,
+      "status": "pass"
+    },
+    {
+      "background": "rgb(0, 0, 0)",
+      "foreground": "rgb(255, 255, 255)",
+      "id": "editor-hc-dark",
+      "kind": "text",
+      "theme": "hc-dark",
+      "minimum": 4.5,
+      "ratio": 21,
+      "status": "pass"
+    },
+    {
+      "background": "rgb(255, 255, 255)",
+      "foreground": "rgb(0, 0, 0)",
+      "id": "primary-btn-hc-dark",
+      "kind": "text",
+      "theme": "hc-dark",
+      "minimum": 4.5,
+      "ratio": 21,
+      "status": "pass"
+    }
+  ],
+  "openPolicyFindings": [
+    {
+      "id": "PRM-REQ-004",
+      "node": "N06",
+      "status": "open_wave_policy",
+      "summary": "N03 disabled-fg on editor-bg measures below 4.5:1 in light and dark standalone profiles; WCAG 2.2 SC 1.4.3 exempts inactive controls while Wave M3 policy reconciliation remains open.",
+      "readings": {
+        "light": {
+          "fgValue": "#b0b0b0",
+          "bgValue": "#ffffff",
+          "ratio": 2.17,
+          "meetsWaveTarget45": false,
+          "wcag22AaInactiveExempt": true
+        },
+        "dark": {
+          "fgValue": "#7a7c80",
+          "bgValue": "#282c34",
+          "ratio": 3.35,
+          "meetsWaveTarget45": false,
+          "wcag22AaInactiveExempt": true
+        },
+        "hcDark": {
+          "fgValue": "#a5a5a5",
+          "bgValue": "#000000",
+          "ratio": 8.53,
+          "meetsWaveTarget45": true,
+          "wcag22AaInactiveExempt": true
+        },
+        "hcLight": {
+          "fgValue": "#767676",
+          "bgValue": "#ffffff",
+          "ratio": 4.54,
+          "meetsWaveTarget45": true,
+          "wcag22AaInactiveExempt": true
+        }
+      }
+    }
+  ]
+}

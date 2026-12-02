@@ -1,0 +1,15 @@
+GUI3 release verification [2026-11-30-r4]: MISSING_INPUT (exit 2)
+  - outer_receipt: partial_blocked
+  - runtime_membership: blocked
+  - runtime_hashes: blocked
+  - packages: blocked
+  - demos: blocked
+  - compatibility: blocked
+  - references: blocked
+  - held_exclusions: blocked
+  - git_parity: blocked
+  - drive_snapshot: unverified
+  - strict_consumer_replay: untested
+[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip | expected="existing file for --runtime-zip" | observed="missing" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip' (--runtime-zip) was not found.
+[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle | expected="existing file for --bundle" | observed="missing" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle' (--bundle) was not found.
+[UNVERIFIED] DRIVE_INVENTORY_UNVERIFIED | target=drive-inventory.json | expected="fresh dated RFC3339 snapshot >= release artifact timestamps" | observed="missing or invalid RFC3339 capturedAt (None)" | Drive inventory snapshot is stale or undated: missing or invalid RFC3339 capturedAt (None)

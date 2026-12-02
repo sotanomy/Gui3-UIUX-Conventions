@@ -1,0 +1,30 @@
+{
+  "name": "gui3-n11-charts-developer-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.20"
+  },
+  "scripts": {
+    "check:source": "npm --prefix source/gui3-charts run check",
+    "check:consumer": "node tools/verify-consumer.mjs",
+    "check:files": "node tools/verify-files.mjs",
+    "check:rebuild": "node tools/verify-rebuild.mjs",
+    "check:contrast": "node qa/verify-contrast-and-tokens.mjs",
+    "verify:upstream-echarts": "node tools/verify-upstream-echarts.mjs",
+    "check": "npm run check:source && npm run check:consumer && npm run check:rebuild && npm run check:contrast && npm run check:files",
+    "unpack:dev": "node tools/unpack-dev-tarballs.mjs"
+  },
+  "dependencies": {
+    "@gui3/tokens": "file:packages/gui3-tokens-0.4.0.tgz",
+    "@gui3/ux-core": "file:packages/gui3-ux-core-0.1.0.tgz",
+    "@gui3/primitives": "file:packages/gui3-primitives-0.1.0-alpha.2.tgz",
+    "@gui3/containers": "file:packages/gui3-containers-0.1.0-alpha.3.tgz",
+    "@gui3/charts": "file:packages/gui3-charts-0.1.0.tgz",
+    "echarts": "file:packages/gui3-echarts-offline-bridge-5.6.0.tgz",
+    "react": "file:packages/react-19.2.0.tgz",
+    "react-dom": "file:packages/react-dom-19.2.0.tgz",
+    "scheduler": "file:packages/scheduler-0.25.0.tgz"
+  }
+}

@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>N06 control standard and application reference · GUI3</title><style>
+:root {color-scheme:light dark;
+  --page:var(--vscode-editor-background,#fff);--sidebar:var(--vscode-sideBar-background,#f6f8fa);
+  --text:var(--vscode-editor-foreground,#1f2328);--muted:var(--vscode-descriptionForeground,#4c5968);
+  --link:var(--vscode-textLink-foreground,#0550ae);--line:var(--vscode-panel-border,#c6d0d9);
+  --soft:var(--vscode-textCodeBlock-background,#eff3f6);--focus:var(--vscode-focusBorder,#0969da);
+  font:15px/1.55 Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--page)}
+@media(prefers-color-scheme:dark){:root{
+  --page:var(--vscode-editor-background,#282c34);--sidebar:var(--vscode-sideBar-background,#21252b);
+  --text:var(--vscode-editor-foreground,#e0e4ea);--muted:var(--vscode-descriptionForeground,#bac1cc);
+  --link:var(--vscode-textLink-foreground,#85beff);--line:var(--vscode-panel-border,#545f70);
+  --soft:var(--vscode-textCodeBlock-background,#303642);--focus:var(--vscode-focusBorder,#85beff)}}
+*{box-sizing:border-box}
+body{margin:0}
+[hidden]{display:none!important}
+a{color:var(--link);text-underline-offset:.16em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+a, input, select, button{touch-action:manipulation}
+.top{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1.25rem;
+  border-bottom:1px solid var(--line);padding:.7rem clamp(1rem,3vw,3rem);background:var(--sidebar)}
+.brand{display:flex;gap:.6rem;align-items:baseline;color:var(--text);text-decoration:none}
+.brand strong{font-size:1.06rem;letter-spacing:-.025em}
+.brand span,.version, .nav-title, .field-label{color:var(--muted);font-size:.82rem}
+.version,code,pre{font-family:"IBM Plex Mono",Consolas,"Liberation Mono",monospace}
+.wrap{display:grid;grid-template-columns:minmax(200px,245px) minmax(0,1fr);max-width:1450px;margin:auto}
+.sidenav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:1.7rem 1rem 2rem 1.5rem}
+.nav-title{font-weight:700;margin:.8rem 0 .2rem;line-height:1.35}
+.sidenav nav>a,.mobile nav>a{display:block;padding:.29rem .5rem;color:var(--text);font-size:.87rem;
+  text-decoration:none;line-height:1.35;border-inline-start:2px solid transparent}
+.sidenav nav>a:hover,.mobile nav>a:hover{color:var(--link);background:var(--soft)}
+.sidenav nav>a[aria-current]{color:var(--link);border-color:var(--link);background:var(--soft);font-weight:600}
+main{min-width:0;max-width:100%;padding:2rem clamp(1.3rem,4vw,4rem) 5rem;border-inline-start:1px solid var(--line)}
+h1,h2,h3{letter-spacing:-.027em;line-height:1.18}
+h1,.chapter{font-size:clamp(1.85rem,3.1vw,3.0rem);margin:.25rem 0 1rem}
+.chapter{margin-top:2.3rem}
+h2{font-size:clamp(1.35rem,2.3vw,1.8rem);margin:2.1rem 0 .72rem}
+h3{font-size:1.18rem;margin:1.5rem 0 .6rem}
+p,ol{max-width:83ch;margin:.65rem 0}
+ol{padding-inline-start:1.65rem}
+li{padding-inline-start:.25rem;margin-bottom:.5rem}
+section{scroll-margin-top:1rem}
+.jump{display:flex;flex-wrap:wrap;gap:0 1.1rem;margin:0 0 1.7rem;padding-bottom:.65rem;border-bottom:1px solid var(--line)}
+.jump a{display:inline-flex;align-items:center;min-height:2.2rem;font-weight:600;font-size:.9rem}
+table{width:100%;border-collapse:collapse;text-align:start;table-layout:fixed;margin:.85rem 0 1.1rem;
+  border-block:1px solid var(--line);font-size:.92rem;line-height:1.44}
+table th,table td{vertical-align:top;text-align:start;border-bottom:1px solid var(--line);padding:.57rem .68rem;overflow-wrap:anywhere}
+table thead th{font-size:.77rem;letter-spacing:.012em;background:var(--sidebar);font-weight:650;color:var(--muted)}
+tbody th{font-weight:580}
+table thead th:first-child{width:26%}
+#choose-a-control thead th:first-child,.family thead th:first-child{width:19%}
+#choose-a-control tbody th{font-family:"IBM Plex Mono",Consolas,monospace}
+td code,p code,li code{font-size:.88em;overflow-wrap:anywhere;background:var(--soft);padding:.06em .22em;border-radius:3px}
+pre{background:var(--soft);padding:1rem;border:1px solid var(--line);border-radius:4px;max-width:100%;overflow:auto;font-size:.85rem;line-height:1.55;tab-size:2}
+pre code{font:inherit}
+#n06-application-reference{border-top:2px solid var(--line);margin-top:3rem}
+.filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.6rem 1rem;padding:.85rem 0 .5rem}
+.filters label{display:grid;gap:.25rem;min-width:0}
+.filters input,.filters select,.filters button{font:inherit;font-size:.9rem;min-height:2.4rem;max-width:100%;
+  border:1px solid var(--line);border-radius:3px;color:var(--text);background:var(--page);padding:.4rem .55rem}
+.filters input{width:clamp(14rem,21vw,23rem)}
+.filters button{cursor:pointer}
+.result-count{color:var(--muted);font-size:.84rem}
+.mobile,.cell-label{display:none}
+.skip{position:fixed;inset:0 auto auto .4rem;background:var(--page);transform:translateY(-150%);z-index:2;padding:.4rem}
+.skip:focus{transform:none}
+summary{cursor:pointer}
+#registry summary{font-weight:650}
+@media(max-width:850px){
+  .wrap{display:block}.sidenav{display:none}.mobile{display:block;border-bottom:1px solid var(--line);background:var(--sidebar)}
+  .mobile summary,.mobile nav{padding:.6rem 1.1rem}.mobile nav a{padding:.45rem .55rem}
+  main{border:0;padding:1.25rem clamp(1rem,3vw,1.75rem) 3rem}
+}
+@media(max-width:610px){
+  .top{padding:.7rem 1rem}.brand{gap:.45rem}.brand span{font-size:.77rem}
+  .jump{gap:0 .9rem}.jump a{font-size:.86rem;min-height:2.75rem}
+  .filters{align-items:stretch}.filters label{flex:1 1 100%}.filters input,.filters select{width:100%;min-height:44px}.filters button{min-height:44px}
+  table{display:block;table-layout:auto;border:0}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody{display:block}tbody tr{display:block;padding:.65rem 0 .75rem;border-bottom:1px solid var(--line)}
+  tbody tr:first-child{border-top:1px solid var(--line)}
+  tbody th, tbody td{display:block;border:0;padding:.2rem 0;font-size:.95rem}
+  tbody th{font-size:1.02rem;margin:.05rem 0 .15rem}
+  tbody td .cell-label{display:block;font-size:.75rem;font-weight:650;color:var(--muted);margin:.13rem 0}
+  .geometry-table{display:table;table-layout:fixed}.geometry-table thead{position:static;display:table-header-group;width:auto;height:auto;overflow:visible;clip-path:none}
+  .geometry-table tbody{display:table-row-group}.geometry-table tr{display:table-row}.geometry-table td,.geometry-table th{display:table-cell;
+    width:auto;font-size:.8rem;padding:.35rem .2rem;border-bottom:1px solid var(--line)}.geometry-table .cell-label{display:none}
+  .geometry-table thead th:first-child{width:35%}
+}
+@media print{
+  :root{color-scheme:light;--page:white;--text:#111;--muted:#333;--line:#aaa;--sidebar:#eee;--soft:#eee;--link:#111}
+  .sidenav,.mobile,.jump,.filters,.result-count,.skip,#registry{display:none}main{padding:0;border:0}
+  .wrap{display:block}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}a{text-decoration:none}table{font-size:9pt}
+}
+</style></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header class="top"><a class="brand" href="#n06-unified-control-standard"><strong>GUI3</strong><span>Workbench engineering handbook</span></a>
+<span class="version">@gui3/primitives 0.1.0-alpha.2</span></header>
+<details class="mobile"><summary>Contents</summary><nav aria-label="Handbook contents"><p class="nav-title">Control standard</p><a href="#n06-unified-control-standard">Overview</a><a href="#who-may-change-what">Who may change what</a><a href="#choose-a-control">Choose a control</a><a href="#command-and-state-contract">Command and state contract</a><a href="#theme-geometry-and-overflow">Theme, geometry and overflow</a><a href="#composing-the-same-command-in-two-surfaces">Composing the same command in two surfaces</a><a href="#extending-n06">Extending N06</a><a href="#n13-acceptance-and-release-evidence">N13 acceptance and release evidence</a><p class="nav-title">Application reference</p><a href="#n06-application-reference">Seven design references</a><a href="#application-index">Browse all applications</a><a href="#code-and-modular-workbenches">Code and modular workbenches</a><a href="#3d-cad-and-procedural-engines">3D, CAD and procedural engines</a><a href="#audio-and-live-signal-control">Audio and live signal control</a><a href="#video-editing-and-motion">Video editing and motion</a><a href="#telemetry-tracing-finance-and-eda">Telemetry, tracing, finance and EDA</a><a href="#knowledge-spatial-and-command-tools">Knowledge, spatial and command tools</a></nav></details>
+<div class="wrap"><aside class="sidenav"><nav aria-label="Handbook contents"><p class="nav-title">Control standard</p><a href="#n06-unified-control-standard">Overview</a><a href="#who-may-change-what">Who may change what</a><a href="#choose-a-control">Choose a control</a><a href="#command-and-state-contract">Command and state contract</a><a href="#theme-geometry-and-overflow">Theme, geometry and overflow</a><a href="#composing-the-same-command-in-two-surfaces">Composing the same command in two surfaces</a><a href="#extending-n06">Extending N06</a><a href="#n13-acceptance-and-release-evidence">N13 acceptance and release evidence</a><p class="nav-title">Application reference</p><a href="#n06-application-reference">Seven design references</a><a href="#application-index">Browse all applications</a><a href="#code-and-modular-workbenches">Code and modular workbenches</a><a href="#3d-cad-and-procedural-engines">3D, CAD and procedural engines</a><a href="#audio-and-live-signal-control">Audio and live signal control</a><a href="#video-editing-and-motion">Video editing and motion</a><a href="#telemetry-tracing-finance-and-eda">Telemetry, tracing, finance and EDA</a><a href="#knowledge-spatial-and-command-tools">Knowledge, spatial and command tools</a></nav></aside>
+<main id="content"><nav class="jump" aria-label="Quick links"><a href="#choose-a-control">18-control matrix</a><a href="#extending-n06">Extension rules</a><a href="#application-index">39-app reference</a><a href="../atlas/GUI3-N06-Scenario-Atlas.html">Open scenario atlas</a></nav><section id="n06-unified-control-standard" class="level1">
+<h1>N06 unified control standard</h1>
+<p>Use this standard when placing GUI3 controls in a toolbar, sidebar, editor, inspector or touch layout. A control keeps its meaning and keyboard model wherever it appears. The host can change its data, allocation and presentation as the user selects an object, docks a pane or switches input device.</p>
+<p>The implementation target is <code>@gui3/primitives</code> 0.1.0-alpha.2. N01 Workbench Standards 0.4.1 defines the geometry. N03 Tokens 0.4.0 supplies the styles. N05 UX Core 0.1.0 supplies shared press, icon and owner-document mechanics. Use the <a href="https://docs.google.com/document/d/1VsO-Qi_RcsTjOqT8jtGMdYWPI3yXtrTf2CAI3Tm26cI/edit?usp=drivesdk">Wave specification</a>, <a href="https://drive.google.com/file/d/1KCUxokMjh1IIjHo2IMh0T6tcq5jnP1gc/view?usp=drivesdk">released workbench geometry</a> and <a href="#registry">public registry</a> for traceability.</p>
+<section id="who-may-change-what" class="level2">
+<h2>Who may change what</h2>
+<table role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">Decision</th>
+<th scope="col" role="columnheader">Owner</th>
+<th scope="col" role="columnheader">Example</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Semantics, activation keys, accessible relationships, suppression of unavailable actions, local focus and dismissal</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Owner</span>N06 with N05 mechanisms</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Example</span>An icon button has an accessible name and emits one press. Escape closes the frontmost popup for its document.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Theme roles, pressed and focus treatment, optical glyph and hit-target geometry, timing</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Owner</span>N03 and N01, resolved at the mounted root</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Example</span>A host color override updates a focused control in place. The root can use comfortable density in a dark editor.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Label, target, options, current value, validation, permission, pending work and consequences of a command</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Owner</span>Feature controller and surface adapter</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Example</span>Pin targets the ID of the inspected signal. A completion for a previous target cannot change the newly selected signal.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Pane allocation, toolbar composition, overflow, docking, persistent previews, route and shortcut scope</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Owner</span>N07 and the workbench host</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Example</span>Narrowing a pane can move a secondary action into More. Its accessible name, target and handler follow it.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Repeatable checks, browser/host record and regression approval</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Owner</span>N13 and host integrator</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Example</span>Record the package version, actual control size, input sequence and resulting focus separately for each host.</td>
+</tr>
+</tbody>
+</table>
+<p>Pass flat readonly props and a typed callback. Keep entity identity stable through reorder, filtering, label changes and density changes. Numeric ID <code>0</code>, an empty edit and a missing value each have their own meaning. Repeated instances share a model key and have <strong>unique DOM IDs</strong> for labels, ARIA references and popup relationships. <a href="https://docs.google.com/document/d/1Q1isHmvnO0DWUsIUczr6DSvU8DF23mhtl_Kv3SX9P5o/edit">GUI3 portable React standard</a></p>
+</section>
+<section id="choose-a-control" class="level2">
+<h2>Choose a control</h2>
+<table role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">Control</th>
+<th scope="col" role="columnheader">Public input and behavior</th>
+<th scope="col" role="columnheader">State and activation</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Button<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=button-register-zero">Try Button</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span><code>onCommand</code>, optional <code>entityId</code>, <code>variant</code>, <code>disabled</code>, <code>pending</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Enter, Space or pointer emits one <code>press</code>. Use visible verb text. Default button type is <code>button</code>.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">IconButton<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=icon-inspect">Try IconButton</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span>Button behavior plus typed <code>icon</code> and required nonblank <code>aria-label</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Provide the operation and target, e.g. “Locate pinned signal”. The focus indicator surrounds the hit target.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">CloseButton<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=close-preview">Try CloseButton</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span>Button behavior with a close glyph and required nonblank <code>aria-label</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Name the object being closed. The owner determines the resulting open state and focus destination.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">ToggleButton<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=toggle-overlay">Try ToggleButton</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span><code>pressed</code> and <code>onCommand</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>A press requests a change. The parent supplies <code>pressed</code> on the next render. Keep the accessible action name stable across both states.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">ButtonGroup<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=group-tab-order">Try ButtonGroup</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span><code>aria-label</code> or <code>aria-labelledby</code> and children</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>A named group preserves its children's Tab order. Choose this for independent actions.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">CopyButton<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=copy-literal-values">Try CopyButton</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span><code>text</code>, optional <code>writeText</code>, <code>onCommand</code> and label content</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Complete the write before reporting <code>copied</code>. A failed write yields <code>copyError</code>. Suppress repeated activation while pending.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">SegmentedButton<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=segment-manual-selection">Try SegmentedButton</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span>Named group, <code>options</code>, controlled numeric or null <code>value</code>, <code>onCommand</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Left/Right and Home/End move focus among enabled segments. Enter/Space emits <code>select</code> with <code>itemId</code>. Render the selected value from the caller.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">DropdownButton<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=menu-export">Try DropdownButton</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span><code>label</code>, <code>items</code>, <code>onCommand</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Enter/Space or Down opens at the first enabled item. Up opens at the last. Choosing an enabled item emits <code>menu</code> with its stable <code>itemId</code>. Escape dismisses.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">SplitButton<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=split-default-alternate">Try SplitButton</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span><code>label</code>, <code>menuLabel</code>, <code>items</code>, <code>onCommand</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Give the default action and alternate menu two named, independently operable buttons. The primary emits <code>press</code>. A menu choice emits <code>menu</code>.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Input<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=fields-native-submit">Try Input</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span>Native label, <code>value</code> or <code>defaultValue</code>, optional <code>onCommand</code> and <code>entityId</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span><code>change.value</code> is a string, including an empty edit. The controller validates a numeric field before applying it.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Select<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=fields-dependent-port">Try Select</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span>Label, native option children, <code>value</code> or <code>defaultValue</code>, optional <code>onCommand</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Native single-choice keyboard behavior. <code>change.value</code> is the selected option's string value. Choose this for a short fixed set.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Combobox<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=combo-search">Try Combobox</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span>Named editable input, <code>options</code>, <code>value</code> or <code>defaultValue</code>, optional <code>onQueryChange</code>, <code>filterOption</code>, <code>emptyText</code> and <code>onCommand</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Typing updates the query. Up/Down navigates enabled choices. Enter or a click emits <code>change.value</code> for the chosen option. Tab or Escape closes without committing a highlighted candidate.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Tooltip<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=tooltip-focus">Try Tooltip</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span><code>triggerLabel</code>, string <code>children</code>, optional <code>renderTrigger</code>, <code>openDelay</code>, <code>closeDelay</code> and <code>onCommand</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Pointer hover or keyboard focus reveals a description. Escape dismisses. Keep the action's own name available while closed.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">HoverCard<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=hovercard-bridge">Try HoverCard</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span><code>triggerLabel</code>, panel <code>label</code>, <code>children</code>, optional <code>open</code> / <code>defaultOpen</code>, <code>onOpenChange</code>, <code>renderTrigger</code>, <code>openDelay</code>, <code>closeDelay</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Hover previews. Click, Enter or Space opens the nonmodal dialog for interaction. Moving from trigger to preview keeps the card open.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Popover<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=popover-draft">Try Popover</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span><code>triggerLabel</code>, panel <code>label</code>, <code>children</code>, optional <code>open</code> / <code>defaultOpen</code>, <code>onOpenChange</code> and <code>renderTrigger</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Explicit activation opens the panel. Escape dismisses the top layer and returns focus to its connected trigger.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Badge<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=feedback-status-action">Try Badge</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span>Inline text content</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Passive label such as “Pinned” or a count. A parent that announces changes supplies an appropriate status region.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Kbd<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=feedback-local-shortcut">Try Kbd</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span>Keyboard text as children</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Describes a key the host actually supports. Shortcut registration and routing belong to the shell.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Skeleton<br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#case=feedback-loading-retry">Try Skeleton</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Public input and behavior</span>Optional <code>className</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">State and activation</span>Motion-free decorative placeholder. The region reports its own loading status and busy state.</td>
+</tr>
+</tbody>
+</table>
+<p>For <code>Input</code> and <code>Select</code>, provide a native label or an accessible name. Never rely on placeholder text as the only label. A <code>ButtonGroup</code> represents neighboring commands. A segmented selector represents one current value. A dropdown contains commands, while a combobox offers data choices. A tooltip supplies brief text. Choose an interactive surface for links, fields and buttons. <a href="https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/">WAI menu button</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">WAI combobox</a></p>
+</section>
+<section id="command-and-state-contract" class="level2">
+<h2>Command and state contract</h2>
+<p>The public <code>onCommand</code> on each primitive accepts its own discriminated payload. Adapt that payload to the host action at the feature boundary. Do not interpret the displayed text as an identifier. One physical activation may cause a command, a React render, an announcement and an undo record. Count it once at the domain handler.</p>
+<table role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">Command type</th>
+<th scope="col" role="columnheader">Fields in addition to optional numeric <code>entityId</code></th>
+<th scope="col" role="columnheader">Used by</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><code>press</code></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Fields in addition to optional numeric entityId</span>None</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Used by</span>Button, IconButton, CloseButton, ToggleButton, SplitButton primary and the optional Tooltip trigger action</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><code>change</code></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Fields in addition to optional numeric entityId</span><code>value: string</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Used by</span>Input emits an edit, Select and Combobox emit an accepted value</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><code>select</code></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Fields in addition to optional numeric entityId</span><code>itemId: number</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Used by</span>SegmentedButton requests one option</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><code>menu</code></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Fields in addition to optional numeric entityId</span><code>itemId: number</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Used by</span>DropdownButton and SplitButton secondary choose an action</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><code>copied</code> or <code>copyError</code></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Fields in addition to optional numeric entityId</span>Failure includes <code>error: unknown</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Used by</span>CopyButton reports the settled result</td>
+</tr>
+</tbody>
+</table>
+<p>In a menu or segmented control, each item has <code>id: number</code>, <code>label: string</code> and optional <code>disabled</code>. A combobox option instead has a unique string <code>value</code>, display <code>label</code> and optional <code>disabled</code>. Pass <code>onQueryChange</code> to observe the search string and <code>onCommand</code> to observe an accepted choice. For remote options, cancel stale requests or check their request ID before replacing the current results. Use <code>filterOption</code> if the server has already filtered the slice. The caller controls the size of that slice. The component renders supplied matches in the DOM.</p>
+<table role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">Transition</th>
+<th scope="col" role="columnheader">Where its state lives</th>
+<th scope="col" role="columnheader">Effect outside the control</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Focus, hover, matching query and active candidate</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Where its state lives</span>Current interactive instance</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Effect outside the control</span>May expose supplemental information. Arrowing through a candidate list must preserve the last committed selection.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Draft text change</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Where its state lives</span>Parent for a controlled field, native input for an uncontrolled field</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Effect outside the control</span>Updates an edit buffer. The feature chooses its validation and commit point.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Choice or toggle activated</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Where its state lives</span>Parent-owned selection, keyed by entity</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Effect outside the control</span>Update the selected value once. A pinned inspector can keep watching its own subject while the active selection changes.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Apply, run, seek or other action</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Where its state lives</span>Feature controller</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Effect outside the control</span>Validate against the identified target, commit and report success or failure. Include this transition in undo history when the operation supports undo.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Live readback / refresh</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Where its state lives</span>Subscription or data controller</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Effect outside the control</span>Update the readout without overwriting a dirty edit. Keep pending status and failure associated with the initiating operation and entity.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Cancel or dismiss</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Where its state lives</span>Local layer plus feature draft policy</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Effect outside the control</span>Discard the transient search/highlight. A host that previews an edit restores the prior applied state when its edit is cancelled.</td>
+</tr>
+</tbody>
+</table>
+<p>For asynchronous operations, accept the action against a specific entity and revision. On completion, check that context before changing the visible inspector. Disable or mark the action pending while an additional write would duplicate it. For a bulk action, snapshot the affected IDs at invocation. If the target disappears while editing, the host resolves the edit, announces the change and focuses the nearest surviving logical target. The control must never silently apply a draft for the old object to the new one.</p>
+<section id="resolving-overlapping-states" class="level3">
+<h3>Resolving overlapping states</h3>
+<ol type="1">
+<li><strong>Availability gates activation.</strong> A disabled native button suppresses input. A pending N05 pressable remains in the tab sequence by default, exposes busy/unavailable state and suppresses another press. Read-only text fields can remain focusable and selectable. Put an unavailable action's reason in readable adjacent text if the user needs it.</li>
+<li><strong>Focus stays visible independently.</strong> A focused, pressed button shows both states. Within a combobox, DOM focus stays on the input and <code>aria-activedescendant</code> identifies the navigated option. Home and End retain their text-editing behavior. The user can reach all interactive operations without hover.</li>
+<li><strong>Selection and applied state can coexist.</strong> Mark the draft using its control's semantics. Label an applied or pinned value in the owning view. A severity message describes an operation or value and does not determine the control's selection.</li>
+<li><strong>Validation survives decorative changes.</strong> Associate specific validation text with the field, expose <code>aria-invalid</code> and name the correction. A warning may allow Apply. A blocking error preserves the last applied value. Keep the focus ring visible over the error border.</li>
+<li><strong>Color and motion are secondary cues.</strong> Keep non-color information such as a status word, structure, check mark or outline. Forced colors must retain meaningful outlines and reduced motion must resolve supported transitions to zero. Avoid putting continually changing samples in a live region. Announce a command result once.</li>
+</ol>
+</section>
+</section>
+<section id="theme-geometry-and-overflow" class="level2">
+<h2>Theme, geometry and overflow</h2>
+<p>Import <code>@gui3/tokens/tokens.css</code> before <code>@gui3/primitives/styles.css</code> in each consuming document. Mount the feature under <code>.gui3-root</code>. Styles consume semantic <code>--gui3-*</code> roles. Each defined <code>--vscode-*</code> alias overrides the corresponding standalone fallback. The package uses the paired selection foreground/background, focus, disabled and surface roles. Let the host select <code>light</code>, <code>dark</code>, <code>hc-light</code>, <code>hc-dark</code> or its <code>auto</code> policy. Keep density independent of theme. <a href="https://drive.google.com/file/d/18M5OEM2feYjb0q6vYFs1rwJ7tyaJI1Hg/view?usp=drivesdk">Released N03 tokens</a></p>
+<table class="geometry-table" role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">CSS pixels at 100%</th>
+<th style="text-align: right;" scope="col" role="columnheader">Compact</th>
+<th style="text-align: right;" scope="col" role="columnheader">Comfortable</th>
+<th style="text-align: right;" scope="col" role="columnheader">Touch</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Text control or input height</th>
+<td style="text-align: right;" role="cell"><span class="cell-label" aria-hidden="true">Compact</span>28</td>
+<td style="text-align: right;" role="cell"><span class="cell-label" aria-hidden="true">Comfortable</span>32</td>
+<td style="text-align: right;" role="cell"><span class="cell-label" aria-hidden="true">Touch</span>44</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Minimum square action target</th>
+<td style="text-align: right;" role="cell"><span class="cell-label" aria-hidden="true">Compact</span>24</td>
+<td style="text-align: right;" role="cell"><span class="cell-label" aria-hidden="true">Comfortable</span>32</td>
+<td style="text-align: right;" role="cell"><span class="cell-label" aria-hidden="true">Touch</span>44</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">N07 toolbar outer height</th>
+<td style="text-align: right;" role="cell"><span class="cell-label" aria-hidden="true">Compact</span>40</td>
+<td style="text-align: right;" role="cell"><span class="cell-label" aria-hidden="true">Comfortable</span>44</td>
+<td style="text-align: right;" role="cell"><span class="cell-label" aria-hidden="true">Touch</span>52</td>
+</tr>
+</tbody>
+</table>
+<p>The 12/16 px figures describe optical glyphs. Measure the actionable element for target size. Set density via the host's <code>data-gui3-density</code>. Reserve space for focus and recurring row actions. Zoom, long localization strings or larger host fonts may require more space. At constrained widths the parent shortens an optional label or moves secondary actions to a reachable menu. Keep a full accessible name on an icon-only action. For the compact table toolbar, apply N01's 735/530 px breakpoints to the pane's inline width. A narrow sidebar in a wide monitor must follow the sidebar allocation. The toolbar owns those breakpoints. If it implements roving focus, give the embedded field or composite first use of its editing and navigation keys. Test Tab entry, arrows and Escape at the boundary.</p>
+<p>Attach an overlay to the trigger's <code>ownerDocument</code> through N05. Use that document's viewport for positioning, events and focus. Import the package styles in each independent document. A detached window may have its own theme, direction, dimensions and overlay stack. A custom <code>renderTrigger</code> must forward the supplied button ref, accessible name, ARIA state and event handlers to one focusable button. Enter, Space and a touch tap use that same trigger. Reposition an open panel when its anchor moves or the document resizes. Keep the header and row positions stable. Where the menu would extend past the viewport, constrain and scroll the panel. Preserve pointer travel from a hover target to its content. Text explanations must also be reachable by keyboard, and touch-only users need an explicit action where the content is required. N03 places popovers at 10 and tooltips at 30 in the local stacking context. A native host modal has its own top-layer rules. <a href="https://drive.google.com/file/d/1ScKcdfqAwNw7o3ixVykwdgzl1pvuV4kZ/view?usp=drivesdk">N05 UX Core</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html">WCAG hover or focus</a></p>
+</section>
+<section id="composing-the-same-command-in-two-surfaces" class="level2">
+<h2>Composing the same command in two surfaces</h2>
+<p>A compact toolbar and a detached inspector can receive the same feature action and target. The feature keeps command eligibility and the accessible label together. Use an entity ID captured from the rendered instance, including zero. This example uses existing public imports.</p>
+<pre class="tsx" tabindex="0" role="region" aria-label="Code example"><code>import {Button, IconButton} from "@gui3/primitives";
+
+type InspectAction = (id: number) =&gt; void;
+type InspectProps = Readonly&lt;{
+  signalId: number;
+  signalName: string;
+  compact: boolean;
+  available: boolean;
+  inspect: InspectAction;
+}&gt;;
+
+export function InspectSignalAction(props: InspectProps) {
+  const label = "Inspect " + props.signalName;
+  const run = () =&gt; props.inspect(props.signalId);
+  if (props.compact) {
+    return &lt;IconButton icon="inspect" aria-label={label}
+      entityId={props.signalId} disabled={!props.available} onCommand={run} /&gt;;
+  }
+  return &lt;Button entityId={props.signalId} disabled={!props.available}
+    onCommand={run}&gt;{label}&lt;/Button&gt;;
+}</code></pre>
+<p>If a responsive parent swaps the button element while it holds keyboard focus, restore focus to the replacement or a named overflow trigger. Prefer one persistent element when only its visible label changes. The newly mounted control must receive the same value, action and target.</p>
+<table role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">Consumer</th>
+<th scope="col" role="columnheader">Controller-owned data</th>
+<th scope="col" role="columnheader">Composition and recovery</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">N07 sidebar and pinned preview</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Controller-owned data</span><code>selectedId</code>, <code>pinnedId</code>, <code>inspectedId = pinnedId ?? selectedId</code></td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Composition and recovery</span>Title, fields and Locate all use <code>inspectedId</code>. Change selection while pinned, then unpin. Check both the displayed subject and the ID sent by Locate.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Engineering inspector, sample count</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Controller-owned data</span>Current sample count, raw draft string, readback, validity, in-flight write</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Composition and recovery</span>Label the Input with units. Show a readable reason for disabled Apply. Typing an empty draft preserves the current value. If a valid update is pending, another Apply cannot start it again.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Trace view with a picker</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Controller-owned data</span>Selected track ID, candidate search, committed playback time</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Composition and recovery</span>Opening a search can identify candidates. Escape preserves the track and playback time. Choosing an entry selects its track. Seeking can remain a separate explicit host action.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Row action in a split pane</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Controller-owned data</span>Selected IDs, row being inspected, allowed commands</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Composition and recovery</span>Scope the action to its named row or displayed selection count. The same operation may appear in a toolbar or menu. If a refresh removes the row while its popup is open, close it and focus the nearest surviving row or empty-state control.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="extending-n06" class="level2">
+<h2>Extending N06</h2>
+<p>Compose existing controls for another skin, pane, domain or data source. Add an export when the user interaction requires new public semantics, such as a bounded range control with continuous input and a defined commit. Record the role, accessible name, value owner, keyboard model, change boundary, disabled/pending behavior, placement and focus recovery. Pick stable IDs for dynamic options and specify how an empty list, disabled item or removed target behaves. A feature-specific action can remain a small typed wrapper.</p>
+<p>Keep independently importable ESM entries, declarations and one CSS surface. Ship an additive registry entry with <code>intent</code>, <code>semanticRole</code>, <code>valueOwner</code>, <code>keyboardModel</code> and <code>changeBoundary</code>. Test the root export, the component subpath, type declarations and a clean packed consumer. Preserve earlier command payloads and native form behavior through additive releases. Consult the <a href="#n06-application-reference">application reference</a> for design precedents, then use the Wave contract and local host constraints for the actual acceptance criteria.</p>
+</section>
+<section id="n13-acceptance-and-release-evidence" class="level2">
+<h2>N13 acceptance and release evidence</h2>
+<p>These are acceptance cases. The release verification report records the checks actually executed and their environments.</p>
+<table role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">Exercise</th>
+<th scope="col" role="columnheader">Pass condition</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Identical command in two hosts</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Pass condition</span>Toolbar and inspector invoke the action once with the same ID through pointer and keyboard. ID zero survives. Pending and unavailable commands produce no additional write.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Choice exploration</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Pass condition</span>Change candidates, filter to zero results, change the option list, then Escape. Only explicit acceptance changes the selected value. Keyboard edits and IME composition remain usable.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Controls under mutation</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Pass condition</span>Reorder options or rows, refresh a live value, change theme/density and resize the container. Preserve valid focus, stable labels, checked state and any unrelated draft.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Keyboard and touch</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Pass condition</span>Reach primary and secondary SplitButton zones, disclose supplementary content from the keyboard, use the hover bridge without an accidental dismissal, then repeat the essential action on a coarse pointer.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Runtime themes</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Pass condition</span>Measure controls at all 12 profile/density pairs. Verify a host color override, forced colors, reduced motion, long labels and 200% zoom. Review selected plus focused, disabled, pending, error and empty states on their actual surfaces.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader">Nested layers, two documents</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Pass condition</span>Open nested interactive layers in a second document. The first Escape closes the child, the second the parent. Each focus return targets that document. The first document's layer and the header position are stable.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader">Runtime delivery</th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Pass condition</span>Pack and cold-install. Check all public entries, SSR imports, consumer types, CSS delivery and tree-shaking. Run N04. Save functional and visual-regression evidence by supported profile/density and run the target Code-OSS fixture before M3 sign-off.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Open contrast decision.</strong> N03's released disabled text on the standalone editor background measures 2.17:1 in light and 3.35:1 in dark. The high-contrast profiles measure 4.54:1 and 8.53:1. PRM-REQ-004 sets a project target of 4.5:1 in every state. WCAG's text-contrast criterion exempts inactive controls. Preserve the released token, expose a readable explanation where relevant and record the actual adjacent colors. N01/N03 or the Wave owner must resolve the policy and repeat the affected measurements. Automated accessibility scans alone cannot close this issue. <a href="https://docs.google.com/document/d/1VsO-Qi_RcsTjOqT8jtGMdYWPI3yXtrTf2CAI3Tm26cI/edit?usp=drivesdk">Wave specification</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum">WCAG text contrast</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast">WCAG non-text contrast</a></p>
+<p>M3 also needs the target Code-OSS host evidence and the N02 distribution/adapter comparison required by MI-2. Keep browser checks, human assistive-technology review and native host runs identifiable in the release evidence.</p>
+</section>
+</section><section id="n06-application-reference" class="level1">
+<h2 class="chapter">N06 application reference</h2>
+<p>Use these 39 applications to answer different design questions about the same controls. Each row links to the product team's documentation, release notes or source repository. The design decision belongs to GUI3. For the shipped API and acceptance cases, use the <a href="#n06-unified-control-standard">N06 control standard</a>.</p>
+<section id="seven-references-for-design-reviews" class="level2">
+<h3>Seven references for design reviews</h3>
+<table role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">Reference</th>
+<th scope="col" role="columnheader">Review question</th>
+<th scope="col" role="columnheader">Concrete test in GUI3</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://zed.dev/docs/tab-switcher">Zed</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Review question</span>Can I explore a different target and still cancel?</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Concrete test in GUI3</span>Open a picker on Signal A, highlight B, press Escape. The caller still holds A.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://theia-ide.org/docs/commands_keybindings/">Eclipse Theia</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Review question</span>Do entry points agree on what a command does and when it is available?</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Concrete test in GUI3</span>Invoke Inspect from the toolbar and its alternate command entry on entity 0. Both should reach the same host handler with the same ID.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface">Unreal Engine 5</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Review question</span>Does a temporary inspection have a clear path to a persistent surface?</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Concrete test in GUI3</span>Open a transient inspector, then pin the subject. The shell keeps that ID through a later selection change.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://www.plasticity.xyz/">Plasticity</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Review question</span>Can the user see the effect of a precise edit before finishing it?</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Concrete test in GUI3</span>Enter a new dimension as a draft. Show the preview against its target and let the controller define acceptance and cancellation.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://docs.foxglove.dev/changelog/foxglove/v2.50.0">Foxglove</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Review question</span>Is looking at a time point distinct from seeking to it?</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Concrete test in GUI3</span>Moving a candidate position updates the preview. Only a committed seek updates shared playback time.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://perfetto.dev/docs/visualization/perfetto-ui">Perfetto</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Review question</span>Can I change which entities participate without losing the current inspection?</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Concrete test in GUI3</span>Change a track's region membership and verify the inspector still identifies its selected object.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://www.bitwig.com/userguide/latest/the_unified_modulation_system/">Bitwig Studio</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Review question</span>Can the operator distinguish the base setting from an externally driven value?</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">Concrete test in GUI3</span>Show the requested value and live readback with labels. A telemetry update must preserve a partially entered value and the caret.</td>
+</tr>
+</tbody>
+</table>
+<p>The tests above are transfer cases for a GUI3 host. The gallery and verification report identify which cases this candidate actually exercises.</p>
+</section>
+<section id="application-index"><h3>Browse all 39 applications</h3>
+      <div class="filters" id="filter-controls" hidden><label><span class="field-label">Search applications and interactions</span>
+      <input type="search" id="app-query" autocomplete="off" placeholder="e.g. crosshair or pinned"></label>
+      <label><span class="field-label">Architecture</span><select id="app-family">
+      <option value="">All architectures</option><option value="Code and modular workbenches">Code and modular workbenches</option><option value="3D, CAD and procedural engines">3D, CAD and procedural engines</option><option value="Audio and live signal control">Audio and live signal control</option><option value="Video editing and motion">Video editing and motion</option><option value="Telemetry, tracing, finance and EDA">Telemetry, tracing, finance and EDA</option><option value="Knowledge, spatial and command tools">Knowledge, spatial and command tools</option></select></label><button type="button" id="reset-apps">Clear filters</button></div>
+      <p id="app-count" class="result-count" role="status">39 applications</p></section><section id="code-and-modular-workbenches" class="level2 family" data-family="Code and modular workbenches">
+<h3>Code and modular workbenches</h3>
+<table role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">Application</th>
+<th scope="col" role="columnheader">Documented interaction</th>
+<th scope="col" role="columnheader">GUI3 design decision</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://zed.dev/docs/tab-switcher">Zed</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Zed">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>The tab switcher previews highlighted tabs. Enter accepts and Escape returns to the original tab.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Use the same distinction in a Combobox. Arrow movement changes its active option. Confirming selects the value. Escape preserves the existing value.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://theia-ide.org/docs/commands_keybindings/">Eclipse Theia</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Eclipse%20Theia">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>One registered command can run from a keybinding, menu or palette, with availability based on context.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Let the host supply an action and its availability to Button or IconButton. Command discovery and shortcut registration belong to the shell.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://cursor.com/help/ai-features/agent">Cursor</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Cursor">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>The Agent panel supports both a mode picker and a shortcut to change modes.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Bind compact and expanded mode selectors to the same host value. Register shortcuts once at the workbench level.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://docs.warp.dev/terminal/blocks/block-actions">Warp</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Warp">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>A block’s actions can be opened from a hover-revealed button or by right-clicking the block.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Give row actions named buttons reachable on keyboard focus and touch. Pass the block ID to the action owner.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://tableplus.com/docs/gui-tools/manage-connections">TablePlus</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=TablePlus">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>A connection’s status area opens a popover with Edit, Reconnect and Disconnect actions.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Use an anchored popover for interactive connection actions. Its trigger identifies the connection and regains focus after Escape.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://docs.usebruno.com/variables/environment-variables">Bruno</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Bruno">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>During environment-variable filtering, Bruno keeps the row being edited visible if the edit temporarily stops matching.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Keep an in-progress field edit attached to its stable record ID. The list owner decides when a refilter may remove the row.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="3d-cad-and-procedural-engines" class="level2 family" data-family="3D, CAD and procedural engines">
+<h3>3D, CAD and procedural engines</h3>
+<table role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">Application</th>
+<th scope="col" role="columnheader">Documented interaction</th>
+<th scope="col" role="columnheader">GUI3 design decision</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface">Unreal Engine 5</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Unreal%20Engine%205">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>The Content Drawer minimizes on focus loss. Dock in Layout opens a persistent Content Browser instance.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Use N06 buttons to request temporary or persistent access. N07 owns drawer lifetime, docking and keyboard focus across panes.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://docs.blender.org/manual/en/latest/interface/controls/buttons/fields.html">Blender</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Blender">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>A numeric field supports adjustment with pointer movement and direct keyboard entry.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>When a feature adds a drag handle for a bounded parameter, place an exact-value Input alongside it. Resolve units, range and model value in the host.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://www.plasticity.xyz/">Plasticity</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Plasticity">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Live dimensions update model geometry during direct editing.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Let a host preview a dimension while a numeric field is being edited and define when the model change becomes final.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://support.shapr3d.com/hc/en-us/articles/7873882619548-Adaptive-user-interface">Shapr3D</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Shapr3D">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Selecting a face, sketch profile or body yields a different set of suggested tools.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Recompute available actions from selection type. Preserve a stable action label and keyboard access as toolbar contents change.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://docs.spline.design/basics/understanding-splines-ui">Spline</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Spline">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Its property panel displays scene settings for an empty selection and object properties when an object is selected.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Have the inspector bind field values to the active object. Define where focus moves if a selection change removes the focused field.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://rive.app/docs/editor/data-binding/property-types">Rive</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Rive">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>View model properties have explicit types, including Boolean, Enum and Trigger for one-shot events.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Use a ToggleButton for a persistent two-state action, a Select for a fixed choice and a Button for a one-shot event. Let the host map each to its domain type.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://www.sidefx.com/docs/houdini/basics/panes.html">SideFX Houdini</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=SideFX%20Houdini">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Unpinned parameter editors follow selection. Pinning lets an editor continue inspecting a specific node.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Represent pinning with a named toggle. The inspector owner binds values to the pinned node ID even as the global selection changes.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="audio-and-live-signal-control" class="level2 family" data-family="Audio and live signal control">
+<h3>Audio and live signal control</h3>
+<table role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">Application</th>
+<th scope="col" role="columnheader">Documented interaction</th>
+<th scope="col" role="columnheader">GUI3 design decision</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://www.bitwig.com/userguide/latest/the_unified_modulation_system/">Bitwig Studio</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Bitwig%20Studio">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Routing mode visually distinguishes assigned modulation destinations from eligible ones. A parameter's editable base value and relative modulation amount can differ.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>In a live inspector, label the setpoint and measured value separately and expose a text or icon cue for a mapped parameter. The host supplies the mapping.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://www.ableton.com/en/live-manual/12/accessibility-and-keyboard-navigation/">Ableton Live 12</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Ableton%20Live%2012">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Device View exposes a track's device chain. Tab and Shift+Tab move through a selected device's controls.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Make compact inspector fields reachable in their reading order. A field handles editing keys locally so the surrounding workbench can own navigation.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://docs.derivative.ca/Getting_started">TouchDesigner</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=TouchDesigner">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Enabling Viewer Active on a node allows interaction with its contents, including operating embedded panels.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Give an embedded control an explicit activation state. When it is active, consuming its input must leave the parent canvas selection intact.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="video-editing-and-motion" class="level2 family" data-family="Video editing and motion">
+<h3>Video editing and motion</h3>
+<table role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">Application</th>
+<th scope="col" role="columnheader">Documented interaction</th>
+<th scope="col" role="columnheader">GUI3 design decision</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://www.blackmagicdesign.com/products/davinciresolve/cut/">DaVinci Resolve</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=DaVinci%20Resolve">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>The Cut viewer has a short strip for common adjustments alongside a more detailed clip inspector.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Bind quick controls and inspector fields to the same host-owned value and command. Keep names and units consistent across surfaces.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://github.com/Augani/openreel-video">OpenReel Video</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=OpenReel%20Video">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>The editor exposes independent track visibility and lock controls alongside track ordering and undo/redo.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Expose visibility and edit lock through separately named toggles. An invisible track and a locked track must remain distinguishable to keyboard and assistive-technology users.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://opencut.app/changelog">OpenCut</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=OpenCut">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>The editor's changelog records grouped undo for a drop that creates both a track and a clip, and preserving selection when a drag or resize ends.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Treat a continuous edit as one commit. The host groups its undo entry and keeps the edited target selected after pointer release.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://www.capcut.com/help/keyframes-in-capcut-pc">CapCut</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=CapCut">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Keyframe actions appear for supported selected clips. A diamond beside a property adds its keyframe.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Tie an adjacent icon action to the field and selected object. Name it for the operation, for example “Add opacity keyframe”. Recompute availability after selection changes.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://help.descript.com/descript-tour/view-menu">Descript</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Descript">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>The View menu offers compact, default and large track heights plus timeline and storyboard views.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Keep density and view selection independent. Changing density preserves the current item, focus and edited value.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="telemetry-tracing-finance-and-eda" class="level2 family" data-family="Telemetry, tracing, finance and EDA">
+<h3>Telemetry, tracing, finance and EDA</h3>
+<table role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">Application</th>
+<th scope="col" role="columnheader">Documented interaction</th>
+<th scope="col" role="columnheader">GUI3 design decision</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://perfetto.dev/docs/visualization/perfetto-ui">Perfetto UI</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Perfetto%20UI">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Event selection opens its details. Track checkboxes change which tracks participate in an area selection.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Represent track membership with an explicit checked state distinct from keyboard focus and the active event. The trace host owns the selection set.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://docs.foxglove.dev/changelog/foxglove/v2.50.0">Foxglove</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Foxglove">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>With Message path as the plot X axis, hover previews a point's time across panels and click seeks playback to it.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Split transient preview from committed selection. Keyboard traversal can preview while explicit activation commits. The playback clock belongs to the host.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://rerun.io/docs/viewer/ui/overview">Rerun</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Rerun">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>The timeline chooses the time coordinate for viewer panes, while the selection panel shows details and configuration for selected items.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Use controlled values for time and selection. A time tick refreshes the readout without moving focus or resetting the operator's draft.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://www.tradingview.com/support/solutions/43000629992-how-to-sync-the-charts-of-my-layout/">TradingView</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=TradingView">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>A multi-chart layout can synchronize symbol, crosshair, interval, time or date range.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Represent each synchronization dimension as an independently named toggle. The host applies a change to its selected group of views.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://docs.flux.ai/reference/reference-inspector-schematic">Flux.ai</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Flux.ai">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>The schematic inspector changes scope with the selected object and shows project information when the canvas selection is empty.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Display the active scope beside editable fields. On a scope change, resolve pending edits for the previous target before binding the new one.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/panel-inspector/">Grafana</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Grafana">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>A panel's resizable inspect drawer exposes underlying data, queries and diagnostics.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Use a named Inspect action that passes the panel identity to the host. N07 owns the drawer footprint and pane layout.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://www.palantir.com/docs/foundry/workshop/widgets-object-table">Palantir Foundry</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Palantir%20Foundry">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Workshop Object Table supports single and multiple selection, selection events and inline cell editing.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Keep the edit target independent of the selected set. A bulk-action control gets its applicable count and enabled state from the table host.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="knowledge-spatial-and-command-tools" class="level2 family" data-family="Knowledge, spatial and command tools">
+<h3>Knowledge, spatial and command tools</h3>
+<table role="table">
+<thead role="rowgroup">
+<tr class="header" role="row">
+<th scope="col" role="columnheader">Application</th>
+<th scope="col" role="columnheader">Documented interaction</th>
+<th scope="col" role="columnheader">GUI3 design decision</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://obsidian.md/help/plugins/canvas">Obsidian</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Obsidian">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Canvas selection controls change an edge’s direction or label. Follow connection moves the viewport to the opposite card.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Give an edge action an accessible verb and destination. Let the host resolve the selected edge and perform navigation.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://help.giraffe.build/en/articles/12282251-urban">Giraffe</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Giraffe">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>The Urban panel can group current metrics by usage, building or group. It recalculates values as geometry changes.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Keep the grouping selector controlled by the host. Updating a readout must preserve the selector’s focus and selected option.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://app.learn-one.autodesk.com/learn/ondemand/curated/forma-quick-start-guide/5SmnIXPsjcQylpi88dOoqJ">Autodesk Forma</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Autodesk%20Forma">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Selecting a previous wind analysis updates both panel and canvas. Inspecting a point reveals comfort and direction information.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Bind the picker to a stable result ID shared by the host. Provide point details through a focusable inspection target as well as pointer inspection.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://docs.n8n.io/data/data-pinning/">n8n</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=n8n">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>During workflow development the output view labels pinned data and offers an unpin action so subsequent executions can fetch fresh data.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Accompany a pinned control with persistent status text and an explicit unpin action. The host owns the stored snapshot.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://docs.langflow.org/concepts-components">Langflow</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Langflow">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>The node shows common parameters. Selecting it opens an inspector that also shows its advanced parameters.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Use one field ID and value for inline and inspector presentations. Give simultaneous instances unique DOM label IDs.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://docs.comfy.org/interface/features/subgraph">ComfyUI</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=ComfyUI">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>The subgraph parameter panel can reorder widgets and change their visibility without entering the subgraph.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Bind values to stable parameter keys so moving or hiding a field preserves the host value. The parent determines display order.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables">Figma</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Figma">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>A variable collection can use its default mode or a mode explicitly selected on an object or page.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Resolve semantic tokens within the host scope. Exercise a nested preview in another palette, then remove the override and verify inheritance.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://help.penpot.app/user-guide/design-systems/design-tokens/">Penpot</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Penpot">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Theme groups combine active sets across dimensions such as density and color. Later active sets take precedence for matching names.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Keep geometry and color as independent theme dimensions. Test the same control at each supported density in each supported theme.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://www.framer.com/academy/lessons/framer-fundamentals-breakpoints">Framer</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Framer">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Smaller breakpoints inherit the primary layout and can override individual properties such as direction, spacing and visibility.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Let the parent adjust layout to pane width. Preserve the control’s value, label, semantic role and keyboard behavior when it moves.</td>
+</tr>
+<tr class="even" role="row">
+<th scope="row" role="rowheader"><a href="https://linear.app/docs/creating-issues">Linear</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Linear">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Selected issues share actions across the command menu, contextual menu and bulk-action toolbar. Highlight and selection are distinct.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Invoke the same host action for toolbar and command entries. Read selection when invoked and keep keyboard focus distinct from committed selection.</td>
+</tr>
+<tr class="odd" role="row">
+<th scope="row" role="rowheader"><a href="https://developers.raycast.com/api-reference/user-interface/action-panel">Raycast</a><br><a href="../atlas/GUI3-N06-Scenario-Atlas.html#app=Raycast">Open live scenario</a></th>
+<td role="cell"><span class="cell-label" aria-hidden="true">Documented interaction</span>Action panels list contextual commands in sections. List items and forms use different default shortcuts for their primary action.</td>
+<td role="cell"><span class="cell-label" aria-hidden="true">GUI3 design decision</span>Let the host assign and format the contextual shortcut. Display it consistently on the button and in the palette while preserving native form submission.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="applying-the-references" class="level2">
+<h3>Applying the references</h3>
+<p>For a signal picker, combine Zed’s reversible exploration with Foxglove’s preview/seek distinction. For a pinned signal inspector, use Houdini’s stable inspection target and Grafana’s explicit inspection command. For a dense property editor, use Ableton’s keyboard order, Bitwig’s separate base and modulated values and Blender’s precise numeric entry. The <a href="#n06-unified-control-standard">control standard</a> assigns each behavior to the primitive, N07 layout or feature controller.</p>
+<p><strong>OpenCut scope.</strong> The cited OpenCut changelog documents editor behavior. Its main repository identifies an editor API and MCP server as planned parts of its Rust rewrite. The OpenReel row links to a separate editor. For N06, use the documented interactions as the reference. <a href="https://github.com/OpenCut-app/OpenCut/blob/main/README.md">OpenCut repository status</a></p>
+</section>
+</section>
+<details id="registry"><summary>Public control registry</summary><pre tabindex="0" role="region" aria-label="Registry JSON"><code>{
+  &quot;schemaVersion&quot;: 1,
+  &quot;node&quot;: &quot;N06&quot;,
+  &quot;package&quot;: &quot;@gui3/primitives&quot;,
+  &quot;version&quot;: &quot;0.1.0-alpha.2&quot;,
+  &quot;group&quot;: &quot;ux-ui&quot;,
+  &quot;entries&quot;: [
+    {
+      &quot;name&quot;: &quot;Button&quot;,
+      &quot;entry&quot;: &quot;./Button&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;command&quot;,
+      &quot;semanticRole&quot;: &quot;button&quot;,
+      &quot;valueOwner&quot;: &quot;controller&quot;,
+      &quot;keyboardModel&quot;: &quot;native-button&quot;,
+      &quot;changeBoundary&quot;: &quot;activate&quot;
+    },
+    {
+      &quot;name&quot;: &quot;IconButton&quot;,
+      &quot;entry&quot;: &quot;./IconButton&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;command&quot;,
+      &quot;semanticRole&quot;: &quot;button&quot;,
+      &quot;valueOwner&quot;: &quot;controller&quot;,
+      &quot;keyboardModel&quot;: &quot;native-button&quot;,
+      &quot;changeBoundary&quot;: &quot;activate&quot;
+    },
+    {
+      &quot;name&quot;: &quot;CloseButton&quot;,
+      &quot;entry&quot;: &quot;./CloseButton&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;dismiss&quot;,
+      &quot;semanticRole&quot;: &quot;button&quot;,
+      &quot;valueOwner&quot;: &quot;controller&quot;,
+      &quot;keyboardModel&quot;: &quot;native-button&quot;,
+      &quot;changeBoundary&quot;: &quot;activate&quot;
+    },
+    {
+      &quot;name&quot;: &quot;ToggleButton&quot;,
+      &quot;entry&quot;: &quot;./ToggleButton&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;toggle&quot;,
+      &quot;semanticRole&quot;: &quot;button[aria-pressed]&quot;,
+      &quot;valueOwner&quot;: &quot;controller&quot;,
+      &quot;keyboardModel&quot;: &quot;native-button&quot;,
+      &quot;changeBoundary&quot;: &quot;activate&quot;
+    },
+    {
+      &quot;name&quot;: &quot;ButtonGroup&quot;,
+      &quot;entry&quot;: &quot;./ButtonGroup&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;group-actions&quot;,
+      &quot;semanticRole&quot;: &quot;group&quot;,
+      &quot;valueOwner&quot;: &quot;children&quot;,
+      &quot;keyboardModel&quot;: &quot;native-tab-order&quot;,
+      &quot;changeBoundary&quot;: &quot;none&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Input&quot;,
+      &quot;entry&quot;: &quot;./Input&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;edit&quot;,
+      &quot;semanticRole&quot;: &quot;native-input&quot;,
+      &quot;valueOwner&quot;: &quot;controller-or-native&quot;,
+      &quot;keyboardModel&quot;: &quot;native-field&quot;,
+      &quot;changeBoundary&quot;: &quot;input&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Select&quot;,
+      &quot;entry&quot;: &quot;./Select&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;choose&quot;,
+      &quot;semanticRole&quot;: &quot;native-select&quot;,
+      &quot;valueOwner&quot;: &quot;controller-or-native&quot;,
+      &quot;keyboardModel&quot;: &quot;native-select&quot;,
+      &quot;changeBoundary&quot;: &quot;native-change&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Badge&quot;,
+      &quot;entry&quot;: &quot;./Badge&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;annotate&quot;,
+      &quot;semanticRole&quot;: &quot;text&quot;,
+      &quot;valueOwner&quot;: &quot;controller&quot;,
+      &quot;keyboardModel&quot;: &quot;none&quot;,
+      &quot;changeBoundary&quot;: &quot;none&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Kbd&quot;,
+      &quot;entry&quot;: &quot;./Kbd&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;describe-key&quot;,
+      &quot;semanticRole&quot;: &quot;kbd&quot;,
+      &quot;valueOwner&quot;: &quot;controller&quot;,
+      &quot;keyboardModel&quot;: &quot;none&quot;,
+      &quot;changeBoundary&quot;: &quot;none&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Skeleton&quot;,
+      &quot;entry&quot;: &quot;./Skeleton&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;placeholder&quot;,
+      &quot;semanticRole&quot;: &quot;presentation&quot;,
+      &quot;valueOwner&quot;: &quot;controller&quot;,
+      &quot;keyboardModel&quot;: &quot;none&quot;,
+      &quot;changeBoundary&quot;: &quot;none&quot;
+    },
+    {
+      &quot;name&quot;: &quot;CopyButton&quot;,
+      &quot;entry&quot;: &quot;./CopyButton&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;copy&quot;,
+      &quot;semanticRole&quot;: &quot;button&quot;,
+      &quot;valueOwner&quot;: &quot;controller&quot;,
+      &quot;keyboardModel&quot;: &quot;native-button&quot;,
+      &quot;changeBoundary&quot;: &quot;clipboard-settles&quot;
+    },
+    {
+      &quot;name&quot;: &quot;SegmentedButton&quot;,
+      &quot;entry&quot;: &quot;./SegmentedButton&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;choose&quot;,
+      &quot;semanticRole&quot;: &quot;group&quot;,
+      &quot;valueOwner&quot;: &quot;controller&quot;,
+      &quot;keyboardModel&quot;: &quot;roving-explicit-activation&quot;,
+      &quot;changeBoundary&quot;: &quot;activate-item&quot;
+    },
+    {
+      &quot;name&quot;: &quot;DropdownButton&quot;,
+      &quot;entry&quot;: &quot;./DropdownButton&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;choose-action&quot;,
+      &quot;semanticRole&quot;: &quot;menu-button&quot;,
+      &quot;valueOwner&quot;: &quot;controller&quot;,
+      &quot;keyboardModel&quot;: &quot;menu&quot;,
+      &quot;changeBoundary&quot;: &quot;activate-item&quot;
+    },
+    {
+      &quot;name&quot;: &quot;SplitButton&quot;,
+      &quot;entry&quot;: &quot;./SplitButton&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;invoke-or-choose-action&quot;,
+      &quot;semanticRole&quot;: &quot;button-and-menu-button&quot;,
+      &quot;valueOwner&quot;: &quot;controller&quot;,
+      &quot;keyboardModel&quot;: &quot;dual-zone-menu&quot;,
+      &quot;changeBoundary&quot;: &quot;activate-zone-or-item&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Combobox&quot;,
+      &quot;entry&quot;: &quot;./Combobox&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;find-and-choose&quot;,
+      &quot;semanticRole&quot;: &quot;combobox&quot;,
+      &quot;valueOwner&quot;: &quot;controller-or-primitive&quot;,
+      &quot;keyboardModel&quot;: &quot;editable-listbox&quot;,
+      &quot;changeBoundary&quot;: &quot;accept-option&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Tooltip&quot;,
+      &quot;entry&quot;: &quot;./Tooltip&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;describe-action&quot;,
+      &quot;semanticRole&quot;: &quot;tooltip&quot;,
+      &quot;valueOwner&quot;: &quot;primitive&quot;,
+      &quot;keyboardModel&quot;: &quot;focus-or-hover&quot;,
+      &quot;changeBoundary&quot;: &quot;trigger-only&quot;
+    },
+    {
+      &quot;name&quot;: &quot;HoverCard&quot;,
+      &quot;entry&quot;: &quot;./HoverCard&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;inspect&quot;,
+      &quot;semanticRole&quot;: &quot;nonmodal-dialog&quot;,
+      &quot;valueOwner&quot;: &quot;primitive-or-controller&quot;,
+      &quot;keyboardModel&quot;: &quot;activate-or-hover&quot;,
+      &quot;changeBoundary&quot;: &quot;disclose&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Popover&quot;,
+      &quot;entry&quot;: &quot;./Popover&quot;,
+      &quot;kind&quot;: &quot;component&quot;,
+      &quot;gate&quot;: &quot;M3&quot;,
+      &quot;intent&quot;: &quot;disclose&quot;,
+      &quot;semanticRole&quot;: &quot;nonmodal-dialog&quot;,
+      &quot;valueOwner&quot;: &quot;primitive-or-controller&quot;,
+      &quot;keyboardModel&quot;: &quot;activate-and-dismiss&quot;,
+      &quot;changeBoundary&quot;: &quot;disclose&quot;
+    }
+  ],
+  &quot;upstream&quot;: {
+    &quot;standards&quot;: &quot;@gui3/standards@0.4.1&quot;,
+    &quot;styles&quot;: &quot;@gui3/tokens@0.4.0&quot;,
+    &quot;mechanics&quot;: &quot;@gui3/ux-core@0.1.0&quot;,
+    &quot;development&quot;: &quot;@gui3/lint@0.1.0&quot;,
+    &quot;icons&quot;: &quot;N02 via N05 Icon and createIconAdapter&quot;
+  },
+  &quot;host&quot;: {
+    &quot;scope&quot;: &quot;.gui3-root&quot;,
+    &quot;theme&quot;: &quot;data-gui3-theme&quot;,
+    &quot;density&quot;: &quot;data-gui3-density&quot;,
+    &quot;profiles&quot;: [
+      &quot;light&quot;,
+      &quot;dark&quot;,
+      &quot;hc-light&quot;,
+      &quot;hc-dark&quot;
+    ],
+    &quot;densities&quot;: {
+      &quot;compact&quot;: {
+        &quot;controlHeightPx&quot;: 28,
+        &quot;actionTargetPx&quot;: 24
+      },
+      &quot;comfortable&quot;: {
+        &quot;controlHeightPx&quot;: 32,
+        &quot;actionTargetPx&quot;: 32
+      },
+      &quot;touch&quot;: {
+        &quot;controlHeightPx&quot;: 44,
+        &quot;actionTargetPx&quot;: 44
+      }
+    },
+    &quot;tokens&quot;: &quot;@gui3/tokens/tokens.css&quot;,
+    &quot;styles&quot;: &quot;@gui3/primitives/styles.css&quot;,
+    &quot;layers&quot;: {
+      &quot;popover&quot;: &quot;--gui3-z-popover&quot;,
+      &quot;tooltip&quot;: &quot;--gui3-z-tooltip&quot;
+    },
+    &quot;owns&quot;: [
+      &quot;available space&quot;,
+      &quot;theme and density&quot;,
+      &quot;committed domain values&quot;,
+      &quot;command routing&quot;
+    ]
+  }
+}</code></pre></details></main></div>
+<script>
+const atlas = document.querySelector('#n06-application-reference');
+const families = [...atlas.querySelectorAll('section.family')];
+const queryField = document.querySelector('#app-query');
+const familyField = document.querySelector('#app-family');
+const normalize = s => s.toLocaleLowerCase().replace(/\s+/g, ' ').trim();
+const records = families.map(group => ({
+  group,
+  name: group.dataset.family,
+  entries: [...group.querySelectorAll('tbody tr')].map(row => ({
+    row, text: normalize(group.dataset.family + ' ' + row.textContent)
+  }))
+}));
+function filterApps() {
+  const terms = normalize(queryField.value).split(' ').filter(Boolean);
+  let count = 0;
+  for (const {group,name,entries} of records) {
+    let visible = 0;
+    for (const {row,text} of entries) {
+      const match = (!familyField.value || familyField.value === name) && terms.every(term => text.includes(term));
+      row.hidden = !match;
+      if (match) visible++;
+    }
+    group.hidden = !visible;
+    count += visible;
+  }
+  document.querySelector('#app-count').textContent = count === 0
+    ? 'No matching applications.' : count + (count === 1 ? ' application' : ' applications');
+}
+queryField.addEventListener('input', filterApps);
+familyField.addEventListener('change', filterApps);
+document.querySelector('#reset-apps').addEventListener('click', () => {
+  queryField.value = ''; familyField.value = ''; filterApps(); queryField.focus();
+});
+document.querySelector('#filter-controls').hidden = false;
+filterApps();
+for (const link of document.querySelectorAll('nav a, .jump a')) {
+  link.addEventListener('click', () => {
+    const destination = document.getElementById(link.hash.slice(1));
+    if (destination?.classList.contains('family') && destination.hidden) {
+      queryField.value = ''; familyField.value = ''; filterApps();
+    }
+    document.querySelector('.mobile').open = false;
+  });
+}
+function revealRegistry() {
+  if (location.hash === '#registry') document.querySelector('#registry').open = true;
+}
+window.addEventListener('hashchange', revealRegistry);
+revealRegistry();
+const navigationLinks = [...document.querySelectorAll('.sidenav nav>a')];
+const sections = navigationLinks.map(link => document.getElementById(link.hash.slice(1)));
+let queued = false;
+function highlightCurrent() {
+  queued = false;
+  const eligible = sections.filter(section => section && !section.hidden && section.getBoundingClientRect().top < 130);
+  const here = eligible.at(-1) || sections[0];
+  for (const link of navigationLinks) {
+    if (link.hash.slice(1) === here.id) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll', () => {
+  if (!queued) { queued = true; requestAnimationFrame(highlightCurrent); }
+}, {passive:true});
+highlightCurrent();
+</script></body></html>

@@ -1,0 +1,69 @@
+{
+  "argv": [
+    "changed",
+    "--repo-root",
+    "/tmp/impact-clone-02",
+    "--base",
+    "9146624aede89d62e8936964dddaf68a48de64d7",
+    "--head",
+    "2c5a47f0238792a1aa3399b8fea9bc452d076af4",
+    "--out",
+    "/working_dir/c_99b2f463b37c8def/artifacts/file_generation/ttl=63d/intermediate/evidence-v1.1.0/runs/changed-alpha5-dual-1"
+  ],
+  "completedAt": "2026-12-02T06:54:24.752Z",
+  "contractTimingsMs": {
+    "CONTRACT.CONTAINERS.FAULT": 0.64,
+    "CONTRACT.CONTAINERS.PASS": 12.19
+  },
+  "diagnostics": {
+    "screenshots": [],
+    "traces": []
+  },
+  "durationMs": 3204.2,
+  "environment": {
+    "arch": "x64",
+    "engines": {
+      "chromium": {
+        "available": true,
+        "status": "READY",
+        "timingsMs": {
+          "N07.SASH.TOOLBAR_BREAKPOINTS": 1164.71,
+          "N07.WORKSPACE": 1544.7
+        },
+        "totalMs": 2901.8,
+        "version": "156.0.8078.73"
+      },
+      "firefox": {
+        "available": false,
+        "detail": "browserType.launch: Executable doesn't exist at /home/spark/.cache/ms-playwright/firefox-1509/firefox/firefox",
+        "findingId": "ENV.BROWSER_UNAVAILABLE",
+        "gateDisposition": "HOLD",
+        "recoveryCommand": "npm run browsers",
+        "replayCommand": "cd tools/gui3-conventions-coverage && npm run browsers && npm run coverage:full -- --browsers firefox --out test-results/replay-firefox",
+        "routedOwner": "02 (runner host provisioning) / 04 (integration & freeze replay)",
+        "status": "BLOCKED"
+      }
+    },
+    "node24Hold": {
+      "findingId": "ENV.NODE24_UNAVAILABLE_ON_HOST",
+      "gateDisposition": "HOLD",
+      "observedNode": "v18.20.4",
+      "owner": "02 (runner host provisioning) / 04 (Node 24 integration & freeze replay)",
+      "replayCommand": "cd tools/gui3-conventions-coverage && node runner/cli.mjs \"changed\" \"--repo-root\" \"/tmp/impact-clone-02\" \"--base\" \"9146624aede89d62e8936964dddaf68a48de64d7\" \"--head\" \"2c5a47f0238792a1aa3399b8fea9bc452d076af4\" \"--out\" \"/working_dir/c_99b2f463b37c8def/artifacts/file_generation/ttl=63d/intermediate/evidence-v1.1.0/runs/changed-alpha5-dual-1\"",
+      "requiredNode": ">=24.0.0"
+    },
+    "node24Qualified": false,
+    "node24Required": true,
+    "nodeVersion": "v18.20.4",
+    "osRelease": "6.12.105+",
+    "platform": "linux",
+    "requestedEngines": [
+      "chromium",
+      "firefox"
+    ]
+  },
+  "normalizedReportSha256": "f3d379bf864fc3452935d5ad689010f2e9422188861ee1f7339714870c349096",
+  "outDir": "/working_dir/c_99b2f463b37c8def/artifacts/file_generation/ttl=63d/intermediate/evidence-v1.1.0/runs/changed-alpha5-dual-1",
+  "startedAt": "2026-12-02T06:54:21.547Z",
+  "visualMeta": {}
+}

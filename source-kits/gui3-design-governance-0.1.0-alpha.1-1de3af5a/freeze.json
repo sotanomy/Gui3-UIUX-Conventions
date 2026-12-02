@@ -1,0 +1,234 @@
+{
+  "artifact": "GUI3-Design-Governance-0.1.0-alpha.1",
+  "stage": "Dev pilot",
+  "decision": "HOLD",
+  "asOf": "2026-12-02",
+  "baseCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+  "baseTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+  "branch": "dev/design-governance-0.1.0-alpha.1",
+  "candidateCommit": "80d6e765052c5da0b3d746c13ed4fe8ffe18391b",
+  "candidateTree": "a0bdde8d3e75a833e84b4b5ee9990cde52bc4d32",
+  "changedPaths": [
+    "tools/design-governance/.gitattributes",
+    "tools/design-governance/.gitignore",
+    "tools/design-governance/README.md",
+    "tools/design-governance/adapters/browser.mjs",
+    "tools/design-governance/adapters/debt.mjs",
+    "tools/design-governance/adapters/scenarios.mjs",
+    "tools/design-governance/adapters/static.mjs",
+    "tools/design-governance/adapters/tokens.mjs",
+    "tools/design-governance/assets/n07/atlas.html",
+    "tools/design-governance/assets/n13/dark-plus-baseline.png",
+    "tools/design-governance/assets/n13/hc-dark-baseline.png",
+    "tools/design-governance/assets/n13/hc-light-baseline.png",
+    "tools/design-governance/assets/n13/light-plus-baseline.png",
+    "tools/design-governance/assets/n13/n13-offline-visual-fixture.html",
+    "tools/design-governance/assets/n13/visual-baseline.json",
+    "tools/design-governance/assets/release.lock.json",
+    "tools/design-governance/assets/repository/AGENTS.md",
+    "tools/design-governance/assets/repository/NOTICE.md",
+    "tools/design-governance/assets/repository/package-catalog.json",
+    "tools/design-governance/assets/starter/examples/negative/invalid-color.css",
+    "tools/design-governance/assets/starter/examples/negative/invalid-control.tsx",
+    "tools/design-governance/assets/starter/preview/index.html",
+    "tools/design-governance/assets/starter/preview/inspector.css",
+    "tools/design-governance/assets/starter/preview/inspector.js",
+    "tools/design-governance/assets/starter/reference/tokens.registry.json",
+    "tools/design-governance/assets/starter/src/InspectSelection.tsx",
+    "tools/design-governance/assets/starter/src/inspect-selection.css",
+    "tools/design-governance/assets/starter/src/main.tsx",
+    "tools/design-governance/assets/starter/src/styles.d.ts",
+    "tools/design-governance/assets/tarballs/gui3-atlas-framework-0.1.0-alpha.1.tgz",
+    "tools/design-governance/assets/tarballs/gui3-charts-0.1.0.tgz",
+    "tools/design-governance/assets/tarballs/gui3-containers-0.1.0-alpha.3.tgz",
+    "tools/design-governance/assets/tarballs/gui3-containers-0.1.0-alpha.5.tgz",
+    "tools/design-governance/assets/tarballs/gui3-echarts-offline-bridge-5.6.1.tgz",
+    "tools/design-governance/assets/tarballs/gui3-forms-0.1.0-alpha.2.tgz",
+    "tools/design-governance/assets/tarballs/gui3-lint-0.1.0.tgz",
+    "tools/design-governance/assets/tarballs/gui3-primitives-0.1.0-alpha.2.tgz",
+    "tools/design-governance/assets/tarballs/gui3-qa-0.1.0-alpha.1.tgz",
+    "tools/design-governance/assets/tarballs/gui3-standards-0.4.1.tgz",
+    "tools/design-governance/assets/tarballs/gui3-table-0.1.0-alpha.2.tgz",
+    "tools/design-governance/assets/tarballs/gui3-tokens-0.4.0.tgz",
+    "tools/design-governance/assets/tarballs/gui3-tree-0.1.0-alpha.1.tgz",
+    "tools/design-governance/assets/tarballs/gui3-ux-core-0.1.0.tgz",
+    "tools/design-governance/assets/tokens/geometry.dtcg.json",
+    "tools/design-governance/assets/tokens/palette.dtcg.json",
+    "tools/design-governance/assets/tokens/theme-profiles.json",
+    "tools/design-governance/config/ci/design-governance.yml",
+    "tools/design-governance/config/eslint.config.mjs",
+    "tools/design-governance/config/lefthook.sample.yml",
+    "tools/design-governance/config/stylelint.config.mjs",
+    "tools/design-governance/config/tsconfig.json",
+    "tools/design-governance/config/tsconfig.negative.json",
+    "tools/design-governance/docs/architecture-and-experiments.md",
+    "tools/design-governance/docs/iteration-0012.md",
+    "tools/design-governance/fixtures/knip/knip.json",
+    "tools/design-governance/fixtures/knip/main.mjs",
+    "tools/design-governance/fixtures/knip/package.json",
+    "tools/design-governance/fixtures/knip/view.mjs",
+    "tools/design-governance/fixtures/types/missing-theme.ts",
+    "tools/design-governance/fixtures/types/valid.ts",
+    "tools/design-governance/package-lock.json",
+    "tools/design-governance/package.json",
+    "tools/design-governance/policy/controls.json",
+    "tools/design-governance/policy/controls.schema.json",
+    "tools/design-governance/policy/debt.json",
+    "tools/design-governance/policy/handoff.schema.json",
+    "tools/design-governance/policy/package-coverage.json",
+    "tools/design-governance/policy/required.json",
+    "tools/design-governance/policy/roles.json",
+    "tools/design-governance/policy/scenarios.json",
+    "tools/design-governance/policy/scenarios.schema.json",
+    "tools/design-governance/policy/tokens/dimension.schema.json",
+    "tools/design-governance/policy/tokens/pilot.tokens.json",
+    "tools/design-governance/runbooks/executor-01.md",
+    "tools/design-governance/runbooks/executor-02.md",
+    "tools/design-governance/runbooks/executor-03.md",
+    "tools/design-governance/runbooks/executor-04.md",
+    "tools/design-governance/scripts/adoption-lib.mjs",
+    "tools/design-governance/scripts/adoption.mjs",
+    "tools/design-governance/scripts/govern.mjs",
+    "tools/design-governance/scripts/policy.mjs",
+    "tools/design-governance/scripts/shared.mjs",
+    "tools/design-governance/tests/evidence.test.mjs",
+    "tools/design-governance/tests/governance.test.mjs"
+  ],
+  "inputs": {
+    "inputSha256": "d636d602161ac597b1b24deed1f5351452fc3b8c2dcc0d0ac9ef86180c92ed1b",
+    "policySha256": "28d3306d9afa43ca998e6580700d5ddd9e374b2b865954a98cfbe4ab4443a23d",
+    "lockSha256": "be7e31cea58ef0d7a03636a29b1350f0c1b8670505429bb50741e8156ceabd99"
+  },
+  "incrementalBundle": {
+    "file": "GUI3-Design-Governance-0.1.0-alpha.1.bundle",
+    "bytes": 1471689,
+    "sha256": "30c5c9675bfbecc02cecb3e9036e5c1d48abdebe420070485cc071e0e24d6946"
+  },
+  "pilotReportSha256": "9062e94b6f990bb4e540b286c5189627603b64722736b740dcfb781abd6e9dd9",
+  "staticReportSha256": "42fe66e2149bf85fbe43de1584d06f462c9f88e212ae4ad57a429b8ee62511fb",
+  "independentCheckouts": 2,
+  "byteIdenticalDecisions": true,
+  "runProvenance": "Two local Linux checkouts by the candidate author. Independent 03 review and actual hosted runs are pending.",
+  "environment": {
+    "arch": "x64",
+    "node": "v24.22.3",
+    "os": "linux"
+  },
+  "browserEngines": {
+    "UI.WORKBENCH.CHROMIUM": "158.0.8127.0",
+    "UI.WORKBENCH.FIREFOX": "153.0",
+    "VISUAL.N13": "156.0.8078.80"
+  },
+  "results": [
+    {
+      "id": "TOKENS.BUILD",
+      "status": "PASS",
+      "owner": "01",
+      "replay": "npm run case -- TOKENS.BUILD --as-of 2026-12-02"
+    },
+    {
+      "id": "STYLE.CONTRACT",
+      "status": "PASS",
+      "owner": "02",
+      "replay": "npm run case -- STYLE.CONTRACT --as-of 2026-12-02"
+    },
+    {
+      "id": "ARCH.IMPORTS",
+      "status": "PASS",
+      "owner": "02",
+      "replay": "npm run case -- ARCH.IMPORTS --as-of 2026-12-02"
+    },
+    {
+      "id": "PKG.IDENTITY",
+      "status": "PASS",
+      "owner": "01",
+      "replay": "npm run case -- PKG.IDENTITY --as-of 2026-12-02"
+    },
+    {
+      "id": "AGENT.ROUTING",
+      "status": "PASS",
+      "owner": "04",
+      "replay": "npm run case -- AGENT.ROUTING --as-of 2026-12-02"
+    },
+    {
+      "id": "UI.WORKBENCH.CHROMIUM",
+      "status": "PASS",
+      "owner": "03",
+      "replay": "npm run case -- UI.WORKBENCH.CHROMIUM --as-of 2026-12-02"
+    },
+    {
+      "id": "UI.WORKBENCH.FIREFOX",
+      "status": "PASS",
+      "owner": "03",
+      "replay": "npm run case -- UI.WORKBENCH.FIREFOX --as-of 2026-12-02"
+    },
+    {
+      "id": "VISUAL.N13",
+      "status": "BLOCKED",
+      "owner": "03",
+      "replay": "npm run case -- VISUAL.N13 --as-of 2026-12-02"
+    },
+    {
+      "id": "DEBT.RATCHET",
+      "status": "PASS",
+      "owner": "02",
+      "replay": "npm run case -- DEBT.RATCHET --as-of 2026-12-02"
+    }
+  ],
+  "sourceCoverage": {
+    "selectedPackageArchives": 13,
+    "frozenAssetFiles": 37,
+    "controlUnitTests": 12,
+    "scopedInteractionSurfaces": [
+      "N07 Containers standalone alpha.5 Atlas",
+      "r5 developer starter register inspector"
+    ],
+    "visualScenes": [
+      "light-plus",
+      "dark-plus",
+      "hc-light",
+      "hc-dark"
+    ]
+  },
+  "actualHostedRuns": [],
+  "nativeWindowsCodeOSS": "OPEN",
+  "review03": "PENDING",
+  "workflow": "Proposed template only",
+  "openControls": [
+    {
+      "id": "VISUAL.N13",
+      "reviewOwner": "03",
+      "rendererAndFixtureOwner": "02",
+      "findings": {
+        "light-plus": {
+          "ratio": 0.022606,
+          "ok": false,
+          "referenceSha256": "3a880642966383c807daff8384e22a577357c4299d43a3821078cf9e785b246a",
+          "captureSha256": "2459e4d4ebeefb96ec47ade857975f0e98d3de3def2ec5cff75b16096eabbd6f"
+        },
+        "dark-plus": {
+          "ratio": 0.022533,
+          "ok": false,
+          "referenceSha256": "e651068fd70bbb58641ef3cb09ddf784211ffb65695b7d6a3c78496e9a327861",
+          "captureSha256": "8712663cc33e23cb849c326d31246767883517ba0ddbc34e2dbbf12d6b4aaed4"
+        },
+        "hc-light": {
+          "ratio": 0.022743,
+          "ok": false,
+          "referenceSha256": "24cbd7318f1bfd2aaafe2e4d9f6683894567b8118181e2b5e1557bff9b470606",
+          "captureSha256": "341aeabcf23529f667c9cbc5b4a8142274c7f7c630ade25ed8eac7f2d9fc1173"
+        },
+        "hc-dark": {
+          "ratio": 0.022826,
+          "ok": false,
+          "referenceSha256": "5b0e1149992ed4008bfa57161d40ef53cf0d20a330e0d9137a1e6f896c2f0507",
+          "captureSha256": "e5fd62aba9a3d7fbb9a928d1bc9a2a020aef914f973b83710e8c468230b52664"
+        }
+      },
+      "archivedAxe": [
+        "aria-required-children"
+      ],
+      "replay": "npm run case -- VISUAL.N13 --as-of 2026-12-02"
+    }
+  ]
+}

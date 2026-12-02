@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.UX_CORE.PASS",
+  "variant": "positive",
+  "package": "@gui3/ux-core",
+  "version": "0.1.0",
+  "population": "formalPin",
+  "rules": [
+    "MECH-03",
+    "ARCH-02",
+    "GOV-COV-001"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./dom",
+      "./icons",
+      "./icons/commercial",
+      "./package.json",
+      "./registry",
+      "./registry/ux-core.registry.json"
+    ],
+    "gui3Peers": {
+      "@gui3/tokens": "^0.4.0"
+    },
+    "portalMountDocument": "trigger.ownerDocument",
+    "commercialIconsContainInternalMarvell": false,
+    "diagonalSubmenuTransitAdmitted": true
+  },
+  "evaluatedFacts": {
+    "exportsMatchCatalog": true,
+    "usesTriggerOwnerDocument": true,
+    "commercialSubsetIsolated": true,
+    "diagonalCorridorGeometryValid": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.UX_CORE.PORTAL_AND_COMMERCIAL_ICONS",
+    "requiredFacts": {
+      "exportsMatchCatalog": true,
+      "usesTriggerOwnerDocument": true,
+      "commercialSubsetIsolated": true,
+      "diagonalCorridorGeometryValid": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "PASS",
+    "findingId": null,
+    "summary": "Formal pin @gui3/ux-core@0.1.0 exports all 7 subpaths including ./icons/commercial (excluding internal Marvell glyphs), mounts Portal into trigger.ownerDocument.body across secondary windows, and preserves submenu corridor geometry."
+  }
+}

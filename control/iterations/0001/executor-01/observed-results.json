@@ -1,0 +1,955 @@
+{
+  "schema": "gui3.iteration.observed-results.v1",
+  "iteration": "0001",
+  "executorSlot": "01",
+  "executorAgent": "Gemini Carbon A",
+  "package": "@gui3/charts",
+  "version": "0.1.0",
+  "gateId": "M6-Charts",
+  "gateStatus": "open",
+  "cacheUsage": "unmeasured",
+  "environment": {
+    "os": "Linux 6.12.105+ (x86_64)",
+    "node": "v18.20.4",
+    "browser": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+    "firefoxAvailableOnVm": false,
+    "nativeCodeOssAvailableOnVm": false,
+    "upstreamApacheEChartsTarballCachedOnVm": false,
+    "offlineNetworkingBlockedViaCdp": true,
+    "documentLoadMechanism": "CDP Page.setDocumentContent over about:blank with Network.emulateNetworkConditions(offline=True) (VM Chromium policy blocks file:// URLs)"
+  },
+  "step1_byteHashesAndManifest": {
+    "status": "passed",
+    "artifacts": [
+      {
+        "role": "Package (Latest Standard)",
+        "filename": "gui3-charts-0.1.0.tgz",
+        "fileId": "1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC",
+        "url": "https://drive.google.com/file/d/1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC/view",
+        "bytes": 38238,
+        "expectedSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+        "observedSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+        "devCopyId": "19vkXedZBvfUhDrpcAJbZRrxqbirUEYT_",
+        "devCopyMatches": true,
+        "status": "passed"
+      },
+      {
+        "role": "Registry (Latest Standard)",
+        "filename": "charts.registry.json",
+        "fileId": "1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p",
+        "url": "https://drive.google.com/file/d/1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p/view",
+        "bytes": 13566,
+        "expectedSha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+        "observedSha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+        "devCopyId": "1D7DuEtS7e4GZ-Kt4CpLBQVWdnzZNxF9Y",
+        "devCopyMatches": true,
+        "packedCopyMatches": true,
+        "status": "passed"
+      },
+      {
+        "role": "Offline Atlas (Latest Standard)",
+        "filename": "GUI3-Charts-Atlas-0.1.0.html",
+        "fileId": "1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C",
+        "url": "https://drive.google.com/file/d/1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C/view",
+        "bytes": 408061,
+        "expectedSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+        "observedSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+        "devCopyId": "1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3",
+        "devCopyMatches": true,
+        "status": "passed"
+      },
+      {
+        "role": "Published Checksums",
+        "filename": "SHA256SUMS.txt",
+        "fileId": "1JMDOS86t3sWPLSf55wbYhjL0ytNiDAGf",
+        "url": "https://drive.google.com/file/d/1JMDOS86t3sWPLSf55wbYhjL0ytNiDAGf/view",
+        "bytes": 1034,
+        "observedSha256": "b68bec85d0c0fbd95b0ac6bb536e2dbbbfde8bc64ed3241a5151de69138c813c",
+        "status": "passed"
+      }
+    ],
+    "packedManifestCheck": {
+      "packageId": "@gui3/charts@0.1.0",
+      "packageJsonSha256": "c6847b235b0316fd96009f7e94128e781bdf16c0ae6455ebe1cfc9c2255c50b3",
+      "nodeGraphSha256": "a2a546266323725573a7530407d717d4fe4d612293aa9f9804470f0f74df28eb",
+      "matchesPublishedNodeGraph": true,
+      "bundledDependenciesCount": 0,
+      "runtimeLinksEmpty": true
+    }
+  },
+  "step2_cleanConsumerExportsAndSchema": {
+    "status": "passed",
+    "cleanConsumerInstall": {
+      "command": "npm install --offline --no-audit --no-fund --strict-peer-deps --cache <empty-cache>",
+      "packagesAdded": 9,
+      "packageLockSha256": "4a1dda55998149c24ed57fb5e2c3e2ac157bb6c14cf7a01db88aec5ac7aa6d72",
+      "resolvedPeers": {
+        "@gui3/tokens": {
+          "declaredRange": "0.4.0",
+          "resolvedPackageName": "@gui3/tokens",
+          "resolvedVersion": "0.4.0",
+          "runtimeVersionExport": null
+        },
+        "@gui3/ux-core": {
+          "declaredRange": "0.1.0",
+          "resolvedPackageName": "@gui3/ux-core",
+          "resolvedVersion": "0.1.0",
+          "runtimeVersionExport": null
+        },
+        "@gui3/primitives": {
+          "declaredRange": "0.1.0-alpha.2",
+          "resolvedPackageName": "@gui3/primitives",
+          "resolvedVersion": "0.1.0-alpha.2",
+          "runtimeVersionExport": null
+        },
+        "@gui3/containers": {
+          "declaredRange": "0.1.0-alpha.3",
+          "resolvedPackageName": "@gui3/containers",
+          "resolvedVersion": "0.1.0-alpha.3",
+          "runtimeVersionExport": null
+        },
+        "echarts": {
+          "declaredRange": "^5.5.0 || ^6.0.0",
+          "resolvedPackageName": "@gui3/echarts-offline-bridge",
+          "resolvedVersion": "5.6.0",
+          "runtimeVersionExport": "5.6.0-gui3-offline-bridge"
+        },
+        "react": {
+          "declaredRange": "^18.2.0 || ^19.0.0",
+          "resolvedPackageName": "react",
+          "resolvedVersion": "19.2.0",
+          "runtimeVersionExport": "19.2.0"
+        },
+        "react-dom": {
+          "declaredRange": "^18.2.0 || ^19.0.0",
+          "resolvedPackageName": "react-dom",
+          "resolvedVersion": "19.2.0"
+        }
+      }
+    },
+    "sixPublicChartExports": {
+      "LineChart": {
+        "rootExportType": "function",
+        "subpathMatchesRoot": true,
+        "subpathSpecifier": "@gui3/charts/LineChart"
+      },
+      "BarChart": {
+        "rootExportType": "function",
+        "subpathMatchesRoot": true,
+        "subpathSpecifier": "@gui3/charts/BarChart"
+      },
+      "AreaChart": {
+        "rootExportType": "function",
+        "subpathMatchesRoot": true,
+        "subpathSpecifier": "@gui3/charts/AreaChart"
+      },
+      "ScatterChart": {
+        "rootExportType": "function",
+        "subpathMatchesRoot": true,
+        "subpathSpecifier": "@gui3/charts/ScatterChart"
+      },
+      "Heatmap": {
+        "rootExportType": "function",
+        "subpathMatchesRoot": true,
+        "subpathSpecifier": "@gui3/charts/Heatmap"
+      },
+      "Sparkline": {
+        "rootExportType": "function",
+        "subpathMatchesRoot": true,
+        "subpathSpecifier": "@gui3/charts/Sparkline"
+      }
+    },
+    "ssrRenderChecks": {
+      "LineChart_canvas": {
+        "passed": true,
+        "htmlBytes": 2891
+      },
+      "LineChart_svg": {
+        "passed": true,
+        "htmlBytes": 2867
+      },
+      "BarChart_svg": {
+        "passed": true,
+        "htmlBytes": 1965
+      },
+      "AreaChart_canvas": {
+        "passed": true,
+        "htmlBytes": 2886
+      },
+      "ScatterChart_canvas": {
+        "passed": true,
+        "htmlBytes": 2892
+      },
+      "Heatmap_svg": {
+        "passed": true,
+        "htmlBytes": 1393
+      },
+      "Sparkline_canvas": {
+        "passed": true,
+        "htmlBytes": 268
+      },
+      "Sparkline_svg": {
+        "passed": true,
+        "htmlBytes": 265
+      }
+    },
+    "unitTests": {
+      "command": "node --test source/gui3-charts/tests/*.test.mjs",
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "registrySchemaValidation": {
+      "validator": "python3 jsonschema.Draft7Validator + @babel/core TSX recipe transpile",
+      "schemaSha256": "f1ff9c1bd3a630c3abb3a78ec63931ffd105a3051a0ba5a93cb27736d4e43df6",
+      "deliveredRegistrySha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+      "schemaErrors": 0,
+      "nodeGraphSchemaErrors": 0,
+      "entriesVerified": 6,
+      "decisionTreeItemsVerified": 6,
+      "recipesVerified": [
+        {
+          "id": "trend",
+          "name": "line-telemetry-50k",
+          "component": "LineChart",
+          "title": "50,000-Sample VRM Telemetry Trace (LTTB + Sparse Gaps)",
+          "question": "How does a continuous signal or rail metric evolve over time?",
+          "entryMatched": true,
+          "decisionTreeMatched": true,
+          "files": [
+            {
+              "path": "TelemetryLineExample.tsx",
+              "bytes": 1971,
+              "transpilePassed": true
+            }
+          ]
+        },
+        {
+          "id": "comparison",
+          "name": "bar-category-comparison",
+          "component": "BarChart",
+          "title": "ECC Error & Retry Counts by Register Bank",
+          "question": "How do discrete categories, register banks, or lanes compare?",
+          "entryMatched": true,
+          "decisionTreeMatched": true,
+          "files": [
+            {
+              "path": "BankComparisonBarExample.tsx",
+              "bytes": 982,
+              "transpilePassed": true
+            }
+          ]
+        },
+        {
+          "id": "magnitude",
+          "name": "area-accumulated-magnitude",
+          "component": "AreaChart",
+          "title": "Stacked Subsystem Power Envelope (W)",
+          "question": "How do stacked subsystems contribute to cumulative throughput or power?",
+          "entryMatched": true,
+          "decisionTreeMatched": true,
+          "files": [
+            {
+              "path": "StackedPowerAreaExample.tsx",
+              "bytes": 1027,
+              "transpilePassed": true
+            }
+          ]
+        },
+        {
+          "id": "correlation",
+          "name": "scatter-correlation",
+          "component": "ScatterChart",
+          "title": "SerDes Eye Margin vs. Die Temperature Correlation",
+          "question": "How do two continuous variables correlate or separate into clusters?",
+          "entryMatched": true,
+          "decisionTreeMatched": true,
+          "files": [
+            {
+              "path": "EyeMarginScatterExample.tsx",
+              "bytes": 1174,
+              "transpilePassed": true
+            }
+          ]
+        },
+        {
+          "id": "matrix",
+          "name": "heatmap-matrix-intensity",
+          "component": "Heatmap",
+          "title": "Tile Mesh Thermal Intensity Matrix (\u00b0C)",
+          "question": "Where do hotspots concentrate across a 2D die tile or lane matrix?",
+          "entryMatched": true,
+          "decisionTreeMatched": true,
+          "files": [
+            {
+              "path": "ThermalHeatmapExample.tsx",
+              "bytes": 763,
+              "transpilePassed": true
+            }
+          ]
+        },
+        {
+          "id": "sparkline",
+          "name": "sparkline-compact-cell",
+          "component": "Sparkline",
+          "title": "Compact Register Row Sparkline + Row 0 Modal Detail Handoff",
+          "question": "How do I show an inline trend inside a compact 32px register row and open full detail?",
+          "entryMatched": true,
+          "decisionTreeMatched": true,
+          "files": [
+            {
+              "path": "RegisterSparklineHostExample.tsx",
+              "bytes": 2196,
+              "transpilePassed": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "step3_offlineAtlasAndSeparateEngineReplays": {
+    "bundledBridgeReplay": {
+      "label": "bundled-bridge (@gui3/echarts-offline-bridge@5.6.0)",
+      "status": "passed",
+      "actualRuntime": {
+        "package": "@gui3/echarts-offline-bridge",
+        "packageVersion": "5.6.0",
+        "runtimeVersionExport": "5.6.0-gui3-offline-bridge",
+        "tarballSha256": "b6755d5847d61707ef14243991d1ec46ea901ca14e97519a42d2225a6ffde48b",
+        "delegatesToWindowEchartsWhenPresent": true,
+        "windowEchartsPresentDuringOfflineRun": false,
+        "defaultRendererOnOpen": "canvas",
+        "renderersExercised": [
+          "canvas",
+          "svg"
+        ]
+      },
+      "actualReactRuntime": {
+        "react": "19.2.0",
+        "reactDom": "19.2.0",
+        "scheduler": "0.25.0"
+      },
+      "defaultRendererOnOpen": "canvas",
+      "renderersExercisedAcrossAllSixRecipes": [
+        "canvas",
+        "svg"
+      ],
+      "perRecipeCanvasAndSvgResults": [
+        {
+          "id": "trend",
+          "recipe": "line-telemetry-50k",
+          "component": "LineChart",
+          "canvasMode": {
+            "activeDomRenderer": "canvas",
+            "codeMentionsComponent": true,
+            "echartsInstanceId": "ec_1",
+            "mountCount": 1,
+            "nonEmptyCanvasPixels": 13500,
+            "svgPrimitives": 0,
+            "zrDomId": "zr_0"
+          },
+          "svgMode": {
+            "activeDomRenderer": "svg",
+            "codeMentionsComponent": true,
+            "echartsInstanceId": "ec_2",
+            "mountCount": 1,
+            "nonEmptyCanvasPixels": 0,
+            "svgPrimitives": 19,
+            "zrDomId": "zr_svg_0"
+          }
+        },
+        {
+          "id": "comparison",
+          "recipe": "bar-category-comparison",
+          "component": "BarChart",
+          "canvasMode": {
+            "activeDomRenderer": "canvas",
+            "codeMentionsComponent": true,
+            "echartsInstanceId": "ec_4",
+            "mountCount": 1,
+            "nonEmptyCanvasPixels": 248,
+            "svgPrimitives": 0,
+            "zrDomId": "zr_0"
+          },
+          "svgMode": {
+            "activeDomRenderer": "svg",
+            "codeMentionsComponent": true,
+            "echartsInstanceId": "ec_5",
+            "mountCount": 1,
+            "nonEmptyCanvasPixels": 0,
+            "svgPrimitives": 19,
+            "zrDomId": "zr_svg_0"
+          }
+        },
+        {
+          "id": "magnitude",
+          "recipe": "area-accumulated-magnitude",
+          "component": "AreaChart",
+          "canvasMode": {
+            "activeDomRenderer": "canvas",
+            "codeMentionsComponent": true,
+            "echartsInstanceId": "ec_7",
+            "mountCount": 1,
+            "nonEmptyCanvasPixels": 248,
+            "svgPrimitives": 0,
+            "zrDomId": "zr_0"
+          },
+          "svgMode": {
+            "activeDomRenderer": "svg",
+            "codeMentionsComponent": true,
+            "echartsInstanceId": "ec_8",
+            "mountCount": 1,
+            "nonEmptyCanvasPixels": 0,
+            "svgPrimitives": 19,
+            "zrDomId": "zr_svg_0"
+          }
+        },
+        {
+          "id": "correlation",
+          "recipe": "scatter-correlation",
+          "component": "ScatterChart",
+          "canvasMode": {
+            "activeDomRenderer": "canvas",
+            "codeMentionsComponent": true,
+            "echartsInstanceId": "ec_10",
+            "mountCount": 1,
+            "nonEmptyCanvasPixels": 13500,
+            "svgPrimitives": 0,
+            "zrDomId": "zr_0"
+          },
+          "svgMode": {
+            "activeDomRenderer": "svg",
+            "codeMentionsComponent": true,
+            "echartsInstanceId": "ec_11",
+            "mountCount": 1,
+            "nonEmptyCanvasPixels": 0,
+            "svgPrimitives": 81,
+            "zrDomId": "zr_svg_0"
+          }
+        },
+        {
+          "id": "matrix",
+          "recipe": "heatmap-matrix-intensity",
+          "component": "Heatmap",
+          "canvasMode": {
+            "activeDomRenderer": "canvas",
+            "codeMentionsComponent": true,
+            "echartsInstanceId": "ec_13",
+            "mountCount": 1,
+            "nonEmptyCanvasPixels": 13500,
+            "svgPrimitives": 0,
+            "zrDomId": "zr_0"
+          },
+          "svgMode": {
+            "activeDomRenderer": "svg",
+            "codeMentionsComponent": true,
+            "echartsInstanceId": "ec_14",
+            "mountCount": 1,
+            "nonEmptyCanvasPixels": 0,
+            "svgPrimitives": 47,
+            "zrDomId": "zr_svg_0"
+          }
+        },
+        {
+          "id": "sparkline",
+          "recipe": "sparkline-compact-cell",
+          "component": "Sparkline",
+          "canvasMode": {
+            "activeDomRenderer": "canvas",
+            "codeMentionsComponent": true,
+            "echartsInstanceId": "ec_21",
+            "mountCount": 5,
+            "nonEmptyCanvasPixels": 69,
+            "svgPrimitives": 0,
+            "zrDomId": "zr_0"
+          },
+          "svgMode": {
+            "activeDomRenderer": "svg",
+            "codeMentionsComponent": true,
+            "echartsInstanceId": "ec_26",
+            "mountCount": 5,
+            "nonEmptyCanvasPixels": 0,
+            "svgPrimitives": 2,
+            "zrDomId": "zr_svg_0"
+          }
+        }
+      ],
+      "chromiumOfflineSuiteChecks": {
+        "offlineCleanLoad": {
+          "passed": true,
+          "severeBrowserErrors": 0,
+          "externalHttpRequests": 0
+        },
+        "decisionTreeAndSixSurfaces": {
+          "passed": true,
+          "surfaces": {
+            "trend": {
+              "canvasHeight": 280,
+              "canvasWidth": 1126,
+              "codeLength": 1971,
+              "codeMentionsComponent": true,
+              "hasCanvas": true,
+              "nonEmptyPixels": 13500,
+              "passed": true
+            },
+            "comparison": {
+              "canvasHeight": 280,
+              "canvasWidth": 1126,
+              "codeLength": 982,
+              "codeMentionsComponent": true,
+              "hasCanvas": true,
+              "nonEmptyPixels": 13500,
+              "passed": true
+            },
+            "magnitude": {
+              "canvasHeight": 280,
+              "canvasWidth": 1126,
+              "codeLength": 1027,
+              "codeMentionsComponent": true,
+              "hasCanvas": true,
+              "nonEmptyPixels": 13500,
+              "passed": true
+            },
+            "correlation": {
+              "canvasHeight": 280,
+              "canvasWidth": 1126,
+              "codeLength": 1173,
+              "codeMentionsComponent": true,
+              "hasCanvas": true,
+              "nonEmptyPixels": 13500,
+              "passed": true
+            },
+            "matrix": {
+              "canvasHeight": 280,
+              "canvasWidth": 1126,
+              "codeLength": 762,
+              "codeMentionsComponent": true,
+              "hasCanvas": true,
+              "nonEmptyPixels": 13500,
+              "passed": true
+            },
+            "sparkline": {
+              "canvasHeight": 20,
+              "canvasWidth": 96,
+              "codeLength": 2196,
+              "codeMentionsComponent": true,
+              "hasCanvas": true,
+              "nonEmptyPixels": 69,
+              "passed": true
+            }
+          }
+        },
+        "canvasAndSvgFourPalettes": {
+          "passed": true,
+          "combinations": [
+            {
+              "renderer": "canvas",
+              "theme": "light",
+              "hasCanvas": true,
+              "hasEcAttr": true,
+              "hasSvg": false,
+              "svgElements": 0,
+              "passed": true
+            },
+            {
+              "renderer": "canvas",
+              "theme": "dark",
+              "hasCanvas": true,
+              "hasEcAttr": true,
+              "hasSvg": false,
+              "svgElements": 0,
+              "passed": true
+            },
+            {
+              "renderer": "canvas",
+              "theme": "hc-light",
+              "hasCanvas": true,
+              "hasEcAttr": true,
+              "hasSvg": false,
+              "svgElements": 0,
+              "passed": true
+            },
+            {
+              "renderer": "canvas",
+              "theme": "hc-dark",
+              "hasCanvas": true,
+              "hasEcAttr": true,
+              "hasSvg": false,
+              "svgElements": 0,
+              "passed": true
+            },
+            {
+              "renderer": "svg",
+              "theme": "light",
+              "hasCanvas": false,
+              "hasEcAttr": true,
+              "hasSvg": true,
+              "svgElements": 31,
+              "passed": true
+            },
+            {
+              "renderer": "svg",
+              "theme": "dark",
+              "hasCanvas": false,
+              "hasEcAttr": true,
+              "hasSvg": true,
+              "svgElements": 31,
+              "passed": true
+            },
+            {
+              "renderer": "svg",
+              "theme": "hc-light",
+              "hasCanvas": false,
+              "hasEcAttr": true,
+              "hasSvg": true,
+              "svgElements": 31,
+              "passed": true
+            },
+            {
+              "renderer": "svg",
+              "theme": "hc-dark",
+              "hasCanvas": false,
+              "hasEcAttr": true,
+              "hasSvg": true,
+              "svgElements": 31,
+              "passed": true
+            }
+          ]
+        },
+        "responsiveGeometry041": {
+          "passed": true,
+          "widths": {
+            "735": {
+              "cardWidth": 735,
+              "headerHeight": 40,
+              "paneBand": "short",
+              "passed": true
+            },
+            "530": {
+              "cardWidth": 530,
+              "headerHeight": 40,
+              "paneBand": "glyph",
+              "passed": true
+            },
+            "320": {
+              "cardWidth": 320,
+              "headerHeight": 40,
+              "paneBand": "glyph",
+              "passed": true
+            },
+            "auto": {
+              "cardWidth": 1128,
+              "headerHeight": 40,
+              "paneBand": "full",
+              "passed": true
+            }
+          }
+        },
+        "performance50k": {
+          "passed": true,
+          "pointCount": 50000,
+          "pan": {
+            "frames": 90,
+            "renderMedianMs": 1,
+            "renderMeanMs": 1.09,
+            "renderP95Ms": 1.9,
+            "renderMaxMs": 5.9,
+            "rafMeanIntervalMs": 16.67,
+            "rafScheduledFps": 60.0,
+            "sub16msRenderPassed": true
+          },
+          "zoom": {
+            "frames": 90,
+            "renderMedianMs": 1.1,
+            "renderMeanMs": 1.22,
+            "renderP95Ms": 2.1,
+            "renderMaxMs": 2.9,
+            "rafMeanIntervalMs": 16.67,
+            "rafScheduledFps": 60.0,
+            "sub16msRenderPassed": true
+          },
+          "crosshair": {
+            "frames": 90,
+            "renderMedianMs": 0.2,
+            "renderMeanMs": 0.19,
+            "renderP95Ms": 0.3,
+            "renderMaxMs": 1.8,
+            "rafMeanIntervalMs": 16.67,
+            "rafScheduledFps": 60.0,
+            "sub16msRenderPassed": true
+          },
+          "tooltipAnchoredDuringSweep": true
+        },
+        "themeRepaintAndStateSurvival": {
+          "passed": true,
+          "details": {
+            "transitions": [
+              {
+                "brushSurvived": true,
+                "canvasChanged": true,
+                "frameCommitMs": 24,
+                "hiddenSeriesSurvived": true,
+                "instancePreservedWithoutRemount": true,
+                "scrollSurvived": true,
+                "syncRepaintMs": 0.6,
+                "toTheme": "dark",
+                "zoomSurvived": true
+              },
+              {
+                "brushSurvived": true,
+                "canvasChanged": true,
+                "frameCommitMs": 21.9,
+                "hiddenSeriesSurvived": true,
+                "instancePreservedWithoutRemount": true,
+                "scrollSurvived": true,
+                "syncRepaintMs": 0.5,
+                "toTheme": "hc-light",
+                "zoomSurvived": true
+              },
+              {
+                "brushSurvived": true,
+                "canvasChanged": true,
+                "frameCommitMs": 27.6,
+                "hiddenSeriesSurvived": true,
+                "instancePreservedWithoutRemount": true,
+                "scrollSurvived": true,
+                "syncRepaintMs": 0.6,
+                "toTheme": "hc-dark",
+                "zoomSurvived": true
+              },
+              {
+                "brushSurvived": true,
+                "canvasChanged": true,
+                "frameCommitMs": 25.4,
+                "hiddenSeriesSurvived": true,
+                "instancePreservedWithoutRemount": true,
+                "scrollSurvived": true,
+                "syncRepaintMs": 0.5,
+                "toTheme": "light",
+                "zoomSurvived": true
+              }
+            ],
+            "vscodeOverrideSyncMs": 0.5,
+            "vscodeStateSurvived": true
+          }
+        },
+        "sparseAndMissingSamples": {
+          "hasMissingSample": true,
+          "hasZeroPointZeroZero": true,
+          "rowCount": 12,
+          "passed": true
+        },
+        "sparklineCompactHostAndRow0FocusReturn": {
+          "passed": true,
+          "densities": {
+            "compact": {
+              "expectedRowPx": 32,
+              "measuredRowPx": 32,
+              "sparklinePx": 20,
+              "fitsWithoutOverflow": true
+            },
+            "comfortable": {
+              "expectedRowPx": 36,
+              "measuredRowPx": 36,
+              "sparklinePx": 20,
+              "fitsWithoutOverflow": true
+            },
+            "touch": {
+              "expectedRowPx": 44,
+              "measuredRowPx": 45,
+              "sparklinePx": 20,
+              "fitsWithoutOverflow": true
+            }
+          },
+          "coordinatedRow0SeriesId": 0,
+          "coordinatedPointId": 18,
+          "modalOpenedFromRow0": true,
+          "escapeRestoredFocusToRow0Trigger": true
+        },
+        "keyboardOnlyInspection": {
+          "passed": true,
+          "readoutHome": "PLL Lock Margin, point win-0, domain 0.00, 14.20 ps",
+          "readoutZeroSample": "PLL Lock Margin, point win-3, domain 3.00, 0.00 ps",
+          "readoutMissingSample": "PLL Lock Margin, point win-5, domain 5.00, Missing sample",
+          "readoutSwitchedSeries": "Deskew Residual, point win-5, domain 5.00, 4.90 ps",
+          "keyboardZoomAndReset": true
+        },
+        "reducedMotionAndForcedColors": {
+          "passed": true,
+          "reducedMotion": {
+            "mediaMatches": true,
+            "motionFastToken": "0ms",
+            "tooltipTransitionDuration": "0s"
+          },
+          "forcedColorsEmulated": true
+        },
+        "statesAndAuxiliaryWindowPortal": {
+          "passed": true,
+          "statesBeforeRetry": {
+            "hasAlert": true,
+            "hasBusyLoading": true,
+            "hasEmptyCard": true
+          },
+          "retryRecoveredToReady": true,
+          "auxiliaryWindowPortal": {
+            "leakedTooltipsInParentBody": 0,
+            "portalHostHasGui3Root": true,
+            "tooltipInChildBody": true,
+            "tooltipOwnerDocMatchesChild": true
+          }
+        },
+        "accessibility12Profiles": {
+          "passed": true,
+          "profilesTested": 12,
+          "totalViolations": 0,
+          "profiles": [
+            {
+              "theme": "light",
+              "density": "compact",
+              "ok": true,
+              "inspectedNodes": 43,
+              "violationCount": 0,
+              "violations": [],
+              "cdpAxNodeCount": 593
+            },
+            {
+              "theme": "light",
+              "density": "comfortable",
+              "ok": true,
+              "inspectedNodes": 43,
+              "violationCount": 0,
+              "violations": [],
+              "cdpAxNodeCount": 593
+            },
+            {
+              "theme": "light",
+              "density": "touch",
+              "ok": true,
+              "inspectedNodes": 43,
+              "violationCount": 0,
+              "violations": [],
+              "cdpAxNodeCount": 593
+            },
+            {
+              "theme": "dark",
+              "density": "compact",
+              "ok": true,
+              "inspectedNodes": 43,
+              "violationCount": 0,
+              "violations": [],
+              "cdpAxNodeCount": 593
+            },
+            {
+              "theme": "dark",
+              "density": "comfortable",
+              "ok": true,
+              "inspectedNodes": 43,
+              "violationCount": 0,
+              "violations": [],
+              "cdpAxNodeCount": 593
+            },
+            {
+              "theme": "dark",
+              "density": "touch",
+              "ok": true,
+              "inspectedNodes": 43,
+              "violationCount": 0,
+              "violations": [],
+              "cdpAxNodeCount": 593
+            },
+            {
+              "theme": "hc-light",
+              "density": "compact",
+              "ok": true,
+              "inspectedNodes": 43,
+              "violationCount": 0,
+              "violations": [],
+              "cdpAxNodeCount": 593
+            },
+            {
+              "theme": "hc-light",
+              "density": "comfortable",
+              "ok": true,
+              "inspectedNodes": 43,
+              "violationCount": 0,
+              "violations": [],
+              "cdpAxNodeCount": 593
+            },
+            {
+              "theme": "hc-light",
+              "density": "touch",
+              "ok": true,
+              "inspectedNodes": 43,
+              "violationCount": 0,
+              "violations": [],
+              "cdpAxNodeCount": 593
+            },
+            {
+              "theme": "hc-dark",
+              "density": "compact",
+              "ok": true,
+              "inspectedNodes": 43,
+              "violationCount": 0,
+              "violations": [],
+              "cdpAxNodeCount": 593
+            },
+            {
+              "theme": "hc-dark",
+              "density": "comfortable",
+              "ok": true,
+              "inspectedNodes": 43,
+              "violationCount": 0,
+              "violations": [],
+              "cdpAxNodeCount": 593
+            },
+            {
+              "theme": "hc-dark",
+              "density": "touch",
+              "ok": true,
+              "inspectedNodes": 43,
+              "violationCount": 0,
+              "violations": [],
+              "cdpAxNodeCount": 593
+            }
+          ]
+        }
+      }
+    },
+    "upstreamApacheECharts560Replay": {
+      "label": "upstream (apache/echarts@5.6.0)",
+      "status": "blocked",
+      "command": "node tools/verify-upstream-echarts.mjs",
+      "exitCode": 2,
+      "observedOutput": "Upstream echarts-<version>.tgz not found in packages/. Place official echarts, zrender, and tslib tarballs in packages/ to replay against upstream Apache ECharts.",
+      "missingInputArchives": [
+        "echarts-5.6.0.tgz",
+        "zrender-<version>.tgz (zrender@^5.6.0)",
+        "tslib-<version>.tgz (tslib@^2.3.0)"
+      ],
+      "reason": "Air-gapped sandbox VM has outbound internet disabled and no cached upstream apache/echarts@5.6.0 tarball in VM or Google Drive."
+    }
+  },
+  "checkStatusSummary": {
+    "passed": [
+      "Latest Standard & Dev SHA-256 byte verification against SHA256SUMS.txt (tarball, registry, offline Atlas)",
+      "Packed manifest (@gui3/charts@0.1.0) & canonical node.graph.json verification",
+      "Clean locked offline consumer install (--offline --strict-peer-deps) & peer version resolution",
+      "All 6 public chart exports (LineChart, BarChart, AreaChart, ScatterChart, Heatmap, Sparkline) root + subpath + Canvas/SVG SSR",
+      "Draft-07 JSON Schema validation & TSX compilation for all 6 registry recipes",
+      "Offline Atlas Chromium 156 CDP replay (0 external requests, 0 console errors, all 6 recipes in both canvas and svg renderers)",
+      "50,000-point pan (1.0 ms med / 5.9 ms max), zoom (1.1 ms med / 2.9 ms max), and crosshair (0.2 ms med / 1.8 ms max) sub-16ms frame render budget",
+      "Single-frame <1 ms theme repaint across 4 palettes + live --vscode-* override with zoom/scroll/brush/hidden-series survival",
+      "0.4.1 responsive toolbar bands (auto/735px/530px/320px at 40px height), 0.00 vs null fidelity, Row 0 Sparkline + Modal Escape focus return, AuxiliaryWindow Portal tooltip isolation, and 12-profile N13 @gui3/qa audit (0 violations)"
+    ],
+    "failed": [],
+    "blocked": [
+      "Upstream apache/echarts@5.6.0 consumer & browser replay (missing official echarts-5.6.0.tgz, zrender, and tslib tarballs in air-gapped VM)"
+    ],
+    "untested": [
+      "Physical 60 Hz GPU hardware-composited display cadence",
+      "Firefox cross-browser replay on 0.1.0 routes (queued for Executor 03 Opus 5.5; Firefox absent on Executor 01 VM)",
+      "N10 Table 0.1.0-alpha.2 + N11 Charts 0.1.0 host composition (queued for Executor 02 Gemini Carbon B & Executor 03 Opus 5.5)",
+      "Historical approved N11 screenshot diff, native Code-OSS Electron windows, and manual NVDA/VoiceOver screen-reader sign-off"
+    ]
+  }
+}

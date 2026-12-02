@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.FORMS.FAULT",
+  "variant": "fault",
+  "package": "@gui3/forms",
+  "version": "0.1.0-alpha.2",
+  "population": "workingSelection",
+  "rules": [
+    "FRM-REQ-001",
+    "FRM-REQ-002",
+    "FRM-REQ-003",
+    "FRM-REQ-004"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./SchemaForm",
+      "./styles.css"
+    ],
+    "committedThreshold": 128,
+    "invalidDraft": "17",
+    "postDraftCommittedThreshold": 17,
+    "validationIssue": {
+      "fieldId": "threshold",
+      "controlId": "",
+      "entityId": null
+    }
+  },
+  "evaluatedFacts": {
+    "exportsComplete": false,
+    "committedValuePreservedOnInvalidDraft": false,
+    "issueTargetsControlId": false,
+    "zeroEntityIdPreserved": false
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.FORMS.TRUST_BOUNDARY_AND_EXPORTS",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "committedValuePreservedOnInvalidDraft": true,
+      "issueTargetsControlId": true,
+      "zeroEntityIdPreserved": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "FAIL",
+    "findingId": "FINDING.N09.DRAFT_BOUNDARY_OR_EXPORT_VIOLATION",
+    "summary": "Omits ./ValidationSummary and ./NumericField exports, overwrites committed value 128 with unvalidated draft 17, and drops controlId and entityId 0 from validation issue payload."
+  }
+}

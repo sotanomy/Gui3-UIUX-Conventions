@@ -1,0 +1,115 @@
+{
+  "kind": "Local planner reference replay and GOV-COV-001 change mapping",
+  "date": "2026-12-02",
+  "runAs": "GUI3 planner",
+  "status": {
+    "reference": "PASS",
+    "coverageDelta": "MAPPED",
+    "iteration0013": "ASSIGNED",
+    "hosted": "UNTESTED in this reference replay",
+    "windowsNative": "UNTESTED in this reference replay",
+    "governancePilot": "Existing VISUAL.N13 HOLD; frozen upstream pilot evidence"
+  },
+  "release": {
+    "tag": "release/repo-2026-12-01-r5",
+    "commit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+    "tree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+    "fullBundleSha256": "e7461b1b288b17b6f9ca171fa715b7a1de8dade3a0a621f80a0253f165b72d32"
+  },
+  "kit": {
+    "id": "1N-yl7r9RQpkkS0UQZ5C5CiF7vQ6MBMVo",
+    "url": "https://drive.google.com/file/d/1N-yl7r9RQpkkS0UQZ5C5CiF7vQ6MBMVo/view",
+    "bytes": 3563152,
+    "sha256": "2bb1f687b3495205bc041f20f4689f7b23026c52a2feed6b6ae70089555666ae",
+    "validatedMembers": 230,
+    "filesIncludingHashManifest": 231,
+    "downloadComparedByteForByte": true
+  },
+  "inventory": {
+    "walks": 2,
+    "agree": true,
+    "before": 167,
+    "after": 170,
+    "added": 3,
+    "changed": 1,
+    "retired": 0
+  },
+  "environment": {
+    "os": "Linux",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "python": "3.12.16",
+    "git": "2.56.1",
+    "playwrightCore": "1.58.2",
+    "axeCore": "4.11.0",
+    "chromium": "145.0.7632.6",
+    "firefox": "146.0.1",
+    "browserBootstrap": "Playwright CLI installed Firefox and ffmpeg. The Chromium headless shell of the exact Playwright-pinned version was downloaded from Chrome for Testing storage after the CDN mirror returned 403.",
+    "chromeInput": "https://storage.googleapis.com/chrome-for-testing-public/145.0.7632.6/linux64/chrome-headless-shell-linux64.zip"
+  },
+  "replay": [
+    {
+      "cwd": "new extraction of reference ZIP",
+      "cmd": "node verify-files.mjs",
+      "exit": 0,
+      "log": "clean-integrity.log"
+    },
+    {
+      "cwd": "new extraction of reference ZIP",
+      "cmd": "npm ci --prefix browser --cache ../empty-npm-cache --offline --ignore-scripts --no-audit --no-fund",
+      "exit": 0,
+      "log": "clean-npm.log"
+    },
+    {
+      "cwd": "new extraction of reference ZIP",
+      "cmd": "PLAYWRIGHT_BROWSERS_PATH=/mnt/data/gui3-coverage-0013-work/browsers node run-browser.mjs ../clean-browser-results",
+      "exit": 0,
+      "log": "clean-browser.log",
+      "results": [
+        "browser/atlas-acceptance.json",
+        "browser/nested-workspace.json"
+      ]
+    },
+    {
+      "cwd": "new extraction of reference ZIP",
+      "cmd": "node run-tests.mjs",
+      "exit": 0,
+      "log": "clean-node.log",
+      "namedNodeCases": 56
+    },
+    {
+      "cwd": "separate incremental checker ZIP, SHA-256 d3d18387931742563e846724951b50cd72ccfa4d9914f933d60ed4838e313da5",
+      "cmd": "node replay.mjs",
+      "exit": 0,
+      "log": "incremental-regression.log",
+      "namedNodeCases": 17
+    },
+    {
+      "cwd": "disposable local fault fixture",
+      "cmd": "node verify-files.mjs",
+      "exit": 1,
+      "log": "tamper-result.json"
+    }
+  ],
+  "scope": {
+    "browserUnique": 7,
+    "browserExecutions": 14,
+    "axeScans": 4,
+    "reportedViolations": 0,
+    "scannedSurfaces": [
+      "Default N07 Workbench Atlas, 320 CSS px",
+      "Default N07 Workbench Atlas, 1200 CSS px"
+    ],
+    "localSimulations": [
+      "miniature Git and release fixtures",
+      "pure-Node QA mocks and desktop bridge",
+      "file tamper and missing-mapping example"
+    ],
+    "externallyReviewed0013": false
+  },
+  "references": {
+    "plan": "https://docs.google.com/document/d/1Wez4MROkaiJWai8qQMn67FI66p8q-iYREoLObgzUl68/edit",
+    "guide": "https://docs.google.com/document/d/1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8/edit",
+    "governanceRule": "https://docs.google.com/document/d/15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18/edit#heading=h.hv5lyv6szre2"
+  }
+}

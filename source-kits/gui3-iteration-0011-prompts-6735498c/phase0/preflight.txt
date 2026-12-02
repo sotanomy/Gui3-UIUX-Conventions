@@ -1,0 +1,30 @@
+GUI3 Iteration 0011 | Planner baseline on released r5
+1 December 2026 | Linux x86_64, Node 24.22.3, npm 11.19.1, Git 2.56.1, Python 3.12.14
+Scope: released inputs and existing commands. Independent 0011 UI and CI evidence will be filed by their assigned executors.
+
+Read the official downloads in the blueprint. Commands below use local copies of those exact files.
+
+In the directory containing the three r5 release files and their published checksum file:
+sha256sum -c GUI3-Latest-Standard-2026-12-01-r5.sha256
+exit 0 | Working ZIP, repository ZIP and full Git bundle all matched.
+sha256sum GUI3-UIUX-Developer-Starter-r5.zip
+exit 0 | 93e6e611effc1ce439df55dbd125123a129f701ccccc9b75f38e2c43d9314bc3
+
+From a fresh directory with access to the full Git bundle:
+git clone --no-checkout GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle r5
+git -C r5 checkout --detach release/repo-2026-12-01-r5
+git -C r5 rev-parse HEAD "HEAD^{tree}"
+exit 0 | 6db2fa4720dd21761ae8a3631e52c732efa4282a | a388390d65d9bb4f3720c91554321b701d8497e8
+In the r5 working directory (PYTHONDONTWRITEBYTECODE=1):
+npm run packages             | exit 0 | packages.log
+npm run check                | exit 0 | check.log
+npm test                     | exit 0 | test.log | 5 passed
+npm run verify:release:test  | exit 0 | release-tests.log | 12 passed
+git status --porcelain=v1    | exit 0 | no output
+
+In the extracted Developer Starter directory containing its package.json:
+npm ci --offline --strict-peer-deps --no-audit --no-fund | exit 0 | starter-install.log
+npm run check | exit 0 | starter-check.log | 207 input hashes, TS, GUI3 lint, ESLint, Stylelint, 256 contrast checks and preview build
+
+For each selected package, the planner compared the catalog, runtime release manifest, actual tarball SHA-256, packed package.json name/version and dedicated Atlas HTML SHA-256. The 13 selected rows matched. The additional Containers alpha.3 tarball matched both manifests and its packed identity. phase0/r5-inputs.json records the exact members, bytes and digests.
+

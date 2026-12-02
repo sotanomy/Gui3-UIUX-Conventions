@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gui3.local/schemas/conventions-coverage/v1.1/rules.schema.json",
+  "title": "GUI3 Canonical Rule Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "rules"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1.0"
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 15,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "domain",
+          "layer",
+          "owner",
+          "definingSource",
+          "sourceRevision",
+          "summary"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 3
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 2
+          },
+          "layer": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 2
+          },
+          "definingSource": {
+            "type": "string",
+            "minLength": 3
+          },
+          "sourceRevision": {
+            "type": "string",
+            "minLength": 6
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    }
+  }
+}

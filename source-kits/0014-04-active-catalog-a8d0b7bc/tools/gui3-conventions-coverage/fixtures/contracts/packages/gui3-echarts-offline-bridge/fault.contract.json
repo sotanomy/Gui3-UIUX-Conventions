@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.ECHARTS_BRIDGE.FAULT",
+  "variant": "fault",
+  "package": "@gui3/echarts-offline-bridge",
+  "version": "5.6.1",
+  "population": "scopedBridgeSelection",
+  "rules": [
+    "CHT-REQ-003",
+    "gui3/engine-decoupling",
+    "QA-REQ-004"
+  ],
+  "contractSubject": {
+    "packageName": "echarts",
+    "version": "5.6.0",
+    "runtimeVersion": "5.6.0-gui3-offline-bridge",
+    "consumerLockAlias": "echarts@5.6.0",
+    "publicExports": [
+      "."
+    ],
+    "f1InteriorZeroSeries": [
+      4,
+      null,
+      null,
+      0,
+      null,
+      2
+    ],
+    "emittedIsolatedMarkAtIndex3": false,
+    "openGates": []
+  },
+  "evaluatedFacts": {
+    "distinctPackageName": false,
+    "runtimeVersionMatches561": false,
+    "isolatedZeroSvgVisible": false,
+    "openCanvasGateRecorded": false
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.ECHARTS_BRIDGE.DISTINCT_IDENTITY_AND_F1_SVG",
+    "requiredFacts": {
+      "distinctPackageName": true,
+      "runtimeVersionMatches561": true,
+      "isolatedZeroSvgVisible": true,
+      "openCanvasGateRecorded": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "FAIL",
+    "findingId": "FINDING.BRIDGE.IDENTITY_OR_ISOLATED_SAMPLE_REGRESSION",
+    "summary": "Rewrites package name to upstream 'echarts' (erasing distinct @gui3/echarts-offline-bridge identity), regresses isolated 0 sample SVG mark to invisible 5.6.0 behavior, and silently drops open F-1c gate metadata."
+  }
+}

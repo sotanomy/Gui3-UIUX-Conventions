@@ -1,0 +1,83 @@
+GUI3 shared execution context v6
+Build compact engineering tools for the GUI3 Code-OSS workbench. A user should be able to inspect data, act from the keyboard, change focus or window, and return to the exact item they were reviewing. Apply the contract for the package named in your assignment. The planner owns scope and shared decisions. Each executor owns one bounded result and writes working files and evidence into the Drive folder in its assignment.
+
+Authority and source files
+Resolve standards and release pins from the Latest Standard release index. Resolve package scope, dependency edges and gates from the master delivery index and the package’s node.graph.json. Use Dev for the actual candidate, package archive and dated evidence. A graph or proposal establishes planned scope. Candidate identity comes from the delivered archive and its manifest. Record the file ID, package name, version and checksum used for any test that will support a publication decision.
+Latest Standard release index • https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit
+Master delivery index and foundation specs • https://docs.google.com/document/d/1VWcmmd-CEQRXLwbeWdtt2qLfy_UHgTQbOfjpDrWNN0w/edit
+Dev package and Atlas index • https://docs.google.com/document/d/18cgn64caboUb2zu8BYadJYjww93FGFXfhaoQtLCZZSU/edit
+Use design references to understand an interaction, then implement it with GUI3 geometry, tokens and focus rules. Refer to a particular catalog entry when it explains a design choice.
+UI/UX reference catalog • https://docs.google.com/document/d/18sCXFEhfdviPyPFlL_eRiiIkV3xZF9f1dOPz_JKSV8E/edit
+
+Workbench conventions
+Use the released geometry contract for toolbar, sidebar, list and editor surfaces. Keep rows compact, align actions consistently, and test narrow layouts with real labels. In the host, resolve the relevant --vscode-* variables. In standalone previews, use the released semantic token fallbacks. Check GitHub Light Default, One Dark Pro, HC Light and HC Dark where the assignment changes presentation. Test real keyboard entry, movement, activation and Escape. On dismissal, restore focus to the invoking control in the correct window. Keep a valid numeric ID of zero intact. Record the trigger, actual focused element and window when reporting a focus defect.
+Geometry contract • https://drive.google.com/file/d/14oxtaP9GeAmGQ46I54uAhoBhUbtu6W98/view
+Token registry • https://drive.google.com/file/d/19JSSqSCK9OoG0gaZNEpMnGNPjo7nZmiF/view
+Desktop review checklist • https://drive.google.com/file/d/1Gn4nSiqJ5Ztd4W4CAQu78EYwkdNujwvw/view
+Workbench development workflow • https://drive.google.com/file/d/1VuooWjL5n4sjqV9UKW8jQnjZnzXNzoOs/view
+
+Candidate and release conventions
+Use the installed public entry points of the exact packed candidate. Resolve peers against the release pins and record dependency versions. Exercise the normal consumer path in a clean workspace. For a standalone demo, open the distributed entry point with external network access blocked and record failed requests, console errors, actions and visible results. Preserve existing routes, prior candidate archives, sharing settings and independent gate decisions. Publish only to destinations named in the assignment. A successful scenario supplies evidence for its own scope. Carry forward open gates and untested cases explicitly.
+One offline Atlas per installable package
+In Dev, stage a runnable offline Atlas for each installable package and independently versioned bridge. Identify the exact npm name, version and tarball SHA-256. Include a real input, action, observable output, verified scope and open gates. Independent QA repeats the scenario from the packaged entry offline and keeps its evidence in Dev. For a build selected for consumer use, file its current runnable demo and required assets beside its package in Latest. The Demo Atlases register links to each owning entry. A package-owned, adopted design guide has a separate label and location. For Table, the adopted design guide is gui3-table/gui3-table-atlas. Link to research and held previews at their owners.
+Versioned candidate verification workflow • https://drive.google.com/file/d/1EuxbESFq1s_-jeT1qumz1-xSxGi2FkFj/view
+Release pin and promotion workflow • https://drive.google.com/file/d/1EDfadUZK2_JfcYtqAIwWwT1wDWt8TXJG/view
+
+Four-folder synchronization and package promotion
+Use the package reconciliation register to trace Dev, Ideas / References, Control and Latest Standard. Match source and consumer by Drive ID, revision or hash. Dev owns candidate kits, test runs, reproducers, superseded builds and rejected work. Ideas / References owns research. Control owns assignments, selection decisions and historical receipts. Latest Standard owns current normative specifications, selected consumer builds and their usage instructions. Link to each owning source. One assigned writer verifies each changed destination.
+File a package in Latest only when a selection record names the consumer task, independently demonstrated working scope, exact npm name, version, archive SHA-256, evidence link, host compatibility and selection owner. A working alpha may be selected for a named use. A newer Dev build triggers review. Until the owner selects a replacement, retain the current selection. Formal maturity requires its own decision. File only the selected tarball, runnable demo and its required assets, current usage or API guide, current editable source or its supported repository delivery, and essential locks or declared compatibility dependencies. Exclude candidate kits, raw QA, research, rejected or superseded material and historic copies from the current package. Link to Dev, References, Control or the archive for those records. On an authorized release compare the selected consumer files with the ZIP, verify the destination, byte count and hashes, and record exceptions. Use earlier receipts to reproduce the distribution they describe.
+Ideas / References • https://drive.google.com/drive/folders/1VFfsKag7QQQ0RI4eru8j1Ku-RpJhQqJr
+Release ZIP destination • https://drive.google.com/drive/folders/1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM
+Package reconciliation register • https://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit
+Git repository delivery for gui3-uiux-conventions
+Each final release includes the working distribution, a repository-root source ZIP and a self-contained Git bundle in Latest Standard/releases. Freeze a commit on main, create a versioned release tag for that commit, and derive both source artifacts from its tracked tree. Keep package versions and their maturity decisions from the runtime release manifest. Document the origin and ancestry of the release commit when a handoff starts from recovered source.
+A fresh unzip opens on the tracked repository layout. Keep the root README, manifest, tools and documented project checks alongside stable package, example, Atlas, tooling and asset paths. Include applicable locks, fixtures, generators, licenses and editable inputs. Name the owners and origins of compatibility sources and references, record missing inputs and build limits, and keep unselected or held candidates in Dev. Exclude local .git directories, credentials, caches and private checkout settings.
+Validate a freshly extracted ZIP and a fresh offline clone of the bundle. Check main and the peeled version tag against the recorded commit, compare tracked paths and content with the exact Git tree, and run the documented root checks in both copies. Verify executable or symlink metadata where the platform supports it. In the root README, show how to fetch a namespaced ref into an existing clone, inspect git diff and git log, and merge or selectively apply reviewed changes. Handle unrelated histories explicitly. Record both source links, SHA-256 values, byte counts, revision, tag, commit and tree ID in Control and the release index, tied to the matching runtime receipt. Keep final hashes and the release commit in the external receipt.
+Handoff
+Write reproducible evidence alongside the result. Identify the input revision or hash, environment, action, expected and observed result, and direct artifact link. Distinguish passed, failed, blocked and untested checks. If another slot needs your result, give it the exact artifact URL and version. On retry, reopen the assigned folder and resume from verified outputs.
+End of shared execution context v6
+
+Release and package context for Iteration 0009
+Reconcile the published GUI3 Latest Standard r5 working distribution and the matching repository. This iteration audits one release edition. The coordinator selected the pre-existing 13 working packages, including @gui3/containers@0.1.0-alpha.5 for standalone use. Shared Charts, Tree, Table and Forms use Containers alpha.3. N12 Patterns remains held. The five formal pins are Standards 0.4.1, Tokens 0.4.0, Lint 0.1.0, UX Core 0.1.0 and Charts 0.1.0.
+The standalone Container Atlas has seven routes. A vertical Code-OSS-style rail selects the activity. The horizontal row switches children in the active sidebar. Returning to a group restores its last valid selection. A native Code-OSS host owns its primary rail. The 0.8.1 UI Container design catalog is a separate design reference.
+Released Git tag release/repo-2026-12-01-r5
+Commit 6db2fa4720dd21761ae8a3631e52c732efa4282a
+Tree a388390d65d9bb4f3720c91554321b701d8497e8 with 2,113 tracked paths
+Live current release folder • https://drive.google.com/drive/folders/1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM
+Approved package selection and expected release entries • https://drive.google.com/file/d/1--Eu7ZOwRtuOcVw6CrE6JQZpNNl14dJH/view?usp=drivesdk
+Dated Drive inventory • https://drive.google.com/file/d/1oEk7B2nsKkKAAqgHrAKA2s64HjC-jlTG/view?usp=drivesdk
+Coordinator’s publication readback • https://drive.google.com/file/d/1DwVo1VZhbTfkiLNvwT95gJBVeO0TM5Rq/view?usp=drivesdk
+Coordinator’s offline browser replay • https://drive.google.com/file/d/1OATm7KDZ7X8ogTDd6NNE1nW-yR73cStx/view?usp=drivesdk
+Release index • https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit
+Package distribution register • https://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit#gid=480263902
+Package demo register • https://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit#gid=378419051
+Technical release receipt • https://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit#gid=459030689&range=A126:B148
+N07 layout, interaction and host contract • https://docs.google.com/document/d/1pPXaEMScwWCQZL_5WI3IgtV4mzSo10JP3aqnBsIEYo0/edit
+Package approval and scope rules • https://docs.google.com/document/d/1jKLv0QPhTd98tOTSSzNrgkThKq_Q4AyAVITzSflqTwo/edit
+Small downloadable Container Atlas • https://drive.google.com/file/d/1ffl4xGcirfHiM_VT92jx1BW-hu0cKErB/view
+Versioned N07 consumer files • https://drive.google.com/drive/folders/1v5g_3gJim6n4Gx_1g_p5M2T66ueKiWWo
+Named assignments, dependencies and closure criteria • https://docs.google.com/document/d/1nISmaucNMYp8UV3O-MYM_Fi2c3h_0rege8aiDtsmU1M/edit
+Iteration workspace • https://drive.google.com/drive/folders/1Ho7X3XQJohsaRbj_psPp3WMybNn1vsm-
+The four final release downloads
+GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip · 93,302,884 bytes
+SHA-256 72359fb765457c19493fa38a268a6df01273bda0d39bcc8f24e83d897274ea39
+https://drive.google.com/file/d/1hLHr2B9NfN-hxf_i_Idy_Cn2TouemEJG/view?usp=drivesdk
+GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip · 7,976,065 bytes
+SHA-256 11fabd5405cc5c7a0132e56be96ac65192934007e1d2f3a442ba110776190c57
+https://drive.google.com/file/d/1NV3xLhzwAxmqHtVnmqwqviMVpLcRWZFj/view?usp=drivesdk
+GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle · 22,312,256 bytes
+SHA-256 e7461b1b288b17b6f9ca171fa715b7a1de8dade3a0a621f80a0253f165b72d32
+https://drive.google.com/file/d/1s5FyED4fxDISB662z1lupTVjZjY_buLT/view?usp=drivesdk
+GUI3-Latest-Standard-2026-12-01-r5.sha256 · 358 bytes
+SHA-256 b96ee0a8103e9c0e23028feccd541a0b08cdddbcdfbe7a21feb57b59998a7c0a
+https://drive.google.com/file/d/1g5fs9YLHHhPR5xUdg-7LJK5AzHqQiyxk/view?usp=drivesdk
+The r5 verifier independently checks the release allowlist and the Drive observation. Run it against downloaded files. Use a clean working directory and record any missing tool, fixture or platform. Record runtime and browser versions, observed outcomes, exact input hashes, trace or output, and the scope of any hold. Report cache-read telemetry if the model runtime exposes it, otherwise write “unmeasured”.
+
+Executor 01 · Gemini Carbon A
+Audit the runtime and the downloadable Container Atlas. Start immediately with a fresh download from the live release folder. Own only this output folder • https://drive.google.com/drive/folders/10AskMwgZ4sF6pta-yQ65avX2amsgSxRG
+Compare the runtime ZIP against the external checksum file. Extract into an empty directory. Count 105 unique file members, 104 internal SHA-256 lines, 103 manifest entries, 13 selected npm identities and 13 dedicated package demos. Match each packed name, version, member path and digest to the approved selection. Check that the SVG bridge is filed once beneath Charts with its distinct npm identity and that held Patterns is absent.
+Use the full runtime’s START-HERE.html and its “Open all seven container scenarios” link. Also download the small Container Atlas separately, extract it and open its START-HERE.html. Compare the standalone installer SHA-256 634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926 and nested Activity Bar HTML SHA-256 ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037 across both deliveries. The small ZIP hash is cca81e5d9941d3b7bd9d6ff1c572700dcc15a3b2fe23ba456303ca871cdd1601.
+Replay offline in Chromium and Firefox. Click Search under Workspace, switch to Analysis, then return to Workspace. Record the restored Search panel and the editor state. Use arrow keys then Enter on each rail. Open the chevron, toggle a pin separately from selection and use Escape to restore focus. Resize to a narrow sidebar, switch between the light and dark themes and verify selection and overflow. In the six companion routes exercise pinning a preview, resizing a pane, switching a tab or section, invoking a shared command, dismissing a nested overlay and returning focus from a companion window. Record which operations each browser actually exercised and any network requests or page errors.
+Repeat the strict shared-host install from the release verifier or the included smoke fixture. Inspect the resulting dependency tree and record alpha.3 in the Charts/Tree/Table/Forms shared host. Compare per-package landing pages with the package demo registry and identify any unreachable offline target. Label fixture replays and any platform limitation.
+Deliver GUI3-0009-01-runtime-atlas-verdict.md and the supporting logs in this slot. Include PASS or HOLD, release IDs and hashes, browser matrix, reproduction for each failure, accountable package owner and exact retest. Return the report’s direct Drive link to Claude Opus 5.5, Executor 03 • https://drive.google.com/drive/folders/1qC9QmVoy6jpZ3h_ydla4Y90Fv5BK76dN
+Windows-native Code-OSS mounting and shortcut registration, manual screen-reader use and human visual acceptance have separate owners. A standalone browser pass covers its recorded scenarios.

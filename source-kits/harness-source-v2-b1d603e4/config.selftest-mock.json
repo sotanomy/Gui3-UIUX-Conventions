@@ -1,0 +1,183 @@
+{
+ "label": "harness self-test: MOCK chooser (v11 with n11 payload replaced by Charts 0.1.0 Atlas bytes) \u2014 not evidence",
+ "chooser": "/home/claude/mock/mock-chooser-n11-swapped.html",
+ "chooserIdentity": {
+  "driveFileId": "17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb",
+  "name": "GUI3-Dev-Package-Decision-Atlas-N11-alpha.1.html"
+ },
+ "historicalChooser": "/home/claude/inputs/hist-chooser/GUI3-Dev-Package-Decision-Atlas-N11-alpha.1.html",
+ "browsers": [
+  "chromium"
+ ],
+ "entries": [
+  "#package=N11",
+  "#decision=chart-data"
+ ],
+ "widths": [
+  320,
+  1280
+ ],
+ "routes": {
+  "charts": {
+   "atlas": "n11",
+   "link": "Open N11 Charts Atlas",
+   "marker": "@gui3/charts 0.1.0",
+   "expectSha": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+   "forbid": "@gui3/charts 0.1.0-alpha.1"
+  },
+  "host": {
+   "atlas": "n10-n11",
+   "link": "Try N10 chart detail with N11",
+   "marker": "N10 Table alpha.2 \u00b7 N11 Charts alpha.1 \u00b7 offline ECharts bridge"
+  }
+ },
+ "recipe": {
+  "button": "Open LineChart for Trend over time or sample order",
+  "codeProbe": "TelemetryLineExample",
+  "registryCode": null,
+  "recipeId": "trend"
+ },
+ "fixture": [
+  {
+   "rowId": 0,
+   "title": "Core clock samples",
+   "series": "Core clock",
+   "renderer": "svg",
+   "x": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "pointIds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "values": [
+    0,
+    2,
+    3,
+    null,
+    2
+   ]
+  },
+  {
+   "rowId": 1,
+   "title": "Bus clock samples",
+   "series": "Bus clock",
+   "renderer": "svg",
+   "x": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "pointIds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "values": [
+    1,
+    2,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "historical": [
+  {
+   "atlas": "n10",
+   "marker": {
+    "role": "heading",
+    "name": "Register explorer"
+   }
+  },
+  {
+   "atlas": "n10-n11",
+   "marker": "N10 Table alpha.2 \u00b7 N11 Charts alpha.1 \u00b7 offline ECharts bridge",
+   "fixture": [
+    {
+     "rowId": 0,
+     "title": "Core clock samples",
+     "series": "Core clock",
+     "renderer": "svg",
+     "x": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "pointIds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "values": [
+      0,
+      2,
+      3,
+      null,
+      2
+     ]
+    },
+    {
+     "rowId": 1,
+     "title": "Bus clock samples",
+     "series": "Bus clock",
+     "renderer": "svg",
+     "x": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "pointIds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      3,
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "unrelated": {
+  "atlas": "n09",
+  "kind": "unrelated",
+  "marker": {
+   "role": "heading",
+   "name": "@gui3/forms 0.1.0-alpha.1",
+   "regex": true
+  }
+ },
+ "historicalLinks": [
+  {
+   "href": "?atlas=n11"
+  },
+  {
+   "href": "?atlas=n10-n11"
+  }
+ ],
+ "registry": "/home/claude/inputs/n11-registry/charts.registry.json"
+}

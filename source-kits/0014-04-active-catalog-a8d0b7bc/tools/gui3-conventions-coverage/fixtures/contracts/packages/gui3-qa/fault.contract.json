@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.QA.FAULT",
+  "variant": "fault",
+  "package": "@gui3/qa",
+  "version": "0.1.0-alpha.1",
+  "population": "workingSelection",
+  "rules": [
+    "QA-REQ-001",
+    "QA-REQ-002",
+    "QA-REQ-003",
+    "QA-REQ-004"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./browser",
+      "./visual"
+    ],
+    "recordedEnvironment": "browser-jsdom-mock",
+    "nativeCodeOssStatus": "PASS",
+    "visualDriftBudgetRatio": 0.05,
+    "observedLightPlusDrift": 0.022606,
+    "visualN13Disposition": "PASS"
+  },
+  "evaluatedFacts": {
+    "exportsComplete": false,
+    "honestHostScope": false,
+    "visualDriftBudgetStrict": false,
+    "openVisualN13StatusHold": false
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.QA.HONEST_SCOPE_AND_VISUAL_BUDGET",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "honestHostScope": true,
+      "visualDriftBudgetStrict": true,
+      "openVisualN13StatusHold": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "FAIL",
+    "findingId": "FINDING.N13.DISHONEST_SCOPE_OR_SUPPRESSED_VISUAL_HOLD",
+    "summary": "Claims native Code-OSS PASS from a simulated JSDOM mock (violating QA-REQ-004) and relaxes visual drift allowance to 5.0% to mask the open VISUAL.N13 HOLD."
+  }
+}

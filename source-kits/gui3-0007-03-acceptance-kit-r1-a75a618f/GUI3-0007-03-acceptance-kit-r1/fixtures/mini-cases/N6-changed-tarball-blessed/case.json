@@ -1,0 +1,35 @@
+{
+  "expect": "fail",
+  "layer": "package tarball identity (independent selection)",
+  "blessed": true,
+  "log": [
+    "packages/gui3-charts/gui3-charts-0.1.0.tgz: package/src/styles.css byte 1 case-flipped; sha256 c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c -> a3aa861219a55349a24da4db311be5e98f857f30e09f0573687bae03e3031b09",
+    "manifest: packages/gui3-charts/gui3-charts-0.1.0.tgz sha256 c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c -> a3aa861219a55349a24da4db311be5e98f857f30e09f0573687bae03e3031b09 (all references)",
+    "SHA256SUMS.txt: rebuilt 12 entries",
+    "test-only outer receipt: GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip -> 8e88c5c55096a2531f65265a6a36bda470c4ce251463a4ab0053bfcebe76c79f"
+  ],
+  "change": "one byte changed inside packages/gui3-charts/gui3-charts-0.1.0.tgz (same name/version); all candidate digests, sums and receipt updated",
+  "mustMention": [
+    [
+      "@gui3/charts",
+      "packages/gui3-charts/gui3-charts-0.1.0.tgz"
+    ],
+    [
+      "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c"
+    ]
+  ],
+  "id": "N6-changed-tarball-blessed",
+  "inputs": {
+    "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "15d7b4b25402f58270a005c43f0d0b9dab17a880b13b6035987ca00b0aab237d",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+    "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "8e88c5c55096a2531f65265a6a36bda470c4ce251463a4ab0053bfcebe76c79f",
+    "drive-inventory.json": "39aaae6dc96580640fb9c05368a769ef05d9cc96c4d5bba1c8953b1ac331ddf3"
+  },
+  "delivery": {
+    "receipt": "GUI3-Mini-Fixture-2026-11-30-m1.sha256",
+    "runtime": "GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip",
+    "repo": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip",
+    "bundle": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle"
+  }
+}

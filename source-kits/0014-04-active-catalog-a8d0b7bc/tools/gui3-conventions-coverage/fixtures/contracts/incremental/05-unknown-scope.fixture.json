@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "INC.05.UNKNOWN_SCOPE",
+  "category": "unknown-scope",
+  "rule": "GOV-COV-001",
+  "description": "Mapping a shared or unknown-impact convention change with packages: ['*'] escalates requiredRun to 'full' and expands affectedPackages to all 13 selected identities.",
+  "preservedCaseIds": [
+    "N07.WORKSPACE",
+    "STARTER.REGISTER",
+    "CONTRACT.PRIMITIVES.PASS",
+    "CONTRACT.PRIMITIVES.FAULT",
+    "CONTRACT.CONTAINERS.PASS",
+    "CONTRACT.CONTAINERS.FAULT",
+    "CONTRACT.TOKENS.PASS",
+    "CONTRACT.TOKENS.FAULT"
+  ],
+  "preservedEvidenceRefs": [
+    {
+      "caseId": "N07.WORKSPACE",
+      "originalRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "evidenceUrl": "https://docs.google.com/document/d/1CAQfL3vp_FFs8Dt3G3VrCGPFemAauZd0/edit"
+    },
+    {
+      "caseId": "STARTER.REGISTER",
+      "originalRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "atlasSha256": "d20ee32f2ed9364c26123eab0644c6a612fbd33147767aab398a330e79272c3c",
+      "evidenceUrl": "https://drive.google.com/file/d/1B5an_CDHxb8dUABox4QcfKszXf3yl4B0/view"
+    }
+  ],
+  "baseSnapshot": {
+    "driveInventory": {
+      "schema": 1,
+      "rootId": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+      "files": [
+        {
+          "id": "15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-01T18:00:00.000Z"
+        },
+        {
+          "id": "1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "00. GUI3 Latest Standard – Release Index",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:00.000Z"
+        },
+        {
+          "id": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "gui3-conventions-coverage",
+          "type": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+          "parent": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "name": "00. GUI3 conventions coverage — Run the tests and develop new cases",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:12.568Z"
+        }
+      ]
+    },
+    "registryMutations": []
+  },
+  "headSnapshot": {
+    "driveInventory": {
+      "schema": 1,
+      "rootId": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+      "files": [
+        {
+          "id": "15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T04:00:00.000Z"
+        },
+        {
+          "id": "1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "00. GUI3 Latest Standard – Release Index",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:00.000Z"
+        },
+        {
+          "id": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "gui3-conventions-coverage",
+          "type": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+          "parent": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "name": "00. GUI3 conventions coverage — Run the tests and develop new cases",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:12.568Z"
+        }
+      ]
+    },
+    "registryMutations": []
+  },
+  "decisions": {
+    "schema": 1,
+    "base": "2a55d5486a722aeec93f623da99edaa4bf2f76fcd044ca0cf8000989ed0e57d2",
+    "head": "3bfaebaf28def24456aebe8de525fbf07ad3d37fdebcb80ff1d469425630e4a4",
+    "rows": [
+      {
+        "key": "source:15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+        "rules": [
+          "GOV-COV-001",
+          "STD-REQ-004"
+        ],
+        "owner": "01",
+        "sourceRevision": {
+          "before": "AHj4eMTs51BXWJHS24i1Rm8KK4oZvcOBtI_Z7ies-tRpjkPcA_Qi5qEX5-e9hHA_TrVN50EzhapCMza9AAifRMExkRB41Fk8EY4aXOy2-7E",
+          "after": "AHj4eMSharedCrossCuttingStandardRev002"
+        },
+        "reason": "Cross-cutting workbench convention update with shared/unknown downstream scope ('*') forces requiredRun: 'full' across all 13 selected packages.",
+        "disposition": "cover",
+        "surface": "ui",
+        "packages": [
+          "*"
+        ],
+        "checks": [
+          "GOV.COVERAGE.DELTA",
+          "PKG.CONTRACTS",
+          "UI.SURFACES.CHROMIUM",
+          "UI.SURFACES.FIREFOX"
+        ],
+        "cases": [
+          "N07.WORKSPACE"
+        ],
+        "expected": "Full suite executes across all 13 selected packages and all 6 UI surfaces in Chromium and Firefox.",
+        "fault": "Running only a single-package subset on '*' scope violates GOV-COV-001 full-suite fallback."
+      }
+    ]
+  },
+  "expectedDelta": {
+    "schema": 1,
+    "rule": "GOV-COV-001",
+    "base": "2a55d5486a722aeec93f623da99edaa4bf2f76fcd044ca0cf8000989ed0e57d2",
+    "head": "3bfaebaf28def24456aebe8de525fbf07ad3d37fdebcb80ff1d469425630e4a4",
+    "git": null,
+    "registryCounts": {
+      "before": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      },
+      "after": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      }
+    },
+    "sources": {
+      "before": 4,
+      "after": 4
+    },
+    "changeCounts": {
+      "added": 0,
+      "changed": 1,
+      "retired": 0
+    },
+    "changes": [
+      {
+        "key": "source:15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+        "kind": "changed",
+        "label": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+        "from": "2b9012f8487068844a4f1e85b6d2723426829c47e609044b8ae0ad15470e0ccc",
+        "to": "d9d8b6e4c207060e93d5a5ab7cce95b7d2855658185479e7d81d4e14db15de18"
+      }
+    ]
+  },
+  "expectedRouting": {
+    "schema": 1,
+    "rule": "GOV-COV-001",
+    "base": "2a55d5486a722aeec93f623da99edaa4bf2f76fcd044ca0cf8000989ed0e57d2",
+    "head": "3bfaebaf28def24456aebe8de525fbf07ad3d37fdebcb80ff1d469425630e4a4",
+    "changeCounts": {
+      "added": 0,
+      "changed": 1,
+      "retired": 0
+    },
+    "registryCounts": {
+      "before": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      },
+      "after": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      }
+    },
+    "mappingStatus": "MAPPED",
+    "problems": [],
+    "retired": [],
+    "requiredRun": "full",
+    "allPackages": true,
+    "commands": [
+      "node tools/gui3-conventions-coverage/catalog/validate-catalog.mjs",
+      "npm run coverage:full"
+    ],
+    "fullSuiteBeforeAdoption": "npm run coverage:full",
+    "directPackages": [],
+    "affectedPackages": [
+      "@gui3/atlas-framework",
+      "@gui3/charts",
+      "@gui3/containers",
+      "@gui3/echarts-offline-bridge",
+      "@gui3/forms",
+      "@gui3/lint",
+      "@gui3/primitives",
+      "@gui3/qa",
+      "@gui3/standards",
+      "@gui3/table",
+      "@gui3/tokens",
+      "@gui3/tree",
+      "@gui3/ux-core"
+    ],
+    "packagesWithoutTargetedBindings": [],
+    "checks": [
+      "ARCH.IMPORTS",
+      "GOV.COVERAGE.DELTA",
+      "PKG.CONTRACTS",
+      "PKG.IDENTITY",
+      "STYLE.CONTRACT",
+      "TOKENS.BUILD",
+      "UI.SURFACES.CHROMIUM",
+      "UI.SURFACES.FIREFOX",
+      "UI.WORKBENCH.CHROMIUM",
+      "UI.WORKBENCH.FIREFOX",
+      "VISUAL.N13"
+    ],
+    "scenarios": [
+      "N07.WORKSPACE"
+    ]
+  },
+  "qaMatrixRef": "X03-INC-04"
+}

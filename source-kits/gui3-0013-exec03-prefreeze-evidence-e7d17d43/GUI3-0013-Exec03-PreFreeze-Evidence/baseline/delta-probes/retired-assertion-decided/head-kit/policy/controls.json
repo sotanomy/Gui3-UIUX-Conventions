@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "name": "GUI3 design governance pilot",
+  "scope": "r5 governance pilot",
+  "checks": [
+    {
+      "id": "TOKENS.BUILD",
+      "layer": 1,
+      "owner": "01",
+      "adapter": "tokens",
+      "source": "assets/tokens/geometry.dtcg.json",
+      "expectation": "Build the published shell-width token and consumer alias twice with Style Dictionary.",
+      "profiles": [
+        "static",
+        "pilot"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "repeatable",
+          "aliasValue",
+          "matchesPublished"
+        ],
+        "properties": {
+          "repeatable": {
+            "const": true
+          },
+          "aliasValue": {
+            "const": "48px"
+          },
+          "matchesPublished": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "id": "STYLE.CONTRACT",
+      "layer": 2,
+      "owner": "02",
+      "adapter": "styles",
+      "source": "assets/starter/src/InspectSelection.tsx",
+      "expectation": "Type-check the released TSX. Require matching theme roles and reject a literal CSS color.",
+      "profiles": [
+        "static",
+        "pilot"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "typeExit",
+          "missingThemeRejected",
+          "clean",
+          "rawColorRejected"
+        ],
+        "properties": {
+          "typeExit": {
+            "const": 0
+          },
+          "missingThemeRejected": {
+            "const": true
+          },
+          "clean": {
+            "const": true
+          },
+          "rawColorRejected": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ARCH.IMPORTS",
+      "layer": 3,
+      "owner": "02",
+      "adapter": "imports",
+      "source": "config/eslint.config.mjs",
+      "expectation": "Accept a public GUI3 import and reject a private source import and a raw button using ESLint.",
+      "profiles": [
+        "static",
+        "pilot"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "publicAllowed",
+          "privateRejected",
+          "rawControlRejected"
+        ],
+        "properties": {
+          "publicAllowed": {
+            "const": true
+          },
+          "privateRejected": {
+            "const": true
+          },
+          "rawControlRejected": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "id": "PKG.IDENTITY",
+      "layer": 3,
+      "owner": "01",
+      "adapter": "inventory",
+      "source": "assets/repository/package-catalog.json",
+      "expectation": "Read actual npm manifests and archive bytes for the selected population and host compatibility copy.",
+      "profiles": [
+        "static",
+        "pilot"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "selected",
+          "compatibility",
+          "standalone",
+          "formalPins",
+          "held"
+        ],
+        "properties": {
+          "selected": {
+            "const": 13
+          },
+          "compatibility": {
+            "const": "0.1.0-alpha.3"
+          },
+          "standalone": {
+            "const": "0.1.0-alpha.5"
+          },
+          "formalPins": {
+            "const": 5
+          },
+          "held": {
+            "const": [
+              "@gui3/patterns"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "AGENT.ROUTING",
+      "layer": 4,
+      "owner": "04",
+      "adapter": "routing",
+      "source": "policy/roles.json",
+      "expectation": "Validate the four role cards and their handoff schema. Reject an incomplete receipt and a mismatched candidate.",
+      "profiles": [
+        "static",
+        "pilot"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "roles",
+          "substantiveAccepted",
+          "incompleteRejected",
+          "staleRejected"
+        ],
+        "properties": {
+          "roles": {
+            "const": 4
+          },
+          "substantiveAccepted": {
+            "const": true
+          },
+          "incompleteRejected": {
+            "const": true
+          },
+          "staleRejected": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "id": "UI.WORKBENCH.CHROMIUM",
+      "layer": 5,
+      "owner": "03",
+      "adapter": "browser",
+      "source": "assets/n07/atlas.html",
+      "expectation": "On Chromium restore Workspace/Search, return focus to its chooser, invoke register ID 0 and scan the real starter with axe.",
+      "profiles": [
+        "pilot"
+      ],
+      "engine": "chromium",
+      "assert": {
+        "type": "object",
+        "required": [
+          "restoredSearch",
+          "inspectedZero",
+          "a11yViolations",
+          "negativeAxeDetected",
+          "requests",
+          "pageErrors"
+        ],
+        "properties": {
+          "restoredSearch": {
+            "const": true
+          },
+          "inspectedZero": {
+            "const": true
+          },
+          "a11yViolations": {
+            "const": 0
+          },
+          "negativeAxeDetected": {
+            "const": true
+          },
+          "requests": {
+            "const": 0
+          },
+          "pageErrors": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "UI.WORKBENCH.FIREFOX",
+      "layer": 5,
+      "owner": "03",
+      "adapter": "browser",
+      "source": "assets/n07/atlas.html",
+      "expectation": "Repeat the packed N07 and starter flows independently in Firefox with network disabled.",
+      "profiles": [
+        "pilot"
+      ],
+      "engine": "firefox",
+      "assert": {
+        "type": "object",
+        "required": [
+          "restoredSearch",
+          "focusReturned",
+          "inspectedZero",
+          "a11yViolations",
+          "negativeAxeDetected",
+          "requests",
+          "pageErrors"
+        ],
+        "properties": {
+          "restoredSearch": {
+            "const": true
+          },
+          "focusReturned": {
+            "const": true
+          },
+          "inspectedZero": {
+            "const": true
+          },
+          "a11yViolations": {
+            "const": 0
+          },
+          "negativeAxeDetected": {
+            "const": true
+          },
+          "requests": {
+            "const": 0
+          },
+          "pageErrors": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "VISUAL.N13",
+      "layer": 5,
+      "owner": "03",
+      "adapter": "visual",
+      "source": "assets/n13/visual-baseline.json",
+      "expectation": "Compare all four released N13 PNGs under their recorded rendering profile. Run a deliberate visual mutation and retain each scene, digest and measured ratio.",
+      "profiles": [
+        "pilot"
+      ],
+      "engine": "chromium",
+      "assert": {
+        "type": "object",
+        "required": [
+          "profileMatches",
+          "withinBudget",
+          "negativeDiffDetected",
+          "sceneCount",
+          "archivedFixtureAxeIds"
+        ],
+        "properties": {
+          "profileMatches": {
+            "const": true
+          },
+          "withinBudget": {
+            "const": true
+          },
+          "negativeDiffDetected": {
+            "const": true
+          },
+          "sceneCount": {
+            "const": 4
+          },
+          "archivedFixtureAxeIds": {
+            "const": []
+          }
+        }
+      }
+    },
+    {
+      "id": "DEBT.RATCHET",
+      "layer": 6,
+      "owner": "02",
+      "adapter": "debt",
+      "source": "policy/debt.json",
+      "expectation": "Run Knip on a scoped consumer, pair the broken/restored controls and reject new or expired exceptions.",
+      "profiles": [
+        "static",
+        "pilot"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "cleanExit",
+          "orphanDetected",
+          "newRejected",
+          "expiredRejected",
+          "ownedExceptionAccepted",
+          "expiredOrUnowned",
+          "newFindings",
+          "unusedExportDetected",
+          "retired"
+        ],
+        "properties": {
+          "cleanExit": {
+            "const": 0
+          },
+          "orphanDetected": {
+            "const": true
+          },
+          "newRejected": {
+            "const": true
+          },
+          "expiredRejected": {
+            "const": true
+          },
+          "ownedExceptionAccepted": {
+            "const": true
+          },
+          "expiredOrUnowned": {
+            "const": 0
+          },
+          "newFindings": {
+            "const": []
+          },
+          "unusedExportDetected": {
+            "const": true
+          },
+          "retired": {
+            "const": []
+          }
+        }
+      }
+    }
+  ]
+}

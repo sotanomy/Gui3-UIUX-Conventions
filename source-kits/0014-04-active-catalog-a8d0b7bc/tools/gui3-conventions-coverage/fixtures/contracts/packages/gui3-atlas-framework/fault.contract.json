@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.ATLAS_FRAMEWORK.FAULT",
+  "variant": "fault",
+  "package": "@gui3/atlas-framework",
+  "version": "0.1.0-alpha.1",
+  "population": "workingSelection",
+  "rules": [
+    "ARCH-02",
+    "MECH-03",
+    "GOV-COV-001"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./package.json",
+      "./registry",
+      "./styles.css"
+    ],
+    "gui3Peers": {
+      "@gui3/tokens": "0.3.0",
+      "@gui3/ux-core": "0.1.0"
+    },
+    "registeredCasebookIds": [
+      "register-draft--pending",
+      "dialog-return--confirm"
+    ],
+    "frameRequestedCaseIds": [
+      "register-draft--pending",
+      "track-settings--unregistered"
+    ]
+  },
+  "evaluatedFacts": {
+    "exportsComplete": false,
+    "peersMatchCatalog": false,
+    "allCasesRegistered": false,
+    "sourcePreviewRoundtrip": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.ATLAS_FRAMEWORK.PUBLIC_CONTRACT",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "peersMatchCatalog": true,
+      "allCasesRegistered": true,
+      "sourcePreviewRoundtrip": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "FAIL",
+    "findingId": "FINDING.ATLAS.UNREGISTERED_CASE_OR_PEER_MISMATCH",
+    "summary": "Omits ./casebook from package exports, drifts @gui3/tokens peer to 0.3.0, and mounts unregistered state ID track-settings--unregistered."
+  }
+}

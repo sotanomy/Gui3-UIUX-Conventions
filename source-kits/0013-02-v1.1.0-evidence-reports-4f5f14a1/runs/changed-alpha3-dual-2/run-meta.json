@@ -1,0 +1,86 @@
+{
+  "argv": [
+    "changed",
+    "--repo-root",
+    "/tmp/impact-clone-02",
+    "--base",
+    "9146624aede89d62e8936964dddaf68a48de64d7",
+    "--head",
+    "aacb5a1d598eec39c34692d7958a982b5397e835",
+    "--out",
+    "/working_dir/c_99b2f463b37c8def/artifacts/file_generation/ttl=63d/intermediate/evidence-v1.1.0/runs/changed-alpha3-dual-2"
+  ],
+  "completedAt": "2026-12-02T06:54:57.505Z",
+  "contractTimingsMs": {
+    "CONTRACT.CHARTS.FAULT": 0.77,
+    "CONTRACT.CHARTS.PASS": 8.39,
+    "CONTRACT.CONTAINERS.FAULT": 0.34,
+    "CONTRACT.CONTAINERS.PASS": 9.92,
+    "CONTRACT.FORMS.FAULT": 0.3,
+    "CONTRACT.FORMS.PASS": 4.82,
+    "CONTRACT.TABLE.FAULT": 0.9,
+    "CONTRACT.TABLE.PASS": 6.06,
+    "CONTRACT.TREE.FAULT": 0.51,
+    "CONTRACT.TREE.PASS": 6.59
+  },
+  "diagnostics": {
+    "screenshots": [
+      "/working_dir/c_99b2f463b37c8def/artifacts/file_generation/ttl=63d/intermediate/evidence-v1.1.0/runs/changed-alpha3-dual-2/diagnostics/chromium/N11.BOUNDARY.SPARSE_ZERO_VS_NULL.png"
+    ],
+    "traces": []
+  },
+  "durationMs": 15364.01,
+  "environment": {
+    "arch": "x64",
+    "engines": {
+      "chromium": {
+        "available": true,
+        "status": "READY",
+        "timingsMs": {
+          "N07.SASH.TOOLBAR_BREAKPOINTS": 1167.85,
+          "N07.WORKSPACE": 1597.5,
+          "N08.COLLAPSE.ZERO_SELECTION": 1464.97,
+          "N08.FILTER.EXPANSION_ORDER": 1404.45,
+          "N09.DRAFT.RESET_DISCARD": 1006.88,
+          "N09.VALIDATION.SUMMARY_REPAIR": 2309.38,
+          "N10.BULK.SELECTION_AND_CHART_RETURN": 2380.81,
+          "N10.QUERY.SORT_FILTER_ZERO": 2224.68,
+          "N11.BOUNDARY.SPARSE_ZERO_VS_NULL": 1311.97
+        },
+        "totalMs": 15023.17,
+        "version": "156.0.8078.73"
+      },
+      "firefox": {
+        "available": false,
+        "detail": "browserType.launch: Executable doesn't exist at /home/spark/.cache/ms-playwright/firefox-1509/firefox/firefox",
+        "findingId": "ENV.BROWSER_UNAVAILABLE",
+        "gateDisposition": "HOLD",
+        "recoveryCommand": "npm run browsers",
+        "replayCommand": "cd tools/gui3-conventions-coverage && npm run browsers && npm run coverage:full -- --browsers firefox --out test-results/replay-firefox",
+        "routedOwner": "02 (runner host provisioning) / 04 (integration & freeze replay)",
+        "status": "BLOCKED"
+      }
+    },
+    "node24Hold": {
+      "findingId": "ENV.NODE24_UNAVAILABLE_ON_HOST",
+      "gateDisposition": "HOLD",
+      "observedNode": "v18.20.4",
+      "owner": "02 (runner host provisioning) / 04 (Node 24 integration & freeze replay)",
+      "replayCommand": "cd tools/gui3-conventions-coverage && node runner/cli.mjs \"changed\" \"--repo-root\" \"/tmp/impact-clone-02\" \"--base\" \"9146624aede89d62e8936964dddaf68a48de64d7\" \"--head\" \"aacb5a1d598eec39c34692d7958a982b5397e835\" \"--out\" \"/working_dir/c_99b2f463b37c8def/artifacts/file_generation/ttl=63d/intermediate/evidence-v1.1.0/runs/changed-alpha3-dual-2\"",
+      "requiredNode": ">=24.0.0"
+    },
+    "node24Qualified": false,
+    "node24Required": true,
+    "nodeVersion": "v18.20.4",
+    "osRelease": "6.12.105+",
+    "platform": "linux",
+    "requestedEngines": [
+      "chromium",
+      "firefox"
+    ]
+  },
+  "normalizedReportSha256": "8f5ed5799189c6670227e12ae53e82d3b58cd14763a0aad17c97c5835b8638b5",
+  "outDir": "/working_dir/c_99b2f463b37c8def/artifacts/file_generation/ttl=63d/intermediate/evidence-v1.1.0/runs/changed-alpha3-dual-2",
+  "startedAt": "2026-12-02T06:54:42.141Z",
+  "visualMeta": {}
+}

@@ -1,0 +1,323 @@
+{
+  "environment": {
+    "date": "2026-11-30T15:38:59+00:00",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "git": "git version 2.43.0",
+    "offline": true
+  },
+  "checkerRev": "02 commit 365be2f9 / tree 3e5ecdc8",
+  "checkerCmd": "python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir {release} --selection {selection} --drive-inventory {inventory} --json-out {report}",
+  "selection": {
+    "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json",
+    "sha256": "8aa93be8b1eb429a2b8ff64a17e2919c7335aad63e83be96f0714cba7d9b192b",
+    "label": "DIAGNOSTIC: 02's own selection-miniature.json (not 01 frozen)"
+  },
+  "passed": 13,
+  "total": 13,
+  "rows": [
+    {
+      "case": "N1-raw-bridge-qa-blessed",
+      "change": "added raw bridge QA capture packages/gui3-echarts-offline-bridge/before-5.6.0-f1-index4.svg and rebuilt the candidate manifest, SHA256SUMS and outer receipt",
+      "layer": "selection membership (independent selection)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N1-raw-bridge-qa-blessed/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N1-raw-bridge-qa-blessed/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-mini02-diagnostic/N1-raw-bridge-qa-blessed.report.json",
+      "exit": 1,
+      "seconds": 0.23,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] UNAPPROVED_RUNTIME_MEMBER | target=packages/gui3-echarts-offline-bridge/before-5.6.0-f1-index4.svg | expected=\"absent (not in independent selection)\" | observed={\"present\": true, \"sha256\": \"6903463a013dd56bae9798470bb2d220c99223f5323aec3b56268488be0f724a\", \"bytes\": 2839, \"blessedByCandidateManifest\": true} | Unapproved unselected_file 'packages/gui3-echarts-offline-bridge/before-5.6.0-f1-index4.svg' in runtime ZIP (blessed by candidate release-manifest.json, rejected by independent selection)."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "d5f3a349654165417cbee73ac6567fa807a718eb6579d14808e00318dafb699b",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "7fe5b2e8cc87ca5666c24f0094ebf4379d92792ed7794558abdbedbda9cae837",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+        "drive-inventory.json": "3028cbff77a642ee10db118171f6dde212884984a9e712306a7d13fd4c2953b8"
+      },
+      "reportSha256": "dce8d256ed06b13d72017b11a2c311a66d6114a167faf2b105d7dd18a7cda9a2"
+    },
+    {
+      "case": "N2-ordinary-unapproved-blessed",
+      "change": "added innocuous packages/gui3-table/notes.md and rebuilt manifest, sums, receipt",
+      "layer": "selection membership (no Dev filename pattern)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N2-ordinary-unapproved-blessed/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N2-ordinary-unapproved-blessed/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-mini02-diagnostic/N2-ordinary-unapproved-blessed.report.json",
+      "exit": 1,
+      "seconds": 0.22,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] UNAPPROVED_RUNTIME_MEMBER | target=packages/gui3-table/notes.md | expected=\"absent (not in independent selection)\" | observed={\"present\": true, \"sha256\": \"c995c776de2ec2e9513ef58177cc34b1e2ec115ab0a93ea0ffe484a91f4d8c7c\", \"bytes\": 67, \"blessedByCandidateManifest\": true} | Unapproved unselected_file 'packages/gui3-table/notes.md' in runtime ZIP (blessed by candidate release-manifest.json, rejected by independent selection)."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "f711a0b714ccb61825a67749594eed872a4871aed829d729f97af5a57410bb29",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "46525948a65e92fc0f373762843dd5429e30979ab79ea49c796ef2c6a05bebd6",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+        "drive-inventory.json": "164df65782e63151fc4c0feb333365a3e3a8d7541799c849c7da21c754ffccf7"
+      },
+      "reportSha256": "a732bc669914cd0978bb33121d448ed074c3a98db1279b9e5591f1138a873be7"
+    },
+    {
+      "case": "N3-missing-demo",
+      "change": "removed packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html; manifest, sums and receipt rebuilt",
+      "layer": "required dedicated demo (independent selection)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N3-missing-demo/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N3-missing-demo/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-mini02-diagnostic/N3-missing-demo.report.json",
+      "exit": 1,
+      "seconds": 0.2,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] MISSING_RUNTIME_MEMBER | target=packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html | expected={\"present\": true, \"role\": \"dedicated_demo_atlas\", \"sha256\": \"e9063de904ab98dcfc8a3683d2011208c64ceab2f1ce0f62d23a54864525f51c\"} | observed=\"missing\" | Expected dedicated_demo_atlas member 'packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html' is missing from runtime ZIP.",
+        "[ERROR] MISSING_DEDICATED_DEMO | target=@gui3/table@0.1.0-alpha.2 | expected={\"member\": \"packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html\", \"sha256\": \"e9063de904ab98dcfc8a3683d2011208c64ceab2f1ce0f62d23a54864525f51c\"} | observed=\"missing\" | Missing dedicated offline demo 'packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html' for @gui3/table@0.1.0-alpha.2.",
+        "[ERROR] BROKEN_START_HERE_LINK | target=START-HERE.html | expected=\"existing archive member 'packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html'\" | observed=\"missing target\" | START-HERE.html links to missing relative path 'packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html'."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "17d7b550e6e18b6b8a687ec40ba8d9a9fefb5afec9964616cb0bc939b54a7648",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "2d22bd691c4c9568998dcc9244657c040b244765d7a88bccab511aa1699bef6b",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+        "drive-inventory.json": "61b9208063d4de0c307b0fe9cf492c2becbd5b331fa99595e570ef8c0f418136"
+      },
+      "reportSha256": "e4af7c643bfefa3fabb6e951083cc7335941816384890f1433f8811f29c45a37"
+    },
+    {
+      "case": "N4-held-patterns-tarball",
+      "change": "added held @gui3/patterns 0.1.0-alpha.1 tarball (sha256 be066edb8017f9b4e30ef3a0377766bfbc17599401a0660cdbafd135f460aaab) and rebuilt manifest, sums, receipt",
+      "layer": "held package identity",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N4-held-patterns-tarball/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N4-held-patterns-tarball/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-mini02-diagnostic/N4-held-patterns-tarball.report.json",
+      "exit": 1,
+      "seconds": 0.21,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] HELD_PACKAGE_PRESENT | target=packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz | expected=\"absent (not in independent selection)\" | observed={\"present\": true, \"sha256\": \"be066edb8017f9b4e30ef3a0377766bfbc17599401a0660cdbafd135f460aaab\", \"bytes\": 23217, \"blessedByCandidateManifest\": true} | Unapproved held_package_artifact 'packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz' in runtime ZIP (blessed by candidate release-manifest.json, rejected by independent selection).",
+        "[ERROR] HELD_PACKAGE_PRESENT | target=@gui3/patterns@0.1.0-alpha.1 | expected=\"excluded (QA hold in Dev; decision=https://drive.google.com/file/d/1iJXHWsTTlXNTGuO0IDHEP-rxpdqbZP9T/view)\" | observed={\"member\": \"packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz\", \"identity\": \"@gui3/patterns@0.1.0-alpha.1\", \"sha256\": \"be066edb8017f9b4e30ef3a0377766bfbc17599401a0660cdbafd135f460aaab\"} | Held package '@gui3/patterns@0.1.0-alpha.1' found at 'packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz'."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "8bbef2fb42f38e7a93e49a22f3e8bbe8b9df446b3b4ddfd8c7093ece9177e63f",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "47f71b48e59192686b9f8467d6c97f46cd658ee0848b809aaef3abf72825db23",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+        "drive-inventory.json": "9ab87d7874bc98aadd3dc940ce79dd40f6a35c131eb70e97b68ef714493eddbb"
+      },
+      "reportSha256": "8faaf3cf9a02c9b541541c06318b44abee137d95030b09341dd5ce53cc8650b3"
+    },
+    {
+      "case": "N5a-bridge-misplaced-parent",
+      "change": "bridge folder re-parented from Charts to the Latest root in the copied snapshot",
+      "layer": "Drive ownership (snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N5a-bridge-misplaced-parent/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N5a-bridge-misplaced-parent/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-mini02-diagnostic/N5a-bridge-misplaced-parent.report.json",
+      "exit": 1,
+      "seconds": 0.21,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] DRIVE_BRIDGE_PARENT_MISMATCH | target=1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M | expected=\"1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7\" | observed=\"1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK\" | Drive folder '1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M' (@gui3/echarts-offline-bridge@5.6.1) has parent '1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK', expected '1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7'."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "4af93bfc7c10eb95e23013a3093bcd7c291b9a7d8c3a36adf0655c4bf46d2922",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+        "drive-inventory.json": "022669ce50d81e5cf6a57ee08ecf7d7c177e0a73cdc1423e151508882c179d08"
+      },
+      "reportSha256": "8f5067b6b7a29840983f046f3074daa481e163c1708255c4fd2e3ab834eca786"
+    },
+    {
+      "case": "N5b-bridge-duplicated",
+      "change": "second gui3-echarts-offline-bridge folder (with copied children) at the Latest root",
+      "layer": "Drive ownership (snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N5b-bridge-duplicated/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N5b-bridge-duplicated/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-mini02-diagnostic/N5b-bridge-duplicated.report.json",
+      "exit": 1,
+      "seconds": 0.2,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] DRIVE_DUPLICATE_PACKAGE_OBSERVATION | target=1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M | expected=\"single Drive folder under 1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7\" | observed=[{\"id\": \"1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M\", \"parentId\": \"1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7\"}, {\"id\": \"FIXTURE03-duplicate-bridge-folder\", \"parentId\": \"1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK\"}] | Duplicate Drive folders observed for 'gui3-echarts-offline-bridge' (@gui3/echarts-offline-bridge@5.6.1).",
+        "[ERROR] DRIVE_DUPLICATE_PACKAGE_OBSERVATION | target=gui3-echarts-offline-bridge-5.6.1.tgz | expected=\"single tarball in 1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M\" | observed=[{\"id\": \"1Kc4PlzjlbytBP4LOOP6vHlw6jZ2N0hJi\", \"parentId\": \"1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M\"}, {\"id\": \"FIXTURE03-dup-1Kc4PlzjlbytBP4LOOP6vHlw6jZ2N0hJi\", \"parentId\": \"FIXTURE03-duplicate-bridge-folder\"}] | Duplicate tarball 'gui3-echarts-offline-bridge-5.6.1.tgz' observed in multiple Drive locations."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "4af93bfc7c10eb95e23013a3093bcd7c291b9a7d8c3a36adf0655c4bf46d2922",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+        "drive-inventory.json": "aff56a3e877f5d14e5ce5035d1a1c12035911a6438fce16d2f4395af01c2a102"
+      },
+      "reportSha256": "7a9cee705d4d495d68e06404fc3875b0ccf10cc237bd0f556de65d38514be23e"
+    },
+    {
+      "case": "N6-changed-tarball-blessed",
+      "change": "one byte changed inside packages/gui3-charts/gui3-charts-0.1.0.tgz (same name/version); all candidate digests, sums and receipt updated",
+      "layer": "package tarball identity (independent selection)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N6-changed-tarball-blessed/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N6-changed-tarball-blessed/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-mini02-diagnostic/N6-changed-tarball-blessed.report.json",
+      "exit": 1,
+      "seconds": 0.25,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] PACKAGE_TARBALL_HASH_MISMATCH | target=@gui3/charts@0.1.0 | expected=\"4d9ff4d10f80e474abfd6a71cdbe3db9dea77de9f1a29d27fc6847c12a35daf4\" | observed=\"fe5b28baff85e362d2aefd3628c76cbaf2e5d12f0798175bf25c4185909fdc96\" | Tarball SHA-256 mismatch for @gui3/charts@0.1.0 at 'packages/gui3-charts/gui3-charts-0.1.0.tgz'.",
+        "[ERROR] MANIFEST_PACKAGE_HASH_MISMATCH | target=@gui3/charts@0.1.0 | expected=\"4d9ff4d10f80e474abfd6a71cdbe3db9dea77de9f1a29d27fc6847c12a35daf4\" | observed=\"fe5b28baff85e362d2aefd3628c76cbaf2e5d12f0798175bf25c4185909fdc96\" | release-manifest.json tarball hash mismatch for '@gui3/charts@0.1.0'."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "7b07bdea31362c1ab76e9c722fb27405746de86832fde3b5724e8f01dd041de4",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "21ede506899e89374f50bcacd8db66ccfc276a529218fb01adfe8a85df13841f",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+        "drive-inventory.json": "4dcd135a8f868f5b87673fb5dd3c649e28505e52ab69df878819305db7a583d9"
+      },
+      "reportSha256": "694d89c10843c5bb32dc9264816995edabad8f96974510f334d0594e8fc11097"
+    },
+    {
+      "case": "N7-source-zip-other-tree",
+      "change": "repo ZIP from a different Git tree under the expected name, with a matching test receipt",
+      "layer": "source tree (repo ZIP vs recorded tree / bundle)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N7-source-zip-other-tree/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N7-source-zip-other-tree/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-mini02-diagnostic/N7-source-zip-other-tree.report.json",
+      "exit": 1,
+      "seconds": 0.21,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] REPO_ZIP_EXPECTED_TREE_MISMATCH | target=GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip | expected=\"71a15e1d3508e928b4d0efa399e93b51b5d61985\" | observed=\"6784f98da4e350a94dca1542cabf5aa7918248f0\" | Repository source ZIP Git tree OID differs from selection expectedTree.",
+        "[ERROR] REPO_ZIP_GIT_TREE_MISMATCH | target=README.md | expected={\"gitTree\": \"71a15e1d3508e928b4d0efa399e93b51b5d61985\", \"gitBlob\": \"4a3612cfc615e714e4edb80222b4481e7f1b13bd\"} | observed={\"zipTree\": \"6784f98da4e350a94dca1542cabf5aa7918248f0\", \"zipBlob\": \"da33ccd1a6e231d61cb274b52fb9145b974da77b\"} | Repository source ZIP bytes differ from refs/tags/release/repo-2026-11-30-r4 at 'README.md'.",
+        "[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=16gphmlB051Q_r2I0ppPjEtKbuExsCQMC | expected=9434 | observed=9469 | Drive byte size mismatch for 'GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip' (16gphmlB051Q_r2I0ppPjEtKbuExsCQMC).",
+        "[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=16gphmlB051Q_r2I0ppPjEtKbuExsCQMC | expected=\"0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2\" | observed=\"e4ba364eb4d1a5ded278836281686cde29b2335516ce015b20776cc381ae458d\" | Drive recorded SHA-256 mismatch for 'GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip' (16gphmlB051Q_r2I0ppPjEtKbuExsCQMC)."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "53b2d7009b2ae0ef49de5b28bd24ea19b47aa9c504aefe6b7d4f17d130a21ea8",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "e4ba364eb4d1a5ded278836281686cde29b2335516ce015b20776cc381ae458d",
+        "drive-inventory.json": "91be1fb7c12ff8fd6a407529273bce745e08163f2dfe93cf6db6b3028ced74af"
+      },
+      "reportSha256": "3240ec7d579ee4dd80a1f78c27ef9413176b1519836965356b45f8f91bfc4713"
+    },
+    {
+      "case": "N8a-stale-release-file-local",
+      "change": "old release file present beside the four r4 files",
+      "layer": "four-file delivery (local folder)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-mini02-diagnostic/N8a-stale-release-file-local.report.json",
+      "exit": 1,
+      "seconds": 0.06,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] AMBIGUOUS_RELEASE_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release | expected=\"1 external .sha256 checksum file (or pass --checksums)\" | observed=[\"GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256\", \"GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256\"] | Multiple .sha256 files found in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'; specify --checksums.",
+        "[ERROR] EXTRA_RELEASE_DIR_ARTIFACT | target=GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256 | expected=\"absent (only the 4 current release files belong in the release directory)\" | observed=\"GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256\" | Unexpected extra release file 'GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256' in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "4af93bfc7c10eb95e23013a3093bcd7c291b9a7d8c3a36adf0655c4bf46d2922",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256": "e791876648421c7c2f1658c92e582f0c3493f718377997ba86bcfa008cd61992",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+        "drive-inventory.json": "f363ac12bf3894b43019454a96c9f7a03b800aec86ff07efbf90714cd20f2c81"
+      },
+      "reportSha256": "3f1c60767ca56bf7b283632ca91a2ae4a36302d30b4a762deaac6abc48501f6e"
+    },
+    {
+      "case": "N8b-stale-release-file-snapshot",
+      "change": "old release file listed in the releases folder snapshot",
+      "layer": "four-file delivery (Drive snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8b-stale-release-file-snapshot/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8b-stale-release-file-snapshot/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-mini02-diagnostic/N8b-stale-release-file-snapshot.report.json",
+      "exit": 1,
+      "seconds": 0.23,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] DRIVE_RELEASES_MEMBERSHIP_MISMATCH | target=1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM | expected=[\"GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256\", \"GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip\", \"GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle\", \"GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip\"] | observed={\"count\": 5, \"files\": [\"GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip\", \"GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip\", \"GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle\", \"GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256\", \"GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256\"], \"extra\": [{\"id\": \"FIXTURE03-stale-release-file\", \"title\": \"GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256\"}], \"missing\": []} | Drive releases folder '1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM' must contain exactly the 4 current release files."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "4af93bfc7c10eb95e23013a3093bcd7c291b9a7d8c3a36adf0655c4bf46d2922",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+        "drive-inventory.json": "9a9ca1434aa7b5c41a264182ac1ec658ba63ad0593630a2e4918a70a310718a3"
+      },
+      "reportSha256": "e1ce3b3b2b95d40dc063f3ec2c60858525ddf7689ca610e2fa0452f317d399ca"
+    },
+    {
+      "case": "N9a-swapped-outer-digests",
+      "change": "repository ZIP and bundle digests exchanged in the outer receipt",
+      "layer": "outer receipt",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N9a-swapped-outer-digests/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N9a-swapped-outer-digests/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-mini02-diagnostic/N9a-swapped-outer-digests.report.json",
+      "exit": 1,
+      "seconds": 0.24,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] OUTER_RECEIPT_HASH_MISMATCH | target=GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip | expected=\"8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0\" | observed=\"0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2\" | SHA-256 mismatch for GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip against external checksum receipt.",
+        "[ERROR] OUTER_RECEIPT_HASH_MISMATCH | target=GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle | expected=\"0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2\" | observed=\"8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0\" | SHA-256 mismatch for GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle against external checksum receipt."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "9ef3b2663831a873f81db6931f253f17143c026588959bc7fed89c6778efa8d5",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+        "drive-inventory.json": "f363ac12bf3894b43019454a96c9f7a03b800aec86ff07efbf90714cd20f2c81"
+      },
+      "reportSha256": "edca171c0e2afe022f6da48527748799d1573ec6e869eebcd54c7938e4c8acd6"
+    },
+    {
+      "case": "N9b-wrong-runtime-digest",
+      "change": "incorrect outer digest for the runtime ZIP",
+      "layer": "outer receipt",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N9b-wrong-runtime-digest/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N9b-wrong-runtime-digest/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-mini02-diagnostic/N9b-wrong-runtime-digest.report.json",
+      "exit": 1,
+      "seconds": 0.22,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] OUTER_RECEIPT_HASH_MISMATCH | target=GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip | expected=\"f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c50\" | observed=\"f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54\" | SHA-256 mismatch for GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip against external checksum receipt."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "af22a6e373af3a0672650ac8d8a7404d863a1d8888339f8d028cf00149cea0c4",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+        "drive-inventory.json": "f363ac12bf3894b43019454a96c9f7a03b800aec86ff07efbf90714cd20f2c81"
+      },
+      "reportSha256": "7bf83f85d68fb7f01899acecba22a6762313eb1245dc8e659a62678460ef063e"
+    },
+    {
+      "case": "P0-pristine",
+      "change": "none: byte-identical copies of the delivery files and Drive snapshot",
+      "layer": "all",
+      "expect": "pass",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/P0-pristine/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/P0-pristine/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-mini02-diagnostic/P0-pristine.report.json",
+      "exit": 0,
+      "seconds": 0.22,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "  - compatibility: passed",
+        "  - references: passed",
+        "  - held_exclusions: passed",
+        "  - git_parity: passed",
+        "  - drive_snapshot: passed",
+        "  - strict_consumer_replay: untested"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "4af93bfc7c10eb95e23013a3093bcd7c291b9a7d8c3a36adf0655c4bf46d2922",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+        "drive-inventory.json": "f363ac12bf3894b43019454a96c9f7a03b800aec86ff07efbf90714cd20f2c81"
+      },
+      "reportSha256": "5457be531276ef0681c22bda25e848ad32e0701d43bde8c5bbbdabc31e42f3f4"
+    }
+  ]
+}

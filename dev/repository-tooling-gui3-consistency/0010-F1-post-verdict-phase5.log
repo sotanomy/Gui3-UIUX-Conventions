@@ -1,0 +1,227 @@
+4f47d3a7872230fdb55c1ffc29e5dae421fce48a
+055674e6df9c4d505fac27b584cdbc6ad3526d5a
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> audit:debt
+> node tools/consistency/audit-debt.mjs --json
+
+{
+  "ok": true,
+  "constitutionLines": 47,
+  "constitutionBudgetMax": 149,
+  "catalogPackages": 13,
+  "scannedSourceFiles": 934,
+  "trackedOverridesCount": 0,
+  "trackedOverrides": [],
+  "unapprovedSuppressionsCount": 0,
+  "errors": []
+}
+audit exit 0
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> verify:ci
+> node tools/consistency/verify-ci.mjs --event merge_group --base release/repo-2026-12-01-r5
+
+
+[CI:registry:check] /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node tools/consistency/generate-registries.mjs --check
+Registry check passed (3 catalogs, 0 updated).
+[CI:registry:check] PASSED (251ms).
+
+[CI:verify:fast] /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node tools/consistency/verify-fast.mjs --base release/repo-2026-12-01-r5
+Fast consistency suite (repository) passed in 435ms.
+[CI:verify:fast] PASSED (513ms).
+
+[CI:verify:handoff] /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node tools/consistency/check-handoff.mjs
+Handoff report check passed (tools/consistency/fixtures/handoff/passing-handoff.md: 4 substantive [OUT-02] sections verified).
+[CI:verify:handoff] PASSED (59ms).
+
+[CI:verify:all] /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node tools/consistency/verify-all.mjs --base release/repo-2026-12-01-r5
+
+Canonical instructions
+Guideline structure, rule ownership and routed references passed.
+
+Generated catalogs
+Registry check passed (3 catalogs, 0 updated).
+
+Package boundaries
+Checked product and peer dependency layers and cycles for 13 selected package manifests.
+
+Repository contracts
+Checked 13 package identities, release pins, GUI3 peer ranges, public exports and source producers.
+
+Consistency and repository regressions
+No changed product files in selected packages or their development consumers. No package commands were required.
+@gui3/sample (packages/gui3-sample): npm run check
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/sample@1.0.0 check
+> node check.cjs
+
+@gui3/sample (packages/gui3-sample): npm run build, npm run lint, npm run test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/sample@1.0.0 build
+> node check.cjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/sample@1.0.0 lint
+> node check.cjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/sample@1.0.0 test
+> node check.cjs
+
+@gui3/sample (packages/gui3-sample): npm run build, npm run lint, npm run test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/sample@1.0.0 build
+> node check.cjs
+
+@gui3/sample (packages/gui3-sample): npm run check
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/sample@1.0.0 check
+> node check.cjs
+
+No changed product files in selected packages or their development consumers. No package commands were required.
+@gui3/sample (packages/gui3-sample): npm run check
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/sample@1.0.0 check
+> node check.cjs
+
+demo-0 (packages/gui3-sample/atlas): npm run typecheck, npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> typecheck
+> node check.cjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> node check.cjs
+
+demo-1 (development/gui3-sample/consumer): npm run typecheck, npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> typecheck
+> node check.cjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> node check.cjs
+
+@gui3/echarts-offline-bridge (development/gui3-echarts-offline-bridge/consumer-candidate): npm run test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node probe.mjs
+
+@gui3/tokens (packages/gui3-tokens): npm run build, npm run check
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/tokens@0.4.0 build
+> node build.cjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/tokens@0.4.0 check
+> node check.cjs
+
+✔ accepts ticketed overrides in JS and CSS and ignores quoted examples (2.990502ms)
+✔ rejects missing, malformed, distant, unknown and quoted override markers (0.989687ms)
+✔ archives require specific files, route product source once, skip package instructions and reject a typo (293.04501ms)
+✔ falls back to declared build, lint and test, and propagates an owner failure (1022.593248ms)
+✔ missing locked input or owner validation script reports an actionable gap (10.57697ms)
+✔ checks staged content independently of later worktree edits, and scans untracked source (334.103859ms)
+✔ base catches a committed change, preserves untouched legacy and rejects an invalid ref (413.155462ms)
+✔ removing or separating approval invalidates the following unchanged suppression (77.871667ms)
+✔ a nested Atlas and its development consumer use their own scripts (949.41618ms)
+✔ the bridge consumer validates the edited source and preserves its installed candidate (246.383867ms)
+✔ the Tokens owner builds its generated output before checking a clean checkout (497.300919ms)
+✔ declared product dependencies can descend through the layers (2.740247ms)
+✔ rejects a reverse edge, a sibling feature import and a cycle, including an npm alias (0.487001ms)
+✔ flags unmapped package and required identity but accepts an explicitly optional external peer (0.339791ms)
+✔ canonical definitions are unique, references may repeat, snippets and archive specimens do not govern (21.026316ms)
+✔ redefinition by a package, duplicate ownership and an unknown downstream reference get scoped diagnostics (22.00152ms)
+✔ unregistered prefixes, malformed numbers, deleted required definitions and exact prose copies are detected (5.736978ms)
+✔ an explicit scoped waiver is rejected while legitimate repeated cross-references remain valid (5.550118ms)
+✔ 149 physical lines pass and 150 fail with or without a terminal newline and on CRLF (16.606376ms)
+✔ precedence is a single ordered six-rank section at the top (8.438987ms)
+✔ all five playbooks, roles and generated catalog routes are present and linked paths exist (2.938123ms)
+✔ npm/pnpm scripts and Node entrypoints are checked with the correct package owner (4.839169ms)
+✔ platform imports are bound to the canonical file and a Claude-only hook must exist (6.679515ms)
+✔ misleading root link labels and unformatted path or script references cannot mask drift (3.118074ms)
+✔ CLI runs outside the fixture directory and returns nonzero with a precise location for drift (188.712378ms)
+[OUT-04] Missing or stale: .agent/generated/token-manifest.json
+Hint: Run npm run registry:build (node tools/consistency/generate-registries.mjs --write) and commit the regenerated catalogs.
+✔ constitution 149 vs 150 physical lines with and without final newline (LF and CRLF) (281.963258ms)
+✔ same-file and cross-file duplicate definitions fail while repeated references pass; missing ownership, broken path, and unknown script return ID + path + Hint (140.255356ms)
+✔ verify:handoff rejects empty four-heading report and accepts substantive four-heading report (158.615998ms)
+✔ stale registries, untracked suppressions vs tracked overrides, pre-commit staged scoping, and pre-push gates work in temp Git repo (3317.50678ms)
+✔ verify:ui rejects broken N07 focus-return and broken 5-state async fixtures in temp copies and accepts canonical fixtures (4371.350491ms)
+✔ CI workflow configs cover pull_request, merge_group, schedule, and workflow_dispatch (1.065164ms)
+✔ default check detects missing, stale and unmanaged JSON without changing it (2208.143076ms)
+✔ source changes recompute component imports, token values and live scoped commands (972.639683ms)
+✔ a missing owner, duplicate component or unregistered QA ID blocks writing any catalog (727.670293ms)
+✔ a selected catalog with only the token owner produces empty component and command sets (332.583639ms)
+✔ rejects an unexpected package version and a missing public export (2.861639ms)
+✔ Standards workbench contract, checklist and geometry agree with the shipped Tokens definitions (477.74096ms)
+✔ Tokens builds from tracked inputs and passes its upstream suite in a temporary directory (1049.457631ms)
+✔ UX Core geometry passes its original transit and hit-testing suite (174.47538ms)
+✔ the SVG bridge delegates its public initialization to a host-provided ECharts implementation (3.12712ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8481.96175
+
+Release-checker regressions
+✔ reproduces historical r3 verifier failure on clean v6 ZIP while preserving r3 compatibility (511.893666ms)
+✔ passes known-good miniature release offline and leaves all inputs byte-identical (713.186492ms)
+✔ rejects an extra QA file blessed by a candidate manifest AND an innocent-looking extra file (1386.668785ms)
+✔ rejects a missing Table dedicated demo, a held Patterns tarball, and a modified package tarball (1853.602047ms)
+✔ rejects misplaced or duplicated bridge parent and extra old release file in Drive snapshot (1241.053195ms)
+✔ rejects source ZIP from a different Git tree paired with a matching test receipt, and swapped outer digests (1025.293635ms)
+✔ reports absent or stale Drive observation as unverified and returns nonzero on missing inputs (1853.99056ms)
+✔ accepts Executor 01 and Drive REST v3 schema aliases (listingTime, approvedPins, zipMember, hash, parents[]) (429.571191ms)
+✔ accepts relative CLI paths (--release-dir, --selection, --drive-inventory) from a working directory (546.877079ms)
+✔ uses the frozen receipt and identifies only the unselected release-directory entries (554.103412ms)
+✔ uses the independent receipt digest even when the receipt still verifies every download (729.189586ms)
+✔ rejects external artifact overrides when auditing the contents of a release directory (582.079684ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11524.604607
+
+Changed package gates
+No changed product files in selected packages or their development consumers. No package commands were required.
+
+All applicable consistency gates passed.
+[CI:verify:all] PASSED (21020ms).
+
+[CI:verify:ui] /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node tools/consistency/verify-ui.mjs
+UI Chromium gate passed in 1346ms (HeadlessChrome/158.0.8127.0): N07 Workspace/Search persistence + Escape focus return -> "Choose Workspace view", 5-state async (loading/empty/error+retry/stale/populated ID=0), a11y violations=0 (40 nodes), repeat visual drift=0.
+[CI:verify:ui] PASSED (1415ms).
+
+[CI:git-clean-tree] git diff --exit-code
+[CI:git-clean-tree] PASSED (4ms).
+
+CI gate suite (event=merge_group, hosted=false) passed in 23266ms.
+local merge_group exit 0
+
+Executor 04 supplemental checks · F1 after matched CHANGES_REQUESTED
+Hosted target discovery: git remote -v returned no remote. GitHub connector repository search "gui3-uiux-conventions in:name" returned no repositories. No attributable hosted pull_request or merge_group run, URL, event ID, or runner log. The queue command above is local.
+Active override cross-check: source comment and changed-line inspection plus independent reviewer O7: zero active markers, including numeric-ticket form. Owner and age: no entries. No introduced active suppression identified. O2 (numeric ticket undercount) remains assigned to 02.
+Dependency surface: git diff release/repo-2026-12-01-r5 HEAD -- package.json shows scripts only; no package dependency, lockfile or package export-map changes. The F1 aggregate validates catalog and boundaries across 13 packages. This is a change-scoped dependency audit.
+Export reference check: git grep -n -w extractOverrideLedger HEAD returned only tools/consistency/source-suppressions.mjs:85 (definition). Unused in this tree. 02 to assess reuse in audit-debt for O2. Other named tooling exports used only within their defining module include checkSuppressions, REQUIRED_HANDOFF_SECTIONS, installGitHooks, runVerifyCi and stripTypeScriptTypes; these functions/constants have local use. No cleanup applied.

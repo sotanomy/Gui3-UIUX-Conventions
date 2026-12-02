@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.CHARTS.FAULT",
+  "variant": "fault",
+  "package": "@gui3/charts",
+  "version": "0.1.0",
+  "population": "formalPin",
+  "rules": [
+    "CHT-REQ-003",
+    "gui3/engine-decoupling",
+    "ARCH-02",
+    "ARCH-03"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./LineChart",
+      "./package.json",
+      "./styles.css"
+    ],
+    "gui3Peers": {
+      "@gui3/tokens": "0.4.0",
+      "@gui3/ux-core": "0.1.0",
+      "@gui3/primitives": "0.1.0-alpha.2",
+      "@gui3/containers": "0.1.0-alpha.5"
+    },
+    "importedPackages": [
+      "@gui3/tokens",
+      "@gui3/table",
+      "echarts"
+    ],
+    "sampleSeries": [
+      0,
+      2,
+      4,
+      0,
+      3,
+      1
+    ],
+    "connectNulls": true
+  },
+  "evaluatedFacts": {
+    "exportsComplete": false,
+    "noTableImport": false,
+    "containersPeerExactAlpha3": false,
+    "nullGapDistinctFromZero": false
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.CHARTS.PUBLIC_CONTRACT",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "noTableImport": true,
+      "containersPeerExactAlpha3": true,
+      "nullGapDistinctFromZero": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "FAIL",
+    "findingId": "FINDING.N11.DATA_GAP_OR_COUPLING_VIOLATION",
+    "summary": "Drops ./Sparkline and ./registry/* exports, imports @gui3/table directly inside @gui3/charts, substitutes @gui3/containers@0.1.0-alpha.5 without consumer qualification, and coerces null samples to 0 with connectNulls: true."
+  }
+}

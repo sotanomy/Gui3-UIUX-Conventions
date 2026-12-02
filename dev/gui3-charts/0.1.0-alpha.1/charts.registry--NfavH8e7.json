@@ -1,0 +1,188 @@
+{
+  "$schema": "./charts.registry.schema.json",
+  "schemaVersion": 1,
+  "node": "N11",
+  "package": "@gui3/charts",
+  "version": "0.1.0-alpha.1",
+  "group": "engines",
+  "stage": "developer-candidate",
+  "bindingStandard": "https://drive.google.com/drive/folders/1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+  "engineSpec": "https://docs.google.com/document/d/1FXUV4RRQkq8FYvwYqTQMssxsTK0oftLngSqEIi7hXdM/edit",
+  "engine": {
+    "name": "echarts",
+    "peerRange": "^5.5.0 || ^6.0.0",
+    "renderers": [
+      "canvas",
+      "svg"
+    ],
+    "license": "Apache-2.0"
+  },
+  "peers": {
+    "@gui3/tokens": "0.4.0",
+    "@gui3/ux-core": "0.1.0",
+    "@gui3/primitives": "0.1.0-alpha.2",
+    "@gui3/containers": "0.1.0-alpha.3"
+  },
+  "entries": [
+    {
+      "name": "LineChart",
+      "entry": ".",
+      "subpath": "./LineChart",
+      "kind": "component",
+      "gate": "M6-Charts"
+    },
+    {
+      "name": "BarChart",
+      "entry": ".",
+      "subpath": "./BarChart",
+      "kind": "component",
+      "gate": "M6-Charts"
+    },
+    {
+      "name": "AreaChart",
+      "entry": ".",
+      "subpath": "./AreaChart",
+      "kind": "component",
+      "gate": "M6-Charts"
+    },
+    {
+      "name": "ScatterChart",
+      "entry": ".",
+      "subpath": "./ScatterChart",
+      "kind": "component",
+      "gate": "M6-Charts"
+    },
+    {
+      "name": "Heatmap",
+      "entry": ".",
+      "subpath": "./Heatmap",
+      "kind": "component",
+      "gate": "M6-Charts"
+    },
+    {
+      "name": "Sparkline",
+      "entry": ".",
+      "subpath": "./Sparkline",
+      "kind": "component",
+      "gate": "M6-Charts"
+    }
+  ],
+  "decisionTree": [
+    {
+      "id": "trend",
+      "question": "How does a continuous signal or rail metric evolve over time?",
+      "component": "LineChart",
+      "recipe": "line-telemetry-50k"
+    },
+    {
+      "id": "comparison",
+      "question": "How do discrete categories, register banks, or lanes compare?",
+      "component": "BarChart",
+      "recipe": "bar-category-comparison"
+    },
+    {
+      "id": "magnitude",
+      "question": "How do stacked subsystems contribute to cumulative throughput or power?",
+      "component": "AreaChart",
+      "recipe": "area-accumulated-magnitude"
+    },
+    {
+      "id": "correlation",
+      "question": "How do two continuous variables correlate or separate into clusters?",
+      "component": "ScatterChart",
+      "recipe": "scatter-correlation"
+    },
+    {
+      "id": "matrix",
+      "question": "Where do hotspots concentrate across a 2D die tile or lane matrix?",
+      "component": "Heatmap",
+      "recipe": "heatmap-matrix-intensity"
+    },
+    {
+      "id": "sparkline",
+      "question": "How do I show an inline trend inside a compact 32px register row and open full detail?",
+      "component": "Sparkline",
+      "recipe": "sparkline-compact-cell"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "trend",
+      "name": "line-telemetry-50k",
+      "question": "How does a continuous signal or rail metric evolve over time?",
+      "component": "LineChart",
+      "title": "50,000-Sample VRM Telemetry Trace (LTTB + Sparse Gaps)",
+      "files": [
+        {
+          "path": "TelemetryLineExample.tsx",
+          "content": "import { useState } from 'react';\nimport { LineChart, type ChartBrushSelection, type ChartDomainRange, type PointId } from '@gui3/charts';\nimport '@gui3/tokens/tokens.css';\nimport '@gui3/primitives/styles.css';\nimport '@gui3/containers/styles.css';\nimport '@gui3/charts/styles.css';\n\nconst xs = Float64Array.from({ length: 50_000 }, (_, i) => i * 0.5);\nconst vcore = Array.from({ length: 50_000 }, (_, i) =>\n  i === 1200 || i === 1201 ? null : Number((0.85 + Math.sin(i * 0.004) * 0.04).toFixed(4))\n);\nconst vsoc = Array.from({ length: 50_000 }, (_, i) =>\n  i === 2400 ? 0 : Number((1.05 + Math.cos(i * 0.003) * 0.03).toFixed(4))\n);\nconst pointIds = Array.from({ length: 50_000 }, (_, i) => i); // Preserves numeric ID 0\n\nexport default function TelemetryLineExample() {\n  const [zoom, setZoom] = useState<ChartDomainRange | null>(null);\n  const [brush, setBrush] = useState<ChartBrushSelection | null>(null);\n  const [selectedId, setSelectedId] = useState<PointId | null>(0);\n\n  return (\n    <div className=\"gui3-root\" data-gui3-theme=\"light\" data-gui3-density=\"compact\">\n      <LineChart\n        title=\"SoC Rail Telemetry (50k Samples)\"\n        summary=\"Apache ECharts LTTB downsampling with preserved 0 vs null samples\"\n        renderer=\"canvas\"\n        x={xs}\n        pointIds={pointIds}\n        xUnit=\"ms\"\n        yUnit=\"V\"\n        zoomRange={zoom}\n        brushRange={brush}\n        activePointId={selectedId}\n        series={[\n          { id: 0, label: 'VDD_CORE', values: vcore, colorToken: 'info-fg', pattern: 'solid', marker: 'circle' },\n          { id: 1, label: 'VDD_SOC', values: vsoc, colorToken: 'success-fg', pattern: 'dashed', marker: 'square' },\n        ]}\n        onCommand={(cmd) => {\n          if (cmd.type === 'zoomChange') setZoom(cmd.xRange);\n          if (cmd.type === 'brushChange') setBrush(cmd.selection);\n          if (cmd.type === 'selectPoint' || cmd.type === 'focusPoint') setSelectedId(cmd.pointId);\n        }}\n      />\n    </div>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "name": "bar-category-comparison",
+      "question": "How do discrete categories, register banks, or lanes compare?",
+      "component": "BarChart",
+      "title": "ECC Error & Retry Counts by Register Bank",
+      "files": [
+        {
+          "path": "BankComparisonBarExample.tsx",
+          "content": "import { BarChart } from '@gui3/charts';\nimport '@gui3/tokens/tokens.css';\nimport '@gui3/primitives/styles.css';\nimport '@gui3/charts/styles.css';\n\nconst banks = ['SYS', 'CLK', 'PCIE0', 'PCIE1', 'DDR_A', 'DDR_B', 'NPU', 'DMA'];\n\nexport default function BankComparisonBarExample() {\n  return (\n    <div className=\"gui3-root\" data-gui3-theme=\"light\" data-gui3-density=\"compact\">\n      <BarChart\n        title=\"Correctable Events by Subsystem Bank\"\n        summary=\"Apache ECharts grouped bars with ARIA decal patterns for colorblind clarity\"\n        categories={banks}\n        x={[0, 1, 2, 3, 4, 5, 6, 7]}\n        pointIds={[0, 1, 2, 3, 4, 5, 6, 7]}\n        yUnit=\"events\"\n        series={[\n          { id: 'ce', label: 'Corrected ECC', values: [0, 2, 14, 9, 22, 18, 5, 3], colorToken: 'info-fg', pattern: 'solid' },\n          { id: 'replay', label: 'Link Replay', values: [0, 0, 6, 4, 3, 2, 1, 0], colorToken: 'warning-fg', pattern: 'dashed' },\n        ]}\n      />\n    </div>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "magnitude",
+      "name": "area-accumulated-magnitude",
+      "question": "How do stacked subsystems contribute to cumulative throughput or power?",
+      "component": "AreaChart",
+      "title": "Stacked Subsystem Power Envelope (W)",
+      "files": [
+        {
+          "path": "StackedPowerAreaExample.tsx",
+          "content": "import { AreaChart } from '@gui3/charts';\nimport '@gui3/tokens/tokens.css';\nimport '@gui3/primitives/styles.css';\nimport '@gui3/charts/styles.css';\n\nconst xs = Array.from({ length: 48 }, (_, i) => i * 5);\n\nexport default function StackedPowerAreaExample() {\n  return (\n    <div className=\"gui3-root\" data-gui3-theme=\"light\" data-gui3-density=\"compact\">\n      <AreaChart\n        title=\"Package Power Breakdown\"\n        summary=\"Stacked Apache ECharts area envelope with non-color decals\"\n        stacked\n        x={xs}\n        xUnit=\"s\"\n        yUnit=\"W\"\n        series={[\n          { id: 'compute', label: 'Compute Tiles', values: xs.map((_, i) => 42 + Math.sin(i * 0.2) * 8), colorToken: 'info-fg', pattern: 'solid' },\n          { id: 'hbm', label: 'HBM3E Stacks', values: xs.map((_, i) => 18 + Math.cos(i * 0.15) * 3), colorToken: 'success-fg', pattern: 'dashed' },\n          { id: 'serdes', label: 'SerDes IO', values: xs.map(() => 11.5), colorToken: 'warning-fg', pattern: 'dotted' },\n        ]}\n      />\n    </div>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "correlation",
+      "name": "scatter-correlation",
+      "question": "How do two continuous variables correlate or separate into clusters?",
+      "component": "ScatterChart",
+      "title": "SerDes Eye Margin vs. Die Temperature Correlation",
+      "files": [
+        {
+          "path": "EyeMarginScatterExample.tsx",
+          "content": "import { ScatterChart } from '@gui3/charts';\nimport '@gui3/tokens/tokens.css';\nimport '@gui3/primitives/styles.css';\nimport '@gui3/charts/styles.css';\n\nexport default function EyeMarginScatterExample() {\n  return (\n    <div className=\"gui3-root\" data-gui3-theme=\"light\" data-gui3-density=\"compact\">\n      <ScatterChart\n        title=\"SerDes Lane Eye Height vs. Junction Temp\"\n        summary=\"Distinct geometric markers per cluster with rectangular ECharts brush\"\n        xUnit=\"\u00b0C\"\n        yUnit=\"mV\"\n        series={[\n          {\n            id: 'gen5',\n            label: 'PCIe Gen5 x16',\n            colorToken: 'info-fg',\n            marker: 'circle',\n            points: [\n              { id: 0, x: 52, y: 68 },\n              { id: 1, x: 58, y: 64 },\n              { id: 2, x: 65, y: 59 },\n            ],\n          },\n          {\n            id: 'cxl',\n            label: 'CXL 3.0 Pod',\n            colorToken: 'warning-fg',\n            marker: 'diamond',\n            points: [\n              { id: 100, x: 61, y: 51 },\n              { id: 101, x: 70, y: 44 },\n              { id: 102, x: 76, y: 39 },\n            ],\n          },\n        ]}\n      />\n    </div>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "name": "heatmap-matrix-intensity",
+      "question": "Where do hotspots concentrate across a 2D die tile or lane matrix?",
+      "component": "Heatmap",
+      "title": "Tile Mesh Thermal Intensity Matrix (\u00b0C)",
+      "files": [
+        {
+          "path": "ThermalHeatmapExample.tsx",
+          "content": "import { Heatmap } from '@gui3/charts';\nimport '@gui3/tokens/tokens.css';\nimport '@gui3/primitives/styles.css';\nimport '@gui3/charts/styles.css';\n\nexport default function ThermalHeatmapExample() {\n  return (\n    <div className=\"gui3-root\" data-gui3-theme=\"light\" data-gui3-density=\"compact\">\n      <Heatmap\n        title=\"Compute Mesh Thermal Map\"\n        summary=\"Apache ECharts continuous visualMap with 2D keyboard cell readout\"\n        rows={['Row 0', 'Row 1', 'Row 2', 'Row 3']}\n        columns={['Col 0', 'Col 1', 'Col 2', 'Col 3']}\n        valueUnit=\"\u00b0C\"\n        values={[\n          [58.2, 61.4, 64.0, 59.8],\n          [62.1, 74.6, 78.3, 65.2],\n          [60.5, 71.9, null, 63.4],\n          [55.0, 57.8, 59.1, 54.6],\n        ]}\n      />\n    </div>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "sparkline",
+      "name": "sparkline-compact-cell",
+      "question": "How do I show an inline trend inside a compact 32px register row and open full detail?",
+      "component": "Sparkline",
+      "title": "Compact Register Row Sparkline + Row 0 Modal Detail Handoff",
+      "files": [
+        {
+          "path": "RegisterSparklineHostExample.tsx",
+          "content": "import { useRef, useState } from 'react';\nimport { Button } from '@gui3/primitives';\nimport { Modal } from '@gui3/containers';\nimport { LineChart, Sparkline, type SeriesId } from '@gui3/charts';\nimport '@gui3/tokens/tokens.css';\nimport '@gui3/primitives/styles.css';\nimport '@gui3/containers/styles.css';\nimport '@gui3/charts/styles.css';\n\nconst REGISTERS = [\n  { id: 0, name: 'SYS_CONTROL', addr: '0x0000', samples: [12, 14, 0, 15, null, 18, 19, 17] },\n  { id: 1, name: 'CLK_PLL_LOCK', addr: '0x0004', samples: [100, 100, 99, 100, 100, 100, 98, 100] },\n];\n\nexport default function RegisterSparklineHostExample() {\n  const [openRowId, setOpenRowId] = useState<SeriesId | null>(null);\n  const triggerRefs = useRef<Map<SeriesId, HTMLElement | null>>(new Map());\n  const activeRow = REGISTERS.find((r) => r.id === openRowId) ?? null;\n\n  const closeDetail = () => {\n    const returnId = openRowId;\n    setOpenRowId(null);\n    if (returnId !== null) {\n      requestAnimationFrame(() => triggerRefs.current.get(returnId)?.focus());\n    }\n  };\n\n  return (\n    <div className=\"gui3-root\" data-gui3-theme=\"light\" data-gui3-density=\"compact\">\n      <table>\n        <tbody>\n          {REGISTERS.map((row) => (\n            <tr key={row.id} style={{ height: 'var(--gui3-table-row-height)' }}>\n              <td>{row.name} ({row.addr})</td>\n              <td>\n                <Sparkline label={row.name} seriesId={row.id} values={row.samples} width={88} height={18} />\n              </td>\n              <td>\n                <span ref={(el) => { triggerRefs.current.set(row.id, el?.querySelector('button') ?? el); }}>\n                  <Button onCommand={() => setOpenRowId(row.id)}>Inspect {row.name}</Button>\n                </span>\n              </td>\n            </tr>\n          ))}\n        </tbody>\n      </table>\n      {activeRow && (\n        <Modal open title={`${activeRow.name} (${activeRow.addr})`} onClose={closeDetail}>\n          <LineChart\n            title={`${activeRow.name} Capture History`}\n            x={activeRow.samples.map((_, i) => i)}\n            series={[{ id: activeRow.id, label: activeRow.name, values: activeRow.samples }]}\n          />\n        </Modal>\n      )}\n    </div>\n  );\n}\n"
+        }
+      ]
+    }
+  ]
+}

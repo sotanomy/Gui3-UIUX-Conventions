@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "base": "56d30eb9a91a0516a5b10d32e946629111aa04c1ec64a490e2f25561fd1e0325",
+  "head": "ccda4f85ce4ff42b2b48d6d39ac02d4d929031cfae46daca1c2ccb353eef0c3e",
+  "rows": [
+    {
+      "key": "assertion:UI.WORKBENCH.CHROMIUM:focusReturned",
+      "rules": [
+        "GOV-COV-001"
+      ],
+      "owner": "01",
+      "reason": "Independent probe: explicit retirement of one required assertion.",
+      "disposition": "retired",
+      "reviewer": "03",
+      "decisionRef": "probe://exec03/retire-focusReturned",
+      "retirementReason": "Probe of the retirement path; not a real decision."
+    },
+    {
+      "key": "control:UI.WORKBENCH.CHROMIUM",
+      "rules": [
+        "GOV-COV-001"
+      ],
+      "owner": "01",
+      "reason": "probe",
+      "disposition": "cover",
+      "surface": "ui",
+      "packages": [
+        "@gui3/containers"
+      ],
+      "checks": [
+        "UI.WORKBENCH.CHROMIUM"
+      ],
+      "cases": [
+        "N07.WORKSPACE"
+      ],
+      "expected": "probe",
+      "fault": "probe"
+    }
+  ]
+}

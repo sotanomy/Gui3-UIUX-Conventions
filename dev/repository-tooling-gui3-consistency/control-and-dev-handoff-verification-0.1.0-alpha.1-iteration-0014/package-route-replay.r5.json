@@ -1,0 +1,65 @@
+{
+  "scope": "Planner local byte-route replay, 2026-12-02",
+  "routeManifestSha256": "4937f4fd95bcbf79863003fc65fc8c1d28be21815d5b69812fec116e6d613772",
+  "cases": [
+    {
+      "case": "Frozen runtime ZIP",
+      "exit": 0,
+      "result": {
+        "checks": 31,
+        "failed": [],
+        "status": "MATCH"
+      }
+    },
+    {
+      "case": "Runtime and all 26 original Dev files",
+      "exit": 0,
+      "result": {
+        "checks": 57,
+        "failed": [],
+        "status": "MATCH"
+      }
+    },
+    {
+      "case": "Offline bridge HTML substituted for Charts HTML",
+      "exit": 1,
+      "result": {
+        "checks": 57,
+        "failed": [
+          {
+            "actual": [
+              353398,
+              "6a45dbf6348af53d6ca17861dd06312459cf2efea314c225d56f757632c64c28"
+            ],
+            "check": "@gui3/charts atlas in Dev",
+            "expected": [
+              408061,
+              "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4"
+            ],
+            "ok": false
+          }
+        ],
+        "status": "HOLD"
+      }
+    },
+    {
+      "case": "Charts HTML missing from Dev download directory",
+      "exit": 1,
+      "result": {
+        "checks": 57,
+        "failed": [
+          {
+            "actual": null,
+            "check": "@gui3/charts atlas in Dev",
+            "expected": [
+              408061,
+              "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4"
+            ],
+            "ok": false
+          }
+        ],
+        "status": "HOLD"
+      }
+    }
+  ]
+}

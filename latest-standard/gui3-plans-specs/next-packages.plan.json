@@ -1,0 +1,616 @@
+{
+  "title": "GUI3 next package delivery plan",
+  "asOf": "2026-11-30",
+  "canonicalReleases": "https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit?usp=drivesdk",
+  "workbenchContract": "https://drive.google.com/file/d/1KCUxokMjh1IIjHo2IMh0T6tcq5jnP1gc/view?usp=drivesdk",
+  "interpretation": "Node manifests define the architectural links. Actual npm peer or bundled dependencies come from each versioned tarball. A preview version or development candidate does not certify a multi-node gate.",
+  "sequence": [
+    {
+      "work": "Build, pack and exercise N06 primitives on the released foundation",
+      "nodes": [
+        "N06"
+      ],
+      "parallelWith": [
+        "N00",
+        "N02",
+        "N15"
+      ],
+      "evidence": "A clean consumer imports all 18 controls from the packed N06 alpha.2 candidate. The kit includes browser evidence for keyboard, focus, overlays and density. M3 remains open for the documented upstream, contrast, visual and native-host checks."
+    },
+    {
+      "work": "Exercise the N07 alpha.3 shell through the N13 alpha.1 harness",
+      "nodes": [
+        "N07",
+        "N13"
+      ],
+      "inputs": [
+        "N05",
+        "N06"
+      ],
+      "evidence": "N07 alpha.3 composes with N06 alpha.2. Its release suite passed ten packed-consumer checks and six Atlas scenarios in each of Chromium and Firefox. A separate cross-package replay on the alpha.3 Atlas found that its expanded preview body needs keyboard scroll access at 960 × 540. The N13 alpha.1 kit records a Chromium 156 run on N07 alpha.2. Fresh runs on the frozen fixture stop on aria-required-children. M4 and M5 remain open."
+    },
+    {
+      "work": "Verify the paired Tree and Forms candidates on N07 alpha.3",
+      "nodes": [
+        "N08",
+        "N09"
+      ],
+      "inputs": [
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "evidence": "N08 and N09 alpha.1 preserved register ID 0 and its draft in Chromium and Firefox. The packed Forms summary leaves a collapsed section closed. The separate review correction opens the section and focuses the field. Full M5 sign-off remains open."
+    },
+    {
+      "work": "Review N10 Table and N11 Charts against their independent engine gates",
+      "nodes": [
+        "N10",
+        "N11"
+      ],
+      "peers": [
+        "N03",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "evidence": "The accepted r1 offline chooser exposes Charts 0.1.0 and the separate N10 alpha.2 chartDetail host. Its independent replay covers the shipped two-row SVG bridge fixture. The live v11 Site retains alpha.1 routes. The standalone N10 kit has eight recipes and no N11 dependency. Both M6 gates remain open."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N00",
+      "package": "@gui3/graph",
+      "manifest": "https://drive.google.com/file/d/12TVrxH9_PfDzqFUQYPEKe8qanJm-kt2l/view?usp=drivesdk",
+      "links": {
+        "runtime": [],
+        "peer": [],
+        "dev": []
+      },
+      "gates": [
+        "M0"
+      ],
+      "deliveryIndependent": true,
+      "planningStatus": "Verify graph baseline",
+      "nextEvidence": "Run cycle, unknown-node and manifest-parity checks over N00–N16. Record the canonical graph build or commit for the release."
+    },
+    {
+      "id": "N01",
+      "package": "@gui3/standards",
+      "manifest": "https://drive.google.com/file/d/1-e3mVawMz5_PAfEuXFFu1ahoz41HX4SZ/view?usp=drivesdk",
+      "links": {
+        "runtime": [],
+        "peer": [],
+        "dev": []
+      },
+      "gates": [
+        "M0"
+      ],
+      "deliveryIndependent": true,
+      "planningStatus": "Released baseline",
+      "nextEvidence": "Use the 0.4.1 geometry contract when checking targets and pane breakpoints.",
+      "foundationVersion": "0.4.1"
+    },
+    {
+      "id": "N02",
+      "package": "@gui3/icons-meta",
+      "manifest": "https://drive.google.com/file/d/1QO7qeJ-Qf0IwpntKO9Cm3PDrHtftXp-p/view?usp=drivesdk",
+      "links": {
+        "runtime": [
+          "N01"
+        ],
+        "peer": [],
+        "dev": []
+      },
+      "gates": [
+        "MI-0",
+        "MI-1",
+        "MI-2"
+      ],
+      "deliveryIndependent": true,
+      "planningStatus": "Integration evidence pending",
+      "nextEvidence": "Match the four named font, SVG, font-family and metadata distributions to stable IDs and license notices. Record which distributions were installed.",
+      "distributions": [
+        "@gui3/icons-font",
+        "@gui3/icons-svg",
+        "@gui3/fonts",
+        "@gui3/icons-meta"
+      ],
+      "artworkVersion": "6.5.0",
+      "previewVersion": "6.5.2"
+    },
+    {
+      "id": "N03",
+      "package": "@gui3/tokens",
+      "manifest": "https://drive.google.com/file/d/1kTshkEW-NYaKxVMYMXRsNfHlmEScdPDT/view?usp=drivesdk",
+      "links": {
+        "runtime": [
+          "N01",
+          "N02"
+        ],
+        "peer": [],
+        "dev": []
+      },
+      "gates": [
+        "M2"
+      ],
+      "deliveryIndependent": true,
+      "planningStatus": "Released baseline",
+      "nextEvidence": "Verify the active token and host override in all three densities and four standalone profiles.",
+      "foundationVersion": "0.4.0"
+    },
+    {
+      "id": "N04",
+      "package": "@gui3/lint",
+      "manifest": "https://drive.google.com/file/d/14758oTkXT1YuNtN7ZoBOJ1b91CrNtmTA/view?usp=drivesdk",
+      "links": {
+        "runtime": [
+          "N01",
+          "N02",
+          "N03"
+        ],
+        "peer": [],
+        "dev": []
+      },
+      "gates": [
+        "M2"
+      ],
+      "deliveryIndependent": true,
+      "planningStatus": "Released baseline",
+      "nextEvidence": "Use the 0.1.0 rules and retain their output when packing each candidate.",
+      "foundationVersion": "0.1.0"
+    },
+    {
+      "id": "N05",
+      "package": "@gui3/ux-core",
+      "manifest": "https://drive.google.com/file/d/1DwuD4vuuAQASxk5cWl2wytFWr0ynsZ0X/view?usp=drivesdk",
+      "links": {
+        "runtime": [
+          "N02",
+          "N03"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "gates": [
+        "M1",
+        "M3"
+      ],
+      "deliveryIndependent": false,
+      "planningStatus": "Released baseline with open upstream and host checks",
+      "nextEvidence": "Use the 0.1.0 adapter and headless controls. Check upstream icon distribution compatibility and record native AuxiliaryWindow results.",
+      "foundationVersion": "0.1.0"
+    },
+    {
+      "id": "N06",
+      "package": "@gui3/primitives",
+      "manifest": "https://drive.google.com/file/d/1S4s7jn4erMwJAfw_CYLrEZqKkv8uXDWF/view?usp=drivesdk",
+      "links": {
+        "runtime": [
+          "N02",
+          "N03",
+          "N05"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "gates": [
+        "M3"
+      ],
+      "deliveryIndependent": false,
+      "planningStatus": "Packed developer candidate, M3 open",
+      "nextEvidence": "Review the 18 packed controls and 72 browser scenarios. Resolve disabled-text contrast under PRM-REQ-004. Complete upstream icon parity, real Code-OSS primary and auxiliary window runs, screen-reader checks and approved visual baselines before M3.",
+      "candidateVersion": "0.1.0-alpha.2",
+      "implementationPlan": "https://docs.google.com/document/d/1u3lQJK324t2cS991Fp0OeeCooWnIXnOf/edit?usp=drivesdk&ouid=111787059483450456582&rtpof=true&sd=true",
+      "developmentFolder": "https://drive.google.com/drive/folders/1V2QR-DZICpkcZUn6XgkXxY4Qk_OlccWq",
+      "candidateKit": "https://drive.google.com/file/d/1i_4iu5JO0VovtSIU83Ltwlzx0cA0Kbk7/view?usp=drivesdk",
+      "scenarioAtlas": "https://drive.google.com/file/d/1O9FggItWGvLg6aXp0ExJY_lBv_B54GDG/view?usp=drivesdk",
+      "previousCandidateFolder": "https://drive.google.com/drive/folders/1qrqDQmOlGBqaaLyg_wTLc0PgDmS7WWu-"
+    },
+    {
+      "id": "N07",
+      "package": "@gui3/containers",
+      "manifest": "https://drive.google.com/file/d/1xXZN1e94dAubYrvFRI-AEl2bAKBoNAh2/view?usp=drivesdk",
+      "links": {
+        "runtime": [
+          "N03",
+          "N05",
+          "N06"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "gates": [
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "planningStatus": "Packed structural and overlay candidate, M5 open",
+      "nextEvidence": "Integrate the independently installed N08 Tree and N09 Forms fixtures through N13, and verify primary and auxiliary Code-OSS windows with N15. Record focus restoration, selection, scroll retention and window disposal. Complete assistive-technology review, approved visual baselines and named-device performance checks before promotion. At 960 × 540, the expanded preview scroll body triggered scrollable-region-focusable in both reviewed browser engines. Verify the keyboard fix against the next packed candidate.",
+      "candidateVersion": "0.1.0-alpha.3",
+      "implementationPlan": "https://docs.google.com/document/d/1QzllqXYlvZ79Q7Gq_vOYFpQXotaJV-Lt/edit?usp=drivesdk&ouid=111787059483450456582&rtpof=true&sd=true",
+      "developmentFolder": "https://drive.google.com/drive/folders/1V2QR-DZICpkcZUn6XgkXxY4Qk_OlccWq",
+      "candidateKit": "https://drive.google.com/file/d/1MkFxdw6-jLi8aBkDBB8vpHDi5Jy1qpy8/view?usp=drivesdk",
+      "scenarioAtlas": "https://drive.google.com/file/d/1fChCgZCCHy9zWxO7VfvCcpnQv5Jgkann/view?usp=drivesdk",
+      "previousCandidateFolder": "https://drive.google.com/drive/folders/1J8Kk-BLEO8fCxeivqEWq4nsnhr0loqgj",
+      "previousCandidateKit": "https://drive.google.com/file/d/1i_4iu5JO0VovtSIU83Ltwlzx0cA0Kbk7/view?usp=drivesdk",
+      "liveReview": "https://gui3-ux-core-atlas.duongtu.chatgpt.site/n07-container-atlas.html"
+    },
+    {
+      "id": "N08",
+      "package": "@gui3/tree",
+      "manifest": "https://drive.google.com/file/d/11dPE1OLNPdOFDUiatRtRg8y2-r6dNWCm/view?usp=drivesdk",
+      "links": {
+        "runtime": [
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "gates": [
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "planningStatus": "Packed Dev candidate, M5 open",
+      "nextEvidence": "Complete the 50,000-node continuous-scroll benchmark, native Code-OSS window and manual screen-reader checks. The two-browser joint replay retained register ID 0 and the invalid draft across collapse and reselection.",
+      "candidateVersion": "0.1.0-alpha.1",
+      "developmentFolder": "https://drive.google.com/drive/folders/16AcIa-JTOt40ASnexvDF8TW3mzVOhhS1",
+      "candidateKit": "https://drive.google.com/file/d/1ut0P0SBTnzGjHmS9nD14AHJSOUMHeAxd/view?usp=drivesdk",
+      "scenarioAtlas": "https://drive.google.com/file/d/1GkBHf6yEeaWK_4EuGzSC6ke2RbdX6zwV/view?usp=drivesdk",
+      "packageArchive": "https://drive.google.com/file/d/10_mLBAom7SJUWyA5eEj6doIuZ_8Zw_qB/view?usp=drivesdk",
+      "jointReview": "https://drive.google.com/file/d/1cACkjM73FqObcSJLO1UjMso3yy4vEMBK/view?usp=drivesdk"
+    },
+    {
+      "id": "N09",
+      "package": "@gui3/forms",
+      "manifest": "https://drive.google.com/file/d/1aZTjNmCnkKTSwImp5IT8iVvV9OCLrFyC/view?usp=drivesdk",
+      "links": {
+        "runtime": [
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "gates": [
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "planningStatus": "Packed Dev candidate, M5 open",
+      "nextEvidence": "Verify the collapsed-section error-summary focus correction in a new packed candidate. Compare its locked rebuild with the distributed archive. The alpha.1 joint replay retained the invalid draft at 280 px.",
+      "candidateVersion": "0.1.0-alpha.1",
+      "developmentFolder": "https://drive.google.com/drive/folders/1NxIL-6JueWLKQKeE1IH9e404bVM0ReHY",
+      "candidateKit": "https://drive.google.com/file/d/1ZMrybRUVb1S3qVPsbZMjIYsqcfrIPPIk/view?usp=drivesdk",
+      "scenarioAtlas": "https://drive.google.com/file/d/15ReL9TyVbhUNa4aT3tPBCaw06mYN-qdq/view?usp=drivesdk",
+      "packageArchive": "https://drive.google.com/file/d/1dW898VW4ZnXOVuhMdPYAxzSvJUAsDmj3/view?usp=drivesdk",
+      "verificationReport": "https://docs.google.com/document/d/1iHmcSsf36cPJqH3IBkh6JYJgZCwpmzJKK-r5e4iSKQI/edit?usp=drivesdk",
+      "jointReview": "https://drive.google.com/file/d/1cACkjM73FqObcSJLO1UjMso3yy4vEMBK/view?usp=drivesdk"
+    },
+    {
+      "id": "N10",
+      "package": "@gui3/table",
+      "manifest": "https://drive.google.com/file/d/1Nm87FRa8SbLxKzLH_y3dbHtHXWm_83oS/view?usp=drivesdk",
+      "links": {
+        "runtime": [],
+        "peer": [
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "gates": [
+        "M6-Table"
+      ],
+      "deliveryIndependent": true,
+      "planningStatus": "Packed Dev candidate, M6-Table open",
+      "nextEvidence": "Improve the 100,000-row scroll, the 2,000-row query p95 and the complete Tier 1 JavaScript gzip size. The alpha.2 release report measured 38,684 bytes and the separate Iteration 0001 replay measured 38,720 including TanStack, against 15,000 bytes. In that replay filter, search and sort p95 were 33.9, 24.6 and 17.0 ms against a 16 ms limit. Complete native-window, manual assistive-technology and approved visual comparisons.",
+      "candidateVersion": "0.1.0-alpha.2",
+      "developmentFolder": "https://drive.google.com/drive/folders/13_uJlr8gFjjSowE2fT2aXia5t2lEPuY3",
+      "candidateKit": "https://drive.google.com/file/d/1YnlFGXWQJYWcQRJohO6_0wG2Ld_RGXpF/view?usp=drivesdk",
+      "scenarioAtlas": "https://drive.google.com/file/d/1PZKVL8mK13QRwntZTT8bsQq6NcZh-1JW/view?usp=drivesdk",
+      "packageArchive": "https://drive.google.com/file/d/1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl/view?usp=drivesdk",
+      "verificationReport": "https://drive.google.com/file/d/1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s/view?usp=drivesdk",
+      "previousCandidateFolder": "https://drive.google.com/drive/folders/1wOJQ4X4SVnHsCPKAz4k4BR2HWxgqTLy7",
+      "standaloneReplay": "https://drive.google.com/file/d/12KDBa9bFKOHUaFYrDUfiRzVHOSfD4JTG/view",
+      "archiveSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7"
+    },
+    {
+      "id": "N11",
+      "package": "@gui3/charts",
+      "manifest": "https://drive.google.com/file/d/1lcC3H9-X20AarHUZiNAP9_PaZcFduTZC/view?usp=drivesdk",
+      "links": {
+        "runtime": [],
+        "peer": [
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "gates": [
+        "M6-Charts"
+      ],
+      "deliveryIndependent": true,
+      "planningStatus": "Latest Standard release 0.1.0, M6-Charts open",
+      "nextEvidence": "Replay the official Apache ECharts distribution, measure physical 60 Hz cadence, compare approved visual baselines, and complete native Code-OSS and manual accessibility checks. Track the isolated post-gap sample defect in the SVG offline bridge separately from the accepted two-row fixture.",
+      "releaseVersion": "0.1.0",
+      "releaseFolder": "https://drive.google.com/drive/folders/1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7",
+      "developmentFolder": "https://drive.google.com/drive/folders/1kY2sRcXb0fJLZVFbOeTlUO13lHmLW2sZ",
+      "packageArchive": "https://drive.google.com/file/d/1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC/view",
+      "archiveSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "scenarioAtlas": "https://drive.google.com/file/d/1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C/view",
+      "registry": "https://drive.google.com/file/d/1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p/view",
+      "verificationReport": "https://drive.google.com/file/d/1oinnZyogfVR8USxys_H4BPlv-GLcNa-l/view",
+      "gateRecord": "https://drive.google.com/file/d/10PIpQrZEKYTgnffnL6NfvNVKSlCwaJIK/view",
+      "previousCandidateFolder": "https://drive.google.com/drive/folders/1gW9HfTTGs4IIxS6Rr4sA68E1_Kwee8H3"
+    },
+    {
+      "id": "N12",
+      "package": "@gui3/patterns",
+      "manifest": "https://drive.google.com/file/d/1mdVfwP7Lbm4nnbukIAwJcFfSIPfmIMvm/view?usp=drivesdk",
+      "links": {
+        "runtime": [
+          "N07",
+          "N08",
+          "N09",
+          "N10",
+          "N11"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "gates": [
+        "M7"
+      ],
+      "deliveryIndependent": false,
+      "planningStatus": "Downstream composition",
+      "nextEvidence": "Compose one selection-preserving recipe from the packed tree, forms, table and charts. Verify navigation does not reset the subject."
+    },
+    {
+      "id": "N13",
+      "package": "@gui3/qa",
+      "manifest": "https://drive.google.com/file/d/1570V-JglO2wgmBMEHXCElcmurFpfsXfx/view?usp=drivesdk",
+      "links": {
+        "runtime": [
+          "N05",
+          "N06"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "gates": [
+        "M4"
+      ],
+      "deliveryIndependent": true,
+      "planningStatus": "Packed developer candidate with open replay findings and M4 checks",
+      "nextEvidence": "Fix the frozen fixture’s tab-list structure and the eight TypeScript errors in its N06 React examples. Provide a reproducible dependency install, rebuild the full-suite fixture from the packed N07 candidate, and verify keyboard access to the expanded preview. Investigate visual drift and review the original baseline before any update. Extend Firefox and WebKit CI and record native Code-OSS ICommandService and AuxiliaryWindow evidence. N08 Tree and N09 Forms integration remains M5 work.",
+      "candidateVersion": "0.1.0-alpha.1",
+      "developmentFolder": "https://drive.google.com/drive/folders/1_BO2TqOGCF6ixcndD3hNVwyk0FJp828z",
+      "candidateKit": "https://drive.google.com/file/d/1Sjusui4-p4Qg_Z5cOjYlx7XCo9Ba2-sl/view?usp=drivesdk",
+      "scenarioAtlas": "https://drive.google.com/file/d/1FPuVKQQBNqktisYBsLsbxekIwWZRUfr-/view?usp=drivesdk",
+      "packageArchive": "https://drive.google.com/file/d/1M74dnZR1Xc8lLmJB8Ejp1UOyr0IfswYV/view?usp=drivesdk",
+      "verificationReport": "https://docs.google.com/document/d/1jjeajQ0ObevYVNNPG8pTkWzvzUgxHB2MRwj3nDbchTA/edit?usp=drivesdk",
+      "reportedStandaloneRun": {
+        "engine": "HeadlessChrome 156",
+        "scopes": [
+          "standalone",
+          "same-origin browser secondary window"
+        ],
+        "runtimeSubjects": {
+          "N06": "0.1.0-alpha.2",
+          "N07": "0.1.0-alpha.2"
+        },
+        "smokeDurationSeconds": 4.14,
+        "smokeBudgetSeconds": 30,
+        "reportStatus": "Archived PASS; fresh frozen-fixture runs stop at the ARIA assertion"
+      },
+      "reviewReplay": {
+        "date": "2026-11-29",
+        "frozenFixture": {
+          "recordedRuntimeSubject": "N07 0.1.0-alpha.2",
+          "fullRun": "stopped at accessibility assertion",
+          "axeRule": "aria-required-children",
+          "diagnosticPixelMismatchPercent": 2.2606,
+          "allowedPixelMismatchPercent": 0.1,
+          "engines": [
+            "Chrome for Testing 156.0.8078.80",
+            "Chromium 158"
+          ],
+          "diagnosticPixelMismatchEngines": [
+            "Chrome for Testing 156.0.8078.80",
+            "Chromium 158"
+          ]
+        },
+        "currentContainerSupplement": {
+          "runtimeSubject": "N07 0.1.0-alpha.3",
+          "engines": [
+            "Chromium 158",
+            "Firefox 146"
+          ],
+          "geometry": {
+            "modeCombinations": 48,
+            "assertionsPassedPerEngine": 960
+          },
+          "pinnedPreviewWorkflow": "passed in both engines",
+          "expandedPreviewAccessibility": {
+            "viewportCssPixels": [
+              960,
+              540
+            ],
+            "axeRule": "scrollable-region-focusable",
+            "result": "failed in both engines"
+          },
+          "accessibilityScansPassedPerEngine": 3,
+          "accessibilityStatesPerEngine": 4
+        },
+        "sourceBuild": {
+          "freshBuild": "failed",
+          "typescriptErrors": 8,
+          "affectedPrimitiveFixtureProps": [
+            "Input",
+            "ToggleButton",
+            "Popover",
+            "IconButton"
+          ],
+          "compiledDistributionTestsPassed": 7,
+          "sourceLockfile": "missing"
+        },
+        "stagedFixValidation": {
+          "status": "Unreleased working sources",
+          "n07": "Four of four checked axe states passed in Chromium 158 and Firefox 146. Keyboard tests covered Tab, PageDown, Escape focus restoration and resize-dependent tab stops.",
+          "n13": "The staged tab-list correction cleared the ARIA finding. The frozen image baseline still differs by 2.2606% on Chrome for Testing 156 and Chromium 158.",
+          "n13Source": "Corrected source passed a strict locked build, lint across 11 files, manifest checks, all seven original tests and a server-render fixture check covering five accessible names and five command translations.",
+          "n07PatchedPreview": "https://drive.google.com/file/d/1akzRvjlgImwj1Zn7ol9DVvSE3dGKT-nQ/view?usp=drivesdk"
+        },
+        "evidence": "https://drive.google.com/file/d/1QXnqreSYmMBASBRZ1uEazjJ9hppX8t7o/view?usp=drivesdk"
+      }
+    },
+    {
+      "id": "N14",
+      "package": "@gui3/gallery",
+      "manifest": "https://drive.google.com/file/d/1PuL0PAlr8cFuZe4SZgBdVAQTyZ1OPPFU/view?usp=drivesdk",
+      "links": {
+        "runtime": [
+          "N02",
+          "N03",
+          "N06",
+          "N07",
+          "N08",
+          "N09",
+          "N10",
+          "N11",
+          "N12"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "gates": [
+        "M4",
+        "M7"
+      ],
+      "deliveryIndependent": false,
+      "planningStatus": "M4 harness, M7 full Gallery",
+      "nextEvidence": "Use an explicitly limited inventory during M4. Assemble the full package registries and copied-component verification for M7."
+    },
+    {
+      "id": "N15",
+      "package": "@gui3/codeoss-bridge",
+      "manifest": "https://drive.google.com/file/d/1z-BoaWtBbyP8Zly29mS4Kuot7lZY0627/view?usp=drivesdk",
+      "links": {
+        "runtime": [
+          "N02",
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "gates": [
+        "M0.5",
+        "M3",
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "planningStatus": "Host integration in phases",
+      "nextEvidence": "Exercise the M0.5 mount seam independently. Test keyboard ownership and open/close/disposal in a real secondary window for the M3/M5 reports."
+    },
+    {
+      "id": "N16",
+      "package": "@gui3/codeoss-app",
+      "manifest": "https://drive.google.com/file/d/1L4gIjiLvTb3epZvoWm6KXlFxztpLhIY_/view?usp=drivesdk",
+      "links": {
+        "runtime": [
+          "N02",
+          "N10",
+          "N11",
+          "N12",
+          "N15"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "gates": [
+        "M0.5",
+        "M8"
+      ],
+      "deliveryIndependent": false,
+      "planningStatus": "Fork pilot in phases",
+      "nextEvidence": "Record the M0.5 host feasibility result and complete M8 pilot parity only after the integrated bridge and feature engines are available."
+    }
+  ],
+  "openDecisions": [
+    {
+      "node": "N06",
+      "requirement": "PRM-REQ-004",
+      "finding": "N03 0.4.0 disabled-fg on editor-bg measures 2.17:1 in standalone light and 3.35:1 in standalone dark. N01 prescribes this role for disabled controls; the Wave target is 4.5:1 in all states.",
+      "resolution": "Reconcile the token or the all-states requirement upstream, then measure on actual control surfaces and active host overrides before M3 sign-off."
+    }
+  ],
+  "decisionTree": "https://gui3-ux-core-atlas.duongtu.chatgpt.site/package-decision-atlas.html#decisions",
+  "scenarioAtlas": "https://drive.google.com/file/d/1O9FggItWGvLg6aXp0ExJY_lBv_B54GDG/view?usp=drivesdk",
+  "candidateKit": "https://drive.google.com/file/d/1i_4iu5JO0VovtSIU83Ltwlzx0cA0Kbk7/view?usp=drivesdk",
+  "containerCandidateKit": "https://drive.google.com/file/d/1MkFxdw6-jLi8aBkDBB8vpHDi5Jy1qpy8/view?usp=drivesdk",
+  "containerScenarioAtlas": "https://drive.google.com/file/d/1fChCgZCCHy9zWxO7VfvCcpnQv5Jgkann/view?usp=drivesdk",
+  "containerLiveReview": "https://gui3-ux-core-atlas.duongtu.chatgpt.site/n07-container-atlas.html",
+  "decisionAtlasOffline": "https://drive.google.com/file/d/1bY6F01aM3-qqIa29X5AjOVSiy3_1U5bq/view",
+  "decisionAtlasSource": "https://drive.google.com/file/d/1OvQvUcDJ4dEOumzZgmpAl0nHU36GRmf6/view",
+  "decisionAtlasReview": {
+    "revision": "Iteration 0002 r1",
+    "acceptance": "https://drive.google.com/file/d/1E4QFCYFh7HSxxoAerieF-Q3dyF0yGLkk/view",
+    "replay": "https://drive.google.com/file/d/10J5prTVhPFsthA9cqM3KRwIYWW8Ti4SZ/view",
+    "routeManifest": "https://drive.google.com/file/d/1lX8tDesqHKqv3g4CJ0rD9SKkW1T4Urap/view",
+    "offlineSha256": "e54f600a35226b60b67d371dedf5bc02e34fb0cac939e039aa7d475fb85f9858",
+    "sourceSha256": "d43c8680bd0ec0df7457913cd46b79a00cc0f0c104acf97c9fa2278042cc65dd",
+    "liveSiteVersion": 11,
+    "liveScope": "The live Site retains historical alpha.1 routes. QA tested the released chart and two-row bridge host in the accepted offline chooser and locally served Site."
+  },
+  "previousDecisionAtlases": [
+    {
+      "label": "Earlier N10-only chooser",
+      "offline": "https://drive.google.com/file/d/1GtohBwBuOFfGKhEiewrTJt6jxRSNNUdJ/view",
+      "source": "https://drive.google.com/file/d/19JOhnI1AsAQO-TBD44gDB-eMKnOw5Cwx/view"
+    },
+    {
+      "label": "v11 chooser with N11 alpha.1",
+      "offline": "https://drive.google.com/file/d/17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb/view",
+      "source": "https://drive.google.com/file/d/1tPIkPDfDHBSKSvBOA-lPP8w_O6DGNQot/view"
+    }
+  ]
+}

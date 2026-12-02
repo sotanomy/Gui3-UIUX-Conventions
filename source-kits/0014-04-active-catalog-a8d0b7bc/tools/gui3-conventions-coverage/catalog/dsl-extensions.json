@@ -1,0 +1,296 @@
+{
+  "schemaVersion": "1.1.0",
+  "baselineOrigin": "tools/design-governance/policy/scenarios.schema.json",
+  "baselineCapabilities": {
+    "ops": [
+      "select",
+      "click",
+      "focus",
+      "press",
+      "key",
+      "wait",
+      "checkAttribute",
+      "checkFocus",
+      "checkVisible"
+    ],
+    "roles": [
+      "button",
+      "dialog",
+      "combobox",
+      "tab",
+      "treeitem",
+      "row",
+      "menuitem"
+    ],
+    "keys": [
+      "Enter",
+      "Escape",
+      "Tab",
+      "Space",
+      "ArrowDown",
+      "ArrowUp"
+    ],
+    "attributes": [
+      "aria-pressed",
+      "aria-selected",
+      "aria-expanded"
+    ]
+  },
+  "extensions": {
+    "ops": [
+      {
+        "op": "fill",
+        "requiredFields": [
+          "op",
+          "target",
+          "value"
+        ],
+        "optionalFields": [
+          "frame"
+        ],
+        "fieldTypes": {
+          "op": "const 'fill'",
+          "target": "TargetSelector",
+          "value": "string",
+          "frame": "string"
+        },
+        "playwrightSemantics": "Resolve target locator (within optional iframe selector `frame`) and call locator.fill(value).",
+        "expectedFailures": [
+          "FINDING.DSL.INVALID_STEP_SCHEMA when `value` is missing or non-string",
+          "FINDING.DSL.TARGET_NOT_EDITABLE when target is missing, disabled, or read-only"
+        ],
+        "usedByJourneys": [
+          "N06.COMBOBOX.KEYBOARD",
+          "N08.FILTER.EXPANSION_ORDER",
+          "N09.VALIDATION.SUMMARY_REPAIR",
+          "N09.DRAFT.RESET_DISCARD",
+          "N10.QUERY.SORT_FILTER_ZERO"
+        ]
+      },
+      {
+        "op": "checkValue",
+        "requiredFields": [
+          "op",
+          "target",
+          "value",
+          "fact"
+        ],
+        "optionalFields": [
+          "frame"
+        ],
+        "fieldTypes": {
+          "op": "const 'checkValue'",
+          "target": "TargetSelector",
+          "value": "string",
+          "fact": "string",
+          "frame": "string"
+        },
+        "playwrightSemantics": "Read locator.inputValue() and record boolean `observations[fact] = (actual === step.value)`; fail journey if false or unrecorded.",
+        "expectedFailures": [
+          "FINDING.DSL.INVALID_STEP_SCHEMA when `value` or `fact` is omitted",
+          "FINDING.DSL.OBSERVATION_FALSE when visible input value diverges from `step.value` (e.g. N09 draft leak)"
+        ],
+        "usedByJourneys": [
+          "N09.VALIDATION.SUMMARY_REPAIR",
+          "N09.DRAFT.RESET_DISCARD"
+        ]
+      },
+      {
+        "op": "checkCount",
+        "requiredFields": [
+          "op",
+          "target",
+          "count",
+          "fact"
+        ],
+        "optionalFields": [
+          "frame"
+        ],
+        "fieldTypes": {
+          "op": "const 'checkCount'",
+          "target": "TargetSelector",
+          "count": "integer >= 0",
+          "fact": "string",
+          "frame": "string"
+        },
+        "playwrightSemantics": "Evaluate `await locator.count() === step.count` and record boolean `observations[fact]`.",
+        "expectedFailures": [
+          "FINDING.DSL.INVALID_STEP_SCHEMA when `count` is negative or non-integer",
+          "FINDING.DSL.OBSERVATION_FALSE when rendered node count differs from `step.count`"
+        ],
+        "usedByJourneys": [
+          "N08.FILTER.EXPANSION_ORDER"
+        ]
+      },
+      {
+        "op": "setViewport",
+        "requiredFields": [
+          "op",
+          "width",
+          "height"
+        ],
+        "optionalFields": [],
+        "fieldTypes": {
+          "op": "const 'setViewport'",
+          "width": "integer >= 320",
+          "height": "integer >= 240"
+        },
+        "playwrightSemantics": "Call `await page.setViewportSize({ width: step.width, height: step.height })` and settle layout.",
+        "expectedFailures": [
+          "FINDING.DSL.INVALID_STEP_SCHEMA when `width < 320` or `height < 240`"
+        ],
+        "usedByJourneys": [
+          "N07.SASH.TOOLBAR_BREAKPOINTS"
+        ]
+      },
+      {
+        "op": "setTheme",
+        "requiredFields": [
+          "op",
+          "theme"
+        ],
+        "optionalFields": [],
+        "fieldTypes": {
+          "op": "const 'setTheme'",
+          "theme": "'light' | 'dark' | 'hc-light' | 'hc-dark'"
+        },
+        "playwrightSemantics": "Update `.gui3-root` / `document.documentElement` theme attribute (`data-gui3-theme` / `data-theme`) to `step.theme`.",
+        "expectedFailures": [
+          "FINDING.DSL.INVALID_STEP_SCHEMA when `theme` is outside {'light','dark','hc-light','hc-dark'}"
+        ],
+        "usedByJourneys": [
+          "N06.COMBOBOX.KEYBOARD"
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "role": "separator",
+        "usedByJourneys": [
+          "N07.SASH.TOOLBAR_BREAKPOINTS"
+        ]
+      },
+      {
+        "role": "toolbar",
+        "usedByJourneys": [
+          "N07.SASH.TOOLBAR_BREAKPOINTS"
+        ]
+      },
+      {
+        "role": "searchbox",
+        "usedByJourneys": [
+          "N08.FILTER.EXPANSION_ORDER",
+          "N10.QUERY.SORT_FILTER_ZERO"
+        ]
+      },
+      {
+        "role": "textbox",
+        "usedByJourneys": [
+          "N09.VALIDATION.SUMMARY_REPAIR",
+          "N09.DRAFT.RESET_DISCARD"
+        ]
+      },
+      {
+        "role": "region",
+        "usedByJourneys": [
+          "N09.VALIDATION.SUMMARY_REPAIR"
+        ]
+      },
+      {
+        "role": "columnheader",
+        "usedByJourneys": [
+          "N10.QUERY.SORT_FILTER_ZERO"
+        ]
+      },
+      {
+        "role": "checkbox",
+        "usedByJourneys": [
+          "N10.BULK.SELECTION_AND_CHART_RETURN"
+        ]
+      },
+      {
+        "role": "status",
+        "usedByJourneys": [
+          "N11.BOUNDARY.SPARSE_ZERO_VS_NULL"
+        ]
+      },
+      {
+        "role": "table",
+        "usedByJourneys": [
+          "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY"
+        ]
+      },
+      {
+        "role": "grid",
+        "usedByJourneys": [
+          "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY"
+        ]
+      },
+      {
+        "role": "link",
+        "usedByJourneys": [
+          "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY"
+        ]
+      }
+    ],
+    "keys": [
+      {
+        "key": "ArrowRight",
+        "usedByJourneys": [
+          "N07.SASH.TOOLBAR_BREAKPOINTS",
+          "N11.BOUNDARY.SPARSE_ZERO_VS_NULL"
+        ]
+      },
+      {
+        "key": "ArrowLeft",
+        "usedByJourneys": [
+          "N07.SASH.TOOLBAR_BREAKPOINTS"
+        ]
+      },
+      {
+        "key": "Home",
+        "usedByJourneys": [
+          "N11.BOUNDARY.SPARSE_ZERO_VS_NULL"
+        ]
+      },
+      {
+        "key": "End",
+        "usedByJourneys": [
+          "N10.BULK.SELECTION_AND_CHART_RETURN"
+        ]
+      }
+    ],
+    "attributes": [
+      {
+        "attribute": "aria-valuenow",
+        "usedByJourneys": [
+          "N07.SASH.TOOLBAR_BREAKPOINTS"
+        ]
+      },
+      {
+        "attribute": "data-mode",
+        "usedByJourneys": [
+          "N07.SASH.TOOLBAR_BREAKPOINTS"
+        ]
+      },
+      {
+        "attribute": "aria-invalid",
+        "usedByJourneys": [
+          "N09.DRAFT.RESET_DISCARD"
+        ]
+      },
+      {
+        "attribute": "aria-sort",
+        "usedByJourneys": [
+          "N10.QUERY.SORT_FILTER_ZERO"
+        ]
+      }
+    ],
+    "targetExtensions": {
+      "frame": "Optional CSS selector (e.g. 'iframe') scoping Playwright resolution via page.frameLocator(step.frame).",
+      "testId": "Optional `data-testid` selector resolved via scope.getByTestId(target.testId).",
+      "exact": "Optional boolean (default true in role lookup; set false when header contains nested resize handle text such as 'Row ID Resize Row ID')."
+    }
+  },
+  "validationCasesPath": "tools/gui3-conventions-coverage/fixtures/contracts/dsl/dsl-extension-cases.json"
+}

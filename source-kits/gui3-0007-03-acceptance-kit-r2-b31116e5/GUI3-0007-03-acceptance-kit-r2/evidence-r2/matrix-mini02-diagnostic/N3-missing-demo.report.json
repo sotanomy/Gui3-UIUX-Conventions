@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "gui3-release-verification/v1",
+  "overallStatus": "failed",
+  "exitCode": 1,
+  "release": "2026-11-30-r4-miniature",
+  "inputsUntouched": true,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "inputs": {
+    "selection": {
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json",
+      "sha256": "8aa93be8b1eb429a2b8ff64a17e2919c7335aad63e83be96f0714cba7d9b192b"
+    },
+    "runtimeZip": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N3-missing-demo/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip",
+      "exists": true,
+      "bytes": 8723,
+      "sha256": "2d22bd691c4c9568998dcc9244657c040b244765d7a88bccab511aa1699bef6b"
+    },
+    "repoZip": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N3-missing-demo/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip",
+      "exists": true,
+      "bytes": 9434,
+      "sha256": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2"
+    },
+    "bundle": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N3-missing-demo/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle",
+      "exists": true,
+      "bytes": 7205,
+      "sha256": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0"
+    },
+    "checksums": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N3-missing-demo/release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256",
+      "exists": true,
+      "bytes": 388,
+      "sha256": "17d7b550e6e18b6b8a687ec40ba8d9a9fefb5afec9964616cb0bc939b54a7648"
+    },
+    "driveInventory": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N3-missing-demo/drive-inventory.json",
+      "exists": true,
+      "bytes": 6816,
+      "sha256": "61b9208063d4de0c307b0fe9cf492c2becbd5b331fa99595e570ef8c0f418136"
+    }
+  },
+  "sections": {
+    "outer_receipt": {
+      "status": "passed",
+      "receiptSha256": "17d7b550e6e18b6b8a687ec40ba8d9a9fefb5afec9964616cb0bc939b54a7648",
+      "entries": {
+        "runtime_zip": {
+          "receiptFilename": "GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip",
+          "expectedSha256": "2d22bd691c4c9568998dcc9244657c040b244765d7a88bccab511aa1699bef6b",
+          "localFilename": "GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip",
+          "observedSha256": "2d22bd691c4c9568998dcc9244657c040b244765d7a88bccab511aa1699bef6b",
+          "bytes": 8723,
+          "status": "passed"
+        },
+        "repo_zip": {
+          "receiptFilename": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip",
+          "expectedSha256": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+          "localFilename": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip",
+          "observedSha256": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+          "bytes": 9434,
+          "status": "passed"
+        },
+        "bundle": {
+          "receiptFilename": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle",
+          "expectedSha256": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+          "localFilename": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle",
+          "observedSha256": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+          "bytes": 7205,
+          "status": "passed"
+        }
+      }
+    },
+    "runtime_membership": {
+      "status": "failed",
+      "totalMembers": 17,
+      "expectedMembers": 18,
+      "manifestListedMembers": 15
+    },
+    "runtime_hashes": {
+      "status": "passed",
+      "verifiedMemberHashes": 17
+    },
+    "packages": {
+      "status": "passed",
+      "selectedPackageCount": 4,
+      "verifiedIdentities": [
+        "@gui3/charts@0.1.0",
+        "@gui3/echarts-offline-bridge@5.6.1",
+        "@gui3/containers@0.1.0-alpha.4",
+        "@gui3/table@0.1.0-alpha.2"
+      ],
+      "formalPins": {
+        "@gui3/charts": "0.1.0"
+      }
+    },
+    "demos": {
+      "status": "failed",
+      "distinctDedicatedDemos": 4
+    },
+    "compatibility": {
+      "status": "passed",
+      "compatibilityArchives": [
+        "compatibility/gui3-containers-0.1.0-alpha.3.tgz"
+      ],
+      "lockedExternalPeerCount": 1
+    },
+    "references": {
+      "status": "passed",
+      "localReferenceAssets": [
+        "packages/gui3-table/gui3-table-atlas/Table-Atlas-2.7.3.html",
+        "packages/gui3-table/gui3-table-atlas/table-atlas-configured-table-2.7.3.tgz",
+        "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1.html",
+        "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1-source.zip"
+      ],
+      "optionalExternalAssets": [
+        "ui-container-atlas-v0.8.1-html.zip"
+      ]
+    },
+    "held_exclusions": {
+      "status": "passed",
+      "heldIdentitiesChecked": [
+        "@gui3/patterns@0.1.0-alpha.1"
+      ]
+    },
+    "git_parity": {
+      "tag": "release/repo-2026-11-30-r4",
+      "repoZipTrackedFiles": 16,
+      "repoZipTree": "71a15e1d3508e928b4d0efa399e93b51b5d61985",
+      "repoZipComment": "4c17d51b5d6de25e6657a7c523a8360da7c5e7d9",
+      "repoZipRootCheckExitCode": 0,
+      "advertisedRefs": [
+        "HEAD",
+        "refs/heads/main",
+        "refs/tags/release/repo-2026-11-30-r3.1",
+        "refs/tags/release/repo-2026-11-30-r4"
+      ],
+      "cloneDefaultBranch": "main",
+      "mainCommit": "4c17d51b5d6de25e6657a7c523a8360da7c5e7d9",
+      "peeledTagCommit": "4c17d51b5d6de25e6657a7c523a8360da7c5e7d9",
+      "bundleTree": "71a15e1d3508e928b4d0efa399e93b51b5d61985",
+      "bundleCloneRootCheckExitCode": 0,
+      "zipMatchesBundleTag": true,
+      "status": "passed"
+    },
+    "drive_snapshot": {
+      "status": "failed",
+      "observationMode": "offline_snapshot",
+      "capturedAt": "2026-11-30T12:00:00Z",
+      "observedItemCount": 28,
+      "liveDriveObservation": {
+        "status": "unverified",
+        "mode": "offline_no_credentials",
+        "detail": "Offline verifier performs zero live Google Drive API requests; Drive checks use the supplied dated snapshot."
+      }
+    },
+    "strict_consumer_replay": {
+      "status": "untested",
+      "detail": "Pass --run-strict-consumer to execute offline strict shared-host npm replay."
+    }
+  },
+  "findingCount": 5,
+  "findings": [
+    {
+      "layer": "runtime_membership",
+      "severity": "error",
+      "code": "MISSING_RUNTIME_MEMBER",
+      "target": "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+      "expected": {
+        "present": true,
+        "role": "dedicated_demo_atlas",
+        "sha256": "e9063de904ab98dcfc8a3683d2011208c64ceab2f1ce0f62d23a54864525f51c"
+      },
+      "observed": "missing",
+      "message": "Expected dedicated_demo_atlas member 'packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html' is missing from runtime ZIP."
+    },
+    {
+      "layer": "demos",
+      "severity": "error",
+      "code": "MISSING_DEDICATED_DEMO",
+      "target": "@gui3/table@0.1.0-alpha.2",
+      "expected": {
+        "member": "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+        "sha256": "e9063de904ab98dcfc8a3683d2011208c64ceab2f1ce0f62d23a54864525f51c"
+      },
+      "observed": "missing",
+      "message": "Missing dedicated offline demo 'packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html' for @gui3/table@0.1.0-alpha.2."
+    },
+    {
+      "layer": "demos",
+      "severity": "error",
+      "code": "BROKEN_START_HERE_LINK",
+      "target": "START-HERE.html",
+      "expected": "existing archive member 'packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html'",
+      "observed": "missing target",
+      "message": "START-HERE.html links to missing relative path 'packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html'."
+    },
+    {
+      "layer": "drive_snapshot",
+      "severity": "error",
+      "code": "DRIVE_RELEASE_FILE_MISMATCH",
+      "target": "1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO",
+      "expected": 9303,
+      "observed": 8723,
+      "message": "Drive byte size mismatch for 'GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip' (1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO)."
+    },
+    {
+      "layer": "drive_snapshot",
+      "severity": "error",
+      "code": "DRIVE_RELEASE_FILE_MISMATCH",
+      "target": "1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO",
+      "expected": "f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54",
+      "observed": "2d22bd691c4c9568998dcc9244657c040b244765d7a88bccab511aa1699bef6b",
+      "message": "Drive recorded SHA-256 mismatch for 'GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip' (1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO)."
+    }
+  ]
+}

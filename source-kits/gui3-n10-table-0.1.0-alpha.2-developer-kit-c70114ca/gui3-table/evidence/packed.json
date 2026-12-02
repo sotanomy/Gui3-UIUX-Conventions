@@ -1,0 +1,337 @@
+{
+  "name": "@gui3/table",
+  "version": "0.1.0-alpha.2",
+  "archiveSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+  "fixtureSha256": "4080044815c1193de1b5f44c81b2309c61259694ac1ef83afaf36bb1f08aaf93",
+  "installLog": "added 15 packages in 633ms\nInstalled @gui3/table@0.1.0-alpha.2 into /tmp/gui3-table-consumer-5LBbCa from local archives.",
+  "freshConsumerUnitTests": {
+    "status": "passed",
+    "testCount": 11,
+    "tap": "TAP version 13\n# Subtest: client query sorts numerical values and preserves the type of zero-valued IDs\nok 1 - client query sorts numerical values and preserves the type of zero-valued IDs\n  ---\n  duration_ms: 11.708004\n  type: 'test'\n  ...\n# Subtest: facet counts retain alternative exact values, apply other constraints and precede pagination\nok 2 - facet counts retain alternative exact values, apply other constraints and precede pagination\n  ---\n  duration_ms: 5.849357\n  type: 'test'\n  ...\n# Subtest: two consumers have independently owned selection stores\nok 3 - two consumers have independently owned selection stores\n  ---\n  duration_ms: 0.501669\n  type: 'test'\n  ...\n# Subtest: registry entry points and recipes resolve through the public export map\nok 4 - registry entry points and recipes resolve through the public export map\n  ---\n  duration_ms: 20.754055\n  type: 'test'\n  ...\n# Subtest: selection mutations preserve older snapshots and distinct numeric and string IDs\nok 5 - selection mutations preserve older snapshots and distinct numeric and string IDs\n  ---\n  duration_ms: 1.360423\n  type: 'test'\n  ...\n# Subtest: matching selection remains a query plus sparse exclusions, including zero\nok 6 - matching selection remains a query plus sparse exclusions, including zero\n  ---\n  duration_ms: 1.17774\n  type: 'test'\n  ...\n# Subtest: single-row selection replaces prior IDs with the last selected ID\nok 7 - single-row selection replaces prior IDs with the last selected ID\n  ---\n  duration_ms: 0.203703\n  type: 'test'\n  ...\n# Subtest: multiword search spans columns and sort breaks ties using the secondary column\nok 8 - multiword search spans columns and sort breaks ties using the secondary column\n  ---\n  duration_ms: 7.970347\n  type: 'test'\n  ...\n# Subtest: missing values stay last in both directions and secondary sort resolves missing ties\nok 9 - missing values stay last in both directions and secondary sort resolves missing ties\n  ---\n  duration_ms: 2.142032\n  type: 'test'\n  ...\n# Subtest: search and exact facet counts handle false, zero, blanks and unlisted values\nok 10 - search and exact facet counts handle false, zero, blanks and unlisted values\n  ---\n  duration_ms: 2.872548\n  type: 'test'\n  ...\n# Subtest: paging without columns preserves row identities and input order\nok 11 - paging without columns preserves row identities and input order\n  ---\n  duration_ms: 1.394441\n  type: 'test'\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 378.434594\n"
+  },
+  "installedGraph": {
+    "version": "1.0.0",
+    "name": "gui3-table-consumer",
+    "dependencies": {
+      "@gui3/containers": {
+        "version": "0.1.0-alpha.3",
+        "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/gui3-containers-0.1.0-alpha.3.tgz",
+        "overridden": false,
+        "dependencies": {
+          "@gui3/primitives": {
+            "version": "0.1.0-alpha.2"
+          },
+          "@gui3/tokens": {
+            "version": "0.4.0"
+          },
+          "@gui3/ux-core": {
+            "version": "0.1.0"
+          },
+          "react-dom": {
+            "version": "19.2.0"
+          },
+          "react": {
+            "version": "19.2.0"
+          }
+        }
+      },
+      "@gui3/primitives": {
+        "version": "0.1.0-alpha.2",
+        "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/gui3-primitives-0.1.0-alpha.2.tgz",
+        "overridden": false,
+        "dependencies": {
+          "@gui3/tokens": {
+            "version": "0.4.0"
+          },
+          "@gui3/ux-core": {
+            "version": "0.1.0"
+          },
+          "react-dom": {
+            "version": "19.2.0"
+          },
+          "react": {
+            "version": "19.2.0"
+          }
+        }
+      },
+      "@gui3/table": {
+        "version": "0.1.0-alpha.2",
+        "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/gui3-table-0.1.0-alpha.2.tgz",
+        "overridden": false,
+        "dependencies": {
+          "@gui3/containers": {
+            "version": "0.1.0-alpha.3"
+          },
+          "@gui3/primitives": {
+            "version": "0.1.0-alpha.2"
+          },
+          "@gui3/tokens": {
+            "version": "0.4.0"
+          },
+          "@gui3/ux-core": {
+            "version": "0.1.0"
+          },
+          "@tanstack/react-store": {
+            "version": "0.11.4",
+            "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/tanstack-react-store-0.11.4.tgz",
+            "overridden": false,
+            "dependencies": {
+              "@tanstack/store": {
+                "version": "0.11.3"
+              },
+              "@types/react": {},
+              "react-dom": {
+                "version": "19.2.0"
+              },
+              "react": {
+                "version": "19.2.0"
+              },
+              "use-sync-external-store": {
+                "version": "1.7.0",
+                "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/use-sync-external-store-1.7.0.tgz",
+                "overridden": false,
+                "dependencies": {
+                  "react": {
+                    "version": "19.2.0"
+                  }
+                }
+              }
+            }
+          },
+          "@tanstack/react-table": {
+            "version": "9.3.1",
+            "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/tanstack-react-table-9.3.1.tgz",
+            "overridden": false,
+            "dependencies": {
+              "@tanstack/react-store": {
+                "version": "0.11.4"
+              },
+              "@tanstack/table-core": {
+                "version": "9.3.1"
+              },
+              "react": {
+                "version": "19.2.0"
+              }
+            }
+          },
+          "@tanstack/react-virtual": {
+            "version": "3.14.28",
+            "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/tanstack-react-virtual-3.14.28.tgz",
+            "overridden": false,
+            "dependencies": {
+              "@tanstack/virtual-core": {
+                "version": "3.19.13",
+                "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/tanstack-virtual-core-3.19.13.tgz",
+                "overridden": false
+              },
+              "react-dom": {
+                "version": "19.2.0"
+              },
+              "react": {
+                "version": "19.2.0"
+              }
+            }
+          },
+          "@tanstack/store": {
+            "version": "0.11.3",
+            "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/tanstack-store-0.11.3.tgz",
+            "overridden": false
+          },
+          "@tanstack/table-core": {
+            "version": "9.3.1",
+            "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/tanstack-table-core-9.3.1.tgz",
+            "overridden": false,
+            "dependencies": {
+              "@tanstack/store": {
+                "version": "0.11.3"
+              }
+            }
+          },
+          "react-dom": {
+            "version": "19.2.0"
+          },
+          "react": {
+            "version": "19.2.0"
+          }
+        }
+      },
+      "@gui3/tokens": {
+        "version": "0.4.0",
+        "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/gui3-tokens-0.4.0.tgz",
+        "overridden": false
+      },
+      "@gui3/ux-core": {
+        "version": "0.1.0",
+        "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/gui3-ux-core-0.1.0.tgz",
+        "overridden": false,
+        "dependencies": {
+          "@gui3/tokens": {
+            "version": "0.4.0"
+          },
+          "react-dom": {
+            "version": "19.2.0"
+          },
+          "react": {
+            "version": "19.2.0"
+          }
+        }
+      },
+      "react-dom": {
+        "version": "19.2.0",
+        "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/react-dom-19.2.0.tgz",
+        "overridden": false,
+        "dependencies": {
+          "react": {
+            "version": "19.2.0"
+          },
+          "scheduler": {
+            "version": "0.27.0",
+            "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/scheduler-0.27.0.tgz",
+            "overridden": false
+          }
+        }
+      },
+      "react": {
+        "version": "19.2.0",
+        "resolved": "file:/tmp/gui3-table-consumer-5LBbCa/vendor/react-19.2.0.tgz",
+        "overridden": false
+      }
+    }
+  },
+  "budget": {
+    "gzipLimitBytes": 15000,
+    "alsoCompareKiB": 15360,
+    "jsMinBytes": 129117,
+    "jsGzipBytes": 38684,
+    "wrapperOnlyDiagnosticGzipBytes": 10450,
+    "cssMinBytes": 8856,
+    "cssGzipBytes": 1985,
+    "combinedGzipBytes": 40512,
+    "externals": [
+      "@gui3/tokens",
+      "@gui3/ux-core",
+      "@gui3/primitives",
+      "@gui3/containers",
+      "react",
+      "react-dom"
+    ],
+    "inputs": [
+      "node_modules/@tanstack/react-store/dist/createStoreContext.js",
+      "node_modules/@tanstack/store/dist/alien.js",
+      "node_modules/@tanstack/store/dist/atom.js",
+      "node_modules/@tanstack/store/dist/store.js",
+      "node_modules/@tanstack/store/dist/shallow.js",
+      "node_modules/@tanstack/store/dist/compare.js",
+      "node_modules/@tanstack/store/dist/index.js",
+      "node_modules/@tanstack/react-store/dist/useCreateAtom.js",
+      "node_modules/@tanstack/react-store/dist/useCreateStore.js",
+      "node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.production.js",
+      "node_modules/use-sync-external-store/shim/index.js",
+      "node_modules/use-sync-external-store/cjs/use-sync-external-store-shim/with-selector.production.js",
+      "node_modules/use-sync-external-store/shim/with-selector.js",
+      "node_modules/@tanstack/react-store/dist/useSelector.js",
+      "node_modules/@tanstack/react-store/dist/useAtom.js",
+      "node_modules/@tanstack/react-store/dist/_useStore.js",
+      "node_modules/@tanstack/react-store/dist/useStore.js",
+      "node_modules/@tanstack/react-store/dist/index.js",
+      "node_modules/@tanstack/table-core/dist/utils.js",
+      "node_modules/@tanstack/table-core/dist/core/cells/coreCellsFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/core/cells/coreCellsFeature.js",
+      "node_modules/@tanstack/table-core/dist/core/columns/constructColumn.js",
+      "node_modules/@tanstack/table-core/dist/core/featureStubs.js",
+      "node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/core/columns/coreColumnsFeature.js",
+      "node_modules/@tanstack/table-core/dist/core/headers/constructHeader.js",
+      "node_modules/@tanstack/table-core/dist/core/headers/buildHeaderGroups.js",
+      "node_modules/@tanstack/table-core/dist/core/headers/coreHeadersFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/core/headers/coreHeadersFeature.js",
+      "node_modules/@tanstack/table-core/dist/core/rows/constructRow.js",
+      "node_modules/@tanstack/table-core/dist/core/row-models/createCoreRowModel.js",
+      "node_modules/@tanstack/table-core/dist/core/row-models/coreRowModelsFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/core/row-models/coreRowModelsFeature.js",
+      "node_modules/@tanstack/table-core/dist/core/cells/constructCell.js",
+      "node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/core/rows/coreRowsFeature.js",
+      "node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/core/table/coreTablesFeature.js",
+      "node_modules/@tanstack/table-core/dist/core/coreFeatures.js",
+      "node_modules/@tanstack/table-core/dist/helpers/columnHelper.js",
+      "node_modules/@tanstack/table-core/dist/helpers/metaHelper.js",
+      "node_modules/@tanstack/table-core/dist/helpers/tableFeatures.js",
+      "node_modules/@tanstack/table-core/dist/helpers/tableOptions.js",
+      "node_modules/@tanstack/table-core/dist/core/reactivity/coreReactivityFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/core/table/constructTable.js",
+      "node_modules/@tanstack/table-core/dist/features/cell-selection/cellSelectionGeometry.js",
+      "node_modules/@tanstack/table-core/dist/features/cell-selection/cellSelectionFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/cell-selection/cellSelectionFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/cell-spanning/cellSpanningFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/cell-spanning/cellSpanningFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/column-faceting/columnFacetingFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/column-faceting/columnFacetingFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/row-aggregation/rowAggregationFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/row-aggregation/rowAggregationFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/column-filtering/columnFilteringFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/column-filtering/columnFilteringFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/column-ordering/columnOrderingFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/column-grouping/columnGroupingFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/column-grouping/columnGroupingFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/column-ordering/columnOrderingFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/column-pinning/columnPinningFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/column-pinning/orderByColumnPinning.js",
+      "node_modules/@tanstack/table-core/dist/features/column-pinning/columnPinningFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/column-sizing/columnSizingFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/column-resizing/columnResizingFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/column-resizing/columnResizingFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/column-sizing/columnSizingFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/column-visibility/columnVisibilityFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/column-visibility/columnVisibilityFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/column-filtering/filterFns.js",
+      "node_modules/@tanstack/table-core/dist/features/global-filtering/globalFilteringFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/global-filtering/globalFilteringFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/row-expanding/rowExpandingFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/row-expanding/createExpandedRowModel.js",
+      "node_modules/@tanstack/table-core/dist/features/row-expanding/rowExpandingFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/row-pagination/rowPaginationFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/row-pagination/rowPaginationFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/row-pinning/rowPinningFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/row-pinning/rowPinningFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/row-selection/rowSelectionFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/row-selection/rowSelectionFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/row-sorting/sortFns.js",
+      "node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.utils.js",
+      "node_modules/@tanstack/table-core/dist/features/row-sorting/rowSortingFeature.js",
+      "node_modules/@tanstack/table-core/dist/features/stockFeatures.js",
+      "node_modules/@tanstack/table-core/dist/features/row-aggregation/aggregationFns.js",
+      "node_modules/@tanstack/table-core/dist/features/column-faceting/createFacetedMinMaxValues.js",
+      "node_modules/@tanstack/table-core/dist/features/column-filtering/filterRowsUtils.js",
+      "node_modules/@tanstack/table-core/dist/features/column-faceting/createFacetedRowModel.js",
+      "node_modules/@tanstack/table-core/dist/features/column-faceting/createFacetedUniqueValues.js",
+      "node_modules/@tanstack/table-core/dist/features/column-filtering/createFilteredRowModel.js",
+      "node_modules/@tanstack/table-core/dist/features/column-grouping/createGroupedRowModel.js",
+      "node_modules/@tanstack/table-core/dist/features/row-pagination/createPaginatedRowModel.js",
+      "node_modules/@tanstack/table-core/dist/features/row-sorting/createSortedRowModel.js",
+      "node_modules/@tanstack/table-core/dist/index.js",
+      "node_modules/@tanstack/table-core/dist/store-reactivity-bindings.js",
+      "node_modules/@tanstack/virtual-core/dist/esm/lazy-measurements.js",
+      "node_modules/@tanstack/virtual-core/dist/esm/utils.js",
+      "node_modules/@tanstack/virtual-core/dist/esm/scroll-classifier.js",
+      "node_modules/@tanstack/virtual-core/dist/esm/ios-gesture.js",
+      "node_modules/@tanstack/virtual-core/dist/esm/index.js",
+      "node_modules/@tanstack/react-virtual/dist/esm/index.js",
+      "node_modules/@tanstack/react-table/dist/FlexRender.js",
+      "node_modules/@tanstack/react-table/dist/Subscribe.js",
+      "node_modules/@tanstack/table-core/dist/core/reactivity/renderPhaseReactivity.js",
+      "node_modules/@tanstack/table-core/dist/reactivity.js",
+      "node_modules/@tanstack/react-table/dist/reactivity.js",
+      "node_modules/@tanstack/table-core/dist/static-functions.js",
+      "node_modules/@tanstack/react-table/dist/useTable.js",
+      "node_modules/@tanstack/react-table/dist/createTableHook.js",
+      "node_modules/@tanstack/react-table/dist/createTableHookContexts.js",
+      "node_modules/@tanstack/react-table/dist/index.js",
+      "node_modules/@gui3/table/dist/index.js",
+      "<stdin>"
+    ],
+    "basis": "Minified production IIFE retaining the entire exported Tier 1 grid; only GUI3 and React host peers external. CSS reported separately and in combination.",
+    "gate": "failed"
+  }
+}

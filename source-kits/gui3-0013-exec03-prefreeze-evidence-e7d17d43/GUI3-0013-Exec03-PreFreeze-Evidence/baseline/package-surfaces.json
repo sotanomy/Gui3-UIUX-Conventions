@@ -1,0 +1,223 @@
+{
+ "@gui3/atlas-framework": {
+  "exports": [
+   ".",
+   "./casebook",
+   "./package.json",
+   "./registry",
+   "./styles.css"
+  ],
+  "peers": {
+   "@gui3/tokens": "0.4.0",
+   "@gui3/ux-core": "0.1.0"
+  }
+ },
+ "@gui3/charts": {
+  "exports": [
+   ".",
+   "./AreaChart",
+   "./BarChart",
+   "./Heatmap",
+   "./LineChart",
+   "./ScatterChart",
+   "./Sparkline",
+   "./echarts-options",
+   "./node.graph.json",
+   "./package.json",
+   "./registry",
+   "./registry/charts.registry.json",
+   "./registry/charts.registry.schema.json",
+   "./registry/node.graph.schema.json",
+   "./styles.css"
+  ],
+  "peers": {
+   "@gui3/tokens": "0.4.0",
+   "@gui3/ux-core": "0.1.0",
+   "@gui3/primitives": "0.1.0-alpha.2",
+   "@gui3/containers": "0.1.0-alpha.3"
+  }
+ },
+ "@gui3/containers": {
+  "exports": [
+   ".",
+   "./package.json",
+   "./registry",
+   "./registry/containers.registry.json",
+   "./styles.css"
+  ],
+  "peers": {
+   "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
+   "@gui3/tokens": "^0.4.0",
+   "@gui3/ux-core": "^0.1.0"
+  }
+ },
+ "@gui3/echarts-offline-bridge": {
+  "exports": [
+   ".",
+   "./package.json"
+  ],
+  "peers": {}
+ },
+ "@gui3/forms": {
+  "exports": [
+   ".",
+   "./ArrayField",
+   "./HexAddressField",
+   "./InspectorRow",
+   "./NumericField",
+   "./PropertyInspector",
+   "./SchemaForm",
+   "./ValidationSummary",
+   "./package.json",
+   "./registry",
+   "./registry/forms.registry.json",
+   "./schema",
+   "./styles.css",
+   "./validation"
+  ],
+  "peers": {
+   "@gui3/containers": "0.1.0-alpha.2 || 0.1.0-alpha.3",
+   "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
+   "@gui3/tokens": "^0.4.0",
+   "@gui3/ux-core": "^0.1.0"
+  }
+ },
+ "@gui3/lint": {
+  "exports": [
+   ".",
+   "./eslint",
+   "./eslint-config",
+   "./registry",
+   "./stylelint",
+   "./stylelint-config"
+  ],
+  "peers": {
+   "@gui3/tokens": "^0.4.0 || ^1.0.0",
+   "@gui3/standards": "^0.4.1 || ^1.0.0",
+   "@gui3/icons-meta": "*"
+  }
+ },
+ "@gui3/primitives": {
+  "exports": [
+   ".",
+   "./Badge",
+   "./Button",
+   "./ButtonGroup",
+   "./CloseButton",
+   "./Combobox",
+   "./CopyButton",
+   "./DropdownButton",
+   "./HoverCard",
+   "./IconButton",
+   "./Input",
+   "./Kbd",
+   "./Popover",
+   "./SegmentedButton",
+   "./Select",
+   "./Skeleton",
+   "./SplitButton",
+   "./ToggleButton",
+   "./Tooltip",
+   "./package.json",
+   "./registry",
+   "./registry/primitives.registry.json",
+   "./styles.css"
+  ],
+  "peers": {
+   "@gui3/tokens": "^0.4.0",
+   "@gui3/ux-core": "^0.1.0"
+  }
+ },
+ "@gui3/qa": {
+  "exports": [
+   ".",
+   "./a11y",
+   "./browser",
+   "./contrast",
+   "./fixtures",
+   "./fonts/custom-icons.css",
+   "./fonts/custom-icons.woff2",
+   "./fonts/gui3-icon.css",
+   "./geometry",
+   "./host",
+   "./matrix",
+   "./node.graph.json",
+   "./package.json",
+   "./report",
+   "./styles.css",
+   "./visual"
+  ],
+  "peers": {
+   "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2 || ^0.1.0",
+   "@gui3/tokens": "^0.4.0",
+   "@gui3/ux-core": "^0.1.0"
+  }
+ },
+ "@gui3/standards": {
+  "exports": [
+   "./node.graph.json",
+   "./pro-desktop-checklist.json",
+   "./workbench.json"
+  ],
+  "peers": {}
+ },
+ "@gui3/table": {
+  "exports": [
+   ".",
+   "./node.graph.json",
+   "./package.json",
+   "./registry/node.graph.schema.json",
+   "./registry/table.registry.json",
+   "./registry/table.registry.schema.json",
+   "./styles.css"
+  ],
+  "peers": {
+   "@gui3/tokens": "0.4.0",
+   "@gui3/ux-core": "0.1.0",
+   "@gui3/primitives": "0.1.0-alpha.2",
+   "@gui3/containers": "0.1.0-alpha.3"
+  }
+ },
+ "@gui3/tokens": {
+  "exports": [
+   ".",
+   "./geometry.dtcg.json",
+   "./package.json",
+   "./palette.dtcg.json",
+   "./profiles",
+   "./registry",
+   "./registry/tokens.registry.json",
+   "./tokens.css"
+  ],
+  "peers": {}
+ },
+ "@gui3/tree": {
+  "exports": [
+   ".",
+   "./node.graph.json",
+   "./package.json",
+   "./registry",
+   "./registry/tree.registry.json",
+   "./styles.css"
+  ],
+  "peers": {
+   "@gui3/ux-core": "0.1.0",
+   "@gui3/primitives": "0.1.0-alpha.2",
+   "@gui3/containers": "0.1.0-alpha.3"
+  }
+ },
+ "@gui3/ux-core": {
+  "exports": [
+   ".",
+   "./dom",
+   "./icons",
+   "./icons/commercial",
+   "./package.json",
+   "./registry",
+   "./registry/ux-core.registry.json"
+  ],
+  "peers": {
+   "@gui3/tokens": "^0.4.0"
+  }
+ }
+}

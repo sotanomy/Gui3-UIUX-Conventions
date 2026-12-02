@@ -1,0 +1,1431 @@
+{
+  "schema": "gui3.iteration.evidence-ledger.v1",
+  "iteration": "0002",
+  "recordedAt": "2026-11-30T00:20:00Z",
+  "executor": {
+    "slot": "01",
+    "agent": "Gemini Carbon A",
+    "role": "Reconcile release and Dev evidence & draft minimal before/after index diff",
+    "assignmentDocId": "1C34ZZ2eMGylUPMOdX4ozxs3xvYcgFqdWvoB_Lji8M-s",
+    "assignmentDocUrl": "https://docs.google.com/document/d/1C34ZZ2eMGylUPMOdX4ozxs3xvYcgFqdWvoB_Lji8M-s/edit",
+    "executionPlanId": "1xhKiyghYvifO45rZY0DTLea-naJ8n4qGduWB6FtLurI",
+    "executionPlanUrl": "https://docs.google.com/document/d/1xhKiyghYvifO45rZY0DTLea-naJ8n4qGduWB6FtLurI/edit",
+    "iterationWorkspaceId": "1Tutpsz-3ZsS622nsoqveD5s18oEKR5PI",
+    "iterationWorkspaceUrl": "https://drive.google.com/drive/folders/1Tutpsz-3ZsS622nsoqveD5s18oEKR5PI",
+    "outputFolderId": "1Y1bkdW9nRfxAjhByrr0n-CH0Lnn-GFld",
+    "outputFolderUrl": "https://drive.google.com/drive/folders/1Y1bkdW9nRfxAjhByrr0n-CH0Lnn-GFld",
+    "sharedIndexWriteExecuted": false,
+    "releasedBytesModified": false,
+    "cacheUsage": "unmeasured"
+  },
+  "reusableInputsReadyForImmediateStaging": {
+    "readyForExecutor04": true,
+    "summary": "All Iteration 0001 upstream package, registry, demo, two-row host, and baseline chooser/source artifacts were re-downloaded and verified byte-for-byte by Drive ID and SHA-256. Executor 04 can stage immediately without rerunning Slot 01 or Slot 02 builds.",
+    "verifiedArtifacts": {
+      "chartsReleaseTarball": {
+        "package": "@gui3/charts",
+        "version": "0.1.0",
+        "filename": "gui3-charts-0.1.0.tgz",
+        "latestStandardDriveId": "1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC",
+        "latestStandardUrl": "https://drive.google.com/file/d/1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC/view",
+        "devCopyDriveId": "19vkXedZBvfUhDrpcAJbZRrxqbirUEYT_",
+        "devCopyUrl": "https://drive.google.com/file/d/19vkXedZBvfUhDrpcAJbZRrxqbirUEYT_/view",
+        "bytes": 38238,
+        "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+        "latestMatchesDevByteForByte": true,
+        "matchesSha256SumsTxt": true
+      },
+      "stableChartsDemo": {
+        "filename": "GUI3-Charts-Atlas-0.1.0.html",
+        "latestStandardDriveId": "1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C",
+        "latestStandardUrl": "https://drive.google.com/file/d/1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C/view",
+        "devCopyDriveId": "1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3",
+        "devCopyUrl": "https://drive.google.com/file/d/1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3/view",
+        "bytes": 408061,
+        "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+        "latestMatchesDevByteForByte": true,
+        "matchesSha256SumsTxt": true
+      },
+      "stableChartsRegistry": {
+        "filename": "charts.registry.json",
+        "latestStandardDriveId": "1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p",
+        "latestStandardUrl": "https://drive.google.com/file/d/1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p/view",
+        "devCopyDriveId": "1D7DuEtS7e4GZ-Kt4CpLBQVWdnzZNxF9Y",
+        "devCopyUrl": "https://drive.google.com/file/d/1D7DuEtS7e4GZ-Kt4CpLBQVWdnzZNxF9Y/view",
+        "packedSubpath": "./registry/charts.registry.json",
+        "bytes": 13566,
+        "sha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+        "latestMatchesDevAndPackedByteForByte": true,
+        "matchesSha256SumsTxt": true
+      },
+      "twoRowTableChartsHost": {
+        "filename": "host-offline.html",
+        "driveId": "1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd",
+        "url": "https://drive.google.com/file/d/1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd/view",
+        "bytes": 488725,
+        "sha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+        "matchingSourceZipDriveId": "1mX6yVabVf1p63u7t5ZE5B0fzQUsMJb-j",
+        "matchingSourceZipUrl": "https://drive.google.com/file/d/1mX6yVabVf1p63u7t5ZE5B0fzQUsMJb-j/view",
+        "matchingSourceZipBytes": 6175696,
+        "matchingSourceZipSha256": "3fa8f7f6cedd3e3552148a44ffcac14f004ddeb4a6460b96fd8593205d015336",
+        "matchesDistInsideSourceZip": true,
+        "visibleRuntimeMarker": "@gui3/table 0.1.0-alpha.2 · @gui3/charts 0.1.0 · SVG renderer · React 19.2.0 · offline ECharts bridge (5.6.0-gui3-offline-bridge)"
+      },
+      "currentDevV11ChooserPair": {
+        "chooserHtmlFilename": "GUI3-Dev-Package-Decision-Atlas-N11-alpha.1.html",
+        "chooserHtmlDriveId": "17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb",
+        "chooserHtmlUrl": "https://drive.google.com/file/d/17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb/view",
+        "chooserHtmlBytes": 6451002,
+        "chooserHtmlSha256": "2824e9dfc178c1dad8fb541e21fea1330bca7fb14bf4c14685da816492de8dfa",
+        "embeddedRouteCount": 10,
+        "embeddedRoutes": [
+          "?atlas=n07",
+          "?atlas=n07-review",
+          "?atlas=n13",
+          "?atlas=n08",
+          "?atlas=n09",
+          "?atlas=n08-n09",
+          "?atlas=n08-n09-review",
+          "?atlas=n10",
+          "?atlas=n11",
+          "?atlas=n10-n11"
+        ],
+        "sourceZipFilename": "GUI3-Dev-Package-Decision-Atlas-N11-alpha.1-Source.zip",
+        "sourceZipDriveId": "1tPIkPDfDHBSKSvBOA-lPP8w_O6DGNQot",
+        "sourceZipUrl": "https://drive.google.com/file/d/1tPIkPDfDHBSKSvBOA-lPP8w_O6DGNQot/view",
+        "sourceZipBytes": 8007740,
+        "sourceZipSha256": "b3a6a987d7c4f14058fcfdefe072ae3ae20fc79ca60e8c0b60decf3766223be5"
+      },
+      "olderLatestStandardN10OnlyChooserPair": {
+        "chooserHtmlFilename": "GUI3-Dev-Package-Decision-Atlas-N10-0.1.0-alpha.1.html",
+        "chooserHtmlDriveId": "1GtohBwBuOFfGKhEiewrTJt6jxRSNNUdJ",
+        "chooserHtmlUrl": "https://drive.google.com/file/d/1GtohBwBuOFfGKhEiewrTJt6jxRSNNUdJ/view",
+        "chooserHtmlBytes": 5258892,
+        "chooserHtmlSha256": "b0cb2273fca2d7e4f9510f5b2dc860d0bc2a28bcc16bb7dfd7b1e7a7c3591ae3",
+        "embeddedRouteCount": 8,
+        "embeddedRoutes": [
+          "?atlas=n07",
+          "?atlas=n07-review",
+          "?atlas=n13",
+          "?atlas=n08",
+          "?atlas=n09",
+          "?atlas=n08-n09",
+          "?atlas=n08-n09-review",
+          "?atlas=n10"
+        ],
+        "containsN11Routes": false,
+        "sourceZipFilename": "GUI3-Dev-Package-Decision-Atlas-N10-0.1.0-alpha.1-Source.zip",
+        "sourceZipDriveId": "19JOhnI1AsAQO-TBD44gDB-eMKnOw5Cwx",
+        "sourceZipUrl": "https://drive.google.com/file/d/19JOhnI1AsAQO-TBD44gDB-eMKnOw5Cwx/view",
+        "sourceZipBytes": 1718851,
+        "sourceZipSha256": "39e3dcc422b2729c5265cfb54b741907c017671f18ceb59385a835f2a6ffba46"
+      }
+    }
+  },
+  "iteration0001HandoffReconciliation": [
+    {
+      "slot": "01",
+      "agent": "Gemini Carbon A",
+      "handoffDocId": "1rZfH9OI6rnVrIDoz5thp2N7r_xYVU2fHuAriyNxL6FE",
+      "handoffDocUrl": "https://docs.google.com/document/d/1rZfH9OI6rnVrIDoz5thp2N7r_xYVU2fHuAriyNxL6FE/edit",
+      "machineJsonIds": [
+        "1Od3YLyahbffk4m3rUQrW7-BkVWKoU4AZ",
+        "1POg9OFfkj_2UaXod8NkHe0w544jG1l_Y"
+      ],
+      "reconciliationStatus": "verified-with-minor-prose-byte-corrections",
+      "verifiedMatches": [
+        "release-inputs.json (1Od3YLyahbffk4m3rUQrW7-BkVWKoU4AZ): 21,384 bytes, SHA-256 dafa9c97277aa0a48cc2586d6c0e3f2fc27c3f002713b713a40d8df95d40348d",
+        "observed-results.json (1POg9OFfkj_2UaXod8NkHe0w544jG1l_Y): 32,270 bytes, SHA-256 20dc1a58a9be5a0bcb6835d1e5f0ae161ddda80089f36cee96e35379fcd6f5b9",
+        "replay-commands.sh (1hzchSJYv63D5RW8KFD7nk4ETEWqK2YL7): 4,818 bytes, SHA-256 8aaf1351fdcee91c86016ad56bd2bbb42ac438a9cf364e1aa7b3f9c524f87435",
+        "gui3-charts-0.1.0.tgz, charts.registry.json, GUI3-Charts-Atlas-0.1.0.html, SHA256SUMS.txt, and GUI3-N11-Charts-0.1.0-Developer-Kit.zip match both byte counts and SHA-256 digests"
+      ],
+      "discrepanciesCorrected": [
+        {
+          "field": "Section 1 table · node.graph.json (1lcC3H9-X20AarHUZiNAP9_PaZcFduTZC) byte size",
+          "handoffClaimed": "375 bytes",
+          "actualObserved": "462 bytes (SHA-256 a2a546266323725573a7530407d717d4fe4d612293aa9f9804470f0f74df28eb matches both Drive and packed ./node.graph.json)",
+          "impact": "Metadata table typo only; hash and content match."
+        },
+        {
+          "field": "Section 1 table · tested-dependency-lock.json (1Og_PtCLGUX8ln7Xw0EHmsYy3Zaq0gsZ2) byte size",
+          "handoffClaimed": "2,718 bytes",
+          "actualObserved": "3,283 bytes (SHA-256 ca4b729fb171b1992a578c3f1cc83176f74c216504694f14adb460cbe10f2f0c matches Drive and SHA256SUMS.txt)",
+          "impact": "Metadata table typo only; hash and content match."
+        },
+        {
+          "field": "Stale 0.1.0-alpha.1 labels in released documentation (Finding F-2)",
+          "handoffClaimed": "Not flagged in Slot 01 Iteration 0001 handoff",
+          "actualObserved": "Packed package/README.md (line 1) and package/THIRD-PARTY-NOTICES.md (lines 1, 3) — plus embedded #third-party-notices JSON in GUI3-Charts-Atlas-0.1.0.html and companion source/kit files — retain 0.1.0-alpha.1 strings while package.json, charts.registry.json, and visible Atlas UI say 0.1.0.",
+          "impact": "Non-blocking documentation finding logged here without modifying released bytes."
+        }
+      ]
+    },
+    {
+      "slot": "02",
+      "agent": "Gemini Carbon B",
+      "handoffDocId": "1wCGxlBYvb5lLAEwxWKP5dMePuxE45GHPibiZEsXKWWY",
+      "handoffDocUrl": "https://docs.google.com/document/d/1wCGxlBYvb5lLAEwxWKP5dMePuxE45GHPibiZEsXKWWY/edit",
+      "machineJsonIds": [
+        "12KDBa9bFKOHUaFYrDUfiRzVHOSfD4JTG",
+        "1DNKYN5KChQDAKF60-Und0tN3mhUANSPv",
+        "1CYzIGx1e2j7DheMtJWCfgtexxB70qhGs",
+        "1Baxul97PwY6TN9VtdTqvKrs-062MjDai"
+      ],
+      "reconciliationStatus": "artifacts-verified-prose-table-summary-superseded",
+      "verifiedMatches": [
+        "All 6 delivered Slot 02 files (host-offline.html 488,725 B / 9aa76f31..., host-source.zip 6,175,696 B / 3fa8f7f6..., package-lock.json 10,366 B / e9b5869f..., host-dependency-lock.json 18,870 B / 7b3fca43..., standalone-table-results.json 25,260 B / 85504249..., host-verification-results.json 15,867 B / d85dcf39...) match Drive byte counts and SHA-256 digests.",
+        "Clean rebuild of host-source.zip reproduces host-offline.html byte-for-byte; standalone N10 consumer verified free of @gui3/charts, echarts, @gui3/echarts-offline-bridge, and @table-atlas/configured-table."
+      ],
+      "discrepanciesCorrected": [
+        {
+          "field": "Section 4 standalone N10 Tier 1 JS bundle size & boundary",
+          "handoffClaimed": "0 new regressions across ... Tier 1 bundle size (15,913 B raw / 5,526 B gzipped JS)",
+          "actualObserved": "standalone-table-results.json (12KDBa9bFKOHUaFYrDUfiRzVHOSfD4JTG, TBL-REQ-003) records status 'failed (known open finding from alpha.2 report)': complete tree-shaken Tier 1 JS including @tanstack/* runtime dependencies measured 128,019 minified bytes / 38,720 gzip bytes (CSS 8,856 minified / 1,995 gzip; combined 40,561 gzip bytes) via esbuild-wasm@0.28.2 against the 15,000-byte gzip budget. The 5,526-byte figure improperly excluded @tanstack/* runtime dependencies and is superseded. The earlier N10 alpha.2 report (1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s) separately measured 129,117 minified bytes / 38,684 gzip bytes.",
+          "impact": "Substantive narrative correction: TBL-REQ-003 remains failed and M6-Table remains open."
+        },
+        {
+          "field": "Section 4 standalone N10 scroll row count & 2,000-row query latency",
+          "handoffClaimed": "physical 60 Hz 50k-row scroll cadence (and omitted 2,000-row query p95 misses)",
+          "actualObserved": "standalone-table-results.json (TBL-REQ-002 / M6-benchmark) and N10-Table-Verification-0.1.0-alpha.2.html use 100,000 rows (43 columns) for scrolling (~16.7 ms headless Chromium rAF misses strict <16 ms every-frame target) and 2,000 rows for synchronous client query latency, where the latest replay recorded p95 = 33.9 ms (filter, median 3.4 ms, max 37.3 ms), p95 = 24.6 ms (search, median 2.6 ms, max 27.7 ms), and p95 = 17.0 ms (sort, median 4.4 ms, max 18.7 ms) against the <16 ms budget.",
+          "impact": "Substantive narrative correction: scrolling is 100,000 rows (not 50,000) and 2,000-row queries exceed 16 ms on p95/max."
+        },
+        {
+          "field": "candidate.nodeGraphDriveId vs candidate.nodeGraphSha256 in standalone-table-results.json",
+          "handoffClaimed": "nodeGraphDriveId 1Nm87FRa8SbLxKzLH_y3dbHtHXWm_83oS paired with nodeGraphSha256 e7e0f36875964ec369fcb9cfe055a801a41707e0cfc1af1b54df25a88372f20f",
+          "actualObserved": "Packed ./node.graph.json inside gui3-table-0.1.0-alpha.2.tgz is 407 bytes (SHA-256 e7e0f368..., $schema './registry/node.graph.schema.json'), whereas Drive file 1Nm87FRa8SbLxKzLH_y3dbHtHXWm_83oS is 458 bytes (SHA-256 5acc7aaaa831e722d04fe5e1ffde0b3e53a03661df23dc9a2e0aecc202a90d33, $schema 'https://raw.githubusercontent.com/org/gui3-graph/main/schemas/node.graph.schema.json'); semantic graph fields are identical.",
+          "impact": "Clarifies packed vs standalone spec-folder schema URI."
+        }
+      ]
+    },
+    {
+      "slot": "03",
+      "agent": "Opus 5.5",
+      "handoffDocId": "18EYQHrimfx3Jv5LmHx9mdnr_gPDE5xQn",
+      "handoffDocUrl": "https://drive.google.com/file/d/18EYQHrimfx3Jv5LmHx9mdnr_gPDE5xQn/view",
+      "machineJsonIds": [
+        "1FpeO9DNOgmd6ITpbVhqPsT9mW0UQrY8f",
+        "181ZAkTmYgfxhoh1bRnhpmPipwt6B0xSE",
+        "1ndDTvPuqkRRzT_SitGopeBc62iSja0Ga"
+      ],
+      "reconciliationStatus": "verified-exact-match",
+      "verifiedMatches": [
+        "publish-hold-recommendation.md r2 (18EYQHrimfx3Jv5LmHx9mdnr_gPDE5xQn, 5,032 B, SHA-256 1598ced152f18a8a8c6dd4c3a5f51b9eb616c659382a362e4db5ce606bbd36fe) matches integration-replay.json (1FpeO9DNOgmd6ITpbVhqPsT9mW0UQrY8f, 136,806 B, SHA-256 86ec15555bc78825d8f587dc4051b2c1c1587a3a74fcb85bca7bf88bb7190ca4).",
+        "HOLD decision covers zero candidate bytes (stagedRevision: null) because Slot 04 had not yet staged a chooser.",
+        "Preflight PF-HOST-DIRECT passed 15/15 runs, 60/60 row checks, and 75/75 Escapes across Chromium headless shell 158.0.8127.36, full Chromium 158.0.8127.36, and Firefox 155.0.",
+        "Rehearsal PF-REHEARSAL-MOCK passed 62/62 non-swap checks in all 3 engines; F-1-lone-sample-repro.md (1qz94aAuMD6A1eOS1GLOf1BFcx6sDCEVP, 1,620 B, SHA-256 51578491...) confirmed isolated valid post-gap sample [0,2,4,null,3,null] renders as a bare move-to in bridge SVG (non-blocking for shipped [0,2,4,null,3,1] fixture)."
+      ],
+      "discrepanciesCorrected": [
+        {
+          "field": "inputs.release01.releaseInputsJson in integration-replay.json",
+          "handoffClaimed": "SHA-256 dafa9c97... taken from 01 handoff without re-downloading in r2",
+          "actualObserved": "Independently re-downloaded 1Od3YLyahbffk4m3rUQrW7-BkVWKoU4AZ (21,384 B) in Iteration 0002 and confirmed SHA-256 equals dafa9c97277aa0a48cc2586d6c0e3f2fc27c3f002713b713a40d8df95d40348d.",
+          "impact": "Closes direct-download hash verification loop."
+        }
+      ]
+    },
+    {
+      "slot": "04",
+      "agent": "GPT Sol 6.2",
+      "handoffDocId": "1BIguGE4wRu2IohWat3_muUrpOhEQaHrH",
+      "handoffDocUrl": "https://drive.google.com/file/d/1BIguGE4wRu2IohWat3_muUrpOhEQaHrH/view",
+      "machineJsonIds": [],
+      "reconciliationStatus": "baseline-verified-hold-note-superseded-for-staging",
+      "verifiedMatches": [
+        "staged-handoff.md (1BIguGE4wRu2IohWat3_muUrpOhEQaHrH, 9,226 B, SHA-256 8bd2f673d4d3f134b3259998f15ac5c6632e5a838894064019e49deb61d59b74) accurately recorded Site v11 (commit b2133a98f2b6f557cc1bf52fe912e9ca6928cd07, custom ACL policy revision 1), v11 chooser HTML (17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb, 6,451,002 B, 2824e9df...), and v11 source ZIP (1tPIkPDfDHBSKSvBOA-lPP8w_O6DGNQot, 8,007,740 B, b3a6a987...)."
+      ],
+      "discrepanciesCorrected": [
+        {
+          "field": "Inputs still required status (filed 2026-11-29T15:16:20Z)",
+          "handoffClaimed": "Slots 01 and 02 folders held only executor briefs at 15:16Z",
+          "actualObserved": "Superseded: Slot 01 delivered verified inputs at 16:29Z and Slot 02 delivered verified host-offline.html + standalone-table-results.json at 16:53–16:54Z. Staging in Iteration 0002 Slot 04 is unblocked immediately.",
+          "impact": "Executor 04 must proceed directly to frozen staging rather than issuing another pre-staging hold."
+        }
+      ]
+    }
+  ],
+  "tableMeasurementSummaryCorrection": {
+    "package": "@gui3/table",
+    "version": "0.1.0-alpha.2",
+    "tarballDriveId": "1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl",
+    "tarballUrl": "https://drive.google.com/file/d/1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl/view",
+    "tarballBytes": 35231,
+    "tarballSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+    "gateId": "M6-Table",
+    "gateStatus": "open",
+    "standaloneN11Dependency": "none (verified absent: @gui3/charts, echarts, @gui3/echarts-offline-bridge, @table-atlas/configured-table)",
+    "separateDesignReferencePackage": {
+      "package": "@table-atlas/configured-table",
+      "version": "2.7.3",
+      "sha256": "253afb0675525733cae58b574fe26f5ded57ebb01cb9a8baa0a73be40876af44",
+      "folderUrl": "https://drive.google.com/drive/folders/1wPM3XNqiDS9xlfwwr0KfMLg6VNEdDn1O",
+      "installedInGui3TableConsumers": false
+    },
+    "supersededNarrativeClaim": {
+      "sourceDocId": "1wCGxlBYvb5lLAEwxWKP5dMePuxE45GHPibiZEsXKWWY",
+      "sourceDocUrl": "https://docs.google.com/document/d/1wCGxlBYvb5lLAEwxWKP5dMePuxE45GHPibiZEsXKWWY/edit",
+      "erroneousClaims": [
+        "Tier 1 bundle size (15,913 B raw / 5,526 B gzipped JS) with 0 regressions",
+        "physical 60 Hz 50k-row scroll cadence"
+      ],
+      "whySuperseded": "5,526 gzip bytes excluded required @tanstack/* runtime dependencies from the Tier 1 bundle boundary, and 50k rows conflated Charts' 50,000-point telemetry trace with Table's 100,000-row scroll benchmark."
+    },
+    "runs": {
+      "latestIteration0001StandaloneReplay": {
+        "runId": "iteration-0001-slot-02-standalone-replay",
+        "evidenceFileId": "12KDBa9bFKOHUaFYrDUfiRzVHOSfD4JTG",
+        "evidenceFileUrl": "https://drive.google.com/file/d/12KDBa9bFKOHUaFYrDUfiRzVHOSfD4JTG/view",
+        "evidenceSha256": "85504249b2684635a759fb66be4ef817d61190964124af54cdee798ca4b3e4b8",
+        "bundler": "esbuild-wasm@0.28.2",
+        "node": "v18.20.4",
+        "browser": "Chromium 156.0.8078.73 (headless Linux x86_64, CDP offline=True)",
+        "tier1Bundle": {
+          "includedPackages": [
+            "@gui3/table@0.1.0-alpha.2",
+            "@tanstack/react-table@9.3.1",
+            "@tanstack/table-core@9.3.1",
+            "@tanstack/react-virtual@3.14.28",
+            "@tanstack/virtual-core@3.19.13",
+            "@tanstack/react-store@0.11.4",
+            "@tanstack/store@0.11.3",
+            "use-sync-external-store@1.7.0"
+          ],
+          "excludedHostPeers": [
+            "@gui3/tokens@0.4.0",
+            "@gui3/ux-core@0.1.0",
+            "@gui3/primitives@0.1.0-alpha.2",
+            "@gui3/containers@0.1.0-alpha.3",
+            "react@19.2.0",
+            "react-dom@19.2.0"
+          ],
+          "jsMinifiedBytes": 128019,
+          "jsGzipBytes": 38720,
+          "budgetJsGzipBytes": 15000,
+          "cssMinifiedBytes": 8856,
+          "cssGzipBytes": 1995,
+          "combinedGzipBytes": 40561,
+          "disposition": "failed (exceeds 15,000-byte gzip budget; known open M6-Table finding TBL-REQ-003)"
+        },
+        "scrollingBenchmark": {
+          "rowCount": 100000,
+          "columnCount": 43,
+          "observedCadence": "Software-composited headless Chromium rAF ~16.7 ms misses strict <16 ms every-frame target",
+          "disposition": "failed (known open M6-Table finding TBL-REQ-002 / M6-benchmark)"
+        },
+        "clientQueryLatency": {
+          "rowCount": 2000,
+          "budgetMs": 16.0,
+          "operations": {
+            "filter": {
+              "medianMs": 3.4,
+              "p95Ms": 33.9,
+              "maxMs": 37.3,
+              "disposition": "failed"
+            },
+            "search": {
+              "medianMs": 2.6,
+              "p95Ms": 24.6,
+              "maxMs": 27.7,
+              "disposition": "failed"
+            },
+            "sort": {
+              "medianMs": 4.4,
+              "p95Ms": 17.0,
+              "maxMs": 18.7,
+              "disposition": "failed"
+            }
+          },
+          "disposition": "failed (p95 and max exceed <16 ms budget; known open M6-Table finding TBL-REQ-002)"
+        },
+        "passingSubchecks": {
+          "recipesBundledWithoutN11": 8,
+          "reactiveIsolationHover": {
+            "targetRowRenders": 0,
+            "siblingRowRenders": 0,
+            "toolbarRenders": 0
+          },
+          "reactiveIsolationToggleRow0": {
+            "targetRowRenders": 1,
+            "siblingRowRenders": 0,
+            "toolbarRenders": 0
+          },
+          "profilesGeometryAndN13A11yPassed": "12/12 profiles (0 violations)",
+          "narrow320pxToolbar": {
+            "mode": "icons",
+            "heightPx": 40,
+            "headerShiftPx": 0
+          },
+          "standaloneChartDetailEscapeFocusReturn": true
+        }
+      },
+      "earlierAlpha2ReleaseReport": {
+        "runId": "n10-0.1.0-alpha.2-release-verification-report",
+        "evidenceFileId": "1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s",
+        "evidenceFileUrl": "https://drive.google.com/file/d/1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s/view",
+        "evidenceBytes": 17893,
+        "evidenceSha256": "2d378c66006decac7dcbfae1c4523479cdc56d09bf0c3927d059293b341cedc5",
+        "browsers": [
+          "chromium",
+          "firefox"
+        ],
+        "tier1Bundle": {
+          "jsMinifiedBytes": 129117,
+          "jsGzipBytes": 38684,
+          "budgetJsGzipBytes": 15000,
+          "cssMinifiedBytes": 8856,
+          "cssGzipBytes": 1985,
+          "combinedGzipBytes": 40512,
+          "disposition": "failed"
+        },
+        "scrollingBenchmark100kRows": {
+          "rowCount": 100000,
+          "columnCount": 43,
+          "framesPerTrajectory": 180,
+          "chromiumContinuous": {
+            "meanFps": 58.7,
+            "medianMs": 16.7,
+            "p95Ms": 16.8,
+            "maxMs": 66.8,
+            "framesGte16Ms": 180,
+            "disposition": "failed"
+          },
+          "chromiumFullSweep": {
+            "meanFps": 56.84,
+            "medianMs": 16.7,
+            "p95Ms": 16.8,
+            "maxMs": 50.0,
+            "framesGte16Ms": 180,
+            "disposition": "failed"
+          },
+          "firefoxContinuous": {
+            "meanFps": 57.83,
+            "medianMs": 17.06,
+            "p95Ms": 17.18,
+            "maxMs": 50.44,
+            "framesGte16Ms": 178,
+            "disposition": "failed"
+          },
+          "firefoxFullSweep": {
+            "meanFps": 31.58,
+            "medianMs": 33.24,
+            "p95Ms": 50.28,
+            "maxMs": 99.88,
+            "framesGte16Ms": 180,
+            "disposition": "failed"
+          }
+        },
+        "clientQueryLatency2000Rows": {
+          "rowCount": 2000,
+          "callsPerOperation": 50,
+          "budgetMs": 16.0,
+          "chromium": {
+            "sort": {
+              "medianMs": 4.1,
+              "p95Ms": 18.7,
+              "maxMs": 21.7,
+              "disposition": "failed"
+            },
+            "filter": {
+              "medianMs": 2.8,
+              "p95Ms": 22.7,
+              "maxMs": 56.0,
+              "disposition": "failed"
+            },
+            "combined": {
+              "medianMs": 3.3,
+              "p95Ms": 21.1,
+              "maxMs": 34.2,
+              "disposition": "failed"
+            },
+            "search": {
+              "medianMs": 13.2,
+              "p95Ms": 42.7,
+              "maxMs": 141.7,
+              "disposition": "failed"
+            }
+          },
+          "firefox": {
+            "sort": {
+              "medianMs": 10.0,
+              "p95Ms": 21.0,
+              "maxMs": 25.0,
+              "disposition": "failed"
+            },
+            "filter": {
+              "medianMs": 3.0,
+              "p95Ms": 20.0,
+              "maxMs": 27.0,
+              "disposition": "failed"
+            },
+            "combined": {
+              "medianMs": 8.0,
+              "p95Ms": 28.0,
+              "maxMs": 34.0,
+              "disposition": "failed"
+            },
+            "search": {
+              "medianMs": 25.0,
+              "p95Ms": 49.0,
+              "maxMs": 52.0,
+              "disposition": "failed"
+            }
+          }
+        }
+      },
+      "historicalAlpha1Report": {
+        "runId": "n10-0.1.0-alpha.1-historical-report",
+        "tarballDriveId": "13U_M1TWouw3Zct0kUJS9xYU_wy01zVJJ",
+        "evidenceFileId": "1_1-WFTE3nS53za9GNoXPycjr3dLC2QBQ",
+        "evidenceFileUrl": "https://drive.google.com/file/d/1_1-WFTE3nS53za9GNoXPycjr3dLC2QBQ/view",
+        "tier1JsGzipBytes": 34737,
+        "scrolling100kRowsFps": {
+          "chromium": 59.018,
+          "firefox": 58.378
+        },
+        "clientQuery2000RowsUnder16Ms": true,
+        "gateStatus": "open"
+      }
+    }
+  },
+  "echartsRuntimeAndUpstreamArchiveAudit": {
+    "bundledBridgeIdentity": {
+      "package": "@gui3/echarts-offline-bridge",
+      "version": "5.6.0",
+      "runtimeVersionExport": "5.6.0-gui3-offline-bridge",
+      "tarballFilename": "gui3-echarts-offline-bridge-5.6.0.tgz",
+      "tarballBytes": 14040,
+      "tarballSha256": "b6755d5847d61707ef14243991d1ec46ea901ca14e97519a42d2225a6ffde48b",
+      "tarballSha512": "sha512-QPdMNbNH9Eg5svvymhYRrZazuWWrT9rvrLCPmBaqRnmFkgbZRzOsOxM5fBlxWkzIVQ5sRWwXiM0fFCzH7nCu5w=="
+    },
+    "checksExecutedWithBundledBridge": [
+      {
+        "check": "Slot 01 clean offline consumer install, 6 component exports, Canvas/SVG SSR, and Draft-07 registry validation",
+        "evidenceId": "1POg9OFfkj_2UaXod8NkHe0w544jG1l_Y",
+        "renderers": [
+          "canvas",
+          "svg"
+        ],
+        "browserOrEnv": "Node v18.20.4",
+        "disposition": "passed (bridge-only)"
+      },
+      {
+        "check": "Slot 01 standalone GUI3-Charts-Atlas-0.1.0.html offline CDP replay (6 recipes, 4 palettes, 50k pan/zoom/crosshair, --vscode-* repaint, 735/530/320px bands, AuxiliaryWindow Portal, Row 0 Escape, 12-profile N13 QA)",
+        "evidenceId": "1POg9OFfkj_2UaXod8NkHe0w544jG1l_Y",
+        "renderers": [
+          "canvas",
+          "svg"
+        ],
+        "browserOrEnv": "Chromium 156.0.8078.73 (headless CDP offline)",
+        "disposition": "passed (bridge-only)"
+      },
+      {
+        "check": "Slot 02 composed N10 0.1.0-alpha.2 + N11 0.1.0 host-offline.html build and offline CDP verification (Rows 0 & 1, 4 palettes @1280px, @320px, reload, N13 QA)",
+        "evidenceId": "1DNKYN5KChQDAKF60-Und0tN3mhUANSPv",
+        "renderers": [
+          "svg"
+        ],
+        "browserOrEnv": "Chromium 156.0.8078.73 (headless CDP offline)",
+        "disposition": "passed (bridge-only; shipped fixture [0,2,4,null,3,1] shape)"
+      },
+      {
+        "check": "Slot 03 QA r2 preflight PF-HOST-DIRECT (15/15 runs, 60/60 row checks, 75/75 exact Escapes) and PF-REHEARSAL-MOCK (62/62 non-swap checks)",
+        "evidenceId": "1FpeO9DNOgmd6ITpbVhqPsT9mW0UQrY8f",
+        "renderers": [
+          "svg (host)",
+          "canvas + svg (Charts Atlas)"
+        ],
+        "browserOrEnv": "Chromium headless shell 158.0.8127.36, Chromium full 158.0.8127.36, Firefox 155.0",
+        "disposition": "passed (preflight/rehearsal only; bridge-only; shipped fixture shape)"
+      },
+      {
+        "check": "Slot 03 F-1 isolated valid sample after gap probe ([0,2,4,null,3,null]) and v11 baseline Row 0 ([0,2,3,null,2])",
+        "evidenceId": "1qz94aAuMD6A1eOS1GLOf1BFcx6sDCEVP",
+        "renderers": [
+          "svg"
+        ],
+        "browserOrEnv": "Chromium 158.0.8127.36 (both shells) + Firefox 155.0",
+        "disposition": "failed on lone post-gap sample in bridge SVG (bare M move-to without stroke or symbol; accessible table still shows 3.00; non-blocking for shipped two-segment [0,2,4,null,3,1] host fixture)"
+      },
+      {
+        "check": "Historical v11 shared chooser integration (N11 0.1.0-alpha.1 + N10 0.1.0-alpha.2 host)",
+        "evidenceId": "1tPIkPDfDHBSKSvBOA-lPP8w_O6DGNQot",
+        "renderers": [
+          "svg (host)",
+          "canvas + svg (Charts alpha.1)"
+        ],
+        "browserOrEnv": "Chromium 156.0.8078.80 + Firefox 146.0.1",
+        "disposition": "passed on historical alpha.1 route checks (subject to F-1 on v11 Row 0 index 4 under Harness v2)"
+      }
+    ],
+    "upstreamApacheEChartsReplay": {
+      "targetPackage": "echarts@5.6.0 (apache/echarts@5.6.0)",
+      "declaredPeerRange": "^5.5.0 || ^6.0.0",
+      "replayHelperScript": "tools/verify-upstream-echarts.mjs",
+      "exitCode": 2,
+      "disposition": "blocked",
+      "missingUpstreamArchives": [
+        {
+          "archivePattern": "echarts-5.6.0.tgz",
+          "package": "echarts",
+          "requiredRange": "^5.5.0 || ^6.0.0 (pinned target 5.6.0)",
+          "reasonMissing": "Official Apache ECharts npm tarball absent from Developer Kit packages/, Google Drive workspaces, and air-gapped VM cache"
+        },
+        {
+          "archivePattern": "zrender-<version>.tgz (e.g. zrender-5.6.1.tgz)",
+          "package": "zrender",
+          "requiredRange": "^5.6.0 (runtime dependency of echarts@5.6.0)",
+          "reasonMissing": "Official zrender npm tarball absent from Developer Kit packages/, Google Drive workspaces, and air-gapped VM cache"
+        },
+        {
+          "archivePattern": "tslib-<version>.tgz (e.g. tslib-2.3.0.tgz)",
+          "package": "tslib",
+          "requiredRange": "^2.3.0 (runtime dependency of echarts@5.6.0 / zrender)",
+          "reasonMissing": "Official tslib npm tarball absent from Developer Kit packages/, Google Drive workspaces, and air-gapped VM cache"
+        }
+      ]
+    }
+  },
+  "dependencyLockProvenance": {
+    "publishedMetadataLock": {
+      "filename": "tested-dependency-lock.json",
+      "driveId": "1Og_PtCLGUX8ln7Xw0EHmsYy3Zaq0gsZ2",
+      "url": "https://drive.google.com/file/d/1Og_PtCLGUX8ln7Xw0EHmsYy3Zaq0gsZ2/view",
+      "bytes": 3283,
+      "sha256": "ca4b729fb171b1992a578c3f1cc83176f74c216504694f14adb460cbe10f2f0c",
+      "status": "accurate-for-0.1.0",
+      "detail": "Custom JSON provenance lock in Dev 0.1.0 (and inside GUI3-N11-Charts-0.1.0-Developer-Kit.zip at evidence/tested-dependency-lock.json) accurately records SHA-256 digests for gui3-charts-0.1.0.tgz (c549f18e...), gui3-echarts-offline-bridge-5.6.0.tgz (b6755d58...), and all 7 @gui3/* foundation/Dev archives."
+    },
+    "shippedDevKitRootNpmLock": {
+      "containerArchiveDriveId": "1y7dVIeeon2pLxgis1wKFQoZ608zRKhac",
+      "pathInZip": "gui3-charts-0.1.0/package-lock.json",
+      "bytes": 4594,
+      "sha256": "03716ef3377c92d351ff16146b3bc59daff65d74c97147c287ddd13d1d8d4d16",
+      "status": "stale-alpha.1-carryover-do-not-copy",
+      "defectsObserved": [
+        "Root version and @gui3/charts dependency still point to 0.1.0-alpha.1 (file:packages/gui3-charts-0.1.0-alpha.1.tgz, sha512-X65HiRkXO0Sqi4mp8sQqxlcHrl1gV8sN2CY4UB/MTpPhXAQuMDltbWdwGIVTGbLNR1yvOoc9n5YVmsP7F1CsWg==) instead of gui3-charts-0.1.0.tgz (sha512-A/AB8iXjXaTMuj1MHxaS+Wz4Tske2R3yg7xdfCUZx0aL/qrFDrh3vdzh5la97qChjDW05dWle0aG77lajtmmNQ==), causing `npm ci --offline` in kit root to fail with EUSAGE.",
+        "node_modules/echarts (@gui3/echarts-offline-bridge@5.6.0) pins stale integrity sha512-7/RB3K77nirLdK5E9Ry/chg1Je/8+EKqhIzZVUmursPjw6tMHEdXZXNxlZ0c8XHc4i6j/hyBvYOAU8oom87ABg== instead of the shipped 14,040-byte tarball's actual sha512-QPdMNbNH9Eg5svvymhYRrZazuWWrT9rvrLCPmBaqRnmFkgbZRzOsOxM5fBlxWkzIVQ5sRWwXiM0fFCzH7nCu5w==, causing `npm install --offline` in kit root (when root package-lock.json is left in place) to fail with EINTEGRITY."
+      ]
+    },
+    "shippedSourcePackageLock": {
+      "containerArchiveDriveId": "1y7dVIeeon2pLxgis1wKFQoZ608zRKhac",
+      "pathInZip": "gui3-charts-0.1.0/source/gui3-charts/package-lock.json",
+      "bytes": 767,
+      "sha256": "1ab5e91bb1a855244f0b3eb6325b6f7e06e35d15b7de52bc4101d83779242ec3",
+      "status": "clean-0.1.0-package-root-metadata"
+    },
+    "regeneratedLocks": [
+      {
+        "context": "Slot 01 isolated clean N11 0.1.0 consumer (tools/verify-consumer.mjs temp dir without copying kit root lock; Node v18.20.4 / npm 9.2.0)",
+        "command": "npm install --offline --no-audit --no-fund --strict-peer-deps --cache <empty-cache>",
+        "sha256WithTempAbsPaths": "4a1dda55998149c24ed57fb5e2c3e2ac157bb6c14cf7a01db88aec5ac7aa6d72",
+        "sha256WithRelativePackagesPaths": "9c175f0e5fa839d1e7890684079a954dffb6f332619ef11deea83d5bc2fd388a",
+        "bytesWithRelativePackagesPaths": 4506,
+        "status": "passed-cleanly"
+      },
+      {
+        "context": "Slot 02 composed N10 0.1.0-alpha.2 + N11 0.1.0 host consumer (host/package-lock.json)",
+        "driveId": "1Baxul97PwY6TN9VtdTqvKrs-062MjDai",
+        "url": "https://drive.google.com/file/d/1Baxul97PwY6TN9VtdTqvKrs-062MjDai/view",
+        "bytes": 10366,
+        "sha256": "e9b5869ffa1199021e5ef30163ae042353fed229f00944cecb5dd2940ebe8f5f",
+        "companionHostDependencyLockId": "1CYzIGx1e2j7DheMtJWCfgtexxB70qhGs",
+        "companionHostDependencyLockSha256": "7b3fca437ec29abd06511cffd6f6d743cc48371bc2e118cd17be10134cc796d3",
+        "command": "npm ci --offline --no-audit --no-fund --strict-peer-deps",
+        "status": "passed-deterministic-host-rebuild"
+      },
+      {
+        "context": "Slot 02 standalone N10 0.1.0-alpha.2 consumer (N11 absent)",
+        "recordedInDriveId": "12KDBa9bFKOHUaFYrDUfiRzVHOSfD4JTG",
+        "sha256": "5c5cddfe546bb1ceaf5d64f9d0028019ea4ce3f4288e5ea3d9a625b7c6216f4d",
+        "command": "npm install --offline --no-audit --no-fund --strict-peer-deps --cache <empty-temp-cache>",
+        "status": "passed-n11-absent"
+      }
+    ]
+  },
+  "staleDocumentationLabelsInReleased010": {
+    "policy": "Logged for traceability without overwriting released 0.1.0 archives or invalidating published SHA256SUMS.txt.",
+    "authoritative010FilesVerifiedClean": [
+      "gui3-charts-0.1.0.tgz :: package/package.json (version = '0.1.0', SHA-256 c6847b235b0316fd96009f7e94128e781bdf16c0ae6455ebe1cfc9c2255c50b3)",
+      "charts.registry.json (1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p / 1D7DuEtS7e4GZ-Kt4CpLBQVWdnzZNxF9Y, version = '0.1.0', stage = 'released', SHA-256 bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674)",
+      "GUI3-Charts-Atlas-0.1.0-Developer-Guide.md (1F2vhrjJILogJzUJGZmBmHNyzmhZbPuWG, SHA-256 9365eaea3387c6ffa9209b829f9bbd1f5c68e7e105be9f3948527262e786a17d)",
+      "N11-Charts-Verification-0.1.0.html (1oinnZyogfVR8USxys_H4BPlv-GLcNa-l / 16FbXea2bdjyAxeVHbLxQ5cUn-UoBXQVE, SHA-256 d2017e436e9324b71bc54ee0444a7075244a55ce1f9da7b22642727864b35aca)",
+      "M6-Charts.json (10PIpQrZEKYTgnffnL6NfvNVKSlCwaJIK, SHA-256 a0a19963c67f22a7d0ff8fb5ccd3fc89a9ce21e6ad1689474474f6e84417f3b7)"
+    ],
+    "staleOccurrences": [
+      {
+        "findingId": "F-2a",
+        "artifact": "gui3-charts-0.1.0.tgz (1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC) & gui3-charts-0.1.0-source.zip (1ZktJTrL0flytGPsn1MH6YsA4Kyz0YW7q)",
+        "internalPath": "package/README.md (line 1) / gui3-charts/README.md (line 1)",
+        "fileSha256": "5531879086dbf32173617efde9f4eb3cf898c3f96ba542391e630f4630645555",
+        "observedText": "# `@gui3/charts` (`0.1.0-alpha.1`) — Node `N11`",
+        "intendedVersion": "0.1.0",
+        "blocking": false
+      },
+      {
+        "findingId": "F-2b",
+        "artifact": "gui3-charts-0.1.0.tgz (1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC) & gui3-charts-0.1.0-source.zip (1ZktJTrL0flytGPsn1MH6YsA4Kyz0YW7q)",
+        "internalPath": "package/THIRD-PARTY-NOTICES.md (lines 1, 3) / gui3-charts/THIRD-PARTY-NOTICES.md (lines 1, 3)",
+        "fileSha256": "e76befdf4b1135be8596b7c32ce36fdb2809af61d348bca24c4f4e102e9fd277",
+        "observedText": "# Third-Party Notices — `@gui3/charts@0.1.0-alpha.1` / `@gui3/charts` (`0.1.0-alpha.1`) is MIT-licensed...",
+        "intendedVersion": "0.1.0",
+        "blocking": false
+      },
+      {
+        "findingId": "F-2c",
+        "artifact": "GUI3-Charts-Atlas-0.1.0.html (1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C / 1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3)",
+        "internalPath": "<script type=\"application/json\" id=\"third-party-notices\"> (line 1548, @gui3/charts entry)",
+        "fileSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+        "observedText": "Embeds verbatim THIRD-PARTY-NOTICES.md string referencing `@gui3/charts@0.1.0-alpha.1` while visible <title> and UI header display `@gui3/charts 0.1.0`.",
+        "intendedVersion": "0.1.0",
+        "blocking": false
+      },
+      {
+        "findingId": "F-2d",
+        "artifact": "GUI3-Charts-Atlas-0.1.0-source.zip (1gdJv_hNgdUqTKK2e_u4Vxrnh-n1a8oBg)",
+        "internalPath": "GUI3-Charts-Atlas-0.1.0/package.json (line 14) & qa/run-chromium-suite.py (line 3)",
+        "fileSha256": "2df7b6e6c59a80a134a60a14f64547b47f84d2f710e6db048bf777ed2cb88bb9",
+        "observedText": "\"@gui3/charts\": \"file:../packages/gui3-charts-0.1.0-alpha.1.tgz\" and docstring `(@gui3/charts 0.1.0-alpha.1)`",
+        "intendedVersion": "0.1.0",
+        "blocking": false
+      },
+      {
+        "findingId": "F-2e",
+        "artifact": "GUI3-N11-Charts-0.1.0-Developer-Kit.zip (1y7dVIeeon2pLxgis1wKFQoZ608zRKhac)",
+        "internalPath": "gui3-charts-0.1.0/{README.md:1,3,6,7; package-lock.json:3,9,11,26,27; atlas/package.json:14; qa/run-chromium-suite.py:3; source/gui3-charts/README.md:1; source/gui3-charts/THIRD-PARTY-NOTICES.md:1,3; evidence/REVIEW.md; evidence/m6-charts-results.json}",
+        "fileSha256": "c1e3e12baa406da22a94bd831c5cafda48a06ddea2e921879e2f20b648e5d4b3",
+        "observedText": "Kit root README, root package-lock.json, atlas/package.json, and two legacy evidence files still carry 0.1.0-alpha.1 labels/hashes alongside the updated 0.1.0 package tarball, Atlas HTML, M6-Charts.json, N11-Charts-Verification-0.1.0.html, and tested-dependency-lock.json.",
+        "intendedVersion": "0.1.0",
+        "blocking": false
+      }
+    ]
+  },
+  "gateDecisionsPreserved": {
+    "M6-Charts": {
+      "status": "open",
+      "gateFileId": "10PIpQrZEKYTgnffnL6NfvNVKSlCwaJIK",
+      "gateFileUrl": "https://drive.google.com/file/d/10PIpQrZEKYTgnffnL6NfvNVKSlCwaJIK/view",
+      "gateFileSha256": "a0a19963c67f22a7d0ff8fb5ccd3fc89a9ce21e6ad1689474474f6e84417f3b7",
+      "verificationReportLatestId": "1oinnZyogfVR8USxys_H4BPlv-GLcNa-l",
+      "verificationReportDevId": "16FbXea2bdjyAxeVHbLxQ5cUn-UoBXQVE",
+      "verificationReportSha256": "d2017e436e9324b71bc54ee0444a7075244a55ce1f9da7b22642727864b35aca",
+      "openCriteria": [
+        "blocked: Upstream apache/echarts@5.6.0 consumer & browser replay (missing official echarts-5.6.0.tgz, zrender, and tslib tarballs)",
+        "open: Staged shared Atlas 0.1.0 chooser + hosted Site acceptance on frozen Slot 04 candidate bytes (Executor 03 QA)",
+        "open-defect-scoped (F-1): Offline bridge SVG drops isolated valid post-gap sample as bare move-to (non-blocking for shipped two-segment [0,2,4,null,3,1] fixture)",
+        "untested: Physical 60 Hz GPU hardware-composited display cadence",
+        "untested: Approved historical N11 visual baseline comparison",
+        "untested: Native Code-OSS Electron primary & AuxiliaryWindow verification",
+        "untested: Manual NVDA/VoiceOver screen-reader sign-off and OS forced-colors"
+      ]
+    },
+    "M6-Table": {
+      "status": "open",
+      "reportFileId": "1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s",
+      "reportFileUrl": "https://drive.google.com/file/d/1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s/view",
+      "reportFileSha256": "2d378c66006decac7dcbfae1c4523479cdc56d09bf0c3927d059293b341cedc5",
+      "latestStandaloneReplayId": "12KDBa9bFKOHUaFYrDUfiRzVHOSfD4JTG",
+      "latestStandaloneReplaySha256": "85504249b2684635a759fb66be4ef817d61190964124af54cdee798ca4b3e4b8",
+      "openCriteria": [
+        "failed (known open TBL-REQ-003): Tier 1 JS including @tanstack/* exceeds 15,000-byte gzip budget (latest replay: 38,720 B gzip; earlier alpha.2 report: 38,684 B gzip)",
+        "failed (known open TBL-REQ-002 / M6-benchmark): 100,000-row scrolling frame intervals (~16.7 ms rAF) miss strict <16 ms every-frame target",
+        "failed (known open TBL-REQ-002): 2,000-row client query p95 latencies exceed 16 ms budget (latest replay: filter 33.9 ms, search 24.6 ms, sort 17.0 ms)",
+        "untested: Approved historical N10 visual baseline comparison",
+        "untested: Native Code-OSS Electron primary & AuxiliaryWindow runs, physical high-refresh display, and manual screen-reader sign-off"
+      ]
+    }
+  },
+  "ledgerEntries": [
+    {
+      "ledgerKey": "1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC::c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c::CHT-RELEASE-IDENTITY-AND-CONSUMER",
+      "artifactId": "1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC",
+      "mirrorArtifactIds": [
+        "19vkXedZBvfUhDrpcAJbZRrxqbirUEYT_"
+      ],
+      "artifactName": "gui3-charts-0.1.0.tgz",
+      "url": "https://drive.google.com/file/d/1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC/view",
+      "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "test": "CHT-RELEASE-IDENTITY-AND-CONSUMER (SHA256SUMS parity, manifest/node.graph check, clean offline consumer install, 6 root+subpath exports, Canvas/SVG SSR, 4 unit tests)",
+      "stageClass": "release-verification",
+      "inputSize": {
+        "artifactBytes": 38238,
+        "workload": "6 public chart components (LineChart, BarChart, AreaChart, ScatterChart, Heatmap, Sparkline) + 15 subpath exports + 4 Node unit tests"
+      },
+      "browser": "none (Node CLI + react-dom/server SSR)",
+      "runtime": {
+        "node": "v18.20.4",
+        "npm": "9.2.0",
+        "react": "19.2.0",
+        "reactDom": "19.2.0",
+        "echarts": "5.6.0-gui3-offline-bridge (@gui3/echarts-offline-bridge@5.6.0)",
+        "renderers": [
+          "canvas",
+          "svg"
+        ]
+      },
+      "bundleBoundary": "Published @gui3/charts@0.1.0 ESM wrapper package with zero bundled runtime dependencies (links.runtime: []); peers @gui3/tokens@0.4.0, @gui3/ux-core@0.1.0, @gui3/primitives@0.1.0-alpha.2, @gui3/containers@0.1.0-alpha.3, react@19.2.0, react-dom@19.2.0, and echarts (@gui3/echarts-offline-bridge@5.6.0) resolved externally in clean consumer",
+      "disposition": "passed",
+      "notes": "Latest Standard and Dev copies are byte-identical. Packed README.md (line 1) and THIRD-PARTY-NOTICES.md (lines 1, 3) retain non-blocking 0.1.0-alpha.1 text (F-2).",
+      "evidenceUrls": [
+        "https://drive.google.com/file/d/1Od3YLyahbffk4m3rUQrW7-BkVWKoU4AZ/view",
+        "https://drive.google.com/file/d/1POg9OFfkj_2UaXod8NkHe0w544jG1l_Y/view",
+        "https://drive.google.com/file/d/1JMDOS86t3sWPLSf55wbYhjL0ytNiDAGf/view"
+      ]
+    },
+    {
+      "ledgerKey": "1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC::c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c::CHT-UPSTREAM-ECHARTS-560-REPLAY",
+      "artifactId": "1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC",
+      "mirrorArtifactIds": [
+        "19vkXedZBvfUhDrpcAJbZRrxqbirUEYT_"
+      ],
+      "artifactName": "gui3-charts-0.1.0.tgz",
+      "url": "https://drive.google.com/file/d/1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC/view",
+      "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "test": "CHT-UPSTREAM-ECHARTS-560-REPLAY (node tools/verify-upstream-echarts.mjs)",
+      "stageClass": "release-verification",
+      "inputSize": {
+        "artifactBytes": 38238,
+        "workload": "Upstream apache/echarts@5.6.0 consumer & browser replay"
+      },
+      "browser": "not-reached (blocked before browser launch, exit code 2)",
+      "runtime": {
+        "node": "v18.20.4",
+        "react": "19.2.0",
+        "echarts": "upstream apache/echarts@5.6.0 (missing)"
+      },
+      "bundleBoundary": "Consumer peer replacement of echarts with official apache/echarts@5.6.0 + zrender + tslib tarballs",
+      "disposition": "blocked",
+      "notes": "Blocked on missing official npm archives echarts-5.6.0.tgz, zrender-<version>.tgz (zrender@^5.6.0), and tslib-<version>.tgz (tslib@^2.3.0) in air-gapped VM and Drive. M6-Charts remains open.",
+      "evidenceUrls": [
+        "https://drive.google.com/file/d/1Od3YLyahbffk4m3rUQrW7-BkVWKoU4AZ/view",
+        "https://drive.google.com/file/d/1POg9OFfkj_2UaXod8NkHe0w544jG1l_Y/view"
+      ]
+    },
+    {
+      "ledgerKey": "1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p::bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674::CHT-REGISTRY-SCHEMA-AND-RECIPES",
+      "artifactId": "1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p",
+      "mirrorArtifactIds": [
+        "1D7DuEtS7e4GZ-Kt4CpLBQVWdnzZNxF9Y"
+      ],
+      "artifactName": "charts.registry.json",
+      "url": "https://drive.google.com/file/d/1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p/view",
+      "sha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+      "test": "CHT-REGISTRY-SCHEMA-AND-RECIPES (Draft-07 schema validation, packed registry byte match, 6 TSX recipe compilations, Atlas copy-code parity)",
+      "stageClass": "release-verification",
+      "inputSize": {
+        "artifactBytes": 13566,
+        "workload": "6 component entries + 6 decisionTree items + 6 TSX recipes"
+      },
+      "browser": "Chromium 156.0.8078.73, Chromium 158.0.8127.36 (both shells), Firefox 155.0 + Python/Babel CLI",
+      "runtime": {
+        "node": "v18.20.4 / v22.23.5",
+        "schemaDraft": "http://json-schema.org/draft-07/schema#",
+        "schemaSha256": "f1ff9c1bd3a630c3abb3a78ec63931ffd105a3051a0ba5a93cb27736d4e43df6"
+      },
+      "bundleBoundary": "Standalone JSON federated recipe registry matching packed ./registry/charts.registry.json byte-for-byte",
+      "disposition": "passed",
+      "notes": "Reusable without change in Iteration 0002 staging and QA.",
+      "evidenceUrls": [
+        "https://drive.google.com/file/d/1POg9OFfkj_2UaXod8NkHe0w544jG1l_Y/view",
+        "https://drive.google.com/file/d/1FpeO9DNOgmd6ITpbVhqPsT9mW0UQrY8f/view"
+      ]
+    },
+    {
+      "ledgerKey": "1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C::67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4::CHT-STANDALONE-ATLAS-OFFLINE-BRIDGE",
+      "artifactId": "1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C",
+      "mirrorArtifactIds": [
+        "1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3"
+      ],
+      "artifactName": "GUI3-Charts-Atlas-0.1.0.html",
+      "url": "https://drive.google.com/file/d/1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C/view",
+      "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "test": "CHT-STANDALONE-ATLAS-OFFLINE-BRIDGE (6 recipes in canvas+svg, 50k pan/zoom/crosshair <16ms render, 4 palettes + --vscode-* <1ms repaint, 735/530/320px toolbar bands, Row 0 Sparkline Escape return, AuxiliaryWindow Portal, 12-profile N13 a11y)",
+      "stageClass": "release-verification",
+      "inputSize": {
+        "artifactBytes": 408061,
+        "workload": "50,000 telemetry points (2 series) + 6 interactive chart surfaces + 12 theme×density profiles"
+      },
+      "browser": "Chromium 156.0.8078.73 (headless CDP offline=True); also rehearsed in Chromium 158.0.8127.36 (×2 shells) + Firefox 155.0 via PF-REHEARSAL-MOCK",
+      "runtime": {
+        "react": "19.2.0",
+        "reactDom": "19.2.0",
+        "scheduler": "0.25.0",
+        "echarts": "5.6.0-gui3-offline-bridge (@gui3/echarts-offline-bridge@5.6.0)",
+        "renderers": [
+          "canvas",
+          "svg"
+        ]
+      },
+      "bundleBoundary": "Self-contained zero-CDN single-file HTML bundling @gui3/charts@0.1.0, @gui3/tokens@0.4.0, @gui3/ux-core@0.1.0, @gui3/primitives@0.1.0-alpha.2, @gui3/containers@0.1.0-alpha.3, React 19.2.0, and @gui3/echarts-offline-bridge@5.6.0 (0 external HTTP requests)",
+      "disposition": "passed",
+      "notes": "Bridge-verified. Physical 60 Hz GPU display cadence, upstream apache/echarts@5.6.0 archive, visual baseline diff, native Code-OSS windows, and manual screen reader remain open under M6-Charts. Expected payload hash for ID-ROUTE-charts.",
+      "evidenceUrls": [
+        "https://drive.google.com/file/d/1POg9OFfkj_2UaXod8NkHe0w544jG1l_Y/view",
+        "https://drive.google.com/file/d/1oinnZyogfVR8USxys_H4BPlv-GLcNa-l/view",
+        "https://drive.google.com/file/d/1FpeO9DNOgmd6ITpbVhqPsT9mW0UQrY8f/view"
+      ]
+    },
+    {
+      "ledgerKey": "1y7dVIeeon2pLxgis1wKFQoZ608zRKhac::c1e3e12baa406da22a94bd831c5cafda48a06ddea2e921879e2f20b648e5d4b3::CHT-DEVKIT-LOCK-PROVENANCE",
+      "artifactId": "1y7dVIeeon2pLxgis1wKFQoZ608zRKhac",
+      "mirrorArtifactIds": [
+        "1Og_PtCLGUX8ln7Xw0EHmsYy3Zaq0gsZ2"
+      ],
+      "artifactName": "GUI3-N11-Charts-0.1.0-Developer-Kit.zip",
+      "url": "https://drive.google.com/file/d/1y7dVIeeon2pLxgis1wKFQoZ608zRKhac/view",
+      "sha256": "c1e3e12baa406da22a94bd831c5cafda48a06ddea2e921879e2f20b648e5d4b3",
+      "test": "CHT-DEVKIT-LOCK-PROVENANCE (shipped kit root package-lock.json vs regenerated clean-consumer package-lock.json vs tested-dependency-lock.json)",
+      "stageClass": "release-verification",
+      "inputSize": {
+        "artifactBytes": 2191174,
+        "workload": "11 vendored .tgz archives in packages/ (9 runtime/peer + 3 dev/qa) + lockfiles"
+      },
+      "browser": "none (Node v18.20.4 / npm 9.2.0 CLI)",
+      "runtime": {
+        "node": "v18.20.4",
+        "npm": "9.2.0",
+        "echarts": "5.6.0-gui3-offline-bridge"
+      },
+      "bundleBoundary": "Developer kit workspace containing packed tarballs, source, QA runners, and evidence",
+      "disposition": "passed-with-regenerated-consumer-lock",
+      "notes": "Shipped root gui3-charts-0.1.0/package-lock.json (03716ef3..., 4,594 B) is stale from 0.1.0-alpha.1 (EUSAGE on npm ci due to @gui3/charts@0.1.0-alpha.1; EINTEGRITY on npm install due to stale bridge sha512-7/RB3K77... vs actual sha512-QPdMNbNH...). Fresh offline consumer install without copying root lock succeeds cleanly (lock SHA-256 4a1dda55... / relative-path 9c175f0e...), matching published tested-dependency-lock.json (ca4b729f..., 3,283 B).",
+      "evidenceUrls": [
+        "https://drive.google.com/file/d/1Od3YLyahbffk4m3rUQrW7-BkVWKoU4AZ/view",
+        "https://drive.google.com/file/d/1Og_PtCLGUX8ln7Xw0EHmsYy3Zaq0gsZ2/view"
+      ]
+    },
+    {
+      "ledgerKey": "1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl::cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7::TBL-STANDALONE-REPLAY-0001-TIER1-AND-LATENCY",
+      "artifactId": "1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl",
+      "mirrorArtifactIds": [
+        "12KDBa9bFKOHUaFYrDUfiRzVHOSfD4JTG",
+        "1PZKVL8mK13QRwntZTT8bsQq6NcZh-1JW"
+      ],
+      "artifactName": "gui3-table-0.1.0-alpha.2.tgz",
+      "url": "https://drive.google.com/file/d/1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl/view",
+      "sha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "test": "TBL-STANDALONE-REPLAY-0001-TIER1-AND-LATENCY (N11-absent standalone consumer, Tier 1 gzip bundle, 100k-row scroll, 2,000-row query latency, 8 recipes, 12 profiles)",
+      "stageClass": "release-verification",
+      "inputSize": {
+        "artifactBytes": 35231,
+        "workload": "100,000 rows × 43 cols (scrolling); 2,000 rows (client sort/filter/search latency); 8 TSX registry recipes; 12 theme×density profiles"
+      },
+      "browser": "Chromium 156.0.8078.73 (headless CDP offline=True)",
+      "runtime": {
+        "node": "v18.20.4",
+        "bundler": "esbuild-wasm@0.28.2",
+        "react": "19.2.0",
+        "reactDom": "19.2.0",
+        "tanstackReactTable": "9.3.1",
+        "tanstackReactVirtual": "3.14.28",
+        "echarts": "absent (verified not installed)"
+      },
+      "bundleBoundary": "Tree-shaken Tier 1 production JS including @gui3/table@0.1.0-alpha.2 + @tanstack/* runtime deps (excluding peers @gui3/tokens, @gui3/ux-core, @gui3/primitives, @gui3/containers, react, react-dom; zero @gui3/charts/echarts): 38,720 gzip bytes (128,019 minified bytes) vs 15,000-byte gzip budget; CSS 1,995 gzip bytes; combined 40,561 gzip bytes",
+      "disposition": "failed",
+      "notes": "Supersedes Slot 02 handoff prose (5,526 B / 50k rows). Functional/a11y/reactive-isolation/N11-independence checks passed, but TBL-REQ-003 (38,720 B vs 15,000 B gzip) and TBL-REQ-002 (100,000-row scroll ~16.7 ms rAF and 2,000-row query p95s: filter 33.9 ms, search 24.6 ms, sort 17.0 ms vs <16 ms) remain failed; M6-Table stays open.",
+      "evidenceUrls": [
+        "https://drive.google.com/file/d/12KDBa9bFKOHUaFYrDUfiRzVHOSfD4JTG/view",
+        "https://drive.google.com/file/d/1PZKVL8mK13QRwntZTT8bsQq6NcZh-1JW/view"
+      ]
+    },
+    {
+      "ledgerKey": "1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s::2d378c66006decac7dcbfae1c4523479cdc56d09bf0c3927d059293b341cedc5::TBL-ALPHA2-EARLIER-REPORT-RUN",
+      "artifactId": "1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s",
+      "mirrorArtifactIds": [
+        "1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl"
+      ],
+      "artifactName": "N10-Table-Verification-0.1.0-alpha.2.html",
+      "url": "https://drive.google.com/file/d/1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s/view",
+      "sha256": "2d378c66006decac7dcbfae1c4523479cdc56d09bf0c3927d059293b341cedc5",
+      "test": "TBL-ALPHA2-EARLIER-REPORT-RUN (separate two-browser alpha.2 verification run on tarball cfb6ca76...)",
+      "stageClass": "historical-baseline",
+      "inputSize": {
+        "artifactBytes": 17893,
+        "testedTarballBytes": 35231,
+        "workload": "100,000 rows × 43 cols (180 rAF scroll frames); 2,000 rows (50 measured client queries/op); 24 browser×theme×density profiles"
+      },
+      "browser": "Chromium + Firefox (146.0.1)",
+      "runtime": {
+        "tanstackReactTable": "9.3.1",
+        "tanstackReactVirtual": "3.14.28",
+        "echarts": "absent"
+      },
+      "bundleBoundary": "Tree-shaken Tier 1 production JS including @tanstack/* runtime deps (peers @gui3/tokens, @gui3/ux-core, @gui3/primitives, @gui3/containers, react, react-dom excluded): 38,684 gzip bytes (129,117 minified bytes) vs 15,000-byte gzip budget; CSS 1,985 gzip bytes; combined 40,512 gzip bytes",
+      "disposition": "failed",
+      "notes": "Preserved as a distinct earlier run from the 38,720-byte Iteration 0001 esbuild-wasm@0.28.2 replay. 100k scroll (Chromium 58.7/56.84 fps; Firefox 57.83/31.58 fps) and 2,000-row queries (Chromium p95: sort 18.7, filter 22.7, combined 21.1, search 42.7 ms; Firefox p95: sort 21, filter 20, combined 28, search 49 ms) missed <16 ms budgets; M6-Table open.",
+      "evidenceUrls": [
+        "https://drive.google.com/file/d/1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s/view"
+      ]
+    },
+    {
+      "ledgerKey": "1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd::9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7::HOST-SLOT02-BUILD-AND-CHROMIUM156",
+      "artifactId": "1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd",
+      "mirrorArtifactIds": [
+        "1mX6yVabVf1p63u7t5ZE5B0fzQUsMJb-j",
+        "1DNKYN5KChQDAKF60-Und0tN3mhUANSPv"
+      ],
+      "artifactName": "host-offline.html",
+      "url": "https://drive.google.com/file/d/1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd/view",
+      "sha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+      "test": "HOST-SLOT02-BUILD-AND-CHROMIUM156 (deterministic npm ci rebuild, Rows 0 & 1 SVG plot + accessible table, Escape focus return, 4 palettes @1280px, @320px fit, reload, N13 a11y)",
+      "stageClass": "preflight",
+      "inputSize": {
+        "artifactBytes": 488725,
+        "sourceZipBytes": 6175696,
+        "workload": "2 register rows × 6 samples (Row 0 id=0 [0,2,4,null,3,1]; Row 1 id=1 [1,3,2,4,3,5]); 12 theme×density profiles"
+      },
+      "browser": "Chromium 156.0.8078.73 (headless Linux x86_64, CDP offline=True)",
+      "runtime": {
+        "node": "v18.20.4",
+        "bundler": "esbuild-wasm@0.28.2",
+        "react": "19.2.0",
+        "reactDom": "19.2.0",
+        "scheduler": "0.27.0",
+        "echarts": "5.6.0-gui3-offline-bridge (@gui3/echarts-offline-bridge@5.6.0)",
+        "renderer": "svg"
+      },
+      "bundleBoundary": "Self-contained single-file HTML host composing unmodified packed @gui3/table@0.1.0-alpha.2 + @gui3/charts@0.1.0 via DataGrid slots={{ chartDetail }} + @tanstack/* + @gui3/tokens@0.4.0 + @gui3/ux-core@0.1.0 + @gui3/primitives@0.1.0-alpha.2 + @gui3/containers@0.1.0-alpha.3 + React 19.2.0 + @gui3/echarts-offline-bridge@5.6.0",
+      "disposition": "passed",
+      "notes": "Expected payload hash for ID-ROUTE-host. Verified byte-identical to host/dist/host-offline.html inside host-source.zip (3fa8f7f6...). Scoped to bridge SVG and shipped two-segment Row 0 fixture.",
+      "evidenceUrls": [
+        "https://drive.google.com/file/d/1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd/view",
+        "https://drive.google.com/file/d/1mX6yVabVf1p63u7t5ZE5B0fzQUsMJb-j/view",
+        "https://drive.google.com/file/d/1DNKYN5KChQDAKF60-Und0tN3mhUANSPv/view",
+        "https://drive.google.com/file/d/1CYzIGx1e2j7DheMtJWCfgtexxB70qhGs/view"
+      ]
+    },
+    {
+      "ledgerKey": "1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd::9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7::PF-HOST-DIRECT-QA-R2",
+      "artifactId": "1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd",
+      "mirrorArtifactIds": [
+        "1FpeO9DNOgmd6ITpbVhqPsT9mW0UQrY8f",
+        "181ZAkTmYgfxhoh1bRnhpmPipwt6B0xSE"
+      ],
+      "artifactName": "host-offline.html",
+      "url": "https://drive.google.com/file/d/1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd/view",
+      "sha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+      "test": "PF-HOST-DIRECT-QA-R2 (independent multi-browser disk preflight: 15/15 runs, 60/60 row checks, 75/75 exact Escape focus returns incl. reload)",
+      "stageClass": "preflight",
+      "inputSize": {
+        "artifactBytes": 488725,
+        "workload": "15 runs (4 palettes @1280px + light @320px × 3 browser engines), 60 row opens, 75 Escapes"
+      },
+      "browser": "Playwright 1.63.0: Chromium headless shell 158.0.8127.36, Chromium full 158.0.8127.36, Firefox 155.0 (context.offline=true)",
+      "runtime": {
+        "node": "v22.23.5",
+        "react": "19.2.0",
+        "echarts": "5.6.0-gui3-offline-bridge (@gui3/echarts-offline-bridge@5.6.0)",
+        "renderer": "svg"
+      },
+      "bundleBoundary": "Direct disk load of standalone 488,725-byte host-offline.html outside staged chooser (0 external HTTP/WS requests, 0 console/page errors)",
+      "disposition": "passed",
+      "notes": "Preflight confirms host is fit to embed for its shipped [0,2,4,null,3,1] / [1,3,2,4,3,5] fixture; does not substitute for staged-chooser acceptance.",
+      "evidenceUrls": [
+        "https://drive.google.com/file/d/18EYQHrimfx3Jv5LmHx9mdnr_gPDE5xQn/view",
+        "https://drive.google.com/file/d/1FpeO9DNOgmd6ITpbVhqPsT9mW0UQrY8f/view",
+        "https://drive.google.com/file/d/181ZAkTmYgfxhoh1bRnhpmPipwt6B0xSE/view"
+      ]
+    },
+    {
+      "ledgerKey": "1qz94aAuMD6A1eOS1GLOf1BFcx6sDCEVP::e80e0c0532c22ab96db787292de5e0114b60af49e4969d55dcbd1018648f8adc::PF-F1-LONE-SAMPLE-PROBE",
+      "artifactId": "1qz94aAuMD6A1eOS1GLOf1BFcx6sDCEVP",
+      "mirrorArtifactIds": [
+        "1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd"
+      ],
+      "artifactName": "F-1-lone-sample-repro.md (scratch probe over host-offline.html)",
+      "url": "https://drive.google.com/file/d/1qz94aAuMD6A1eOS1GLOf1BFcx6sDCEVP/view",
+      "sha256": "e80e0c0532c22ab96db787292de5e0114b60af49e4969d55dcbd1018648f8adc",
+      "reproducerDocSha256": "51578491a6126866db55b507e59f72ff360d739302cfb9ecebb3621f4e4e037c",
+      "test": "PF-F1-LONE-SAMPLE-PROBE (Row 0 literal modified to [0,2,4,null,3,null] to test isolated valid sample after gap in bridge SVG)",
+      "stageClass": "preflight",
+      "inputSize": {
+        "artifactBytes": 1620,
+        "workload": "Row 0 6-sample series [0,2,4,null,3,null] with lone valid index 4 = 3"
+      },
+      "browser": "Chromium 158.0.8127.36 (both shells) + Firefox 155.0",
+      "runtime": {
+        "react": "19.2.0",
+        "echarts": "5.6.0-gui3-offline-bridge (@gui3/echarts-offline-bridge@5.6.0)",
+        "renderer": "svg"
+      },
+      "bundleBoundary": "Non-candidate scratch probe derived from host-offline.html (9aa76f31...)",
+      "disposition": "failed",
+      "notes": "Reproduces pre-existing bridge SVG defect F-1: path d='M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4' with markerCount=0 leaves index 4 visually invisible while the accessible table exposes 3.00. Non-blocking for shipped [0,2,4,null,3,1] host, but host/index notes must keep this scope explicit.",
+      "evidenceUrls": [
+        "https://drive.google.com/file/d/1qz94aAuMD6A1eOS1GLOf1BFcx6sDCEVP/view",
+        "https://drive.google.com/file/d/1FpeO9DNOgmd6ITpbVhqPsT9mW0UQrY8f/view"
+      ]
+    },
+    {
+      "ledgerKey": "17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb::2824e9dfc178c1dad8fb541e21fea1330bca7fb14bf4c14685da816492de8dfa::CHOOSER-V11-BASELINE-AND-REHEARSAL",
+      "artifactId": "17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb",
+      "mirrorArtifactIds": [
+        "1tPIkPDfDHBSKSvBOA-lPP8w_O6DGNQot"
+      ],
+      "artifactName": "GUI3-Dev-Package-Decision-Atlas-N11-alpha.1.html",
+      "url": "https://drive.google.com/file/d/17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb/view",
+      "sha256": "2824e9dfc178c1dad8fb541e21fea1330bca7fb14bf4c14685da816492de8dfa",
+      "test": "CHOOSER-V11-BASELINE-AND-REHEARSAL (clean rebuild from v11 source ZIP b3a6a987..., Firefox 146.0.1 historical replay, Harness v2 PF-BASELINE-V11 & 62/62 PF-REHEARSAL-MOCK)",
+      "stageClass": "historical-baseline",
+      "inputSize": {
+        "artifactBytes": 6451002,
+        "sourceZipBytes": 8007740,
+        "workload": "72 scenarios, 18 controls, 39 app mappings, 10 embedded base64 HTML payloads (including n10 alpha.1, n11 alpha.1, n10-n11 v11 host)"
+      },
+      "browser": "Firefox 146.0.1, Chromium 156.0.8078.80 (v11 evidence), Chromium 158.0.8127.36 (×2) + Firefox 155.0 (Harness v2)",
+      "runtime": {
+        "node": "v24.22.3 (Slot 04 rebuild) / v22.23.5 (Slot 03 replay)",
+        "react": "19.2.0",
+        "echarts": "5.6.0-gui3-offline-bridge (embedded n11 alpha.1 & n10-n11 v11 host)"
+      },
+      "bundleBoundary": "Self-contained portable Dev decision chooser HTML matching Site v11 commit b2133a98f2b6f557cc1bf52fe912e9ca6928cd07; embeds 10 offline sub-Atlases",
+      "disposition": "historical-preserved",
+      "notes": "Current Dev index offline chooser at dispatch. Must be preserved as labelled historical v11 (N11 alpha.1) chooser/source pair (17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb / 1tPIkPDfDHBSKSvBOA-lPP8w_O6DGNQot) and all 10 embedded payloads must remain byte-identical on historical routes when adding ?atlas=n11-0.1.0 and ?atlas=n10-alpha.2-n11-0.1.0.",
+      "evidenceUrls": [
+        "https://drive.google.com/file/d/1BIguGE4wRu2IohWat3_muUrpOhEQaHrH/view",
+        "https://drive.google.com/file/d/1FpeO9DNOgmd6ITpbVhqPsT9mW0UQrY8f/view"
+      ]
+    },
+    {
+      "ledgerKey": "1GtohBwBuOFfGKhEiewrTJt6jxRSNNUdJ::b0cb2273fca2d7e4f9510f5b2dc860d0bc2a28bcc16bb7dfd7b1e7a7c3591ae3::CHOOSER-OLDER-LATEST-N10-ONLY-AUDIT",
+      "artifactId": "1GtohBwBuOFfGKhEiewrTJt6jxRSNNUdJ",
+      "mirrorArtifactIds": [
+        "19JOhnI1AsAQO-TBD44gDB-eMKnOw5Cwx"
+      ],
+      "artifactName": "GUI3-Dev-Package-Decision-Atlas-N10-0.1.0-alpha.1.html",
+      "url": "https://drive.google.com/file/d/1GtohBwBuOFfGKhEiewrTJt6jxRSNNUdJ/view",
+      "sha256": "b0cb2273fca2d7e4f9510f5b2dc860d0bc2a28bcc16bb7dfd7b1e7a7c3591ae3",
+      "test": "CHOOSER-OLDER-LATEST-N10-ONLY-AUDIT (embedded payload inventory & Latest Standard index link target audit)",
+      "stageClass": "historical-baseline",
+      "inputSize": {
+        "artifactBytes": 5258892,
+        "sourceZipBytes": 1718851,
+        "workload": "8 pre-N11 embedded base64 HTML payloads (n07, n07-review, n13, n08, n09, n08-n09, n08-n09-review, n10 [Table alpha.1]); 0 N11 routes"
+      },
+      "browser": "static byte & payload extraction audit",
+      "runtime": {
+        "react": "19.2.0",
+        "echarts": "absent (pre-N11 chooser snapshot)"
+      },
+      "bundleBoundary": "Historical N10-0.1.0-alpha.1-era portable decision chooser HTML and source ZIP (39e3dcc4...)",
+      "disposition": "historical-preserved",
+      "notes": "Currently linked as 'Download the offline decision Atlas' / 'Decision Atlas source and test results' in Latest Standard index (1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4) even though adjacent prose mentions N11 Charts in the shared Atlas. Retain both URLs as an explicitly labelled historical N10-only chooser/source pair.",
+      "evidenceUrls": [
+        "https://drive.google.com/file/d/1GtohBwBuOFfGKhEiewrTJt6jxRSNNUdJ/view",
+        "https://drive.google.com/file/d/19JOhnI1AsAQO-TBD44gDB-eMKnOw5Cwx/view"
+      ]
+    },
+    {
+      "ledgerKey": "site-v11-b2133a98f2b6f557cc1bf52fe912e9ca6928cd07::2824e9dfc178c1dad8fb541e21fea1330bca7fb14bf4c14685da816492de8dfa::LIVE-SITE-V11-BASELINE-AND-STAGED-ACCEPTANCE-GATE",
+      "artifactId": "site:gui3-ux-core-atlas:v11:b2133a98f2b6f557cc1bf52fe912e9ca6928cd07",
+      "mirrorArtifactIds": [
+        "18EYQHrimfx3Jv5LmHx9mdnr_gPDE5xQn",
+        "1BIguGE4wRu2IohWat3_muUrpOhEQaHrH"
+      ],
+      "artifactName": "GUI3 Shared Decision Atlas Live Site (v11) & Staged Candidate Gate",
+      "url": "https://gui3-ux-core-atlas.duongtu.chatgpt.site/package-decision-atlas.html#decisions",
+      "sha256": "2824e9dfc178c1dad8fb541e21fea1330bca7fb14bf4c14685da816492de8dfa",
+      "test": "LIVE-SITE-V11-BASELINE-AND-STAGED-ACCEPTANCE-GATE (ID-STAGED, ID-ROUTE-charts, ID-ROUTE-host, ID-HIST-*, S1-*, S2-*, S3-*, SITE-STAGED, post-deploy ACL/route readback)",
+      "stageClass": "staged-acceptance",
+      "inputSize": {
+        "artifactBytes": 6451002,
+        "workload": "18 acceptance check groups across 3 browser engines + split-runtime hosted Site route manifest"
+      },
+      "browser": "Pending Slot 04 frozen candidate -> Slot 03 Chromium 158 (×2) + Firefox 155 acceptance -> Slot 04 publication readback",
+      "runtime": {
+        "siteVersionAtDispatch": 11,
+        "siteCommitAtDispatch": "b2133a98f2b6f557cc1bf52fe912e9ca6928cd07",
+        "accessPolicy": "custom (policy revision 1, owner-only allowlist, ChatGPT sign-in gate)",
+        "liveChartsVersionAtDispatch": "0.1.0-alpha.1",
+        "echarts": "5.6.0-gui3-offline-bridge"
+      },
+      "bundleBoundary": "Split-runtime hosted Site assets vs single-file embedded base64 portable chooser HTML",
+      "disposition": "hold",
+      "notes": "Inherited Iteration 0001 QA r2 decision is HOLD covering zero staged bytes (stagedRevision: null). Live production Site changes require Slot 03 acceptance on exact frozen Slot 04 bytes AND explicit Site publication authorization + post-deploy readback.",
+      "evidenceUrls": [
+        "https://drive.google.com/file/d/18EYQHrimfx3Jv5LmHx9mdnr_gPDE5xQn/view",
+        "https://drive.google.com/file/d/1BIguGE4wRu2IohWat3_muUrpOhEQaHrH/view"
+      ]
+    }
+  ],
+  "artifactsByDriveId": {
+    "1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC": {
+      "name": "gui3-charts-0.1.0.tgz (Latest Standard)",
+      "bytes": 38238,
+      "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "role": "released-package-tarball",
+      "url": "https://drive.google.com/file/d/1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC/view"
+    },
+    "19vkXedZBvfUhDrpcAJbZRrxqbirUEYT_": {
+      "name": "gui3-charts-0.1.0.tgz (Dev 0.1.0)",
+      "bytes": 38238,
+      "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "role": "dev-mirror-package-tarball",
+      "url": "https://drive.google.com/file/d/19vkXedZBvfUhDrpcAJbZRrxqbirUEYT_/view"
+    },
+    "1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C": {
+      "name": "GUI3-Charts-Atlas-0.1.0.html (Latest Standard)",
+      "bytes": 408061,
+      "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "role": "stable-charts-demo-html",
+      "url": "https://drive.google.com/file/d/1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C/view"
+    },
+    "1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3": {
+      "name": "GUI3-Charts-Atlas-0.1.0.html (Dev 0.1.0)",
+      "bytes": 408061,
+      "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "role": "dev-mirror-charts-demo-html",
+      "url": "https://drive.google.com/file/d/1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3/view"
+    },
+    "1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p": {
+      "name": "charts.registry.json (Latest Standard)",
+      "bytes": 13566,
+      "sha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+      "role": "stable-charts-registry",
+      "url": "https://drive.google.com/file/d/1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p/view"
+    },
+    "1D7DuEtS7e4GZ-Kt4CpLBQVWdnzZNxF9Y": {
+      "name": "charts.registry.json (Dev 0.1.0)",
+      "bytes": 13566,
+      "sha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+      "role": "dev-mirror-charts-registry",
+      "url": "https://drive.google.com/file/d/1D7DuEtS7e4GZ-Kt4CpLBQVWdnzZNxF9Y/view"
+    },
+    "1ZktJTrL0flytGPsn1MH6YsA4Kyz0YW7q": {
+      "name": "gui3-charts-0.1.0-source.zip",
+      "bytes": 61819,
+      "sha256": "b4b797261e110f6beb059185957fc5b8c7810690e3b38ebeb1001b962a9d5a3f",
+      "role": "released-package-source",
+      "url": "https://drive.google.com/file/d/1ZktJTrL0flytGPsn1MH6YsA4Kyz0YW7q/view"
+    },
+    "1gdJv_hNgdUqTKK2e_u4Vxrnh-n1a8oBg": {
+      "name": "GUI3-Charts-Atlas-0.1.0-source.zip",
+      "bytes": 33525,
+      "sha256": "2df7b6e6c59a80a134a60a14f64547b47f84d2f710e6db048bf777ed2cb88bb9",
+      "role": "released-atlas-source",
+      "url": "https://drive.google.com/file/d/1gdJv_hNgdUqTKK2e_u4Vxrnh-n1a8oBg/view"
+    },
+    "1F2vhrjJILogJzUJGZmBmHNyzmhZbPuWG": {
+      "name": "GUI3-Charts-Atlas-0.1.0-Developer-Guide.md",
+      "bytes": 4054,
+      "sha256": "9365eaea3387c6ffa9209b829f9bbd1f5c68e7e105be9f3948527262e786a17d",
+      "role": "released-developer-guide",
+      "url": "https://drive.google.com/file/d/1F2vhrjJILogJzUJGZmBmHNyzmhZbPuWG/view"
+    },
+    "1gcntqE3aW9JaVmjTO_sAJ-o2JOqPyyRV": {
+      "name": "styles.css (Latest Standard gui3-charts)",
+      "bytes": 9857,
+      "sha256": "6e24598a4b8685ae6399762c098ce0412525fa908d834cd90a77d16c0419ffac",
+      "role": "released-stylesheet",
+      "url": "https://drive.google.com/file/d/1gcntqE3aW9JaVmjTO_sAJ-o2JOqPyyRV/view"
+    },
+    "1oinnZyogfVR8USxys_H4BPlv-GLcNa-l": {
+      "name": "N11-Charts-Verification-0.1.0.html (Latest Standard)",
+      "bytes": 15459,
+      "sha256": "d2017e436e9324b71bc54ee0444a7075244a55ce1f9da7b22642727864b35aca",
+      "role": "released-verification-report",
+      "url": "https://drive.google.com/file/d/1oinnZyogfVR8USxys_H4BPlv-GLcNa-l/view"
+    },
+    "16FbXea2bdjyAxeVHbLxQ5cUn-UoBXQVE": {
+      "name": "N11-Charts-Verification-0.1.0.html (Dev 0.1.0)",
+      "bytes": 15459,
+      "sha256": "d2017e436e9324b71bc54ee0444a7075244a55ce1f9da7b22642727864b35aca",
+      "role": "dev-mirror-verification-report",
+      "url": "https://drive.google.com/file/d/16FbXea2bdjyAxeVHbLxQ5cUn-UoBXQVE/view"
+    },
+    "1y7dVIeeon2pLxgis1wKFQoZ608zRKhac": {
+      "name": "GUI3-N11-Charts-0.1.0-Developer-Kit.zip",
+      "bytes": 2191174,
+      "sha256": "c1e3e12baa406da22a94bd831c5cafda48a06ddea2e921879e2f20b648e5d4b3",
+      "role": "n11-developer-kit",
+      "url": "https://drive.google.com/file/d/1y7dVIeeon2pLxgis1wKFQoZ608zRKhac/view"
+    },
+    "1Og_PtCLGUX8ln7Xw0EHmsYy3Zaq0gsZ2": {
+      "name": "tested-dependency-lock.json",
+      "bytes": 3283,
+      "sha256": "ca4b729fb171b1992a578c3f1cc83176f74c216504694f14adb460cbe10f2f0c",
+      "role": "n11-published-dependency-lock",
+      "url": "https://drive.google.com/file/d/1Og_PtCLGUX8ln7Xw0EHmsYy3Zaq0gsZ2/view"
+    },
+    "10PIpQrZEKYTgnffnL6NfvNVKSlCwaJIK": {
+      "name": "M6-Charts.json",
+      "bytes": 6168,
+      "sha256": "a0a19963c67f22a7d0ff8fb5ccd3fc89a9ce21e6ad1689474474f6e84417f3b7",
+      "role": "m6-charts-gate-record",
+      "url": "https://drive.google.com/file/d/10PIpQrZEKYTgnffnL6NfvNVKSlCwaJIK/view"
+    },
+    "1JMDOS86t3sWPLSf55wbYhjL0ytNiDAGf": {
+      "name": "SHA256SUMS.txt (N11 0.1.0)",
+      "bytes": 1034,
+      "sha256": "b68bec85d0c0fbd95b0ac6bb536e2dbbbfde8bc64ed3241a5151de69138c813c",
+      "role": "n11-published-checksums",
+      "url": "https://drive.google.com/file/d/1JMDOS86t3sWPLSf55wbYhjL0ytNiDAGf/view"
+    },
+    "1lcC3H9-X20AarHUZiNAP9_PaZcFduTZC": {
+      "name": "node.graph.json (N11)",
+      "bytes": 462,
+      "sha256": "a2a546266323725573a7530407d717d4fe4d612293aa9f9804470f0f74df28eb",
+      "role": "n11-node-manifest",
+      "url": "https://drive.google.com/file/d/1lcC3H9-X20AarHUZiNAP9_PaZcFduTZC/view"
+    },
+    "1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl": {
+      "name": "gui3-table-0.1.0-alpha.2.tgz",
+      "bytes": 35231,
+      "sha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "role": "n10-alpha2-package-tarball",
+      "url": "https://drive.google.com/file/d/1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl/view"
+    },
+    "1PZKVL8mK13QRwntZTT8bsQq6NcZh-1JW": {
+      "name": "GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+      "bytes": 495667,
+      "sha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+      "role": "n10-alpha2-offline-atlas",
+      "url": "https://drive.google.com/file/d/1PZKVL8mK13QRwntZTT8bsQq6NcZh-1JW/view"
+    },
+    "1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s": {
+      "name": "N10-Table-Verification-0.1.0-alpha.2.html",
+      "bytes": 17893,
+      "sha256": "2d378c66006decac7dcbfae1c4523479cdc56d09bf0c3927d059293b341cedc5",
+      "role": "n10-alpha2-earlier-verification-report",
+      "url": "https://drive.google.com/file/d/1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s/view"
+    },
+    "1Nm87FRa8SbLxKzLH_y3dbHtHXWm_83oS": {
+      "name": "node.graph.json (N10 spec folder copy)",
+      "bytes": 458,
+      "sha256": "5acc7aaaa831e722d04fe5e1ffde0b3e53a03661df23dc9a2e0aecc202a90d33",
+      "role": "n10-node-manifest-spec-copy",
+      "url": "https://drive.google.com/file/d/1Nm87FRa8SbLxKzLH_y3dbHtHXWm_83oS/view"
+    },
+    "1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd": {
+      "name": "host-offline.html (N10 alpha.2 + N11 0.1.0 two-row host)",
+      "bytes": 488725,
+      "sha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+      "role": "two-row-host-html",
+      "url": "https://drive.google.com/file/d/1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd/view"
+    },
+    "1mX6yVabVf1p63u7t5ZE5B0fzQUsMJb-j": {
+      "name": "host-source.zip",
+      "bytes": 6175696,
+      "sha256": "3fa8f7f6cedd3e3552148a44ffcac14f004ddeb4a6460b96fd8593205d015336",
+      "role": "two-row-host-source-zip",
+      "url": "https://drive.google.com/file/d/1mX6yVabVf1p63u7t5ZE5B0fzQUsMJb-j/view"
+    },
+    "1Baxul97PwY6TN9VtdTqvKrs-062MjDai": {
+      "name": "package-lock.json (host consumer)",
+      "bytes": 10366,
+      "sha256": "e9b5869ffa1199021e5ef30163ae042353fed229f00944cecb5dd2940ebe8f5f",
+      "role": "two-row-host-npm-lock",
+      "url": "https://drive.google.com/file/d/1Baxul97PwY6TN9VtdTqvKrs-062MjDai/view"
+    },
+    "1CYzIGx1e2j7DheMtJWCfgtexxB70qhGs": {
+      "name": "host-dependency-lock.json",
+      "bytes": 18870,
+      "sha256": "7b3fca437ec29abd06511cffd6f6d743cc48371bc2e118cd17be10134cc796d3",
+      "role": "two-row-host-dependency-lock",
+      "url": "https://drive.google.com/file/d/1CYzIGx1e2j7DheMtJWCfgtexxB70qhGs/view"
+    },
+    "1DNKYN5KChQDAKF60-Und0tN3mhUANSPv": {
+      "name": "host-verification-results.json",
+      "bytes": 15867,
+      "sha256": "d85dcf39297d6decc8923cc83beefd98df6d80d8ebbf9be9c3cee720f413bb15",
+      "role": "slot02-host-verification-json",
+      "url": "https://drive.google.com/file/d/1DNKYN5KChQDAKF60-Und0tN3mhUANSPv/view"
+    },
+    "12KDBa9bFKOHUaFYrDUfiRzVHOSfD4JTG": {
+      "name": "standalone-table-results.json",
+      "bytes": 25260,
+      "sha256": "85504249b2684635a759fb66be4ef817d61190964124af54cdee798ca4b3e4b8",
+      "role": "slot02-standalone-table-json",
+      "url": "https://drive.google.com/file/d/12KDBa9bFKOHUaFYrDUfiRzVHOSfD4JTG/view"
+    },
+    "1Od3YLyahbffk4m3rUQrW7-BkVWKoU4AZ": {
+      "name": "release-inputs.json",
+      "bytes": 21384,
+      "sha256": "dafa9c97277aa0a48cc2586d6c0e3f2fc27c3f002713b713a40d8df95d40348d",
+      "role": "slot01-release-input-lock",
+      "url": "https://drive.google.com/file/d/1Od3YLyahbffk4m3rUQrW7-BkVWKoU4AZ/view"
+    },
+    "1POg9OFfkj_2UaXod8NkHe0w544jG1l_Y": {
+      "name": "observed-results.json",
+      "bytes": 32270,
+      "sha256": "20dc1a58a9be5a0bcb6835d1e5f0ae161ddda80089f36cee96e35379fcd6f5b9",
+      "role": "slot01-charts-observations",
+      "url": "https://drive.google.com/file/d/1POg9OFfkj_2UaXod8NkHe0w544jG1l_Y/view"
+    },
+    "1hzchSJYv63D5RW8KFD7nk4ETEWqK2YL7": {
+      "name": "replay-commands.sh",
+      "bytes": 4818,
+      "sha256": "8aaf1351fdcee91c86016ad56bd2bbb42ac438a9cf364e1aa7b3f9c524f87435",
+      "role": "slot01-replay-commands",
+      "url": "https://drive.google.com/file/d/1hzchSJYv63D5RW8KFD7nk4ETEWqK2YL7/view"
+    },
+    "18EYQHrimfx3Jv5LmHx9mdnr_gPDE5xQn": {
+      "name": "publish-hold-recommendation.md (r2)",
+      "bytes": 5032,
+      "sha256": "1598ced152f18a8a8c6dd4c3a5f51b9eb616c659382a362e4db5ce606bbd36fe",
+      "role": "slot03-qa-r2-decision",
+      "url": "https://drive.google.com/file/d/18EYQHrimfx3Jv5LmHx9mdnr_gPDE5xQn/view"
+    },
+    "1FpeO9DNOgmd6ITpbVhqPsT9mW0UQrY8f": {
+      "name": "integration-replay.json (r2)",
+      "bytes": 136806,
+      "sha256": "86ec15555bc78825d8f587dc4051b2c1c1587a3a74fcb85bca7bf88bb7190ca4",
+      "role": "slot03-qa-r2-replay-json",
+      "url": "https://drive.google.com/file/d/1FpeO9DNOgmd6ITpbVhqPsT9mW0UQrY8f/view"
+    },
+    "1qz94aAuMD6A1eOS1GLOf1BFcx6sDCEVP": {
+      "name": "F-1-lone-sample-repro.md",
+      "bytes": 1620,
+      "sha256": "51578491a6126866db55b507e59f72ff360d739302cfb9ecebb3621f4e4e037c",
+      "role": "slot03-f1-reproducer",
+      "url": "https://drive.google.com/file/d/1qz94aAuMD6A1eOS1GLOf1BFcx6sDCEVP/view"
+    },
+    "178ZKCIe00e5rfiHeyaa6rwJ7SKO8DLAL": {
+      "name": "harness-source-v2.zip",
+      "bytes": 48317,
+      "sha256": "b1d603e4eb106ea157ac1252a61163193213ef66c6b109ef7ec021b8996a8c84",
+      "role": "slot03-qa-harness-v2",
+      "url": "https://drive.google.com/file/d/178ZKCIe00e5rfiHeyaa6rwJ7SKO8DLAL/view"
+    },
+    "181ZAkTmYgfxhoh1bRnhpmPipwt6B0xSE": {
+      "name": "host-precheck-9aa76f31.json",
+      "bytes": 100840,
+      "sha256": "742d9da6e011d62ac1a21e18c4a40ccc8d5a71ad9f5b4715aef54f37d4e549ed",
+      "role": "slot03-host-precheck-json",
+      "url": "https://drive.google.com/file/d/181ZAkTmYgfxhoh1bRnhpmPipwt6B0xSE/view"
+    },
+    "1BIguGE4wRu2IohWat3_muUrpOhEQaHrH": {
+      "name": "staged-handoff.md",
+      "bytes": 9226,
+      "sha256": "8bd2f673d4d3f134b3259998f15ac5c6632e5a838894064019e49deb61d59b74",
+      "role": "slot04-0001-baseline-handoff",
+      "url": "https://drive.google.com/file/d/1BIguGE4wRu2IohWat3_muUrpOhEQaHrH/view"
+    },
+    "17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb": {
+      "name": "GUI3-Dev-Package-Decision-Atlas-N11-alpha.1.html",
+      "bytes": 6451002,
+      "sha256": "2824e9dfc178c1dad8fb541e21fea1330bca7fb14bf4c14685da816492de8dfa",
+      "role": "current-dev-v11-chooser-html",
+      "url": "https://drive.google.com/file/d/17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb/view"
+    },
+    "1tPIkPDfDHBSKSvBOA-lPP8w_O6DGNQot": {
+      "name": "GUI3-Dev-Package-Decision-Atlas-N11-alpha.1-Source.zip",
+      "bytes": 8007740,
+      "sha256": "b3a6a987d7c4f14058fcfdefe072ae3ae20fc79ca60e8c0b60decf3766223be5",
+      "role": "current-dev-v11-chooser-source-zip",
+      "url": "https://drive.google.com/file/d/1tPIkPDfDHBSKSvBOA-lPP8w_O6DGNQot/view"
+    },
+    "1GtohBwBuOFfGKhEiewrTJt6jxRSNNUdJ": {
+      "name": "GUI3-Dev-Package-Decision-Atlas-N10-0.1.0-alpha.1.html",
+      "bytes": 5258892,
+      "sha256": "b0cb2273fca2d7e4f9510f5b2dc860d0bc2a28bcc16bb7dfd7b1e7a7c3591ae3",
+      "role": "older-latest-n10-only-chooser-html",
+      "url": "https://drive.google.com/file/d/1GtohBwBuOFfGKhEiewrTJt6jxRSNNUdJ/view"
+    },
+    "19JOhnI1AsAQO-TBD44gDB-eMKnOw5Cwx": {
+      "name": "GUI3-Dev-Package-Decision-Atlas-N10-0.1.0-alpha.1-Source.zip",
+      "bytes": 1718851,
+      "sha256": "39e3dcc422b2729c5265cfb54b741907c017671f18ceb59385a835f2a6ffba46",
+      "role": "older-latest-n10-only-chooser-source-zip",
+      "url": "https://drive.google.com/file/d/19JOhnI1AsAQO-TBD44gDB-eMKnOw5Cwx/view"
+    }
+  }
+}

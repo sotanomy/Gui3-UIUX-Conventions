@@ -1,0 +1,1679 @@
+{
+  "version": "0.3.0",
+  "package": "@gui3/tokens",
+  "sources": {
+    "codeoss-1.140.0": "https://github.com/microsoft/vscode/tree/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench",
+    "gui3-icon-atlas-6.5.0": "https://drive.google.com/file/d/1pUss4WigBN1ZmEEG8g2r_OPljdsKVLKi/view",
+    "gui3-icon-atlas-6.3.0": "https://drive.google.com/drive/folders/1Kh3jlPMMvnYheikKIXTC-R_jWoj3x53v",
+    "gui3-compact-react-table-2.6.0": "https://docs.google.com/document/d/1PN2JlOsr0F4xyDGY7mmkHZqWnD1HzqHdr7IVgz7ec7A/edit",
+    "gui3-workbench-0.1.0": "GUI3 project decision, documented by the N01 standards."
+  },
+  "specification": "GUI3-SPEC-N03",
+  "upstream": {
+    "iconAtlas": {
+      "source": "gui3-icon-atlas-6.5.0",
+      "version": "6.5.0",
+      "archiveUrl": "https://drive.google.com/file/d/1pUss4WigBN1ZmEEG8g2r_OPljdsKVLKi/view",
+      "archiveSha256": "4668a2ca8455b77898d51ac201d4bbf973a66d28446fedbd57ee354d162b8d63",
+      "dtcgFile": "tokens/gui3-icon-tokens.dtcg.json",
+      "fileSha256": {
+        "tokens/gui3-icon-tokens.dtcg.json": "8be329ef8243b9780f9d88df1a38b63c7457a81985204bf7ea87b5ceeb73b4f7",
+        "src/templates/slot-density-inspector/parts.ts": "9a6d58fd5b12a97469f85c81069944d5d97ae1244150d8fe64ac1cd127e00a20",
+        "src/templates/codeoss-compact-40px-toolbar/parts.ts": "c6c69d6292a24c29a41a46eaa2eb4106e042c832bb3ae4b999e83df4f038be89",
+        "src/templates/codeoss-compact-40px-toolbar/states.ts": "0a06d14f1e88a38a4aeba25d87d5fef8a048d06520fed8a51e5ff4bca65069d2",
+        "src/styles/foundations.css": "862447b53b4a40d215629d6a553431c4215583e54a1d3722df1d508aacf5769f",
+        "src/styles/themes/codeoss-colors.css": "d4726dff339044201f442470d9123760a80349faa2b32400db04b5f8a993a6ae",
+        "public/fonts/custom-icons.css": "7665a6c1b11eaa2dfe1b85aaa049d736fd075efc601ef893e45dacc6410dfbca"
+      }
+    }
+  },
+  "contrastPolicy": {
+    "minimum": 4.5,
+    "modes": [
+      "light",
+      "dark",
+      "hcDark",
+      "hcLight"
+    ],
+    "scope": "Opaque standalone text colors on their declared GUI3 surfaces.",
+    "reference": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  },
+  "textPairs": [
+    {
+      "foreground": "editor-fg",
+      "background": "editor-bg",
+      "usage": "Editor text and values"
+    },
+    {
+      "foreground": "sidebar-fg",
+      "background": "sidebar-bg",
+      "usage": "Explorer and inspector labels"
+    },
+    {
+      "foreground": "sidebar-fg",
+      "background": "editor-bg",
+      "usage": "Inspector descriptions on the editor surface"
+    },
+    {
+      "foreground": "activity-fg",
+      "background": "activity-bg",
+      "usage": "Selected Activity Bar labels and glyphs"
+    },
+    {
+      "foreground": "status-fg",
+      "background": "status-bg",
+      "usage": "Workspace status text"
+    },
+    {
+      "foreground": "tab-active-fg",
+      "background": "tab-active-bg",
+      "usage": "Active editor tab title"
+    },
+    {
+      "foreground": "tab-inactive-fg",
+      "background": "tab-inactive-bg",
+      "usage": "Inactive editor tab title"
+    },
+    {
+      "foreground": "title-fg",
+      "background": "title-bg",
+      "usage": "Window title"
+    },
+    {
+      "foreground": "muted-fg",
+      "background": "editor-bg",
+      "usage": "Supporting text and breadcrumbs"
+    },
+    {
+      "foreground": "muted-fg",
+      "background": "sidebar-bg",
+      "usage": "Sidebar captions and column headers"
+    },
+    {
+      "foreground": "muted-fg",
+      "background": "widget-bg",
+      "usage": "Secondary overlay descriptions"
+    },
+    {
+      "foreground": "muted-fg",
+      "background": "hover-bg",
+      "usage": "Secondary text in a hovered row"
+    },
+    {
+      "foreground": "muted-fg",
+      "background": "selection-inactive-bg",
+      "usage": "Secondary text in an inactive selection"
+    },
+    {
+      "foreground": "hover-fg",
+      "background": "hover-bg",
+      "usage": "Text on a hovered row"
+    },
+    {
+      "foreground": "selection-fg",
+      "background": "selection-bg",
+      "usage": "Active selected row text"
+    },
+    {
+      "foreground": "selection-inactive-fg",
+      "background": "selection-inactive-bg",
+      "usage": "Inactive selected row text"
+    },
+    {
+      "foreground": "input-fg",
+      "background": "input-bg",
+      "usage": "Input value"
+    },
+    {
+      "foreground": "button-fg",
+      "background": "button-bg",
+      "usage": "Primary command label"
+    },
+    {
+      "foreground": "button-fg",
+      "background": "button-hover-bg",
+      "usage": "Hovered primary command label"
+    },
+    {
+      "foreground": "link-fg",
+      "background": "editor-bg",
+      "usage": "Editor link"
+    },
+    {
+      "foreground": "link-fg",
+      "background": "sidebar-bg",
+      "usage": "Inspector link"
+    },
+    {
+      "foreground": "link-fg",
+      "background": "widget-bg",
+      "usage": "Overlay link"
+    },
+    {
+      "foreground": "link-fg",
+      "background": "hover-bg",
+      "usage": "Link in a hovered row"
+    },
+    {
+      "foreground": "widget-fg",
+      "background": "widget-bg",
+      "usage": "Overlay text"
+    },
+    {
+      "foreground": "error-fg",
+      "background": "editor-bg",
+      "usage": "Error diagnostic on the editor surface"
+    },
+    {
+      "foreground": "error-fg",
+      "background": "sidebar-bg",
+      "usage": "Error diagnostic on the sidebar surface"
+    },
+    {
+      "foreground": "error-fg",
+      "background": "widget-bg",
+      "usage": "Error diagnostic on the overlay surface"
+    },
+    {
+      "foreground": "error-fg",
+      "background": "hover-bg",
+      "usage": "Error diagnostic on the hovered row"
+    },
+    {
+      "foreground": "error-fg",
+      "background": "selection-inactive-bg",
+      "usage": "Error diagnostic on the inactive selected row"
+    },
+    {
+      "foreground": "warning-fg",
+      "background": "editor-bg",
+      "usage": "Warning diagnostic on the editor surface"
+    },
+    {
+      "foreground": "warning-fg",
+      "background": "sidebar-bg",
+      "usage": "Warning diagnostic on the sidebar surface"
+    },
+    {
+      "foreground": "warning-fg",
+      "background": "widget-bg",
+      "usage": "Warning diagnostic on the overlay surface"
+    },
+    {
+      "foreground": "warning-fg",
+      "background": "hover-bg",
+      "usage": "Warning diagnostic on the hovered row"
+    },
+    {
+      "foreground": "warning-fg",
+      "background": "selection-inactive-bg",
+      "usage": "Warning diagnostic on the inactive selected row"
+    },
+    {
+      "foreground": "info-fg",
+      "background": "editor-bg",
+      "usage": "Info diagnostic on the editor surface"
+    },
+    {
+      "foreground": "info-fg",
+      "background": "sidebar-bg",
+      "usage": "Info diagnostic on the sidebar surface"
+    },
+    {
+      "foreground": "info-fg",
+      "background": "widget-bg",
+      "usage": "Info diagnostic on the overlay surface"
+    },
+    {
+      "foreground": "info-fg",
+      "background": "hover-bg",
+      "usage": "Info diagnostic on the hovered row"
+    },
+    {
+      "foreground": "info-fg",
+      "background": "selection-inactive-bg",
+      "usage": "Info diagnostic on the inactive selected row"
+    },
+    {
+      "foreground": "badge-fg",
+      "background": "badge-bg",
+      "usage": "Count or state badge text"
+    }
+  ],
+  "modeProvenance": {
+    "hcDark": "GUI3 high-contrast dark fallback",
+    "hcLight": "GUI3 high-contrast light fallback",
+    "dark": "Dark+ fallback from the atlas, with the per-role GUI3 adjustments identified by source.",
+    "comfortable": "GUI3 productivity density",
+    "touch": "GUI3 coarse-pointer density",
+    "chromeCompact": "Code-OSS 1.140.0 compact activity bar",
+    "tabsCompact": "Code-OSS 1.140.0 compact editor tabs",
+    "reducedMotion": "GUI3 reduced-motion override"
+  },
+  "tokens": [
+    {
+      "name": "activity-bar-width",
+      "css": "--gui3-activity-bar-width",
+      "group": "shell",
+      "type": "dimension",
+      "description": "Width of the vertical rail.",
+      "source": "codeoss-1.140.0",
+      "fallback": "48px",
+      "host": [],
+      "modes": {
+        "chromeCompact": "36px"
+      }
+    },
+    {
+      "name": "activity-item-size",
+      "css": "--gui3-activity-item-size",
+      "group": "shell",
+      "type": "dimension",
+      "description": "Vertical item height. Its hit area spans the entire rail width.",
+      "source": "codeoss-1.140.0",
+      "fallback": "48px",
+      "host": [],
+      "modes": {
+        "chromeCompact": "28px"
+      }
+    },
+    {
+      "name": "activity-icon-size",
+      "css": "--gui3-activity-icon-size",
+      "group": "shell",
+      "type": "dimension",
+      "description": "Rendered activity glyph, centered in the rail cell.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "24px",
+      "host": [],
+      "modes": {
+        "chromeCompact": "16px"
+      },
+      "atlasFixture": {
+        "file": "src/templates/slot-density-inspector/parts.ts",
+        "id": "slot-activity",
+        "field": "grid",
+        "excerpt": "24px on 48px rail"
+      },
+      "previousAtlasPath": "gui3.icon.size.activityRail"
+    },
+    {
+      "name": "tab-height",
+      "css": "--gui3-tab-height",
+      "group": "shell",
+      "type": "dimension",
+      "description": "Editor tab-strip height, controlled by the independent compact-tabs setting.",
+      "source": "codeoss-1.140.0",
+      "fallback": "35px",
+      "host": [],
+      "modes": {
+        "tabsCompact": "22px"
+      }
+    },
+    {
+      "name": "activity-indicator-width",
+      "css": "--gui3-activity-indicator-width",
+      "group": "shell",
+      "type": "dimension",
+      "description": "Selected activity item leading-edge marker, independent of its keyboard focus outline.",
+      "source": "codeoss-1.140.0",
+      "fallback": "2px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "sidebar-width",
+      "css": "--gui3-sidebar-width",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Initial width for a standalone workbench. Preserve the user resize.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "320px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "sidebar-min-width",
+      "css": "--gui3-sidebar-min-width",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Native minimum inline size when visible. A narrow feature may require a larger content area.",
+      "source": "codeoss-1.140.0",
+      "fallback": "170px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "view-title-height",
+      "css": "--gui3-view-title-height",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Title of a view container in the sidebar.",
+      "source": "codeoss-1.140.0",
+      "fallback": "35px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "pane-header-height",
+      "css": "--gui3-pane-header-height",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Header of a collapsible pane.",
+      "source": "codeoss-1.140.0",
+      "fallback": "22px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "status-bar-height",
+      "css": "--gui3-status-bar-height",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Height of the native status bar.",
+      "source": "codeoss-1.140.0",
+      "fallback": "22px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "title-bar-height",
+      "css": "--gui3-title-bar-height",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Custom title bar with the Command Center. Other platforms and configurations may use different heights.",
+      "source": "codeoss-1.140.0",
+      "fallback": "35px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "data-line-height",
+      "css": "--gui3-data-line-height",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Read-only telemetry line with no embedded buttons.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "24px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "indent-size",
+      "css": "--gui3-indent-size",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Horizontal increment for each nested tree level.",
+      "source": "codeoss-1.140.0",
+      "fallback": "8px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "border-width",
+      "css": "--gui3-border-width",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Divider and control stroke.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "1px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "focus-width",
+      "css": "--gui3-focus-width",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Width of a visible keyboard-focus outline.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "2px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "radius-control",
+      "css": "--gui3-radius-control",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Corner radius for a field or toolbar button.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "3px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "radius-widget",
+      "css": "--gui3-radius-widget",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Corner radius for an overlay surface.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "5px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "popover-header-shift",
+      "css": "--gui3-popover-header-shift",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Amount the toolbar may grow when its popover opens.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "0px",
+      "host": [],
+      "modes": {},
+      "atlasFixture": {
+        "file": "src/templates/codeoss-compact-40px-toolbar/states.ts",
+        "id": "filter-popover-open",
+        "field": "acceptance",
+        "excerpt": "(0px shift)"
+      },
+      "previousAtlasPath": "gui3.icon.toolbar.headerShiftOnPopover"
+    },
+    {
+      "name": "inspector-width",
+      "css": "--gui3-inspector-width",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Initial auxiliary pane width when shown.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "280px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "splitter-hit-size",
+      "css": "--gui3-splitter-hit-size",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Hit strip surrounding a visible one-pixel divider.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "6px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-1",
+      "css": "--gui3-space-1",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "2px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-2",
+      "css": "--gui3-space-2",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "4px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-3",
+      "css": "--gui3-space-3",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "6px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-4",
+      "css": "--gui3-space-4",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "8px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-5",
+      "css": "--gui3-space-5",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "12px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-6",
+      "css": "--gui3-space-6",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "16px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "space-8",
+      "css": "--gui3-space-8",
+      "group": "layout",
+      "type": "dimension",
+      "description": "Spacing step for padding and gaps.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "24px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "icon-size",
+      "css": "--gui3-icon-size",
+      "group": "icon",
+      "type": "dimension",
+      "description": "Canonical inline/action glyph.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "16px",
+      "host": [],
+      "modes": {},
+      "atlasPath": "gui3.icon.grid.standard",
+      "previousAtlasPath": "gui3.icon.size.canonical"
+    },
+    {
+      "name": "icon-compact-size",
+      "css": "--gui3-icon-compact-size",
+      "group": "icon",
+      "type": "dimension",
+      "description": "Compact adornment or secondary marker.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "12px",
+      "host": [],
+      "modes": {},
+      "atlasPath": "gui3.icon.grid.compact",
+      "previousAtlasPath": "gui3.icon.size.compact"
+    },
+    {
+      "name": "icon-status-size",
+      "css": "--gui3-icon-status-size",
+      "group": "icon",
+      "type": "dimension",
+      "description": "Glyph in a status item.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "14px",
+      "host": [],
+      "modes": {},
+      "atlasFixture": {
+        "file": "src/templates/slot-density-inspector/parts.ts",
+        "id": "slot-status",
+        "field": "grid",
+        "excerpt": "14px dense"
+      },
+      "previousAtlasPath": "gui3.icon.size.statusbar"
+    },
+    {
+      "name": "font-size",
+      "css": "--gui3-font-size",
+      "group": "type",
+      "type": "dimension",
+      "description": "Workbench UI text.",
+      "source": "codeoss-1.140.0",
+      "fallback": "13px",
+      "host": [
+        "--vscode-font-size"
+      ],
+      "modes": {}
+    },
+    {
+      "name": "font-size-small",
+      "css": "--gui3-font-size-small",
+      "group": "type",
+      "type": "dimension",
+      "description": "Supporting information such as units.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "12px",
+      "host": [
+        "--vscode-fontSize-label1"
+      ],
+      "modes": {}
+    },
+    {
+      "name": "font-size-status",
+      "css": "--gui3-font-size-status",
+      "group": "type",
+      "type": "dimension",
+      "description": "Status bar text.",
+      "source": "codeoss-1.140.0",
+      "fallback": "12px",
+      "host": [
+        "--vscode-fontSize-label1"
+      ],
+      "modes": {}
+    },
+    {
+      "name": "line-height",
+      "css": "--gui3-line-height",
+      "group": "type",
+      "type": "dimension",
+      "description": "Default line box for compact content.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "18px",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "font-ui",
+      "css": "--gui3-font-ui",
+      "group": "type",
+      "type": "fontFamily",
+      "description": "Host UI typeface with the atlas offline system stack.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "Inter, \"Segoe UI\", Arial, sans-serif",
+      "host": [
+        "--vscode-font-family"
+      ],
+      "modes": {}
+    },
+    {
+      "name": "font-mono",
+      "css": "--gui3-font-mono",
+      "group": "type",
+      "type": "fontFamily",
+      "description": "Monospace stack for identifiers, register values and numeric comparison.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "SFMono-Regular, Consolas, \"Liberation Mono\", monospace",
+      "host": [
+        "--vscode-editor-font-family"
+      ],
+      "modes": {}
+    },
+    {
+      "name": "font-icon",
+      "css": "--gui3-font-icon",
+      "group": "type",
+      "type": "fontFamily",
+      "description": "N02 icon face for a font-backed glyph specimen or workbench command. Load the approved local icon font before painting the glyph.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "AtlasCustomIcons, codicon",
+      "host": [],
+      "modes": {},
+      "atlasPath": "gui3.icon.fontFamily"
+    },
+    {
+      "name": "row-height",
+      "css": "--gui3-row-height",
+      "group": "density",
+      "type": "dimension",
+      "description": "Custom tree item. Native Explorer rows remain host-managed.",
+      "source": "codeoss-1.140.0",
+      "fallback": "22px",
+      "host": [],
+      "modes": {
+        "comfortable": "32px",
+        "touch": "44px"
+      }
+    },
+    {
+      "name": "table-row-height",
+      "css": "--gui3-table-row-height",
+      "group": "density",
+      "type": "dimension",
+      "description": "Minimum single-line body row in an interactive data table.",
+      "source": "gui3-compact-react-table-2.6.0",
+      "fallback": "32px",
+      "host": [],
+      "modes": {
+        "comfortable": "36px",
+        "touch": "44px"
+      }
+    },
+    {
+      "name": "control-height",
+      "css": "--gui3-control-height",
+      "group": "density",
+      "type": "dimension",
+      "description": "Standalone field, picker or toolbar button.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "28px",
+      "host": [],
+      "modes": {
+        "comfortable": "32px",
+        "touch": "44px"
+      },
+      "atlasFixture": {
+        "file": "src/templates/codeoss-compact-40px-toolbar/parts.ts",
+        "id": "compact-search",
+        "field": "grid",
+        "excerpt": "16x16 in 28px input"
+      },
+      "previousAtlasPath": "gui3.icon.toolbar.controlHeight"
+    },
+    {
+      "name": "action-target-size",
+      "css": "--gui3-action-target-size",
+      "group": "density",
+      "type": "dimension",
+      "description": "Square minimum command hit area outside compressed native trees.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "24px",
+      "host": [],
+      "modes": {
+        "comfortable": "32px",
+        "touch": "44px"
+      }
+    },
+    {
+      "name": "toolbar-height",
+      "css": "--gui3-toolbar-height",
+      "group": "density",
+      "type": "dimension",
+      "description": "Minimum feature toolbar height when closed or showing a popover.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "40px",
+      "host": [],
+      "modes": {
+        "comfortable": "44px",
+        "touch": "52px"
+      },
+      "atlasPath": "gui3.icon.grid.toolbarRow",
+      "previousAtlasPath": "gui3.icon.toolbar.restingHeight"
+    },
+    {
+      "name": "table-header-height",
+      "css": "--gui3-table-header-height",
+      "group": "density",
+      "type": "dimension",
+      "description": "Column-header band. Taller content can grow.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "28px",
+      "host": [],
+      "modes": {
+        "comfortable": "36px",
+        "touch": "44px"
+      }
+    },
+    {
+      "name": "motion-fast",
+      "css": "--gui3-motion-fast",
+      "group": "motion",
+      "type": "duration",
+      "description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "80ms",
+      "host": [],
+      "modes": {
+        "reducedMotion": "0ms"
+      }
+    },
+    {
+      "name": "motion-enter",
+      "css": "--gui3-motion-enter",
+      "group": "motion",
+      "type": "duration",
+      "description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "120ms",
+      "host": [],
+      "modes": {
+        "reducedMotion": "0ms"
+      }
+    },
+    {
+      "name": "motion-exit",
+      "css": "--gui3-motion-exit",
+      "group": "motion",
+      "type": "duration",
+      "description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "80ms",
+      "host": [],
+      "modes": {
+        "reducedMotion": "0ms"
+      }
+    },
+    {
+      "name": "z-content",
+      "css": "--gui3-z-content",
+      "group": "layer",
+      "type": "number",
+      "description": "Relative stack index inside one GUI3 stacking context.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "0",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "z-sticky",
+      "css": "--gui3-z-sticky",
+      "group": "layer",
+      "type": "number",
+      "description": "Relative stack index inside one GUI3 stacking context.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "1",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "z-popover",
+      "css": "--gui3-z-popover",
+      "group": "layer",
+      "type": "number",
+      "description": "Relative stack index inside one GUI3 stacking context.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "10",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "z-dialog",
+      "css": "--gui3-z-dialog",
+      "group": "layer",
+      "type": "number",
+      "description": "Relative stack index inside one GUI3 stacking context.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "20",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "z-tooltip",
+      "css": "--gui3-z-tooltip",
+      "group": "layer",
+      "type": "number",
+      "description": "Relative stack index inside one GUI3 stacking context.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "30",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "elevation-popover",
+      "css": "--gui3-elevation-popover",
+      "group": "layer",
+      "type": "shadow",
+      "description": "Overlay shadow uses the host widget shadow color. Draw an explicit border in high contrast.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "0px 2px 8px 0px var(--gui3-shadow-color)",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "elevation-dialog",
+      "css": "--gui3-elevation-dialog",
+      "group": "layer",
+      "type": "shadow",
+      "description": "Overlay shadow uses the host widget shadow color. Draw an explicit border in high contrast.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "0px 8px 24px 0px var(--gui3-shadow-color)",
+      "host": [],
+      "modes": {}
+    },
+    {
+      "name": "editor-bg",
+      "css": "--gui3-editor-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Editor bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-editor-background"
+      ],
+      "modes": {
+        "dark": "#1e1e1e",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas"
+    },
+    {
+      "name": "editor-fg",
+      "css": "--gui3-editor-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Editor fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#000000",
+      "host": [
+        "--vscode-editor-foreground"
+      ],
+      "modes": {
+        "dark": "#d4d4d4",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "sidebar-bg",
+      "css": "--gui3-sidebar-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Sidebar bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#f3f3f3",
+      "host": [
+        "--vscode-sideBar-background"
+      ],
+      "modes": {
+        "dark": "#252526",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas"
+    },
+    {
+      "name": "sidebar-fg",
+      "css": "--gui3-sidebar-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Sidebar fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#616161",
+      "host": [
+        "--vscode-sideBar-foreground",
+        "--vscode-foreground"
+      ],
+      "modes": {
+        "dark": "#cccccc",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "activity-bg",
+      "css": "--gui3-activity-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Activity bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#2c2c2c",
+      "host": [
+        "--vscode-activityBar-background"
+      ],
+      "modes": {
+        "dark": "#333333",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas"
+    },
+    {
+      "name": "activity-fg",
+      "css": "--gui3-activity-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Activity fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-activityBar-foreground"
+      ],
+      "modes": {
+        "dark": "#ffffff",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "activity-inactive-fg",
+      "css": "--gui3-activity-inactive-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Activity inactive fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#ffffff66",
+      "host": [
+        "--vscode-activityBar-inactiveForeground"
+      ],
+      "modes": {
+        "dark": "#ffffff66",
+        "hcDark": "#e0e0e0",
+        "hcLight": "#333333"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "activity-active-border",
+      "css": "--gui3-activity-active-border",
+      "group": "palette",
+      "type": "color",
+      "description": "Activity active border.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-activityBar-activeBorder"
+      ],
+      "modes": {
+        "dark": "#ffffff",
+        "hcDark": "#fce100",
+        "hcLight": "#0000aa"
+      },
+      "forcedColor": "Highlight"
+    },
+    {
+      "name": "status-bg",
+      "css": "--gui3-status-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Status bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#007acc",
+      "host": [
+        "--vscode-statusBar-background"
+      ],
+      "modes": {
+        "dark": "#007acc",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas"
+    },
+    {
+      "name": "status-fg",
+      "css": "--gui3-status-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Status fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-statusBar-foreground"
+      ],
+      "modes": {
+        "dark": "#ffffff",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "status-focus-ring",
+      "css": "--gui3-status-focus-ring",
+      "group": "palette",
+      "type": "color",
+      "description": "Status focus ring.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-statusBar-focusBorder",
+        "--vscode-focusBorder"
+      ],
+      "modes": {
+        "dark": "#ffffff",
+        "hcDark": "#fce100",
+        "hcLight": "#0000aa"
+      },
+      "forcedColor": "Highlight"
+    },
+    {
+      "name": "tab-active-bg",
+      "css": "--gui3-tab-active-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Tab active bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-tab-activeBackground"
+      ],
+      "modes": {
+        "dark": "#1e1e1e",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas"
+    },
+    {
+      "name": "tab-active-fg",
+      "css": "--gui3-tab-active-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Tab active fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#333333",
+      "host": [
+        "--vscode-tab-activeForeground"
+      ],
+      "modes": {
+        "dark": "#ffffff",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "tab-inactive-bg",
+      "css": "--gui3-tab-inactive-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Tab inactive bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#ececec",
+      "host": [
+        "--vscode-tab-inactiveBackground"
+      ],
+      "modes": {
+        "dark": "#2d2d2d",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas"
+    },
+    {
+      "name": "tab-inactive-fg",
+      "css": "--gui3-tab-inactive-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Tab inactive fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#616161",
+      "host": [
+        "--vscode-tab-inactiveForeground"
+      ],
+      "modes": {
+        "dark": "#a6a6a6",
+        "hcDark": "#e0e0e0",
+        "hcLight": "#333333"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "title-bg",
+      "css": "--gui3-title-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Title bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#dddddd",
+      "host": [
+        "--vscode-titleBar-activeBackground"
+      ],
+      "modes": {
+        "dark": "#3c3c3c",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas"
+    },
+    {
+      "name": "title-fg",
+      "css": "--gui3-title-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Title fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#333333",
+      "host": [
+        "--vscode-titleBar-activeForeground"
+      ],
+      "modes": {
+        "dark": "#cccccc",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "border",
+      "css": "--gui3-border",
+      "group": "palette",
+      "type": "color",
+      "description": "Border.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#80808059",
+      "host": [
+        "--vscode-contrastBorder",
+        "--vscode-panel-border"
+      ],
+      "modes": {
+        "dark": "#80808059",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "muted-fg",
+      "css": "--gui3-muted-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Muted fg.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "#676767",
+      "host": [
+        "--vscode-descriptionForeground"
+      ],
+      "modes": {
+        "dark": "#ababab",
+        "hcDark": "#e0e0e0",
+        "hcLight": "#333333"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "hover-bg",
+      "css": "--gui3-hover-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Hover bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#e8e8e8",
+      "host": [
+        "--vscode-list-hoverBackground"
+      ],
+      "modes": {
+        "dark": "#2a2d2e",
+        "hcDark": "#171717",
+        "hcLight": "#eeeeee"
+      },
+      "forcedColor": "Canvas"
+    },
+    {
+      "name": "hover-fg",
+      "css": "--gui3-hover-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Hover fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#616161",
+      "host": [
+        "--vscode-list-hoverForeground",
+        "--vscode-foreground"
+      ],
+      "modes": {
+        "dark": "#cccccc",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "selection-bg",
+      "css": "--gui3-selection-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Selection bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#0060c0",
+      "host": [
+        "--vscode-list-activeSelectionBackground"
+      ],
+      "modes": {
+        "dark": "#04395e",
+        "hcDark": "#ffffff",
+        "hcLight": "#102d7b"
+      },
+      "forcedColor": "Highlight"
+    },
+    {
+      "name": "selection-fg",
+      "css": "--gui3-selection-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Selection fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-list-activeSelectionForeground"
+      ],
+      "modes": {
+        "dark": "#ffffff",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "HighlightText"
+    },
+    {
+      "name": "selection-inactive-bg",
+      "css": "--gui3-selection-inactive-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Selection inactive bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#e4e6f1",
+      "host": [
+        "--vscode-list-inactiveSelectionBackground"
+      ],
+      "modes": {
+        "dark": "#37373d",
+        "hcDark": "#262626",
+        "hcLight": "#dddddd"
+      },
+      "forcedColor": "Canvas"
+    },
+    {
+      "name": "selection-inactive-fg",
+      "css": "--gui3-selection-inactive-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Selection inactive fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#616161",
+      "host": [
+        "--vscode-list-inactiveSelectionForeground",
+        "--vscode-foreground"
+      ],
+      "modes": {
+        "dark": "#cccccc",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "focus-ring",
+      "css": "--gui3-focus-ring",
+      "group": "palette",
+      "type": "color",
+      "description": "Focus ring.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#0090f1",
+      "host": [
+        "--vscode-focusBorder"
+      ],
+      "modes": {
+        "dark": "#007fd4",
+        "hcDark": "#fce100",
+        "hcLight": "#0000aa"
+      },
+      "forcedColor": "Highlight"
+    },
+    {
+      "name": "input-bg",
+      "css": "--gui3-input-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Input bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-input-background"
+      ],
+      "modes": {
+        "dark": "#3c3c3c",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Field"
+    },
+    {
+      "name": "input-fg",
+      "css": "--gui3-input-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Input fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#616161",
+      "host": [
+        "--vscode-input-foreground"
+      ],
+      "modes": {
+        "dark": "#cccccc",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "FieldText"
+    },
+    {
+      "name": "input-border",
+      "css": "--gui3-input-border",
+      "group": "palette",
+      "type": "color",
+      "description": "Input border.",
+      "source": "gui3-workbench-0.1.0",
+      "fallback": "#828282",
+      "host": [
+        "--vscode-contrastBorder",
+        "--vscode-input-border"
+      ],
+      "modes": {
+        "dark": "#858585",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "ButtonBorder"
+    },
+    {
+      "name": "button-bg",
+      "css": "--gui3-button-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Button bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#007acc",
+      "host": [
+        "--vscode-button-background"
+      ],
+      "modes": {
+        "dark": "#0e639c",
+        "hcDark": "#ffffff",
+        "hcLight": "#102d7b"
+      },
+      "forcedColor": "ButtonFace"
+    },
+    {
+      "name": "button-fg",
+      "css": "--gui3-button-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Button fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#ffffff",
+      "host": [
+        "--vscode-button-foreground"
+      ],
+      "modes": {
+        "dark": "#ffffff",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "ButtonText"
+    },
+    {
+      "name": "button-hover-bg",
+      "css": "--gui3-button-hover-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Button hover bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#0062a3",
+      "host": [
+        "--vscode-button-hoverBackground"
+      ],
+      "modes": {
+        "dark": "#1177bb",
+        "hcDark": "#e6e6e6",
+        "hcLight": "#001f66"
+      },
+      "forcedColor": "ButtonFace"
+    },
+    {
+      "name": "link-fg",
+      "css": "--gui3-link-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Link fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#006ab1",
+      "host": [
+        "--vscode-textLink-foreground"
+      ],
+      "modes": {
+        "dark": "#3794ff",
+        "hcDark": "#6fcfff",
+        "hcLight": "#0000aa"
+      },
+      "forcedColor": "LinkText"
+    },
+    {
+      "name": "widget-bg",
+      "css": "--gui3-widget-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Widget bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#f3f3f3",
+      "host": [
+        "--vscode-editorWidget-background"
+      ],
+      "modes": {
+        "dark": "#252526",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "Canvas"
+    },
+    {
+      "name": "widget-fg",
+      "css": "--gui3-widget-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Widget fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#616161",
+      "host": [
+        "--vscode-editorWidget-foreground",
+        "--vscode-foreground"
+      ],
+      "modes": {
+        "dark": "#cccccc",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "widget-border",
+      "css": "--gui3-widget-border",
+      "group": "palette",
+      "type": "color",
+      "description": "Widget border.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#d4d4d4",
+      "host": [
+        "--vscode-contrastBorder",
+        "--vscode-widget-border"
+      ],
+      "modes": {
+        "dark": "#303031",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "shadow-color",
+      "css": "--gui3-shadow-color",
+      "group": "palette",
+      "type": "color",
+      "description": "Shadow color.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#00000029",
+      "host": [
+        "--vscode-widget-shadow"
+      ],
+      "modes": {
+        "dark": "#0000005c",
+        "hcDark": "#00000000",
+        "hcLight": "#00000000"
+      },
+      "forcedColor": "Canvas"
+    },
+    {
+      "name": "error-fg",
+      "css": "--gui3-error-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Error fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#a1260d",
+      "host": [
+        "--vscode-errorForeground"
+      ],
+      "modes": {
+        "dark": "#f48771",
+        "hcDark": "#ff9d9d",
+        "hcLight": "#8b0000"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "warning-fg",
+      "css": "--gui3-warning-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Warning fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#855f00",
+      "host": [
+        "--vscode-list-warningForeground"
+      ],
+      "modes": {
+        "dark": "#cca700",
+        "hcDark": "#ffe15e",
+        "hcLight": "#584100"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "info-fg",
+      "css": "--gui3-info-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Info fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#0063d3",
+      "host": [
+        "--vscode-notificationsInfoIcon-foreground"
+      ],
+      "modes": {
+        "dark": "#59a4f9",
+        "hcDark": "#6fcfff",
+        "hcLight": "#002080"
+      },
+      "forcedColor": "CanvasText"
+    },
+    {
+      "name": "badge-bg",
+      "css": "--gui3-badge-bg",
+      "group": "palette",
+      "type": "color",
+      "description": "Badge bg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#c4c4c4",
+      "host": [
+        "--vscode-badge-background"
+      ],
+      "modes": {
+        "dark": "#4d4d4d",
+        "hcDark": "#ffffff",
+        "hcLight": "#000000"
+      },
+      "forcedColor": "Highlight"
+    },
+    {
+      "name": "badge-fg",
+      "css": "--gui3-badge-fg",
+      "group": "palette",
+      "type": "color",
+      "description": "Badge fg.",
+      "source": "gui3-icon-atlas-6.5.0",
+      "fallback": "#333333",
+      "host": [
+        "--vscode-badge-foreground"
+      ],
+      "modes": {
+        "dark": "#ffffff",
+        "hcDark": "#000000",
+        "hcLight": "#ffffff"
+      },
+      "forcedColor": "HighlightText"
+    }
+  ]
+}

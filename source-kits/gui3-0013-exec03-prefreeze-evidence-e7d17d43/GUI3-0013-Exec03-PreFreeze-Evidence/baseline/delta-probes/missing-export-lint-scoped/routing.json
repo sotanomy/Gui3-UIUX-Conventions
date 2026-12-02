@@ -1,0 +1,56 @@
+{
+  "affectedPackages": [
+    "@gui3/lint"
+  ],
+  "allPackages": false,
+  "base": "56d30eb9a91a0516a5b10d32e946629111aa04c1ec64a490e2f25561fd1e0325",
+  "changeCounts": {
+    "added": 0,
+    "changed": 1,
+    "retired": 0
+  },
+  "checks": [
+    "ARCH.IMPORTS",
+    "STYLE.CONTRACT"
+  ],
+  "commands": [
+    "npm run case -- ARCH.IMPORTS",
+    "npm run case -- STYLE.CONTRACT"
+  ],
+  "directPackages": [
+    "@gui3/lint"
+  ],
+  "fullPilotBeforeAdoption": "npm run verify",
+  "head": "0d3f16d244f9a73d42a7b4c5ef54c2c60df52811dff830ec81a45bfc7a162dbb",
+  "mappingStatus": "MAPPED",
+  "packagesWithoutTargetedBindings": [],
+  "problems": [],
+  "qualification": "Not evaluated by this mapping check",
+  "registryCounts": {
+    "after": {
+      "controls": 9,
+      "packageBindings": 9,
+      "packages": 13,
+      "requiredByProfile": {
+        "pilot": 9,
+        "static": 6
+      },
+      "scenarios": 2
+    },
+    "before": {
+      "controls": 9,
+      "packageBindings": 9,
+      "packages": 13,
+      "requiredByProfile": {
+        "pilot": 9,
+        "static": 6
+      },
+      "scenarios": 2
+    }
+  },
+  "requiredRun": "affected",
+  "retired": [],
+  "rule": "GOV-COV-001",
+  "scenarios": [],
+  "schema": 1
+}

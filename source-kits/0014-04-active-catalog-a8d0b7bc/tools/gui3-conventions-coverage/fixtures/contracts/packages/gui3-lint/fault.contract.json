@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.LINT.FAULT",
+  "variant": "fault",
+  "package": "@gui3/lint",
+  "version": "0.1.0",
+  "population": "formalPin",
+  "rules": [
+    "LNT-REQ-001",
+    "LNT-REQ-003",
+    "ARCH-02"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./eslint",
+      "./stylelint"
+    ],
+    "tsxSample": "import { Button } from '@gui3/primitives/src/Button'; export const Bad = () => <button>Run</button>;",
+    "cssSample": ".unscoped { color: #ff0055; }",
+    "unreportedViolations": [
+      "gui3/primitive-button",
+      "gui3/public-host-imports",
+      "gui3/no-raw-values",
+      "gui3/root-scope"
+    ]
+  },
+  "evaluatedFacts": {
+    "exportsComplete": false,
+    "validConsumerZeroErrors": false,
+    "rawControlRejected": false,
+    "privateImportAndRawColorRejected": false
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.LINT.POLICY_DETECTION_CONTRACT",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "validConsumerZeroErrors": true,
+      "rawControlRejected": true,
+      "privateImportAndRawColorRejected": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "FAIL",
+    "findingId": "FINDING.N04.LINT_POLICY_VIOLATION",
+    "summary": "Drops ./eslint-config and ./stylelint-config exports and permits raw <button>, private @gui3/primitives/src/Button import, and unscoped #ff0055 CSS color without lint failure."
+  }
+}

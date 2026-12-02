@@ -1,0 +1,109 @@
+{
+  "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+  "exitCode": 1,
+  "reproduce": {
+    "bash": "node '/working_dir/c_99b2f463b37c8def/intake-tool/intake.mjs' '--repo' '/working_dir/c_99b2f463b37c8def/repo' '--owner-01' '/working_dir/c_99b2f463b37c8def/downloads/01_raw_v1.1.0_manifest.json' '--owner-02' '/working_dir/c_99b2f463b37c8def/downloads/02_original_manifest.json'",
+    "powerShell": "node '/working_dir/c_99b2f463b37c8def/intake-tool/intake.mjs' '--repo' '/working_dir/c_99b2f463b37c8def/repo' '--owner-01' '/working_dir/c_99b2f463b37c8def/downloads/01_raw_v1.1.0_manifest.json' '--owner-02' '/working_dir/c_99b2f463b37c8def/downloads/02_original_manifest.json'"
+  },
+  "evidence": {
+    "iteration": "0013",
+    "base": {
+      "commit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "tree": "a388390d65d9bb4f3720c91554321b701d8497e8"
+    },
+    "catalogIndexPath": "tools/gui3-conventions-coverage/catalog/index.json",
+    "activeCatalog": {
+      "commit": "a39a7a6561cba074f4f510c468a856d6ecd0b3e0",
+      "tree": "cd2a7bc5473b827d21be26988c7c2b947c599d46",
+      "parents": [
+        "6db2fa4720dd21761ae8a3631e52c732efa4282a"
+      ],
+      "manifestSha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958",
+      "index": {
+        "blob": "b063b7d852f1599190546e8ab3f958b07e412f55",
+        "bytes": 19123,
+        "sha256": "8617c8ceffca7fa2c0c52461d57ba80937cdede738e523d35dfcac2a0ce22751"
+      }
+    },
+    "runnerManifestSha256": "78f07c621370a06b843d67b519f845ec17b0f03b1a30df18080d5d7126065793",
+    "runnerCatalogBinding": {
+      "commit": "0631330d757de420f1b406b37d705339e4c2d2d3",
+      "tree": "cf3b4b0e647e9491ee7d2c4a576f5dab674cdf62",
+      "manifestSha256": "6c13c8b9c25c0acb5dcb12fcde4bead5930ff7ae1a1e0f6c99afc36db8dffb5a",
+      "catalogIndexSha256": "42ab6d7629a9a08b5e527696ded3cac2c26b14feb96521354f9b67e627f54790",
+      "actualParents": [
+        "6db2fa4720dd21761ae8a3631e52c732efa4282a"
+      ],
+      "index": {
+        "blob": "8e46efbc20712ec4da009a3a00403bfa5fa2244f",
+        "bytes": 16822,
+        "sha256": "42ab6d7629a9a08b5e527696ded3cac2c26b14feb96521354f9b67e627f54790"
+      }
+    },
+    "runnerHandoff": {
+      "commit": "c7140d0b512d9b12865852d7520783072ad8a027",
+      "tree": "a4639b7a4cc07c5eaa5884a8533c354db2e8e571",
+      "parents": [
+        "0631330d757de420f1b406b37d705339e4c2d2d3"
+      ]
+    },
+    "runnerTested": {
+      "commit": "c7140d0b512d9b12865852d7520783072ad8a027",
+      "tree": "a4639b7a4cc07c5eaa5884a8533c354db2e8e571",
+      "parents": [
+        "0631330d757de420f1b406b37d705339e4c2d2d3"
+      ],
+      "index": {
+        "blob": "8e46efbc20712ec4da009a3a00403bfa5fa2244f",
+        "bytes": 16822,
+        "sha256": "42ab6d7629a9a08b5e527696ded3cac2c26b14feb96521354f9b67e627f54790"
+      }
+    },
+    "ancestry": {
+      "releaseBaseInTestedHistory": true,
+      "boundCatalogInTestedHistory": true,
+      "activeCatalogInTestedHistory": false
+    }
+  },
+  "issues": [
+    {
+      "owner": "02",
+      "code": "BOUND_CATALOG_NOT_ACTIVE",
+      "reason": "Runner binding names a different catalog commit than the active freeze.",
+      "expected": "a39a7a6561cba074f4f510c468a856d6ecd0b3e0",
+      "actual": "0631330d757de420f1b406b37d705339e4c2d2d3"
+    },
+    {
+      "owner": "02",
+      "code": "BOUND_TREE_NOT_ACTIVE",
+      "reason": "Runner binding names a different catalog tree than the active freeze.",
+      "expected": "cd2a7bc5473b827d21be26988c7c2b947c599d46",
+      "actual": "cf3b4b0e647e9491ee7d2c4a576f5dab674cdf62"
+    },
+    {
+      "owner": "02",
+      "code": "BOUND_MANIFEST_NOT_ACTIVE",
+      "reason": "Runner binding names a different owner-01 manifest SHA-256.",
+      "expected": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958",
+      "actual": "6c13c8b9c25c0acb5dcb12fcde4bead5930ff7ae1a1e0f6c99afc36db8dffb5a"
+    },
+    {
+      "owner": "02",
+      "code": "BOUND_INDEX_NOT_ACTIVE",
+      "reason": "Runner binding index SHA-256 differs from the active Git blob.",
+      "expected": "8617c8ceffca7fa2c0c52461d57ba80937cdede738e523d35dfcac2a0ce22751",
+      "actual": "42ab6d7629a9a08b5e527696ded3cac2c26b14feb96521354f9b67e627f54790"
+    },
+    {
+      "owner": "02",
+      "code": "ACTIVE_CATALOG_NOT_IN_TESTED_HISTORY",
+      "reason": "Active catalog is not a strict ancestor of the reported tested revision.",
+      "ancestor": "a39a7a6561cba074f4f510c468a856d6ecd0b3e0",
+      "descendant": "c7140d0b512d9b12865852d7520783072ad8a027",
+      "git": {
+        "bash": "git '--no-pager' '--no-replace-objects' '-C' '/working_dir/c_99b2f463b37c8def/repo' 'merge-base' '--is-ancestor' 'a39a7a6561cba074f4f510c468a856d6ecd0b3e0' 'c7140d0b512d9b12865852d7520783072ad8a027'",
+        "powerShell": "git '--no-pager' '--no-replace-objects' '-C' '/working_dir/c_99b2f463b37c8def/repo' 'merge-base' '--is-ancestor' 'a39a7a6561cba074f4f510c468a856d6ecd0b3e0' 'c7140d0b512d9b12865852d7520783072ad8a027'"
+      }
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "INC.02.NESTED_CONVENTION_ADDED",
+  "category": "nested-convention-added",
+  "rule": "GOV-COV-001",
+  "description": "Discovers a newly added convention document inside a newly added nested Drive subfolder by immutable Drive ID, maps it to UI checks and affected consumers, and rejects editorial exemption on new convention docs.",
+  "preservedCaseIds": [
+    "N07.WORKSPACE",
+    "STARTER.REGISTER",
+    "CONTRACT.PRIMITIVES.PASS",
+    "CONTRACT.PRIMITIVES.FAULT",
+    "CONTRACT.CONTAINERS.PASS",
+    "CONTRACT.CONTAINERS.FAULT",
+    "CONTRACT.TOKENS.PASS",
+    "CONTRACT.TOKENS.FAULT"
+  ],
+  "preservedEvidenceRefs": [
+    {
+      "caseId": "N07.WORKSPACE",
+      "originalRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "evidenceUrl": "https://docs.google.com/document/d/1CAQfL3vp_FFs8Dt3G3VrCGPFemAauZd0/edit"
+    },
+    {
+      "caseId": "STARTER.REGISTER",
+      "originalRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "atlasSha256": "d20ee32f2ed9364c26123eab0644c6a612fbd33147767aab398a330e79272c3c",
+      "evidenceUrl": "https://drive.google.com/file/d/1B5an_CDHxb8dUABox4QcfKszXf3yl4B0/view"
+    }
+  ],
+  "baseSnapshot": {
+    "driveInventory": {
+      "schema": 1,
+      "rootId": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+      "files": [
+        {
+          "id": "15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-01T18:00:00.000Z"
+        },
+        {
+          "id": "1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "00. GUI3 Latest Standard – Release Index",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:00.000Z"
+        },
+        {
+          "id": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "gui3-conventions-coverage",
+          "type": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+          "parent": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "name": "00. GUI3 conventions coverage — Run the tests and develop new cases",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:12.568Z"
+        }
+      ]
+    },
+    "registryMutations": []
+  },
+  "headSnapshot": {
+    "driveInventory": {
+      "schema": 1,
+      "rootId": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+      "files": [
+        {
+          "id": "15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-01T18:00:00.000Z"
+        },
+        {
+          "id": "1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "00. GUI3 Latest Standard – Release Index",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:00.000Z"
+        },
+        {
+          "id": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "gui3-conventions-coverage",
+          "type": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+          "parent": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "name": "00. GUI3 conventions coverage — Run the tests and develop new cases",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:12.568Z"
+        },
+        {
+          "id": "1NestedFolderPopoverSpec0013",
+          "parent": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "name": "nested-overlay-conventions",
+          "type": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1NestedDocPopoverFocusRule0013",
+          "parent": "1NestedFolderPopoverSpec0013",
+          "name": "Popover nested Escape dismissal convention",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T03:00:00.000Z"
+        }
+      ]
+    },
+    "registryMutations": []
+  },
+  "decisions": {
+    "schema": 1,
+    "base": "2a55d5486a722aeec93f623da99edaa4bf2f76fcd044ca0cf8000989ed0e57d2",
+    "head": "fe4a91bd7c5bbde2fbaa2ddcae8d80553a8b7f1f55389b7bbb56dff71c4ed480",
+    "rows": [
+      {
+        "key": "source:1NestedFolderPopoverSpec0013",
+        "rules": [
+          "GOV-COV-001"
+        ],
+        "owner": "01",
+        "sourceRevision": {
+          "after": "folder-rev-2026-12-02-nested-overlay"
+        },
+        "reason": "Subfolder groups nested overlay convention docs under Latest Standard coverage.",
+        "disposition": "editorial",
+        "noBehaviorChange": "Folder container metadata only; normative behavior is mapped on child document 1NestedDocPopoverFocusRule0013."
+      },
+      {
+        "key": "source:1NestedDocPopoverFocusRule0013",
+        "rules": [
+          "COMP-01",
+          "MECH-03",
+          "GOV-COV-001"
+        ],
+        "owner": "01",
+        "sourceRevision": {
+          "after": "AHj4eMNestedPopoverFocusRuleRev001"
+        },
+        "reason": "New nested convention clarifies single-layer Escape dismissal on nested N06 popovers; covered by existing N06.POPOVER.FOCUS_RETURN.",
+        "disposition": "cover",
+        "surface": "ui",
+        "packages": [
+          "@gui3/primitives"
+        ],
+        "checks": [
+          "PKG.CONTRACTS",
+          "UI.SURFACES.CHROMIUM",
+          "UI.SURFACES.FIREFOX"
+        ],
+        "cases": [
+          "N06.POPOVER.FOCUS_RETURN"
+        ],
+        "expected": "Pressing Escape inside nested Restore defaults dialog closes only the inner dialog and focuses Restore defaults; second Escape focuses Inspector options.",
+        "fault": "Closing both layers on first Escape fails n06NestedDialogEscapeFocusedRestore."
+      }
+    ]
+  },
+  "expectedDelta": {
+    "schema": 1,
+    "rule": "GOV-COV-001",
+    "base": "2a55d5486a722aeec93f623da99edaa4bf2f76fcd044ca0cf8000989ed0e57d2",
+    "head": "fe4a91bd7c5bbde2fbaa2ddcae8d80553a8b7f1f55389b7bbb56dff71c4ed480",
+    "git": null,
+    "registryCounts": {
+      "before": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      },
+      "after": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 14,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      }
+    },
+    "sources": {
+      "before": 4,
+      "after": 6
+    },
+    "changeCounts": {
+      "added": 4,
+      "changed": 0,
+      "retired": 0
+    },
+    "changes": [
+      {
+        "key": "case:N08.TYPEAHEAD.ZERO_INDEX",
+        "kind": "added",
+        "label": "case:N08.TYPEAHEAD.ZERO_INDEX",
+        "from": null,
+        "to": "7a4e4eecb128a0ad6e276d7b93cb233c138fbc46d41c4af5241ba0717b430077"
+      },
+      {
+        "key": "observation:N08.TYPEAHEAD.ZERO_INDEX:n08TypeaheadFocusedZeroNode",
+        "kind": "added",
+        "label": "observation:N08.TYPEAHEAD.ZERO_INDEX:n08TypeaheadFocusedZeroNode",
+        "from": null,
+        "to": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+      },
+      {
+        "key": "source:1NestedDocPopoverFocusRule0013",
+        "kind": "added",
+        "label": "Popover nested Escape dismissal convention",
+        "from": null,
+        "to": "aad4062aeed4226339fe73daba1fb4f0fe382ccf34d4f6cbfb5b1dda85161672"
+      },
+      {
+        "key": "source:1NestedFolderPopoverSpec0013",
+        "kind": "added",
+        "label": "nested-overlay-conventions",
+        "from": null,
+        "to": "f1204d2d55cada5262f6d5f5692ee3acb849fa0f185d43ec59471c7500596742"
+      }
+    ]
+  },
+  "expectedRouting": {
+    "schema": 1,
+    "rule": "GOV-COV-001",
+    "base": "2a55d5486a722aeec93f623da99edaa4bf2f76fcd044ca0cf8000989ed0e57d2",
+    "head": "fe4a91bd7c5bbde2fbaa2ddcae8d80553a8b7f1f55389b7bbb56dff71c4ed480",
+    "changeCounts": {
+      "added": 4,
+      "changed": 0,
+      "retired": 0
+    },
+    "registryCounts": {
+      "before": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      },
+      "after": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 14,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      }
+    },
+    "mappingStatus": "HOLD",
+    "problems": [
+      "Missing mapping: case:N08.TYPEAHEAD.ZERO_INDEX",
+      "Missing mapping: observation:N08.TYPEAHEAD.ZERO_INDEX:n08TypeaheadFocusedZeroNode"
+    ],
+    "retired": [],
+    "requiredRun": "full",
+    "allPackages": false,
+    "commands": [
+      "npm run coverage:full"
+    ],
+    "fullSuiteBeforeAdoption": "npm run coverage:full",
+    "directPackages": [
+      "@gui3/primitives"
+    ],
+    "affectedPackages": [
+      "@gui3/charts",
+      "@gui3/containers",
+      "@gui3/forms",
+      "@gui3/primitives",
+      "@gui3/qa",
+      "@gui3/table",
+      "@gui3/tree"
+    ],
+    "packagesWithoutTargetedBindings": [],
+    "checks": [
+      "PKG.CONTRACTS",
+      "PKG.IDENTITY",
+      "STYLE.CONTRACT",
+      "UI.SURFACES.CHROMIUM",
+      "UI.SURFACES.FIREFOX",
+      "UI.WORKBENCH.CHROMIUM",
+      "UI.WORKBENCH.FIREFOX",
+      "VISUAL.N13"
+    ],
+    "scenarios": [
+      "N06.POPOVER.FOCUS_RETURN"
+    ]
+  },
+  "negativeCompanionCheck": {
+    "description": "Classifying a newly introduced convention document as editorial fails closed with HOLD.",
+    "decisions": {
+      "schema": 1,
+      "base": "cfd35300078766bc482007884e5d5ce7f2fef4e814491d1463742d4ce38d294a",
+      "head": "9eb252a5a65782143fd6b0d3b257423caa20ea2127cff8380f1328845b3fe75a",
+      "rows": [
+        {
+          "key": "source:1NestedFolderPopoverSpec0013",
+          "rules": [
+            "GOV-COV-001"
+          ],
+          "owner": "01",
+          "sourceRevision": {
+            "after": "folder-rev-2026-12-02-nested-overlay"
+          },
+          "reason": "Subfolder groups nested overlay convention docs under Latest Standard coverage.",
+          "disposition": "editorial",
+          "noBehaviorChange": "Folder container metadata only; normative behavior is mapped on child document 1NestedDocPopoverFocusRule0013."
+        },
+        {
+          "key": "source:1NestedDocPopoverFocusRule0013",
+          "rules": [
+            "GOV-COV-001"
+          ],
+          "owner": "01",
+          "sourceRevision": {
+            "after": "AHj4eMNestedPopoverFocusRuleRev001"
+          },
+          "reason": "Attempt invalid editorial exemption on a brand-new convention document.",
+          "disposition": "editorial",
+          "noBehaviorChange": "Invalid attempt"
+        }
+      ]
+    },
+    "expectedMappingStatus": "HOLD",
+    "expectedProblems": [
+      "source:1NestedDocPopoverFocusRule0013 — Editorial classification is limited to folder metadata and edits to existing documents"
+    ]
+  },
+  "qaMatrixRef": "X03-INC-12"
+}

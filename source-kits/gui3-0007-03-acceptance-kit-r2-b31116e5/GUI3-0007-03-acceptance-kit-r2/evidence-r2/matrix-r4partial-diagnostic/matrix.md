@@ -1,0 +1,13 @@
+# Acceptance matrix — 2026-11-30T15:39:43+00:00
+
+Checker: `02 commit 365be2f9 / tree 3e5ecdc8` · selection sha256 `c048718a39f4e8a259b14bdcdb03a3d998ba89b6e9c11812bd88d9f6cde1436f` · offline=True
+
+| Case | Expect | Exit | Verdict | Diagnostic |
+|---|---|---|---|---|
+| N5a-bridge-misplaced-parent | fail | 1 | PASS | [ERROR] MISSING_REQUIRED_INPUT \| target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5a-bridge-misplaced-parent/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip \| expected="existing file for --runtime-zip" \| observed="missing" \| Req |
+| N5b-bridge-duplicated | fail | 1 | PASS | [ERROR] MISSING_REQUIRED_INPUT \| target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5b-bridge-duplicated/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip \| expected="existing file for --runtime-zip" \| observed="missing" \| Required  |
+| N7-source-zip-other-tree | fail | 1 | PASS | [ERROR] MISSING_REQUIRED_INPUT \| target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N7-source-zip-other-tree/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip \| expected="existing file for --runtime-zip" \| observed="missing" \| Requir |
+| N8a-stale-release-file-local | fail | 1 | PASS | [ERROR] AMBIGUOUS_RELEASE_INPUT \| target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N8a-stale-release-file-local/release \| expected="1 external .sha256 checksum file (or pass --checksums)" \| observed=["GUI3-Latest-Standard-2026-11-30-r4.sha256", |
+| N8b-stale-release-file-snapshot | fail | 1 | PASS | [ERROR] DRIVE_RELEASES_MEMBERSHIP_MISMATCH \| target=1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM \| expected=["GUI3-Latest-Standard-2026-11-30-r4.sha256", "GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip", "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle", "GUI3-UIUX-Conventions-Repository-2026-11- |
+| N9a-swapped-outer-digests | fail | 1 | PASS | [ERROR] MISSING_REQUIRED_INPUT \| target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N9a-swapped-outer-digests/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle \| expected="existing file for --bundle" \| observed="missing" \| Required in |
+| P0-pristine | pass | 2 | FAIL(rejected known-good) |   - held_exclusions: blocked /   - git_parity: blocked /   - drive_snapshot: passed /   - strict_consumer_replay: untested / [ERROR] MISSING_REQUIRED_INPUT \| target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-Latest-Stand |

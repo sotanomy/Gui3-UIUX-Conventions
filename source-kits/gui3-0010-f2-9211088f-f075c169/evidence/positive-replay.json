@@ -1,0 +1,305 @@
+{
+  "summary": {
+    "label": "Executor04-F2-local",
+    "root": "/workspace/scratch/61864dc715b6/gui3-0010-executor04/f2/control-source",
+    "node": "v24.22.3",
+    "generated": "2026-12-01T10:14:51.044Z",
+    "total": 14,
+    "matched": 14,
+    "mismatched": []
+  },
+  "results": [
+    {
+      "id": "CTRL-guidelines",
+      "kind": "positive-control",
+      "rule": "OUT-03",
+      "path": "(untouched)",
+      "mutation": "none",
+      "command": "node tools/consistency/check-guidelines.mjs",
+      "expected": {
+        "exit": 0,
+        "diagnostic": "/passed/"
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "Guideline structure, rule ownership and routed references passed."
+      },
+      "fixture": null,
+      "matched": true,
+      "note": null
+    },
+    {
+      "id": "CTRL-registry",
+      "kind": "positive-control",
+      "rule": "OUT-04",
+      "path": ".agent/generated/*",
+      "mutation": "none",
+      "command": "node tools/consistency/generate-registries.mjs --check",
+      "expected": {
+        "exit": 0,
+        "diagnostic": "/0 updated/"
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "Registry check passed (3 catalogs, 0 updated)."
+      },
+      "fixture": null,
+      "matched": true,
+      "note": null
+    },
+    {
+      "id": "CTRL-boundaries",
+      "kind": "positive-control",
+      "rule": "ARCH-01",
+      "path": "package manifests",
+      "mutation": "none",
+      "command": "node tools/consistency/check-boundaries.mjs",
+      "expected": {
+        "exit": 0,
+        "diagnostic": null
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "Checked product and peer dependency layers and cycles for 13 selected package manifests."
+      },
+      "fixture": null,
+      "matched": true,
+      "note": null
+    },
+    {
+      "id": "LINES-149-LF-final-newline",
+      "kind": "positive-control",
+      "rule": "OUT-03",
+      "path": ".agent/CONSTITUTION.md",
+      "mutation": "Pad constitution to exactly 149 physical lines, 149-LF-final-newline",
+      "command": "node tools/consistency/check-guidelines.mjs",
+      "expected": {
+        "exit": 0,
+        "diagnostic": "/passed/"
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "Guideline structure, rule ownership and routed references passed."
+      },
+      "fixture": {
+        "physicalLines": 149,
+        "bytes": 8676,
+        "sha256": "271a3567d5d04509be7c3bb1d506b60316bbe23165531366f493eeaf09db64ba"
+      },
+      "matched": true,
+      "note": null
+    },
+    {
+      "id": "LINES-149-LF-no-final-newline",
+      "kind": "positive-control",
+      "rule": "OUT-03",
+      "path": ".agent/CONSTITUTION.md",
+      "mutation": "Pad constitution to exactly 149 physical lines, 149-LF-no-final-newline",
+      "command": "node tools/consistency/check-guidelines.mjs",
+      "expected": {
+        "exit": 0,
+        "diagnostic": "/passed/"
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "Guideline structure, rule ownership and routed references passed."
+      },
+      "fixture": {
+        "physicalLines": 149,
+        "bytes": 8675,
+        "sha256": "fae5ae9a9e9f78c9b0de869599d885d7c39971eb522b14ce681cded389078e17"
+      },
+      "matched": true,
+      "note": null
+    },
+    {
+      "id": "LINES-149-CRLF-final-newline",
+      "kind": "positive-control",
+      "rule": "OUT-03",
+      "path": ".agent/CONSTITUTION.md",
+      "mutation": "Pad constitution to exactly 149 physical lines, 149-CRLF-final-newline",
+      "command": "node tools/consistency/check-guidelines.mjs",
+      "expected": {
+        "exit": 0,
+        "diagnostic": "/passed/"
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "Guideline structure, rule ownership and routed references passed."
+      },
+      "fixture": {
+        "physicalLines": 149,
+        "bytes": 8825,
+        "sha256": "51ee78cbb8b6232c446b2b00349d58ef0a3b0029f20b497aeb8effb7600bbcc3"
+      },
+      "matched": true,
+      "note": null
+    },
+    {
+      "id": "LINES-149-CRLF-no-final-newline",
+      "kind": "positive-control",
+      "rule": "OUT-03",
+      "path": ".agent/CONSTITUTION.md",
+      "mutation": "Pad constitution to exactly 149 physical lines, 149-CRLF-no-final-newline",
+      "command": "node tools/consistency/check-guidelines.mjs",
+      "expected": {
+        "exit": 0,
+        "diagnostic": "/passed/"
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "Guideline structure, rule ownership and routed references passed."
+      },
+      "fixture": {
+        "physicalLines": 149,
+        "bytes": 8823,
+        "sha256": "75806c3aacefe166e679f14502ae776c442b86fc34dda31ef5dc027ff9700b56"
+      },
+      "matched": true,
+      "note": null
+    },
+    {
+      "id": "REF-repeated",
+      "kind": "positive-control",
+      "rule": "OUT-03",
+      "path": "packages/gui3-containers/AGENTS.md",
+      "mutation": "Add repeated references \"[MECH-01] ... [MECH-01] ... [COMP-03] ... [COMP-03]\"",
+      "command": "node tools/consistency/check-guidelines.mjs",
+      "expected": {
+        "exit": 0,
+        "diagnostic": "/passed/"
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "Guideline structure, rule ownership and routed references passed."
+      },
+      "fixture": null,
+      "matched": true,
+      "note": null
+    },
+    {
+      "id": "CMD-valid-control",
+      "kind": "positive-control",
+      "rule": "OUT-04",
+      "path": ".agent/rules/OUTPUT.md",
+      "mutation": "Document valid `npm run consistency:check` and [link](../../tools/consistency/verify-all.mjs)",
+      "command": "node tools/consistency/check-guidelines.mjs",
+      "expected": {
+        "exit": 0,
+        "diagnostic": "/passed/"
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "Guideline structure, rule ownership and routed references passed."
+      },
+      "fixture": null,
+      "matched": true,
+      "note": null
+    },
+    {
+      "id": "OVR-valid-js",
+      "kind": "positive-control",
+      "rule": "SAFE-02",
+      "path": "tools/repository/fixture-0010-h.mjs",
+      "mutation": "Create tools/repository/fixture-0010-h.mjs: adjacent marker with registered rule, ticket and reason",
+      "command": "node tools/consistency/check-affected.mjs --files tools/repository/fixture-0010-h.mjs",
+      "expected": {
+        "exit": 0,
+        "diagnostic": "/No changed product files/"
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "No changed product files in selected packages or their development consumers. No package commands were required."
+      },
+      "fixture": null,
+      "matched": true,
+      "note": null
+    },
+    {
+      "id": "OVR-valid-same-line",
+      "kind": "positive-control",
+      "rule": "SAFE-02",
+      "path": "tools/repository/fixture-0010-i.mjs",
+      "mutation": "Create tools/repository/fixture-0010-i.mjs: same-line marker",
+      "command": "node tools/consistency/check-affected.mjs --files tools/repository/fixture-0010-i.mjs",
+      "expected": {
+        "exit": 0,
+        "diagnostic": "/No changed product files/"
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "No changed product files in selected packages or their development consumers. No package commands were required."
+      },
+      "fixture": null,
+      "matched": true,
+      "note": null
+    },
+    {
+      "id": "OVR-valid-css",
+      "kind": "positive-control",
+      "rule": "SAFE-02",
+      "path": "docs/fixture-0010-j.css",
+      "mutation": "Create docs/fixture-0010-j.css: CSS block-comment marker",
+      "command": "node tools/consistency/check-affected.mjs --files docs/fixture-0010-j.css",
+      "expected": {
+        "exit": 0,
+        "diagnostic": "/No changed product files/"
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "No changed product files in selected packages or their development consumers. No package commands were required."
+      },
+      "fixture": null,
+      "matched": true,
+      "note": null
+    },
+    {
+      "id": "REG-regenerate-then-check",
+      "kind": "positive-control",
+      "rule": "OUT-04",
+      "path": ".agent/generated/*",
+      "mutation": "Apply REG-source-drift, run --write twice, then --check (determinism + repair control)",
+      "command": "node tools/consistency/generate-registries.mjs --check",
+      "expected": {
+        "exit": 0,
+        "diagnostic": "/0 updated/"
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "Registry check passed (3 catalogs, 0 updated)."
+      },
+      "fixture": {
+        "write1": {
+          "exit": 0,
+          "out": "Registry check passed (3 catalogs, 1 updated)."
+        },
+        "write2": {
+          "exit": 0,
+          "out": "Registry check passed (3 catalogs, 0 updated)."
+        },
+        "deterministic": true
+      },
+      "matched": true,
+      "note": null
+    },
+    {
+      "id": "ADD-narrowing-control",
+      "kind": "positive-control",
+      "rule": "MECH-01",
+      "path": "packages/gui3-table/AGENTS.md",
+      "mutation": "Add additive \"Also exercise [MECH-01] with a zero-row response.\"",
+      "command": "node tools/consistency/check-guidelines.mjs",
+      "expected": {
+        "exit": 0,
+        "diagnostic": "/passed/"
+      },
+      "observed": {
+        "exit": 0,
+        "diagnostic": "Guideline structure, rule ownership and routed references passed."
+      },
+      "fixture": null,
+      "matched": true,
+      "note": null
+    }
+  ]
+}

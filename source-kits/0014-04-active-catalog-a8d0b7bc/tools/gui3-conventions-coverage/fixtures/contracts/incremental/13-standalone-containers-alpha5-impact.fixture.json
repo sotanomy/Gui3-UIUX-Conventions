@@ -1,0 +1,266 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "INC.13.STANDALONE_ALPHA5_VERSIONED_IMPACT",
+  "qaMatrixRef": "X03-INC-11",
+  "category": "standalone-version-scoped-impact",
+  "rule": "GOV-COV-001",
+  "description": "A change strictly to standalone @gui3/containers@0.1.0-alpha.5 resolves version-scoped peer edges in catalog/dependency-graph.json to select @gui3/containers alone (closing F-03-002), while recording legacy name-based consumer selection separately.",
+  "preservedCaseIds": [
+    "N07.WORKSPACE",
+    "STARTER.REGISTER",
+    "CONTRACT.PRIMITIVES.PASS",
+    "CONTRACT.PRIMITIVES.FAULT",
+    "CONTRACT.CONTAINERS.PASS",
+    "CONTRACT.CONTAINERS.FAULT",
+    "CONTRACT.TOKENS.PASS",
+    "CONTRACT.TOKENS.FAULT"
+  ],
+  "preservedEvidenceRefs": [
+    {
+      "caseId": "N07.WORKSPACE",
+      "originalRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "evidenceUrl": "https://docs.google.com/document/d/1CAQfL3vp_FFs8Dt3G3VrCGPFemAauZd0/edit"
+    },
+    {
+      "caseId": "STARTER.REGISTER",
+      "originalRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "atlasSha256": "d20ee32f2ed9364c26123eab0644c6a612fbd33147767aab398a330e79272c3c",
+      "evidenceUrl": "https://drive.google.com/file/d/1B5an_CDHxb8dUABox4QcfKszXf3yl4B0/view"
+    }
+  ],
+  "baseSnapshot": {
+    "driveInventory": {
+      "schema": 1,
+      "rootId": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+      "files": [
+        {
+          "id": "15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-01T18:00:00.000Z"
+        },
+        {
+          "id": "1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "00. GUI3 Latest Standard – Release Index",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:00.000Z"
+        },
+        {
+          "id": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "gui3-conventions-coverage",
+          "type": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+          "parent": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "name": "00. GUI3 conventions coverage — Run the tests and develop new cases",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:12.568Z"
+        }
+      ]
+    },
+    "registryMutations": []
+  },
+  "headSnapshot": {
+    "driveInventory": {
+      "schema": 1,
+      "rootId": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+      "files": [
+        {
+          "id": "15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-01T18:00:00.000Z"
+        },
+        {
+          "id": "1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "00. GUI3 Latest Standard – Release Index",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:00.000Z"
+        },
+        {
+          "id": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "gui3-conventions-coverage",
+          "type": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+          "parent": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "name": "00. GUI3 conventions coverage — Run the tests and develop new cases",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:12.568Z"
+        }
+      ]
+    },
+    "registryMutations": [
+      "Added ./SplitPane export on standalone @gui3/containers@0.1.0-alpha.5"
+    ]
+  },
+  "decisions": {
+    "schema": 1,
+    "base": "2a55d5486a722aeec93f623da99edaa4bf2f76fcd044ca0cf8000989ed0e57d2",
+    "head": "a14d4412133872b616614566df326f0bb45142c150e2623d1e8f1f3c77b9454f",
+    "rows": [
+      {
+        "key": "package:@gui3/containers",
+        "disposition": "cover",
+        "owner": "01",
+        "rules": [
+          "GOV-COV-001",
+          "COMP-03"
+        ],
+        "reason": "Standalone @gui3/containers@0.1.0-alpha.5 adds ./SplitPane subpath; zero r5 selected consumers accept alpha.5 (Charts, Forms, Table, and Tree pin compatibility copy alpha.3).",
+        "surface": "ui",
+        "packages": [
+          "@gui3/containers"
+        ],
+        "checks": [
+          "PKG.CONTRACTS",
+          "UI.SURFACES.CHROMIUM",
+          "UI.SURFACES.FIREFOX"
+        ],
+        "cases": [
+          "N07.WORKSPACE",
+          "N07.SASH.TOOLBAR_BREAKPOINTS"
+        ],
+        "expected": "Version-scoped dependency graph selects @gui3/containers alone without over-selecting alpha.3 shared-host consumers.",
+        "fault": "Missing ./SplitPane export or broken sash resize fails CONTRACT.CONTAINERS.FAULT / N07.SASH.TOOLBAR_BREAKPOINTS."
+      }
+    ]
+  },
+  "expectedDelta": {
+    "schema": 1,
+    "rule": "GOV-COV-001",
+    "base": "2a55d5486a722aeec93f623da99edaa4bf2f76fcd044ca0cf8000989ed0e57d2",
+    "head": "a14d4412133872b616614566df326f0bb45142c150e2623d1e8f1f3c77b9454f",
+    "git": null,
+    "registryCounts": {
+      "before": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      },
+      "after": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      }
+    },
+    "sources": {
+      "before": 4,
+      "after": 4
+    },
+    "changeCounts": {
+      "added": 0,
+      "changed": 1,
+      "retired": 0
+    },
+    "changes": [
+      {
+        "key": "package:@gui3/containers",
+        "kind": "changed",
+        "label": "@gui3/containers",
+        "from": "01ea8133469530d405b3204f21065a68b8a68ceb2b631829baa5df66e3ae369a",
+        "to": "bffa9edef11a223fdb09f7d966a8eb13fa3e5a01ee0c63b4cd7329b4f0a463ae"
+      }
+    ]
+  },
+  "expectedRouting": {
+    "schema": 1,
+    "rule": "GOV-COV-001",
+    "base": "2a55d5486a722aeec93f623da99edaa4bf2f76fcd044ca0cf8000989ed0e57d2",
+    "head": "a14d4412133872b616614566df326f0bb45142c150e2623d1e8f1f3c77b9454f",
+    "changeCounts": {
+      "added": 0,
+      "changed": 1,
+      "retired": 0
+    },
+    "registryCounts": {
+      "before": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      },
+      "after": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      }
+    },
+    "mappingStatus": "MAPPED",
+    "problems": [],
+    "retired": [],
+    "requiredRun": "affected",
+    "allPackages": false,
+    "commands": [
+      "npm run coverage:changed -- --control PKG.CONTRACTS",
+      "npm run coverage:changed -- --control PKG.IDENTITY",
+      "npm run coverage:changed -- --control UI.SURFACES.CHROMIUM",
+      "npm run coverage:changed -- --control UI.SURFACES.FIREFOX",
+      "npm run coverage:changed -- --control UI.WORKBENCH.CHROMIUM",
+      "npm run coverage:changed -- --control UI.WORKBENCH.FIREFOX"
+    ],
+    "fullSuiteBeforeAdoption": "npm run coverage:full",
+    "directPackages": [
+      "@gui3/containers"
+    ],
+    "affectedPackages": [
+      "@gui3/containers"
+    ],
+    "packagesWithoutTargetedBindings": [],
+    "checks": [
+      "PKG.CONTRACTS",
+      "PKG.IDENTITY",
+      "UI.SURFACES.CHROMIUM",
+      "UI.SURFACES.FIREFOX",
+      "UI.WORKBENCH.CHROMIUM",
+      "UI.WORKBENCH.FIREFOX"
+    ],
+    "scenarios": [
+      "N07.SASH.TOOLBAR_BREAKPOINTS",
+      "N07.WORKSPACE"
+    ],
+    "legacyNameBasedAffectedPackages": [
+      "@gui3/charts",
+      "@gui3/containers",
+      "@gui3/forms",
+      "@gui3/table",
+      "@gui3/tree"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.ECHARTS_BRIDGE.PASS",
+  "variant": "positive",
+  "package": "@gui3/echarts-offline-bridge",
+  "version": "5.6.1",
+  "population": "scopedBridgeSelection",
+  "rules": [
+    "CHT-REQ-003",
+    "gui3/engine-decoupling",
+    "QA-REQ-004"
+  ],
+  "contractSubject": {
+    "packageName": "@gui3/echarts-offline-bridge",
+    "version": "5.6.1",
+    "runtimeVersion": "5.6.1-gui3-offline-bridge",
+    "consumerLockAlias": "npm:@gui3/echarts-offline-bridge@5.6.1",
+    "publicExports": [
+      ".",
+      "./package.json"
+    ],
+    "f1InteriorZeroSeries": [
+      4,
+      null,
+      null,
+      0,
+      null,
+      2
+    ],
+    "emittedIsolatedMarkAtIndex3": true,
+    "openGates": [
+      "F-1c-canvas-points-disabled",
+      "D-1-docs"
+    ]
+  },
+  "evaluatedFacts": {
+    "distinctPackageName": true,
+    "runtimeVersionMatches561": true,
+    "isolatedZeroSvgVisible": true,
+    "openCanvasGateRecorded": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.ECHARTS_BRIDGE.DISTINCT_IDENTITY_AND_F1_SVG",
+    "requiredFacts": {
+      "distinctPackageName": true,
+      "runtimeVersionMatches561": true,
+      "isolatedZeroSvgVisible": true,
+      "openCanvasGateRecorded": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "PASS",
+    "findingId": null,
+    "summary": "@gui3/echarts-offline-bridge@5.6.1 preserves its distinct npm identity (aliased to echarts in consumer locks without renaming the package), renders isolated SVG sample 0 between null gaps, and keeps F-1c Canvas open."
+  }
+}

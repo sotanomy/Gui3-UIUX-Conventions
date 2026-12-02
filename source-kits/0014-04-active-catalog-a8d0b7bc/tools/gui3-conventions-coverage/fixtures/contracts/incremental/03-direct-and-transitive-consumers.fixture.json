@@ -1,0 +1,302 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "INC.03.DIRECT_AND_TRANSITIVE_CONSUMERS",
+  "category": "direct-and-transitive-consumers",
+  "rule": "GOV-COV-001",
+  "description": "Editing @gui3/ux-core selects @gui3/ux-core directly plus all 7 direct consumers and 2-hop transitive consumer @gui3/charts (9 packages total), while excluding @gui3/standards, @gui3/tokens, @gui3/lint, and @gui3/echarts-offline-bridge.",
+  "preservedCaseIds": [
+    "N07.WORKSPACE",
+    "STARTER.REGISTER",
+    "CONTRACT.PRIMITIVES.PASS",
+    "CONTRACT.PRIMITIVES.FAULT",
+    "CONTRACT.CONTAINERS.PASS",
+    "CONTRACT.CONTAINERS.FAULT",
+    "CONTRACT.TOKENS.PASS",
+    "CONTRACT.TOKENS.FAULT"
+  ],
+  "preservedEvidenceRefs": [
+    {
+      "caseId": "N07.WORKSPACE",
+      "originalRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "evidenceUrl": "https://docs.google.com/document/d/1CAQfL3vp_FFs8Dt3G3VrCGPFemAauZd0/edit"
+    },
+    {
+      "caseId": "STARTER.REGISTER",
+      "originalRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "atlasSha256": "d20ee32f2ed9364c26123eab0644c6a612fbd33147767aab398a330e79272c3c",
+      "evidenceUrl": "https://drive.google.com/file/d/1B5an_CDHxb8dUABox4QcfKszXf3yl4B0/view"
+    }
+  ],
+  "baseSnapshot": {
+    "driveInventory": {
+      "schema": 1,
+      "rootId": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+      "files": [
+        {
+          "id": "15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-01T18:00:00.000Z"
+        },
+        {
+          "id": "1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "00. GUI3 Latest Standard – Release Index",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:00.000Z"
+        },
+        {
+          "id": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "gui3-conventions-coverage",
+          "type": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+          "parent": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "name": "00. GUI3 conventions coverage — Run the tests and develop new cases",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:12.568Z"
+        }
+      ]
+    },
+    "git": {
+      "commit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "tree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+      "files": {
+        "packages/gui3-ux-core/src/Portal.js": {
+          "path": "packages/gui3-ux-core/src/Portal.js",
+          "mode": "100644",
+          "type": "blob",
+          "object": "1111111111111111111111111111111111111111"
+        }
+      }
+    },
+    "registryMutations": []
+  },
+  "headSnapshot": {
+    "driveInventory": {
+      "schema": 1,
+      "rootId": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+      "files": [
+        {
+          "id": "15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-01T18:00:00.000Z"
+        },
+        {
+          "id": "1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "00. GUI3 Latest Standard – Release Index",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:00.000Z"
+        },
+        {
+          "id": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "gui3-conventions-coverage",
+          "type": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+          "parent": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "name": "00. GUI3 conventions coverage — Run the tests and develop new cases",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:12.568Z"
+        }
+      ]
+    },
+    "git": {
+      "commit": "2222222222222222222222222222222222222222",
+      "tree": "3333333333333333333333333333333333333333",
+      "files": {
+        "packages/gui3-ux-core/src/Portal.js": {
+          "path": "packages/gui3-ux-core/src/Portal.js",
+          "mode": "100644",
+          "type": "blob",
+          "object": "4444444444444444444444444444444444444444"
+        }
+      }
+    },
+    "registryMutations": []
+  },
+  "decisions": {
+    "schema": 1,
+    "base": "160c7a80b6eb60d643c2350777bcadafd171c3e15a78102934697f8176e44d15",
+    "head": "4943974d6d21b916de9eb0d06591f52cd6507674494d6d3de9ff353b7403153a",
+    "rows": [
+      {
+        "key": "repo:packages/gui3-ux-core/src/Portal.js",
+        "rules": [
+          "MECH-03",
+          "GOV-COV-001"
+        ],
+        "owner": "01",
+        "reason": "Portal theme-attribute sync edit in @gui3/ux-core propagates to direct peers and 2-hop transitive consumer @gui3/charts without touching unrelated @gui3/standards, @gui3/tokens, @gui3/lint, or @gui3/echarts-offline-bridge.",
+        "disposition": "cover",
+        "surface": "ui",
+        "packages": [
+          "@gui3/ux-core"
+        ],
+        "checks": [
+          "PKG.CONTRACTS",
+          "UI.SURFACES.CHROMIUM",
+          "UI.SURFACES.FIREFOX"
+        ],
+        "cases": [
+          "N06.POPOVER.FOCUS_RETURN",
+          "N10.BULK.SELECTION_AND_CHART_RETURN"
+        ],
+        "expected": "Portal mounts in trigger.ownerDocument.body and all direct + transitive UI consumers pass focus restoration.",
+        "fault": "Mounting Portal on global window.document fails CONTRACT.UX_CORE.FAULT and secondary-window focus checks."
+      }
+    ]
+  },
+  "expectedDelta": {
+    "schema": 1,
+    "rule": "GOV-COV-001",
+    "base": "160c7a80b6eb60d643c2350777bcadafd171c3e15a78102934697f8176e44d15",
+    "head": "4943974d6d21b916de9eb0d06591f52cd6507674494d6d3de9ff353b7403153a",
+    "git": {
+      "base": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "head": "2222222222222222222222222222222222222222",
+      "baseTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+      "headTree": "3333333333333333333333333333333333333333"
+    },
+    "registryCounts": {
+      "before": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      },
+      "after": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      }
+    },
+    "sources": {
+      "before": 4,
+      "after": 4
+    },
+    "changeCounts": {
+      "added": 0,
+      "changed": 2,
+      "retired": 0
+    },
+    "changes": [
+      {
+        "key": "package:@gui3/primitives",
+        "kind": "changed",
+        "label": "@gui3/primitives",
+        "from": "0dcbd63cbcfc3236c806d55ca8479d4611789f3d2328772a7577e5ba44236140",
+        "to": "45d245f68599ca1293536f3fc461ef7c6bbd5f361203618d29b0a2710dbd6214"
+      },
+      {
+        "key": "repo:packages/gui3-ux-core/src/Portal.js",
+        "kind": "changed",
+        "label": "packages/gui3-ux-core/src/Portal.js",
+        "from": "3888d739728431e3b241d7f18f764ae9215cdf3ea302932dc34e95779ff94031",
+        "to": "993cf2824f68701f6aceb532a464376e10d29c63e06b884330447ad02a61a9bf",
+        "baseObject": "1111111111111111111111111111111111111111",
+        "headObject": "4444444444444444444444444444444444444444"
+      }
+    ]
+  },
+  "expectedRouting": {
+    "schema": 1,
+    "rule": "GOV-COV-001",
+    "base": "160c7a80b6eb60d643c2350777bcadafd171c3e15a78102934697f8176e44d15",
+    "head": "4943974d6d21b916de9eb0d06591f52cd6507674494d6d3de9ff353b7403153a",
+    "changeCounts": {
+      "added": 0,
+      "changed": 2,
+      "retired": 0
+    },
+    "registryCounts": {
+      "before": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      },
+      "after": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      }
+    },
+    "mappingStatus": "HOLD",
+    "problems": [
+      "Missing mapping: package:@gui3/primitives"
+    ],
+    "retired": [],
+    "requiredRun": "full",
+    "allPackages": false,
+    "commands": [
+      "npm run coverage:full"
+    ],
+    "fullSuiteBeforeAdoption": "npm run coverage:full",
+    "directPackages": [
+      "@gui3/ux-core"
+    ],
+    "affectedPackages": [
+      "@gui3/atlas-framework",
+      "@gui3/charts",
+      "@gui3/containers",
+      "@gui3/forms",
+      "@gui3/primitives",
+      "@gui3/qa",
+      "@gui3/table",
+      "@gui3/tree",
+      "@gui3/ux-core"
+    ],
+    "packagesWithoutTargetedBindings": [],
+    "checks": [
+      "PKG.CONTRACTS",
+      "PKG.IDENTITY",
+      "STYLE.CONTRACT",
+      "UI.SURFACES.CHROMIUM",
+      "UI.SURFACES.FIREFOX",
+      "UI.WORKBENCH.CHROMIUM",
+      "UI.WORKBENCH.FIREFOX",
+      "VISUAL.N13"
+    ],
+    "scenarios": [
+      "N06.POPOVER.FOCUS_RETURN",
+      "N10.BULK.SELECTION_AND_CHART_RETURN"
+    ]
+  },
+  "qaMatrixRef": "X03-INC-02"
+}

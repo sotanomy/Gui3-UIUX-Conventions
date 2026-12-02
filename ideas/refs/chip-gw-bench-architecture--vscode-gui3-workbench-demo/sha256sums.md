@@ -1,0 +1,5 @@
+fec10e748d65de7016ff16aad1ecac8315941ce633fd83c8e906b0797d241267  dist/chip\_gw\_mesh\_architecture.html  
+8372d7914f319ce55cc13c7341713e30a3ded38b5f6346740637fc1f2d264976  package.json  
+343881d5d2d99b7ab55dfe89f5f063109b018a1ff5b0acce65379ffa10394d9e  scripts/build.py  
+fa3e5d28a1ab76bf76a282e522fdbe8417459de7f8a69210ea13721d1295d6b5  scripts/verify.py  
+6c9ecec95f2b897bcd594f0059264b1f3d30396bedcc27f80fb9e436e79915fc  src/icons/gui3\_icons.json

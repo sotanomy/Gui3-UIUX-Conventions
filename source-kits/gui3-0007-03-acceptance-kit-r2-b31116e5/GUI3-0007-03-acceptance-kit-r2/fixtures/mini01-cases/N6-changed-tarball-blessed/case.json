@@ -1,0 +1,36 @@
+{
+  "expect": "fail",
+  "layer": "package tarball identity (independent selection)",
+  "blessed": true,
+  "log": [
+    "packages/gui3-charts/gui3-charts-0.1.0.tgz: package/index.js byte 0 case-flipped; sha256 30cfb5b83185edf0fc1f878a5f0a54c84205d160ad9b6fc4927344b9a23056ba -> 86a8a05688b65666d71f03c3d40fc568a660d863e8533074e9b10c487510a5f1",
+    "manifest: packages/gui3-charts/gui3-charts-0.1.0.tgz sha256 30cfb5b83185edf0fc1f878a5f0a54c84205d160ad9b6fc4927344b9a23056ba -> 86a8a05688b65666d71f03c3d40fc568a660d863e8533074e9b10c487510a5f1 (all references)",
+    "SHA256SUMS.txt: rebuilt 10 entries",
+    "test-only outer receipt: GUI3-Mini-Working-Release-2026-11-30-r4.zip -> be7b0d13ab54ba3db1afbb6fa2fe0557a47af9a3548f0ddeb693c25d33a00a86",
+    "test-only snapshot: releases/GUI3-Mini-Working-Release-2026-11-30-r4.zip node(s) ['mini-rt-zip'] digest/bytes set to the candidate file"
+  ],
+  "change": "one byte changed inside packages/gui3-charts/gui3-charts-0.1.0.tgz (same name/version); all candidate digests, sums and receipt updated",
+  "mustMention": [
+    [
+      "@gui3/charts",
+      "packages/gui3-charts/gui3-charts-0.1.0.tgz"
+    ],
+    [
+      "30cfb5b83185edf0fc1f878a5f0a54c84205d160ad9b6fc4927344b9a23056ba"
+    ]
+  ],
+  "id": "N6-changed-tarball-blessed",
+  "inputs": {
+    "release/GUI3-Mini-2026-11-30-r4.sha256": "1ee776cd00a98db39307aecff105fdf9edf7f465648d3dd0462f5279ea9d7c58",
+    "release/GUI3-Mini-Repository-2026-11-30-r4.bundle": "7844387e2db1c60fa52491078eebab34fdeb5e1b24a0b33ace6cb62d30d3b8a1",
+    "release/GUI3-Mini-Repository-2026-11-30-r4.zip": "2d258dd5d0b4d6be6c4a00b35dc2de825bb26264ba49f58a0de6ce6e28a5f61b",
+    "release/GUI3-Mini-Working-Release-2026-11-30-r4.zip": "be7b0d13ab54ba3db1afbb6fa2fe0557a47af9a3548f0ddeb693c25d33a00a86",
+    "drive-inventory.json": "93c671f723760cf61ea9b03d8b6483d2e73ea84b66f6931c7d0897a35f48ff42"
+  },
+  "delivery": {
+    "receipt": "GUI3-Mini-2026-11-30-r4.sha256",
+    "runtime": "GUI3-Mini-Working-Release-2026-11-30-r4.zip",
+    "repo": "GUI3-Mini-Repository-2026-11-30-r4.zip",
+    "bundle": "GUI3-Mini-Repository-2026-11-30-r4.bundle"
+  }
+}

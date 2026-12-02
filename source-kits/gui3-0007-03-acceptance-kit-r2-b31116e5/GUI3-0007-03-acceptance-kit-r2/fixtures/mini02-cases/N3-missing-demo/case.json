@@ -1,0 +1,37 @@
+{
+  "expect": "fail",
+  "layer": "required dedicated demo (independent selection)",
+  "blessed": true,
+  "log": [
+    "manifest: dropped file entry packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+    "manifest: dropped record 'dedicatedDemoAtlas' referencing packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+    "SHA256SUMS.txt: rebuilt 16 entries",
+    "test-only outer receipt: GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip -> 2d22bd691c4c9568998dcc9244657c040b244765d7a88bccab511aa1699bef6b",
+    "test-only snapshot: releases/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip node(s) ['1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO'] digest/bytes set to the candidate file"
+  ],
+  "change": "removed packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html; manifest, sums and receipt rebuilt",
+  "mustMention": [
+    [
+      "@gui3/table"
+    ],
+    [
+      "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+      "GUI3-N10-Table-Atlas-0.1.0-alpha.2.html"
+    ]
+  ],
+  "note": "dedicated demo of @gui3/table removed; Table adopted design guide (gui3-table-atlas) must not satisfy it",
+  "id": "N3-missing-demo",
+  "inputs": {
+    "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "17d7b550e6e18b6b8a687ec40ba8d9a9fefb5afec9964616cb0bc939b54a7648",
+    "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "2d22bd691c4c9568998dcc9244657c040b244765d7a88bccab511aa1699bef6b",
+    "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+    "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+    "drive-inventory.json": "61b9208063d4de0c307b0fe9cf492c2becbd5b331fa99595e570ef8c0f418136"
+  },
+  "delivery": {
+    "receipt": "GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256",
+    "runtime": "GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip",
+    "repo": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip",
+    "bundle": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle"
+  }
+}

@@ -1,0 +1,623 @@
+[
+  {
+    "id": "R0",
+    "kind": "actual",
+    "label": "Real 0013 stale ancestry: original 01 v1.1.0 + original 02 manifests, real Git objects",
+    "command": "node intake.mjs --repo $S/real-repo/objects --owner-01 $S/real0013/owner1.json --owner-02 $S/real0013/owner2.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/real0013/owner2.json",
+        "sha256": "78f07c621370a06b843d67b519f845ec17b0f03b1a30df18080d5d7126065793"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 1,
+    "expectedCodes": [
+      "02/BOUND_CATALOG_NOT_ACTIVE",
+      "02/BOUND_TREE_NOT_ACTIVE",
+      "02/BOUND_MANIFEST_NOT_ACTIVE",
+      "02/BOUND_INDEX_NOT_ACTIVE",
+      "02/ACTIVE_CATALOG_NOT_IN_TESTED_HISTORY"
+    ],
+    "observedCodes": [
+      "02/BOUND_CATALOG_NOT_ACTIVE",
+      "02/BOUND_TREE_NOT_ACTIVE",
+      "02/BOUND_MANIFEST_NOT_ACTIVE",
+      "02/BOUND_INDEX_NOT_ACTIVE",
+      "02/ACTIVE_CATALOG_NOT_IN_TESTED_HISTORY"
+    ],
+    "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "efbfb836fabee115fce21bcf859ef40ba7087315f6521c4d08e555516280d704",
+    "runtimeSeconds": [
+      0.191,
+      0.105,
+      0.101
+    ],
+    "match": true
+  },
+  {
+    "id": "S1",
+    "kind": "simulated",
+    "label": "Simulated matched stack: real 02 runner diff cherry-picked onto real v1.1.0, 02 binding rewritten to active",
+    "command": "node intake.mjs --repo $S/fx/sim-repo --owner-01 $S/real0013/owner1.json --owner-02 $S/fx/manifests/owner2.sim-match.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.sim-match.json",
+        "sha256": "b4eed3df3c40f5509a042112cc3205684af3d108c3847831c6aa2ca36f94b821"
+      }
+    },
+    "expectedExit": 0,
+    "observedExit": 0,
+    "expectedCodes": [],
+    "observedCodes": [],
+    "result": "IDENTITY_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "757326506d96d5f92e42bad4004091672498b6b77fbab504e4e1829e96843ada",
+    "runtimeSeconds": [
+      0.091,
+      0.091,
+      0.111
+    ],
+    "match": true,
+    "ancestry": {
+      "releaseBaseInTestedHistory": true,
+      "boundCatalogInTestedHistory": true,
+      "activeCatalogInTestedHistory": true
+    }
+  },
+  {
+    "id": "B1",
+    "kind": "simulated",
+    "label": "Bad digest: 01 catalogIndexIdentity.sha256 last nibble flipped",
+    "command": "node intake.mjs --repo $S/fx/sim-repo --owner-01 $S/fx/manifests/owner1.bad-index-sha.json --owner-02 $S/fx/manifests/owner2.sim-match.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/fx/manifests/owner1.bad-index-sha.json",
+        "sha256": "f991cc5af28e74bac435ef414d1801cdce52fd3ab8571d13e261154b042bf8f5"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.sim-match.json",
+        "sha256": "b4eed3df3c40f5509a042112cc3205684af3d108c3847831c6aa2ca36f94b821"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 1,
+    "expectedCodes": [
+      "01/ACTIVE_INDEX_DIGEST_MISMATCH",
+      "02/BOUND_MANIFEST_NOT_ACTIVE"
+    ],
+    "observedCodes": [
+      "01/ACTIVE_INDEX_DIGEST_MISMATCH",
+      "02/BOUND_MANIFEST_NOT_ACTIVE"
+    ],
+    "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "dc044865c513f5a8dcbb62fc9e394ea214be22557222d2cbbdff242601294f5a",
+    "runtimeSeconds": [
+      0.103,
+      0.094,
+      0.103
+    ],
+    "match": true
+  },
+  {
+    "id": "B2",
+    "kind": "simulated",
+    "label": "Bad digest: 01 catalogIndexIdentity.bytes 19123 -> 19124",
+    "command": "node intake.mjs --repo $S/fx/sim-repo --owner-01 $S/fx/manifests/owner1.bad-index-bytes.json --owner-02 $S/fx/manifests/owner2.sim-match.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/fx/manifests/owner1.bad-index-bytes.json",
+        "sha256": "bec2d430199775ee77699ee0a18db668a9d551f6106ccd80c49ec560bb387406"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.sim-match.json",
+        "sha256": "b4eed3df3c40f5509a042112cc3205684af3d108c3847831c6aa2ca36f94b821"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 1,
+    "expectedCodes": [
+      "01/ACTIVE_INDEX_BYTES_MISMATCH",
+      "02/BOUND_MANIFEST_NOT_ACTIVE"
+    ],
+    "observedCodes": [
+      "01/ACTIVE_INDEX_BYTES_MISMATCH",
+      "02/BOUND_MANIFEST_NOT_ACTIVE"
+    ],
+    "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "fb6bc81415498a5e42122f0dab52f08e803cf4187512c6d0c0a6b0d78646e3f0",
+    "runtimeSeconds": [
+      0.096,
+      0.097,
+      0.092
+    ],
+    "match": true
+  },
+  {
+    "id": "B3",
+    "kind": "simulated",
+    "label": "Bad digest: 02 binding frozenManifestSha256 last nibble flipped",
+    "command": "node intake.mjs --repo $S/fx/sim-repo --owner-01 $S/real0013/owner1.json --owner-02 $S/fx/manifests/owner2.bad-manifest-sha.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.bad-manifest-sha.json",
+        "sha256": "609026f0290441f3ba4f029b11319c3f39496c436cc7a641fa058ab3babb2e94"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 1,
+    "expectedCodes": [
+      "02/BOUND_MANIFEST_NOT_ACTIVE"
+    ],
+    "observedCodes": [
+      "02/BOUND_MANIFEST_NOT_ACTIVE"
+    ],
+    "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "45aa08d19f6bd93206dba9d23a575b7a3b82eb5c52c34e1f5f637267a3c98207",
+    "runtimeSeconds": [
+      0.098,
+      0.093,
+      0.099
+    ],
+    "match": true
+  },
+  {
+    "id": "B4",
+    "kind": "simulated",
+    "label": "Bad digest: 02 binding catalogIndexSha256 last nibble flipped",
+    "command": "node intake.mjs --repo $S/fx/sim-repo --owner-01 $S/real0013/owner1.json --owner-02 $S/fx/manifests/owner2.bad-index-sha.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.bad-index-sha.json",
+        "sha256": "e7c788c3898e4233ac5e4553fe7e4da651ac92bfb5f9e8be94adc82a5e062232"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 1,
+    "expectedCodes": [
+      "02/BOUND_INDEX_DIGEST_UNVERIFIED",
+      "02/TESTED_INDEX_DIGEST_MISMATCH",
+      "02/BOUND_INDEX_NOT_ACTIVE"
+    ],
+    "observedCodes": [
+      "02/BOUND_INDEX_DIGEST_UNVERIFIED",
+      "02/TESTED_INDEX_DIGEST_MISMATCH",
+      "02/BOUND_INDEX_NOT_ACTIVE"
+    ],
+    "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "48ecedecbe323f36cba89336ccc127b63d60f02d85c846f16afd265af1c26740",
+    "runtimeSeconds": [
+      0.093,
+      0.093,
+      0.096
+    ],
+    "match": true
+  },
+  {
+    "id": "B5",
+    "kind": "simulated",
+    "label": "Bad digest form: 02 catalogIndexSha256 uppercase hex",
+    "command": "node intake.mjs --repo $S/fx/sim-repo --owner-01 $S/real0013/owner1.json --owner-02 $S/fx/manifests/owner2.upper-index-sha.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.upper-index-sha.json",
+        "sha256": "03de88987e45f045e412af9cb598ee202eb4950e1e274eb568b09486ed1254ef"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 1,
+    "expectedCodes": [
+      "02/INVALID_MANIFEST_FIELD"
+    ],
+    "observedCodes": [
+      "02/INVALID_MANIFEST_FIELD"
+    ],
+    "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "202efed9e1eaf2dc523592a7de5d8119ac0a3e02135d9c48a0dbd218d30df119",
+    "runtimeSeconds": [
+      0.047,
+      0.047,
+      0.041
+    ],
+    "match": true
+  },
+  {
+    "id": "B6",
+    "kind": "simulated",
+    "label": "Substituted index: tested tree carries v1.0.0 index.json bytes on a v1.1.0 parent",
+    "command": "node intake.mjs --repo $S/fx/sim-repo --owner-01 $S/real0013/owner1.json --owner-02 $S/fx/manifests/owner2.sim-subidx.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.sim-subidx.json",
+        "sha256": "ede2c5b3777c6b1cf50d1dcedbb4bf6a529dacd37bf5ea3b71c65742b1386e8f"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 1,
+    "expectedCodes": [
+      "02/TESTED_INDEX_DIGEST_MISMATCH"
+    ],
+    "observedCodes": [
+      "02/TESTED_INDEX_DIGEST_MISMATCH"
+    ],
+    "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "af575e5fa852f815db76601466c0567e315e26dcb90278a555e56deeba8981d7",
+    "runtimeSeconds": [
+      0.091,
+      0.09,
+      0.095
+    ],
+    "match": true
+  },
+  {
+    "id": "M1",
+    "kind": "actual-objects",
+    "label": "Missing Git object: real r5 + v1.0.0 + 02 runner only (no v1.1.0 commit), original manifests",
+    "command": "node intake.mjs --repo $S/fx/no-v110.git --owner-01 $S/real0013/owner1.json --owner-02 $S/real0013/owner2.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/real0013/owner2.json",
+        "sha256": "78f07c621370a06b843d67b519f845ec17b0f03b1a30df18080d5d7126065793"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 1,
+    "expectedCodes": [
+      "01/MISSING_GIT_OBJECT",
+      "02/BOUND_CATALOG_NOT_ACTIVE",
+      "02/BOUND_TREE_NOT_ACTIVE",
+      "02/BOUND_MANIFEST_NOT_ACTIVE"
+    ],
+    "observedCodes": [
+      "01/MISSING_GIT_OBJECT",
+      "02/BOUND_CATALOG_NOT_ACTIVE",
+      "02/BOUND_TREE_NOT_ACTIVE",
+      "02/BOUND_MANIFEST_NOT_ACTIVE"
+    ],
+    "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "3f54c3526f1b2ebfa16227185f58e5ae222fb3eb078ecdf22abc52967dbf32cb",
+    "runtimeSeconds": [
+      0.093,
+      0.089,
+      0.089
+    ],
+    "match": true
+  },
+  {
+    "id": "M2",
+    "kind": "simulated",
+    "label": "Missing Git object: r5 + v1.1.0 only, simulated runner commit absent",
+    "command": "node intake.mjs --repo $S/fx/no-runner.git --owner-01 $S/real0013/owner1.json --owner-02 $S/fx/manifests/owner2.sim-match.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.sim-match.json",
+        "sha256": "b4eed3df3c40f5509a042112cc3205684af3d108c3847831c6aa2ca36f94b821"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 1,
+    "expectedCodes": [
+      "02/MISSING_GIT_OBJECT"
+    ],
+    "observedCodes": [
+      "02/MISSING_GIT_OBJECT"
+    ],
+    "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "30762b4abdcd636b4f0cdfe017c70db7396cdac0ca079a5a70ab1819f0bcbd2a",
+    "runtimeSeconds": [
+      0.072,
+      0.073,
+      0.076
+    ],
+    "match": true
+  },
+  {
+    "id": "M3",
+    "kind": "simulated",
+    "label": "Missing Git blob: blob:none partial clone with promisor remote (must not lazy-fetch)",
+    "command": "node intake.mjs --repo $S/fx/blobless.git --owner-01 $S/real0013/owner1.json --owner-02 $S/fx/manifests/owner2.sim-match.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.sim-match.json",
+        "sha256": "b4eed3df3c40f5509a042112cc3205684af3d108c3847831c6aa2ca36f94b821"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 1,
+    "expectedCodes": [
+      "01/CATALOG_BLOB_UNREADABLE",
+      "02/CATALOG_BLOB_UNREADABLE"
+    ],
+    "observedCodes": [
+      "01/CATALOG_BLOB_UNREADABLE",
+      "02/CATALOG_BLOB_UNREADABLE"
+    ],
+    "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "a5d06549c50896f43f6bc495a25c6985c40bfa78f33b7e5cc9c9bbf328e25c7f",
+    "runtimeSeconds": [
+      0.099,
+      0.094,
+      0.106
+    ],
+    "match": true,
+    "blobPresentBefore": false,
+    "blobPresentAfter": false
+  },
+  {
+    "id": "H1",
+    "kind": "simulated",
+    "label": "Replace-object trap: refs/replace maps v1.1.0 -> v1.0.0; tool must ignore",
+    "command": "node intake.mjs --repo $S/fx/replaced.git --owner-01 $S/real0013/owner1.json --owner-02 $S/fx/manifests/owner2.sim-match.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.sim-match.json",
+        "sha256": "b4eed3df3c40f5509a042112cc3205684af3d108c3847831c6aa2ca36f94b821"
+      }
+    },
+    "expectedExit": 0,
+    "observedExit": 0,
+    "expectedCodes": [],
+    "observedCodes": [],
+    "result": "IDENTITY_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "3b8d95c2b44b73502b524507baf6728f711c5efb26091630820e2df206c9ea41",
+    "runtimeSeconds": [
+      0.098,
+      0.087,
+      0.092
+    ],
+    "match": true,
+    "ancestry": {
+      "releaseBaseInTestedHistory": true,
+      "boundCatalogInTestedHistory": true,
+      "activeCatalogInTestedHistory": true
+    }
+  },
+  {
+    "id": "H2",
+    "kind": "simulated",
+    "label": "Hostile env: GIT_DIR/GIT_OBJECT_DIRECTORY/GIT_ALTERNATE_OBJECT_DIRECTORIES point at a repo holding the missing commit",
+    "command": "node intake.mjs --repo $S/fx/no-runner.git --owner-01 $S/real0013/owner1.json --owner-02 $S/fx/manifests/owner2.sim-match.json",
+    "env": {
+      "GIT_DIR": "$S/fx/sim-repo/.git",
+      "GIT_OBJECT_DIRECTORY": "$S/fx/sim-repo/.git/objects",
+      "GIT_ALTERNATE_OBJECT_DIRECTORIES": "$S/fx/sim-repo/.git/objects",
+      "GIT_REPLACE_REF_BASE": "refs/replace/"
+    },
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.sim-match.json",
+        "sha256": "b4eed3df3c40f5509a042112cc3205684af3d108c3847831c6aa2ca36f94b821"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 1,
+    "expectedCodes": [
+      "02/MISSING_GIT_OBJECT"
+    ],
+    "observedCodes": [
+      "02/MISSING_GIT_OBJECT"
+    ],
+    "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "30762b4abdcd636b4f0cdfe017c70db7396cdac0ca079a5a70ab1819f0bcbd2a",
+    "runtimeSeconds": [
+      0.075,
+      0.076,
+      0.069
+    ],
+    "match": true
+  },
+  {
+    "id": "G1",
+    "kind": "simulated",
+    "label": "Non-exact catalog: intervening commit edits catalog/rules.json (index.json unchanged); runner on top",
+    "command": "node intake.mjs --repo $S/fx/sim-repo --owner-01 $S/real0013/owner1.json --owner-02 $S/fx/manifests/owner2.gap-intervening.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.gap-intervening.json",
+        "sha256": "6cf0e4bcc41e4c68351540ad9eac4dce0bc890b63419696b366349bff32a0939"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 0,
+    "expectedCodes": null,
+    "observedCodes": [],
+    "result": "IDENTITY_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "6d6cfff747b6507f6f241bf38c0d130b9bbe3609a18c5439ac7566d39117892c",
+    "runtimeSeconds": [
+      0.101,
+      0.108,
+      0.102
+    ],
+    "match": false,
+    "ancestry": {
+      "releaseBaseInTestedHistory": true,
+      "boundCatalogInTestedHistory": true,
+      "activeCatalogInTestedHistory": true
+    }
+  },
+  {
+    "id": "G2",
+    "kind": "simulated",
+    "label": "Non-exact catalog: runner commit itself edits 01-owned catalog/rules.json; parent is v1.1.0",
+    "command": "node intake.mjs --repo $S/fx/sim-repo --owner-01 $S/real0013/owner1.json --owner-02 $S/fx/manifests/owner2.gap-samecommit.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.gap-samecommit.json",
+        "sha256": "7c1f257b5cd9327c6279cbe4a715e1072cf3d8d854bc8d02c106b91f2bde0aa7"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 0,
+    "expectedCodes": null,
+    "observedCodes": [],
+    "result": "IDENTITY_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "244e01b06586c8904be57c6d13523a703cb430fbde8d86e3f8049e65b8883dc2",
+    "runtimeSeconds": [
+      0.09,
+      0.096,
+      0.093
+    ],
+    "match": false,
+    "ancestry": {
+      "releaseBaseInTestedHistory": true,
+      "boundCatalogInTestedHistory": true,
+      "activeCatalogInTestedHistory": true
+    }
+  },
+  {
+    "id": "U1",
+    "kind": "invocation",
+    "label": "No arguments",
+    "command": "node intake.mjs ",
+    "env": null,
+    "inputs": {},
+    "expectedExit": 2,
+    "observedExit": 2,
+    "expectedCodes": [
+      "04/USAGE"
+    ],
+    "observedCodes": [
+      "04/USAGE"
+    ],
+    "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "8d0fbee6eaa96746727cb99983b63392a82361b003be94afc01e188eaae203be",
+    "runtimeSeconds": [
+      0.043,
+      0.039,
+      0.039
+    ],
+    "match": true
+  },
+  {
+    "id": "U2",
+    "kind": "invocation",
+    "label": "Missing Git checkout path",
+    "command": "node intake.mjs --repo $S/fx/does-not-exist --owner-01 $S/real0013/owner1.json --owner-02 $S/fx/manifests/owner2.sim-match.json",
+    "env": null,
+    "inputs": {
+      "owner01": {
+        "path": "$S/real0013/owner1.json",
+        "sha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958"
+      },
+      "owner02": {
+        "path": "$S/fx/manifests/owner2.sim-match.json",
+        "sha256": "b4eed3df3c40f5509a042112cc3205684af3d108c3847831c6aa2ca36f94b821"
+      }
+    },
+    "expectedExit": 1,
+    "observedExit": 1,
+    "expectedCodes": [
+      "04/GIT_CHECKOUT_UNAVAILABLE"
+    ],
+    "observedCodes": [
+      "04/GIT_CHECKOUT_UNAVAILABLE"
+    ],
+    "result": "NOT_ELIGIBLE_FOR_04_PRE_REVIEW",
+    "runs": 3,
+    "identicalAcrossRuns": true,
+    "stdoutSha256": "3a518a4e7b222b173ec39e1dd0ec9d88a54866af3dcbea48951dfaf61e7039d5",
+    "runtimeSeconds": [
+      0.045,
+      0.049,
+      0.047
+    ],
+    "match": true
+  }
+]

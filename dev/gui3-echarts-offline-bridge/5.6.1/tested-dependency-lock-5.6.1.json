@@ -1,0 +1,404 @@
+{
+  "schema": "gui3.iteration0004.svg-bridge-dependency-lock.v1",
+  "iteration": "0004",
+  "evidenceStage": "producer-preflight",
+  "executor": {
+    "slot": "02",
+    "agent": "Gemini Carbon B",
+    "assignmentDocUrl": "https://docs.google.com/document/d/1NUpyOwQqnU3vyITHKoDfDWJXzB-ZpM4DXx6Iib6WmkM/edit",
+    "executionPlanUrl": "https://docs.google.com/document/d/1pRimHE3MayKdVVCIQH_dZTL-sRyQyCOSY1Ze40sxHW8/edit",
+    "outputFolderId": "1v0Oe0zgdUHWlIGFyYlqds1gib8B2f9ye",
+    "outputFolderUrl": "https://drive.google.com/drive/folders/1v0Oe0zgdUHWlIGFyYlqds1gib8B2f9ye",
+    "cacheUsage": "unmeasured"
+  },
+  "ownershipAndCandidateIdentity": {
+    "defectId": "F-1",
+    "owningPackageName": "@gui3/echarts-offline-bridge",
+    "owningSourcePathInTarball": "package/index.js (OfflineEChartsInstance.prototype._renderSvg)",
+    "parentBridgeVersion": "5.6.0",
+    "parentBridgeRuntimeLabel": "5.6.0-gui3-offline-bridge",
+    "parentBridgeTarball": "gui3-echarts-offline-bridge-5.6.0.tgz",
+    "parentBridgeBytes": 14040,
+    "parentBridgeSha256": "b6755d5847d61707ef14243991d1ec46ea901ca14e97519a42d2225a6ffde48b",
+    "parentBridgeIntegrity": "sha512-QPdMNbNH9Eg5svvymhYRrZazuWWrT9rvrLCPmBaqRnmFkgbZRzOsOxM5fBlxWkzIVQ5sRWwXiM0fFCzH7nCu5w==",
+    "candidateBridgeVersion": "5.6.1",
+    "candidateBridgeRuntimeLabel": "5.6.1-gui3-offline-bridge",
+    "candidateBridgeTarball": "gui3-echarts-offline-bridge-5.6.1.tgz",
+    "candidateBridgeBytes": 14743,
+    "candidateBridgeSha256": "afce9a2ee455003f364bedd0f29891c13c8510d38d9c292b5eb22bf121012f9b",
+    "candidateBridgeIntegrity": "sha512-UKOC3V66DEnSzfaOKwn5QVKiiGabEY6zSKJsbvHSxgMZGK0JCevJHCn9dfC83Oc0Vo1pqXN3lxrX8P+h6pBXcQ==",
+    "chartsReleasePreservedByteForByte": {
+      "package": "@gui3/charts@0.1.0",
+      "driveId": "1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC",
+      "bytes": 38238,
+      "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "modified": false
+    },
+    "bridgePackedMemberDiff": {
+      "LICENSE": {
+        "parent560Bytes": 58,
+        "parent560Sha256": "78371609663183925c0c68e503f57e70f91bc19b355f54df015f7088c9365996",
+        "candidate561Bytes": 58,
+        "candidate561Sha256": "78371609663183925c0c68e503f57e70f91bc19b355f54df015f7088c9365996",
+        "byteIdentical": true
+      },
+      "index.d.ts": {
+        "parent560Bytes": 1718,
+        "parent560Sha256": "22c99fa26701654c960e8b3536bce56941f46ccc1319f90cd053b62c85005c15",
+        "candidate561Bytes": 1718,
+        "candidate561Sha256": "22c99fa26701654c960e8b3536bce56941f46ccc1319f90cd053b62c85005c15",
+        "byteIdentical": true
+      },
+      "index.js": {
+        "parent560Bytes": 62049,
+        "parent560Sha256": "1ce1e0d6826e79fae8af6a4c42f2e69475bfb59411f51135f4e30ff246bf9eee",
+        "candidate561Bytes": 66817,
+        "candidate561Sha256": "da9a7c069465492781e6660e614aa5e50d6008e1fa092afb2a61fdd5bf2e0fa4",
+        "byteIdentical": false
+      },
+      "package.json": {
+        "parent560Bytes": 497,
+        "parent560Sha256": "4f25307a6be62b75eb8435b97a713174d6a235ca1961169de056e371ac743eb8",
+        "candidate561Bytes": 497,
+        "candidate561Sha256": "39fc93f8141773f4e423e3023a2c8ed9843c01af73d6ceb79d4d420177a40333",
+        "byteIdentical": false
+      }
+    }
+  },
+  "environmentAndEngineNotes": {
+    "nodeVersionOnProducerVm": "v18.20.4",
+    "npmVersionOnProducerVm": "9.2.0",
+    "chartsDeclaredEnginesNode": ">=18.20 (supported on producer VM v18.20.4)",
+    "bridgeDeclaredEnginesNode": "unrestricted (supported on producer VM v18.20.4)",
+    "n10TableDeclaredEnginesNode": ">=22.13.0 (producer VM only provides Node v18.20.4; npm ci --offline succeeds with EBADENGINE warning and browser bundle executes cleanly, while strict Node >=22.13.0 host install check is flagged for Slot 03 replay)",
+    "upstreamApacheEcharts560Status": "blocked in air-gapped VM (official apache/echarts@5.6.0, zrender, and tslib tarballs not present)"
+  },
+  "isolatedConsumers": {
+    "candidate561": {
+      "directory": "consumer-candidate",
+      "declaredEchartsDependency": "file:../packages/gui3-echarts-offline-bridge-5.6.1.tgz",
+      "lockfile": {
+        "bytes": 5791,
+        "sha256": "5e5423470439774a46544533deff7d5076405a7db4575b320a1ffc5e406eda1d",
+        "integrity": "sha512-nGYORG05UbXmWVcQEabU/wVNNhuBZBjqZvrc465/xc4MMF4bMXE3xRVR8AIZbDD3yIpuds69GggWDhJ6/YsSBw=="
+      },
+      "cleanNpmCiVerified": true,
+      "deterministicHtmlRebuildVerified": true,
+      "builtFixtureHtmlSha256": "044d3c075a268f1fde6c2407baa298b3b286c0c9f93b5f4546a46f94ced611dc",
+      "chartsPackage": "@gui3/charts@0.1.0",
+      "echartsAliasInstalledName": "@gui3/echarts-offline-bridge",
+      "echartsAliasInstalledVersion": "5.6.1",
+      "echartsRuntimeVersionExport": "5.6.1-gui3-offline-bridge",
+      "echartsExportsVerified": [
+        ".",
+        "./package.json",
+        "init",
+        "getInstanceByDom",
+        "use",
+        "connect",
+        "disconnect",
+        "version",
+        "default"
+      ],
+      "chartsSubpathExportsVerified": 15,
+      "tableAbsentInIsolatedChartsConsumer": true,
+      "resolvedPeers": {
+        "@gui3/tokens": {
+          "installedName": "@gui3/tokens",
+          "installedVersion": "0.4.0",
+          "declaredRange": "0.4.0"
+        },
+        "@gui3/ux-core": {
+          "installedName": "@gui3/ux-core",
+          "installedVersion": "0.1.0",
+          "declaredRange": "0.1.0"
+        },
+        "@gui3/primitives": {
+          "installedName": "@gui3/primitives",
+          "installedVersion": "0.1.0-alpha.2",
+          "declaredRange": "0.1.0-alpha.2"
+        },
+        "@gui3/containers": {
+          "installedName": "@gui3/containers",
+          "installedVersion": "0.1.0-alpha.3",
+          "declaredRange": "0.1.0-alpha.3"
+        },
+        "echarts": {
+          "installedName": "@gui3/echarts-offline-bridge",
+          "installedVersion": "5.6.1",
+          "declaredRange": "^5.5.0 || ^6.0.0"
+        },
+        "react": {
+          "installedName": "react",
+          "installedVersion": "19.2.0",
+          "declaredRange": "^18.2.0 || ^19.0.0"
+        },
+        "react-dom": {
+          "installedName": "react-dom",
+          "installedVersion": "19.2.0",
+          "declaredRange": "^18.2.0 || ^19.0.0"
+        }
+      }
+    },
+    "baseline560": {
+      "directory": "consumer-baseline-5.6.0",
+      "declaredEchartsDependency": "file:../packages/gui3-echarts-offline-bridge-5.6.0.tgz",
+      "lockfile": {
+        "bytes": 4819,
+        "sha256": "142d30a52970154f218cee691c57599e32a96b615fdbab7037e703cc7e5afedf",
+        "integrity": "sha512-vS4QAZzVuzMgaQiZrhsq/0NzJp7jREQbH092zSSMcg6MslUOCD0jQ6X75n8/GKxKiMk8+1Fro0S6XQieHNqS2w=="
+      },
+      "cleanNpmCiVerified": true,
+      "chartsPackage": "@gui3/charts@0.1.0",
+      "echartsAliasInstalledName": "@gui3/echarts-offline-bridge",
+      "echartsAliasInstalledVersion": "5.6.0",
+      "echartsRuntimeVersionExport": "5.6.0-gui3-offline-bridge",
+      "echartsExportsVerified": [
+        ".",
+        "./package.json",
+        "init",
+        "getInstanceByDom",
+        "use",
+        "connect",
+        "disconnect",
+        "version",
+        "default"
+      ],
+      "chartsSubpathExportsVerified": 15,
+      "tableAbsentInIsolatedChartsConsumer": true,
+      "resolvedPeers": {
+        "@gui3/tokens": {
+          "installedName": "@gui3/tokens",
+          "installedVersion": "0.4.0",
+          "declaredRange": "0.4.0"
+        },
+        "@gui3/ux-core": {
+          "installedName": "@gui3/ux-core",
+          "installedVersion": "0.1.0",
+          "declaredRange": "0.1.0"
+        },
+        "@gui3/primitives": {
+          "installedName": "@gui3/primitives",
+          "installedVersion": "0.1.0-alpha.2",
+          "declaredRange": "0.1.0-alpha.2"
+        },
+        "@gui3/containers": {
+          "installedName": "@gui3/containers",
+          "installedVersion": "0.1.0-alpha.3",
+          "declaredRange": "0.1.0-alpha.3"
+        },
+        "echarts": {
+          "installedName": "@gui3/echarts-offline-bridge",
+          "installedVersion": "5.6.0",
+          "declaredRange": "^5.5.0 || ^6.0.0"
+        },
+        "react": {
+          "installedName": "react",
+          "installedVersion": "19.2.0",
+          "declaredRange": "^18.2.0 || ^19.0.0"
+        },
+        "react-dom": {
+          "installedName": "react-dom",
+          "installedVersion": "19.2.0",
+          "declaredRange": "^18.2.0 || ^19.0.0"
+        }
+      }
+    },
+    "n10HostWithCandidate561": {
+      "directory": "host-consumer-5.6.1",
+      "hostMainTsxByteIdenticalToIteration0001": true,
+      "hostBuildMjsByteIdenticalToIteration0001": true,
+      "declaredEchartsDependency": "file:../packages/gui3-echarts-offline-bridge-5.6.1.tgz",
+      "lockfile": {
+        "bytes": 10572,
+        "sha256": "c37ef2e4103f0baf9b7db76c2210eac9de06af1c7570791bba137e7bffe859eb",
+        "integrity": "sha512-qQloGOkeobBw7DCfATD5P+3rTHgwzHNqWbyffyuvvixOcnzqZddVYrLCZWjX+MdNiXu1+AMlwuXEu99+qsma2Q=="
+      },
+      "cleanNpmCiVerified": true,
+      "deterministicHtmlRebuildVerified": true,
+      "builtHostHtmlSha256": "fff42cf315806b942b523d999f44c7c82e87d66492dcba6f32cacf7c088dc281",
+      "resolved": {
+        "table": "0.1.0-alpha.2",
+        "charts": "0.1.0",
+        "echartsPkg": {
+          "name": "@gui3/echarts-offline-bridge",
+          "version": "5.6.1",
+          "description": "Air-gapped offline test & preview adapter for the Apache ECharts (echarts) init/instance API (Canvas + SVG), delegating to globalThis.echarts when upstream Apache ECharts is loaded.",
+          "type": "module",
+          "main": "./index.js",
+          "types": "./index.d.ts",
+          "exports": {
+            ".": {
+              "types": "./index.d.ts",
+              "import": "./index.js"
+            },
+            "./package.json": "./package.json"
+          },
+          "license": "MIT"
+        },
+        "echartsRuntime": "5.6.1-gui3-offline-bridge"
+      }
+    },
+    "n10StandaloneWithoutCharts": {
+      "dataGridExported": true,
+      "hasCharts": false,
+      "hasEcharts": false
+    }
+  },
+  "archiveInventory": {
+    "esbuild-wasm-0.28.2.tgz": {
+      "bytes": 3863419,
+      "sha256": "61594de12ce998652be2aa0ab72dda54bfa49407fb37ee3464468a2aac306baa",
+      "integrity": "sha512-GccVwhv3mmOUVQHCQm2Ox/rby8n/EqUwvZxE6Pjfikrq/lWw9g9WX/u9EykWnpot3Ko6j426DgQdea2xWKIAQA==",
+      "preservedUnchanged": false,
+      "matchesPublishedDigest": null
+    },
+    "gui3-charts-0.1.0.tgz": {
+      "bytes": 38238,
+      "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "integrity": "sha512-A/AB8iXjXaTMuj1MHxaS+Wz4Tske2R3yg7xdfCUZx0aL/qrFDrh3vdzh5la97qChjDW05dWle0aG77lajtmmNQ==",
+      "preservedUnchanged": true,
+      "matchesPublishedDigest": true
+    },
+    "gui3-containers-0.1.0-alpha.3.tgz": {
+      "bytes": 17997,
+      "sha256": "fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e",
+      "integrity": "sha512-j6CczT+h3QvNudTvx3uW/MnP+WjrcBd9I2vDbX+bkuFtMgtTwsgMyNhNI1U+7bkhMIH19N8rLAro2p2SoZCNIw==",
+      "preservedUnchanged": true,
+      "matchesPublishedDigest": true
+    },
+    "gui3-echarts-offline-bridge-5.6.0.tgz": {
+      "bytes": 14040,
+      "sha256": "b6755d5847d61707ef14243991d1ec46ea901ca14e97519a42d2225a6ffde48b",
+      "integrity": "sha512-QPdMNbNH9Eg5svvymhYRrZazuWWrT9rvrLCPmBaqRnmFkgbZRzOsOxM5fBlxWkzIVQ5sRWwXiM0fFCzH7nCu5w==",
+      "preservedUnchanged": true,
+      "matchesPublishedDigest": true
+    },
+    "gui3-echarts-offline-bridge-5.6.1.tgz": {
+      "bytes": 14743,
+      "sha256": "afce9a2ee455003f364bedd0f29891c13c8510d38d9c292b5eb22bf121012f9b",
+      "integrity": "sha512-UKOC3V66DEnSzfaOKwn5QVKiiGabEY6zSKJsbvHSxgMZGK0JCevJHCn9dfC83Oc0Vo1pqXN3lxrX8P+h6pBXcQ==",
+      "preservedUnchanged": false,
+      "matchesPublishedDigest": null
+    },
+    "gui3-lint-0.1.0.tgz": {
+      "bytes": 21002,
+      "sha256": "ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51",
+      "integrity": "sha512-jBE8qT/nY1OfN5FQuzLoGv6H68IRZ70PKr8UTSouOyRs9+uc9Dvonv0/7dN3FGguIPnfiP6YS6QCueGd06CAJg==",
+      "preservedUnchanged": true,
+      "matchesPublishedDigest": true
+    },
+    "gui3-primitives-0.1.0-alpha.2.tgz": {
+      "bytes": 40015,
+      "sha256": "2fe4ae5fa609c3d8458a6b1e31e2f8b1ecec86267cad1315ba171d4c45dfc428",
+      "integrity": "sha512-cnn/yLZe57uB0FNd8OLzVhc70HXr8vdR5tWQ1Vnq0p8IlnxgzCug8MuEZ4YemGfrlswVHFj4cGnlnjLA3C303w==",
+      "preservedUnchanged": true,
+      "matchesPublishedDigest": true
+    },
+    "gui3-qa-0.1.0-alpha.1.tgz": {
+      "bytes": 210814,
+      "sha256": "af1ad29b20490988d6d226d675640e63acfe9f10cdd325222975746991b1fbec",
+      "integrity": "sha512-zafOHWWP1KucjNyEnClDQy9eEv/iwKJRdX76FieUtsCyzcCwe/WkI8mQP6H711bT2hIHbjMf4zuULLvfaEZr8w==",
+      "preservedUnchanged": true,
+      "matchesPublishedDigest": true
+    },
+    "gui3-standards-0.4.1.tgz": {
+      "bytes": 53528,
+      "sha256": "5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08",
+      "integrity": "sha512-djffCovF9RDMipw5PiBH2BfRxxkQsYZisxKmlGEFpaa2vyXj/hXdhMeKgt23C+0DNyJ6z6kGsUykLafdcc0vDA==",
+      "preservedUnchanged": true,
+      "matchesPublishedDigest": true
+    },
+    "gui3-table-0.1.0-alpha.2.tgz": {
+      "bytes": 35231,
+      "sha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "integrity": "sha512-0N+r5zzqt9VtmFzmlQtGNvyClsMFgb82Vmdl75YYniUWeUz0IvirKxTgLdA9OHEB8q3OdWtbi3B9UdKaVj+6eQ==",
+      "preservedUnchanged": true,
+      "matchesPublishedDigest": true
+    },
+    "gui3-tokens-0.4.0.tgz": {
+      "bytes": 43656,
+      "sha256": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d",
+      "integrity": "sha512-8ftnazW6cxiRVG0Z31vKZNtwGllFoBaLlUpC7yGRdRvy6jkku2yCuCXM5sGxMhRY/2kXfLBJXtzHglsVZRUHCw==",
+      "preservedUnchanged": true,
+      "matchesPublishedDigest": true
+    },
+    "gui3-ux-core-0.1.0.tgz": {
+      "bytes": 278797,
+      "sha256": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf",
+      "integrity": "sha512-QWPZG7uGkmJ7RD1YCngWk2LrALAF6jNfSHOaiAVmB5A5nQSdgF4MWF96Iw5kXKBbmaU0G6zaGLk5hc5wFHepnQ==",
+      "preservedUnchanged": true,
+      "matchesPublishedDigest": true
+    },
+    "react-19.2.0.tgz": {
+      "bytes": 24804,
+      "sha256": "4de5ae8fd4773b2356f95a22e58cb154a161c35376aef7c006490fb964556d66",
+      "integrity": "sha512-tmbWg6W31tQLeB5cdIBOicJDJRR2KzXsV7uSK9iNfLWQ5bIZfxuPEHp7M8wiHyHnn0DD1i7w3Zmin0FtkrwoCQ==",
+      "preservedUnchanged": false,
+      "matchesPublishedDigest": null
+    },
+    "react-dom-19.2.0.tgz": {
+      "bytes": 1276384,
+      "sha256": "6c47e801364162210540ccee8bc5d813e032ae361ba4e2be72102e76093ecf5b",
+      "integrity": "sha512-UlbRu4cAiGaIewkPyiRGJk0imDN2T3JjieT6spoL2UeSf5od4n5LB/mQ4ejmxhCFT1tYe8IvaFulzynWovsEFQ==",
+      "preservedUnchanged": false,
+      "matchesPublishedDigest": null
+    },
+    "scheduler-0.27.0.tgz": {
+      "bytes": 10015,
+      "sha256": "ab26ce35ce4032f04b78cfc5bbb4cfe13358e9fe7a5433a8aa6315c3debc5095",
+      "integrity": "sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==",
+      "preservedUnchanged": false,
+      "matchesPublishedDigest": null
+    },
+    "tanstack-react-store-0.11.4.tgz": {
+      "bytes": 12139,
+      "sha256": "927b144a2e53650d118678173f9cc48e7b29fad4981b98b211aed7323f94233a",
+      "integrity": "sha512-JAQz7LcABVRbxZ6qCd4u/KqDaqBc1qmcOWz7XBTdav1Ib363HQdihCQF1A755nDhoi9VEd6UqZ5thWVKTwIIXw==",
+      "preservedUnchanged": false,
+      "matchesPublishedDigest": null
+    },
+    "tanstack-react-table-9.3.1.tgz": {
+      "bytes": 29513,
+      "sha256": "1065d9ce5603ff52b7207dacea492bc7eb4ed95b56dbcee903eb0a4efd32e3aa",
+      "integrity": "sha512-E6Ya5TnY6EaGyZYIUqig/29Lr/gJSAubQkLJFqiWkUl5nRCr0Xr9hvJot+NiRTtG+TzGxHTiqUW3bnLtQxlHug==",
+      "preservedUnchanged": false,
+      "matchesPublishedDigest": null
+    },
+    "tanstack-react-virtual-3.14.28.tgz": {
+      "bytes": 10318,
+      "sha256": "a7009cbb49409c12e7b6c316c23c4ce1fc56719b0f4f65d7156682b025b0764f",
+      "integrity": "sha512-zoM4eddIVUsOsunOe26ur+h6YJQbvdzU10a2tKzIovThu5P4SvEyQ+cRx0mbeKfgnR0Mz7KR/NwrZ3GzVnUF/g==",
+      "preservedUnchanged": false,
+      "matchesPublishedDigest": null
+    },
+    "tanstack-store-0.11.3.tgz": {
+      "bytes": 24331,
+      "sha256": "fa21f3998717fc748dc337b78089464c7676f6f88e4359ab09c187eea3d3ea64",
+      "integrity": "sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==",
+      "preservedUnchanged": false,
+      "matchesPublishedDigest": null
+    },
+    "tanstack-table-core-9.3.1.tgz": {
+      "bytes": 218686,
+      "sha256": "719995a9db209370ab724d3ea9d56cc3156ceeba9fba42fc5979c49babc254fb",
+      "integrity": "sha512-zQvlxSNi2qGM3L4jh85Z6hqMfdIR5qOfD9KHOU32nuKFJGN0RlJ7UvV1lsPb1fPVhpFYI0VP3jJGxLdLDpTKjQ==",
+      "preservedUnchanged": false,
+      "matchesPublishedDigest": null
+    },
+    "tanstack-virtual-core-3.19.13.tgz": {
+      "bytes": 176579,
+      "sha256": "4a85771a886c85d88d680f788c8a37a35d550e4cf4ee866d2de7032e3574dea5",
+      "integrity": "sha512-CyCvMm7m5JuvPW6eMPZkZBZk6diySrlUQNNRpQPiEnh2vakyghx82Hw3wW2THFUsl6xJ6uM4lSUaiA2T0oYW8w==",
+      "preservedUnchanged": false,
+      "matchesPublishedDigest": null
+    },
+    "use-sync-external-store-1.7.0.tgz": {
+      "bytes": 4189,
+      "sha256": "4f62a44660396a55417322fb0c71c14413b784192e4cd18acfec6bdf3157e359",
+      "integrity": "sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A==",
+      "preservedUnchanged": false,
+      "matchesPublishedDigest": null
+    }
+  }
+}

@@ -1,0 +1,292 @@
+.gui3-root .g3-md-shell {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 100%;
+  min-block-size: 28rem;
+  color: var(--gui3-editor-fg);
+  background: var(--gui3-editor-bg);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  border-radius: var(--gui3-radius-widget);
+  font-family: var(--gui3-font-ui);
+  font-size: var(--gui3-font-size);
+  line-height: var(--gui3-line-height);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.gui3-root .g3-md-shell *,
+.gui3-root .g3-md-shell *::before,
+.gui3-root .g3-md-shell *::after {
+  box-sizing: border-box;
+}
+
+.gui3-root .g3-md-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--gui3-toolbar-height);
+  padding: var(--gui3-space-1) var(--gui3-space-3);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-sidebar-fg);
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+}
+
+.gui3-root .g3-md-bar-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gui3-space-2);
+  min-inline-size: 0;
+  flex: 1 1 10rem;
+}
+
+.gui3-root .g3-md-bar-title {
+  margin: 0;
+  font-size: var(--gui3-font-size);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-inline-size: 0;
+}
+
+.gui3-root .g3-md-bar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gui3-space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.gui3-root .g3-md-inline-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gui3-space-1);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  font-size: var(--gui3-font-size-small);
+  color: var(--gui3-sidebar-fg);
+}
+
+.gui3-root .g3-md-retained-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-2);
+  padding: var(--gui3-space-2) var(--gui3-space-3);
+  background: var(--gui3-selection-inactive-bg);
+  color: var(--gui3-selection-inactive-fg);
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  font-size: var(--gui3-font-size-small);
+}
+
+.gui3-root .g3-md-workspace {
+  flex: 1 1 0;
+  min-block-size: 0;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.gui3-root .g3-md-workspace > .g3-split {
+  flex: 1 1 0;
+  min-block-size: 0;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.gui3-root .g3-md-workspace[data-effective-layout="drawer"] > .g3-split {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gui3-root .g3-md-workspace[data-effective-layout="drawer"] > .g3-split > .g3-sash,
+.gui3-root .g3-md-workspace[data-effective-layout="drawer"] > .g3-split > .g3-split-content {
+  display: none;
+}
+
+.gui3-root .g3-md-workspace[data-detail-collapsed="true"][data-effective-layout="split"] > .g3-split {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gui3-root .g3-md-workspace[data-detail-collapsed="true"][data-effective-layout="split"] > .g3-split > .g3-sash,
+.gui3-root .g3-md-workspace[data-detail-collapsed="true"][data-effective-layout="split"] > .g3-split > .g3-split-content {
+  display: none;
+}
+
+.gui3-root .g3-md-master-panes {
+  display: grid;
+  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 0;
+  block-size: 100%;
+}
+
+.gui3-root .g3-md-workspace[data-effective-layout="drawer"] .g3-md-master-panes {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 11rem minmax(14rem, 1fr);
+}
+
+@container (max-width: 52rem) {
+  .gui3-root .g3-md-master-panes {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 11rem minmax(14rem, 1fr);
+  }
+}
+
+.gui3-root .g3-md-tree-pane {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 0;
+  border-inline-end: var(--gui3-border-width) solid var(--gui3-border);
+  background: var(--gui3-sidebar-bg);
+}
+
+.gui3-root .g3-md-workspace[data-effective-layout="drawer"] .g3-md-tree-pane {
+  border-inline-end: 0;
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+}
+
+@container (max-width: 52rem) {
+  .gui3-root .g3-md-tree-pane {
+    border-inline-end: 0;
+    border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+  }
+}
+
+.gui3-root .g3-md-tree-pane .g3-sidebar-view {
+  flex: 1 1 0;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+.gui3-root .g3-md-tree-pane .g3-sidebar-body {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+.gui3-root .g3-md-tree-filter {
+  padding: var(--gui3-space-1) var(--gui3-space-2);
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+  min-inline-size: 0;
+}
+
+.gui3-root .g3-md-tree-filter .gui3-field {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.gui3-root .g3-md-tree-body {
+  flex: 1 1 0;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+.gui3-root .g3-md-grid-pane {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.gui3-root .g3-md-grid-pane .g3-table {
+  flex: 1 1 0;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+.gui3-root .g3-md-grid-pane .g3-table-footer {
+  flex-wrap: wrap;
+}
+
+.gui3-root .g3-md-detail-host {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 0;
+  block-size: 100%;
+  overflow: auto;
+  background: var(--gui3-sidebar-bg);
+}
+
+.gui3-root .g3-md-detail-empty {
+  padding: var(--gui3-space-4);
+  color: var(--gui3-muted-fg);
+  font-size: var(--gui3-font-size);
+}
+
+.gui3-root .g3-md-readonly-kv {
+  font-family: var(--gui3-font-mono);
+  font-size: var(--gui3-font-size-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--gui3-sidebar-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gui3-root .g3-md-inspect-cell-btn {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.gui3-root .g3-md-provenance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-2);
+  padding: var(--gui3-space-1) var(--gui3-space-3);
+  border-block-start: var(--gui3-border-width) solid var(--gui3-border);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-muted-fg);
+  font-family: var(--gui3-font-mono);
+  font-size: var(--gui3-font-size-small);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.gui3-root .g3-md-chart-note {
+  margin: var(--gui3-space-2) 0 0;
+  font-size: var(--gui3-font-size-small);
+  color: var(--gui3-muted-fg);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 26rem) {
+  .gui3-root .g3-dialog[data-surface="drawer"] {
+    inline-size: 100%;
+    max-inline-size: 100%;
+  }
+  .gui3-root .g3-dialog:not([data-surface="drawer"]) {
+    inline-size: calc(100% - var(--gui3-space-4));
+    max-inline-size: calc(100% - var(--gui3-space-4));
+  }
+  .gui3-root .g3-dialog-body {
+    padding: var(--gui3-space-2);
+  }
+}

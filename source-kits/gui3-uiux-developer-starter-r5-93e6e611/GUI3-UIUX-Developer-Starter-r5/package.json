@@ -1,0 +1,40 @@
+{
+  "name": "gui3-uiux-developer-starter",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "scripts": {
+    "verify:inputs": "node scripts/verify-inputs.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint:ui": "gui3-lint --max-warnings 0 src",
+    "lint:negative": "gui3-lint --max-warnings 0 examples/negative",
+    "qa:matrix": "gui3-qa matrix",
+    "qa:contrast": "gui3-qa contrast --registry reference/tokens.registry.json",
+    "build:preview": "node scripts/build-preview.mjs",
+    "check": "npm run verify:inputs && npm run typecheck && npm run lint:ui && npm run lint:editor && npm run qa:contrast && npm run build:preview",
+    "lint:editor": "eslint src && stylelint src/inspect-selection.css"
+  },
+  "dependencies": {
+    "@gui3/tokens": "file:vendor/gui3-tokens-0.4.0.tgz",
+    "@gui3/ux-core": "file:vendor/gui3-ux-core-0.1.0.tgz",
+    "@gui3/primitives": "file:vendor/gui3-primitives-0.1.0-alpha.2.tgz",
+    "react": "file:vendor/react-19.2.0.tgz",
+    "react-dom": "file:vendor/react-dom-19.2.0.tgz",
+    "scheduler": "file:vendor/scheduler-0.27.0.tgz"
+  },
+  "devDependencies": {
+    "@gui3/lint": "file:vendor/gui3-lint-0.1.0.tgz",
+    "@gui3/qa": "file:vendor/gui3-qa-0.1.0-alpha.1.tgz",
+    "@gui3/standards": "file:vendor/gui3-standards-0.4.1.tgz",
+    "@types/react": "file:vendor/types-react-19.2.0.tgz",
+    "@types/react-dom": "file:vendor/types-react-dom-19.2.0.tgz",
+    "csstype": "file:vendor/csstype-3.2.4.tgz",
+    "esbuild-wasm": "file:vendor/esbuild-wasm-0.28.2.tgz",
+    "typescript": "file:vendor/typescript-5.9.3.tgz",
+    "eslint": "file:vendor/eslint-10.16.0.tgz",
+    "stylelint": "file:vendor/stylelint-17.16.0.tgz"
+  }
+}

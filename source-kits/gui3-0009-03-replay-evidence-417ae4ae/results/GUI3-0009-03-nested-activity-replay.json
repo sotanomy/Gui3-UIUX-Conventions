@@ -1,0 +1,425 @@
+{
+  "tool": "GUI3-0009-03 replay-nested.cjs",
+  "input": {
+    "path": "/home/user/gui3-0009-03/atlas/extract/atlas/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+    "sha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+    "bytes": 319677
+  },
+  "browser": "chromium 158.0.8127.36",
+  "playwright": "1.63.0",
+  "startedAt": "2026-12-01T03:27:40.104Z",
+  "result": "pass",
+  "steps": [
+    {
+      "id": "S0 initial: Workspace + Explorer selected",
+      "result": "pass",
+      "observed": {
+        "primary": {
+          "label": "Primary activities",
+          "pressed": [
+            "Workspace"
+          ],
+          "tab0": [
+            "Workspace"
+          ],
+          "items": [
+            "Workspace",
+            "Analysis"
+          ]
+        },
+        "child": {
+          "label": "Workspace views",
+          "pressed": [
+            "Explorer"
+          ],
+          "tab0": [
+            "Explorer"
+          ],
+          "items": [
+            "Explorer",
+            "Search",
+            "Source Control",
+            "Extensions",
+            "Choose Workspace view"
+          ]
+        },
+        "active": "GUI3Workbenchtrace-workbench520 px320 px",
+        "searchValue": null,
+        "notesValue": null,
+        "dialog": null
+      }
+    },
+    {
+      "id": "A1 Workspace child -> Search with query",
+      "result": "pass",
+      "observed": {
+        "pressed": [
+          "Search"
+        ],
+        "q": "signals"
+      }
+    },
+    {
+      "id": "A2 switch group -> Analysis shows its own child row, default Signals",
+      "result": "pass",
+      "observed": {
+        "primary": [
+          "Analysis"
+        ],
+        "child": {
+          "label": "Analysis views",
+          "pressed": [
+            "Signals"
+          ],
+          "tab0": [
+            "Signals"
+          ],
+          "items": [
+            "Signals",
+            "Events",
+            "Bookmarks",
+            "Choose Analysis view"
+          ]
+        }
+      }
+    },
+    {
+      "id": "A3 Analysis child -> Events",
+      "result": "pass",
+      "observed": [
+        "Events"
+      ]
+    },
+    {
+      "id": "A4 return to Workspace restores last valid child Search + query",
+      "result": "pass",
+      "observed": {
+        "child": [
+          "Search"
+        ],
+        "q": "signals"
+      }
+    },
+    {
+      "id": "A5 editor draft retained across group switches",
+      "result": "pass",
+      "observed": {
+        "len": 86,
+        "endsWith": "ke.\n\nGUI3-0009-03 replay draft: keep me."
+      }
+    },
+    {
+      "id": "A6 return to Analysis restores Events",
+      "result": "pass",
+      "observed": [
+        "Events"
+      ]
+    },
+    {
+      "id": "A7 second round trip still Search",
+      "result": "pass",
+      "observed": [
+        "Search"
+      ]
+    },
+    {
+      "id": "B1 chooser opens as dialog",
+      "result": "pass",
+      "observed": "Workspace view chooser"
+    },
+    {
+      "id": "B2 Escape closes chooser and restores focus to invoker",
+      "result": "pass",
+      "observed": {
+        "dialog": null,
+        "active": "Choose Workspace view",
+        "pressed": [
+          "Search"
+        ]
+      }
+    },
+    {
+      "id": "B3 chooser selection of unpinned Run and Debug selects it",
+      "result": "pass",
+      "observed": {
+        "pressed": [
+          "Run and Debug"
+        ],
+        "items": [
+          "Explorer",
+          "Search",
+          "Source Control",
+          "Extensions",
+          "Run and Debug",
+          "Choose Workspace view"
+        ],
+        "dialog": null
+      }
+    },
+    {
+      "id": "B4 round trip restores chooser-selected Run and Debug",
+      "result": "pass",
+      "observed": [
+        "Run and Debug"
+      ]
+    },
+    {
+      "id": "R1 reload restores persisted group/child (Workspace/Search); Analysis keeps Events",
+      "result": "pass",
+      "observed": {
+        "pressed": [
+          [
+            "Workspace"
+          ],
+          [
+            "Search"
+          ]
+        ],
+        "stored": {
+          "activeGroupId": "workspace",
+          "activeViewByGroup": {
+            "workspace": "search",
+            "analysis": "events"
+          },
+          "pinnedViewIdsByGroup": {
+            "workspace": [
+              "explorer",
+              "search",
+              "source-control",
+              "extensions"
+            ],
+            "analysis": [
+              "signals",
+              "events",
+              "bookmarks"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C0 fresh context starts at Workspace/Explorer with empty storage",
+      "result": "pass",
+      "observed": {
+        "primary": {
+          "label": "Primary activities",
+          "pressed": [
+            "Workspace"
+          ],
+          "tab0": [
+            "Workspace"
+          ]
+        },
+        "child": {
+          "label": "Workspace views",
+          "pressed": [
+            "Explorer"
+          ],
+          "tab0": [
+            "Explorer"
+          ]
+        },
+        "active": "GUI3Workbenchtrace-workbench520 px320 px",
+        "storage": 0
+      }
+    },
+    {
+      "id": "C0b Tab reaches primary rail roving stop (Workspace)",
+      "result": "pass",
+      "observed": "Workspace"
+    },
+    {
+      "id": "C1 ArrowDown moves rail focus to Analysis without activating",
+      "result": "pass",
+      "observed": {
+        "active": "Analysis",
+        "pressed": [
+          "Workspace"
+        ]
+      }
+    },
+    {
+      "id": "C2 Enter activates Analysis; default child Signals",
+      "result": "pass",
+      "observed": {
+        "pressed": [
+          "Analysis"
+        ],
+        "child": {
+          "label": "Analysis views",
+          "pressed": [
+            "Signals"
+          ],
+          "tab0": [
+            "Signals"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C2b Tab moves from rail into child row roving stop (Signals)",
+      "result": "pass",
+      "observed": "Signals"
+    },
+    {
+      "id": "C3 ArrowRight on child row moves focus to Events without activating",
+      "result": "pass",
+      "observed": {
+        "active": "Events",
+        "pressed": [
+          "Signals"
+        ]
+      }
+    },
+    {
+      "id": "C4 Enter activates Events; roving tabindex follows",
+      "result": "pass",
+      "observed": {
+        "label": "Analysis views",
+        "pressed": [
+          "Events"
+        ],
+        "tab0": [
+          "Events"
+        ]
+      }
+    },
+    {
+      "id": "C4b Shift+Tab returns to rail roving stop (Analysis)",
+      "result": "pass",
+      "observed": "Analysis"
+    },
+    {
+      "id": "C5 ArrowUp+Enter returns to Workspace with Explorer (untouched group)",
+      "result": "pass",
+      "observed": {
+        "primary": [
+          "Workspace"
+        ],
+        "child": [
+          "Explorer"
+        ]
+      }
+    },
+    {
+      "id": "C6 keyboard return to Analysis restores Events",
+      "result": "pass",
+      "observed": [
+        "Events"
+      ]
+    },
+    {
+      "id": "C7 keyboard chooser open (Enter) + Escape restores focus to Choose Analysis view; Events kept",
+      "result": "pass",
+      "observed": {
+        "dlg": "Analysis view chooser",
+        "active": "Choose Analysis view",
+        "pressed": [
+          "Events"
+        ]
+      }
+    },
+    {
+      "id": "D1 Workspace child row never clips horizontally at 520/320/240/160/120 px, chooser always visible, selection kept",
+      "result": "pass",
+      "observed": [
+        {
+          "w": "520",
+          "scrollW": 520,
+          "clientW": 520,
+          "visible": [
+            "Explorer",
+            "Search",
+            "Source Control",
+            "Extensions",
+            "Choose Workspace view"
+          ],
+          "pressed": [
+            "Search"
+          ]
+        },
+        {
+          "w": "320",
+          "scrollW": 320,
+          "clientW": 320,
+          "visible": [
+            "Explorer",
+            "Search",
+            "Source Control",
+            "Extensions",
+            "Choose Workspace view"
+          ],
+          "pressed": [
+            "Search"
+          ]
+        },
+        {
+          "w": "240",
+          "scrollW": 240,
+          "clientW": 240,
+          "visible": [
+            "Explorer",
+            "Search",
+            "Source Control",
+            "Extensions",
+            "Choose Workspace view"
+          ],
+          "pressed": [
+            "Search"
+          ]
+        },
+        {
+          "w": "160",
+          "scrollW": 160,
+          "clientW": 160,
+          "visible": [
+            "Explorer",
+            "Search",
+            "Source Control",
+            "Extensions",
+            "Choose Workspace view"
+          ],
+          "pressed": [
+            "Search"
+          ]
+        },
+        {
+          "w": "120",
+          "scrollW": 120,
+          "clientW": 120,
+          "visible": [
+            "Explorer",
+            "Search",
+            "Choose Workspace view"
+          ],
+          "pressed": [
+            "Search"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D2 at 120 px the chooser still lists all 5 Workspace views",
+      "result": "pass",
+      "observed": [
+        "Explorer",
+        "Search",
+        "Source Control",
+        "Extensions",
+        "Run and Debug"
+      ]
+    },
+    {
+      "id": "Z1 zero non-file network requests",
+      "result": "pass",
+      "observed": []
+    },
+    {
+      "id": "Z2 zero console errors / page errors",
+      "result": "pass",
+      "observed": []
+    }
+  ],
+  "blockedRequests": [],
+  "consoleErrors": []
+}

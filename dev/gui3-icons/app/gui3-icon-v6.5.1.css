@@ -1,0 +1,43 @@
+/* Load custom-icons.css for glyphs and @gui3/tokens/tokens.css on the owning .gui3-root. */
+.gui3-icon.codicon {
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  flex: none;
+  font-size: var(--gui3-icon-px, var(--atlas-slot-size, var(--gui3-icon-size, 16px)));
+  line-height: 1;
+  vertical-align: middle;
+}
+.gui3-icon[data-gui3-icon-slot="standard"] { --atlas-slot-size: var(--gui3-icon-size, 16px); }
+.gui3-icon[data-gui3-icon-slot="compact"] { --atlas-slot-size: var(--gui3-icon-compact-size, 12px); }
+.gui3-icon[data-gui3-icon-slot="status"] { --atlas-slot-size: var(--gui3-icon-status-size, 14px); }
+.gui3-icon[data-gui3-icon-slot="activity"] { --atlas-slot-size: var(--gui3-activity-icon-size, 24px); }
+.gui3-icon::before { color: currentColor; }
+.gui3-tone-accent { color: var(--gui3-link-fg, currentColor); }
+.gui3-tone-muted { color: var(--gui3-muted-fg, currentColor); }
+.gui3-tone-success { color: var(--gui3-success-fg, currentColor); }
+.gui3-tone-warning { color: var(--gui3-warning-fg, currentColor); }
+.gui3-icon-btn, .gui3-icon-labeled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gui3-space-2, 4px);
+}
+.gui3-icon-btn {
+  min-inline-size: var(--gui3-action-target-size, 24px);
+  min-block-size: var(--gui3-action-target-size, 24px);
+  padding: 0 var(--gui3-space-1, 2px);
+  border: 0;
+  border-radius: var(--gui3-radius-control, 3px);
+  color: inherit;
+  background: transparent;
+  font: inherit;
+}
+.gui3-icon-btn:hover:enabled { color: var(--gui3-hover-fg, inherit); background: var(--gui3-hover-bg, transparent); }
+.gui3-icon-btn:focus-visible { outline: var(--gui3-focus-width, 2px) solid var(--gui3-focus-ring, currentColor); outline-offset: -2px; }
+.gui3-icon-btn:disabled, .gui3-icon-btn:disabled .gui3-icon { color: var(--gui3-disabled-fg, GrayText); }
+.gui3-icon.icon-spin, .gui3-icon.codicon-modifier-spin { animation: gui3-icon-spin 1.5s linear infinite; }
+@keyframes gui3-icon-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .gui3-icon.icon-spin, .gui3-icon.codicon-modifier-spin { animation: none; }
+}

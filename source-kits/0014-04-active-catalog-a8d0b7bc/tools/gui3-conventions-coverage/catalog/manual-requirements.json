@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.1.0",
+  "requirements": [
+    {
+      "id": "MANUAL.N06.ASSISTIVE_TECH",
+      "package": "@gui3/primitives",
+      "surface": "N06",
+      "layer": 5,
+      "rules": [
+        "PRM-REQ-004",
+        "QA-REQ-004"
+      ],
+      "owner": "N06 owner",
+      "evidenceMode": "manual-assistive-tech",
+      "status": "MANUAL_REQUIRED",
+      "reason": "Live NVDA, VoiceOver, and Orca speech output ordering and OS-level CJK IME composition candidate windows cannot be verified by headless Playwright DOM/AX tree snapshots alone.",
+      "verificationTrigger": "Required before closing Wave M3 assistive-technology and disabled-text contrast sign-off."
+    },
+    {
+      "id": "MANUAL.N07.CODEOSS_AUX_WINDOW",
+      "package": "@gui3/containers",
+      "surface": "N07",
+      "layer": 5,
+      "rules": [
+        "MECH-03",
+        "QA-REQ-004"
+      ],
+      "owner": "N07 owner + Host integration owner",
+      "evidenceMode": "native-codeoss-host",
+      "status": "MANUAL_REQUIRED",
+      "reason": "Native Code-OSS 1.140.0 Electron AuxiliaryWindow OS window-manager focus handoff and ICommandService global keybinding routing cannot be certified from standalone browser window.open popups.",
+      "verificationTrigger": "Required when qualifying native Code-OSS workbench host integration under M5."
+    },
+    {
+      "id": "MANUAL.N08.SCREEN_READER_AND_60FPS_HW",
+      "package": "@gui3/tree",
+      "surface": "N08",
+      "layer": 5,
+      "rules": [
+        "COMP-03",
+        "QA-REQ-004"
+      ],
+      "owner": "N08 owner",
+      "evidenceMode": "physical-display-cadence",
+      "status": "MANUAL_REQUIRED",
+      "reason": "Sustained uninterrupted 60 fps physical hardware scrolling over 50,000 virtualized tree rows and live screen-reader announcement cadence require physical desktop GPU/display and live AT.",
+      "verificationTrigger": "Required before promoting @gui3/tree from working alpha to a formal maturity pin."
+    },
+    {
+      "id": "MANUAL.N09.NATIVE_HOST_AND_AT",
+      "package": "@gui3/forms",
+      "surface": "N09",
+      "layer": 5,
+      "rules": [
+        "FRM-REQ-003",
+        "QA-REQ-004"
+      ],
+      "owner": "N09 owner",
+      "evidenceMode": "manual-assistive-tech",
+      "status": "MANUAL_REQUIRED",
+      "reason": "Polite aria-live ValidationSummary spoken feedback timing during collapsed-section reveal and native Code-OSS inspector pane docking require human AT and Electron host trials.",
+      "verificationTrigger": "Required before closing M5 integrated Tree + Forms host sign-off."
+    },
+    {
+      "id": "MANUAL.N10.M6_TABLE_AT_AND_NATIVE",
+      "package": "@gui3/table",
+      "surface": "N10",
+      "layer": 5,
+      "rules": [
+        "STD-REQ-004",
+        "QA-REQ-004"
+      ],
+      "owner": "N10 owner",
+      "evidenceMode": "manual-assistive-tech",
+      "status": "MANUAL_REQUIRED",
+      "reason": "M6-Table live assistive-technology grid cell navigation review, native Code-OSS host window checks, and 15 KB gzip / 100k-row target-hardware budget adjudication remain open outside headless browser runs.",
+      "verificationTrigger": "Required before closing M6-Table and promoting @gui3/table to a formal maturity pin."
+    },
+    {
+      "id": "MANUAL.N11.PHYSICAL_60HZ_AND_CODEOSS",
+      "package": "@gui3/charts",
+      "surface": "N11",
+      "layer": 5,
+      "rules": [
+        "CHT-REQ-003",
+        "QA-REQ-004"
+      ],
+      "owner": "N11 owner + release coordinator",
+      "evidenceMode": "physical-display-cadence",
+      "status": "MANUAL_REQUIRED",
+      "reason": "Physical 60 Hz v-sync GPU cadence over 50,000-point pan/zoom traces, native Code-OSS AuxiliaryWindow rendering, and manual screen-reader telemetry review (M6-Charts) cannot be satisfied by software-composited headless browsers.",
+      "verificationTrigger": "Required to close open M6-Charts host and physical display gates."
+    },
+    {
+      "id": "MANUAL.N13.VISUAL_BASELINE_ADJUDICATION",
+      "package": "@gui3/qa",
+      "surface": "N13",
+      "layer": 5,
+      "rules": [
+        "QA-REQ-003",
+        "QA-REQ-004"
+      ],
+      "owner": "Executor 03 (Claude Opus 5.5) + N13 owner",
+      "evidenceMode": "visual-baseline-adjudication",
+      "status": "HOLD",
+      "reason": "VISUAL.N13 four-theme captures differ by 2.2533%-2.2826% (>0.1% budget) under Chrome for Testing 156 and archived hc-dark reports aria-required-children; human/independent reviewer baseline disposition is mandatory before clearing HOLD.",
+      "verificationTrigger": "Required before adopting VISUAL.N13 as a blocking green gate."
+    },
+    {
+      "id": "MANUAL.HOST.WINDOWS_NATIVE_SHELL",
+      "package": "@gui3/qa",
+      "surface": "HOST",
+      "layer": 4,
+      "rules": [
+        "QA-REQ-004",
+        "GOV-COV-001"
+      ],
+      "owner": "Executor 02 + Executor 04",
+      "evidenceMode": "native-windows-shell",
+      "status": "MANUAL_REQUIRED",
+      "reason": "Native Windows PowerShell command execution, drive-letter file:// URLs, and DirectWrite font metrics cannot be inferred from Linux container replays and must be recorded in their own host evidence field.",
+      "verificationTrigger": "Required when claiming native Windows workstation parity on a release receipt."
+    }
+  ]
+}

@@ -1,0 +1,1131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gui3.local/schemas/conventions-coverage/v1.1/scenarios.schema.json",
+  "title": "GUI3 Playwright Role/Name Scenario DSL Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "schemaVersion",
+    "scenarios"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "schemaVersion": {
+      "const": "1.1.0"
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 13,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "surface",
+          "asset",
+          "steps"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9._]+$"
+          },
+          "surface": {
+            "enum": [
+              "N06",
+              "N07",
+              "N08",
+              "N09",
+              "N10",
+              "N11",
+              "STARTER"
+            ]
+          },
+          "asset": {
+            "type": "string",
+            "minLength": 5
+          },
+          "route": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "target",
+                    "value"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "select"
+                    },
+                    "frame": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "target": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "anyOf": [
+                        {
+                          "required": [
+                            "role"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "text"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "testId"
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "button",
+                            "dialog",
+                            "combobox",
+                            "searchbox",
+                            "textbox",
+                            "checkbox",
+                            "radio",
+                            "tab",
+                            "tree",
+                            "treeitem",
+                            "grid",
+                            "gridcell",
+                            "row",
+                            "columnheader",
+                            "menuitem",
+                            "option",
+                            "separator",
+                            "toolbar",
+                            "region",
+                            "status",
+                            "table",
+                            "link"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "testId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "exact": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "target",
+                    "value"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "fill"
+                    },
+                    "frame": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "target": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "anyOf": [
+                        {
+                          "required": [
+                            "role"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "text"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "testId"
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "button",
+                            "dialog",
+                            "combobox",
+                            "searchbox",
+                            "textbox",
+                            "checkbox",
+                            "radio",
+                            "tab",
+                            "tree",
+                            "treeitem",
+                            "grid",
+                            "gridcell",
+                            "row",
+                            "columnheader",
+                            "menuitem",
+                            "option",
+                            "separator",
+                            "toolbar",
+                            "region",
+                            "status",
+                            "table",
+                            "link"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "testId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "exact": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "target"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "click"
+                    },
+                    "frame": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "target": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "anyOf": [
+                        {
+                          "required": [
+                            "role"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "text"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "testId"
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "button",
+                            "dialog",
+                            "combobox",
+                            "searchbox",
+                            "textbox",
+                            "checkbox",
+                            "radio",
+                            "tab",
+                            "tree",
+                            "treeitem",
+                            "grid",
+                            "gridcell",
+                            "row",
+                            "columnheader",
+                            "menuitem",
+                            "option",
+                            "separator",
+                            "toolbar",
+                            "region",
+                            "status",
+                            "table",
+                            "link"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "testId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "exact": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "target"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "focus"
+                    },
+                    "frame": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "target": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "anyOf": [
+                        {
+                          "required": [
+                            "role"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "text"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "testId"
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "button",
+                            "dialog",
+                            "combobox",
+                            "searchbox",
+                            "textbox",
+                            "checkbox",
+                            "radio",
+                            "tab",
+                            "tree",
+                            "treeitem",
+                            "grid",
+                            "gridcell",
+                            "row",
+                            "columnheader",
+                            "menuitem",
+                            "option",
+                            "separator",
+                            "toolbar",
+                            "region",
+                            "status",
+                            "table",
+                            "link"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "testId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "exact": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "target",
+                    "key"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "press"
+                    },
+                    "frame": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "target": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "anyOf": [
+                        {
+                          "required": [
+                            "role"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "text"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "testId"
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "button",
+                            "dialog",
+                            "combobox",
+                            "searchbox",
+                            "textbox",
+                            "checkbox",
+                            "radio",
+                            "tab",
+                            "tree",
+                            "treeitem",
+                            "grid",
+                            "gridcell",
+                            "row",
+                            "columnheader",
+                            "menuitem",
+                            "option",
+                            "separator",
+                            "toolbar",
+                            "region",
+                            "status",
+                            "table",
+                            "link"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "testId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "exact": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "key": {
+                      "enum": [
+                        "Enter",
+                        "Escape",
+                        "Tab",
+                        "Shift+Tab",
+                        "Space",
+                        "ArrowDown",
+                        "ArrowUp",
+                        "ArrowLeft",
+                        "ArrowRight",
+                        "Home",
+                        "End",
+                        "Shift+ArrowDown",
+                        "Shift+ArrowUp",
+                        "c"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "key"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "key"
+                    },
+                    "key": {
+                      "enum": [
+                        "Enter",
+                        "Escape",
+                        "Tab",
+                        "Shift+Tab",
+                        "Space",
+                        "ArrowDown",
+                        "ArrowUp",
+                        "ArrowLeft",
+                        "ArrowRight",
+                        "Home",
+                        "End",
+                        "Shift+ArrowDown",
+                        "Shift+ArrowUp",
+                        "c"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "target",
+                    "state"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "wait"
+                    },
+                    "frame": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "target": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "anyOf": [
+                        {
+                          "required": [
+                            "role"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "text"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "testId"
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "button",
+                            "dialog",
+                            "combobox",
+                            "searchbox",
+                            "textbox",
+                            "checkbox",
+                            "radio",
+                            "tab",
+                            "tree",
+                            "treeitem",
+                            "grid",
+                            "gridcell",
+                            "row",
+                            "columnheader",
+                            "menuitem",
+                            "option",
+                            "separator",
+                            "toolbar",
+                            "region",
+                            "status",
+                            "table",
+                            "link"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "testId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "exact": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "state": {
+                      "enum": [
+                        "visible",
+                        "hidden",
+                        "attached"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "width",
+                    "height"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "setViewport"
+                    },
+                    "width": {
+                      "type": "integer",
+                      "minimum": 320
+                    },
+                    "height": {
+                      "type": "integer",
+                      "minimum": 240
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "theme"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "setTheme"
+                    },
+                    "theme": {
+                      "enum": [
+                        "light",
+                        "dark",
+                        "hc-light",
+                        "hc-dark"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "target",
+                    "attribute",
+                    "value",
+                    "fact"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "checkAttribute"
+                    },
+                    "frame": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "target": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "anyOf": [
+                        {
+                          "required": [
+                            "role"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "text"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "testId"
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "button",
+                            "dialog",
+                            "combobox",
+                            "searchbox",
+                            "textbox",
+                            "checkbox",
+                            "radio",
+                            "tab",
+                            "tree",
+                            "treeitem",
+                            "grid",
+                            "gridcell",
+                            "row",
+                            "columnheader",
+                            "menuitem",
+                            "option",
+                            "separator",
+                            "toolbar",
+                            "region",
+                            "status",
+                            "table",
+                            "link"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "testId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "exact": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "attribute": {
+                      "enum": [
+                        "aria-pressed",
+                        "aria-selected",
+                        "aria-expanded",
+                        "aria-valuenow",
+                        "aria-valuemin",
+                        "aria-valuemax",
+                        "aria-sort",
+                        "aria-invalid",
+                        "aria-describedby",
+                        "data-mode",
+                        "data-density"
+                      ]
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "fact": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "target",
+                    "fact"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "checkFocus"
+                    },
+                    "frame": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "target": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "anyOf": [
+                        {
+                          "required": [
+                            "role"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "text"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "testId"
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "button",
+                            "dialog",
+                            "combobox",
+                            "searchbox",
+                            "textbox",
+                            "checkbox",
+                            "radio",
+                            "tab",
+                            "tree",
+                            "treeitem",
+                            "grid",
+                            "gridcell",
+                            "row",
+                            "columnheader",
+                            "menuitem",
+                            "option",
+                            "separator",
+                            "toolbar",
+                            "region",
+                            "status",
+                            "table",
+                            "link"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "testId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "exact": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "fact": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "target",
+                    "fact"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "checkVisible"
+                    },
+                    "frame": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "target": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "anyOf": [
+                        {
+                          "required": [
+                            "role"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "text"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "testId"
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "button",
+                            "dialog",
+                            "combobox",
+                            "searchbox",
+                            "textbox",
+                            "checkbox",
+                            "radio",
+                            "tab",
+                            "tree",
+                            "treeitem",
+                            "grid",
+                            "gridcell",
+                            "row",
+                            "columnheader",
+                            "menuitem",
+                            "option",
+                            "separator",
+                            "toolbar",
+                            "region",
+                            "status",
+                            "table",
+                            "link"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "testId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "exact": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "fact": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "target",
+                    "value",
+                    "fact"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "checkValue"
+                    },
+                    "frame": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "target": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "anyOf": [
+                        {
+                          "required": [
+                            "role"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "text"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "testId"
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "button",
+                            "dialog",
+                            "combobox",
+                            "searchbox",
+                            "textbox",
+                            "checkbox",
+                            "radio",
+                            "tab",
+                            "tree",
+                            "treeitem",
+                            "grid",
+                            "gridcell",
+                            "row",
+                            "columnheader",
+                            "menuitem",
+                            "option",
+                            "separator",
+                            "toolbar",
+                            "region",
+                            "status",
+                            "table",
+                            "link"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "testId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "exact": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "fact": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "op",
+                    "target",
+                    "count",
+                    "fact"
+                  ],
+                  "properties": {
+                    "op": {
+                      "const": "checkCount"
+                    },
+                    "frame": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "target": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "anyOf": [
+                        {
+                          "required": [
+                            "role"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "text"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "testId"
+                          ]
+                        }
+                      ],
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "button",
+                            "dialog",
+                            "combobox",
+                            "searchbox",
+                            "textbox",
+                            "checkbox",
+                            "radio",
+                            "tab",
+                            "tree",
+                            "treeitem",
+                            "grid",
+                            "gridcell",
+                            "row",
+                            "columnheader",
+                            "menuitem",
+                            "option",
+                            "separator",
+                            "toolbar",
+                            "region",
+                            "status",
+                            "table",
+                            "link"
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "testId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "exact": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "fact": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

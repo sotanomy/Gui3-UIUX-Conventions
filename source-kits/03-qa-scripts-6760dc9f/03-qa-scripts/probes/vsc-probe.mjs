@@ -1,0 +1,16 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire('/opt/node-tools/')('playwright');
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport:{width:1440,height:900} });
+const p = await ctx.newPage();
+const errs=[]; p.on('pageerror', e=>errs.push(String(e).slice(0,200)));
+const t0=Date.now();
+await p.goto('https://vscode.dev/', {waitUntil:'domcontentloaded', timeout:60000});
+await p.waitForSelector('.monaco-workbench', {timeout:60000});
+await p.waitForTimeout(4000);
+console.log('loaded ms', Date.now()-t0, 'title', await p.title());
+console.log('ua', await p.evaluate(()=>navigator.userAgent));
+console.log('fsapi', await p.evaluate(()=>({sdp: 'showDirectoryPicker' in window, opfs: !!navigator.storage?.getDirectory})));
+const snap = await p.locator('body').ariaSnapshot(); console.log(snap.slice(0,3000));
+await p.screenshot({path: process.argv[2]+'/vsc-probe.png'});
+console.log('errs', errs.slice(0,5));
+await b.close();

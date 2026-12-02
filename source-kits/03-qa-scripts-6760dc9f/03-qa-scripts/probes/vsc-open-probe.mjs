@@ -1,0 +1,22 @@
+import { chromium, corpus, pickerShim, seedOPFS } from './vsc-lib.mjs';
+const [,, demoDir, outDir] = process.argv;
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport:{width:1440,height:900} });
+await ctx.addInitScript(pickerShim);
+const p = await ctx.newPage(); p.on('console', m=>{ if(['error'].includes(m.type()) && !/proposal|unload/.test(m.text())) console.log('CONSOLE', m.type(), m.text().slice(0,300)); }); p.on('pageerror', e=>console.log('PAGEERR', String(e).slice(0,300)));
+p.on('framenavigated', f=>{ if(f===p.mainFrame()) console.log('NAV', f.url()); });
+await p.goto('https://vscode.dev/', {waitUntil:'domcontentloaded'});
+await p.waitForSelector('.monaco-workbench'); await p.waitForTimeout(2500);
+console.log('seeded', await seedOPFS(p, corpus(demoDir)));
+await p.getByRole('button', {name:'Open Folder'}).first().click();
+await p.waitForTimeout(6000);
+console.log('pickerCalls', await p.evaluate(()=>window.__pickerCalls));
+console.log('URL', p.url());
+const yes = p.locator('.monaco-dialog-box').getByRole('button',{name:'Yes'});
+if (await yes.count()) { await yes.click(); console.log('clicked trust Yes'); }
+await p.waitForTimeout(6000);
+console.log('URL2', p.url(), 'title', await p.title());
+console.log('DIALOG2', await p.locator('.monaco-dialog-box').allInnerTexts());
+console.log((await p.locator('.explorer-folders-view, .explorer-viewlet').first().ariaSnapshot().catch(e=>'noexp '+e)).slice(0,2000)); console.log('NOTIF', await p.locator('.notification-toast, .notifications-toasts').allInnerTexts()); console.log('DIALOG', await p.locator('.monaco-dialog-box').allInnerTexts());
+await p.screenshot({path: outDir+'/vsc-open-probe.png'});
+await b.close();

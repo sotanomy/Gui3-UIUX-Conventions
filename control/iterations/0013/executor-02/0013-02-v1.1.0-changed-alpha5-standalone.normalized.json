@@ -1,0 +1,416 @@
+{
+  "baseline": {
+    "catalogDigest": "b7d0ce797fce4843777bd37d38ba70163495d3d58f7dbf422da87b5d4951bbc4",
+    "catalogIndexSha256": "8617c8ceffca7fa2c0c52461d57ba80937cdede738e523d35dfcac2a0ce22751",
+    "catalogOrigin": "catalog",
+    "catalogSchemaVersion": "1.1.0",
+    "packageCatalogSha256": "8971ca0b53b149f7f575726fcf112ac35cd2e383c8944f0fc2c41755b565ecc6",
+    "releaseInputsLockSha256": "5a96990a74ed18c2fae8f6a201409782518495634826899ad03cec84c1e72d0a",
+    "sourceCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+    "sourceTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+    "tag": "release/repo-2026-12-01-r5"
+  },
+  "blockingReasons": [],
+  "contracts": [
+    {
+      "approvedPin": null,
+      "atlas": "GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "controlId": "PKG.CONTRACTS",
+      "evidenceType": "SIMULATED_FIXTURE",
+      "expectedAssertion": "ASSERT.CONTAINERS.DUAL_POPULATION_CONTRACT",
+      "expectedFindingId": null,
+      "facts": {
+        "registryExportsAligned": true,
+        "sashControllerPersistsOnReleaseOnly": true,
+        "sharedHostRetainsAlpha3": true,
+        "standaloneUsesAlpha5": true
+      },
+      "faultReachedIntendedAssertion": null,
+      "fixtureSha256": "d41ac5a01e3c581b5b73c9c14db4c5dbb5d3a3349f578d05044a2e7db5d3d59c",
+      "id": "CONTRACT.CONTAINERS.PASS",
+      "kind": "positive",
+      "layer": 3,
+      "message": "",
+      "observedAssertion": "ASSERT.CONTAINERS.DUAL_POPULATION_CONTRACT",
+      "observedFindingCategory": null,
+      "observedFindingId": null,
+      "owner": "01",
+      "package": "@gui3/containers",
+      "pairId": "PAIR.@gui3/containers",
+      "ruleId": "ARCH-03",
+      "status": "PASS",
+      "tarballSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "version": "0.1.0-alpha.5"
+    },
+    {
+      "approvedPin": null,
+      "atlas": "GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "controlId": "PKG.CONTRACTS",
+      "evidenceType": "SIMULATED_FIXTURE",
+      "expectedAssertion": "ASSERT.CONTAINERS.DUAL_POPULATION_CONTRACT",
+      "expectedFindingId": "FINDING.N07.UNSUPPORTED_HOST_COMPATIBILITY_SUBSTITUTION",
+      "facts": {
+        "registryExportsAligned": false,
+        "sashControllerPersistsOnReleaseOnly": true,
+        "sharedHostRetainsAlpha3": false,
+        "standaloneUsesAlpha5": true
+      },
+      "faultReachedIntendedAssertion": true,
+      "fixtureSha256": "056bb6f7331bb0d4912436e408f7b46dbd769b0a09c288376850ea3126b00154",
+      "id": "CONTRACT.CONTAINERS.FAULT",
+      "kind": "fault",
+      "layer": 3,
+      "message": "Forces @gui3/containers@0.1.0-alpha.5 into shared @gui3/table + @gui3/charts strict-peer hosts (violating exact 0.1.0-alpha.3 peer lock) and omits NestedActivityBar + ./registry/containers.registry.json.",
+      "observedAssertion": "ASSERT.CONTAINERS.DUAL_POPULATION_CONTRACT",
+      "observedFindingCategory": "COMPAT_SUBSTITUTION",
+      "observedFindingId": "FINDING.N07.UNSUPPORTED_HOST_COMPATIBILITY_SUBSTITUTION",
+      "owner": "01",
+      "package": "@gui3/containers",
+      "pairId": "PAIR.@gui3/containers",
+      "ruleId": "ARCH-03",
+      "status": "PASS",
+      "tarballSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "version": "0.1.0-alpha.5"
+    }
+  ],
+  "counts": {
+    "contractsFailed": 0,
+    "contractsPassed": 2,
+    "contractsSelected": 2,
+    "faultContractsSelected": 1,
+    "manualOnlyRegistered": 8,
+    "perEngineJourneys": {
+      "chromium": {
+        "blocked": 0,
+        "failed": 0,
+        "passed": 2,
+        "selected": 2
+      }
+    },
+    "positiveContractsSelected": 1,
+    "requestedEngines": [
+      "chromium"
+    ],
+    "unexpectedSkips": 0,
+    "uniqueJourneysBlocked": 0,
+    "uniqueJourneysFailed": 0,
+    "uniqueJourneysPassed": 2,
+    "uniqueJourneysSelected": 2,
+    "visualControlsHeld": 0,
+    "visualControlsSelected": 0
+  },
+  "decision": "PASS",
+  "denominator": {
+    "chartsBridgeRelationship": {
+      "bridge": "@gui3/echarts-offline-bridge@5.6.1",
+      "charts": "@gui3/charts@0.1.0",
+      "distinctNpmIdentities": true,
+      "openCanvasGate": "F-1c"
+    },
+    "compatibilityCopies": [
+      {
+        "name": "@gui3/containers",
+        "sha256": "fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e",
+        "usedBy": [
+          "@gui3/charts",
+          "@gui3/forms",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "version": "0.1.0-alpha.3"
+      }
+    ],
+    "formalPinCount": 5,
+    "formalPins": [
+      {
+        "approvedPin": "0.1.0",
+        "name": "@gui3/charts",
+        "version": "0.1.0"
+      },
+      {
+        "approvedPin": "0.1.0",
+        "name": "@gui3/lint",
+        "version": "0.1.0"
+      },
+      {
+        "approvedPin": "0.4.1",
+        "name": "@gui3/standards",
+        "version": "0.4.1"
+      },
+      {
+        "approvedPin": "0.4.0",
+        "name": "@gui3/tokens",
+        "version": "0.4.0"
+      },
+      {
+        "approvedPin": "0.1.0",
+        "name": "@gui3/ux-core",
+        "version": "0.1.0"
+      }
+    ],
+    "heldExcluded": [
+      {
+        "name": "@gui3/patterns",
+        "node": "N12",
+        "reason": "Copied recipe H-1 keyboard navigation, H-2 scroll continuity, H-3 host styling. No previous working distribution identified.",
+        "version": "0.1.0-alpha.1"
+      }
+    ],
+    "selectedPackages": 13,
+    "standaloneContainers": {
+      "name": "@gui3/containers",
+      "sha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "version": "0.1.0-alpha.5"
+    }
+  },
+  "evidenceByType": {
+    "DIRECT_BROWSER": {
+      "blocked": 0,
+      "caseIds": [
+        "N07.WORKSPACE",
+        "N07.SASH.TOOLBAR_BREAKPOINTS"
+      ],
+      "failed": 0,
+      "passed": 2,
+      "uniqueJourneyCount": 2,
+      "visualControlCount": 0,
+      "visualHoldCount": 0
+    },
+    "HOSTED": {
+      "count": 0,
+      "note": "Hosted PR / merge_group provider runs are verified by Executor 04 in Phase 5.",
+      "status": "DEFERRED_TO_EXECUTOR_04_PHASE_5"
+    },
+    "NATIVE_MANUAL": {
+      "count": 8,
+      "items": [
+        {
+          "gate": null,
+          "id": "MANUAL.N06.ASSISTIVE_TECH",
+          "owner": "N06 owner",
+          "package": "@gui3/primitives",
+          "reason": "Live NVDA, VoiceOver, and Orca speech output ordering and OS-level CJK IME composition candidate windows cannot be verified by headless Playwright DOM/AX tree snapshots alone.",
+          "surface": "N06"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N07.CODEOSS_AUX_WINDOW",
+          "owner": "N07 owner + Host integration owner",
+          "package": "@gui3/containers",
+          "reason": "Native Code-OSS 1.140.0 Electron AuxiliaryWindow OS window-manager focus handoff and ICommandService global keybinding routing cannot be certified from standalone browser window.open popups.",
+          "surface": "N07"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N08.SCREEN_READER_AND_60FPS_HW",
+          "owner": "N08 owner",
+          "package": "@gui3/tree",
+          "reason": "Sustained uninterrupted 60 fps physical hardware scrolling over 50,000 virtualized tree rows and live screen-reader announcement cadence require physical desktop GPU/display and live AT.",
+          "surface": "N08"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N09.NATIVE_HOST_AND_AT",
+          "owner": "N09 owner",
+          "package": "@gui3/forms",
+          "reason": "Polite aria-live ValidationSummary spoken feedback timing during collapsed-section reveal and native Code-OSS inspector pane docking require human AT and Electron host trials.",
+          "surface": "N09"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N10.M6_TABLE_AT_AND_NATIVE",
+          "owner": "N10 owner",
+          "package": "@gui3/table",
+          "reason": "M6-Table live assistive-technology grid cell navigation review, native Code-OSS host window checks, and 15 KB gzip / 100k-row target-hardware budget adjudication remain open outside headless browser runs.",
+          "surface": "N10"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N11.PHYSICAL_60HZ_AND_CODEOSS",
+          "owner": "N11 owner + release coordinator",
+          "package": "@gui3/charts",
+          "reason": "Physical 60 Hz v-sync GPU cadence over 50,000-point pan/zoom traces, native Code-OSS AuxiliaryWindow rendering, and manual screen-reader telemetry review (M6-Charts) cannot be satisfied by software-composited headless browsers.",
+          "surface": "N11"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N13.VISUAL_BASELINE_ADJUDICATION",
+          "owner": "Executor 03 (Claude Opus 5.5) + N13 owner",
+          "package": "@gui3/qa",
+          "reason": "VISUAL.N13 four-theme captures differ by 2.2533%-2.2826% (>0.1% budget) under Chrome for Testing 156 and archived hc-dark reports aria-required-children; human/independent reviewer baseline disposition is mandatory before clearing HOLD.",
+          "surface": "N13"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.HOST.WINDOWS_NATIVE_SHELL",
+          "owner": "Executor 02 + Executor 04",
+          "package": "@gui3/qa",
+          "reason": "Native Windows PowerShell command execution, drive-letter file:// URLs, and DirectWrite font metrics cannot be inferred from Linux container replays and must be recorded in their own host evidence field.",
+          "surface": "HOST"
+        }
+      ],
+      "status": "EXPLICIT_MANUAL_ONLY_GATES"
+    },
+    "SIMULATED_FIXTURE": {
+      "caseIds": [
+        "CONTRACT.CONTAINERS.PASS",
+        "CONTRACT.CONTAINERS.FAULT"
+      ],
+      "count": 2,
+      "failed": 0,
+      "passed": 2
+    }
+  },
+  "exitCode": 0,
+  "journeys": [
+    {
+      "accountableOwner": "N07 owner (@gui3/containers@0.1.0-alpha.5)",
+      "atlas": "GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "compactWidth": 320,
+      "controlId": "UI.WORKBENCH.CHROMIUM",
+      "engines": {
+        "chromium": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "chromium",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "focusReturned": true,
+            "restoredSearch": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N07.WORKSPACE --browsers chromium --out test-results/replay-N07.WORKSPACE-chromium",
+          "routedOwner": null,
+          "status": "PASS"
+        }
+      },
+      "evidenceType": "DIRECT_BROWSER",
+      "findingId": null,
+      "gateDisposition": "PASS",
+      "id": "N07.WORKSPACE",
+      "layer": 5,
+      "owner": "03",
+      "package": "@gui3/containers",
+      "packageSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N07.WORKSPACE --out test-results/replay-N07.WORKSPACE",
+      "requiredEngines": [
+        "chromium"
+      ],
+      "routedOwner": null,
+      "ruleId": "COMP-03",
+      "status": "PASS",
+      "surface": "N07",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "version": "0.1.0-alpha.5"
+    },
+    {
+      "accountableOwner": "N07 owner (@gui3/containers@0.1.0-alpha.5)",
+      "atlas": "GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html",
+      "atlasSha256": "5f1695a410ef51cf28a8a68316c346c4562d95bc45c8f49d88aca2141e13e0e9",
+      "compactWidth": 320,
+      "controlId": "UI.SURFACES.CHROMIUM",
+      "engines": {
+        "chromium": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "chromium",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n07SashArrowLeftRestored": true,
+            "n07SashKeyboardResized": true,
+            "n07ToolbarIconsAt530And320": true,
+            "n07ToolbarShortAt735": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N07.SASH.TOOLBAR_BREAKPOINTS --browsers chromium --out test-results/replay-N07.SASH.TOOLBAR_BREAKPOINTS-chromium",
+          "routedOwner": null,
+          "status": "PASS"
+        }
+      },
+      "evidenceType": "DIRECT_BROWSER",
+      "findingId": null,
+      "gateDisposition": "PASS",
+      "id": "N07.SASH.TOOLBAR_BREAKPOINTS",
+      "layer": 5,
+      "owner": "01",
+      "package": "@gui3/containers",
+      "packageSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N07.SASH.TOOLBAR_BREAKPOINTS --out test-results/replay-N07.SASH.TOOLBAR_BREAKPOINTS",
+      "requiredEngines": [
+        "chromium"
+      ],
+      "routedOwner": null,
+      "ruleId": "STD-REQ-004",
+      "status": "PASS",
+      "surface": "N07",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "version": "0.1.0-alpha.5"
+    }
+  ],
+  "mode": "changed",
+  "rule": "GOV-COV-001",
+  "schema": "gui3-conventions-coverage-report/1.0.0",
+  "selection": {
+    "affectedPackages": [
+      "@gui3/containers"
+    ],
+    "baseStamp": "f709ea44391b0273e83a72c1634f76005a2634365fb3778c7002b39b483479f5",
+    "blocked": false,
+    "changeCounts": {
+      "added": 1,
+      "changed": 0,
+      "retired": 0
+    },
+    "directPackages": [
+      "@gui3/containers"
+    ],
+    "findingId": null,
+    "git": {
+      "base": "9146624aede89d62e8936964dddaf68a48de64d7",
+      "baseTree": "8a2f9d57300090dc57f4d5414cda4e1b03a500ee",
+      "head": "2c5a47f0238792a1aa3399b8fea9bc452d076af4",
+      "headTree": "351a6202476494bf987d1118d78eb061c71dd8c8"
+    },
+    "headStamp": "7bbc6b1e7f70e64e7968103385a2f92be2ca564bceb6b408f9e61edad2ec6437",
+    "mappingStatus": "MAPPED",
+    "problems": [],
+    "requiredRun": "affected",
+    "selectedContractCount": 2,
+    "selectedContractIds": [
+      "CONTRACT.CONTAINERS.FAULT",
+      "CONTRACT.CONTAINERS.PASS"
+    ],
+    "selectedJourneyCount": 2,
+    "selectedJourneyIds": [
+      "N07.SASH.TOOLBAR_BREAKPOINTS",
+      "N07.WORKSPACE"
+    ],
+    "unresolvedEdges": []
+  },
+  "visualControls": []
+}

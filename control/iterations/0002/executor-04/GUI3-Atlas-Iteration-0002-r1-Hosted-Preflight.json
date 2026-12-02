@@ -1,0 +1,257 @@
+{
+  "status": "engineering preflight only, not Agent 03 acceptance or production readback",
+  "archiveSha256": "44319562002c39184f6402a118f94894a253e9ef77abf39017b6baebbfdbfaf4",
+  "candidateSourceCommit": "e15fb10f588ed1c96bd302c1cb7ea5e8deb59bae",
+  "baselineSourceCommit": "b2133a98f2b6f557cc1bf52fe912e9ca6928cd07",
+  "siteArchiveFileCount": 55,
+  "unchangedHistoricalAssets": 46,
+  "changedExistingFiles": [
+    "package-decision-atlas.html",
+    "package-decision-atlas.js"
+  ],
+  "addedFiles": [
+    "charts.registry-0.1.0.json",
+    "charts.registry.schema-0.1.0.json",
+    "n10-n11-chart-detail-0.1.0.html",
+    "n10-n11-chart-detail-0.1.0.js",
+    "n11-charts-atlas-0.1.0.html",
+    "n11-charts-atlas-0.1.0.js",
+    ".openai/hosting.json"
+  ],
+  "payloads": {
+    "n11-0.1.0": {
+      "html": "n11-charts-atlas-0.1.0.html",
+      "htmlSha256": "e4e107c463e98a307e79164e89562e4eb899bbee9ac0e43f6a0c91277d1e1fed",
+      "js": "n11-charts-atlas-0.1.0.js",
+      "jsSha256": "a02b00efe26608482e9b3cc4d6d08a4b9ea0cc94382e86063716ac232c9346fb",
+      "rehydratesExactInput": true
+    },
+    "n10-alpha.2-n11-0.1.0": {
+      "html": "n10-n11-chart-detail-0.1.0.html",
+      "htmlSha256": "0c6bfb617692fcc9b5c640741b82519beb7230c177b8a6cccd3746a829cbc45c",
+      "js": "n10-n11-chart-detail-0.1.0.js",
+      "jsSha256": "31028857f71b3849160be9a4a4fc4cdd9de0145ed108e44974eb4024e2bfcc33",
+      "rehydratesExactInput": true
+    }
+  },
+  "engines": {
+    "chromium": {
+      "status": "passed",
+      "routes": [
+        {
+          "from": "#package=N11",
+          "to": "n11-charts-atlas-0.1.0.html",
+          "keyboard": true,
+          "reloaded": true
+        },
+        {
+          "from": "#package=N11",
+          "to": "n10-n11-chart-detail-0.1.0.html",
+          "keyboard": true,
+          "reloaded": true
+        },
+        {
+          "from": "#decision=chart-data",
+          "to": "n11-charts-atlas-0.1.0.html",
+          "keyboard": true,
+          "reloaded": true
+        },
+        {
+          "from": "#decision=chart-data",
+          "to": "n10-n11-chart-detail-0.1.0.html",
+          "keyboard": true,
+          "reloaded": true
+        }
+      ],
+      "preservedQueries": [
+        {
+          "key": "n07",
+          "target": "n07-container-atlas.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n08",
+          "target": "n08-tree-atlas.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n09",
+          "target": "n09-forms-atlas.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n10",
+          "target": "n10-table-atlas.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n11",
+          "target": "n11-charts-atlas.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n10-n11",
+          "target": "n10-n11-chart-detail.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n08-n09",
+          "target": "n08-n09-handoff.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n08-n09-review",
+          "target": "n08-n09-summary-review.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n07-review",
+          "target": "n07-keyboard-review.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n13",
+          "target": "n13-conformance-atlas.html",
+          "otherArgsAndHashPreserved": true
+        }
+      ],
+      "chartRecipes": [
+        "LineChart",
+        "BarChart",
+        "AreaChart",
+        "ScatterChart",
+        "Heatmap",
+        "Sparkline"
+      ],
+      "rows": [
+        {
+          "width": 1280,
+          "escapeRestoredExactButton": [
+            0,
+            1
+          ]
+        },
+        {
+          "width": 320,
+          "escapeRestoredExactButton": [
+            0,
+            1
+          ]
+        }
+      ],
+      "externalRequests": [],
+      "pageErrors": [],
+      "unexpectedLocalRequests": [],
+      "version": "158.0.8127.0"
+    },
+    "firefox": {
+      "status": "passed",
+      "routes": [
+        {
+          "from": "#package=N11",
+          "to": "n11-charts-atlas-0.1.0.html",
+          "keyboard": true,
+          "reloaded": true
+        },
+        {
+          "from": "#package=N11",
+          "to": "n10-n11-chart-detail-0.1.0.html",
+          "keyboard": true,
+          "reloaded": true
+        },
+        {
+          "from": "#decision=chart-data",
+          "to": "n11-charts-atlas-0.1.0.html",
+          "keyboard": true,
+          "reloaded": true
+        },
+        {
+          "from": "#decision=chart-data",
+          "to": "n10-n11-chart-detail-0.1.0.html",
+          "keyboard": true,
+          "reloaded": true
+        }
+      ],
+      "preservedQueries": [
+        {
+          "key": "n07",
+          "target": "n07-container-atlas.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n08",
+          "target": "n08-tree-atlas.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n09",
+          "target": "n09-forms-atlas.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n10",
+          "target": "n10-table-atlas.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n11",
+          "target": "n11-charts-atlas.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n10-n11",
+          "target": "n10-n11-chart-detail.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n08-n09",
+          "target": "n08-n09-handoff.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n08-n09-review",
+          "target": "n08-n09-summary-review.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n07-review",
+          "target": "n07-keyboard-review.html",
+          "otherArgsAndHashPreserved": true
+        },
+        {
+          "key": "n13",
+          "target": "n13-conformance-atlas.html",
+          "otherArgsAndHashPreserved": true
+        }
+      ],
+      "chartRecipes": [
+        "LineChart",
+        "BarChart",
+        "AreaChart",
+        "ScatterChart",
+        "Heatmap",
+        "Sparkline"
+      ],
+      "rows": [
+        {
+          "width": 1280,
+          "escapeRestoredExactButton": [
+            0,
+            1
+          ]
+        },
+        {
+          "width": 320,
+          "escapeRestoredExactButton": [
+            0,
+            1
+          ]
+        }
+      ],
+      "externalRequests": [],
+      "pageErrors": [],
+      "unexpectedLocalRequests": [],
+      "version": "146.0.1"
+    }
+  }
+}

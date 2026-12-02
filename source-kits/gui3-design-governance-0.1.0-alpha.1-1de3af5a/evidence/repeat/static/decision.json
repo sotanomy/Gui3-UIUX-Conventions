@@ -1,0 +1,152 @@
+{
+  "asOf": "2026-12-02",
+  "environment": {
+    "arch": "x64",
+    "node": "v24.22.3",
+    "os": "linux"
+  },
+  "format": 1,
+  "hosted": false,
+  "inputSha256": "d636d602161ac597b1b24deed1f5351452fc3b8c2dcc0d0ac9ef86180c92ed1b",
+  "lockSha256": "be7e31cea58ef0d7a03636a29b1350f0c1b8670505429bb50741e8156ceabd99",
+  "outcome": "PASS",
+  "policySha256": "28d3306d9afa43ca998e6580700d5ddd9e374b2b865954a98cfbe4ab4443a23d",
+  "provider": null,
+  "release": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+  "rows": [
+    {
+      "facts": {
+        "aliasValue": "48px",
+        "cssSha256": "72a558bbaa49247da8fdef13eaf39cb70a0be8287770a49aab5c47e6fac84fe5",
+        "matchesPublished": true,
+        "published": "48px",
+        "repeatable": true
+      },
+      "id": "TOKENS.BUILD",
+      "layer": 1,
+      "message": "",
+      "owner": "01",
+      "replay": "npm run case -- TOKENS.BUILD --as-of 2026-12-02",
+      "status": "PASS"
+    },
+    {
+      "facts": {
+        "clean": true,
+        "missingThemeRejected": true,
+        "negativeRules": [
+          "gui3/no-raw-values"
+        ],
+        "rawColorRejected": true,
+        "typeExit": 0
+      },
+      "id": "STYLE.CONTRACT",
+      "layer": 2,
+      "message": "",
+      "owner": "02",
+      "replay": "npm run case -- STYLE.CONTRACT --as-of 2026-12-02",
+      "status": "PASS"
+    },
+    {
+      "facts": {
+        "controlRules": [
+          "gui3/primitive-button"
+        ],
+        "privateRejected": true,
+        "privateRules": [
+          "no-restricted-imports"
+        ],
+        "publicAllowed": true,
+        "publicErrors": [],
+        "rawControlRejected": true
+      },
+      "id": "ARCH.IMPORTS",
+      "layer": 3,
+      "message": "",
+      "owner": "02",
+      "replay": "npm run case -- ARCH.IMPORTS --as-of 2026-12-02",
+      "status": "PASS"
+    },
+    {
+      "facts": {
+        "archives": [
+          "@gui3/atlas-framework@0.1.0-alpha.1",
+          "@gui3/charts@0.1.0",
+          "@gui3/containers@0.1.0-alpha.3",
+          "@gui3/containers@0.1.0-alpha.5",
+          "@gui3/echarts-offline-bridge@5.6.1",
+          "@gui3/forms@0.1.0-alpha.2",
+          "@gui3/lint@0.1.0",
+          "@gui3/primitives@0.1.0-alpha.2",
+          "@gui3/qa@0.1.0-alpha.1",
+          "@gui3/standards@0.4.1",
+          "@gui3/table@0.1.0-alpha.2",
+          "@gui3/tokens@0.4.0",
+          "@gui3/tree@0.1.0-alpha.1",
+          "@gui3/ux-core@0.1.0"
+        ],
+        "compatibility": "0.1.0-alpha.3",
+        "formalPins": 5,
+        "held": [
+          "@gui3/patterns"
+        ],
+        "hosts": [
+          "@gui3/charts",
+          "@gui3/forms",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "selected": 13,
+        "standalone": "0.1.0-alpha.5"
+      },
+      "id": "PKG.IDENTITY",
+      "layer": 3,
+      "message": "",
+      "owner": "01",
+      "replay": "npm run case -- PKG.IDENTITY --as-of 2026-12-02",
+      "status": "PASS"
+    },
+    {
+      "facts": {
+        "incompleteRejected": true,
+        "proof": "contract controls using an explicitly synthetic receipt",
+        "roles": 4,
+        "staleRejected": true,
+        "substantiveAccepted": true
+      },
+      "id": "AGENT.ROUTING",
+      "layer": 4,
+      "message": "",
+      "owner": "04",
+      "replay": "npm run case -- AGENT.ROUTING --as-of 2026-12-02",
+      "status": "PASS"
+    },
+    {
+      "facts": {
+        "activeExceptions": 0,
+        "cleanExit": 0,
+        "expiredOrUnowned": 0,
+        "expiredRejected": true,
+        "newFindings": [],
+        "newRejected": true,
+        "orphanDetected": true,
+        "ownedExceptionAccepted": true,
+        "retired": [],
+        "scope": "Knip pilot consumer only",
+        "unusedExportDetected": true
+      },
+      "id": "DEBT.RATCHET",
+      "layer": 6,
+      "message": "",
+      "owner": "02",
+      "replay": "npm run case -- DEBT.RATCHET --as-of 2026-12-02",
+      "status": "PASS"
+    }
+  ],
+  "scope": "static",
+  "sourceGit": {
+    "clean": true,
+    "commit": "80d6e765052c5da0b3d746c13ed4fe8ffe18391b",
+    "tree": "a0bdde8d3e75a833e84b4b5ee9990cde52bc4d32"
+  },
+  "tree": "a388390d65d9bb4f3720c91554321b701d8497e8"
+}

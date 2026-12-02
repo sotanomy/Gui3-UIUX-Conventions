@@ -1,0 +1,440 @@
+{
+  "schemaVersion": "1.1.0",
+  "unit": "selected r5 package",
+  "source": "config/package-catalog.json",
+  "scope": "Dynamically binds every selected package in config/package-catalog.json to PKG.IDENTITY, PKG.CONTRACTS (one positive + one fault fixture), surface UI journeys where applicable, and explicit manual-only requirements.",
+  "packages": [
+    {
+      "name": "@gui3/atlas-framework",
+      "version": "0.1.0-alpha.1",
+      "population": "workingSelection",
+      "formalPin": null,
+      "tarballSha256": "586562476e5bc697260705d6d72266336146de9b8f0f2bba7ca4419ea925950c",
+      "additionalPilotControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY"
+      ],
+      "coverageControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY"
+      ],
+      "contractCases": {
+        "pass": "CONTRACT.ATLAS_FRAMEWORK.PASS",
+        "fault": "CONTRACT.ATLAS_FRAMEWORK.FAULT"
+      },
+      "uiJourneys": [],
+      "manualRequirements": [],
+      "dedicatedAtlas": {
+        "member": "packages/gui3-atlas-framework/GUI3-Atlas-Framework-Demo.html",
+        "sha256": "4675482c50695f0a66376ab098b68384f1db5848912bb76f331815547a879d12",
+        "latestUrl": "https://drive.google.com/file/d/1Pzjx1ucNtAYZsexkCtzz6WLnHrp3vAwj/view"
+      },
+      "proposedScenario": "Registry loads the selected scenario, then restores it on history navigation."
+    },
+    {
+      "name": "@gui3/charts",
+      "version": "0.1.0",
+      "population": "formalPin",
+      "formalPin": "0.1.0",
+      "tarballSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "additionalPilotControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "coverageControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "contractCases": {
+        "pass": "CONTRACT.CHARTS.PASS",
+        "fault": "CONTRACT.CHARTS.FAULT"
+      },
+      "uiJourneys": [
+        "N11.BOUNDARY.SPARSE_ZERO_VS_NULL"
+      ],
+      "manualRequirements": [
+        "MANUAL.N11.PHYSICAL_60HZ_AND_CODEOSS"
+      ],
+      "dedicatedAtlas": {
+        "member": "packages/gui3-charts/GUI3-Charts-Atlas-0.1.0.html",
+        "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+        "latestUrl": "https://drive.google.com/file/d/1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C/view"
+      },
+      "proposedScenario": "Keyboard-open a chart from a selected table cell, dismiss it and restore focus."
+    },
+    {
+      "name": "@gui3/containers",
+      "version": "0.1.0-alpha.5",
+      "population": "workingSelection",
+      "formalPin": null,
+      "tarballSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "additionalPilotControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX",
+        "UI.WORKBENCH.CHROMIUM",
+        "UI.WORKBENCH.FIREFOX"
+      ],
+      "coverageControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX",
+        "UI.WORKBENCH.CHROMIUM",
+        "UI.WORKBENCH.FIREFOX"
+      ],
+      "contractCases": {
+        "pass": "CONTRACT.CONTAINERS.PASS",
+        "fault": "CONTRACT.CONTAINERS.FAULT"
+      },
+      "uiJourneys": [
+        "N07.SASH.TOOLBAR_BREAKPOINTS",
+        "N07.WORKSPACE"
+      ],
+      "manualRequirements": [
+        "MANUAL.N07.CODEOSS_AUX_WINDOW"
+      ],
+      "dedicatedAtlas": {
+        "member": "packages/gui3-containers/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+        "sha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+        "latestUrl": "https://drive.google.com/file/d/1-oeLefBKo0dmJ8xECmTC6_-5XQEQJG5q/view?usp=drivesdk"
+      },
+      "proposedScenario": "At narrow width, preserve the nested horizontal choice through an outer rail switch."
+    },
+    {
+      "name": "@gui3/echarts-offline-bridge",
+      "version": "5.6.1",
+      "population": "scopedBridgeSelection",
+      "formalPin": null,
+      "tarballSha256": "afce9a2ee455003f364bedd0f29891c13c8510d38d9c292b5eb22bf121012f9b",
+      "additionalPilotControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "coverageControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "contractCases": {
+        "pass": "CONTRACT.ECHARTS_BRIDGE.PASS",
+        "fault": "CONTRACT.ECHARTS_BRIDGE.FAULT"
+      },
+      "uiJourneys": [
+        "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY"
+      ],
+      "manualRequirements": [],
+      "dedicatedAtlas": {
+        "member": "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+        "sha256": "6a45dbf6348af53d6ca17861dd06312459cf2efea314c225d56f757632c64c28",
+        "latestUrl": "https://drive.google.com/file/d/1q-IaMzNkyTMsp3n262IMFEV8K531udM5/view"
+      },
+      "proposedScenario": "Load a chart from the packed bridge with networking disabled and verify its distinct npm identity."
+    },
+    {
+      "name": "@gui3/forms",
+      "version": "0.1.0-alpha.2",
+      "population": "workingSelection",
+      "formalPin": null,
+      "tarballSha256": "b264a9379ccf24199c98f757c9fc1797717e412ca98b7891c80d67e43a02f3d6",
+      "additionalPilotControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "coverageControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "contractCases": {
+        "pass": "CONTRACT.FORMS.PASS",
+        "fault": "CONTRACT.FORMS.FAULT"
+      },
+      "uiJourneys": [
+        "N09.DRAFT.RESET_DISCARD",
+        "N09.VALIDATION.SUMMARY_REPAIR"
+      ],
+      "manualRequirements": [
+        "MANUAL.N09.NATIVE_HOST_AND_AT"
+      ],
+      "dedicatedAtlas": {
+        "member": "packages/gui3-forms/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+        "sha256": "044611126a84ea73603237d2d9413e097198ccfb9419f971e872e242fb52db70",
+        "latestUrl": "https://drive.google.com/file/d/12dp-VLZWHkSb-7szWqEUPqMN44JGVtqz/view"
+      },
+      "proposedScenario": "Clear an invalid numeric editor, submit, repair it, then focus the announced field."
+    },
+    {
+      "name": "@gui3/lint",
+      "version": "0.1.0",
+      "population": "formalPin",
+      "formalPin": "0.1.0",
+      "tarballSha256": "ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51",
+      "additionalPilotControls": [
+        "ARCH.IMPORTS",
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "STYLE.CONTRACT"
+      ],
+      "coverageControls": [
+        "ARCH.IMPORTS",
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "STYLE.CONTRACT"
+      ],
+      "contractCases": {
+        "pass": "CONTRACT.LINT.PASS",
+        "fault": "CONTRACT.LINT.FAULT"
+      },
+      "uiJourneys": [],
+      "manualRequirements": [],
+      "dedicatedAtlas": {
+        "member": "packages/gui3-lint/GUI3-Lint-0.1.0-Rule-Atlas-1.0.0.html",
+        "sha256": "5bb79905ed050cd9e7e97a83767e85a38ccb0c317333335b27acc13d9b31924d",
+        "latestUrl": "https://drive.google.com/file/d/1UmKl9ioGwhuF4RM4Lu25o0e2CzEpJiB3/view"
+      },
+      "proposedScenario": "Run good and faulty consumers against the installed ESLint and Stylelint configuration."
+    },
+    {
+      "name": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "population": "workingSelection",
+      "formalPin": null,
+      "tarballSha256": "2fe4ae5fa609c3d8458a6b1e31e2f8b1ecec86267cad1315ba171d4c45dfc428",
+      "additionalPilotControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "STYLE.CONTRACT",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "coverageControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "STYLE.CONTRACT",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "contractCases": {
+        "pass": "CONTRACT.PRIMITIVES.PASS",
+        "fault": "CONTRACT.PRIMITIVES.FAULT"
+      },
+      "uiJourneys": [
+        "N06.COMBOBOX.KEYBOARD",
+        "N06.POPOVER.FOCUS_RETURN",
+        "STARTER.REGISTER"
+      ],
+      "manualRequirements": [
+        "MANUAL.N06.ASSISTIVE_TECH"
+      ],
+      "dedicatedAtlas": {
+        "member": "packages/gui3-primitives/GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html",
+        "sha256": "497ae61b9bf8311ff0019ab9e7c0f398b3a387046eb4172c8c13ff3d1484254a",
+        "latestUrl": "https://drive.google.com/file/d/18k6OzfJAF_UOOaxa8YiKVn7-RWfpoUJ7/view"
+      },
+      "proposedScenario": "Exercise button, popover, combobox and tooltip with keyboard-only and screen-reader input."
+    },
+    {
+      "name": "@gui3/qa",
+      "version": "0.1.0-alpha.1",
+      "population": "workingSelection",
+      "formalPin": null,
+      "tarballSha256": "af1ad29b20490988d6d226d675640e63acfe9f10cdd325222975746991b1fbec",
+      "additionalPilotControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.WORKBENCH.CHROMIUM",
+        "UI.WORKBENCH.FIREFOX",
+        "VISUAL.N13"
+      ],
+      "coverageControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.WORKBENCH.CHROMIUM",
+        "UI.WORKBENCH.FIREFOX",
+        "VISUAL.N13"
+      ],
+      "contractCases": {
+        "pass": "CONTRACT.QA.PASS",
+        "fault": "CONTRACT.QA.FAULT"
+      },
+      "uiJourneys": [],
+      "manualRequirements": [
+        "MANUAL.HOST.WINDOWS_NATIVE_SHELL",
+        "MANUAL.N13.VISUAL_BASELINE_ADJUDICATION"
+      ],
+      "dedicatedAtlas": {
+        "member": "packages/gui3-qa/GUI3-N13-QA-Conformance-Atlas.html",
+        "sha256": "6b7f4fd4f4e539b690a1d212173f18577e6b2faabd3baf4c95ab21f9b1aeec4d",
+        "latestUrl": "https://drive.google.com/file/d/1SGuCk0xrWkRItMlVlxtPRsR1I9F30SXZ/view"
+      },
+      "proposedScenario": "Replay the frozen four-theme visual scene and compare each digest under a qualified renderer."
+    },
+    {
+      "name": "@gui3/standards",
+      "version": "0.4.1",
+      "population": "formalPin",
+      "formalPin": "0.4.1",
+      "tarballSha256": "5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08",
+      "additionalPilotControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY"
+      ],
+      "coverageControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY"
+      ],
+      "contractCases": {
+        "pass": "CONTRACT.STANDARDS.PASS",
+        "fault": "CONTRACT.STANDARDS.FAULT"
+      },
+      "uiJourneys": [],
+      "manualRequirements": [],
+      "dedicatedAtlas": {
+        "member": "packages/gui3-standards/GUI3-Standards-Demo-Atlas-0.4.1.html",
+        "sha256": "98491de0a63c0204a49ddd83da85a817471c19ec1cfce030385ab60d22d33397",
+        "latestUrl": "https://drive.google.com/file/d/1GYB0nNVZUrKQ6Ax8Paq01JTBz-yJjzzJ/view"
+      },
+      "proposedScenario": "Check compact geometry against its versioned metrics at two viewport widths."
+    },
+    {
+      "name": "@gui3/table",
+      "version": "0.1.0-alpha.2",
+      "population": "workingSelection",
+      "formalPin": null,
+      "tarballSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "additionalPilotControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "coverageControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "contractCases": {
+        "pass": "CONTRACT.TABLE.PASS",
+        "fault": "CONTRACT.TABLE.FAULT"
+      },
+      "uiJourneys": [
+        "N10.BULK.SELECTION_AND_CHART_RETURN",
+        "N10.QUERY.SORT_FILTER_ZERO"
+      ],
+      "manualRequirements": [
+        "MANUAL.N10.M6_TABLE_AT_AND_NATIVE"
+      ],
+      "dedicatedAtlas": {
+        "member": "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+        "sha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+        "latestUrl": "https://drive.google.com/file/d/1T4eeMGjJOsYUg_tqVuiMtNtKTBqp3qKB/view"
+      },
+      "proposedScenario": "Sort and multiselect rows, open a chart cell, then verify selection and focus restoration."
+    },
+    {
+      "name": "@gui3/tokens",
+      "version": "0.4.0",
+      "population": "formalPin",
+      "formalPin": "0.4.0",
+      "tarballSha256": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d",
+      "additionalPilotControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "TOKENS.BUILD"
+      ],
+      "coverageControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "TOKENS.BUILD"
+      ],
+      "contractCases": {
+        "pass": "CONTRACT.TOKENS.PASS",
+        "fault": "CONTRACT.TOKENS.FAULT"
+      },
+      "uiJourneys": [],
+      "manualRequirements": [],
+      "dedicatedAtlas": {
+        "member": "packages/gui3-tokens/GUI3-N03-Tokens-0.4.0-Atlas.html",
+        "sha256": "54959320e7eca2b1fba33043d33902ff7f8766a48b7c7e3956791029725b76d7",
+        "latestUrl": "https://drive.google.com/file/d/1M1IF3cbhqyqkbgFenIlcCxYMvfnXyOHa/view"
+      },
+      "proposedScenario": "Resolve primitive, semantic and component aliases in each theme and reject a cycle."
+    },
+    {
+      "name": "@gui3/tree",
+      "version": "0.1.0-alpha.1",
+      "population": "workingSelection",
+      "formalPin": null,
+      "tarballSha256": "12fb2dd9c6d5ff4b4454522dd15be828aa789ff7d627b3be029cd4b67026f7e7",
+      "additionalPilotControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "coverageControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "contractCases": {
+        "pass": "CONTRACT.TREE.PASS",
+        "fault": "CONTRACT.TREE.FAULT"
+      },
+      "uiJourneys": [
+        "N08.COLLAPSE.ZERO_SELECTION",
+        "N08.FILTER.EXPANSION_ORDER"
+      ],
+      "manualRequirements": [
+        "MANUAL.N08.SCREEN_READER_AND_60FPS_HW"
+      ],
+      "dedicatedAtlas": {
+        "member": "packages/gui3-tree/GUI3-N08-Tree-Atlas.html",
+        "sha256": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+        "latestUrl": "https://drive.google.com/file/d/1HhzdHKzwAI13A24A-MWweNyhq2Wkq_Vp/view"
+      },
+      "proposedScenario": "Expand a group, filter, then restore the active tree item and its keyboard position."
+    },
+    {
+      "name": "@gui3/ux-core",
+      "version": "0.1.0",
+      "population": "formalPin",
+      "formalPin": "0.1.0",
+      "tarballSha256": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf",
+      "additionalPilotControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY"
+      ],
+      "coverageControls": [
+        "PKG.CONTRACTS",
+        "PKG.IDENTITY"
+      ],
+      "contractCases": {
+        "pass": "CONTRACT.UX_CORE.PASS",
+        "fault": "CONTRACT.UX_CORE.FAULT"
+      },
+      "uiJourneys": [],
+      "manualRequirements": [],
+      "dedicatedAtlas": {
+        "member": "packages/gui3-ux-core/GUI3-UX-Core-Atlas-0.2.0.html",
+        "sha256": "9e351a04bc399caf1bbed264ef3e41102b3232ded6dcd65257250c3209894d7e",
+        "latestUrl": "https://drive.google.com/file/d/1wJOWGECXkblMtyssfaef3GT8z_zL_wbs/view"
+      },
+      "proposedScenario": "Verify portal ownership and return focus after an auxiliary-window dismissal."
+    }
+  ]
+}

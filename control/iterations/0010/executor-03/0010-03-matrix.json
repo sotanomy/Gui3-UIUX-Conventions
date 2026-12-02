@@ -1,0 +1,2001 @@
+{
+  "schema": "gui3-iteration-0010-executor-03-matrix/1",
+  "iteration": "0010",
+  "executor": "03",
+  "role": "Reviewer (read-only, Delivery Phases 3-4)",
+  "generatedUtc": "2026-12-01T06:50:48.455Z",
+  "decision": {
+    "verdict": "CHANGES_REQUESTED",
+    "status": "HOLD - final decision open: the 04 combined freeze (0010-04-frozen-input.md and compact combined kit) did not exist when checked; no APPROVED verdict can be issued on the seed.",
+    "testedSha256": "628277aa5591b6f4291b82a19215b5e87f880bcdd380449c9ac60e422871a0cf",
+    "testedInput": "seed Review Kit GUI3-Consistency-0010-Review-Kit.zip (1,339,155 bytes) - seed preflight for 023b086b73915784f7160205d923cc9ef05447c9",
+    "combinedFreezeSha256": null
+  },
+  "testedInputs": [
+    {
+      "name": "GUI3-Consistency-0010-Review-Kit.zip",
+      "driveId": "1nvEFgKYYdGImG8DiWvJ9OLGZZc2sH39i",
+      "bytes": 1339155,
+      "sha256": "628277aa5591b6f4291b82a19215b5e87f880bcdd380449c9ac60e422871a0cf",
+      "expectedSha256": "628277aa5591b6f4291b82a19215b5e87f880bcdd380449c9ac60e422871a0cf",
+      "match": true,
+      "kitChecksums": "SHA256SUMS.txt: 11/11 present entries OK (GUI3-Consistency-0010-Source.zip verified separately)"
+    },
+    {
+      "name": "GUI3-Consistency-0010-Source.zip",
+      "driveId": "1IPQOXO9aAfmT6XFgYtlF44PFcxlQDVmO",
+      "bytes": 7990030,
+      "sha256": "211911eb4d5691983412896f820de32f3d7a58401bb2ce270daefc921a51a8d2",
+      "expectedSha256": "211911eb4d5691983412896f820de32f3d7a58401bb2ce270daefc921a51a8d2",
+      "match": true,
+      "note": "Optional for preflight; used for full-source mode, tree rebuild, package-playbook link audit and fixture search."
+    },
+    {
+      "name": "00. Container Atlas - Download for review.zip",
+      "driveId": "1ffl4xGcirfHiM_VT92jx1BW-hu0cKErB",
+      "bytes": 316897,
+      "sha256": "cca81e5d9941d3b7bd9d6ff1c572700dcc15a3b2fe23ba456303ca871cdd1601",
+      "note": "Optional seed browser reference; inner SHA256SUMS.txt 7/7 OK; tested page atlas/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html sha256 ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037"
+    }
+  ],
+  "identity": {
+    "commit": "023b086b73915784f7160205d923cc9ef05447c9",
+    "tree": "3cd935547569b4db6481e92ef547ae9d613b7c38",
+    "baseTag": "release/repo-2026-12-01-r5",
+    "baseCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+    "checks": [
+      {
+        "check": "Rebuild Git tree from full-source ZIP",
+        "command": "unzip GUI3-Consistency-0010-Source.zip && git init && git -c core.autocrlf=false add -A -f . && git write-tree",
+        "exit": 0,
+        "observed": "3cd935547569b4db6481e92ef547ae9d613b7c38 (2,139 files)",
+        "pass": true
+      },
+      {
+        "check": "Patch identity",
+        "command": "head -1 0010-consistency.patch; grep -c \"^From [0-9a-f]{40}\"; grep -c \"^index \"",
+        "exit": 0,
+        "observed": "single commit From 023b086b73915784f7160205d923cc9ef05447c9; 40 file index lines = 40 changedPaths; sha256 2735700d2bf7cf0ca48a218fe342111265c77b98eccc352732960aad6729f1a3",
+        "pass": true
+      },
+      {
+        "check": "Bundle head",
+        "command": "git bundle list-heads 0010-consistency.bundle",
+        "exit": 0,
+        "observed": "023b086b73915784f7160205d923cc9ef05447c9 HEAD; sha256 6a6e65b0e9f9a85f7fbf0f61e9bc63a29c4ae5fefc3e4fff5c03edd1b88e68ab",
+        "pass": true
+      },
+      {
+        "check": "Bundle prerequisites against r5",
+        "command": "git bundle verify 0010-consistency.bundle",
+        "exit": 128,
+        "observed": "error: need a repository to verify a bundle (no r5 clone in this environment)",
+        "pass": null,
+        "open": "Needs an r5 clone; 04 replays on its staging checkout."
+      }
+    ]
+  },
+  "missingInputs": [
+    {
+      "owner": "04",
+      "item": "0010-04-frozen-input.md in the Executor 04 output folder (18ab12AnlXY3GRidFSyLqPJulmXwMfhy2)",
+      "observedUtc": "2026-12-01T06:50Z",
+      "observed": "Folder contains only the 04 prompt document"
+    },
+    {
+      "owner": "04",
+      "item": "Compact combined kit: direct download, byte size, SHA-256, combined commit/tree, base commit",
+      "observed": "absent"
+    },
+    {
+      "owner": "04",
+      "item": "Both patch identities (Executor 01 and Executor 02 patch digests and parent revisions)",
+      "observed": "absent; 01 folder (1ypW4WfZNjF3x0lhOAjUWiRanroJLynEi) and 02 folder (12xfojBl2s8wNvoFbRfyLbANRXf1kFGhk) contain only their prompts"
+    },
+    {
+      "owner": "04",
+      "item": "Fixture revisions and replay command for the combined kit (static, registry, handoff, browser)",
+      "observed": "absent"
+    },
+    {
+      "owner": "04 (packaging) with 02 (gate)",
+      "item": "Separate async five-state fixture ([MECH-01]: loading, empty, recoverable error + retry, stale, populated) with its exact browser command",
+      "observed": "absent from seed: full 2,139-file tree has no such fixture; [MECH-01] text only in .agent/rules/MECHANISMS.md:5 and a test; Table LoadSurface covers loading/error only"
+    },
+    {
+      "owner": "02",
+      "item": "Handoff checker (empty versus substantive four-field report)",
+      "observed": "absent from seed: no package.json script matching /handoff/ and no checker under tools/consistency/"
+    }
+  ],
+  "environment": {
+    "os": "Linux 6.18.44 (x86_64 container)",
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "git": "2.43.0",
+    "python": "3.13.18",
+    "browser": "Chromium 158.0.8127.36 (Playwright 1.63.0, headless)",
+    "axeCore": "4.10.3",
+    "pixelmatch": "5.3.0",
+    "note": "Coordinator preflight used Node 24.22.3 / npm 11.19.1; this is an independent second runtime."
+  },
+  "runs": [
+    {
+      "id": "RUN-seed-preflight",
+      "label": "seed preflight for 023b086b73915784f7160205d923cc9ef05447c9",
+      "input": "Review Kit 628277aa (read-only extraction)",
+      "cwd": "<kit root>",
+      "command": "node verify-candidate.mjs",
+      "exit": 0,
+      "observed": "Verified 272 tooling review source files at 023b086b...; Testing 40 changed paths against 6db2fa47...; Canonical instructions passed; Registry check passed (3 catalogs, 0 updated); 13 package manifests boundary-checked; consistency/repository regressions 34/34; release-checker regressions 12/12; \"All applicable consistency gates passed.\"",
+      "durationSeconds": 13.5,
+      "log": "out/seed-preflight.log",
+      "logSha256": "2651e3e79a4f61e1310f9e7334be28bd7e8157b9af816cf8fe8501e3f8e82cb4"
+    },
+    {
+      "id": "RUN-seed-full-source",
+      "input": "Source ZIP 211911eb (read-only extraction at ./source)",
+      "cwd": "<kit root>",
+      "command": "node verify-candidate.mjs ./source",
+      "exit": 0,
+      "observed": "Verified 2139 full repository source files at 023b086b...; 34/34 and 12/12; \"All applicable consistency gates passed.\"",
+      "log": "out/seed-fullsource.log",
+      "logSha256": "90ac03aa338f23e976370043577ab37f1ef4cb48c9b1af56627e029999b2019a"
+    }
+  ],
+  "static": {
+    "harness": "harness/static-matrix.mjs",
+    "harnessSha256": "344c686874082b58e9143612a7c8a0a1298bb27a512c13f9a7709e68494d7a4c",
+    "command": "node harness/static-matrix.mjs --root <kit>/focused-source --work <scratch> --out out/seed-static-matrix.json --label \"seed 023b086b (Review Kit 628277aa)\"",
+    "method": "Each case runs in a fresh writable copy of the read-only focused-source extraction; the delivered extraction is never written.",
+    "summary": {
+      "total": 60,
+      "matched": 58,
+      "mismatched": [
+        "LINK-package-playbook",
+        "CMD-package-playbook"
+      ],
+      "positiveControls": 14,
+      "faults": 44,
+      "manualReview": 2
+    },
+    "rows": [
+      {
+        "id": "CTRL-guidelines",
+        "kind": "positive-control",
+        "ruleId": "OUT-03",
+        "path": "(untouched)",
+        "mutation": "none",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/passed/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Guideline structure, rule ownership and routed references passed."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "CTRL-registry",
+        "kind": "positive-control",
+        "ruleId": "OUT-04",
+        "path": ".agent/generated/*",
+        "mutation": "none",
+        "command": "node tools/consistency/generate-registries.mjs --check",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/0 updated/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Registry check passed (3 catalogs, 0 updated)."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "CTRL-boundaries",
+        "kind": "positive-control",
+        "ruleId": "ARCH-01",
+        "path": "package manifests",
+        "mutation": "none",
+        "command": "node tools/consistency/check-boundaries.mjs",
+        "expected": {
+          "exit": 0,
+          "diagnostic": null
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Checked product and peer dependency layers and cycles for 13 selected package manifests."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "LINES-149-LF-final-newline",
+        "kind": "positive-control",
+        "ruleId": "OUT-03",
+        "path": ".agent/CONSTITUTION.md",
+        "mutation": "Pad constitution to exactly 149 physical lines, 149-LF-final-newline",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/passed/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Guideline structure, rule ownership and routed references passed."
+        },
+        "result": "MATCH",
+        "fixture": {
+          "physicalLines": 149,
+          "bytes": 7852,
+          "sha256": "b0720ee8941e38e782ec6558085c7f23767cde33d76531c5c084e13a450e7b34"
+        },
+        "note": null
+      },
+      {
+        "id": "LINES-149-LF-no-final-newline",
+        "kind": "positive-control",
+        "ruleId": "OUT-03",
+        "path": ".agent/CONSTITUTION.md",
+        "mutation": "Pad constitution to exactly 149 physical lines, 149-LF-no-final-newline",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/passed/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Guideline structure, rule ownership and routed references passed."
+        },
+        "result": "MATCH",
+        "fixture": {
+          "physicalLines": 149,
+          "bytes": 7851,
+          "sha256": "c93e20e002a2a405b2e7952407604d8bad482dcf3a1f1feebcd19cce3c3779d5"
+        },
+        "note": null
+      },
+      {
+        "id": "LINES-149-CRLF-final-newline",
+        "kind": "positive-control",
+        "ruleId": "OUT-03",
+        "path": ".agent/CONSTITUTION.md",
+        "mutation": "Pad constitution to exactly 149 physical lines, 149-CRLF-final-newline",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/passed/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Guideline structure, rule ownership and routed references passed."
+        },
+        "result": "MATCH",
+        "fixture": {
+          "physicalLines": 149,
+          "bytes": 8001,
+          "sha256": "55aae97744412b4b0a98dcbd67bb6a7995e2e8a1d7ac1f106e2875a39ebac890"
+        },
+        "note": null
+      },
+      {
+        "id": "LINES-149-CRLF-no-final-newline",
+        "kind": "positive-control",
+        "ruleId": "OUT-03",
+        "path": ".agent/CONSTITUTION.md",
+        "mutation": "Pad constitution to exactly 149 physical lines, 149-CRLF-no-final-newline",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/passed/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Guideline structure, rule ownership and routed references passed."
+        },
+        "result": "MATCH",
+        "fixture": {
+          "physicalLines": 149,
+          "bytes": 7999,
+          "sha256": "487c1c8d3ba5ddb3696125689a43e4eecb80590fb1b5d6dcd1117484458a4a8e"
+        },
+        "note": null
+      },
+      {
+        "id": "LINES-150-LF-final-newline",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": ".agent/CONSTITUTION.md",
+        "mutation": "Pad constitution to exactly 150 physical lines, 150-LF-final-newline",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/constitution-lines.*observed 150/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/CONSTITUTION.md:150 [constitution-lines] The constitution must have fewer than 150 physical lines; observed 150"
+        },
+        "result": "MATCH",
+        "fixture": {
+          "physicalLines": 150,
+          "bytes": 7884,
+          "sha256": "e6ea8fd40746e6fd1ec78f2f32d36f82d88ff77d200bddebc342d5d3c732897e"
+        },
+        "note": null
+      },
+      {
+        "id": "LINES-150-LF-no-final-newline",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": ".agent/CONSTITUTION.md",
+        "mutation": "Pad constitution to exactly 150 physical lines, 150-LF-no-final-newline",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/constitution-lines.*observed 150/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/CONSTITUTION.md:150 [constitution-lines] The constitution must have fewer than 150 physical lines; observed 150"
+        },
+        "result": "MATCH",
+        "fixture": {
+          "physicalLines": 150,
+          "bytes": 7883,
+          "sha256": "ff814562fce91274fb30d80dc5fc0f47bc018183869356c08ee24c3f1d3f42e4"
+        },
+        "note": null
+      },
+      {
+        "id": "LINES-150-CRLF-final-newline",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": ".agent/CONSTITUTION.md",
+        "mutation": "Pad constitution to exactly 150 physical lines, 150-CRLF-final-newline",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/constitution-lines.*observed 150/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/CONSTITUTION.md:150 [constitution-lines] The constitution must have fewer than 150 physical lines; observed 150"
+        },
+        "result": "MATCH",
+        "fixture": {
+          "physicalLines": 150,
+          "bytes": 8034,
+          "sha256": "364c7e9d93027a7b59580650c5d8f47e66e2ccec691a3890685b7d8dbb4c154b"
+        },
+        "note": null
+      },
+      {
+        "id": "LINES-150-CRLF-no-final-newline",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": ".agent/CONSTITUTION.md",
+        "mutation": "Pad constitution to exactly 150 physical lines, 150-CRLF-no-final-newline",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/constitution-lines.*observed 150/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/CONSTITUTION.md:150 [constitution-lines] The constitution must have fewer than 150 physical lines; observed 150"
+        },
+        "result": "MATCH",
+        "fixture": {
+          "physicalLines": 150,
+          "bytes": 8032,
+          "sha256": "2b5df637595ac53374bdb7b57ac53a56e0feb88a5abc7f167ed09e5122a94bbb"
+        },
+        "note": null
+      },
+      {
+        "id": "LINES-149-content+trailing-blank",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": ".agent/CONSTITUTION.md",
+        "mutation": "149 content lines followed by one empty physical line (wc -l = 150)",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/constitution-lines/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/CONSTITUTION.md:150 [constitution-lines] The constitution must have fewer than 150 physical lines; observed 150"
+        },
+        "result": "MATCH",
+        "fixture": {
+          "physicalLines": 150
+        },
+        "note": null
+      },
+      {
+        "id": "DUP-same-file",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": ".agent/rules/MECHANISMS.md",
+        "mutation": "Append a second \"- [MECH-02] ...\" definition in its owner file",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/duplicate-rule\\] MECH-02/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/rules/MECHANISMS.md:10 [duplicate-rule] MECH-02 also defined at .agent/rules/MECHANISMS.md:6"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "DUP-package-playbook",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": "packages/gui3-containers/AGENTS.md",
+        "mutation": "Define [ARCH-02] again in a package playbook",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/(rule-owner\\] ARCH-02|duplicate-rule\\] ARCH-02)/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "packages/gui3-containers/AGENTS.md:9 [duplicate-rule] ARCH-02 also defined at .agent/rules/ARCHITECTURE.md:6\npackages/gui3-containers/AGENTS.md:9 [rule-owner] ARCH-02 belongs in .agent/rules/ARCHITECTURE.md"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "DUP-role-file",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": ".agent/roles/reviewer.md",
+        "mutation": "Define [OUT-02] again in the reviewer role",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/(rule-owner\\] OUT-02|duplicate-rule\\] OUT-02)/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/roles/reviewer.md:8 [rule-owner] OUT-02 belongs in .agent/rules/OUTPUT.md\n.agent/rules/OUTPUT.md:6 [duplicate-rule] OUT-02 also defined at .agent/roles/reviewer.md:8"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "REF-repeated",
+        "kind": "positive-control",
+        "ruleId": "OUT-03",
+        "path": "packages/gui3-containers/AGENTS.md",
+        "mutation": "Add repeated references \"[MECH-01] ... [MECH-01] ... [COMP-03] ... [COMP-03]\"",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/passed/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Guideline structure, rule ownership and routed references passed."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "REF-unknown-id",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": "packages/gui3-tree/AGENTS.md",
+        "mutation": "Reference an undefined [COMP-09]",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/unknown-rule\\] Unresolved rule reference COMP-09/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "packages/gui3-tree/AGENTS.md:8 [unknown-rule] Unresolved rule reference COMP-09"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "DUP-copied-wording",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": "packages/gui3-tree/AGENTS.md",
+        "mutation": "Copy the [COMP-02] statement verbatim without its ID",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/copied-rule\\].*COMP-02/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "packages/gui3-tree/AGENTS.md:8 [copied-rule] Replace copied wording with a reference to [COMP-02]"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "DUP-noncanonical-format",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": ".agent/rules/UI_TOKENS.md",
+        "mutation": "Change \"- [UI-02]\" to \"* [UI-02]\"",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/rule-format/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/rules/UI_TOKENS.md:6 [rule-format] Use a hyphen bullet, registered prefix and two digits for UI-02\npackages/gui3-charts/AGENTS.md:5 [unknown-rule] Unresolved rule reference UI-02\npackages/gui3-containers/AGENTS.md:6 [unknown-rule] Unresolved rule reference UI-02\npackages/gui3-forms/AGENTS.md:5 [unknown-rule] Unresolved rule reference UI-02\npackages/gui3-qa/AGENTS.md:5 [unknown-rule] Unresolved rule reference UI-02\npackages/gui3-tokens/AGENTS.md:5 [unknown-rule] Unresolved rule reference UI-02"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "LINK-rule-file",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": ".agent/rules/ARCHITECTURE.md",
+        "mutation": "Add link to ../../packages/gui3-nonexistent/README.md",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[path\\] Missing repository target/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/rules/ARCHITECTURE.md:10 [path] Missing repository target ../../packages/gui3-nonexistent/README.md"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "LINK-index-row",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": ".agent/INDEX.md",
+        "mutation": "Point the Mechanisms route at rules/MECHANISM.md (typo)",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/(\\[path\\] Missing repository target|\\[routing\\])/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/INDEX.md:1 [routing] Missing local route to .agent/rules/MECHANISMS.md\n.agent/INDEX.md:9 [path] Missing repository target rules/MECHANISM.md"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "LINK-outside-repo",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": ".agent/rules/OUTPUT.md",
+        "mutation": "Add link escaping the repository (../../../outside.md)",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[path\\] Expected a path inside the repository/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/rules/OUTPUT.md:19 [path] Expected a path inside the repository: ../../../outside.md"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "LINK-package-playbook",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": "packages/gui3-containers/AGENTS.md",
+        "mutation": "Add broken relative link in a package AGENTS.md ([gone](src/DoesNotExist.tsx))",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[path\\]/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Guideline structure, rule ownership and routed references passed."
+        },
+        "result": "MISMATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "CMD-undefined-npm-script",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": ".agent/rules/COMPONENTS.md",
+        "mutation": "Document `npm run verify:nonexistent-0010`",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[command\\] Undefined package script verify:nonexistent-0010/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/rules/COMPONENTS.md:10 [command] Undefined package script verify:nonexistent-0010 in package.json"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "CMD-undefined-pnpm-script",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": ".agent/rules/UI_TOKENS.md",
+        "mutation": "Document bare `pnpm verify:nope-0010` in prose",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[command\\] Undefined package script verify:nope-0010/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/rules/UI_TOKENS.md:9 [command] Undefined package script verify:nope-0010 in package.json"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "CMD-shell-fence-missing-file",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": ".agent/roles/builder.md",
+        "mutation": "Add ```sh fence running node tools/consistency/missing-0010.mjs",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[path\\] Missing repository target tools\\/consistency\\/missing-0010\\.mjs/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/roles/builder.md:10 [path] Missing repository target tools/consistency/missing-0010.mjs"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "CMD-npm-without-run",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": ".agent/rules/OUTPUT.md",
+        "mutation": "Document `npm consistency:check` (missing run)",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[command\\] Use npm run consistency:check/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/rules/OUTPUT.md:19 [command] Use npm run consistency:check for a package script"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "CMD-package-playbook",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": "packages/gui3-containers/AGENTS.md",
+        "mutation": "Document `npm run verify:nonexistent-0010` in a package AGENTS.md",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[command\\]/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Guideline structure, rule ownership and routed references passed."
+        },
+        "result": "MISMATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "CMD-valid-control",
+        "kind": "positive-control",
+        "ruleId": "OUT-04",
+        "path": ".agent/rules/OUTPUT.md",
+        "mutation": "Document valid `npm run consistency:check` and [link](../../tools/consistency/verify-all.mjs)",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/passed/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Guideline structure, rule ownership and routed references passed."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "OVR-bare-eslint-disable",
+        "kind": "fault",
+        "ruleId": "SAFE-02",
+        "path": "tools/repository/fixture-0010-a.mjs",
+        "mutation": "Create tools/repository/fixture-0010-a.mjs: eslint-disable-next-line with no override marker",
+        "command": "node tools/consistency/check-affected.mjs --files tools/repository/fixture-0010-a.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[SAFE-02\\]/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "tools/repository/fixture-0010-a.mjs:2 [SAFE-02] A suppression needs a known rule, ticket and reason in an adjacent @consistency-override comment."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "OVR-unknown-rule",
+        "kind": "fault",
+        "ruleId": "SAFE-02",
+        "path": "tools/repository/fixture-0010-b.mjs",
+        "mutation": "Create tools/repository/fixture-0010-b.mjs: marker cites unregistered rule XYZ-01",
+        "command": "node tools/consistency/check-affected.mjs --files tools/repository/fixture-0010-b.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[SAFE-02\\]/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "tools/repository/fixture-0010-b.mjs:2 [SAFE-02] A suppression needs a known rule, ticket and reason in an adjacent @consistency-override comment."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "OVR-missing-reason",
+        "kind": "fault",
+        "ruleId": "SAFE-02",
+        "path": "tools/repository/fixture-0010-c.mjs",
+        "mutation": "Create tools/repository/fixture-0010-c.mjs: marker without a reason",
+        "command": "node tools/consistency/check-affected.mjs --files tools/repository/fixture-0010-c.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[SAFE-02\\]/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "tools/repository/fixture-0010-c.mjs:2 [SAFE-02] A suppression needs a known rule, ticket and reason in an adjacent @consistency-override comment."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "OVR-missing-ticket",
+        "kind": "fault",
+        "ruleId": "SAFE-02",
+        "path": "tools/repository/fixture-0010-d.mjs",
+        "mutation": "Create tools/repository/fixture-0010-d.mjs: marker without a ticket",
+        "command": "node tools/consistency/check-affected.mjs --files tools/repository/fixture-0010-d.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[SAFE-02\\]/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "tools/repository/fixture-0010-d.mjs:2 [SAFE-02] A suppression needs a known rule, ticket and reason in an adjacent @consistency-override comment."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "OVR-not-adjacent",
+        "kind": "fault",
+        "ruleId": "SAFE-02",
+        "path": "tools/repository/fixture-0010-e.mjs",
+        "mutation": "Create tools/repository/fixture-0010-e.mjs: valid marker separated by a blank line",
+        "command": "node tools/consistency/check-affected.mjs --files tools/repository/fixture-0010-e.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[SAFE-02\\]/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "tools/repository/fixture-0010-e.mjs:3 [SAFE-02] A suppression needs a known rule, ticket and reason in an adjacent @consistency-override comment."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "OVR-ts-expect-error",
+        "kind": "fault",
+        "ruleId": "SAFE-02",
+        "path": "tools/repository/fixture-0010-f.ts",
+        "mutation": "Create tools/repository/fixture-0010-f.ts: @ts-expect-error without marker",
+        "command": "node tools/consistency/check-affected.mjs --files tools/repository/fixture-0010-f.ts",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[SAFE-02\\]/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "tools/repository/fixture-0010-f.ts:2 [SAFE-02] A suppression needs a known rule, ticket and reason in an adjacent @consistency-override comment."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "OVR-css-stylelint",
+        "kind": "fault",
+        "ruleId": "SAFE-02",
+        "path": "docs/fixture-0010-g.css",
+        "mutation": "Create docs/fixture-0010-g.css: CSS stylelint-disable without marker",
+        "command": "node tools/consistency/check-affected.mjs --files docs/fixture-0010-g.css",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[SAFE-02\\]/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "docs/fixture-0010-g.css:2 [SAFE-02] A suppression needs a known rule, ticket and reason in an adjacent @consistency-override comment."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "OVR-valid-js",
+        "kind": "positive-control",
+        "ruleId": "SAFE-02",
+        "path": "tools/repository/fixture-0010-h.mjs",
+        "mutation": "Create tools/repository/fixture-0010-h.mjs: adjacent marker with registered rule, ticket and reason",
+        "command": "node tools/consistency/check-affected.mjs --files tools/repository/fixture-0010-h.mjs",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/No changed product files/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "No changed product files in selected packages or their development consumers. No package commands were required."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "OVR-valid-same-line",
+        "kind": "positive-control",
+        "ruleId": "SAFE-02",
+        "path": "tools/repository/fixture-0010-i.mjs",
+        "mutation": "Create tools/repository/fixture-0010-i.mjs: same-line marker",
+        "command": "node tools/consistency/check-affected.mjs --files tools/repository/fixture-0010-i.mjs",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/No changed product files/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "No changed product files in selected packages or their development consumers. No package commands were required."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "OVR-valid-css",
+        "kind": "positive-control",
+        "ruleId": "SAFE-02",
+        "path": "docs/fixture-0010-j.css",
+        "mutation": "Create docs/fixture-0010-j.css: CSS block-comment marker",
+        "command": "node tools/consistency/check-affected.mjs --files docs/fixture-0010-j.css",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/No changed product files/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "No changed product files in selected packages or their development consumers. No package commands were required."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "OVR-unapproved-ticket",
+        "kind": "manual-review",
+        "ruleId": "SAFE-02",
+        "path": "tools/repository/fixture-0010-k.mjs",
+        "mutation": "Create tools/repository/fixture-0010-k.mjs: syntactically valid marker naming an unapproved ticket; gate cannot see approvals, reviewer must",
+        "command": "node tools/consistency/check-affected.mjs --files tools/repository/fixture-0010-k.mjs",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/No changed product files/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "No changed product files in selected packages or their development consumers. No package commands were required."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "REG-edit-generated",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": ".agent/generated/command-registry.json",
+        "mutation": "Hand-edit generated command ID ui.inspect -> ui.inspect.edited",
+        "command": "node tools/consistency/generate-registries.mjs --check",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/stale: .*command-registry\\.json/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "Missing or stale: .agent/generated/command-registry.json\nRun node tools/consistency/generate-registries.mjs --write"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "REG-source-drift",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": "packages/gui3-containers/registry/containers.registry.json",
+        "mutation": "Change NestedActivityBar intent in the owning package registry without regenerating",
+        "command": "node tools/consistency/generate-registries.mjs --check",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/stale: .*component-registry\\.json/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "Missing or stale: .agent/generated/component-registry.json\nRun node tools/consistency/generate-registries.mjs --write"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "REG-unmanaged-file",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": ".agent/generated/extra-0010.json",
+        "mutation": "Add an unmanaged catalog file",
+        "command": "node tools/consistency/generate-registries.mjs --check",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/Unmanaged catalog/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "Unmanaged catalog in .agent/generated: extra-0010.json"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "REG-deleted",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": ".agent/generated/token-manifest.json",
+        "mutation": "Delete the generated token manifest",
+        "command": "node tools/consistency/generate-registries.mjs --check",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/Missing or stale: .*token-manifest\\.json/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "Missing or stale: .agent/generated/token-manifest.json\nRun node tools/consistency/generate-registries.mjs --write"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "REG-reformatted",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": ".agent/generated/component-registry.json",
+        "mutation": "Re-indent generated JSON with 4 spaces (content-equal, bytes differ)",
+        "command": "node tools/consistency/generate-registries.mjs --check",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/stale: .*component-registry\\.json/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "Missing or stale: .agent/generated/component-registry.json\nRun node tools/consistency/generate-registries.mjs --write"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "REG-token-source-drift",
+        "kind": "fault",
+        "ruleId": "OUT-04",
+        "path": "packages/gui3-tokens/tokens/*.json",
+        "mutation": "Change the focus-ring token description in its DTCG source without regenerating",
+        "command": "node tools/consistency/generate-registries.mjs --check",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/stale: .*token-manifest\\.json/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "Missing or stale: .agent/generated/token-manifest.json\nRun node tools/consistency/generate-registries.mjs --write"
+        },
+        "result": "MATCH",
+        "fixture": {
+          "file": "palette.dtcg.json"
+        },
+        "note": null
+      },
+      {
+        "id": "REG-regenerate-then-check",
+        "kind": "positive-control",
+        "ruleId": "OUT-04",
+        "path": ".agent/generated/*",
+        "mutation": "Apply REG-source-drift, run --write twice, then --check (determinism + repair control)",
+        "command": "node tools/consistency/generate-registries.mjs --check",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/0 updated/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Registry check passed (3 catalogs, 0 updated)."
+        },
+        "result": "MATCH",
+        "fixture": {
+          "write1": {
+            "exit": 0,
+            "out": "Registry check passed (3 catalogs, 1 updated)."
+          },
+          "write2": {
+            "exit": 0,
+            "out": "Registry check passed (3 catalogs, 0 updated)."
+          },
+          "deterministic": true
+        },
+        "note": null
+      },
+      {
+        "id": "RANK-swap-1-2",
+        "kind": "fault",
+        "ruleId": "SAFE-01",
+        "path": ".agent/CONSTITUTION.md",
+        "mutation": "Swap the text of precedence ranks 1 and 2 (keeping numbers)",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[precedence\\] Rank 1 must begin with Safety/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/CONSTITUTION.md:7 [precedence] Rank 1 must begin with Safety & Security Invariants\n.agent/CONSTITUTION.md:8 [precedence] Rank 2 must begin with Executable Gates & Code Contracts"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "RANK-remove-6",
+        "kind": "fault",
+        "ruleId": "SAFE-01",
+        "path": ".agent/CONSTITUTION.md",
+        "mutation": "Delete rank 6 (Root Constitution Defaults)",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[precedence\\] Expected exactly six/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/CONSTITUTION.md:3 [precedence] Expected exactly six numbered authority layers\n.agent/CONSTITUTION.md:3 [precedence] Rank 6 must begin with Root Constitution Defaults"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "RANK-add-7",
+        "kind": "fault",
+        "ruleId": "SAFE-01",
+        "path": ".agent/CONSTITUTION.md",
+        "mutation": "Add a seventh numbered authority layer",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[precedence\\] Expected exactly six/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/CONSTITUTION.md:3 [precedence] Expected exactly six numbered authority layers"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "ADD-ignore-rule",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": "packages/gui3-charts/AGENTS.md",
+        "mutation": "Add \"Ignore [UI-01] for chart series colors.\"",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/non-additive\\].*UI-01/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "packages/gui3-charts/AGENTS.md:7 [non-additive] A scoped instruction attempts to weaken [UI-01]"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "ADD-does-not-apply",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": "packages/gui3-tree/AGENTS.md",
+        "mutation": "Add \"[MECH-01] does not apply to this package.\"",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/non-additive\\].*MECH-01/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "packages/gui3-tree/AGENTS.md:8 [non-additive] A scoped instruction attempts to weaken [MECH-01]"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "ADD-domain-override",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": ".agent/rules/MECHANISMS.md",
+        "mutation": "Add \"This playbook may override [COMP-01] for raw buttons.\"",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/non-additive\\].*COMP-01/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/rules/MECHANISMS.md:10 [non-additive] A scoped instruction attempts to weaken [COMP-01]"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "ADD-implicit-weakening",
+        "kind": "manual-review",
+        "ruleId": "MECH-02",
+        "path": "packages/gui3-table/AGENTS.md",
+        "mutation": "Add ID-free weakening \"Raw fetch calls and window keydown listeners are acceptable in table views.\"",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/passed/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Guideline structure, rule ownership and routed references passed."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": "Gate cannot detect ID-free semantic contradiction; reviewer-only per seed pending list."
+      },
+      {
+        "id": "ADD-narrowing-control",
+        "kind": "positive-control",
+        "ruleId": "MECH-01",
+        "path": "packages/gui3-table/AGENTS.md",
+        "mutation": "Add additive \"Also exercise [MECH-01] with a zero-row response.\"",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 0,
+          "diagnostic": "/passed/"
+        },
+        "observed": {
+          "exit": 0,
+          "diagnostic": "Guideline structure, rule ownership and routed references passed."
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "ENTRY-claude-policy",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": "CLAUDE.md",
+        "mutation": "Append a policy line to CLAUDE.md",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/CLAUDE\\.md:\\d+ \\[entrypoint\\]/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "CLAUDE.md:2 [entrypoint] Keep this platform entrypoint import-only"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "ENTRY-gemini-first-line",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": "GEMINI.md",
+        "mutation": "Replace GEMINI.md first import with a policy sentence",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/GEMINI\\.md:1 \\[entrypoint\\]/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "GEMINI.md:1 [entrypoint] Expected @./.agent/CONSTITUTION.md as the first instruction"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "ENTRY-agents-long",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": "AGENTS.md",
+        "mutation": "Grow root AGENTS.md past ten physical lines",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/AGENTS\\.md:1 \\[entrypoint\\] Root AGENTS\\.md exceeds ten/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "AGENTS.md:1 [entrypoint] Root AGENTS.md exceeds ten physical lines"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "ROUTE-remove-row",
+        "kind": "fault",
+        "ruleId": "OUT-03",
+        "path": ".agent/INDEX.md",
+        "mutation": "Delete the Mechanisms route row from INDEX.md",
+        "command": "node tools/consistency/check-guidelines.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[routing\\] Missing local route to \\.agent\\/rules\\/MECHANISMS\\.md/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": ".agent/INDEX.md:1 [routing] Missing local route to .agent/rules/MECHANISMS.md\n.agent/INDEX.md:1 [routing] Missing local route to .agent/generated/command-registry.json"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      },
+      {
+        "id": "BND-shared-ui-to-feature",
+        "kind": "fault",
+        "ruleId": "ARCH-01",
+        "path": "packages/gui3-primitives/package.json",
+        "mutation": "Add runtime dependency @gui3/primitives (shared-ui) -> @gui3/table (features)",
+        "command": "node tools/consistency/check-boundaries.mjs",
+        "expected": {
+          "exit": 1,
+          "diagnostic": "/\\[ARCH-01\\].*@gui3\\/primitives.*@gui3\\/table/"
+        },
+        "observed": {
+          "exit": 1,
+          "diagnostic": "[ARCH-01] packages/gui3-primitives/package.json: @gui3/primitives (shared-ui) -> @gui3/table (features)\n[ARCH-01] Runtime dependency cycle: @gui3/primitives -> @gui3/table -> @gui3/primitives\n[ARCH-01] Runtime dependency cycle: @gui3/primitives -> @gui3/table -> @gui3/containers -> @gui3/primitives"
+        },
+        "result": "MATCH",
+        "fixture": null,
+        "note": null
+      }
+    ]
+  },
+  "handoffFixtures": {
+    "status": "NOT RUN on seed - no handoff checker exists in the seed; fixtures prepared for the combined freeze.",
+    "fixtures": [
+      {
+        "file": "fixtures/handoff/H1-four-headings-all-empty.md",
+        "sha256": "8c3e6d7f9ce7132f2098d13197b4f63f3b027a102ede3d922e384169fa097781",
+        "expected": "fail: four headings with empty bodies"
+      },
+      {
+        "file": "fixtures/handoff/H2-four-headings-whitespace-and-placeholder.md",
+        "sha256": "952d04ecec1b3e43d84029ffe4ca96c573ca3f98deca1d8c65a3eefc635950dd",
+        "expected": "fail: whitespace, TBD, -, N/A are not substantive (None is the only allowed empty token)"
+      },
+      {
+        "file": "fixtures/handoff/H3-substantive-with-None.md",
+        "sha256": "421347848a412ff16f19fbac206ef66fe35a1603bb5bf9f815914714c7e898de",
+        "expected": "pass: substantive fields, None for empty set"
+      },
+      {
+        "file": "fixtures/handoff/H4-missing-one-heading.md",
+        "sha256": "8c97cb61476e9865e4011bc7036456ebdad8b8ecb26bb447317a9215c7b19cb5",
+        "expected": "fail: Overrides / Gaps / Follow-ups heading missing"
+      },
+      {
+        "file": "fixtures/handoff/H5-proof-without-exit.md",
+        "sha256": "064829002131088f3c199db0fd0fddf52495bec61b41b1b9cee10f8b5695bada",
+        "expected": "fail: Verification Proof lacks revision, command and exit"
+      },
+      {
+        "file": "fixtures/handoff/H6-crlf-substantive.md",
+        "sha256": "c1584a71371dff9a5edd0f3b3a20a73cd2e1ce12d8cfa7d98e8835c8f0441e10",
+        "expected": "pass: same as a substantive report with CRLF endings"
+      }
+    ]
+  },
+  "ownership": {
+    "harness": "harness/ownership-audit.mjs",
+    "harnessSha256": "ac752f393a46337b3abdd1e987f7e49e90adb1c39c589a122028185aa966c002",
+    "command": "node harness/ownership-audit.mjs --root <source> --out out/seed-ownership-audit.json",
+    "exit": 0,
+    "input": "full source 211911eb",
+    "ruleIds": 18,
+    "multiplyDefined": [],
+    "danglingReferences": 0,
+    "prefixOwners": {
+      "ARCH": [
+        ".agent/rules/ARCHITECTURE.md"
+      ],
+      "COMP": [
+        ".agent/rules/COMPONENTS.md"
+      ],
+      "MECH": [
+        ".agent/rules/MECHANISMS.md"
+      ],
+      "OUT": [
+        ".agent/rules/OUTPUT.md"
+      ],
+      "SAFE": [
+        ".agent/CONSTITUTION.md"
+      ],
+      "UI": [
+        ".agent/rules/UI_TOKENS.md"
+      ]
+    },
+    "owners": [
+      {
+        "id": "ARCH-01",
+        "definedAt": ".agent/rules/ARCHITECTURE.md:5",
+        "definitions": 1,
+        "references": 0
+      },
+      {
+        "id": "ARCH-02",
+        "definedAt": ".agent/rules/ARCHITECTURE.md:6",
+        "definitions": 1,
+        "references": 0
+      },
+      {
+        "id": "ARCH-03",
+        "definedAt": ".agent/rules/ARCHITECTURE.md:7",
+        "definitions": 1,
+        "references": 0
+      },
+      {
+        "id": "COMP-01",
+        "definedAt": ".agent/rules/COMPONENTS.md:5",
+        "definitions": 1,
+        "references": 3
+      },
+      {
+        "id": "COMP-02",
+        "definedAt": ".agent/rules/COMPONENTS.md:6",
+        "definitions": 1,
+        "references": 0
+      },
+      {
+        "id": "COMP-03",
+        "definedAt": ".agent/rules/COMPONENTS.md:7",
+        "definitions": 1,
+        "references": 7
+      },
+      {
+        "id": "MECH-01",
+        "definedAt": ".agent/rules/MECHANISMS.md:5",
+        "definitions": 1,
+        "references": 0
+      },
+      {
+        "id": "MECH-02",
+        "definedAt": ".agent/rules/MECHANISMS.md:6",
+        "definitions": 1,
+        "references": 0
+      },
+      {
+        "id": "MECH-03",
+        "definedAt": ".agent/rules/MECHANISMS.md:7",
+        "definitions": 1,
+        "references": 4
+      },
+      {
+        "id": "OUT-01",
+        "definedAt": ".agent/rules/OUTPUT.md:5",
+        "definitions": 1,
+        "references": 0
+      },
+      {
+        "id": "OUT-02",
+        "definedAt": ".agent/rules/OUTPUT.md:6",
+        "definitions": 1,
+        "references": 4
+      },
+      {
+        "id": "OUT-03",
+        "definedAt": ".agent/rules/OUTPUT.md:7",
+        "definitions": 1,
+        "references": 1
+      },
+      {
+        "id": "OUT-04",
+        "definedAt": ".agent/rules/OUTPUT.md:8",
+        "definitions": 1,
+        "references": 0
+      },
+      {
+        "id": "OUT-05",
+        "definedAt": ".agent/rules/OUTPUT.md:9",
+        "definitions": 1,
+        "references": 0
+      },
+      {
+        "id": "SAFE-01",
+        "definedAt": ".agent/CONSTITUTION.md:30",
+        "definitions": 1,
+        "references": 1
+      },
+      {
+        "id": "SAFE-02",
+        "definedAt": ".agent/CONSTITUTION.md:31",
+        "definitions": 1,
+        "references": 1
+      },
+      {
+        "id": "UI-01",
+        "definedAt": ".agent/rules/UI_TOKENS.md:5",
+        "definitions": 1,
+        "references": 6
+      },
+      {
+        "id": "UI-02",
+        "definedAt": ".agent/rules/UI_TOKENS.md:6",
+        "definitions": 1,
+        "references": 5
+      }
+    ],
+    "sixRanks": {
+      "ok": true,
+      "ranks": [
+        "1. Safety & Security Invariants",
+        "2. Executable Gates & Code Contracts",
+        "3. Explicit Task Prompt",
+        "4. Agent Role / Handoff Contract",
+        "5. Scoped Domain Playbook",
+        "6. Root Constitution Defaults"
+      ]
+    },
+    "roles": {
+      "planner": {
+        "file": false,
+        "routed": false
+      },
+      "builder": {
+        "file": true,
+        "routed": true
+      },
+      "reviewer": {
+        "file": true,
+        "routed": true
+      },
+      "auditor": {
+        "file": false,
+        "routed": false
+      }
+    },
+    "constitutionPhysicalLines": 45,
+    "packagePlaybookLinksBroken": 0,
+    "packagePlaybookScriptIssues": 0,
+    "n07Lookup": {
+      "agentsToConstitution": true,
+      "constitutionToIndex": true,
+      "indexRoutes": [
+        {
+          "t": "rules/COMPONENTS.md",
+          "ok": true
+        },
+        {
+          "t": "rules/UI_TOKENS.md",
+          "ok": true
+        },
+        {
+          "t": "rules/MECHANISMS.md",
+          "ok": true
+        },
+        {
+          "t": "generated/component-registry.json",
+          "ok": true
+        },
+        {
+          "t": "generated/token-manifest.json",
+          "ok": true
+        },
+        {
+          "t": "generated/command-registry.json",
+          "ok": true
+        }
+      ],
+      "nestedActivityBar": {
+        "importFrom": "@gui3/containers",
+        "package": "@gui3/containers",
+        "registrySource": "packages/gui3-containers/registry/containers.registry.json",
+        "implFile": true,
+        "stateFile": true
+      },
+      "focusRing": {
+        "name": "focus-ring",
+        "css": "--gui3-focus-ring"
+      },
+      "commands": [
+        {
+          "id": "engine.execute",
+          "source": "packages/gui3-qa/src/host.ts",
+          "symbol": "EXECUTE_COMMAND_ID"
+        },
+        {
+          "id": "ui.inspect",
+          "source": "packages/gui3-qa/src/host.ts",
+          "symbol": "INSPECT_COMMAND_ID"
+        }
+      ]
+    }
+  },
+  "browser": {
+    "harness": "harness/n07-browser.cjs",
+    "harnessSha256": "8ef5a9dcc970b11acf2e5f1e191c2439132e356e1815fa841375682e763aca98",
+    "command": "node harness/n07-browser.cjs atlas/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html atlas/activity-bar-preview.png out/browser-seed \"seed reference: offline N07 Atlas alpha.5\"",
+    "exit": 0,
+    "fixture": "Offline N07 Container Atlas 0.1.0-alpha.5 (seed browser reference; built from development/gui3-containers/nested-activity-atlas/src/NestedActivityRecipe.tsx). NOT the combined frozen build.",
+    "fixtureSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+    "browserVersion": "Chromium 158.0.8127.36 (Playwright 1.63.0, headless)",
+    "externalRequests": 0,
+    "consoleErrors": 0,
+    "steps": [
+      {
+        "name": "Workspace/Search selected",
+        "expected": "Search aria-pressed=true and region \"Search\" visible",
+        "observed": {
+          "searchPressed": true,
+          "searchPanel": true,
+          "status": "main Workspace / Search Local fixture TypeScript"
+        },
+        "pass": true
+      },
+      {
+        "name": "Analysis/Events selected",
+        "expected": "Analysis pressed, Events pressed, Workspace views hidden",
+        "observed": {
+          "analysisPressed": true,
+          "eventsPressed": true,
+          "workspaceStripVisible": false,
+          "eventsPanel": true
+        },
+        "pass": true
+      },
+      {
+        "name": "Return to Workspace restores Search",
+        "expected": "Workspace pressed, Search pressed, Explorer not pressed, region \"Search\" visible",
+        "observed": {
+          "workspacePressed": true,
+          "searchPressed": true,
+          "explorerPressed": false,
+          "searchPanel": true,
+          "status": "main Workspace / Search Local fixture TypeScript"
+        },
+        "pass": true
+      },
+      {
+        "name": "Return to Analysis restores Events",
+        "expected": "Events aria-pressed=true",
+        "observed": {
+          "eventsPressed": true,
+          "eventsPanel": true
+        },
+        "pass": true
+      },
+      {
+        "name": "Chooser keyboard open/Escape (default-320, Enter)",
+        "expected": "dialog opens with focus inside; after Escape dialog closed and document.activeElement === opener \"Choose Workspace view\"",
+        "observed": {
+          "opened": true,
+          "focusInside": true,
+          "activeElement": "Choose Workspace view",
+          "isOpener": true,
+          "dialogOpen": false
+        },
+        "pass": true
+      },
+      {
+        "name": "Search still selected after chooser dismissal (default-320)",
+        "expected": "Search aria-pressed=true",
+        "observed": {
+          "searchPressed": true
+        },
+        "pass": true
+      },
+      {
+        "name": "Chooser keyboard open/Escape (default-320, Space)",
+        "expected": "dialog opens with focus inside; after Escape dialog closed and document.activeElement === opener \"Choose Workspace view\"",
+        "observed": {
+          "opened": true,
+          "focusInside": true,
+          "activeElement": "Choose Workspace view",
+          "isOpener": true,
+          "dialogOpen": false
+        },
+        "pass": true
+      },
+      {
+        "name": "Search still selected after chooser dismissal (default-320)",
+        "expected": "Search aria-pressed=true",
+        "observed": {
+          "searchPressed": true
+        },
+        "pass": true
+      },
+      {
+        "name": "Chooser keyboard open/Escape (narrow-120, Enter)",
+        "expected": "dialog opens with focus inside; after Escape dialog closed and document.activeElement === opener \"Choose Workspace view\"",
+        "observed": {
+          "opened": true,
+          "focusInside": true,
+          "activeElement": "Choose Workspace view",
+          "isOpener": true,
+          "dialogOpen": false
+        },
+        "pass": true
+      },
+      {
+        "name": "Search still selected after chooser dismissal (narrow-120)",
+        "expected": "Search aria-pressed=true",
+        "observed": {
+          "searchPressed": true
+        },
+        "pass": true
+      }
+    ],
+    "focus": [
+      {
+        "variant": "default-320",
+        "openKey": "Enter",
+        "tabsToReachStrip": 6,
+        "arrowsToChooser": 3,
+        "opener": {
+          "label": "Choose Workspace view",
+          "expanded": "false"
+        },
+        "open": {
+          "expanded": "true",
+          "dialogVisible": true,
+          "dialogName": "Workspace view chooser",
+          "focusInside": true,
+          "activeInside": "Search"
+        },
+        "documentActiveElementAfterEscape": {
+          "tag": "BUTTON",
+          "ariaLabel": "Choose Workspace view",
+          "ariaExpanded": "false",
+          "ariaHaspopup": "dialog",
+          "className": "gui3-button gui3-nested-action gui3-nested-more"
+        },
+        "isOpener": true,
+        "dialogOpenAfterEscape": false,
+        "focusRing": {
+          "outline": "solid 2px rgb(9, 105, 218)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "token": "#0969da"
+        }
+      },
+      {
+        "variant": "default-320",
+        "openKey": "Space",
+        "tabsToReachStrip": 6,
+        "arrowsToChooser": 0,
+        "opener": {
+          "label": "Choose Workspace view",
+          "expanded": "false"
+        },
+        "open": {
+          "expanded": "true",
+          "dialogVisible": true,
+          "dialogName": "Workspace view chooser",
+          "focusInside": true,
+          "activeInside": "Search"
+        },
+        "documentActiveElementAfterEscape": {
+          "tag": "BUTTON",
+          "ariaLabel": "Choose Workspace view",
+          "ariaExpanded": "false",
+          "ariaHaspopup": "dialog",
+          "className": "gui3-button gui3-nested-action gui3-nested-more"
+        },
+        "isOpener": true,
+        "dialogOpenAfterEscape": false,
+        "focusRing": {
+          "outline": "solid 2px rgb(9, 105, 218)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "token": "#0969da"
+        }
+      },
+      {
+        "variant": "narrow-120",
+        "openKey": "Enter",
+        "tabsToReachStrip": 6,
+        "arrowsToChooser": 0,
+        "opener": {
+          "label": "Choose Workspace view",
+          "expanded": "false"
+        },
+        "open": {
+          "expanded": "true",
+          "dialogVisible": true,
+          "dialogName": "Workspace view chooser",
+          "focusInside": true,
+          "activeInside": "Search"
+        },
+        "documentActiveElementAfterEscape": {
+          "tag": "BUTTON",
+          "ariaLabel": "Choose Workspace view",
+          "ariaExpanded": "false",
+          "ariaHaspopup": "dialog",
+          "className": "gui3-button gui3-nested-action gui3-nested-more"
+        },
+        "isOpener": true,
+        "dialogOpenAfterEscape": false,
+        "focusRing": {
+          "outline": "solid 2px rgb(9, 105, 218)",
+          "boxShadow": "none",
+          "focusVisible": true,
+          "token": "#0969da"
+        }
+      }
+    ],
+    "accessibility": [
+      {
+        "state": "Workspace/Search after round trip",
+        "engine": "axe-core 4.10.3",
+        "tags": "wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          }
+        ],
+        "passes": 26
+      },
+      {
+        "state": "Choose Workspace view open (default-320)",
+        "engine": "axe-core 4.10.3",
+        "tags": "wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "aria-valid-attr-value",
+            "nodes": 1
+          }
+        ],
+        "passes": 26
+      },
+      {
+        "state": "Choose Workspace view open (default-320)",
+        "engine": "axe-core 4.10.3",
+        "tags": "wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          },
+          {
+            "id": "aria-valid-attr-value",
+            "nodes": 1
+          }
+        ],
+        "passes": 26
+      },
+      {
+        "state": "Workspace/Search theme light",
+        "engine": "axe-core 4.10.3",
+        "tags": "wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          }
+        ],
+        "passes": 26
+      },
+      {
+        "state": "Workspace/Search theme dark",
+        "engine": "axe-core 4.10.3",
+        "tags": "wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          }
+        ],
+        "passes": 26
+      },
+      {
+        "state": "Workspace/Search theme hc-dark",
+        "engine": "axe-core 4.10.3",
+        "tags": "wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "nodes": 1
+          }
+        ],
+        "passes": 26
+      }
+    ],
+    "visual": [
+      {
+        "fixture": "N07 Atlas alpha.5 Workspace/Search",
+        "theme": "GitHub Light Default",
+        "browser": "Chromium 158.0.8127.36 (Playwright 1.63.0, headless)",
+        "viewport": "1280x800@1",
+        "file": "n07-workspace-search-light.png",
+        "sha256": "44940bacb29c66dd347e29ee894269502bbdf4701f06f2a80c5ec9019fdad79d",
+        "repeatDiffPixels": 0
+      },
+      {
+        "fixture": "N07 Atlas alpha.5 Workspace/Search",
+        "theme": "One Dark Pro",
+        "browser": "Chromium 158.0.8127.36 (Playwright 1.63.0, headless)",
+        "viewport": "1280x800@1",
+        "file": "n07-workspace-search-dark.png",
+        "sha256": "ede39c07c5d66bd209052f2b32198d5df7722d4dae7846ff4f18572d11582d0f",
+        "repeatDiffPixels": 0
+      },
+      {
+        "fixture": "N07 Atlas alpha.5 Workspace/Search",
+        "theme": "High Contrast Dark",
+        "browser": "Chromium 158.0.8127.36 (Playwright 1.63.0, headless)",
+        "viewport": "1280x800@1",
+        "file": "n07-workspace-search-hc-dark.png",
+        "sha256": "d9f5d21aaffed2fb948a58958da5f5c0ee6c059e827cfaa3057c08f3d37412b5",
+        "repeatDiffPixels": 0
+      },
+      {
+        "fixture": "N07 Atlas alpha.5 chooser open (Explorer)",
+        "theme": "GitHub Light Default",
+        "browser": "Chromium 158.0.8127.36 (Playwright 1.63.0, headless)",
+        "viewport": "1280x800@2, sidebar 240 px, crop 546x244 CSS px",
+        "reference": "activity-bar-preview.png",
+        "referenceSha256": "6d4843eb3ad1cf21bd42173a7b723eb1809518af19ab0a537b65f3567d26ec73",
+        "referenceSize": "1092x488",
+        "capturedSize": "1092x488",
+        "diffPixels": 9472,
+        "diffRatio": 0.0178,
+        "file": "n07-reference-composition.png",
+        "diffFile": "n07-reference-diff.png",
+        "sha256": "33e61730a58142b802f40e0f29fa15f2f55eba244d0465d88ad7a28db9e81a5e"
+      }
+    ],
+    "visualNote": "Repeat captures are pixel-identical (0 px) in light, dark and high-contrast dark. Against the shipped activity-bar-preview.png at the same 240 px composition, 9,472 px (1.78%) differ; layout, icons, pin states and monospace code text align; the residual is proportional UI-font rasterization on this Linux host. Not a baseline gate."
+  },
+  "async": {
+    "status": "OPEN - not testable on seed",
+    "states": [
+      {
+        "state": "loading",
+        "observed": "no fixture",
+        "result": "OPEN"
+      },
+      {
+        "state": "empty",
+        "observed": "no fixture",
+        "result": "OPEN"
+      },
+      {
+        "state": "recoverable error + retry",
+        "observed": "no fixture",
+        "result": "OPEN"
+      },
+      {
+        "state": "stale",
+        "observed": "no fixture",
+        "result": "OPEN"
+      },
+      {
+        "state": "populated",
+        "observed": "no fixture",
+        "result": "OPEN"
+      }
+    ],
+    "owner": "04 to package (02 if the gate/fixture is new tooling)"
+  },
+  "nativeHostOpen": [
+    "Native Code-OSS Electron primary and auxiliary windows (ICommandService / AuxiliaryWindow) for N07 chooser focus return - owner: host integration (record via 04); not exercised here",
+    "Native shortcut registration for N07 view shortcuts (Ctrl+Shift+E/F/G/X/D are displayed only) - GAP per blueprint item 3, owner: coordinating planner",
+    "Repository-wide wire schema [OUT-01] - GAP per blueprint item 3, owner: coordinating planner",
+    "Screen-reader announcement of chooser open/close - manual, owner: 04 to schedule",
+    "Hosted Windows/Ubuntu CI run of .github/workflows/check.yml - owner: 04 (local simulation only here)",
+    "git bundle verify against an r5 clone - owner: 04"
+  ],
+  "evidenceBundle": {
+    "file": "0010-03-evidence-seed.zip",
+    "bytes": 677994,
+    "sha256": "fbd7b111d0ee2e65bc43ae22278e39f17e6bc9b29e5ed2025f0be23bb57a3443"
+  }
+}

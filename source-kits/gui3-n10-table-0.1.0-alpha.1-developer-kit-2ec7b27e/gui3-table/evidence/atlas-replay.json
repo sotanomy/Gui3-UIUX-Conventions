@@ -1,0 +1,307 @@
+{
+  "candidateSha256": "71df472070c27433b83de1a2ba47ebee00f511e566478d59eaca2a1ff0b76012",
+  "atlasSha256": "cea83ccaff2d933395ca364a5ab9b74712d0fe8a4ee4bee1a6d061bcb1de06d4",
+  "reason": "The original copy-paste test issued Paste before the asynchronous clipboard writer had completed. Replay waits for the actual N06 copied state before pressing Paste. Package, Atlas and recorded performance measurements are unchanged.",
+  "engines": {
+    "chromium": {
+      "initial": {
+        "status": "failed",
+        "checks": {
+          "decisionTreeAndSource": {
+            "status": "passed",
+            "observed": [
+              {
+                "id": "local-browse-single",
+                "sourceBytes": 9190,
+                "sha256": "a4ccc485236527d84e71855948c2184a7e2c40aa3443b8f726beacf1d66e3f99"
+              },
+              {
+                "id": "local-browse-bulk",
+                "sourceBytes": 9188,
+                "sha256": "bf29c9ee7279554e423ec0c94f977c7e250d77fa664848c6b965e5d97ead927c"
+              },
+              {
+                "id": "local-edit-single",
+                "sourceBytes": 9188,
+                "sha256": "ac1ca9bce5ff4e675b6fd95cb1a304fa9f3f0d2e3e103c0086b0143855feed66"
+              },
+              {
+                "id": "local-edit-bulk",
+                "sourceBytes": 9186,
+                "sha256": "0ccbc0866066072c51ff300fc66e4953ce64652daf46bd01ef07746aabb1aa94"
+              },
+              {
+                "id": "server-browse-single",
+                "sourceBytes": 9191,
+                "sha256": "92674c20a868ae77dc02f3800c5ec9ae9eae461ec479038738a5fcb50bc25032"
+              },
+              {
+                "id": "server-browse-bulk",
+                "sourceBytes": 9189,
+                "sha256": "b1e96b203a8479c864ac92eb7988e34a5bc348146c14bcac14eb5f10a4a62085"
+              },
+              {
+                "id": "server-edit-single",
+                "sourceBytes": 9189,
+                "sha256": "62eca3a5bbe3a9400cdbf5e482aa285a7148fe9a2f8e44b8c37c72acfe27ba27"
+              },
+              {
+                "id": "server-edit-bulk",
+                "sourceBytes": 9187,
+                "sha256": "8a5d14cba9c349cfef08eb268efa4f0f8f75d683bd4bc7d0424f23972ee7a343"
+              }
+            ]
+          },
+          "copyCode": {
+            "status": "failed",
+            "error": "TimeoutError: page.waitForFunction: Timeout 2000ms exceeded."
+          },
+          "statesAndRetry": {
+            "status": "passed",
+            "observed": {
+              "loading": true,
+              "empty": true,
+              "retryRecovered": true
+            }
+          },
+          "atlasAccessibility": {
+            "status": "passed",
+            "observed": {
+              "label": "chromium-atlas",
+              "ok": true,
+              "passedRules": 28,
+              "violations": []
+            }
+          }
+        }
+      },
+      "current": {
+        "status": "passed",
+        "checks": {
+          "decisionTreeAndSource": {
+            "status": "passed",
+            "observed": [
+              {
+                "id": "local-browse-single",
+                "sourceBytes": 9190,
+                "sha256": "a4ccc485236527d84e71855948c2184a7e2c40aa3443b8f726beacf1d66e3f99"
+              },
+              {
+                "id": "local-browse-bulk",
+                "sourceBytes": 9188,
+                "sha256": "bf29c9ee7279554e423ec0c94f977c7e250d77fa664848c6b965e5d97ead927c"
+              },
+              {
+                "id": "local-edit-single",
+                "sourceBytes": 9188,
+                "sha256": "ac1ca9bce5ff4e675b6fd95cb1a304fa9f3f0d2e3e103c0086b0143855feed66"
+              },
+              {
+                "id": "local-edit-bulk",
+                "sourceBytes": 9186,
+                "sha256": "0ccbc0866066072c51ff300fc66e4953ce64652daf46bd01ef07746aabb1aa94"
+              },
+              {
+                "id": "server-browse-single",
+                "sourceBytes": 9191,
+                "sha256": "92674c20a868ae77dc02f3800c5ec9ae9eae461ec479038738a5fcb50bc25032"
+              },
+              {
+                "id": "server-browse-bulk",
+                "sourceBytes": 9189,
+                "sha256": "b1e96b203a8479c864ac92eb7988e34a5bc348146c14bcac14eb5f10a4a62085"
+              },
+              {
+                "id": "server-edit-single",
+                "sourceBytes": 9189,
+                "sha256": "62eca3a5bbe3a9400cdbf5e482aa285a7148fe9a2f8e44b8c37c72acfe27ba27"
+              },
+              {
+                "id": "server-edit-bulk",
+                "sourceBytes": 9187,
+                "sha256": "8a5d14cba9c349cfef08eb268efa4f0f8f75d683bd4bc7d0424f23972ee7a343"
+              }
+            ]
+          },
+          "copyCode": {
+            "status": "passed",
+            "observed": {
+              "pastedCodeBytes": 9187
+            }
+          },
+          "statesAndRetry": {
+            "status": "passed",
+            "observed": {
+              "loading": true,
+              "empty": true,
+              "retryRecovered": true
+            }
+          },
+          "atlasAccessibility": {
+            "status": "passed",
+            "observed": {
+              "label": "chromium-atlas",
+              "ok": true,
+              "passedRules": 28,
+              "violations": []
+            }
+          }
+        }
+      },
+      "version": "158.0.8127.0",
+      "errors": [],
+      "externalRequests": []
+    },
+    "firefox": {
+      "initial": {
+        "status": "passed",
+        "checks": {
+          "decisionTreeAndSource": {
+            "status": "passed",
+            "observed": [
+              {
+                "id": "local-browse-single",
+                "sourceBytes": 9190,
+                "sha256": "a4ccc485236527d84e71855948c2184a7e2c40aa3443b8f726beacf1d66e3f99"
+              },
+              {
+                "id": "local-browse-bulk",
+                "sourceBytes": 9188,
+                "sha256": "bf29c9ee7279554e423ec0c94f977c7e250d77fa664848c6b965e5d97ead927c"
+              },
+              {
+                "id": "local-edit-single",
+                "sourceBytes": 9188,
+                "sha256": "ac1ca9bce5ff4e675b6fd95cb1a304fa9f3f0d2e3e103c0086b0143855feed66"
+              },
+              {
+                "id": "local-edit-bulk",
+                "sourceBytes": 9186,
+                "sha256": "0ccbc0866066072c51ff300fc66e4953ce64652daf46bd01ef07746aabb1aa94"
+              },
+              {
+                "id": "server-browse-single",
+                "sourceBytes": 9191,
+                "sha256": "92674c20a868ae77dc02f3800c5ec9ae9eae461ec479038738a5fcb50bc25032"
+              },
+              {
+                "id": "server-browse-bulk",
+                "sourceBytes": 9189,
+                "sha256": "b1e96b203a8479c864ac92eb7988e34a5bc348146c14bcac14eb5f10a4a62085"
+              },
+              {
+                "id": "server-edit-single",
+                "sourceBytes": 9189,
+                "sha256": "62eca3a5bbe3a9400cdbf5e482aa285a7148fe9a2f8e44b8c37c72acfe27ba27"
+              },
+              {
+                "id": "server-edit-bulk",
+                "sourceBytes": 9187,
+                "sha256": "8a5d14cba9c349cfef08eb268efa4f0f8f75d683bd4bc7d0424f23972ee7a343"
+              }
+            ]
+          },
+          "copyCode": {
+            "status": "passed",
+            "observed": {
+              "pastedCodeBytes": 9187
+            }
+          },
+          "statesAndRetry": {
+            "status": "passed",
+            "observed": {
+              "loading": true,
+              "empty": true,
+              "retryRecovered": true
+            }
+          },
+          "atlasAccessibility": {
+            "status": "passed",
+            "observed": {
+              "label": "firefox-atlas",
+              "ok": true,
+              "passedRules": 28,
+              "violations": []
+            }
+          }
+        }
+      },
+      "current": {
+        "status": "passed",
+        "checks": {
+          "decisionTreeAndSource": {
+            "status": "passed",
+            "observed": [
+              {
+                "id": "local-browse-single",
+                "sourceBytes": 9190,
+                "sha256": "a4ccc485236527d84e71855948c2184a7e2c40aa3443b8f726beacf1d66e3f99"
+              },
+              {
+                "id": "local-browse-bulk",
+                "sourceBytes": 9188,
+                "sha256": "bf29c9ee7279554e423ec0c94f977c7e250d77fa664848c6b965e5d97ead927c"
+              },
+              {
+                "id": "local-edit-single",
+                "sourceBytes": 9188,
+                "sha256": "ac1ca9bce5ff4e675b6fd95cb1a304fa9f3f0d2e3e103c0086b0143855feed66"
+              },
+              {
+                "id": "local-edit-bulk",
+                "sourceBytes": 9186,
+                "sha256": "0ccbc0866066072c51ff300fc66e4953ce64652daf46bd01ef07746aabb1aa94"
+              },
+              {
+                "id": "server-browse-single",
+                "sourceBytes": 9191,
+                "sha256": "92674c20a868ae77dc02f3800c5ec9ae9eae461ec479038738a5fcb50bc25032"
+              },
+              {
+                "id": "server-browse-bulk",
+                "sourceBytes": 9189,
+                "sha256": "b1e96b203a8479c864ac92eb7988e34a5bc348146c14bcac14eb5f10a4a62085"
+              },
+              {
+                "id": "server-edit-single",
+                "sourceBytes": 9189,
+                "sha256": "62eca3a5bbe3a9400cdbf5e482aa285a7148fe9a2f8e44b8c37c72acfe27ba27"
+              },
+              {
+                "id": "server-edit-bulk",
+                "sourceBytes": 9187,
+                "sha256": "8a5d14cba9c349cfef08eb268efa4f0f8f75d683bd4bc7d0424f23972ee7a343"
+              }
+            ]
+          },
+          "copyCode": {
+            "status": "passed",
+            "observed": {
+              "pastedCodeBytes": 9187
+            }
+          },
+          "statesAndRetry": {
+            "status": "passed",
+            "observed": {
+              "loading": true,
+              "empty": true,
+              "retryRecovered": true
+            }
+          },
+          "atlasAccessibility": {
+            "status": "passed",
+            "observed": {
+              "label": "firefox-atlas",
+              "ok": true,
+              "passedRules": 28,
+              "violations": []
+            }
+          }
+        }
+      },
+      "version": "146.0.1",
+      "errors": [],
+      "externalRequests": []
+    }
+  }
+}

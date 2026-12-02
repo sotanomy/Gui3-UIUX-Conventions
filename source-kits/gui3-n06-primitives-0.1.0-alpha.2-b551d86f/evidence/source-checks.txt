@@ -1,0 +1,87 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> gui3-n06-developer-kit@0.1.0-alpha.2 verify:source
+> npm --prefix source/gui3-primitives run check && npm --prefix source/gui3-containers run check
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/primitives@0.1.0-alpha.2 check
+> node scripts/check-manifest.mjs && npm test && npm run lint
+
+18 public entries, interaction contracts, shipped styles and N03 token references agree.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/primitives@0.1.0-alpha.2 test
+> npm run build && tsc -p tests/tsconfig.json && node --test tests/*.test.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/primitives@0.1.0-alpha.2 build
+> tsc -p tsconfig.json
+
+✔ clipboard completion preserves the captured empty value and numeric entity zero (1.645646ms)
+✔ an injected clipboard counts completion only when its write resolves and preserves failures (0.400883ms)
+✔ a copy command has a visible label and a status region before mounting (5.877191ms)
+✔ segmented selection is independent of disabled entries, supports zero and preserves a null selection (2.222092ms)
+✔ closed menus have a named button and no portal markup; unavailable menus suppress activation (1.565574ms)
+✔ split commands have separately named zones; losing the menu leaves the main command available (1.554318ms)
+✔ registry and per-component imports describe exactly the runtime surface (13.497974ms)
+✔ buttons use the N05 native press contract and explicit toggle state (6.462532ms)
+✔ the glyph is decorative, the owning button is named, and close uses its compact slot (2.577207ms)
+✔ native field semantics, label references, and unchanged values survive composition (1.42277ms)
+✔ presentational roles remain distinct from workbench commands (0.836769ms)
+✔ SSR combobox presents the label and submits only the stable committed value (6.780199ms)
+✔ tooltip description is present before focus and scoped to its button (1.044ms)
+✔ both disclosure surfaces expose named button triggers during server rendering (1.69509ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.888451
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/primitives@0.1.0-alpha.2 lint
+> gui3-lint --max-warnings 0 src
+
+35 file(s), 0 error(s), 0 warning(s).
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/containers@0.1.0-alpha.2 check
+> npm test && npm run lint
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/containers@0.1.0-alpha.2 test
+> npm run build && node --test tests/*.test.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/containers@0.1.0-alpha.2 build
+> tsc -p tsconfig.json
+
+✔ bounds reserve the sash and content at 320px; layout survives smaller parents (1.354708ms)
+✔ keyboard supports fine and coarse steps, end stops and logical right-to-left resizing (0.193331ms)
+✔ action labels respond at exact container boundaries (0.126029ms)
+✔ registry names match public exports and the action bar shares one implementation (0.574093ms)
+✔ packed workbench semantics render on the server without a window (7.990789ms)
+✔ pointer move coalesces to one frame; only release issues one persisted command (1.978296ms)
+✔ cancel, lost capture and unrelated pointers cannot persist or publish an unfinished gesture (0.354693ms)
+✔ controlled parent may reject a resize; shrinking and growing preserve the requested width (0.23265ms)
+✔ invalid persisted values fall back to initial token or default (0.321283ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.974007
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @gui3/containers@0.1.0-alpha.2 lint
+> gui3-lint --max-warnings 0 src
+
+8 file(s), 0 error(s), 0 warning(s).

@@ -1,0 +1,17 @@
+# Executor 01 · Gemini Carbon A · Rule ownership and routing
+
+## Iteration 0010 · Execute the rule and routing changes · Start now
+
+Implement the handbook changes in the [Planner’s Phase 0 blueprint](../../gui3-execution-plan-iteration-0010-engineering-constitution-and-consistency-tooling.md). Work from Git seed 023b086b73915784f7160205d923cc9ef05447c9 in parallel with Executor 02\. Your first deliverable is a patch that a fresh checkout can apply. [complete seed source, 7.99 MB](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Consistency-0010-Source.zip) · [seed Review Kit, 1.34 MB](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Consistency-0010-Review-Kit.zip).  
+Use AGENTS.md → .agent/CONSTITUTION.md → .agent/INDEX.md at the pinned revision. Follow the [Builder contract](https://docs.google.com/document/d/1n3izbDHelYjv6Fou19uyMzOa95PVybaVnxiyAbSavAo/edit) and Phases 1–2 of the [six-phase delivery playbook](https://docs.google.com/document/d/1aEsfCouKDkaHEaaXWAYncI-CZZ-pc_S16BaSQ8Mti80/edit). [React Consistency Guideline](https://drive.google.com/drive/folders/1zW6VrCoqtl6IlP9MZIIHjgwge-uXkN-A) supplies the reference method. [four prompts, Phase 0 blueprint and Rule ID map](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0010-Prompts.zip) includes the Rule ID map.
+
+## Implement
+
+1\. Own the three root entrypoints, .agent/CONSTITUTION.md, .agent/INDEX.md, .agent/roles/, the five .agent/rules/ playbooks and relevant package AGENTS.md pointers. Route planning to the coordinating session, add the missing Planner and Auditor contracts and link them from the index. Make the two scoped implementation writers, independent review and integration handoff discoverable without duplicating role text.  
+2\. Preserve all six precedence ranks, a constitution under 150 physical lines and a root AGENTS.md pointer of at most ten lines. Keep the Claude and Gemini imports pointed at the canonical source. Check every adopted ID against its defining file and use references elsewhere. Keep the GUI3 handoff owner OUT-02 and registry owner OUT-04. Route proposals in the reference map to the coordinating planner.  
+3\. Walk N07 from the entrypoint to COMPONENTS.md, UI\_TOKENS.md and MECHANISMS.md. Resolve NestedActivityBar from @gui3/containers and focus-ring from the generated token manifest. Distinguish the QA command bridge from a native shortcut. Put only the scoped N07 navigation into the owning package guide when it is missing.
+
+## Verify and hand off to 04
+
+4\. Run node tools/consistency/check-guidelines.mjs and npm run consistency:check from the root. Record constitution line count, link resolution, a definition and repeated-reference example, and the N07 route. Attach a Git commit and replayable patch or a seed-relative patch with SHA-256. Keep tooling, generated files and CI under Executor 02’s ownership.  
+File 0010-01-rule-ownership.md and the patch in the [Executor 01 output folder](.). Give Executor 04 the direct receipt and patch links, parent SHA and patch digest. Use the four report headings “Layers Touched:”, “Registry Items Reused / Added:”, “Verification Proof:” and “Overrides / Gaps / Follow-ups:”. Under Verification Proof give the revision, command, exit and observation. Write None for an empty field and assign each gap to an owner.

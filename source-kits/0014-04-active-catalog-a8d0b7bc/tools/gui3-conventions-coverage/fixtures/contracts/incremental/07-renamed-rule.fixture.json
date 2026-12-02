@@ -1,0 +1,336 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "INC.07.RENAMED_RULE",
+  "category": "renamed-rule",
+  "rule": "GOV-COV-001",
+  "description": "Verifies both Drive document title rename (retaining immutable Drive ID) and Git rule-file/rule-alias rename (retiring the old key with successor reference while preserving existing case IDs and historical evidence).",
+  "preservedCaseIds": [
+    "N07.WORKSPACE",
+    "STARTER.REGISTER",
+    "CONTRACT.PRIMITIVES.PASS",
+    "CONTRACT.PRIMITIVES.FAULT",
+    "CONTRACT.CONTAINERS.PASS",
+    "CONTRACT.CONTAINERS.FAULT",
+    "CONTRACT.TOKENS.PASS",
+    "CONTRACT.TOKENS.FAULT",
+    "CONTRACT.STANDARDS.PASS",
+    "N07.SASH.TOOLBAR_BREAKPOINTS"
+  ],
+  "preservedEvidenceRefs": [
+    {
+      "caseId": "N07.WORKSPACE",
+      "originalRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "evidenceUrl": "https://docs.google.com/document/d/1CAQfL3vp_FFs8Dt3G3VrCGPFemAauZd0/edit"
+    },
+    {
+      "caseId": "STARTER.REGISTER",
+      "originalRevision": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "atlasSha256": "d20ee32f2ed9364c26123eab0644c6a612fbd33147767aab398a330e79272c3c",
+      "evidenceUrl": "https://drive.google.com/file/d/1B5an_CDHxb8dUABox4QcfKszXf3yl4B0/view"
+    }
+  ],
+  "baseSnapshot": {
+    "driveInventory": {
+      "schema": 1,
+      "rootId": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+      "files": [
+        {
+          "id": "15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-01T18:00:00.000Z"
+        },
+        {
+          "id": "1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "00. GUI3 Latest Standard – Release Index",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:00.000Z"
+        },
+        {
+          "id": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "gui3-conventions-coverage",
+          "type": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+          "parent": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "name": "00. GUI3 conventions coverage — Run the tests and develop new cases",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:12.568Z"
+        }
+      ]
+    },
+    "git": {
+      "commit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "tree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+      "files": {
+        "packages/gui3-standards/docs/legacy-ribbon-rule.md": {
+          "path": "packages/gui3-standards/docs/legacy-ribbon-rule.md",
+          "mode": "100644",
+          "type": "blob",
+          "object": "5555555555555555555555555555555555555555"
+        }
+      }
+    },
+    "registryMutations": []
+  },
+  "headSnapshot": {
+    "driveInventory": {
+      "schema": 1,
+      "rootId": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+      "files": [
+        {
+          "id": "15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "GUI3 Development Standard — Rule ownership, routed checks and handoff",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-01T18:00:00.000Z"
+        },
+        {
+          "id": "1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "00. GUI3 Latest Standard – Release Index",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T02:26:00.000Z"
+        },
+        {
+          "id": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "parent": "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "name": "gui3-conventions-coverage",
+          "type": "application/vnd.google-apps.folder"
+        },
+        {
+          "id": "1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+          "parent": "1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+          "name": "00. GUI3 conventions coverage — Operator handbook (renamed title, same Drive ID)",
+          "type": "application/vnd.google-apps.document",
+          "modified": "2026-12-02T04:15:00.000Z"
+        }
+      ]
+    },
+    "git": {
+      "commit": "6666666666666666666666666666666666666666",
+      "tree": "7777777777777777777777777777777777777777",
+      "files": {
+        "packages/gui3-standards/docs/compact-ribbon-rule.md": {
+          "path": "packages/gui3-standards/docs/compact-ribbon-rule.md",
+          "mode": "100644",
+          "type": "blob",
+          "object": "5555555555555555555555555555555555555555"
+        }
+      }
+    },
+    "registryMutations": []
+  },
+  "decisions": {
+    "schema": 1,
+    "base": "160c7a80b6eb60d643c2350777bcadafd171c3e15a78102934697f8176e44d15",
+    "head": "d199774d70dc556b12b3bb02df476c62864c150b6683f37910394d124276d4f0",
+    "rows": [
+      {
+        "key": "source:1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+        "rules": [
+          "GOV-COV-001"
+        ],
+        "owner": "01",
+        "sourceRevision": {
+          "before": "AHj4eMQZo_hJpmGSNlHqYp4bQP8TB1n5vqszC80LuwtTSxzySaneDbgNQqj9Lz-UsWi5j7eUcrv0aabN3jCvFhzoIVS3cwBi9J3vslNeJG8",
+          "after": "AHj4eMRenamedOperatorHandbookRev002"
+        },
+        "reason": "Renamed Drive document retains its immutable Drive ID as kind: 'changed' rather than disappearing.",
+        "disposition": "editorial",
+        "noBehaviorChange": "Title rename only; commands, case IDs, and expected observations are unchanged."
+      },
+      {
+        "key": "repo:packages/gui3-standards/docs/legacy-ribbon-rule.md",
+        "rules": [
+          "STD-REQ-004"
+        ],
+        "owner": "01",
+        "reviewer": "03",
+        "decisionRef": "decision://0013/std-req-004-path-rename",
+        "successor": "STD-REQ-004 (repo:packages/gui3-standards/docs/compact-ribbon-rule.md)",
+        "reason": "Retired old rule path on rename while preserving stable case IDs CONTRACT.STANDARDS.PASS and N07.SASH.TOOLBAR_BREAKPOINTS.",
+        "disposition": "retired"
+      },
+      {
+        "key": "repo:packages/gui3-standards/docs/compact-ribbon-rule.md",
+        "rules": [
+          "STD-REQ-004"
+        ],
+        "owner": "01",
+        "reason": "Successor rule file binds to existing stable case IDs CONTRACT.STANDARDS.PASS and N07.SASH.TOOLBAR_BREAKPOINTS without minting duplicate case IDs.",
+        "disposition": "cover",
+        "surface": "ui",
+        "packages": [
+          "@gui3/standards",
+          "@gui3/containers"
+        ],
+        "checks": [
+          "PKG.CONTRACTS",
+          "UI.SURFACES.CHROMIUM",
+          "UI.SURFACES.FIREFOX"
+        ],
+        "cases": [
+          "N07.SASH.TOOLBAR_BREAKPOINTS"
+        ],
+        "expected": "320x40px compact ribbon and 735/530px breakpoints pass under existing case IDs.",
+        "fault": "Shifting toolbar icon mode threshold away from 530px fails n07ToolbarIconsAt530And320."
+      }
+    ]
+  },
+  "expectedDelta": {
+    "schema": 1,
+    "rule": "GOV-COV-001",
+    "base": "160c7a80b6eb60d643c2350777bcadafd171c3e15a78102934697f8176e44d15",
+    "head": "d199774d70dc556b12b3bb02df476c62864c150b6683f37910394d124276d4f0",
+    "git": {
+      "base": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "head": "6666666666666666666666666666666666666666",
+      "baseTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+      "headTree": "7777777777777777777777777777777777777777"
+    },
+    "registryCounts": {
+      "before": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      },
+      "after": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      }
+    },
+    "sources": {
+      "before": 4,
+      "after": 4
+    },
+    "changeCounts": {
+      "added": 1,
+      "changed": 1,
+      "retired": 1
+    },
+    "changes": [
+      {
+        "key": "repo:packages/gui3-standards/docs/compact-ribbon-rule.md",
+        "kind": "added",
+        "label": "packages/gui3-standards/docs/compact-ribbon-rule.md",
+        "from": null,
+        "to": "6cd67f547689a83455d61d0a7c9b130c1d6ba9c5b979911ad06b2c662c46e45b",
+        "baseObject": null,
+        "headObject": "5555555555555555555555555555555555555555"
+      },
+      {
+        "key": "repo:packages/gui3-standards/docs/legacy-ribbon-rule.md",
+        "kind": "retired",
+        "label": "packages/gui3-standards/docs/legacy-ribbon-rule.md",
+        "from": "7bfa8aa00d59a0b6e140bce0da90410ced944978d02fda29f609b9554017ef25",
+        "to": null,
+        "baseObject": "5555555555555555555555555555555555555555",
+        "headObject": null
+      },
+      {
+        "key": "source:1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+        "kind": "changed",
+        "label": "00. GUI3 conventions coverage — Operator handbook (renamed title, same Drive ID)",
+        "from": "4e09aaf153f63eda9a8040ce9b433a45f67ac5f8e49fc536ab1357f5f29fdf55",
+        "to": "a30f0289c837f515f96c72d58eff5e19db2c9fd553266ca8b79700739c757580"
+      }
+    ]
+  },
+  "expectedRouting": {
+    "schema": 1,
+    "rule": "GOV-COV-001",
+    "base": "160c7a80b6eb60d643c2350777bcadafd171c3e15a78102934697f8176e44d15",
+    "head": "d199774d70dc556b12b3bb02df476c62864c150b6683f37910394d124276d4f0",
+    "changeCounts": {
+      "added": 1,
+      "changed": 1,
+      "retired": 1
+    },
+    "registryCounts": {
+      "before": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      },
+      "after": {
+        "packages": 13,
+        "controls": 12,
+        "scenarios": 13,
+        "requiredByProfile": {
+          "changed": 3,
+          "full": 12,
+          "pilot": 9,
+          "static": 6
+        },
+        "packageBindings": 49
+      }
+    },
+    "mappingStatus": "MAPPED",
+    "problems": [],
+    "retired": [
+      "repo:packages/gui3-standards/docs/legacy-ribbon-rule.md"
+    ],
+    "requiredRun": "full",
+    "allPackages": false,
+    "commands": [
+      "npm run coverage:full"
+    ],
+    "fullSuiteBeforeAdoption": "npm run coverage:full",
+    "directPackages": [
+      "@gui3/containers",
+      "@gui3/standards"
+    ],
+    "affectedPackages": [
+      "@gui3/charts",
+      "@gui3/containers",
+      "@gui3/forms",
+      "@gui3/lint",
+      "@gui3/standards",
+      "@gui3/table",
+      "@gui3/tree"
+    ],
+    "packagesWithoutTargetedBindings": [],
+    "checks": [
+      "ARCH.IMPORTS",
+      "PKG.CONTRACTS",
+      "PKG.IDENTITY",
+      "STYLE.CONTRACT",
+      "UI.SURFACES.CHROMIUM",
+      "UI.SURFACES.FIREFOX",
+      "UI.WORKBENCH.CHROMIUM",
+      "UI.WORKBENCH.FIREFOX"
+    ],
+    "scenarios": [
+      "N07.SASH.TOOLBAR_BREAKPOINTS"
+    ]
+  },
+  "qaMatrixRef": "X03-INC-13"
+}

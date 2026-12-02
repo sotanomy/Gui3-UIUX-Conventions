@@ -1,0 +1,28 @@
+# N13 · GUI3 QA (`@gui3/qa`) Implementation & Gate M4 Plan
+
+Provide dual-mode automated conformance verification across standalone headless browsers and the Code-OSS workbench host while strictly attributing each check to the environment where it actually ran.
+
+## Inputs recorded in the N13 alpha.1 kit
+
+- **Specifications**: [03\. GUI3 Tooling, Patterns, QA & Gallery Delivery Specs (N12–N14)](../../latest-standard/gui3-plans-specs/gui3-wave-summary-rollups/03.-gui3-tooling-patterns-qa-gallery-delivery-specs-n12n14.md) (`GUI3-SPEC-TOOLING-03`), [00\. GUI3 Master Small-Repo Delivery Index](../../latest-standard/gui3-plans-specs/00.-gui3-master-small-repo-delivery-index-foundation-specs-n00-n02-n04.md), and [next-packages.plan.json](../../latest-standard/gui3-plans-specs/next-packages.plan.json).  
+- **Standards & Tokens**: [N01. gui3-standards 0.4.1](../../latest-standard/gui3-plans-specs/gui3-wave-summary-rollups/n01.-gui3-standards-sota-high-quality-performance-ponytail-spec.md) ([workbench.json](../../latest-standard/gui3-plans-specs/gui3-standards/workbench.json)) and [N03. gui3-tokens 0.4.0](../../latest-standard/gui3-plans-specs/gui3-wave-summary-rollups/n03.-gui3-tokens-sota-high-quality-performance-ponytail-spec.md) ([GUI3-Standards-and-Tokens-0.4.1.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Standards-and-Tokens-0.4.1.zip)).  
+- **Offline Icon Assets (N02)**: [gui3-app-icon-atlas-v6.5.1-font.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-app-icon-atlas-v6.5.1-font.zip) and [gui3-app-icon-atlas-v6.5.1-source.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-app-icon-atlas-v6.5.1-source.zip) from [Previous releases](../previous-dev-releases/gui3-previous-releases) (artwork baseline `6.5.0`, integration findings in [workspace-icon-findings-v6.5.1.md](../previous-dev-releases/gui3-previous-releases/workspace-icon-findings-v6.5.1.md)).  
+- **Historical consumer versions:** `@gui3/ux-core@0.1.0` and `@gui3/lint@0.1.0` ([GUI3-Lint-and-UX-Core-0.1.0.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Lint-and-UX-Core-0.1.0.zip)), plus `@gui3/primitives@0.1.0-alpha.2` and M5 subject `@gui3/containers@0.1.0-alpha.2` ([GUI3-N06-Primitives-0.1.0-alpha.2.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-N06-Primitives-0.1.0-alpha.2.zip)).  
+- **Graph Manifest**: [N13 node.graph.json](../../latest-standard/gui3-plans-specs/gui3-qa/node.graph.json) (`deliveryIndependent: true`, `links.runtime: ["N05", "N06"]`, `links.dev: ["N04"]`, `registry: null`).
+
+## Archived Chromium 156 run for @gui3/qa@0.1.0-alpha.1
+
+| Requirement | Module / Hook | Result reported by the original fixture |
+| :---- | :---- | :---- |
+| `QA-REQ-001` Contrast & A11y | `@gui3/qa/contrast`, `@gui3/qa/a11y`, `@gui3/qa/browser` | **PASS (Standalone)**: 256/256 N03 registry checks (`>= 4.5:1` text, `>= 3.0:1` indicator) \+ live ARIA audits across 4 themes and 4 packed N01/N06/N07 surfaces. `PRM-REQ-004` disabled contrast (`2.17:1` light / `3.35:1` dark) tracked explicitly. |
+| `QA-REQ-002` Geometry & Zero-Shift | `@gui3/qa/matrix`, `@gui3/qa/geometry` | **PASS (Standalone)**: 960/960 assertions across all 48 N03 combinations, `0.0px` popover header shift, `320×40px` compact ribbon, `736/735px` and `531/530px` reflow, and `170px..520px` SplitPane sash bounds. |
+| `QA-REQ-003` Offline Visual Diff | `@gui3/qa/visual`, `fonts/custom-icons.woff2` | **The original run reported 0.0000% drift for its 960 × 540 fixture with the bundled N02 font and zero external HTTP requests. The current replay and visual gate are recorded below.** |
+| `QA-REQ-004` Honest Scope Reporting | `@gui3/qa/report`, `bin/gui3-qa.mjs` | **PASS**: Explicitly separates standalone Chromium (`PASS`), browser `window.open` `ownerDocument` isolation (`PASS`), and native Code-OSS Electron host (`pending_native_host`). |
+| `QA-REQ-005` Fast Feedback Budget | `bin/gui3-qa.mjs`, `@gui3/qa/report` | **PASS**: Full smoke conformance suite completed in `4.14s` (`< 30s` budget). |
+
+## Open work for M4 and M5
+
+1. The frozen alpha.1 fixture failed the tablist child-role assertion in Chrome 156 and Chromium 158\. The published source also produced eight TypeScript errors against the packed N06 alpha.2 API. The review fixes pass targeted checks. Both Chromium builds still differed from the historical image by 2.2606% against the 0.1% limit. Run the full corrected suite in Chromium, Firefox and WebKit against a locked installation before M4 sign-off.  
+2. Connect `@gui3/qa/host` (`ui.inspect` and `engine.execute`) to the real [Code-OSS 1.140.0](https://github.com/microsoft/vscode/tree/07f806f999227108933c2e30515b26eecc1fda74) Electron `ICommandService` and `AuxiliaryWindow` adapters in [N15 (@gui3/codeoss-bridge)](../../latest-standard/gui3-plans-specs/04.-gui3-code-oss-bridge-fork-delivery-specs-n15n16.md).  
+3. Compose the shipped [N07 Containers](../../latest-standard/gui3-plans-specs/gui3-containers/N07-containers-implementation-plan.md) alpha.3 shell with N08 Tree and N09 Forms. On the alpha.3 Atlas, Chromium 158 and Firefox 146 each passed 960 geometry assertions. The expanded static preview required a keyboard-scroll patch. M5 also requires native host evidence.  
+4. [Review evidence](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-N13-N07-alpha.3-compatibility-review.zip)  \|  [Dev package plan](../next-packages.dev-plan.json)

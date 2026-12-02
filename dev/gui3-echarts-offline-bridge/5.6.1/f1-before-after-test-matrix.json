@@ -1,0 +1,4551 @@
+{
+  "schema": "gui3.iteration0004.f1-svg-bridge-matrix.v1",
+  "iteration": "0004",
+  "evidenceStage": "producer-preflight",
+  "executor": {
+    "slot": "02",
+    "agent": "Gemini Carbon B",
+    "cacheUsage": "unmeasured"
+  },
+  "environment": {
+    "os": "Linux 6.12.105+ (x86_64)",
+    "node": "v18.20.4",
+    "browser": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+    "firefoxOnProducerVm": "untested (Firefox binary not installed on producer VM; delegated to Executor 03 Opus 5.5 independent replay)",
+    "upstreamApacheEchartsOnProducerVm": "blocked (air-gapped VM lacks official apache/echarts@5.6.0, zrender, and tslib tarballs)",
+    "nativeCodeOssAnd60HzDisplay": "untested (M6-Charts and M6-Table remain open)",
+    "networkIsolation": "CDP Network.emulateNetworkConditions(offline=True) over about:blank Page.setDocumentContent",
+    "externalHttpRequestsTotal": 0,
+    "severeConsoleErrorsTotal": 0
+  },
+  "testedArtifacts": {
+    "chartsTarball": {
+      "name": "@gui3/charts@0.1.0",
+      "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "preservedUnchanged": true
+    },
+    "baselineBridgeTarball": {
+      "name": "@gui3/echarts-offline-bridge@5.6.0",
+      "runtimeVersion": "5.6.0-gui3-offline-bridge",
+      "sha256": "b6755d5847d61707ef14243991d1ec46ea901ca14e97519a42d2225a6ffde48b"
+    },
+    "candidateBridgeTarball": {
+      "name": "@gui3/echarts-offline-bridge@5.6.1",
+      "runtimeVersion": "5.6.1-gui3-offline-bridge",
+      "sha256": "afce9a2ee455003f364bedd0f29891c13c8510d38d9c292b5eb22bf121012f9b"
+    },
+    "standaloneComparisonFixtureHtml": {
+      "filename": "N11-SVG-Bridge-F1-Fixture-5.6.1-Offline.html",
+      "bytes": 392968,
+      "sha256": "044d3c075a268f1fde6c2407baa298b3b286c0c9f93b5f4546a46f94ced611dc"
+    },
+    "candidateHostHtml": {
+      "filename": "host-offline-bridge-5.6.1.html",
+      "bytes": 491304,
+      "sha256": "fff42cf315806b942b523d999f44c7c82e87d66492dcba6f32cacf7c088dc281"
+    }
+  },
+  "summary": {
+    "totalSeriesCases": 11,
+    "candidate561SvgPassed": 11,
+    "baseline560ExpectedF1FailuresReproduced": 8,
+    "accessibleTableExactMatches": 11,
+    "showPointsNeverIsolatedFallbackPassed": true,
+    "palettesAndN13A11yPassed": 4,
+    "layout320ZeroOverflowPassed": true,
+    "canvasParityPassed": 5,
+    "hostCandidateRowKeyboardFocusPasses": 20,
+    "hostEscapeExactFocusReturnRate": "20/20"
+  },
+  "seriesMatrix": [
+    {
+      "caseId": "f1-lone-post-gap",
+      "label": "1. F-1 reproducer: [0, 2, 4, null, 3, null] (isolated index 4)",
+      "category": "f1-reproducer",
+      "seriesId": 0,
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pointIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        0,
+        2,
+        4,
+        null,
+        3,
+        null
+      ],
+      "expectedIsolatedIndices": [
+        4
+      ],
+      "expectedNullIndices": [
+        3,
+        5
+      ],
+      "before_5_6_0": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [
+          4
+        ],
+        "lineD": "M52.0 241.1L157.8 134.0L263.6 26.9M475.2 80.4",
+        "lineStroke": "#0969da",
+        "markerCount": 0,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 369.4,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 581,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 5,
+            "pointId": 5
+          }
+        ],
+        "pass": false,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              241.1
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 0,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 0,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              157.8,
+              134
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 1,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              263.6,
+              26.9
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 2,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 4,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": true,
+            "expectedPx": [
+              475.2,
+              80.4
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 4,
+            "markDetail": null,
+            "onConnectedSegment": false,
+            "pointId": 4,
+            "value": 3,
+            "visible": false
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": true
+      },
+      "after_5_6_1": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [],
+        "lineD": "M52.0 241.1L157.8 134.0L263.6 26.9M475.2 80.4",
+        "lineStroke": "#0969da",
+        "markerCount": 4,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 369.4,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 581,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 5,
+            "pointId": 5
+          }
+        ],
+        "pass": true,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              241.1
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 0,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 0,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "0",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 52,
+              "y": 241.1
+            },
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 0,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              157.8,
+              134
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 1,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 1,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "1",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 157.8,
+              "y": 134
+            },
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              263.6,
+              26.9
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 2,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 2,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "2",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 263.6,
+              "y": 26.9
+            },
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 4,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              475.2,
+              80.4
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 4,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 4,
+              "fill": "#ffffff",
+              "isolated": true,
+              "pointId": "4",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 475.2,
+              "y": 80.4
+            },
+            "onConnectedSegment": false,
+            "pointId": 4,
+            "value": 3,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": true
+      },
+      "sparklineSvgMarks": {
+        "afterSparklineMarks": 1,
+        "beforeSparklineMarks": 0
+      },
+      "accessibleTable": {
+        "equal": true,
+        "rows": [
+          [
+            "0",
+            "0.00",
+            "0.00"
+          ],
+          [
+            "1",
+            "1.00",
+            "2.00"
+          ],
+          [
+            "2",
+            "2.00",
+            "4.00"
+          ],
+          [
+            "3",
+            "3.00",
+            "Missing sample"
+          ],
+          [
+            "4",
+            "4.00",
+            "3.00"
+          ],
+          [
+            "5",
+            "5.00",
+            "Missing sample"
+          ]
+        ]
+      }
+    },
+    {
+      "caseId": "f1-leading-and-interior",
+      "label": "2. Leading zero + interior isolated: [0, null, 4, null, 3, 1] (indices 0 & 2)",
+      "category": "isolated-samples",
+      "seriesId": 0,
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pointIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        0,
+        null,
+        4,
+        null,
+        3,
+        1
+      ],
+      "expectedIsolatedIndices": [
+        0,
+        2
+      ],
+      "expectedNullIndices": [
+        1,
+        3
+      ],
+      "before_5_6_0": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [
+          0,
+          2
+        ],
+        "lineD": "M52.0 241.1M263.6 26.9M475.2 80.4L581.0 187.6",
+        "lineStroke": "#0969da",
+        "markerCount": 0,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 157.8,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 1,
+            "pointId": 1
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 369.4,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          }
+        ],
+        "pass": false,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": true,
+            "expectedPx": [
+              52,
+              241.1
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 0,
+            "markDetail": null,
+            "onConnectedSegment": false,
+            "pointId": 0,
+            "value": 0,
+            "visible": false
+          },
+          {
+            "bareMoveToOnly": true,
+            "expectedPx": [
+              263.6,
+              26.9
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 2,
+            "markDetail": null,
+            "onConnectedSegment": false,
+            "pointId": 2,
+            "value": 4,
+            "visible": false
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              475.2,
+              80.4
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 4,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 4,
+            "value": 3,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              581,
+              187.6
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 5,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 5,
+            "value": 1,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": false
+      },
+      "after_5_6_1": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [],
+        "lineD": "M52.0 241.1M263.6 26.9M475.2 80.4L581.0 187.6",
+        "lineStroke": "#0969da",
+        "markerCount": 4,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 157.8,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 1,
+            "pointId": 1
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 369.4,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          }
+        ],
+        "pass": true,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              241.1
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 0,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 0,
+              "fill": "#ffffff",
+              "isolated": true,
+              "pointId": "0",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 52,
+              "y": 241.1
+            },
+            "onConnectedSegment": false,
+            "pointId": 0,
+            "value": 0,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              263.6,
+              26.9
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 2,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 2,
+              "fill": "#ffffff",
+              "isolated": true,
+              "pointId": "2",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 263.6,
+              "y": 26.9
+            },
+            "onConnectedSegment": false,
+            "pointId": 2,
+            "value": 4,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              475.2,
+              80.4
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 4,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 4,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "4",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 475.2,
+              "y": 80.4
+            },
+            "onConnectedSegment": true,
+            "pointId": 4,
+            "value": 3,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              581,
+              187.6
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 5,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 5,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "5",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 581,
+              "y": 187.6
+            },
+            "onConnectedSegment": true,
+            "pointId": 5,
+            "value": 1,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": true
+      },
+      "sparklineSvgMarks": {
+        "afterSparklineMarks": 2,
+        "beforeSparklineMarks": 0
+      },
+      "accessibleTable": {
+        "equal": true,
+        "rows": [
+          [
+            "0",
+            "0.00",
+            "0.00"
+          ],
+          [
+            "1",
+            "1.00",
+            "Missing sample"
+          ],
+          [
+            "2",
+            "2.00",
+            "4.00"
+          ],
+          [
+            "3",
+            "3.00",
+            "Missing sample"
+          ],
+          [
+            "4",
+            "4.00",
+            "3.00"
+          ],
+          [
+            "5",
+            "5.00",
+            "1.00"
+          ]
+        ]
+      }
+    },
+    {
+      "caseId": "f1-trailing-after-gap",
+      "label": "3. Trailing isolated after multi-null gap: [0, 2, 4, null, null, 3] (index 5)",
+      "category": "isolated-samples",
+      "seriesId": 0,
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pointIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        0,
+        2,
+        4,
+        null,
+        null,
+        3
+      ],
+      "expectedIsolatedIndices": [
+        5
+      ],
+      "expectedNullIndices": [
+        3,
+        4
+      ],
+      "before_5_6_0": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [
+          5
+        ],
+        "lineD": "M52.0 241.1L157.8 134.0L263.6 26.9M581.0 80.4",
+        "lineStroke": "#0969da",
+        "markerCount": 0,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 369.4,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 475.2,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 4,
+            "pointId": 4
+          }
+        ],
+        "pass": false,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              241.1
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 0,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 0,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              157.8,
+              134
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 1,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              263.6,
+              26.9
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 2,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 4,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": true,
+            "expectedPx": [
+              581,
+              80.4
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 5,
+            "markDetail": null,
+            "onConnectedSegment": false,
+            "pointId": 5,
+            "value": 3,
+            "visible": false
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": true
+      },
+      "after_5_6_1": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [],
+        "lineD": "M52.0 241.1L157.8 134.0L263.6 26.9M581.0 80.4",
+        "lineStroke": "#0969da",
+        "markerCount": 4,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 369.4,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 475.2,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 4,
+            "pointId": 4
+          }
+        ],
+        "pass": true,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              241.1
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 0,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 0,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "0",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 52,
+              "y": 241.1
+            },
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 0,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              157.8,
+              134
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 1,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 1,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "1",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 157.8,
+              "y": 134
+            },
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              263.6,
+              26.9
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 2,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 2,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "2",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 263.6,
+              "y": 26.9
+            },
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 4,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              581,
+              80.4
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 5,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 5,
+              "fill": "#ffffff",
+              "isolated": true,
+              "pointId": "5",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 581,
+              "y": 80.4
+            },
+            "onConnectedSegment": false,
+            "pointId": 5,
+            "value": 3,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": true
+      },
+      "sparklineSvgMarks": {
+        "afterSparklineMarks": 1,
+        "beforeSparklineMarks": 0
+      },
+      "accessibleTable": {
+        "equal": true,
+        "rows": [
+          [
+            "0",
+            "0.00",
+            "0.00"
+          ],
+          [
+            "1",
+            "1.00",
+            "2.00"
+          ],
+          [
+            "2",
+            "2.00",
+            "4.00"
+          ],
+          [
+            "3",
+            "3.00",
+            "Missing sample"
+          ],
+          [
+            "4",
+            "4.00",
+            "Missing sample"
+          ],
+          [
+            "5",
+            "5.00",
+            "3.00"
+          ]
+        ]
+      }
+    },
+    {
+      "caseId": "f1-leading-nonzero",
+      "label": "4. Leading non-zero isolated: [3, null, 1, 2, 4, 5] (index 0)",
+      "category": "isolated-samples",
+      "seriesId": 0,
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pointIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        3,
+        null,
+        1,
+        2,
+        4,
+        5
+      ],
+      "expectedIsolatedIndices": [
+        0
+      ],
+      "expectedNullIndices": [
+        1
+      ],
+      "before_5_6_0": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [
+          0
+        ],
+        "lineD": "M52.0 134.0M263.6 241.1L369.4 187.6L475.2 80.4L581.0 26.9",
+        "lineStroke": "#0969da",
+        "markerCount": 0,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 157.8,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 1,
+            "pointId": 1
+          }
+        ],
+        "pass": false,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": true,
+            "expectedPx": [
+              52,
+              134
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 0,
+            "markDetail": null,
+            "onConnectedSegment": false,
+            "pointId": 0,
+            "value": 3,
+            "visible": false
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              263.6,
+              241.1
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 2,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 1,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              369.4,
+              187.6
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 3,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 3,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              475.2,
+              80.4
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 4,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 4,
+            "value": 4,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              581,
+              26.9
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 5,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 5,
+            "value": 5,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 294.71,
+        "zeroOnBaseline": null
+      },
+      "after_5_6_1": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [],
+        "lineD": "M52.0 134.0M263.6 241.1L369.4 187.6L475.2 80.4L581.0 26.9",
+        "lineStroke": "#0969da",
+        "markerCount": 5,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 157.8,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 1,
+            "pointId": 1
+          }
+        ],
+        "pass": true,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              134
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 0,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 0,
+              "fill": "#ffffff",
+              "isolated": true,
+              "pointId": "0",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 52,
+              "y": 134
+            },
+            "onConnectedSegment": false,
+            "pointId": 0,
+            "value": 3,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              263.6,
+              241.1
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 2,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 2,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "2",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 263.6,
+              "y": 241.1
+            },
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 1,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              369.4,
+              187.6
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 3,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 3,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "3",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 369.4,
+              "y": 187.6
+            },
+            "onConnectedSegment": true,
+            "pointId": 3,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              475.2,
+              80.4
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 4,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 4,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "4",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 475.2,
+              "y": 80.4
+            },
+            "onConnectedSegment": true,
+            "pointId": 4,
+            "value": 4,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              581,
+              26.9
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 5,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 5,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "5",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 581,
+              "y": 26.9
+            },
+            "onConnectedSegment": true,
+            "pointId": 5,
+            "value": 5,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 294.71,
+        "zeroOnBaseline": null
+      },
+      "sparklineSvgMarks": {
+        "afterSparklineMarks": 1,
+        "beforeSparklineMarks": 0
+      },
+      "accessibleTable": {
+        "equal": true,
+        "rows": [
+          [
+            "0",
+            "0.00",
+            "3.00"
+          ],
+          [
+            "1",
+            "1.00",
+            "Missing sample"
+          ],
+          [
+            "2",
+            "2.00",
+            "1.00"
+          ],
+          [
+            "3",
+            "3.00",
+            "2.00"
+          ],
+          [
+            "4",
+            "4.00",
+            "4.00"
+          ],
+          [
+            "5",
+            "5.00",
+            "5.00"
+          ]
+        ]
+      }
+    },
+    {
+      "caseId": "f1-interior-zero",
+      "label": "5. Interior isolated zero + terminal sample: [2, 4, null, 0, null, 3] (indices 3 & 5)",
+      "category": "isolated-samples",
+      "seriesId": 0,
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pointIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        2,
+        4,
+        null,
+        0,
+        null,
+        3
+      ],
+      "expectedIsolatedIndices": [
+        3,
+        5
+      ],
+      "expectedNullIndices": [
+        2,
+        4
+      ],
+      "before_5_6_0": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [
+          3,
+          5
+        ],
+        "lineD": "M52.0 134.0L157.8 26.9M369.4 241.1M581.0 80.4",
+        "lineStroke": "#0969da",
+        "markerCount": 0,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 263.6,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 2,
+            "pointId": 2
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 475.2,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 4,
+            "pointId": 4
+          }
+        ],
+        "pass": false,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              134
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 0,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              157.8,
+              26.9
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 1,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 4,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": true,
+            "expectedPx": [
+              369.4,
+              241.1
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 3,
+            "markDetail": null,
+            "onConnectedSegment": false,
+            "pointId": 3,
+            "value": 0,
+            "visible": false
+          },
+          {
+            "bareMoveToOnly": true,
+            "expectedPx": [
+              581,
+              80.4
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 5,
+            "markDetail": null,
+            "onConnectedSegment": false,
+            "pointId": 5,
+            "value": 3,
+            "visible": false
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": false
+      },
+      "after_5_6_1": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [],
+        "lineD": "M52.0 134.0L157.8 26.9M369.4 241.1M581.0 80.4",
+        "lineStroke": "#0969da",
+        "markerCount": 4,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 263.6,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 2,
+            "pointId": 2
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 475.2,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 4,
+            "pointId": 4
+          }
+        ],
+        "pass": true,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              134
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 0,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 0,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "0",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 52,
+              "y": 134
+            },
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              157.8,
+              26.9
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 1,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 1,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "1",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 157.8,
+              "y": 26.9
+            },
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 4,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              369.4,
+              241.1
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 3,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 3,
+              "fill": "#ffffff",
+              "isolated": true,
+              "pointId": "3",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 369.4,
+              "y": 241.1
+            },
+            "onConnectedSegment": false,
+            "pointId": 3,
+            "value": 0,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              581,
+              80.4
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 5,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 5,
+              "fill": "#ffffff",
+              "isolated": true,
+              "pointId": "5",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 581,
+              "y": 80.4
+            },
+            "onConnectedSegment": false,
+            "pointId": 5,
+            "value": 3,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": true
+      },
+      "sparklineSvgMarks": {
+        "afterSparklineMarks": 2,
+        "beforeSparklineMarks": 0
+      },
+      "accessibleTable": {
+        "equal": true,
+        "rows": [
+          [
+            "0",
+            "0.00",
+            "2.00"
+          ],
+          [
+            "1",
+            "1.00",
+            "4.00"
+          ],
+          [
+            "2",
+            "2.00",
+            "Missing sample"
+          ],
+          [
+            "3",
+            "3.00",
+            "0.00"
+          ],
+          [
+            "4",
+            "4.00",
+            "Missing sample"
+          ],
+          [
+            "5",
+            "5.00",
+            "3.00"
+          ]
+        ]
+      }
+    },
+    {
+      "caseId": "f1-trailing-zero",
+      "label": "6. Trailing isolated zero after gap: [1, 3, 2, null, null, 0] (index 5)",
+      "category": "isolated-samples",
+      "seriesId": 0,
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pointIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        1,
+        3,
+        2,
+        null,
+        null,
+        0
+      ],
+      "expectedIsolatedIndices": [
+        5
+      ],
+      "expectedNullIndices": [
+        3,
+        4
+      ],
+      "before_5_6_0": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [
+          5
+        ],
+        "lineD": "M52.0 169.7L157.8 26.9L263.6 98.3M581.0 241.1",
+        "lineStroke": "#0969da",
+        "markerCount": 0,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 369.4,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 475.2,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 4,
+            "pointId": 4
+          }
+        ],
+        "pass": false,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              169.7
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 0,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 1,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              157.8,
+              26.9
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 1,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 3,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              263.6,
+              98.3
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 2,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": true,
+            "expectedPx": [
+              581,
+              241.1
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 5,
+            "markDetail": null,
+            "onConnectedSegment": false,
+            "pointId": 5,
+            "value": 0,
+            "visible": false
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": false
+      },
+      "after_5_6_1": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [],
+        "lineD": "M52.0 169.7L157.8 26.9L263.6 98.3M581.0 241.1",
+        "lineStroke": "#0969da",
+        "markerCount": 4,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 369.4,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 475.2,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 4,
+            "pointId": 4
+          }
+        ],
+        "pass": true,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              169.7
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 0,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 0,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "0",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 52,
+              "y": 169.7
+            },
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 1,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              157.8,
+              26.9
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 1,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 1,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "1",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 157.8,
+              "y": 26.9
+            },
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 3,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              263.6,
+              98.3
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 2,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 2,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "2",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 263.6,
+              "y": 98.3
+            },
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              581,
+              241.1
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 5,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 5,
+              "fill": "#ffffff",
+              "isolated": true,
+              "pointId": "5",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 581,
+              "y": 241.1
+            },
+            "onConnectedSegment": false,
+            "pointId": 5,
+            "value": 0,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": true
+      },
+      "sparklineSvgMarks": {
+        "afterSparklineMarks": 1,
+        "beforeSparklineMarks": 0
+      },
+      "accessibleTable": {
+        "equal": true,
+        "rows": [
+          [
+            "0",
+            "0.00",
+            "1.00"
+          ],
+          [
+            "1",
+            "1.00",
+            "3.00"
+          ],
+          [
+            "2",
+            "2.00",
+            "2.00"
+          ],
+          [
+            "3",
+            "3.00",
+            "Missing sample"
+          ],
+          [
+            "4",
+            "4.00",
+            "Missing sample"
+          ],
+          [
+            "5",
+            "5.00",
+            "0.00"
+          ]
+        ]
+      }
+    },
+    {
+      "caseId": "f1-single-zero",
+      "label": "7. One-element zero series: [0] (index 0, PointId 0)",
+      "category": "isolated-samples",
+      "seriesId": 0,
+      "x": [
+        0
+      ],
+      "pointIds": [
+        0
+      ],
+      "values": [
+        0
+      ],
+      "expectedIsolatedIndices": [
+        0
+      ],
+      "expectedNullIndices": [],
+      "before_5_6_0": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 0,
+        "invisibleIndices": [
+          0
+        ],
+        "lineD": "M316.5 134.0",
+        "lineStroke": "#0969da",
+        "markerCount": 0,
+        "multiPointSegmentCount": 0,
+        "nullChecks": [],
+        "pass": false,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": true,
+            "expectedPx": [
+              316.5,
+              134
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 0,
+            "markDetail": null,
+            "onConnectedSegment": false,
+            "pointId": 0,
+            "value": 0,
+            "visible": false
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 134,
+        "zeroOnBaseline": false
+      },
+      "after_5_6_1": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 0,
+        "invisibleIndices": [],
+        "lineD": "M316.5 134.0",
+        "lineStroke": "#0969da",
+        "markerCount": 1,
+        "multiPointSegmentCount": 0,
+        "nullChecks": [],
+        "pass": true,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              316.5,
+              134
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 0,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 0,
+              "fill": "#ffffff",
+              "isolated": true,
+              "pointId": "0",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 316.5,
+              "y": 134
+            },
+            "onConnectedSegment": false,
+            "pointId": 0,
+            "value": 0,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 134,
+        "zeroOnBaseline": true
+      },
+      "sparklineSvgMarks": {
+        "afterSparklineMarks": 1,
+        "beforeSparklineMarks": 0
+      },
+      "accessibleTable": {
+        "equal": true,
+        "rows": [
+          [
+            "0",
+            "0.00",
+            "0.00"
+          ]
+        ]
+      }
+    },
+    {
+      "caseId": "control-contiguous",
+      "label": "8. Uninterrupted line (shipped Row 1): [1, 3, 2, 4, 3, 5]",
+      "category": "control",
+      "seriesId": 1,
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pointIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        1,
+        3,
+        2,
+        4,
+        3,
+        5
+      ],
+      "expectedIsolatedIndices": [],
+      "expectedNullIndices": [],
+      "before_5_6_0": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [],
+        "lineD": "M52.0 241.1L157.8 134.0L263.6 187.6L369.4 80.4L475.2 134.0L581.0 26.9",
+        "lineStroke": "#0969da",
+        "markerCount": 0,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [],
+        "pass": true,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              241.1
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 0,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 1,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              157.8,
+              134
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 1,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 3,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              263.6,
+              187.6
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 2,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              369.4,
+              80.4
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 3,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 3,
+            "value": 4,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              475.2,
+              134
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 4,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 4,
+            "value": 3,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              581,
+              26.9
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 5,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 5,
+            "value": 5,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 294.71,
+        "zeroOnBaseline": null
+      },
+      "after_5_6_1": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [],
+        "lineD": "M52.0 241.1L157.8 134.0L263.6 187.6L369.4 80.4L475.2 134.0L581.0 26.9",
+        "lineStroke": "#0969da",
+        "markerCount": 6,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [],
+        "pass": true,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              241.1
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 0,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 0,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "0",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "1",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 52,
+              "y": 241.1
+            },
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 1,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              157.8,
+              134
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 1,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 1,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "1",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "1",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 157.8,
+              "y": 134
+            },
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 3,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              263.6,
+              187.6
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 2,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 2,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "2",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "1",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 263.6,
+              "y": 187.6
+            },
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              369.4,
+              80.4
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 3,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 3,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "3",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "1",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 369.4,
+              "y": 80.4
+            },
+            "onConnectedSegment": true,
+            "pointId": 3,
+            "value": 4,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              475.2,
+              134
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 4,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 4,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "4",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "1",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 475.2,
+              "y": 134
+            },
+            "onConnectedSegment": true,
+            "pointId": 4,
+            "value": 3,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              581,
+              26.9
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 5,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 5,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "5",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "1",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 581,
+              "y": 26.9
+            },
+            "onConnectedSegment": true,
+            "pointId": 5,
+            "value": 5,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 294.71,
+        "zeroOnBaseline": null
+      },
+      "sparklineSvgMarks": {
+        "afterSparklineMarks": 0,
+        "beforeSparklineMarks": 0
+      },
+      "accessibleTable": {
+        "equal": true,
+        "rows": [
+          [
+            "0",
+            "0.00",
+            "1.00"
+          ],
+          [
+            "1",
+            "1.00",
+            "3.00"
+          ],
+          [
+            "2",
+            "2.00",
+            "2.00"
+          ],
+          [
+            "3",
+            "3.00",
+            "4.00"
+          ],
+          [
+            "4",
+            "4.00",
+            "3.00"
+          ],
+          [
+            "5",
+            "5.00",
+            "5.00"
+          ]
+        ]
+      }
+    },
+    {
+      "caseId": "control-all-null",
+      "label": "9. All-null series: [null, null, null, null, null, null]",
+      "category": "control",
+      "seriesId": 0,
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pointIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "expectedIsolatedIndices": [],
+      "expectedNullIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "before_5_6_0": {
+        "allNullClean": true,
+        "expectedMultiPointSegments": 0,
+        "invisibleIndices": [],
+        "lineD": null,
+        "lineStroke": null,
+        "markerCount": 0,
+        "multiPointSegmentCount": 0,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 52,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 0,
+            "pointId": 0
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 157.8,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 1,
+            "pointId": 1
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 263.6,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 2,
+            "pointId": 2
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 369.4,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 475.2,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 4,
+            "pointId": 4
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 581,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 5,
+            "pointId": 5
+          }
+        ],
+        "pass": true,
+        "sampleChecks": [],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": null
+      },
+      "after_5_6_1": {
+        "allNullClean": true,
+        "expectedMultiPointSegments": 0,
+        "invisibleIndices": [],
+        "lineD": null,
+        "lineStroke": null,
+        "markerCount": 0,
+        "multiPointSegmentCount": 0,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 52,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 0,
+            "pointId": 0
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 157.8,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 1,
+            "pointId": 1
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 263.6,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 2,
+            "pointId": 2
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 369.4,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 475.2,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 4,
+            "pointId": 4
+          },
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 581,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 5,
+            "pointId": 5
+          }
+        ],
+        "pass": true,
+        "sampleChecks": [],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": null
+      },
+      "sparklineSvgMarks": {
+        "afterSparklineMarks": 0,
+        "beforeSparklineMarks": 0
+      },
+      "accessibleTable": {
+        "equal": true,
+        "rows": [
+          [
+            "0",
+            "0.00",
+            "Missing sample"
+          ],
+          [
+            "1",
+            "1.00",
+            "Missing sample"
+          ],
+          [
+            "2",
+            "2.00",
+            "Missing sample"
+          ],
+          [
+            "3",
+            "3.00",
+            "Missing sample"
+          ],
+          [
+            "4",
+            "4.00",
+            "Missing sample"
+          ],
+          [
+            "5",
+            "5.00",
+            "Missing sample"
+          ]
+        ]
+      }
+    },
+    {
+      "caseId": "shipped-row0",
+      "label": "10. Shipped host Row 0: [0, 2, 4, null, 3, 1]",
+      "category": "host-regression",
+      "seriesId": 0,
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pointIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        0,
+        2,
+        4,
+        null,
+        3,
+        1
+      ],
+      "expectedIsolatedIndices": [],
+      "expectedNullIndices": [
+        3
+      ],
+      "before_5_6_0": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 2,
+        "invisibleIndices": [],
+        "lineD": "M52.0 241.1L157.8 134.0L263.6 26.9M475.2 80.4L581.0 187.6",
+        "lineStroke": "#0969da",
+        "markerCount": 0,
+        "multiPointSegmentCount": 2,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 369.4,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          }
+        ],
+        "pass": true,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              241.1
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 0,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 0,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              157.8,
+              134
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 1,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              263.6,
+              26.9
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 2,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 4,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              475.2,
+              80.4
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 4,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 4,
+            "value": 3,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              581,
+              187.6
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 5,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 5,
+            "value": 1,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": true
+      },
+      "after_5_6_1": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 2,
+        "invisibleIndices": [],
+        "lineD": "M52.0 241.1L157.8 134.0L263.6 26.9M475.2 80.4L581.0 187.6",
+        "lineStroke": "#0969da",
+        "markerCount": 5,
+        "multiPointSegmentCount": 2,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 369.4,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          }
+        ],
+        "pass": true,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              241.1
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 0,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 0,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "0",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 52,
+              "y": 241.1
+            },
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 0,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              157.8,
+              134
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 1,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 1,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "1",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 157.8,
+              "y": 134
+            },
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              263.6,
+              26.9
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 2,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 2,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "2",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 263.6,
+              "y": 26.9
+            },
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 4,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              475.2,
+              80.4
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 4,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 4,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "4",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 475.2,
+              "y": 80.4
+            },
+            "onConnectedSegment": true,
+            "pointId": 4,
+            "value": 3,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              581,
+              187.6
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 5,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 5,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "5",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 581,
+              "y": 187.6
+            },
+            "onConnectedSegment": true,
+            "pointId": 5,
+            "value": 1,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": true
+      },
+      "sparklineSvgMarks": {
+        "afterSparklineMarks": 0,
+        "beforeSparklineMarks": 0
+      },
+      "accessibleTable": {
+        "equal": true,
+        "rows": [
+          [
+            "0",
+            "0.00",
+            "0.00"
+          ],
+          [
+            "1",
+            "1.00",
+            "2.00"
+          ],
+          [
+            "2",
+            "2.00",
+            "4.00"
+          ],
+          [
+            "3",
+            "3.00",
+            "Missing sample"
+          ],
+          [
+            "4",
+            "4.00",
+            "3.00"
+          ],
+          [
+            "5",
+            "5.00",
+            "1.00"
+          ]
+        ]
+      }
+    },
+    {
+      "caseId": "historical-v11-row0",
+      "label": "11. Historical v11 host Row 0: [0, 2, 3, null, 2] (isolated index 4)",
+      "category": "host-regression",
+      "seriesId": 0,
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pointIds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "values": [
+        0,
+        2,
+        3,
+        null,
+        2
+      ],
+      "expectedIsolatedIndices": [
+        4
+      ],
+      "expectedNullIndices": [
+        3
+      ],
+      "before_5_6_0": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [
+          4
+        ],
+        "lineD": "M52.0 241.1L184.3 98.3L316.5 26.9M581.0 98.3",
+        "lineStroke": "#0969da",
+        "markerCount": 0,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 448.8,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          }
+        ],
+        "pass": false,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              241.1
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 0,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 0,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              184.3,
+              98.3
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 1,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              316.5,
+              26.9
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 2,
+            "markDetail": null,
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 3,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": true,
+            "expectedPx": [
+              581,
+              98.3
+            ],
+            "hasVisibleSvgMark": false,
+            "index": 4,
+            "markDetail": null,
+            "onConnectedSegment": false,
+            "pointId": 4,
+            "value": 2,
+            "visible": false
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": true
+      },
+      "after_5_6_1": {
+        "allNullClean": null,
+        "expectedMultiPointSegments": 1,
+        "invisibleIndices": [],
+        "lineD": "M52.0 241.1L184.3 98.3L316.5 26.9M581.0 98.3",
+        "lineStroke": "#0969da",
+        "markerCount": 4,
+        "multiPointSegmentCount": 1,
+        "nullChecks": [
+          {
+            "bridgedAcrossNull": false,
+            "expectedX": 448.8,
+            "gapClean": true,
+            "hasSpuriousMarker": false,
+            "hasSpuriousVertex": false,
+            "index": 3,
+            "pointId": 3
+          }
+        ],
+        "pass": true,
+        "sampleChecks": [
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              52,
+              241.1
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 0,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 0,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "0",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 52,
+              "y": 241.1
+            },
+            "onConnectedSegment": true,
+            "pointId": 0,
+            "value": 0,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              184.3,
+              98.3
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 1,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 1,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "1",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 184.3,
+              "y": 98.3
+            },
+            "onConnectedSegment": true,
+            "pointId": 1,
+            "value": 2,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              316.5,
+              26.9
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 2,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 2,
+              "fill": "#ffffff",
+              "isolated": false,
+              "pointId": "2",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 316.5,
+              "y": 26.9
+            },
+            "onConnectedSegment": true,
+            "pointId": 2,
+            "value": 3,
+            "visible": true
+          },
+          {
+            "bareMoveToOnly": false,
+            "expectedPx": [
+              581,
+              98.3
+            ],
+            "hasVisibleSvgMark": true,
+            "index": 4,
+            "markDetail": {
+              "bboxH": 6,
+              "bboxW": 6,
+              "dataIndex": 4,
+              "fill": "#ffffff",
+              "isolated": true,
+              "pointId": "4",
+              "renderedH": 6,
+              "renderedW": 6,
+              "seriesId": "0",
+              "stroke": "#0969da",
+              "strokeWidth": 1.75,
+              "tag": "circle",
+              "x": 581,
+              "y": 98.3
+            },
+            "onConnectedSegment": false,
+            "pointId": 4,
+            "value": 2,
+            "visible": true
+          }
+        ],
+        "svgPresent": true,
+        "zeroBaselinePx": 241.14,
+        "zeroOnBaseline": true
+      },
+      "sparklineSvgMarks": {
+        "afterSparklineMarks": 1,
+        "beforeSparklineMarks": 0
+      },
+      "accessibleTable": {
+        "equal": true,
+        "rows": [
+          [
+            "0",
+            "0.00",
+            "0.00"
+          ],
+          [
+            "1",
+            "1.00",
+            "2.00"
+          ],
+          [
+            "2",
+            "2.00",
+            "3.00"
+          ],
+          [
+            "3",
+            "3.00",
+            "Missing sample"
+          ],
+          [
+            "4",
+            "4.00",
+            "2.00"
+          ]
+        ]
+      }
+    }
+  ],
+  "showPointsNeverFallbackCheck": {
+    "allNullClean": null,
+    "expectedMultiPointSegments": 1,
+    "invisibleIndices": [],
+    "lineD": "M52.0 241.1L157.8 134.0L263.6 26.9M475.2 80.4",
+    "lineStroke": "#0969da",
+    "markerCount": 1,
+    "multiPointSegmentCount": 1,
+    "nullChecks": [
+      {
+        "bridgedAcrossNull": false,
+        "expectedX": 369.4,
+        "gapClean": true,
+        "hasSpuriousMarker": false,
+        "hasSpuriousVertex": false,
+        "index": 3,
+        "pointId": 3
+      },
+      {
+        "bridgedAcrossNull": false,
+        "expectedX": 581,
+        "gapClean": true,
+        "hasSpuriousMarker": false,
+        "hasSpuriousVertex": false,
+        "index": 5,
+        "pointId": 5
+      }
+    ],
+    "pass": true,
+    "sampleChecks": [
+      {
+        "bareMoveToOnly": false,
+        "expectedPx": [
+          52,
+          241.1
+        ],
+        "hasVisibleSvgMark": false,
+        "index": 0,
+        "markDetail": null,
+        "onConnectedSegment": true,
+        "pointId": 0,
+        "value": 0,
+        "visible": true
+      },
+      {
+        "bareMoveToOnly": false,
+        "expectedPx": [
+          157.8,
+          134
+        ],
+        "hasVisibleSvgMark": false,
+        "index": 1,
+        "markDetail": null,
+        "onConnectedSegment": true,
+        "pointId": 1,
+        "value": 2,
+        "visible": true
+      },
+      {
+        "bareMoveToOnly": false,
+        "expectedPx": [
+          263.6,
+          26.9
+        ],
+        "hasVisibleSvgMark": false,
+        "index": 2,
+        "markDetail": null,
+        "onConnectedSegment": true,
+        "pointId": 2,
+        "value": 4,
+        "visible": true
+      },
+      {
+        "bareMoveToOnly": false,
+        "expectedPx": [
+          475.2,
+          80.4
+        ],
+        "hasVisibleSvgMark": true,
+        "index": 4,
+        "markDetail": {
+          "bboxH": 6,
+          "bboxW": 6,
+          "dataIndex": 4,
+          "fill": "#ffffff",
+          "isolated": true,
+          "pointId": "4",
+          "renderedH": 6,
+          "renderedW": 6,
+          "seriesId": "0",
+          "stroke": "#0969da",
+          "strokeWidth": 1.75,
+          "tag": "circle",
+          "x": 475.2,
+          "y": 80.4
+        },
+        "onConnectedSegment": false,
+        "pointId": 4,
+        "value": 3,
+        "visible": true
+      }
+    ],
+    "svgPresent": true,
+    "zeroBaselinePx": 241.14,
+    "zeroOnBaseline": true
+  },
+  "paletteAndN13Audit": [
+    {
+      "palette": "light",
+      "cardBackground": "rgb(255, 255, 255)",
+      "seriesStroke": "#0969da",
+      "isolatedMarkFill": "#ffffff",
+      "isolatedMarkStroke": "#0969da",
+      "plotPass": true,
+      "n13InspectedNodes": 32,
+      "n13Violations": []
+    },
+    {
+      "palette": "dark",
+      "cardBackground": "rgb(40, 44, 52)",
+      "seriesStroke": "#61afef",
+      "isolatedMarkFill": "#282c34",
+      "isolatedMarkStroke": "#61afef",
+      "plotPass": true,
+      "n13InspectedNodes": 32,
+      "n13Violations": []
+    },
+    {
+      "palette": "hc-light",
+      "cardBackground": "rgb(255, 255, 255)",
+      "seriesStroke": "#002080",
+      "isolatedMarkFill": "#ffffff",
+      "isolatedMarkStroke": "#002080",
+      "plotPass": true,
+      "n13InspectedNodes": 32,
+      "n13Violations": []
+    },
+    {
+      "palette": "hc-dark",
+      "cardBackground": "rgb(0, 0, 0)",
+      "seriesStroke": "#6fcfff",
+      "isolatedMarkFill": "#000000",
+      "isolatedMarkStroke": "#6fcfff",
+      "plotPass": true,
+      "n13InspectedNodes": 32,
+      "n13Violations": []
+    }
+  ],
+  "narrowViewport320": {
+    "clientWidth": 305,
+    "horizontalOverflow": false,
+    "innerWidth": 320,
+    "scrollWidth": 305
+  },
+  "canvasParitySmoke": [
+    {
+      "caseId": "f1-lone-post-gap",
+      "canvasH": 280,
+      "canvasW": 599,
+      "hasCanvas": true,
+      "hasSvg": false,
+      "seriesColoredPixels": 770,
+      "passed": true
+    },
+    {
+      "caseId": "f1-leading-and-interior",
+      "canvasH": 280,
+      "canvasW": 599,
+      "hasCanvas": true,
+      "hasSvg": false,
+      "seriesColoredPixels": 213,
+      "passed": true
+    },
+    {
+      "caseId": "f1-single-zero",
+      "canvasH": 280,
+      "canvasW": 599,
+      "hasCanvas": true,
+      "hasSvg": false,
+      "seriesColoredPixels": 38,
+      "passed": true
+    },
+    {
+      "caseId": "control-contiguous",
+      "canvasH": 280,
+      "canvasW": 599,
+      "hasCanvas": true,
+      "hasSvg": false,
+      "seriesColoredPixels": 1384,
+      "passed": true
+    },
+    {
+      "caseId": "control-all-null",
+      "canvasH": 280,
+      "canvasW": 599,
+      "hasCanvas": true,
+      "hasSvg": false,
+      "seriesColoredPixels": 0,
+      "passed": true
+    }
+  ],
+  "gridHostChecks": {
+    "baseline560LoneProbeReproducedFailure": {
+      "width": 1280,
+      "palette": "light",
+      "rowId": 0,
+      "tabPressesIntoGrid": 8,
+      "arrowSteps": [
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowDown"
+      ],
+      "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.0-gui3-offline-bridge)",
+      "plotPass": false,
+      "invisibleIndices": [
+        4
+      ],
+      "markerCount": 0,
+      "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4",
+      "tableEqual": true,
+      "overflowCheck": {
+        "dialogFitsViewport": true,
+        "horizontalOverflow": false
+      },
+      "focusAfterEscape": {
+        "activeAriaLabel": "Open chart detail for History",
+        "activeTag": "button",
+        "dialogClosed": true,
+        "exactTriggerMatch": true,
+        "ownerDocumentHasFocus": true,
+        "rowCheckboxLabel": "Select row 0"
+      },
+      "externalHttpRequests": 0,
+      "severeConsoleErrors": 0
+    },
+    "candidate561ShippedRow0": [
+      {
+        "width": 1280,
+        "palette": "light",
+        "rowId": 0,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 5,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 0"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 1280,
+        "palette": "dark",
+        "rowId": 0,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 5,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 0"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 1280,
+        "palette": "hc-light",
+        "rowId": 0,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 5,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 0"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 1280,
+        "palette": "hc-dark",
+        "rowId": 0,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 5,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 0"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 320,
+        "palette": "light",
+        "rowId": 0,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 5,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 26.9M229.6 80.4L274.0 187.6",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 0"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 320,
+        "palette": "dark",
+        "rowId": 0,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 5,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 26.9M229.6 80.4L274.0 187.6",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 0"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 320,
+        "palette": "hc-light",
+        "rowId": 0,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 5,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 26.9M229.6 80.4L274.0 187.6",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 0"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 320,
+        "palette": "hc-dark",
+        "rowId": 0,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 5,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 26.9M229.6 80.4L274.0 187.6",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 0"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      }
+    ],
+    "candidate561ShippedRow1": [
+      {
+        "width": 1280,
+        "palette": "light",
+        "rowId": 1,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 6,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 1"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 1280,
+        "palette": "dark",
+        "rowId": 1,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 6,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 1"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 1280,
+        "palette": "hc-light",
+        "rowId": 1,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 6,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 1"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 1280,
+        "palette": "hc-dark",
+        "rowId": 1,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 6,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 1"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 320,
+        "palette": "light",
+        "rowId": 1,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 6,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 187.6L185.2 80.4L229.6 134.0L274.0 26.9",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 1"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 320,
+        "palette": "dark",
+        "rowId": 1,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 6,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 187.6L185.2 80.4L229.6 134.0L274.0 26.9",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 1"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 320,
+        "palette": "hc-light",
+        "rowId": 1,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 6,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 187.6L185.2 80.4L229.6 134.0L274.0 26.9",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 1"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 320,
+        "palette": "hc-dark",
+        "rowId": 1,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 6,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 187.6L185.2 80.4L229.6 134.0L274.0 26.9",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 1"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      }
+    ],
+    "candidate561LoneProbeRepaired": [
+      {
+        "width": 1280,
+        "palette": "light",
+        "rowId": 0,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 4,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 0"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 1280,
+        "palette": "dark",
+        "rowId": 0,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 4,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 0"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 1280,
+        "palette": "hc-light",
+        "rowId": 0,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 4,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 0"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      },
+      {
+        "width": 1280,
+        "palette": "hc-dark",
+        "rowId": 0,
+        "tabPressesIntoGrid": 8,
+        "arrowSteps": [
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowDown"
+        ],
+        "runtimeMarker": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.1-gui3-offline-bridge)",
+        "plotPass": true,
+        "invisibleIndices": [],
+        "markerCount": 4,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4",
+        "tableEqual": true,
+        "overflowCheck": {
+          "dialogFitsViewport": true,
+          "horizontalOverflow": false
+        },
+        "focusAfterEscape": {
+          "activeAriaLabel": "Open chart detail for History",
+          "activeTag": "button",
+          "dialogClosed": true,
+          "exactTriggerMatch": true,
+          "ownerDocumentHasFocus": true,
+          "rowCheckboxLabel": "Select row 0"
+        },
+        "externalHttpRequests": 0,
+        "severeConsoleErrors": 0
+      }
+    ]
+  }
+}

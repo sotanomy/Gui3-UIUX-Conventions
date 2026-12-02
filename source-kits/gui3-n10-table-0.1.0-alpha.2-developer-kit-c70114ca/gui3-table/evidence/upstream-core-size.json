@@ -1,0 +1,46 @@
+{
+  "scope": "Two isolated upstream ESM entry points; excludes all GUI3 code. The release budget is measured on the actual packed DataGrid separately.",
+  "interpretation": "Observed bytes for these entry points, compiler settings and package versions. Other entry points, implementations or toolchains may differ.",
+  "reproduction": "node qa/upstream-core-size.mjs",
+  "platform": {
+    "node": "v24.22.3",
+    "esbuild": "0.28.2",
+    "zlib": "1.3.2.1-motley-285e94b"
+  },
+  "packages": {
+    "@tanstack/react-table": "9.3.1",
+    "@tanstack/table-core": "9.3.1",
+    "@tanstack/react-virtual": "3.14.28",
+    "@tanstack/virtual-core": "3.19.13",
+    "@tanstack/react-store": "0.11.4",
+    "@tanstack/store": "0.11.3"
+  },
+  "parameters": {
+    "format": "esm",
+    "platform": "browser",
+    "target": "esnext",
+    "minify": true,
+    "bundle": true,
+    "NODE_ENV": "production",
+    "compression": "gzip level 9",
+    "externals": [
+      "react",
+      "react-dom"
+    ]
+  },
+  "packageLockSha256": "1e959f9ab7d09bf6cb51845984b38536650cf5c1c86840e4fbc65b5dff435f66",
+  "entries": {
+    "zeroStockFeatures": {
+      "source": "import { createTableHook, tableFeatures } from '@tanstack/react-table';\n    import { useVirtualizer } from '@tanstack/react-virtual';\n    export const { useAppTable } = createTableHook({ features: tableFeatures({}) });\n    export { useVirtualizer };",
+      "minifiedBytes": 69426,
+      "gzipBytes": 21201,
+      "sha256": "cc8464c8fc95ede0ca36abf10ccd9e7a60d17f1b00c3b1c3db33a4f993fdbcde"
+    },
+    "threeStockFeatures": {
+      "source": "import { createTableHook, tableFeatures, rowSortingFeature, columnPinningFeature, columnSizingFeature } from '@tanstack/react-table';\n    import { useVirtualizer } from '@tanstack/react-virtual';\n    export const { useAppTable } = createTableHook({\n      features: tableFeatures({ rowSortingFeature, columnPinningFeature, columnSizingFeature })\n    });\n    export { useVirtualizer };",
+      "minifiedBytes": 85760,
+      "gzipBytes": 25043,
+      "sha256": "f18239e5c9e1a59e28eb16872f30467b4edf46d2479c38ef90a7257b8bf048d5"
+    }
+  }
+}

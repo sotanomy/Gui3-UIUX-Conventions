@@ -1,0 +1,90 @@
+{
+  "node": "N11",
+  "package": "@gui3/charts",
+  "version": "0.1.0-alpha.1",
+  "gate": "M6-Charts",
+  "overallGateStatus": "open-pending-firefox-and-codeoss-host",
+  "generatedAt": "2026-11-29T07:25:00Z",
+  "environment": {
+    "os": "Debian GNU/Linux 12 (bookworm), Linux 6.12.105+ x86_64",
+    "node": "v18.20.4",
+    "npm": "9.2.0",
+    "chromium": "Chromium 156.0.8078.73",
+    "chromedriver": "ChromeDriver 156.0.8078.73",
+    "firefox": "not installed on VM",
+    "nativeCodeOss": "not installed on VM",
+    "network": "offline (outbound internet disabled)"
+  },
+  "testedLock": {
+    "@gui3/standards@0.4.1": "5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08",
+    "@gui3/tokens@0.4.0": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d",
+    "@gui3/lint@0.1.0": "ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51",
+    "@gui3/ux-core@0.1.0": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf",
+    "@gui3/primitives@0.1.0-alpha.2": "2fe4ae5fa609c3d8458a6b1e31e2f8b1ecec86267cad1315ba171d4c45dfc428",
+    "@gui3/containers@0.1.0-alpha.3": "fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e",
+    "@gui3/qa@0.1.0-alpha.1": "af1ad29b20490988d6d226d675640e63acfe9f10cdd325222975746991b1fbec",
+    "@gui3/charts@0.1.0-alpha.1": "79a33d836aef4972958a47ebd84caf4408a618caf0eb91cab41d1f0276795d6c"
+  },
+  "criteria": [
+    {
+      "id": "CHT-REQ-001",
+      "criterion": "Single proven MIT chart engine wrapped (uPlot 1.6.32); delivers LineChart, BarChart, AreaChart, ScatterChart, Heatmap, and inline Sparkline",
+      "status": "passed",
+      "observed": "All 6 components exported at root and dedicated subpaths, verified in fresh isolated offline consumer (npm install --offline --strict-peer-deps), SSR, and live Chromium 156."
+    },
+    {
+      "id": "CHT-REQ-002",
+      "criterion": "Reads semantic --gui3-* tokens from mounted .gui3-root, supports live --vscode-* overrides across 4 themes and 3 densities, repaints in <= 1 frame (< 16 ms), and preserves active zoom, brush, scrollOffset, and series visibility",
+      "status": "passed",
+      "observed": "Synchronous uPlot/Canvas2D repaint measured 0.0-0.1 ms (rAF commit 13.9-15.4 ms) across light, dark, hc-light, hc-dark, and live --vscode-* injection; zoom [2400, 6800], scrollOffset 0.380, brush [3200, 4600], and hiddenSeriesIds ['vsoc'] survived 100%."
+    },
+    {
+      "id": "CHT-REQ-003",
+      "criterion": "Graphical contrast >= 3:1 (>= 4.5:1 text) across all 4 palettes plus non-color series cues (dash patterns, geometric markers, hatched area/bar fills, heatmap intensity glyphs)",
+      "status": "passed",
+      "observed": "@gui3/qa contrast audit passed 44/44 pairs across light, dark, hc-light, hc-dark: min graphical ratio 3.03:1 (--gui3-input-border on dark), series tokens 4.75:1-16.18:1, min text ratio 5.25:1; 6 dash patterns + 6 marker shapes + hatched fills + level glyphs verified."
+    },
+    {
+      "id": "CHT-REQ-004-PERF",
+      "criterion": "50,000-point pan, zoom, and crosshair sustain >= 60 fps and < 16 ms frame work",
+      "status": "passed",
+      "observed": "Chromium 156 over 50,000 samples (90 frames each): Pan work mean 0.16 ms / p95 0.20 ms / max 0.80 ms (60.0 fps); Wheel zoom work mean 0.33 ms / p95 0.50 ms / max 2.50 ms (60.0 fps); Crosshair + Portal tooltip work mean 0.13 ms / p95 0.20 ms / max 1.00 ms (60.0 fps)."
+    },
+    {
+      "id": "CHT-REQ-004-A11Y-MOTION-PORTAL",
+      "criterion": "Keyboard-only data readout, series visibility toggles, prefers-reduced-motion / --gui3-motion-fast: 0ms, and AuxiliaryWindow-safe tooltip anchoring",
+      "status": "passed",
+      "observed": "Keyboard Home/Arrows/Enter/+/-/0 announced exact series, PointId, and values (including 0.00 ps vs Missing sample); reduced motion resolved --gui3-motion-fast=0ms and 0s transition; child window.open Portal mounted tooltip inside child.document.body with 0 leaked nodes in parent.document.body."
+    },
+    {
+      "id": "CHT-REQ-005",
+      "criterion": "Decoupled stable SeriesId & PointId host coordination (zero @gui3/table imports), sparse/missing sample distinction (0 vs null), compact host cell Sparkline, and loading/empty/error states",
+      "status": "passed",
+      "observed": "Canonical node.graph.json SHA-256 verified (zero N10 edges); compact Sparkline (22px) fit 32px/36px/45px rows with zero overflow and synced stable IDs with LineChart; loading (Skeleton), empty, and error + Retry recovery verified."
+    },
+    {
+      "id": "CHT-REQ-006",
+      "criterion": "Interactive offline Atlas decision tree starting from 6 reviewer questions with runnable copy-code and machine-readable ./registry/charts.registry.json",
+      "status": "passed",
+      "observed": "Standalone GUI3-N11-Charts-Atlas.html (439,242 bytes, 0 external HTTP/CDN links) verified offline across all 6 reviewer questions and runnable snippets."
+    },
+    {
+      "id": "M6-CHARTS-CHROMIUM-A11Y",
+      "criterion": "Chromium accessibility & forced-colors verification across all 4 themes x 3 densities",
+      "status": "passed",
+      "observed": "Chromium 156.0.8078.73 passed 12/12 theme x density @gui3/qa accessibility snapshots (54 interactive nodes each, 0 violations) and CDP Accessibility.getFullAXTree + forced-colors emulation."
+    },
+    {
+      "id": "M6-CHARTS-FIREFOX-A11Y",
+      "criterion": "Firefox cross-browser accessibility and rendering verification",
+      "status": "untested",
+      "observed": "No Firefox binary is installed in this offline Debian 12 sandbox VM (outbound network disabled). Shipped ready-to-run qa/playwright-cross-browser.mjs for external CI replay."
+    },
+    {
+      "id": "M6-CHARTS-CODEOSS-NATIVE-HOST",
+      "criterion": "Native Code-OSS Electron primary + AuxiliaryWindow host & live N10 @gui3/table integration",
+      "status": "untested",
+      "observed": "Native Code-OSS Electron runtime and parallel N10 @gui3/table package are external to this standalone N11 build; browser window.open AuxiliaryWindow and stable-ID host table fixture passed."
+    }
+  ]
+}

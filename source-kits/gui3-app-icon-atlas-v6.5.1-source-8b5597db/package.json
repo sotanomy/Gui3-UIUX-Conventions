@@ -1,0 +1,27 @@
+{
+  "name": "gui3-app-icon-atlas",
+  "version": "6.5.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "verify": "node scripts/verify-gui3-v6.mjs",
+    "build:font": "node scripts/package-release.mjs --font",
+    "build:workbench": "tsc -b && vite build",
+    "build:html": "npm run build:workbench && node generator/generate-html.mjs && node generator/build-full-atlas.mjs",
+    "build": "npm run verify && npm run build:html && npm run package:release",
+    "preview": "vite preview",
+    "package:release": "node scripts/package-release.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.0",
+    "@types/react-dom": "19.2.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vite": "7.2.2"
+  }
+}

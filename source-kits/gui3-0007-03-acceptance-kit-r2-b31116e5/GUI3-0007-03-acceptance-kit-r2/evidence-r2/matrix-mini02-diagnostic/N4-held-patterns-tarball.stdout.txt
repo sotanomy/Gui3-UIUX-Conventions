@@ -1,0 +1,16 @@
+GUI3 release verification [2026-11-30-r4-miniature]: FAILED (exit 1)
+  - outer_receipt: passed
+  - runtime_membership: passed
+  - runtime_hashes: passed
+  - packages: passed
+  - demos: passed
+  - compatibility: passed
+  - references: passed
+  - held_exclusions: failed
+  - git_parity: passed
+  - drive_snapshot: failed
+  - strict_consumer_replay: untested
+[ERROR] HELD_PACKAGE_PRESENT | target=packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz | expected="absent (not in independent selection)" | observed={"present": true, "sha256": "be066edb8017f9b4e30ef3a0377766bfbc17599401a0660cdbafd135f460aaab", "bytes": 23217, "blessedByCandidateManifest": true} | Unapproved held_package_artifact 'packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz' in runtime ZIP (blessed by candidate release-manifest.json, rejected by independent selection).
+[ERROR] HELD_PACKAGE_PRESENT | target=@gui3/patterns@0.1.0-alpha.1 | expected="excluded (QA hold in Dev; decision=https://drive.google.com/file/d/1iJXHWsTTlXNTGuO0IDHEP-rxpdqbZP9T/view)" | observed={"member": "packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz", "identity": "@gui3/patterns@0.1.0-alpha.1", "sha256": "be066edb8017f9b4e30ef3a0377766bfbc17599401a0660cdbafd135f460aaab"} | Held package '@gui3/patterns@0.1.0-alpha.1' found at 'packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz'.
+[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO | expected=9303 | observed=32825 | Drive byte size mismatch for 'GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip' (1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO).
+[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO | expected="f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54" | observed="47f71b48e59192686b9f8467d6c97f46cd658ee0848b809aaef3abf72825db23" | Drive recorded SHA-256 mismatch for 'GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip' (1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO).

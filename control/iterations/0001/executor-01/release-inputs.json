@@ -1,0 +1,461 @@
+{
+  "schema": "gui3.iteration.release-inputs.v1",
+  "iteration": "0001",
+  "executor": {
+    "slot": "01",
+    "agent": "Gemini Carbon A",
+    "assignmentDocUrl": "https://docs.google.com/document/d/1Jp_6ut1c1SvjdfYjAgHrsrXGCZnYbRsHtZkY2C3Qqek/edit",
+    "executionPlanUrl": "https://docs.google.com/document/d/159FpTPZS3QRC8Zf9IxUE4SMQaRyN5FD6MxX69aZ-Kcs/edit",
+    "iterationWorkspaceUrl": "https://drive.google.com/drive/folders/1yBh_NTXTbrZ_XzN2FGSznjTTquklrtuU",
+    "outputFolderId": "1PLWYtkmLGZErC1-NY4hg52X26mfQREjo",
+    "outputFolderUrl": "https://drive.google.com/drive/folders/1PLWYtkmLGZErC1-NY4hg52X26mfQREjo",
+    "verifiedAt": "2026-11-29T15:15:00Z",
+    "cacheUsage": "unmeasured"
+  },
+  "handoffDecision": {
+    "integrationHandoffReady": true,
+    "integrationScope": "bridge-verified (@gui3/echarts-offline-bridge@5.6.0, runtime version 5.6.0-gui3-offline-bridge); upstream apache/echarts@5.6.0 replay separately marked blocked due to missing upstream tarballs in air-gapped VM",
+    "gates": {
+      "M6-Charts": {
+        "status": "open",
+        "gateFileId": "10PIpQrZEKYTgnffnL6NfvNVKSlCwaJIK",
+        "gateFileUrl": "https://drive.google.com/file/d/10PIpQrZEKYTgnffnL6NfvNVKSlCwaJIK/view",
+        "gateFileSha256": "a0a19963c67f22a7d0ff8fb5ccd3fc89a9ce21e6ad1689474474f6e84417f3b7",
+        "openItemsCarriedForward": [
+          "Upstream apache/echarts@5.6.0 npm archive replay (blocked in air-gapped VM: missing official echarts-5.6.0.tgz, zrender, and tslib tarballs)",
+          "Physical 60 Hz GPU hardware-composited display cadence (untested on software-composited headless VM Chromium)",
+          "Firefox cross-browser replay on 0.1.0 stable routes (owned by Executor 03 Opus 5.5 in Iteration 0001; Firefox binary absent on Executor 01 VM)",
+          "N10 Table 0.1.0-alpha.2 host chartDetail composition & Row 0/1 Escape focus return with @gui3/charts@0.1.0 (owned by Executor 02 Gemini Carbon B & Executor 03 Opus 5.5)",
+          "Historical approved N11 visual baseline diff, native Code-OSS Electron primary/AuxiliaryWindow verification, and manual NVDA/VoiceOver screen-reader review (untested)"
+        ]
+      },
+      "M6-Table": {
+        "status": "open",
+        "reportUrl": "https://drive.google.com/file/d/1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s/view"
+      }
+    }
+  },
+  "verifiedLatestStandardArtifacts": {
+    "package": {
+      "name": "@gui3/charts",
+      "version": "0.1.0",
+      "filename": "gui3-charts-0.1.0.tgz",
+      "fileId": "1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC",
+      "viewUrl": "https://drive.google.com/file/d/1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC/view",
+      "parentFolderId": "1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7",
+      "bytes": 38238,
+      "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "matchesExpectedPromptSha256": true,
+      "matchesPublishedSha256Sums": true
+    },
+    "registry": {
+      "filename": "charts.registry.json",
+      "fileId": "1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p",
+      "viewUrl": "https://drive.google.com/file/d/1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p/view",
+      "parentFolderId": "1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7",
+      "bytes": 13566,
+      "sha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+      "matchesPackedTarballRegistry": true,
+      "matchesPublishedSha256Sums": true,
+      "schemaValidation": {
+        "schemaPathInTarball": "./registry/charts.registry.schema.json",
+        "schemaSha256": "f1ff9c1bd3a630c3abb3a78ec63931ffd105a3051a0ba5a93cb27736d4e43df6",
+        "draft": "http://json-schema.org/draft-07/schema#",
+        "valid": true,
+        "errorCount": 0
+      }
+    },
+    "offlineAtlas": {
+      "filename": "GUI3-Charts-Atlas-0.1.0.html",
+      "fileId": "1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C",
+      "viewUrl": "https://drive.google.com/file/d/1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C/view",
+      "parentFolderId": "1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7",
+      "bytes": 408061,
+      "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "matchesPublishedSha256Sums": true
+    },
+    "publishedChecksums": {
+      "filename": "SHA256SUMS.txt",
+      "fileId": "1JMDOS86t3sWPLSf55wbYhjL0ytNiDAGf",
+      "viewUrl": "https://drive.google.com/file/d/1JMDOS86t3sWPLSf55wbYhjL0ytNiDAGf/view",
+      "parentFolderId": "1kY2sRcXb0fJLZVFbOeTlUO13lHmLW2sZ",
+      "bytes": 1034,
+      "sha256": "b68bec85d0c0fbd95b0ac6bb536e2dbbbfde8bc64ed3241a5151de69138c813c"
+    }
+  },
+  "devAndReferenceArtifacts": {
+    "latestStandardFolderUrl": "https://drive.google.com/drive/folders/1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7",
+    "dev010FolderUrl": "https://drive.google.com/drive/folders/1kY2sRcXb0fJLZVFbOeTlUO13lHmLW2sZ",
+    "devReleaseTarball": {
+      "fileId": "19vkXedZBvfUhDrpcAJbZRrxqbirUEYT_",
+      "viewUrl": "https://drive.google.com/file/d/19vkXedZBvfUhDrpcAJbZRrxqbirUEYT_/view",
+      "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "byteIdenticalToLatestStandard": true
+    },
+    "devRegistry": {
+      "fileId": "1D7DuEtS7e4GZ-Kt4CpLBQVWdnzZNxF9Y",
+      "viewUrl": "https://drive.google.com/file/d/1D7DuEtS7e4GZ-Kt4CpLBQVWdnzZNxF9Y/view",
+      "sha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+      "byteIdenticalToLatestStandard": true
+    },
+    "devOfflineAtlas": {
+      "fileId": "1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3",
+      "viewUrl": "https://drive.google.com/file/d/1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3/view",
+      "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "byteIdenticalToLatestStandard": true
+    },
+    "n11NodeManifest": {
+      "fileId": "1lcC3H9-X20AarHUZiNAP9_PaZcFduTZC",
+      "viewUrl": "https://drive.google.com/file/d/1lcC3H9-X20AarHUZiNAP9_PaZcFduTZC/view",
+      "sha256": "a2a546266323725573a7530407d717d4fe4d612293aa9f9804470f0f74df28eb",
+      "byteIdenticalToPackedNodeGraph": true
+    },
+    "n11DeveloperKit": {
+      "filename": "GUI3-N11-Charts-0.1.0-Developer-Kit.zip",
+      "fileId": "1y7dVIeeon2pLxgis1wKFQoZ608zRKhac",
+      "viewUrl": "https://drive.google.com/file/d/1y7dVIeeon2pLxgis1wKFQoZ608zRKhac/view",
+      "bytes": 2191174,
+      "sha256": "c1e3e12baa406da22a94bd831c5cafda48a06ddea2e921879e2f20b648e5d4b3"
+    },
+    "n11PublishedLock": {
+      "filename": "tested-dependency-lock.json",
+      "fileId": "1Og_PtCLGUX8ln7Xw0EHmsYy3Zaq0gsZ2",
+      "viewUrl": "https://drive.google.com/file/d/1Og_PtCLGUX8ln7Xw0EHmsYy3Zaq0gsZ2/view",
+      "sha256": "ca4b729fb171b1992a578c3f1cc83176f74c216504694f14adb460cbe10f2f0c"
+    },
+    "preservedHistoricalAlpha1": {
+      "version": "0.1.0-alpha.1",
+      "folderUrl": "https://drive.google.com/drive/folders/1gW9HfTTGs4IIxS6Rr4sA68E1_Kwee8H3",
+      "tarballFileId": "1rWmcsp-7xn90Yq0RXPCm-J0mTwLjUW7O",
+      "tarballUrl": "https://drive.google.com/file/d/1rWmcsp-7xn90Yq0RXPCm-J0mTwLjUW7O/view",
+      "tarballSha256": "ea181633e6fe25d7c9782d8b7c68809b99cbad70b9b841a38abb2aba29506a85",
+      "offlineAtlasFileId": "1nbQWDyafjYqDNyRelOQ6KLO0oks_66WM",
+      "offlineAtlasUrl": "https://drive.google.com/file/d/1nbQWDyafjYqDNyRelOQ6KLO0oks_66WM/view",
+      "offlineAtlasSha256": "8b63d121606a343077240a0579c760d24253ef32e127e320651951a4d61343b4"
+    },
+    "n10TableAlpha2PeerTarget": {
+      "version": "0.1.0-alpha.2",
+      "tarballFileId": "1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl",
+      "tarballUrl": "https://drive.google.com/file/d/1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl/view",
+      "kitFileId": "1YnlFGXWQJYWcQRJohO6_0wG2Ld_RGXpF",
+      "kitUrl": "https://drive.google.com/file/d/1YnlFGXWQJYWcQRJohO6_0wG2Ld_RGXpF/view",
+      "nodeManifestUrl": "https://drive.google.com/file/d/1Nm87FRa8SbLxKzLH_y3dbHtHXWm_83oS/view"
+    }
+  },
+  "packedManifestAndExports": {
+    "name": "@gui3/charts",
+    "version": "0.1.0",
+    "type": "module",
+    "license": "MIT",
+    "packedFileSha256": {
+      "package.json": "c6847b235b0316fd96009f7e94128e781bdf16c0ae6455ebe1cfc9c2255c50b3",
+      "node.graph.json": "a2a546266323725573a7530407d717d4fe4d612293aa9f9804470f0f74df28eb",
+      "registry/charts.registry.json": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+      "registry/charts.registry.schema.json": "f1ff9c1bd3a630c3abb3a78ec63931ffd105a3051a0ba5a93cb27736d4e43df6",
+      "registry/node.graph.schema.json": "d8da2dd8ba288257b0aade8d4c40022dd7de6d7c715f83a1251ca7d85a5f58c4",
+      "src/styles.css": "6e24598a4b8685ae6399762c098ce0412525fa908d834cd90a77d16c0419ffac"
+    },
+    "nodeGraph": {
+      "$schema": "https://raw.githubusercontent.com/org/gui3-graph/main/schemas/node.graph.schema.json",
+      "id": "N11",
+      "repo": "gui3-charts",
+      "package": "@gui3/charts",
+      "group": "engines",
+      "gates": [
+        "M6-Charts"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [],
+        "peer": [
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": "./registry/charts.registry.json"
+    },
+    "sixPublicChartComponents": [
+      "LineChart",
+      "BarChart",
+      "AreaChart",
+      "ScatterChart",
+      "Heatmap",
+      "Sparkline"
+    ],
+    "subpathExports": [
+      ".",
+      "./LineChart",
+      "./BarChart",
+      "./AreaChart",
+      "./ScatterChart",
+      "./Heatmap",
+      "./Sparkline",
+      "./echarts-options",
+      "./styles.css",
+      "./registry",
+      "./registry/charts.registry.json",
+      "./registry/charts.registry.schema.json",
+      "./registry/node.graph.schema.json",
+      "./node.graph.json",
+      "./package.json"
+    ],
+    "peerDependenciesDeclared": {
+      "@gui3/tokens": "0.4.0",
+      "@gui3/ux-core": "0.1.0",
+      "@gui3/primitives": "0.1.0-alpha.2",
+      "@gui3/containers": "0.1.0-alpha.3",
+      "echarts": "^5.5.0 || ^6.0.0",
+      "react": "^18.2.0 || ^19.0.0",
+      "react-dom": "^18.2.0 || ^19.0.0"
+    },
+    "devDependenciesDeclared": {
+      "@gui3/lint": "0.1.0",
+      "@gui3/qa": "0.1.0-alpha.1",
+      "@gui3/standards": "0.4.1",
+      "@types/react": "19.2.5",
+      "@types/react-dom": "19.2.3",
+      "typescript": "5.9.3"
+    }
+  },
+  "cleanConsumerPeerResolution": {
+    "installFlags": "npm install --offline --no-audit --no-fund --strict-peer-deps --cache <empty-cache>",
+    "nodeVersion": "v18.20.4",
+    "npmVersion": "9.2.0",
+    "consumerPackageLockSha256": "4a1dda55998149c24ed57fb5e2c3e2ac157bb6c14cf7a01db88aec5ac7aa6d72",
+    "devkitRootLockNote": "Install in a fresh consumer directory without copying GUI3-N11-Charts-0.1.0-Developer-Kit.zip root package-lock.json (the kit root lock contains an older sha512 entry for gui3-echarts-offline-bridge-5.6.0.tgz; fresh --offline --strict-peer-deps install resolves all 9 tarballs cleanly).",
+    "resolvedPeers": {
+      "@gui3/tokens": {
+        "declaredRange": "0.4.0",
+        "resolvedVersion": "0.4.0",
+        "tarball": "gui3-tokens-0.4.0.tgz",
+        "sha256": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d",
+        "sourceUrl": "https://drive.google.com/drive/folders/1tQaPPcfHqDOwY0HLDB3CeU5uQBDCiCUM"
+      },
+      "@gui3/ux-core": {
+        "declaredRange": "0.1.0",
+        "resolvedVersion": "0.1.0",
+        "tarball": "gui3-ux-core-0.1.0.tgz",
+        "sha256": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf",
+        "sourceUrl": "https://drive.google.com/drive/folders/1_KcuJqpckiKBS9e_0vUgGc5L0IDBG_1c"
+      },
+      "@gui3/primitives": {
+        "declaredRange": "0.1.0-alpha.2",
+        "resolvedVersion": "0.1.0-alpha.2",
+        "tarball": "gui3-primitives-0.1.0-alpha.2.tgz",
+        "sha256": "2fe4ae5fa609c3d8458a6b1e31e2f8b1ecec86267cad1315ba171d4c45dfc428",
+        "sourceUrl": "https://drive.google.com/file/d/1g1eupe4aeYnqnnFEL2NmbeAAuSt67nsF/view"
+      },
+      "@gui3/containers": {
+        "declaredRange": "0.1.0-alpha.3",
+        "resolvedVersion": "0.1.0-alpha.3",
+        "tarball": "gui3-containers-0.1.0-alpha.3.tgz",
+        "sha256": "fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e",
+        "sourceUrl": "https://drive.google.com/file/d/14pEmh4rJcBEpr-IIuxAv6aAX4xBpUDZQ/view"
+      },
+      "echarts": {
+        "declaredRange": "^5.5.0 || ^6.0.0",
+        "resolvedPackageName": "@gui3/echarts-offline-bridge",
+        "resolvedVersion": "5.6.0",
+        "runtimeVersionString": "5.6.0-gui3-offline-bridge",
+        "runtimeKind": "bridge",
+        "tarball": "gui3-echarts-offline-bridge-5.6.0.tgz",
+        "sha256": "b6755d5847d61707ef14243991d1ec46ea901ca14e97519a42d2225a6ffde48b",
+        "sourceKitUrl": "https://drive.google.com/file/d/1y7dVIeeon2pLxgis1wKFQoZ608zRKhac/view"
+      },
+      "react": {
+        "declaredRange": "^18.2.0 || ^19.0.0",
+        "resolvedVersion": "19.2.0",
+        "tarball": "react-19.2.0.tgz",
+        "sha256": "063e43ae9ca7af8ef3213badb8aaa5df6d30c201d07a553af47573cc534cfa45"
+      },
+      "react-dom": {
+        "declaredRange": "^18.2.0 || ^19.0.0",
+        "resolvedVersion": "19.2.0",
+        "tarball": "react-dom-19.2.0.tgz",
+        "sha256": "1468938691ab40c20b2e24082e7b30eacd0f235e1370f4e76dd9cb2ea1fe2301",
+        "transitiveScheduler": {
+          "version": "0.25.0",
+          "tarball": "scheduler-0.25.0.tgz",
+          "sha256": "e3f19568377a0041738a39ed8b1bdf3ccd46b2dba3703598ce362e7701f324ec"
+        }
+      }
+    },
+    "foundationAndDevPins": {
+      "@gui3/standards": {
+        "version": "0.4.1",
+        "tarball": "gui3-standards-0.4.1.tgz",
+        "sha256": "5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08",
+        "sourceUrl": "https://drive.google.com/drive/folders/17GJvgd2-68h99d-ElGO4umbTFqNGlIop"
+      },
+      "@gui3/lint": {
+        "version": "0.1.0",
+        "tarball": "gui3-lint-0.1.0.tgz",
+        "sha256": "ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51",
+        "sourceUrl": "https://drive.google.com/drive/folders/1CsRqDXdGWOfOlbQ9u5z0-kdqLONZikbx"
+      },
+      "@gui3/qa": {
+        "version": "0.1.0-alpha.1",
+        "tarball": "gui3-qa-0.1.0-alpha.1.tgz",
+        "sha256": "af1ad29b20490988d6d226d675640e63acfe9f10cdd325222975746991b1fbec",
+        "sourceUrl": "https://drive.google.com/file/d/1okgT5L-gNnpWFgOyoYKRHnQx4UFeUfJK/view"
+      }
+    }
+  },
+  "runtimeIdentity": {
+    "distributedOfflineAtlas": {
+      "reactRuntime": "react@19.2.0 + react-dom@19.2.0 (scheduler@0.25.0)",
+      "echartsRuntimeKind": "bridge",
+      "echartsPackage": "@gui3/echarts-offline-bridge@5.6.0",
+      "echartsVersionExport": "5.6.0-gui3-offline-bridge",
+      "windowEchartsGlobalPresent": false,
+      "defaultRendererOnOpen": "canvas",
+      "renderersVerified": [
+        "canvas",
+        "svg"
+      ],
+      "domMarkers": {
+        "instanceAttribute": "_echarts_instance_ (ec_1, ec_2, ...)",
+        "canvasSelector": "canvas[data-zr-dom-id='zr_0']",
+        "svgSelector": "svg[data-zr-dom-id='zr_svg_0']"
+      },
+      "browserExecuted": "Chromium 156.0.8078.73 (headless CDP Network.emulateNetworkConditions offline=True)",
+      "externalHttpRequests": 0,
+      "severeConsoleErrors": 0
+    },
+    "upstreamApacheECharts560Replay": {
+      "targetPackage": "echarts@5.6.0 (apache/echarts@5.6.0)",
+      "status": "blocked",
+      "commandRun": "node tools/verify-upstream-echarts.mjs",
+      "exitCode": 2,
+      "observedStderr": "Upstream echarts-<version>.tgz not found in packages/. Place official echarts, zrender, and tslib tarballs in packages/ to replay against upstream Apache ECharts.",
+      "missingInputs": [
+        "echarts-5.6.0.tgz (official npm tarball for apache/echarts@5.6.0)",
+        "zrender-<version>.tgz (e.g. zrender-5.6.1.tgz matching zrender@^5.6.0)",
+        "tslib-<version>.tgz (e.g. tslib-2.3.0.tgz matching tslib@^2.3.0)"
+      ],
+      "blockingReason": "Executor 01 VM is air-gapped with outbound internet disabled and no cached upstream apache/echarts@5.6.0 archive in VM or Drive.",
+      "impactOnIteration0001": "Does not block clearly labelled bridge-only integration in Slots 02, 03, and 04; M6-Charts remains open."
+    }
+  },
+  "perChartRuntimeLock": [
+    {
+      "component": "LineChart",
+      "decisionId": "trend",
+      "recipe": "line-telemetry-50k",
+      "runtimeUsed": "bridge",
+      "bridgeRuntimeIdentity": "@gui3/echarts-offline-bridge@5.6.0 (5.6.0-gui3-offline-bridge)",
+      "bridgeStatus": "passed",
+      "renderersVerified": [
+        "canvas",
+        "svg"
+      ],
+      "upstreamECharts560Status": "blocked",
+      "upstreamMissingArchive": "echarts-5.6.0.tgz (+ zrender, tslib)"
+    },
+    {
+      "component": "BarChart",
+      "decisionId": "comparison",
+      "recipe": "bar-category-comparison",
+      "runtimeUsed": "bridge",
+      "bridgeRuntimeIdentity": "@gui3/echarts-offline-bridge@5.6.0 (5.6.0-gui3-offline-bridge)",
+      "bridgeStatus": "passed",
+      "renderersVerified": [
+        "canvas",
+        "svg"
+      ],
+      "upstreamECharts560Status": "blocked",
+      "upstreamMissingArchive": "echarts-5.6.0.tgz (+ zrender, tslib)"
+    },
+    {
+      "component": "AreaChart",
+      "decisionId": "magnitude",
+      "recipe": "area-accumulated-magnitude",
+      "runtimeUsed": "bridge",
+      "bridgeRuntimeIdentity": "@gui3/echarts-offline-bridge@5.6.0 (5.6.0-gui3-offline-bridge)",
+      "bridgeStatus": "passed",
+      "renderersVerified": [
+        "canvas",
+        "svg"
+      ],
+      "upstreamECharts560Status": "blocked",
+      "upstreamMissingArchive": "echarts-5.6.0.tgz (+ zrender, tslib)"
+    },
+    {
+      "component": "ScatterChart",
+      "decisionId": "correlation",
+      "recipe": "scatter-correlation",
+      "runtimeUsed": "bridge",
+      "bridgeRuntimeIdentity": "@gui3/echarts-offline-bridge@5.6.0 (5.6.0-gui3-offline-bridge)",
+      "bridgeStatus": "passed",
+      "renderersVerified": [
+        "canvas",
+        "svg"
+      ],
+      "upstreamECharts560Status": "blocked",
+      "upstreamMissingArchive": "echarts-5.6.0.tgz (+ zrender, tslib)"
+    },
+    {
+      "component": "Heatmap",
+      "decisionId": "matrix",
+      "recipe": "heatmap-matrix-intensity",
+      "runtimeUsed": "bridge",
+      "bridgeRuntimeIdentity": "@gui3/echarts-offline-bridge@5.6.0 (5.6.0-gui3-offline-bridge)",
+      "bridgeStatus": "passed",
+      "renderersVerified": [
+        "canvas",
+        "svg"
+      ],
+      "upstreamECharts560Status": "blocked",
+      "upstreamMissingArchive": "echarts-5.6.0.tgz (+ zrender, tslib)"
+    },
+    {
+      "component": "Sparkline",
+      "decisionId": "sparkline",
+      "recipe": "sparkline-compact-cell",
+      "runtimeUsed": "bridge",
+      "bridgeRuntimeIdentity": "@gui3/echarts-offline-bridge@5.6.0 (5.6.0-gui3-offline-bridge)",
+      "bridgeStatus": "passed",
+      "renderersVerified": [
+        "canvas",
+        "svg"
+      ],
+      "upstreamECharts560Status": "blocked",
+      "upstreamMissingArchive": "echarts-5.6.0.tgz (+ zrender, tslib)"
+    }
+  ],
+  "downstreamSlotInstructions": {
+    "slot02_GeminiCarbonB": {
+      "folderUrl": "https://drive.google.com/drive/folders/1n5ynHHxTkKZUIGBnAob1W6tQkCOqT-mE",
+      "chartsTarballUrl": "https://drive.google.com/file/d/1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC/view",
+      "chartsTarballSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "peerTarballsKitUrl": "https://drive.google.com/file/d/1y7dVIeeon2pLxgis1wKFQoZ608zRKhac/view",
+      "requiredHostRenderer": "svg",
+      "requiredComponent": "LineChart (@gui3/charts or @gui3/charts/LineChart) + @gui3/charts/styles.css",
+      "runtimeLabelRequirement": "Record React 19.2.0 and @gui3/echarts-offline-bridge@5.6.0 (5.6.0-gui3-offline-bridge) with renderer='svg' in host results; keep N10 standalone consumer free of @gui3/charts."
+    },
+    "slot03_Opus55": {
+      "folderUrl": "https://drive.google.com/drive/folders/1W2cnOvOKR6frK3NGu79euVrbIcbOtxKA",
+      "offlineAtlasUrl": "https://drive.google.com/file/d/1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C/view",
+      "offlineAtlasSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "registryUrl": "https://drive.google.com/file/d/1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p/view",
+      "registrySha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+      "verificationNotes": "Verify staged 0.1.0 routes and Row 0/1 Escape focus return in both Chromium and Firefox with external networking disabled; preserve M6-Charts and M6-Table as open."
+    },
+    "slot04_GPTSol62": {
+      "folderUrl": "https://drive.google.com/drive/folders/1DgyRH2CrcdyYvsI1RdKovT8EKWwczEQl",
+      "packageUrl": "https://drive.google.com/file/d/1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC/view",
+      "packageSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "registryUrl": "https://drive.google.com/file/d/1_4mjMAaCds4jrzBut98Z9J9lWxeruV6p/view",
+      "registrySha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+      "offlineAtlasUrl": "https://drive.google.com/file/d/1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C/view",
+      "offlineAtlasSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "stagingNotes": "Bind version-labelled 0.1.0 chooser entries to exact verified hashes above, label bridge runtime (@gui3/echarts-offline-bridge@5.6.0) explicitly, and preserve 0.1.0-alpha.1 routes and archives."
+    }
+  }
+}

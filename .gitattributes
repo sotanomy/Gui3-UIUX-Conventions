@@ -12,6 +12,13 @@
 *.zip binary
 *.bundle binary
 
+# Preserve imported source and evidence bytes, including filed line endings.
+/dev/** -text !eol
+/ideas/** -text !eol
+/latest-standard/** -text !eol
+/control/** -text !eol
+/source-kits/** -text !eol
+
 # Historic mixed-line-ending inputs and third-party notices retain their original bytes.
 /packages/gui3-containers/gui3-ui-container-atlas/public/licenses/codicons-LICENSE.txt -text !eol
 /packages/gui3-primitives/notices/Codicons-CC-BY-4.0.txt -text !eol

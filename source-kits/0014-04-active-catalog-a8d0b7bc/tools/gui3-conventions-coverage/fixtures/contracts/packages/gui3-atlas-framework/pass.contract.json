@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.ATLAS_FRAMEWORK.PASS",
+  "variant": "positive",
+  "package": "@gui3/atlas-framework",
+  "version": "0.1.0-alpha.1",
+  "population": "workingSelection",
+  "rules": [
+    "ARCH-02",
+    "MECH-03",
+    "GOV-COV-001"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./casebook",
+      "./package.json",
+      "./registry",
+      "./styles.css"
+    ],
+    "gui3Peers": {
+      "@gui3/tokens": "0.4.0",
+      "@gui3/ux-core": "0.1.0"
+    },
+    "registeredCasebookIds": [
+      "dialog-return--cleared",
+      "dialog-return--confirm",
+      "dialog-return--ready",
+      "register-draft--applied",
+      "register-draft--pending",
+      "register-draft--stored",
+      "track-settings--cancelled",
+      "track-settings--closed",
+      "track-settings--committed",
+      "track-settings--invalid",
+      "track-settings--open"
+    ],
+    "frameRequestedCaseIds": [
+      "register-draft--pending",
+      "dialog-return--confirm",
+      "track-settings--open"
+    ]
+  },
+  "evaluatedFacts": {
+    "exportsComplete": true,
+    "peersMatchCatalog": true,
+    "allCasesRegistered": true,
+    "sourcePreviewRoundtrip": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.ATLAS_FRAMEWORK.PUBLIC_CONTRACT",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "peersMatchCatalog": true,
+      "allCasesRegistered": true,
+      "sourcePreviewRoundtrip": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "PASS",
+    "findingId": null,
+    "summary": "Packed @gui3/atlas-framework@0.1.0-alpha.1 exposes all 5 public subpaths, pins @gui3/tokens@0.4.0 and @gui3/ux-core@0.1.0, and resolves every frame-referenced state in casebook/registry.json."
+  }
+}

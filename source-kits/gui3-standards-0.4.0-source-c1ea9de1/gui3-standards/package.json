@@ -1,0 +1,16 @@
+{
+  "name": "@gui3/standards",
+  "version": "0.4.0",
+  "description": "Workbench view standards and conformance contract for GUI3 N01",
+  "type": "module",
+  "exports": {
+    "./workbench.json": "./contracts/workbench.json",
+    "./node.graph.json": "./node.graph.json"
+  },
+  "files": ["AGENTS.md", "contracts", "docs", "node.graph.json", "scripts"],
+  "scripts": {
+    "check": "node scripts/check.mjs && node --test scripts/contract-checks.test.mjs",
+    "test": "npm run check"
+  },
+  "engines": { "node": ">=20" }
+}

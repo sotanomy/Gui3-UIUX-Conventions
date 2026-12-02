@@ -1,0 +1,1727 @@
+{
+  "schemaVersion": "1.1.0",
+  "surfacesRequired": [
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11"
+  ],
+  "minJourneysPerSurface": 2,
+  "enginesRequired": [
+    "chromium",
+    "firefox"
+  ],
+  "journeys": [
+    {
+      "id": "N06.COMBOBOX.KEYBOARD",
+      "surface": "N06",
+      "package": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "hostPackages": [
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/tokens@0.4.0",
+        "@gui3/ux-core@0.1.0"
+      ],
+      "layer": 5,
+      "owner": "01",
+      "rules": [
+        "COMP-01",
+        "MECH-03",
+        "STD-REQ-004"
+      ],
+      "controls": [
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "consumers": [
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/tree"
+      ],
+      "sourceRevision": {
+        "atlasMember": "packages/gui3-primitives/GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html",
+        "route": "",
+        "atlasSha256": "497ae61b9bf8311ff0019ab9e7c0f398b3a387046eb4172c8c13ff3d1484254a",
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "latestUrl": "https://drive.google.com/file/d/18k6OzfJAF_UOOaxa8YiKVn7-RWfpoUJ7/view"
+      },
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "viewports": [
+        1200,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeScoped": true,
+      "inputs": [
+        "packages/gui3-primitives/GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html",
+        "packages/gui3-primitives/gui3-primitives-0.1.0-alpha.2.tgz"
+      ],
+      "steps": [
+        {
+          "op": "setTheme",
+          "theme": "dark"
+        },
+        {
+          "op": "setTheme",
+          "theme": "light"
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Inspect a signal"
+          }
+        },
+        {
+          "op": "checkFocus",
+          "target": {
+            "role": "combobox",
+            "name": "Inspect signal"
+          },
+          "fact": "n06ComboboxFocused"
+        },
+        {
+          "op": "fill",
+          "target": {
+            "role": "combobox",
+            "name": "Inspect signal"
+          },
+          "value": "Sample"
+        },
+        {
+          "op": "press",
+          "target": {
+            "role": "combobox",
+            "name": "Inspect signal"
+          },
+          "key": "Escape"
+        },
+        {
+          "op": "checkVisible",
+          "target": {
+            "text": "Capture clock"
+          },
+          "fact": "n06ComboboxEscapePreserved"
+        },
+        {
+          "op": "fill",
+          "target": {
+            "role": "combobox",
+            "name": "Inspect signal"
+          },
+          "value": "Sample"
+        },
+        {
+          "op": "press",
+          "target": {
+            "role": "combobox",
+            "name": "Inspect signal"
+          },
+          "key": "ArrowDown"
+        },
+        {
+          "op": "press",
+          "target": {
+            "role": "combobox",
+            "name": "Inspect signal"
+          },
+          "key": "Enter"
+        },
+        {
+          "op": "checkVisible",
+          "target": {
+            "text": "Sample valid"
+          },
+          "fact": "n06ComboboxCommittedSampleValid"
+        }
+      ],
+      "observedFacts": [
+        "n06ComboboxFocused",
+        "n06ComboboxEscapePreserved",
+        "n06ComboboxCommittedSampleValid"
+      ],
+      "expectedObservation": "Keyboard-only operation of 'Inspect signal' combobox dismisses uncommitted query on Escape (retaining 'Capture clock') and commits 'Sample valid' via ArrowDown + Enter across light/dark themes and 320px/1200px widths.",
+      "fault": "Commit raw filter text on Escape or fail to move active option on ArrowDown, leaving #inspector-heading out of sync.",
+      "expectedFaultFindingId": "FINDING.UI.N06.COMBOBOX_KEYBOARD_CONTRACT",
+      "evidenceRequirement": "Playwright execution record in Chromium and Firefox with observed boolean facts, scoped axe violation count 0, and packed input SHA-256.",
+      "inheritedEvidence": {
+        "reusedCaseId": "demoChecks.guided-combobox",
+        "origin": "packages/gui3-primitives/demo-atlas/test/demo-checks.mjs",
+        "sourceDigest": "497ae61b9bf8311ff0019ab9e7c0f398b3a387046eb4172c8c13ff3d1484254a"
+      },
+      "qaMatrixRef": "X03-UI-N06-1"
+    },
+    {
+      "id": "N06.POPOVER.FOCUS_RETURN",
+      "surface": "N06",
+      "package": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "hostPackages": [
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/tokens@0.4.0",
+        "@gui3/ux-core@0.1.0"
+      ],
+      "layer": 5,
+      "owner": "01",
+      "rules": [
+        "COMP-01",
+        "MECH-03",
+        "QA-REQ-002"
+      ],
+      "controls": [
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "consumers": [
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/tree"
+      ],
+      "sourceRevision": {
+        "atlasMember": "packages/gui3-primitives/GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html",
+        "route": "",
+        "atlasSha256": "497ae61b9bf8311ff0019ab9e7c0f398b3a387046eb4172c8c13ff3d1484254a",
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "latestUrl": "https://drive.google.com/file/d/18k6OzfJAF_UOOaxa8YiKVn7-RWfpoUJ7/view"
+      },
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "viewports": [
+        1200,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeScoped": true,
+      "inputs": [
+        "packages/gui3-primitives/GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html",
+        "packages/gui3-primitives/gui3-primitives-0.1.0-alpha.2.tgz"
+      ],
+      "steps": [
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Try nested overlays"
+          }
+        },
+        {
+          "op": "press",
+          "target": {
+            "role": "button",
+            "name": "Inspector options"
+          },
+          "key": "Enter"
+        },
+        {
+          "op": "wait",
+          "target": {
+            "role": "dialog",
+            "name": "Inspector options"
+          },
+          "state": "visible"
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Restore defaults"
+          }
+        },
+        {
+          "op": "wait",
+          "target": {
+            "role": "dialog",
+            "name": "Restore inspector defaults"
+          },
+          "state": "visible"
+        },
+        {
+          "op": "key",
+          "key": "Escape"
+        },
+        {
+          "op": "checkFocus",
+          "target": {
+            "role": "button",
+            "name": "Restore defaults"
+          },
+          "fact": "n06NestedDialogEscapeFocusedRestore"
+        },
+        {
+          "op": "key",
+          "key": "Escape"
+        },
+        {
+          "op": "wait",
+          "target": {
+            "role": "dialog",
+            "name": "Inspector options"
+          },
+          "state": "hidden"
+        },
+        {
+          "op": "checkFocus",
+          "target": {
+            "role": "button",
+            "name": "Inspector options"
+          },
+          "fact": "n06PopoverEscapeFocusedTrigger"
+        }
+      ],
+      "observedFacts": [
+        "n06NestedDialogEscapeFocusedRestore",
+        "n06PopoverEscapeFocusedTrigger"
+      ],
+      "expectedObservation": "Opening 'Inspector options' popover and nested 'Restore inspector defaults' dialog dismisses one layer per Escape press, restoring activeElement first to 'Restore defaults' and then to 'Inspector options' with 0px header shift.",
+      "fault": "Close both overlay layers on a single Escape or drop returnFocusRef so activeElement falls back to document.body.",
+      "expectedFaultFindingId": "FINDING.UI.N06.POPOVER_FOCUS_RETURN_LOST",
+      "evidenceRequirement": "Playwright execution record in Chromium and Firefox verifying exact ownerDocument.activeElement identity after each Escape dismissal.",
+      "inheritedEvidence": {
+        "reusedCaseId": "demoChecks.nested-overlays",
+        "origin": "packages/gui3-primitives/demo-atlas/test/demo-checks.mjs",
+        "sourceDigest": "497ae61b9bf8311ff0019ab9e7c0f398b3a387046eb4172c8c13ff3d1484254a"
+      },
+      "qaMatrixRef": "X03-UI-N06-2"
+    },
+    {
+      "id": "N07.WORKSPACE",
+      "surface": "N07",
+      "package": "@gui3/containers",
+      "version": "0.1.0-alpha.5",
+      "hostPackages": [
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/tokens@0.4.0",
+        "@gui3/ux-core@0.1.0"
+      ],
+      "layer": 5,
+      "owner": "03",
+      "rules": [
+        "COMP-03",
+        "MECH-03",
+        "ARCH-03"
+      ],
+      "controls": [
+        "UI.WORKBENCH.CHROMIUM",
+        "UI.WORKBENCH.FIREFOX",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "consumers": [],
+      "sourceRevision": {
+        "atlasMember": "packages/gui3-containers/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+        "route": "",
+        "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "latestUrl": "https://drive.google.com/file/d/1-oeLefBKo0dmJ8xECmTC6_-5XQEQJG5q/view?usp=drivesdk"
+      },
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "viewports": [
+        1200,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeScoped": true,
+      "inputs": [
+        "packages/gui3-containers/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+        "packages/gui3-containers/gui3-containers-0.1.0-alpha.5.tgz"
+      ],
+      "steps": [
+        {
+          "op": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Sidebar width"
+          },
+          "value": "320"
+        },
+        {
+          "op": "focus",
+          "target": {
+            "role": "button",
+            "name": "Search"
+          }
+        },
+        {
+          "op": "press",
+          "target": {
+            "role": "button",
+            "name": "Search"
+          },
+          "key": "Enter"
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Analysis"
+          }
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Workspace"
+          }
+        },
+        {
+          "op": "checkAttribute",
+          "target": {
+            "role": "button",
+            "name": "Search"
+          },
+          "attribute": "aria-pressed",
+          "value": "true",
+          "fact": "restoredSearch"
+        },
+        {
+          "op": "focus",
+          "target": {
+            "role": "button",
+            "name": "Choose Workspace view"
+          }
+        },
+        {
+          "op": "press",
+          "target": {
+            "role": "button",
+            "name": "Choose Workspace view"
+          },
+          "key": "Enter"
+        },
+        {
+          "op": "wait",
+          "target": {
+            "role": "dialog"
+          },
+          "state": "visible"
+        },
+        {
+          "op": "key",
+          "key": "Escape"
+        },
+        {
+          "op": "wait",
+          "target": {
+            "role": "dialog"
+          },
+          "state": "hidden"
+        },
+        {
+          "op": "checkFocus",
+          "target": {
+            "role": "button",
+            "name": "Choose Workspace view"
+          },
+          "fact": "focusReturned"
+        }
+      ],
+      "observedFacts": [
+        "restoredSearch",
+        "focusReturned"
+      ],
+      "expectedObservation": "At 320px sidebar width on standalone @gui3/containers@0.1.0-alpha.5, selecting Search under Workspace, switching to Analysis, and returning to Workspace restores aria-pressed='true' on Search, and Escape closes 'Choose Workspace view' returning focus to the chooser button.",
+      "fault": "Reset L2 horizontal view to Explorer on L1 group switch or fail to restore focus to 'Choose Workspace view' on Escape.",
+      "expectedFaultFindingId": "FINDING.UI.N07.NESTED_ACTIVITY_MEMORY_OR_FOCUS",
+      "evidenceRequirement": "Playwright browser report in Chromium and Firefox with restoredSearch: true, focusReturned: true, 0 pageErrors, and 0 external requests.",
+      "inheritedEvidence": {
+        "reusedCaseId": "N07.WORKSPACE",
+        "origin": "tools/design-governance/policy/scenarios.json",
+        "sourceDigest": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037"
+      },
+      "qaMatrixRef": "X03-UI-N07-1"
+    },
+    {
+      "id": "N07.SASH.TOOLBAR_BREAKPOINTS",
+      "surface": "N07",
+      "package": "@gui3/containers",
+      "version": "0.1.0-alpha.5",
+      "hostPackages": [
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/tokens@0.4.0",
+        "@gui3/ux-core@0.1.0"
+      ],
+      "layer": 5,
+      "owner": "01",
+      "rules": [
+        "STD-REQ-004",
+        "COMP-03",
+        "QA-REQ-002"
+      ],
+      "controls": [
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "consumers": [],
+      "sourceRevision": {
+        "atlasMember": "atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html",
+        "route": "#panes",
+        "atlasSha256": "5f1695a410ef51cf28a8a68316c346c4562d95bc45c8f49d88aca2141e13e0e9",
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "latestUrl": "https://drive.google.com/file/d/1ffl4xGcirfHiM_VT92jx1BW-hu0cKErB/view?usp=drivesdk"
+      },
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "viewports": [
+        1200,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeScoped": true,
+      "inputs": [
+        "atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html",
+        "packages/gui3-containers/gui3-containers-0.1.0-alpha.5.tgz"
+      ],
+      "steps": [
+        {
+          "op": "focus",
+          "target": {
+            "role": "separator",
+            "name": "Capture explorer width"
+          }
+        },
+        {
+          "op": "press",
+          "target": {
+            "role": "separator",
+            "name": "Capture explorer width"
+          },
+          "key": "ArrowRight"
+        },
+        {
+          "op": "checkAttribute",
+          "target": {
+            "role": "separator",
+            "name": "Capture explorer width"
+          },
+          "attribute": "aria-valuenow",
+          "value": "244",
+          "fact": "n07SashKeyboardResized"
+        },
+        {
+          "op": "press",
+          "target": {
+            "role": "separator",
+            "name": "Capture explorer width"
+          },
+          "key": "ArrowLeft"
+        },
+        {
+          "op": "checkAttribute",
+          "target": {
+            "role": "separator",
+            "name": "Capture explorer width"
+          },
+          "attribute": "aria-valuenow",
+          "value": "236",
+          "fact": "n07SashArrowLeftRestored"
+        },
+        {
+          "op": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Workspace width"
+          },
+          "value": "735"
+        },
+        {
+          "op": "checkAttribute",
+          "target": {
+            "role": "toolbar",
+            "name": "Capture actions"
+          },
+          "attribute": "data-mode",
+          "value": "short",
+          "fact": "n07ToolbarShortAt735"
+        },
+        {
+          "op": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Workspace width"
+          },
+          "value": "530"
+        },
+        {
+          "op": "setViewport",
+          "width": 320,
+          "height": 820
+        },
+        {
+          "op": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Workspace width"
+          },
+          "value": "320"
+        },
+        {
+          "op": "checkAttribute",
+          "target": {
+            "role": "toolbar",
+            "name": "Capture actions"
+          },
+          "attribute": "data-mode",
+          "value": "icons",
+          "fact": "n07ToolbarIconsAt530And320"
+        },
+        {
+          "op": "setViewport",
+          "width": 1200,
+          "height": 820
+        }
+      ],
+      "observedFacts": [
+        "n07SashKeyboardResized",
+        "n07SashArrowLeftRestored",
+        "n07ToolbarShortAt735",
+        "n07ToolbarIconsAt530And320"
+      ],
+      "expectedObservation": "Keyboard ArrowRight on 'Capture explorer width' separator increments aria-valuenow cleanly, and 'Capture actions' toolbar transitions data-mode from 'full' (736px) to 'short' (735px) and 'icons' (530px and 320px single-row compact ribbon) with 0 axe violations at 320px and 1200px.",
+      "fault": "Disable keyboard ArrowRight handler on separator or misconfigure breakpoint threshold so 735px stays 'full' or 320px wraps to multiple rows.",
+      "expectedFaultFindingId": "FINDING.UI.N07.SASH_OR_TOOLBAR_BREAKPOINT_DRIFT",
+      "evidenceRequirement": "Playwright browser report in Chromium and Firefox with sash aria-valuenow delta > 0, verified data-mode at 736/735/530/320px, and 0 axe violations.",
+      "inheritedEvidence": {
+        "reusedCaseId": "workbench.panes",
+        "origin": "GUI3-Conventions-Coverage-r5-Reference-Tests.zip/browser/verify-atlas.mjs",
+        "sourceDigest": "5f1695a410ef51cf28a8a68316c346c4562d95bc45c8f49d88aca2141e13e0e9"
+      },
+      "qaMatrixRef": "X03-UI-N07-2"
+    },
+    {
+      "id": "N08.COLLAPSE.ZERO_SELECTION",
+      "surface": "N08",
+      "package": "@gui3/tree",
+      "version": "0.1.0-alpha.1",
+      "hostPackages": [
+        "@gui3/tree@0.1.0-alpha.1",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/ux-core@0.1.0"
+      ],
+      "layer": 5,
+      "owner": "01",
+      "rules": [
+        "COMP-03",
+        "MECH-03",
+        "ARCH-03"
+      ],
+      "controls": [
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "consumers": [],
+      "sourceRevision": {
+        "atlasMember": "packages/gui3-tree/GUI3-N08-Tree-Atlas.html",
+        "route": "#collapse",
+        "atlasSha256": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "latestUrl": "https://drive.google.com/file/d/1HhzdHKzwAI13A24A-MWweNyhq2Wkq_Vp/view"
+      },
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "viewports": [
+        1200,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeScoped": true,
+      "inputs": [
+        "packages/gui3-tree/GUI3-N08-Tree-Atlas.html",
+        "packages/gui3-tree/gui3-tree-0.1.0-alpha.1.tgz",
+        "compatibility/gui3-containers-0.1.0-alpha.3.tgz"
+      ],
+      "steps": [
+        {
+          "op": "click",
+          "target": {
+            "role": "treeitem",
+            "name": "CONTROL"
+          }
+        },
+        {
+          "op": "checkAttribute",
+          "target": {
+            "role": "treeitem",
+            "name": "CONTROL"
+          },
+          "attribute": "aria-selected",
+          "value": "true",
+          "fact": "n08SelectedZeroBeforeCollapse"
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Collapse selected branch"
+          }
+        },
+        {
+          "op": "checkAttribute",
+          "target": {
+            "role": "treeitem",
+            "name": "Bank 00 · Control"
+          },
+          "attribute": "aria-expanded",
+          "value": "false",
+          "fact": "n08CollapsedFocusVisibleAncestor"
+        },
+        {
+          "op": "checkVisible",
+          "target": {
+            "testId": "inspected-id",
+            "text": "0"
+          },
+          "fact": "n08RetainedZeroSelection"
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Expand selected branch"
+          }
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Focus selection"
+          }
+        },
+        {
+          "op": "checkAttribute",
+          "target": {
+            "role": "treeitem",
+            "name": "CONTROL"
+          },
+          "attribute": "aria-selected",
+          "value": "true",
+          "fact": "n08RecoveredZeroSelectionAfterExpand"
+        }
+      ],
+      "observedFacts": [
+        "n08SelectedZeroBeforeCollapse",
+        "n08CollapsedFocusVisibleAncestor",
+        "n08RetainedZeroSelection",
+        "n08RecoveredZeroSelectionAfterExpand"
+      ],
+      "expectedObservation": "Selecting leaf 'CONTROL' (numeric node ID 0) and collapsing 'Bank 00 · Control' moves active focus to visible ancestor 51000 while Node inspector retains selected ID 0, and re-expanding restores aria-selected='true' on row 0.",
+      "fault": "Clear caller selection when active descendant unmounts or treat numeric ID 0 as unselected.",
+      "expectedFaultFindingId": "FINDING.UI.N08.COLLAPSE_FOCUS_OR_ZERO_ID_LOST",
+      "evidenceRequirement": "Playwright browser report in Chromium and Firefox verifying aria-activedescendant fallback to 51000 and retained selection ID 0 across collapse/expand.",
+      "inheritedEvidence": {
+        "reusedCaseId": "workflows.collapse",
+        "origin": "development/gui3-tree/qa/workflows.mjs",
+        "sourceDigest": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078"
+      },
+      "qaMatrixRef": "X03-UI-N08-1"
+    },
+    {
+      "id": "N08.FILTER.EXPANSION_ORDER",
+      "surface": "N08",
+      "package": "@gui3/tree",
+      "version": "0.1.0-alpha.1",
+      "hostPackages": [
+        "@gui3/tree@0.1.0-alpha.1",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/ux-core@0.1.0"
+      ],
+      "layer": 5,
+      "owner": "01",
+      "rules": [
+        "COMP-03",
+        "MECH-03",
+        "STD-REQ-004"
+      ],
+      "controls": [
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "consumers": [],
+      "sourceRevision": {
+        "atlasMember": "packages/gui3-tree/GUI3-N08-Tree-Atlas.html",
+        "route": "#filter",
+        "atlasSha256": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "latestUrl": "https://drive.google.com/file/d/1HhzdHKzwAI13A24A-MWweNyhq2Wkq_Vp/view"
+      },
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "viewports": [
+        1200,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeScoped": true,
+      "inputs": [
+        "packages/gui3-tree/GUI3-N08-Tree-Atlas.html",
+        "packages/gui3-tree/gui3-tree-0.1.0-alpha.1.tgz",
+        "compatibility/gui3-containers-0.1.0-alpha.3.tgz"
+      ],
+      "steps": [
+        {
+          "op": "fill",
+          "target": {
+            "role": "searchbox",
+            "name": "Filter nodes"
+          },
+          "value": "LAST_REGISTER"
+        },
+        {
+          "op": "checkCount",
+          "target": {
+            "role": "treeitem"
+          },
+          "count": 3,
+          "fact": "n08FilterProjectedPath"
+        },
+        {
+          "op": "fill",
+          "target": {
+            "role": "searchbox",
+            "name": "Filter nodes"
+          },
+          "value": "no_match_qqqq"
+        },
+        {
+          "op": "checkCount",
+          "target": {
+            "role": "treeitem"
+          },
+          "count": 0,
+          "fact": "n08FilterEmptyOnNoMatch"
+        },
+        {
+          "op": "fill",
+          "target": {
+            "role": "searchbox",
+            "name": "Filter nodes"
+          },
+          "value": ""
+        },
+        {
+          "op": "checkVisible",
+          "target": {
+            "role": "treeitem",
+            "name": "Bank 00 · Control"
+          },
+          "fact": "n08ClearedFilterPreservedExpansionAndOrder"
+        }
+      ],
+      "observedFacts": [
+        "n08FilterProjectedPath",
+        "n08FilterEmptyOnNoMatch",
+        "n08ClearedFilterPreservedExpansionAndOrder"
+      ],
+      "expectedObservation": "Filtering 'Register explorer' for 'LAST_REGISTER' projects the 3-node ancestor path without mutating caller expansion state, handles zero-match queries cleanly, and restores original user expansion and sibling order (CONTROL before STATUS) on clear.",
+      "fault": "Overwrite caller expandedIds during filter projection or reorder siblings alphabetically on filter clear.",
+      "expectedFaultFindingId": "FINDING.UI.N08.FILTER_MUTATED_EXPANSION_OR_ORDER",
+      "evidenceRequirement": "Playwright browser report in Chromium and Firefox verifying 3 projected path nodes, 0 nodes on unmatched filter, and intact expansion + sibling order after clearing filter.",
+      "inheritedEvidence": {
+        "reusedCaseId": "workflows.filter",
+        "origin": "development/gui3-tree/qa/workflows.mjs",
+        "sourceDigest": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078"
+      },
+      "qaMatrixRef": "X03-UI-N08-2"
+    },
+    {
+      "id": "N09.VALIDATION.SUMMARY_REPAIR",
+      "surface": "N09",
+      "package": "@gui3/forms",
+      "version": "0.1.0-alpha.2",
+      "hostPackages": [
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/primitives@0.1.0-alpha.2"
+      ],
+      "layer": 5,
+      "owner": "01",
+      "rules": [
+        "FRM-REQ-001",
+        "FRM-REQ-002",
+        "FRM-REQ-003"
+      ],
+      "controls": [
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "consumers": [],
+      "sourceRevision": {
+        "atlasMember": "packages/gui3-forms/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+        "route": "#focus",
+        "atlasSha256": "044611126a84ea73603237d2d9413e097198ccfb9419f971e872e242fb52db70",
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "latestUrl": "https://drive.google.com/file/d/12dp-VLZWHkSb-7szWqEUPqMN44JGVtqz/view"
+      },
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "viewports": [
+        1040,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeScoped": true,
+      "inputs": [
+        "packages/gui3-forms/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+        "packages/gui3-forms/gui3-forms-0.1.0-alpha.2.tgz",
+        "compatibility/gui3-containers-0.1.0-alpha.3.tgz"
+      ],
+      "steps": [
+        {
+          "op": "click",
+          "frame": "iframe",
+          "target": {
+            "role": "treeitem",
+            "name": "CONTROL"
+          }
+        },
+        {
+          "op": "fill",
+          "frame": "iframe",
+          "target": {
+            "role": "textbox",
+            "name": "Divider"
+          },
+          "value": "99"
+        },
+        {
+          "op": "click",
+          "frame": "iframe",
+          "target": {
+            "role": "button",
+            "name": "Clock settings"
+          }
+        },
+        {
+          "op": "press",
+          "frame": "iframe",
+          "target": {
+            "role": "region",
+            "name": "Validation issues"
+          },
+          "key": "Enter"
+        },
+        {
+          "op": "checkFocus",
+          "frame": "iframe",
+          "target": {
+            "role": "textbox",
+            "name": "Divider"
+          },
+          "fact": "n09SummaryRevealedCollapsedZeroEntityField"
+        },
+        {
+          "op": "fill",
+          "frame": "iframe",
+          "target": {
+            "role": "textbox",
+            "name": "Divider"
+          },
+          "value": "4"
+        },
+        {
+          "op": "press",
+          "frame": "iframe",
+          "target": {
+            "role": "textbox",
+            "name": "Divider"
+          },
+          "key": "Enter"
+        },
+        {
+          "op": "checkValue",
+          "frame": "iframe",
+          "target": {
+            "role": "textbox",
+            "name": "Divider"
+          },
+          "value": "4",
+          "fact": "n09RepairClearedInvalidAndCommitted"
+        }
+      ],
+      "observedFacts": [
+        "n09SummaryRevealedCollapsedZeroEntityField",
+        "n09RepairClearedInvalidAndCommitted"
+      ],
+      "expectedObservation": "Entering invalid Divider '99' on register CONTROL (ID 0), collapsing 'Clock settings', and activating ValidationSummary re-expands the section and focuses the exact Divider input; repairing the value clears aria-invalid and commits cleanly with zero horizontal overflow at 320px.",
+      "fault": "Leave collapsed section closed on ValidationSummary activation (alpha.1 regression) or lose focus after repairing the invalid draft.",
+      "expectedFaultFindingId": "FINDING.UI.N09.COLLAPSED_VALIDATION_FOCUS_FAILURE",
+      "evidenceRequirement": "Playwright browser report in Chromium and Firefox at 320px and 1040px confirming activeElement === Divider input on entityId 0 and clean commit after repair.",
+      "inheritedEvidence": {
+        "reusedCaseId": "forms.validation-focus",
+        "origin": "packages/gui3-forms/demo-atlas/check-browser.cjs",
+        "sourceDigest": "044611126a84ea73603237d2d9413e097198ccfb9419f971e872e242fb52db70"
+      },
+      "qaMatrixRef": "X03-UI-N09-1"
+    },
+    {
+      "id": "N09.DRAFT.RESET_DISCARD",
+      "surface": "N09",
+      "package": "@gui3/forms",
+      "version": "0.1.0-alpha.2",
+      "hostPackages": [
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/primitives@0.1.0-alpha.2"
+      ],
+      "layer": 5,
+      "owner": "01",
+      "rules": [
+        "FRM-REQ-002",
+        "FRM-REQ-004",
+        "MECH-03"
+      ],
+      "controls": [
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "consumers": [],
+      "sourceRevision": {
+        "atlasMember": "packages/gui3-forms/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+        "route": "#inspector",
+        "atlasSha256": "044611126a84ea73603237d2d9413e097198ccfb9419f971e872e242fb52db70",
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "latestUrl": "https://drive.google.com/file/d/12dp-VLZWHkSb-7szWqEUPqMN44JGVtqz/view"
+      },
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "viewports": [
+        1040,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeScoped": true,
+      "inputs": [
+        "packages/gui3-forms/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+        "packages/gui3-forms/gui3-forms-0.1.0-alpha.2.tgz",
+        "compatibility/gui3-containers-0.1.0-alpha.3.tgz"
+      ],
+      "steps": [
+        {
+          "op": "fill",
+          "target": {
+            "role": "textbox",
+            "name": "Trigger threshold"
+          },
+          "value": "17"
+        },
+        {
+          "op": "checkAttribute",
+          "target": {
+            "role": "textbox",
+            "name": "Trigger threshold"
+          },
+          "attribute": "aria-invalid",
+          "value": "true",
+          "fact": "n09InvalidDraftRetainedCommitted"
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Discard invalid drafts"
+          }
+        },
+        {
+          "op": "checkValue",
+          "target": {
+            "role": "textbox",
+            "name": "Trigger threshold"
+          },
+          "value": "128",
+          "fact": "n09DiscardOrEscapeRestoredVisibleValue"
+        }
+      ],
+      "observedFacts": [
+        "n09InvalidDraftRetainedCommitted",
+        "n09DiscardOrEscapeRestoredVisibleValue"
+      ],
+      "expectedObservation": "Entering non-multiple-of-16 draft '17' marks 'Trigger threshold' aria-invalid='true' while committed profile retains 128, and activating 'Discard invalid drafts' (or pressing Escape in NumericField) resets the visible value to '128' and clears validation errors.",
+      "fault": "Retain dirty string '17' in input after activating 'Discard invalid drafts' or overwrite committed 128 with 0.",
+      "expectedFaultFindingId": "FINDING.UI.N09.DRAFT_DISCARD_VISIBLE_VALUE_MISMATCH",
+      "evidenceRequirement": "Playwright browser report in Chromium and Firefox verifying visible input value returns to '128' and committed JSON record remains 128.",
+      "inheritedEvidence": null,
+      "qaMatrixRef": "X03-UI-N09-2"
+    },
+    {
+      "id": "N10.QUERY.SORT_FILTER_ZERO",
+      "surface": "N10",
+      "package": "@gui3/table",
+      "version": "0.1.0-alpha.2",
+      "hostPackages": [
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/tokens@0.4.0"
+      ],
+      "layer": 5,
+      "owner": "01",
+      "rules": [
+        "COMP-03",
+        "MECH-03",
+        "STD-REQ-004"
+      ],
+      "controls": [
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "consumers": [],
+      "sourceRevision": {
+        "atlasMember": "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+        "route": "#local-browse-bulk",
+        "atlasSha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "latestUrl": "https://drive.google.com/file/d/1T4eeMGjJOsYUg_tqVuiMtNtKTBqp3qKB/view"
+      },
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "viewports": [
+        1200,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeScoped": true,
+      "inputs": [
+        "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+        "packages/gui3-table/gui3-table-0.1.0-alpha.2.tgz",
+        "compatibility/gui3-containers-0.1.0-alpha.3.tgz"
+      ],
+      "steps": [
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Row ID"
+          }
+        },
+        {
+          "op": "checkAttribute",
+          "target": {
+            "role": "columnheader",
+            "name": "Row ID",
+            "exact": false
+          },
+          "attribute": "aria-sort",
+          "value": "ascending",
+          "fact": "n10ColumnHeaderAriaSortAscending"
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Row ID"
+          }
+        },
+        {
+          "op": "checkAttribute",
+          "target": {
+            "role": "columnheader",
+            "name": "Row ID",
+            "exact": false
+          },
+          "attribute": "aria-sort",
+          "value": "descending",
+          "fact": "n10ColumnHeaderAriaSortDescending"
+        },
+        {
+          "op": "fill",
+          "target": {
+            "role": "searchbox",
+            "name": "Search rows"
+          },
+          "value": "SYS_CONTROL"
+        },
+        {
+          "op": "checkVisible",
+          "target": {
+            "text": "1 matching rows"
+          },
+          "fact": "n10SortedAndFilteredRowZero"
+        },
+        {
+          "op": "fill",
+          "target": {
+            "role": "searchbox",
+            "name": "Search rows"
+          },
+          "value": ""
+        },
+        {
+          "op": "checkVisible",
+          "target": {
+            "text": "128 matching rows"
+          },
+          "fact": "n10ResetRestoredRowCount"
+        }
+      ],
+      "observedFacts": [
+        "n10ColumnHeaderAriaSortAscending",
+        "n10ColumnHeaderAriaSortDescending",
+        "n10SortedAndFilteredRowZero",
+        "n10ResetRestoredRowCount"
+      ],
+      "expectedObservation": "Sorting 'Row ID' ascending/descending and filtering 'Search rows' for 'SYS_CONTROL' preserves row ID 0 (address 0x0000, reset 0), and clearing search restores all 128 registers with compact 320x40px single-row toolbar geometry.",
+      "fault": "Drop row ID 0 or numeric 0 cells during sort/search comparison or overflow 320px toolbar into multiple rows.",
+      "expectedFaultFindingId": "FINDING.UI.N10.ZERO_ID_SORT_OR_FILTER_FAILURE",
+      "evidenceRequirement": "Playwright browser report in Chromium and Firefox verifying aria-sort transitions, row ID 0 retention under filter, and 320px toolbar check.",
+      "inheritedEvidence": {
+        "reusedCaseId": "table.narrowToolbarFacet",
+        "origin": "packages/gui3-table/qa/fixture-checks.mjs",
+        "sourceDigest": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d"
+      },
+      "qaMatrixRef": "X03-UI-N10-1"
+    },
+    {
+      "id": "N10.BULK.SELECTION_AND_CHART_RETURN",
+      "surface": "N10",
+      "package": "@gui3/table",
+      "version": "0.1.0-alpha.2",
+      "hostPackages": [
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/primitives@0.1.0-alpha.2"
+      ],
+      "layer": 5,
+      "owner": "01",
+      "rules": [
+        "COMP-03",
+        "MECH-03",
+        "ARCH-03"
+      ],
+      "controls": [
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "consumers": [],
+      "sourceRevision": {
+        "atlasMember": "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+        "route": "#local-browse-bulk",
+        "atlasSha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "latestUrl": "https://drive.google.com/file/d/1T4eeMGjJOsYUg_tqVuiMtNtKTBqp3qKB/view"
+      },
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "viewports": [
+        1200,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeScoped": true,
+      "inputs": [
+        "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+        "packages/gui3-table/gui3-table-0.1.0-alpha.2.tgz",
+        "compatibility/gui3-containers-0.1.0-alpha.3.tgz"
+      ],
+      "steps": [
+        {
+          "op": "click",
+          "target": {
+            "role": "checkbox",
+            "name": "Select row 0"
+          }
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "checkbox",
+            "name": "Select row 1"
+          }
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Export 2 selected"
+          }
+        },
+        {
+          "op": "checkVisible",
+          "target": {
+            "text": "2 registers exported."
+          },
+          "fact": "n10BulkSelectionOutcomeVerified"
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Clear selection"
+          }
+        },
+        {
+          "op": "focus",
+          "target": {
+            "role": "button",
+            "name": "Open chart detail for History"
+          }
+        },
+        {
+          "op": "press",
+          "target": {
+            "role": "button",
+            "name": "Open chart detail for History"
+          },
+          "key": "Enter"
+        },
+        {
+          "op": "wait",
+          "target": {
+            "role": "dialog",
+            "name": "Chart detail"
+          },
+          "state": "visible"
+        },
+        {
+          "op": "key",
+          "key": "Escape"
+        },
+        {
+          "op": "wait",
+          "target": {
+            "role": "dialog",
+            "name": "Chart detail"
+          },
+          "state": "hidden"
+        },
+        {
+          "op": "checkFocus",
+          "target": {
+            "role": "button",
+            "name": "Open chart detail for History"
+          },
+          "fact": "n10ChartDialogEscapeReturnedFocus"
+        }
+      ],
+      "observedFacts": [
+        "n10BulkSelectionOutcomeVerified",
+        "n10ChartDialogEscapeReturnedFocus"
+      ],
+      "expectedObservation": "Selecting rows 0 and 1 enables 'Export 2 selected', announces '2 registers exported.', clears cleanly to '0 selected', and pressing Escape on row 0's 'Chart detail' dialog restores focus to the exact invoking History button.",
+      "fault": "Drop row 0 from bulk export payload or fail to restore focus to 'Open chart detail for History' button when closing Chart detail modal.",
+      "expectedFaultFindingId": "FINDING.UI.N10.BULK_ACTION_OR_CHART_DIALOG_FOCUS_LOSS",
+      "evidenceRequirement": "Playwright browser report in Chromium and Firefox verifying bulk status readout, selection reset, and exact trigger focus restoration after Escape.",
+      "inheritedEvidence": {
+        "reusedCaseId": "qa-n11-route.chartDetailReturn",
+        "origin": "atlas/decision-r1/atlas/qa-n11-route.mjs",
+        "sourceDigest": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7"
+      },
+      "qaMatrixRef": "X03-UI-N10-2"
+    },
+    {
+      "id": "N11.BOUNDARY.SPARSE_ZERO_VS_NULL",
+      "surface": "N11",
+      "package": "@gui3/charts",
+      "version": "0.1.0",
+      "hostPackages": [
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/tokens@0.4.0"
+      ],
+      "layer": 5,
+      "owner": "01",
+      "rules": [
+        "CHT-REQ-003",
+        "TOK-REQ-006",
+        "MECH-03"
+      ],
+      "controls": [
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "consumers": [],
+      "sourceRevision": {
+        "atlasMember": "packages/gui3-charts/GUI3-Charts-Atlas-0.1.0.html",
+        "route": "#sparse",
+        "atlasSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "latestUrl": "https://drive.google.com/file/d/1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C/view"
+      },
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "viewports": [
+        1440,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeScoped": true,
+      "inputs": [
+        "packages/gui3-charts/GUI3-Charts-Atlas-0.1.0.html",
+        "packages/gui3-charts/gui3-charts-0.1.0.tgz",
+        "compatibility/gui3-containers-0.1.0-alpha.3.tgz"
+      ],
+      "steps": [
+        {
+          "op": "checkVisible",
+          "target": {
+            "text": "Sparse & missing telemetry samples (0.00 vs null)"
+          },
+          "fact": "n11SparseZeroDistinctFromNullGap"
+        },
+        {
+          "op": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Renderer"
+          },
+          "value": "svg"
+        },
+        {
+          "op": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Theme"
+          },
+          "value": "dark"
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Keyboard Readout"
+          }
+        },
+        {
+          "op": "key",
+          "key": "Home"
+        },
+        {
+          "op": "key",
+          "key": "ArrowRight"
+        },
+        {
+          "op": "checkVisible",
+          "target": {
+            "role": "status"
+          },
+          "fact": "n11KeyboardReadoutAnnouncedPoint"
+        }
+      ],
+      "observedFacts": [
+        "n11SparseZeroDistinctFromNullGap",
+        "n11KeyboardReadoutAnnouncedPoint"
+      ],
+      "expectedObservation": "In GUI3-Charts-Atlas-0.1.0.html#sparse, sample #3 (0.00 ps) renders on the zero baseline while null samples (#5-6, #8, #10) render as broken-line missing-data gaps in both Canvas/SVG and accessible data table, and keyboard navigation on #keyboard announces point win-1.",
+      "fault": "Coerce null samples to 0.00 or connect across null gaps so missing telemetry bursts look like zero-margin readings.",
+      "expectedFaultFindingId": "FINDING.UI.N11.NULL_GAP_RENDERED_AS_ZERO",
+      "evidenceRequirement": "Playwright browser report in Chromium and Firefox across light/dark themes and Canvas/SVG modes verifying 0.00 vs null table/plot parity and keyboard status readout.",
+      "inheritedEvidence": {
+        "reusedCaseId": "charts.playwright-cross-browser",
+        "origin": "packages/gui3-charts/atlas/qa/playwright-cross-browser.mjs",
+        "sourceDigest": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4"
+      },
+      "qaMatrixRef": "X03-UI-N11-1"
+    },
+    {
+      "id": "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY",
+      "surface": "N11",
+      "package": "@gui3/echarts-offline-bridge",
+      "version": "5.6.1",
+      "hostPackages": [
+        "@gui3/echarts-offline-bridge@5.6.1",
+        "@gui3/charts@0.1.0",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/containers@0.1.0-alpha.3"
+      ],
+      "layer": 5,
+      "owner": "01",
+      "rules": [
+        "CHT-REQ-003",
+        "gui3/engine-decoupling",
+        "MECH-03"
+      ],
+      "controls": [
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "consumers": [
+        "@gui3/charts",
+        "@gui3/table"
+      ],
+      "sourceRevision": {
+        "atlasMember": "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+        "route": "#host",
+        "atlasSha256": "6a45dbf6348af53d6ca17861dd06312459cf2efea314c225d56f757632c64c28",
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "latestUrl": "https://drive.google.com/file/d/1q-IaMzNkyTMsp3n262IMFEV8K531udM5/view"
+      },
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "viewports": [
+        1280,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeScoped": true,
+      "inputs": [
+        "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+        "packages/gui3-echarts-offline-bridge/gui3-echarts-offline-bridge-5.6.1.tgz",
+        "packages/gui3-charts/gui3-charts-0.1.0.tgz"
+      ],
+      "steps": [
+        {
+          "op": "select",
+          "frame": "iframe",
+          "target": {
+            "role": "combobox",
+            "name": "Series case"
+          },
+          "value": "f1-interior-zero"
+        },
+        {
+          "op": "click",
+          "frame": "iframe",
+          "target": {
+            "role": "button",
+            "name": "Toggle accessible data table"
+          }
+        },
+        {
+          "op": "checkVisible",
+          "frame": "iframe",
+          "target": {
+            "role": "table"
+          },
+          "fact": "n11BridgeDistinctIdentityVerified"
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "link",
+            "name": "Signal history host"
+          }
+        },
+        {
+          "op": "wait",
+          "frame": "iframe",
+          "target": {
+            "role": "grid"
+          },
+          "state": "visible"
+        },
+        {
+          "op": "key",
+          "key": "Enter"
+        },
+        {
+          "op": "wait",
+          "frame": "iframe",
+          "target": {
+            "role": "dialog"
+          },
+          "state": "visible"
+        },
+        {
+          "op": "click",
+          "frame": "iframe",
+          "target": {
+            "role": "button",
+            "name": "Toggle accessible data table"
+          }
+        },
+        {
+          "op": "key",
+          "key": "Escape"
+        },
+        {
+          "op": "wait",
+          "frame": "iframe",
+          "target": {
+            "role": "dialog"
+          },
+          "state": "hidden"
+        },
+        {
+          "op": "checkVisible",
+          "frame": "iframe",
+          "target": {
+            "testId": "host-runtime"
+          },
+          "fact": "n11IsolatedZeroSvgAndHostEscapeReturnedFocus"
+        }
+      ],
+      "observedFacts": [
+        "n11BridgeDistinctIdentityVerified",
+        "n11IsolatedZeroSvgAndHostEscapeReturnedFocus"
+      ],
+      "expectedObservation": "Packed @gui3/echarts-offline-bridge@5.6.1 Atlas exposes runtime '5.6.1-gui3-offline-bridge' distinct from @gui3/charts@0.1.0, renders isolated interior 0 sample in SVG with 6-row accessible data table parity, and restores focus to the invoking History grid trigger on Escape at 1280px and 320px.",
+      "fault": "Revert bridge to 5.6.0 (dropping isolated zero SVG mark), omit accessible data table rows, or fail to return focus on Escape.",
+      "expectedFaultFindingId": "FINDING.UI.N11.BRIDGE_IDENTITY_OR_ACCESSIBLE_VIEW_FAILURE",
+      "evidenceRequirement": "Playwright browser report in Chromium and Firefox verifying 5.6.1-gui3-offline-bridge runtime string, [data-isolated='true'][data-data-index='3'] SVG mark, 6 accessible table rows, and Escape focus return.",
+      "inheritedEvidence": {
+        "reusedCaseId": "bridge.check-browser",
+        "origin": "packages/gui3-echarts-offline-bridge/demo-atlas/check-browser.mjs",
+        "sourceDigest": "6a45dbf6348af53d6ca17861dd06312459cf2efea314c225d56f757632c64c28"
+      },
+      "qaMatrixRef": "X03-UI-N11-2"
+    },
+    {
+      "id": "STARTER.REGISTER",
+      "surface": "STARTER",
+      "package": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "hostPackages": [
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/tokens@0.4.0",
+        "@gui3/standards@0.4.1",
+        "@gui3/ux-core@0.1.0"
+      ],
+      "layer": 5,
+      "owner": "03",
+      "rules": [
+        "MECH-03",
+        "COMP-01",
+        "TOK-REQ-006"
+      ],
+      "controls": [
+        "UI.WORKBENCH.CHROMIUM",
+        "UI.WORKBENCH.FIREFOX",
+        "UI.SURFACES.CHROMIUM",
+        "UI.SURFACES.FIREFOX"
+      ],
+      "consumers": [],
+      "sourceRevision": {
+        "atlasMember": "assets/starter/preview/index.html",
+        "route": "",
+        "atlasSha256": "d20ee32f2ed9364c26123eab0644c6a612fbd33147767aab398a330e79272c3c",
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "latestUrl": "https://drive.google.com/file/d/188M3MYAHEZDToMuaWy_BWyD3KnjAaDPo/view"
+      },
+      "engines": [
+        "chromium",
+        "firefox"
+      ],
+      "viewports": [
+        1200,
+        320
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "axeScoped": true,
+      "inputs": [
+        "assets/starter/preview/index.html"
+      ],
+      "steps": [
+        {
+          "op": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Register"
+          },
+          "value": "0"
+        },
+        {
+          "op": "focus",
+          "target": {
+            "role": "button",
+            "name": "Inspect selected register"
+          }
+        },
+        {
+          "op": "press",
+          "target": {
+            "role": "button",
+            "name": "Inspect selected register"
+          },
+          "key": "Enter"
+        },
+        {
+          "op": "checkVisible",
+          "target": {
+            "text": "Last inspected register: 0"
+          },
+          "fact": "inspectedZero"
+        }
+      ],
+      "observedFacts": [
+        "inspectedZero"
+      ],
+      "expectedObservation": "Selecting register '0' and pressing Enter on 'Inspect selected register' displays 'Last inspected register: 0' with zero axe violations in Chromium and Firefox.",
+      "fault": "Drop numeric register ID 0 on command invocation (`if (!id) return`) or render an unnamed control failing axe.",
+      "expectedFaultFindingId": "FINDING.UI.STARTER.ZERO_REGISTER_NOT_INSPECTED",
+      "evidenceRequirement": "Playwright browser report in Chromium and Firefox with inspectedZero: true and a11yViolations: 0.",
+      "inheritedEvidence": {
+        "reusedCaseId": "STARTER.REGISTER",
+        "origin": "tools/design-governance/policy/scenarios.json",
+        "sourceDigest": "d20ee32f2ed9364c26123eab0644c6a612fbd33147767aab398a330e79272c3c"
+      },
+      "qaMatrixRef": "PILOT-STARTER-REGISTER"
+    }
+  ]
+}

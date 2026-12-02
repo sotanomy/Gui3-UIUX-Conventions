@@ -13,7 +13,7 @@ py -3 tools/repository/restore-release-assets.py --check --prefix packages/gui3-
 
 Use `python3` on Linux or macOS. Omit `--prefix` to restore all 243 entries. Repeat it to select multiple directories.
 
-**From a ZIP-only checkout**, pass the frozen r3 source companion. Its SHA-256 is `8d7a735fe1511f67da3ace6f4315f5374929495bd58da83e62b4ad680fac520d`. [GUI3-UIUX-Conventions-Source-2026-11-30-r3.zip](https://drive.google.com/file/d/1lEWw4GfNdaNfSfwQylVDwplRsxrX4S5K/view?usp=drivesdk)
+**From a ZIP-only checkout**, pass the frozen r3 source companion. Its SHA-256 is `8d7a735fe1511f67da3ace6f4315f5374929495bd58da83e62b4ad680fac520d`. [GUI3-UIUX-Conventions-Source-2026-11-30-r3.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-UIUX-Conventions-Source-2026-11-30-r3.zip)
 
 ```powershell
 $archive = "C:\Downloads\GUI3-UIUX-Conventions-Source-2026-11-30-r3.zip"

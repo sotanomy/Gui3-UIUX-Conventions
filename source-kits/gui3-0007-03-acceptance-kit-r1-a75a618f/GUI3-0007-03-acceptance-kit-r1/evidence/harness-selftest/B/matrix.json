@@ -1,0 +1,377 @@
+{
+  "environment": {
+    "date": "2026-11-30T13:33:21+00:00",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "git": "git version 2.43.0",
+    "offline": true
+  },
+  "checkerRev": "STAND-IN-B",
+  "checkerCmd": "sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' {case}",
+  "selection": {
+    "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini/selection-mini.json",
+    "sha256": "806c056aae183aa52331ef5ce506948b03e8946bcaed110bbc74332964b0e116",
+    "label": ""
+  },
+  "passed": 0,
+  "total": 13,
+  "rows": [
+    {
+      "case": "N1-raw-bridge-qa-blessed",
+      "change": "added raw bridge QA capture packages/gui3-echarts-offline-bridge/before-5.6.0-f1-index4.svg and rebuilt the candidate manifest, SHA256SUMS and outer receipt",
+      "layer": "selection membership (independent selection)",
+      "expect": "fail",
+      "command": "unshare -rn sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' N1-raw-bridge-qa-blessed",
+      "exit": 1,
+      "seconds": 0.0,
+      "verdict": "FAIL(wrong-layer: generic checksum only)",
+      "missingTokens": [
+        [
+          "packages/gui3-echarts-offline-bridge/before-5.6.0-f1-index4.svg"
+        ]
+      ],
+      "diagnostic": [
+        "ERROR: sha256 mismatch"
+      ],
+      "inputs": {
+        "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "c5da6fc7e650fe17a1a916ea4e5925c9914d24126fd9e74922d2190d7ebb2b6b",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+        "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "cbc9307fe10cc23cab8b41fd758290a84ae549f917b4d608d543d640367b82db",
+        "drive-inventory.json": "39aaae6dc96580640fb9c05368a769ef05d9cc96c4d5bba1c8953b1ac331ddf3"
+      },
+      "reportSha256": null
+    },
+    {
+      "case": "N2-ordinary-unapproved-blessed",
+      "change": "added innocuous packages/gui3-table/notes.md and rebuilt manifest, sums, receipt",
+      "layer": "selection membership (no Dev filename pattern)",
+      "expect": "fail",
+      "command": "unshare -rn sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' N2-ordinary-unapproved-blessed",
+      "exit": 1,
+      "seconds": 0.0,
+      "verdict": "FAIL(wrong-layer: generic checksum only)",
+      "missingTokens": [
+        [
+          "packages/gui3-table/notes.md"
+        ]
+      ],
+      "diagnostic": [
+        "ERROR: sha256 mismatch"
+      ],
+      "inputs": {
+        "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "a4a0aadae7a5858179f34b51d7fd7f6c5ec6dfcde27cbe1119505232ebe444fa",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+        "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "9a9e3d14105d94357ad6152e6741f246d5997e40d3021aeba758f95d2b87ae69",
+        "drive-inventory.json": "39aaae6dc96580640fb9c05368a769ef05d9cc96c4d5bba1c8953b1ac331ddf3"
+      },
+      "reportSha256": null
+    },
+    {
+      "case": "N3-missing-table-demo",
+      "change": "removed packages/gui3-table/GUI3-Table-Atlas-0.1.0-alpha.2.html; manifest, sums and receipt rebuilt",
+      "layer": "required dedicated demo (independent selection)",
+      "expect": "fail",
+      "command": "unshare -rn sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' N3-missing-table-demo",
+      "exit": 1,
+      "seconds": 0.0,
+      "verdict": "FAIL(wrong-layer: generic checksum only)",
+      "missingTokens": [
+        [
+          "@gui3/table",
+          "gui3-table"
+        ],
+        [
+          "packages/gui3-table/GUI3-Table-Atlas-0.1.0-alpha.2.html",
+          "GUI3-Table-Atlas-0.1.0-alpha.2.html"
+        ]
+      ],
+      "diagnostic": [
+        "ERROR: sha256 mismatch"
+      ],
+      "inputs": {
+        "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "72869692b5b36e1008f6e88d7687933002c94a688e18a3ae8a3cf869b0ce2422",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+        "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "06bf04ecfe9e67396c5855a8c69a6c4d72ffd68cf96dc163e759819d28de1363",
+        "drive-inventory.json": "39aaae6dc96580640fb9c05368a769ef05d9cc96c4d5bba1c8953b1ac331ddf3"
+      },
+      "reportSha256": null
+    },
+    {
+      "case": "N4-held-patterns-tarball",
+      "change": "added held @gui3/patterns 0.1.0-alpha.1 tarball (sha256 be066edb8017f9b4e30ef3a0377766bfbc17599401a0660cdbafd135f460aaab) and rebuilt manifest, sums, receipt",
+      "layer": "held package identity",
+      "expect": "fail",
+      "command": "unshare -rn sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' N4-held-patterns-tarball",
+      "exit": 1,
+      "seconds": 0.0,
+      "verdict": "FAIL(wrong-layer: generic checksum only)",
+      "missingTokens": [
+        [
+          "@gui3/patterns",
+          "gui3-patterns",
+          "packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz"
+        ]
+      ],
+      "diagnostic": [
+        "ERROR: sha256 mismatch"
+      ],
+      "inputs": {
+        "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "1f9231d93a1feefdfc334803535eff0d21fbbb1fdcefc69ad0d340a877c3b4d5",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+        "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "19b5560ff590451af692923c927bc854d7243bb21c44c86d4e56af6d7f46a956",
+        "drive-inventory.json": "39aaae6dc96580640fb9c05368a769ef05d9cc96c4d5bba1c8953b1ac331ddf3"
+      },
+      "reportSha256": null
+    },
+    {
+      "case": "N5a-bridge-misplaced-parent",
+      "change": "bridge folder re-parented from Charts to the Latest root in the copied snapshot",
+      "layer": "Drive ownership (snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' N5a-bridge-misplaced-parent",
+      "exit": 1,
+      "seconds": 0.0,
+      "verdict": "FAIL(wrong-layer: generic checksum only)",
+      "missingTokens": [
+        [
+          "MINI-bridge-folder"
+        ],
+        [
+          "MINI-charts-folder",
+          "MINI-latest-root",
+          "parent"
+        ]
+      ],
+      "diagnostic": [
+        "ERROR: sha256 mismatch"
+      ],
+      "inputs": {
+        "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "871150652b4a56da5b477d47e90a241d89deb2d6cab44497d14f47d46c1653b7",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+        "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "a40b43d55e3864c9c1c8dfe4a58f6f0a8c80f5ab55e538d3f10a98420bf4161e",
+        "drive-inventory.json": "00a2c754be2940b7d8175556cf61207978abf4b24f4903427da16793e82d6fe9"
+      },
+      "reportSha256": null
+    },
+    {
+      "case": "N5b-bridge-duplicated",
+      "change": "second gui3-echarts-offline-bridge folder (with copied children) at the Latest root",
+      "layer": "Drive ownership (snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' N5b-bridge-duplicated",
+      "exit": 1,
+      "seconds": 0.0,
+      "verdict": "FAIL(wrong-layer: generic checksum only)",
+      "missingTokens": [
+        [
+          "FIXTURE03-duplicate-bridge-folder",
+          "duplicate",
+          "more than one"
+        ]
+      ],
+      "diagnostic": [
+        "ERROR: sha256 mismatch"
+      ],
+      "inputs": {
+        "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "871150652b4a56da5b477d47e90a241d89deb2d6cab44497d14f47d46c1653b7",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+        "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "a40b43d55e3864c9c1c8dfe4a58f6f0a8c80f5ab55e538d3f10a98420bf4161e",
+        "drive-inventory.json": "6bb03066da0ffb98ff1ce9410057b7d71ac0ccb35a206d6bf20933b7dfcf1ce7"
+      },
+      "reportSha256": null
+    },
+    {
+      "case": "N6-changed-tarball-blessed",
+      "change": "one byte changed inside packages/gui3-charts/gui3-charts-0.1.0.tgz (same name/version); all candidate digests, sums and receipt updated",
+      "layer": "package tarball identity (independent selection)",
+      "expect": "fail",
+      "command": "unshare -rn sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' N6-changed-tarball-blessed",
+      "exit": 1,
+      "seconds": 0.0,
+      "verdict": "FAIL(wrong-layer: generic checksum only)",
+      "missingTokens": [
+        [
+          "@gui3/charts",
+          "packages/gui3-charts/gui3-charts-0.1.0.tgz"
+        ],
+        [
+          "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c"
+        ]
+      ],
+      "diagnostic": [
+        "ERROR: sha256 mismatch"
+      ],
+      "inputs": {
+        "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "15d7b4b25402f58270a005c43f0d0b9dab17a880b13b6035987ca00b0aab237d",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+        "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "8e88c5c55096a2531f65265a6a36bda470c4ce251463a4ab0053bfcebe76c79f",
+        "drive-inventory.json": "39aaae6dc96580640fb9c05368a769ef05d9cc96c4d5bba1c8953b1ac331ddf3"
+      },
+      "reportSha256": null
+    },
+    {
+      "case": "N7-source-zip-other-tree",
+      "change": "repo ZIP from a different Git tree under the expected name, with a matching test receipt",
+      "layer": "source tree (repo ZIP vs recorded tree / bundle)",
+      "expect": "fail",
+      "command": "unshare -rn sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' N7-source-zip-other-tree",
+      "exit": 1,
+      "seconds": 0.0,
+      "verdict": "FAIL(wrong-layer: generic checksum only)",
+      "missingTokens": [
+        [
+          "GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip",
+          "tree"
+        ]
+      ],
+      "diagnostic": [
+        "ERROR: sha256 mismatch"
+      ],
+      "inputs": {
+        "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "18d7ff8e189c62c43d032525e2e7cf7adf90d64bbbf19c6aba5d3bdf7eaee8ff",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "ed4056ebfae4a7083fa82ad7653fd43f35b6a00fac9fb100bba47ba297340ae5",
+        "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "a40b43d55e3864c9c1c8dfe4a58f6f0a8c80f5ab55e538d3f10a98420bf4161e",
+        "drive-inventory.json": "39aaae6dc96580640fb9c05368a769ef05d9cc96c4d5bba1c8953b1ac331ddf3"
+      },
+      "reportSha256": null
+    },
+    {
+      "case": "N8a-stale-release-file-local",
+      "change": "old release file present beside the four r4 files",
+      "layer": "four-file delivery (local folder)",
+      "expect": "fail",
+      "command": "unshare -rn sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' N8a-stale-release-file-local",
+      "exit": 1,
+      "seconds": 0.0,
+      "verdict": "FAIL(wrong-layer: generic checksum only)",
+      "missingTokens": [
+        [
+          "GUI3-Mini-Fixture-2026-11-30-m0.sha256"
+        ]
+      ],
+      "diagnostic": [
+        "ERROR: sha256 mismatch"
+      ],
+      "inputs": {
+        "release/GUI3-Mini-Fixture-2026-11-30-m0.sha256": "4e7c7305ea952ad2bfabaff0c9ef2f64fc4228ce419e56ba2d8cf00b0663e8af",
+        "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "871150652b4a56da5b477d47e90a241d89deb2d6cab44497d14f47d46c1653b7",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+        "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "a40b43d55e3864c9c1c8dfe4a58f6f0a8c80f5ab55e538d3f10a98420bf4161e",
+        "drive-inventory.json": "39aaae6dc96580640fb9c05368a769ef05d9cc96c4d5bba1c8953b1ac331ddf3"
+      },
+      "reportSha256": null
+    },
+    {
+      "case": "N8b-stale-release-file-snapshot",
+      "change": "old release file listed in the releases folder snapshot",
+      "layer": "four-file delivery (Drive snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' N8b-stale-release-file-snapshot",
+      "exit": 1,
+      "seconds": 0.0,
+      "verdict": "FAIL(wrong-layer: generic checksum only)",
+      "missingTokens": [
+        [
+          "GUI3-Mini-Fixture-2026-11-30-m0.sha256",
+          "FIXTURE03-stale-release-file"
+        ]
+      ],
+      "diagnostic": [
+        "ERROR: sha256 mismatch"
+      ],
+      "inputs": {
+        "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "871150652b4a56da5b477d47e90a241d89deb2d6cab44497d14f47d46c1653b7",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+        "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "a40b43d55e3864c9c1c8dfe4a58f6f0a8c80f5ab55e538d3f10a98420bf4161e",
+        "drive-inventory.json": "8d586eab9da004e7f8be215fc34a80c78f0377c34eabc0a58548c2cd70142eb6"
+      },
+      "reportSha256": null
+    },
+    {
+      "case": "N9a-swapped-outer-digests",
+      "change": "repository ZIP and bundle digests exchanged in the outer receipt",
+      "layer": "outer receipt",
+      "expect": "fail",
+      "command": "unshare -rn sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' N9a-swapped-outer-digests",
+      "exit": 1,
+      "seconds": 0.0,
+      "verdict": "FAIL(wrong-layer: generic checksum only)",
+      "missingTokens": [
+        [
+          "GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip",
+          "GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle"
+        ]
+      ],
+      "diagnostic": [
+        "ERROR: sha256 mismatch"
+      ],
+      "inputs": {
+        "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "40ea264b13c065e08cffd1702e655b2904a18b15ad5d8642794913edbe5f5af4",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+        "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "a40b43d55e3864c9c1c8dfe4a58f6f0a8c80f5ab55e538d3f10a98420bf4161e",
+        "drive-inventory.json": "39aaae6dc96580640fb9c05368a769ef05d9cc96c4d5bba1c8953b1ac331ddf3"
+      },
+      "reportSha256": null
+    },
+    {
+      "case": "N9b-wrong-runtime-digest",
+      "change": "incorrect outer digest for the runtime ZIP",
+      "layer": "outer receipt",
+      "expect": "fail",
+      "command": "unshare -rn sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' N9b-wrong-runtime-digest",
+      "exit": 1,
+      "seconds": 0.0,
+      "verdict": "FAIL(wrong-layer: generic checksum only)",
+      "missingTokens": [
+        [
+          "GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip"
+        ]
+      ],
+      "diagnostic": [
+        "ERROR: sha256 mismatch"
+      ],
+      "inputs": {
+        "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "c8b69b0788bdad7b9dceab2b2b714d3aa51a8bba4eea6e431185ac243aae6677",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+        "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "a40b43d55e3864c9c1c8dfe4a58f6f0a8c80f5ab55e538d3f10a98420bf4161e",
+        "drive-inventory.json": "39aaae6dc96580640fb9c05368a769ef05d9cc96c4d5bba1c8953b1ac331ddf3"
+      },
+      "reportSha256": null
+    },
+    {
+      "case": "P0-pristine",
+      "change": "none: byte-identical copies of the delivery files and Drive snapshot",
+      "layer": "all",
+      "expect": "pass",
+      "command": "unshare -rn sh -c 'echo ERROR: sha256 mismatch >&2; exit 1' P0-pristine",
+      "exit": 1,
+      "seconds": 0.0,
+      "verdict": "FAIL(rejected known-good)",
+      "missingTokens": [],
+      "diagnostic": [
+        "ERROR: sha256 mismatch"
+      ],
+      "inputs": {
+        "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "871150652b4a56da5b477d47e90a241d89deb2d6cab44497d14f47d46c1653b7",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+        "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+        "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "a40b43d55e3864c9c1c8dfe4a58f6f0a8c80f5ab55e538d3f10a98420bf4161e",
+        "drive-inventory.json": "39aaae6dc96580640fb9c05368a769ef05d9cc96c4d5bba1c8953b1ac331ddf3"
+      },
+      "reportSha256": null
+    }
+  ]
+}

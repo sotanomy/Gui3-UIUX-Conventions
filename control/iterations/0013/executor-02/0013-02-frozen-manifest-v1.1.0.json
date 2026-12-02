@@ -1,0 +1,455 @@
+{
+  "assignmentDocUrl": "https://docs.google.com/document/d/1KiYQBlvttkqQ8h6AFrlkMuiyNH5UZN6E8yb2eLyhpJY/edit",
+  "blockedEnginesFailedControlsAndActiveHolds": [
+    {
+      "atlas": "GUI3-Charts-Atlas-0.1.0.html#sparse",
+      "atlasSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "caseId": "N11.BOUNDARY.SPARSE_ZERO_VS_NULL",
+      "category": "FAILED_CONTROL",
+      "controlId": "UI.SURFACES.CHROMIUM",
+      "engine": "chromium",
+      "engineVersion": "156.0.8078.73",
+      "findingId": "FINDING.UI.AXE_VIOLATION",
+      "gateDisposition": "FAIL",
+      "owner": "N11 owner + release coordinator (@gui3/charts@0.1.0)",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N11.BOUNDARY.SPARSE_ZERO_VS_NULL --browsers chromium --out test-results/replay-N11.BOUNDARY.SPARSE_ZERO_VS_NULL-chromium",
+      "ruleId": "scrollable-region-focusable",
+      "status": "FAIL",
+      "target": ".gui3-chart-table-wrap"
+    },
+    {
+      "caseIds": [
+        "N06.COMBOBOX.KEYBOARD",
+        "N06.POPOVER.FOCUS_RETURN",
+        "N07.WORKSPACE",
+        "N07.SASH.TOOLBAR_BREAKPOINTS",
+        "N08.COLLAPSE.ZERO_SELECTION",
+        "N08.FILTER.EXPANSION_ORDER",
+        "N09.VALIDATION.SUMMARY_REPAIR",
+        "N09.DRAFT.RESET_DISCARD",
+        "N10.QUERY.SORT_FILTER_ZERO",
+        "N10.BULK.SELECTION_AND_CHART_RETURN",
+        "N11.BOUNDARY.SPARSE_ZERO_VS_NULL",
+        "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY",
+        "STARTER.REGISTER"
+      ],
+      "category": "BLOCKED_ENGINE_HOLD",
+      "controlId": "UI.SURFACES.FIREFOX",
+      "engine": "firefox",
+      "findingId": "ENV.BROWSER_UNAVAILABLE",
+      "gateDisposition": "HOLD",
+      "owner": "02 (runner host provisioning) / 04 (integration & freeze replay)",
+      "recoveryCommand": "npm run browsers",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run browsers && npm run coverage:full -- --browsers firefox --out test-results/replay-firefox",
+      "status": "BLOCKED"
+    },
+    {
+      "category": "RUNTIME_PROVISIONING_HOLD",
+      "findingId": "ENV.NODE24_UNAVAILABLE_ON_HOST",
+      "gateDisposition": "HOLD",
+      "observedNode": "v18.20.4",
+      "owner": "02 (runner host provisioning) / 04 (Node 24 integration & freeze replay)",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm test && npm run coverage:full -- --out test-results/full-1 && npm run coverage:full -- --out test-results/full-2",
+      "requiredNode": ">=24.0.0",
+      "status": "HOLD"
+    },
+    {
+      "caseId": "VISUAL.N13",
+      "category": "VISUAL_BASELINE_HOLD",
+      "controlId": "VISUAL.N13",
+      "findingId": "FINDING.N13.UNQUALIFIED_VISUAL_BASELINE",
+      "gateDisposition": "HOLD",
+      "owner": "02 (renderer/fixture) / N13 owner (@gui3/qa@0.1.0-alpha.1) / 03 (review)",
+      "reason": "Mismatch ratios across light-plus, dark-plus, hc-light, and hc-dark exceed 0.001 budget on non-baseline renderer and archived hc-dark fixture retains aria-required-children until N13 visual qualification evidence exists.",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case VISUAL.N13 --out test-results/replay-VISUAL.N13",
+      "status": "HOLD"
+    }
+  ],
+  "commandsAndExits": [
+    {
+      "command": "npm run check && npm test && npm run verify:release:test",
+      "cwd": ".",
+      "exitCode": 0,
+      "label": "Root r5 preservation checks (check, test, verify:release:test)"
+    },
+    {
+      "command": "npm ci --cache /tmp/fresh-npm-cache-v11 --offline --strict-peer-deps --ignore-scripts --no-audit --no-fund",
+      "cwd": "tools/gui3-conventions-coverage",
+      "exitCode": 0,
+      "label": "Offline npm ci in clean candidate checkout"
+    },
+    {
+      "command": "node catalog/validate-catalog.mjs --json --verify-negative-controls",
+      "cwd": "tools/gui3-conventions-coverage",
+      "exitCode": 0,
+      "label": "Executor 01 v1.1.0 catalog & negative-control validation (direct and symlinked)"
+    },
+    {
+      "command": "npm test",
+      "cwd": "tools/gui3-conventions-coverage",
+      "exitCode": 0,
+      "label": "Executor 02 unit, 14-node dependency graph, 26 contracts, 18 DSL cases, and browser fault-injection suite (8/8 pass)"
+    },
+    {
+      "command": "npm run coverage:full -- --out test-results/full-1 && npm run coverage:full -- --out test-results/full-2",
+      "cwd": "tools/gui3-conventions-coverage",
+      "decision": "FAIL",
+      "exitCode": 1,
+      "label": "Full dual-engine replay #1 & #2 (26/26 contracts PASS, Chromium 12/13 PASS + 1/13 FAIL on N11 scrollable-region-focusable, Firefox 13/13 BLOCKED/HOLD, VISUAL.N13 HOLD; byte-identical)",
+      "normalizedReportSha256": "326db49f28d704471684a7ab3e0e92645150ed8b8b891815f05d87ec978251b3"
+    },
+    {
+      "command": "npm run coverage:full -- --browsers chromium --out test-results/full-chromium-1 && npm run coverage:full -- --browsers chromium --out test-results/full-chromium-2",
+      "cwd": "tools/gui3-conventions-coverage",
+      "decision": "FAIL",
+      "exitCode": 1,
+      "label": "Full Chromium replay #1 & #2 (26/26 contracts PASS, 12/13 journeys PASS + 1/13 FAIL on N11 scrollable-region-focusable, VISUAL.N13 HOLD; byte-identical)",
+      "normalizedReportSha256": "6d11ee44635919716fc8ccefa1dffadafa1235d907a4011613e41f19d203a1bc"
+    },
+    {
+      "command": "npm run coverage:changed -- --base refs/tags/release/repo-2026-12-01-r5 --head refs/tags/release/repo-2026-12-01-r5 --out test-results/changed-unchanged-1",
+      "cwd": "tools/gui3-conventions-coverage",
+      "decision": "NO_CHANGE",
+      "exitCode": 0,
+      "label": "Incremental unchanged r5..r5 replay #1 & #2 (0 development cases selected; byte-identical)",
+      "normalizedReportSha256": "f87a57c61a36042b0b4e159b501f20acc1f4d957ee7af0a31b18fa1a86025be6"
+    },
+    {
+      "command": "npm run coverage:changed -- --base 9146624aede89d62e8936964dddaf68a48de64d7 --head 2c5a47f0238792a1aa3399b8fea9bc452d076af4 --browsers chromium --out test-results/changed-alpha5-chromium-1",
+      "cwd": "tools/gui3-conventions-coverage",
+      "decision": "PASS",
+      "exitCode": 0,
+      "label": "Incremental standalone @gui3/containers@0.1.0-alpha.5 impact in Chromium #1 & #2 (selects @gui3/containers alone = 2/2 contracts + 2/2 N07 journeys PASS; byte-identical)",
+      "normalizedReportSha256": "08c4f930f01b3881632ad748a09462690caf6cf8eb190d1d2bb5b81eb4c72f8d"
+    },
+    {
+      "command": "npm run coverage:changed -- --base 9146624aede89d62e8936964dddaf68a48de64d7 --head aacb5a1d598eec39c34692d7958a982b5397e835 --out test-results/changed-alpha3-dual-1",
+      "cwd": "tools/gui3-conventions-coverage",
+      "decision": "FAIL",
+      "exitCode": 1,
+      "label": "Incremental compatibility @gui3/containers@0.1.0-alpha.3 impact dual-engine #1 & #2 (selects charts, containers, forms, table, tree = 10/10 contracts PASS, Chromium 8/9 PASS + N11 axe FAIL, Firefox 9/9 BLOCKED/HOLD; byte-identical)",
+      "normalizedReportSha256": "8f5ed5799189c6670227e12ae53e82d3b58cd14763a0aad17c97c5835b8638b5"
+    },
+    {
+      "command": "npm run coverage:changed -- --drive-base fixtures/browser/snapshots/latest-previous.json --drive-head fixtures/browser/snapshots/latest-coverage.json --out test-results/changed-missing-mapping-1",
+      "cwd": "tools/gui3-conventions-coverage",
+      "decision": "HOLD",
+      "exitCode": 1,
+      "label": "Incremental missing-mapping block check #1 & #2 (Drive snapshot delta without decisions -> HOLD; byte-identical)",
+      "normalizedReportSha256": "3264ecb69f9dda3a2d8f5171d0420aceaf16e11073d3973ec09bf5d3c43d8172"
+    }
+  ],
+  "deliverables": {
+    "bundle": {
+      "bytes": 6408866,
+      "file": "0013-02-conventions-coverage-runner-v1.1.0.bundle",
+      "sha256": "5ff8f02c72dac50390285ede5fc06c6a06eef4228a5bfe1960fc02781496357a"
+    },
+    "evidenceArchive": {
+      "bytes": 1045650,
+      "file": "0013-02-v1.1.0-evidence-reports.zip",
+      "sha256": "4f5f14a1fabc20411e3b0b9a6231b2c3b232c7af7a9806785f8dd0a43f20febb"
+    },
+    "normalizedReports": {
+      "changedAlpha3CompatibilityReport": {
+        "bytes": 58953,
+        "file": "0013-02-v1.1.0-changed-alpha3-compatibility.normalized.json",
+        "sha256": "8f5ed5799189c6670227e12ae53e82d3b58cd14763a0aad17c97c5835b8638b5"
+      },
+      "changedAlpha5StandaloneReport": {
+        "bytes": 15124,
+        "file": "0013-02-v1.1.0-changed-alpha5-standalone.normalized.json",
+        "sha256": "08c4f930f01b3881632ad748a09462690caf6cf8eb190d1d2bb5b81eb4c72f8d"
+      },
+      "changedMissingMappingHoldReport": {
+        "bytes": 8892,
+        "file": "0013-02-v1.1.0-changed-missing-mapping-hold.normalized.json",
+        "sha256": "3264ecb69f9dda3a2d8f5171d0420aceaf16e11073d3973ec09bf5d3c43d8172"
+      },
+      "changedUnchangedReport": {
+        "bytes": 8198,
+        "file": "0013-02-v1.1.0-changed-unchanged.normalized.json",
+        "sha256": "f87a57c61a36042b0b4e159b501f20acc1f4d957ee7af0a31b18fa1a86025be6"
+      },
+      "fullChromiumReport": {
+        "bytes": 75260,
+        "file": "0013-02-v1.1.0-full-chromium-report.normalized.json",
+        "sha256": "6d11ee44635919716fc8ccefa1dffadafa1235d907a4011613e41f19d203a1bc"
+      },
+      "fullDualReport": {
+        "bytes": 99046,
+        "file": "0013-02-v1.1.0-full-dual-report.normalized.json",
+        "sha256": "326db49f28d704471684a7ab3e0e92645150ed8b8b891815f05d87ec978251b3"
+      }
+    },
+    "patch": {
+      "bytes": 8651770,
+      "file": "0013-02-conventions-coverage-runner-v1.1.0.patch",
+      "sha256": "799dce88a5fa3e0dba882a28bda1b63e1b50e9024b9a974d8f2946e1acb7a23c"
+    },
+    "patchGz": {
+      "bytes": 6728950,
+      "file": "0013-02-conventions-coverage-runner-v1.1.0.patch.gz",
+      "sha256": "4120016e7cae864421ec0e7cdc53aae402800ae0692bb26168f85f6a27d0319a"
+    },
+    "patchPart0": {
+      "bytes": 4500000,
+      "file": "0013-02-conventions-coverage-runner-v1.1.0.patch.part0",
+      "sha256": "9203cf417ec2bf58410fa3974e301258af59b03b7d1865eb099dac79f0b931d1"
+    },
+    "patchPart1": {
+      "bytes": 4151770,
+      "file": "0013-02-conventions-coverage-runner-v1.1.0.patch.part1",
+      "sha256": "3f17f0dbf982c3b2292a5677562a9af1bfc8f57f36a9e29981aa06488e1ab2dc"
+    }
+  },
+  "driveUploadsVerified": {
+    "bundle": {
+      "bytes": 6408866,
+      "driveId": "1DdJS5oJInglpJqCQU_X6AXAjrbyJREQz",
+      "file": "0013-02-conventions-coverage-runner-v1.1.0.bundle",
+      "prerequisiteCommit": "a39a7a6561cba074f4f510c468a856d6ecd0b3e0",
+      "readbackVerified": true,
+      "sha256": "5ff8f02c72dac50390285ede5fc06c6a06eef4228a5bfe1960fc02781496357a",
+      "url": "https://drive.google.com/file/d/1DdJS5oJInglpJqCQU_X6AXAjrbyJREQz/view?usp=drivesdk"
+    },
+    "evidenceArchive": {
+      "bytes": 1045650,
+      "driveId": "1xiVnFb1eFj278IX-18TxQi918W2mQYXr",
+      "file": "0013-02-v1.1.0-evidence-reports.zip",
+      "sha256": "4f5f14a1fabc20411e3b0b9a6231b2c3b232c7af7a9806785f8dd0a43f20febb",
+      "url": "https://drive.google.com/file/d/1xiVnFb1eFj278IX-18TxQi918W2mQYXr/view?usp=drivesdk"
+    },
+    "normalizedReportsDriveUrls": {
+      "changedAlpha3CompatibilityReport": "https://drive.google.com/file/d/19CQWtQm-WWe0fuPqgsfFforNMtIyj96M/view?usp=drivesdk",
+      "changedAlpha5StandaloneReport": "https://drive.google.com/file/d/1LSU-IUx5UaDi2HVwHiuUvRMmAd4Pln4l/view?usp=drivesdk",
+      "changedMissingMappingHoldReport": "https://drive.google.com/file/d/1fKDG23uNjb2EwkYOno0sHyrKUTlxGHCj/view?usp=drivesdk",
+      "changedUnchangedReport": "https://drive.google.com/file/d/12M4crkKrFE_SpIscReHmVdgdOzCYrjJp/view?usp=drivesdk",
+      "fullChromiumReport": "https://drive.google.com/file/d/1DlDibvnkZpPU1WoL37gqtvkAPsV8YZQ1/view?usp=drivesdk",
+      "fullDualReport": "https://drive.google.com/file/d/11mV3DQ8AXm_Bp5rta2MUFzUKrE0MUTIK/view?usp=drivesdk"
+    },
+    "patchGz": {
+      "bytes": 6728950,
+      "decompressCommand": "gzip -dc 0013-02-conventions-coverage-runner-v1.1.0.patch.gz > 0013-02-conventions-coverage-runner-v1.1.0.patch",
+      "driveId": "167QqtaeLwwnT58h8-fnuFvfbVCQz7_5V",
+      "file": "0013-02-conventions-coverage-runner-v1.1.0.patch.gz",
+      "sha256": "4120016e7cae864421ec0e7cdc53aae402800ae0692bb26168f85f6a27d0319a",
+      "uncompressedPatchBytes": 8651770,
+      "uncompressedPatchSha256": "799dce88a5fa3e0dba882a28bda1b63e1b50e9024b9a974d8f2946e1acb7a23c",
+      "url": "https://drive.google.com/file/d/167QqtaeLwwnT58h8-fnuFvfbVCQz7_5V/view?usp=drivesdk"
+    },
+    "patchParts": [
+      {
+        "bytes": 4500000,
+        "driveId": "1nBZcyWfIJ2sBTtDHYGI4VMr2ArWzEQvS",
+        "file": "0013-02-conventions-coverage-runner-v1.1.0.patch.part0",
+        "sha256": "9203cf417ec2bf58410fa3974e301258af59b03b7d1865eb099dac79f0b931d1",
+        "url": "https://drive.google.com/file/d/1nBZcyWfIJ2sBTtDHYGI4VMr2ArWzEQvS/view?usp=drivesdk"
+      },
+      {
+        "bytes": 4151770,
+        "driveId": "1CNJPfbUO04vL5l6NmMfP-ikKhexJtgJg",
+        "file": "0013-02-conventions-coverage-runner-v1.1.0.patch.part1",
+        "sha256": "3f17f0dbf982c3b2292a5677562a9af1bfc8f57f36a9e29981aa06488e1ab2dc",
+        "url": "https://drive.google.com/file/d/1CNJPfbUO04vL5l6NmMfP-ikKhexJtgJg/view?usp=drivesdk"
+      }
+    ],
+    "patchReassemblyCommand": "cat 0013-02-conventions-coverage-runner-v1.1.0.patch.part0 0013-02-conventions-coverage-runner-v1.1.0.patch.part1 > 0013-02-conventions-coverage-runner-v1.1.0.patch"
+  },
+  "environmentActuallyTested": {
+    "browsersTested": {
+      "chromium": "HeadlessChromium 156.0.8078.73 (/usr/bin/chromium) \u2014 12/13 UI journeys PASS, 1/13 FAIL (N11.BOUNDARY.SPARSE_ZERO_VS_NULL on axe rule scrollable-region-focusable targeting .gui3-chart-table-wrap), VISUAL.N13 HOLD",
+      "firefox": "HOLD / BLOCKED (ENV.BROWSER_UNAVAILABLE) \u2014 Firefox executable is not installed on offline Executor 02 Linux VM; all 13 journeys retain HOLD (never PASS or silent SKIP) with owner and exact replay command."
+    },
+    "gitVersion": "2.39.5",
+    "node24RequirementStatus": "HOLD \u2014 Executor 02 offline Linux sandbox provides /usr/bin/node v18.20.4 only (no Node 24 binary or outbound network). Runner code is verified ESM/Node 18+ and Node 24 compatible; recorded in run-meta.json as ENV.NODE24_UNAVAILABLE_ON_HOST (HOLD) for Node 24 replay by Executor 04 / Executor 03 on commit 9146624aede89d62e8936964dddaf68a48de64d7.",
+    "nodeVersionObserved": "v18.20.4",
+    "npmVersion": "9.2.0",
+    "operatingSystemsNotDirectlyExecutedHere": [
+      "Windows native PowerShell (commands supplied below)",
+      "macOS"
+    ],
+    "operatingSystemsTested": [
+      "Linux x86_64 (Debian GNU/Linux 12 bookworm)"
+    ]
+  },
+  "executor": "Gemini Carbon B",
+  "executor01CatalogBinding": {
+    "catalogCommit": "a39a7a6561cba074f4f510c468a856d6ecd0b3e0",
+    "catalogDigestSha256": "b7d0ce797fce4843777bd37d38ba70163495d3d58f7dbf422da87b5d4951bbc4",
+    "catalogIndexBytes": 19123,
+    "catalogIndexGitBlob": "b063b7d852f1599190546e8ab3f958b07e412f55",
+    "catalogIndexPath": "tools/gui3-conventions-coverage/catalog/index.json",
+    "catalogIndexSha256": "8617c8ceffca7fa2c0c52461d57ba80937cdede738e523d35dfcac2a0ce22751",
+    "catalogTree": "cd2a7bc5473b827d21be26988c7c2b947c599d46",
+    "frozenManifestBytes": 51662,
+    "frozenManifestDriveId": "16FnsmIClMvoCacVcXskA70ADs8qvKEKc",
+    "frozenManifestDriveUrl": "https://drive.google.com/file/d/16FnsmIClMvoCacVcXskA70ADs8qvKEKc/view?usp=drivesdk",
+    "frozenManifestFile": "0013-01-frozen-manifest-v1.1.0.json",
+    "frozenManifestSha256": "b42b5d2502b04361919d05b940325b8d5b458a9dfb177fed66838250acdf6958",
+    "outputFolderUrl": "https://drive.google.com/drive/folders/1JxLIBeyVqPkjEKMm6QV3MOST_wciGNzm",
+    "patchBytes": 665291,
+    "patchDriveId": "1MxANBVu9NOg2xBoK0MvmY34LGp68-GhD",
+    "patchDriveUrl": "https://drive.google.com/file/d/1MxANBVu9NOg2xBoK0MvmY34LGp68-GhD/view?usp=drivesdk",
+    "patchFile": "0013-01-conventions-coverage-catalog-v1.1.0.patch",
+    "patchSha256": "80b8b2ee3d0c039018932fd35986d8ff76667c523b4a1b2df02a65e40c224bab",
+    "readOnlyVerified": true,
+    "schemaVersion": "1.1.0"
+  },
+  "findingsStatus": {
+    "F-03-001": "CLOSED \u2014 Symlink-safe isMainModule() in runner/cli.mjs and runner/delta-cli.mjs + symlink regression test.",
+    "F-03-002": "CLOSED \u2014 14/14 version-scoped node parity with v1.1.0 catalog/dependency-graph.json (alpha.5 standalone selects @gui3/containers alone; alpha.3 compatibility selects @gui3/charts, @gui3/containers, @gui3/forms, @gui3/table, @gui3/tree).",
+    "F-03-003": "CLOSED \u2014 Scenario DSL v2 validates all 18 v1.1.0 dsl-extension-cases.json cases (9 PASS + 9 FAULT returning FINDING.DSL.INVALID_STEP_SCHEMA).",
+    "F-03-005": "CARRIED_AS_HOLD \u2014 VISUAL.N13 rendered as HOLD (FINDING.N13.UNQUALIFIED_VISUAL_BASELINE) until required qualification evidence exists.",
+    "F-03-006": "CLOSED \u2014 Repaired runner commit 9146624aede89d62e8936964dddaf68a48de64d7 descends directly from 01 active v1.1.0 commit a39a7a6561cba074f4f510c468a856d6ecd0b3e0; 04 intake.mjs exits 0 (IDENTITY_ELIGIBLE_FOR_04_PRE_REVIEW).",
+    "F-03-008": "RECORDED_AS_HOLD_FOR_04_AND_03_REPLAY \u2014 Firefox unavailable and Node is v18.20.4 on offline 02 sandbox VM; all 13 Firefox journey entries retain HOLD (ENV.BROWSER_UNAVAILABLE) with exact Node 24 + Firefox replay commands.",
+    "F-03-009": "CLOSED_IN_RUNNER_AND_ROUTED_TO_N11_OWNER \u2014 Removed .gui3-chart-table-wrap pre-axe close; N11 scoped scan keeps scrollable-region-focusable enabled across initial #sparse and final states, fails N11.BOUNDARY.SPARSE_ZERO_VS_NULL with FINDING.UI.AXE_VIOLATION, and routes the violation to N11 owner + release coordinator (@gui3/charts@0.1.0) with exact replay."
+  },
+  "git": {
+    "ancestryCheckCommand": "git merge-base --is-ancestor a39a7a6561cba074f4f510c468a856d6ecd0b3e0 9146624aede89d62e8936964dddaf68a48de64d7",
+    "ancestryCheckExitCode": 0,
+    "ancestryNote": "Repaired 02 commit 9146624aede89d62e8936964dddaf68a48de64d7 descends directly from active 01 v1.1.0 catalog commit a39a7a6561cba074f4f510c468a856d6ecd0b3e0 with 0 overlap across 71 owned paths and 0 changes to catalog/, fixtures/contracts/, tools/conformance/, or tools/design-governance/.",
+    "author": "Gemini Carbon B (Executor 02) <executor-02@gui3.local>",
+    "authorTimestamp": "Wed, 02 Dec 2026 06:45:00 +0000",
+    "base": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+    "baseTag": "release/repo-2026-12-01-r5",
+    "baseTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+    "changedPaths": [
+      "tools/gui3-conventions-coverage/fixtures/browser/.gitignore",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-Atlas-Framework-Demo.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-Charts-Atlas-0.1.0.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-Lint-0.1.0-Rule-Atlas-1.0.0.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-N03-Tokens-0.4.0-Atlas.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-N08-Tree-Atlas.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-N13-QA-Conformance-Atlas.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-Standards-Demo-Atlas-0.4.1.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/GUI3-UX-Core-Atlas-0.2.0.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/atlases/host-offline-bridge-5.6.1.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/n13/dark-plus-baseline.png",
+      "tools/gui3-conventions-coverage/fixtures/browser/n13/hc-dark-baseline.png",
+      "tools/gui3-conventions-coverage/fixtures/browser/n13/hc-light-baseline.png",
+      "tools/gui3-conventions-coverage/fixtures/browser/n13/light-plus-baseline.png",
+      "tools/gui3-conventions-coverage/fixtures/browser/n13/n13-offline-visual-fixture.html.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/n13/visual-baseline.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/release-inputs.lock.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/coverage-decisions.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/latest-coverage.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/latest-previous.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/missing-guide.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/pilot-decisions.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/pilot-latest-after.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/pilot-latest-before.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/pilot-missing-mapping.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/r5-pilot-registry/assets/repository/package-catalog.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/r5-pilot-registry/policy/controls.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/r5-pilot-registry/policy/package-coverage.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/r5-pilot-registry/policy/required.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/r5-pilot-registry/policy/scenarios.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/snapshots/r5-pilot-registry/provenance.json",
+      "tools/gui3-conventions-coverage/fixtures/browser/starter/preview/index.html",
+      "tools/gui3-conventions-coverage/fixtures/browser/starter/preview/inspector.css.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/starter/preview/inspector.js.gz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-atlas-framework-0.1.0-alpha.1.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-charts-0.1.0.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-containers-0.1.0-alpha.3.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-containers-0.1.0-alpha.5.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-echarts-offline-bridge-5.6.1.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-forms-0.1.0-alpha.2.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-lint-0.1.0.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-primitives-0.1.0-alpha.2.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-qa-0.1.0-alpha.1.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-standards-0.4.1.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-table-0.1.0-alpha.2.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-tokens-0.4.0.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-tree-0.1.0-alpha.1.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/tarballs/gui3-ux-core-0.1.0.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/vendor/axe-core-4.11.0.tgz",
+      "tools/gui3-conventions-coverage/fixtures/browser/vendor/playwright-core-1.58.2.tgz",
+      "tools/gui3-conventions-coverage/package-lock.json",
+      "tools/gui3-conventions-coverage/package.json",
+      "tools/gui3-conventions-coverage/runner/asset-resolver.mjs",
+      "tools/gui3-conventions-coverage/runner/browser-adapter.mjs",
+      "tools/gui3-conventions-coverage/runner/catalog-loader.mjs",
+      "tools/gui3-conventions-coverage/runner/cli.mjs",
+      "tools/gui3-conventions-coverage/runner/contracts-runner.mjs",
+      "tools/gui3-conventions-coverage/runner/delta-adapter.mjs",
+      "tools/gui3-conventions-coverage/runner/delta-cli.mjs",
+      "tools/gui3-conventions-coverage/runner/dsl-schema.mjs",
+      "tools/gui3-conventions-coverage/runner/report.mjs",
+      "tools/gui3-conventions-coverage/runner/shared.mjs",
+      "tools/gui3-conventions-coverage/tests/delta-and-contracts.test.mjs",
+      "tools/gui3-conventions-coverage/tests/dsl-and-browser.test.mjs",
+      "tools/gui3-conventions-coverage/tests/seed-catalog/catalog.json"
+    ],
+    "changedPathsCount": 71,
+    "commit": "9146624aede89d62e8936964dddaf68a48de64d7",
+    "ownedRoots": [
+      "tools/gui3-conventions-coverage/package.json",
+      "tools/gui3-conventions-coverage/package-lock.json",
+      "tools/gui3-conventions-coverage/runner/",
+      "tools/gui3-conventions-coverage/tests/",
+      "tools/gui3-conventions-coverage/fixtures/browser/"
+    ],
+    "parent": "a39a7a6561cba074f4f510c468a856d6ecd0b3e0",
+    "parentTree": "cd2a7bc5473b827d21be26988c7c2b947c599d46",
+    "testedCombinedRevision": "9146624aede89d62e8936964dddaf68a48de64d7",
+    "testedCombinedTree": "8a2f9d57300090dc57f4d5414cda4e1b03a500ee",
+    "tree": "8a2f9d57300090dc57f4d5414cda4e1b03a500ee"
+  },
+  "iteration": "0013",
+  "iteration0014AssignmentDocUrl": "https://docs.google.com/document/d/1bDnKQT_QWXzQONIW-PbQZBdJ95Dyxutodcl8xgEfvO0/edit",
+  "iteration0014HandoffFolderUrl": "https://drive.google.com/drive/folders/1KVDSKktwZjHcaj2DKlHPnxP4qAf-bxzV",
+  "offlineProvisionedHostReplayCommands": {
+    "posixBash": [
+      "git checkout -B iter-0013-combined refs/tags/release/repo-2026-12-01-r5",
+      "GIT_COMMITTER_NAME=\"Gemini Carbon A (Executor 01)\" GIT_COMMITTER_EMAIL=\"executor-01@gui3.local\" git -c commit.gpgsign=false am --committer-date-is-author-date 0013-01-conventions-coverage-catalog-v1.1.0.patch",
+      "git fetch 0013-02-conventions-coverage-runner-v1.1.0.bundle HEAD && git merge --ff-only FETCH_HEAD",
+      "git merge-base --is-ancestor a39a7a6561cba074f4f510c468a856d6ecd0b3e0 HEAD",
+      "cd tools/gui3-conventions-coverage",
+      "npm ci --cache /tmp/gui3-empty-cache --offline --strict-peer-deps --ignore-scripts --no-audit --no-fund",
+      "# On a provisioned Node 24 host if browsers are not cached: npm run browsers",
+      "npm test",
+      "npm run coverage:full -- --out test-results/full-1",
+      "npm run coverage:full -- --out test-results/full-2",
+      "cmp -s test-results/full-1/report.normalized.json test-results/full-2/report.normalized.json"
+    ],
+    "windowsPowerShell": [
+      "git checkout -B iter-0013-combined refs/tags/release/repo-2026-12-01-r5",
+      "$env:GIT_COMMITTER_NAME=\"Gemini Carbon A (Executor 01)\"; $env:GIT_COMMITTER_EMAIL=\"executor-01@gui3.local\"; git -c commit.gpgsign=false am --committer-date-is-author-date .\\0013-01-conventions-coverage-catalog-v1.1.0.patch",
+      "Remove-Item Env:GIT_COMMITTER_NAME, Env:GIT_COMMITTER_EMAIL -ErrorAction SilentlyContinue",
+      "git fetch .\\0013-02-conventions-coverage-runner-v1.1.0.bundle HEAD; git merge --ff-only FETCH_HEAD",
+      "Set-Location tools\\gui3-conventions-coverage",
+      "npm ci --cache \"$env:TEMP\\gui3-empty-cache\" --offline --strict-peer-deps --ignore-scripts --no-audit --no-fund",
+      "npm run browsers",
+      "npm test",
+      "npm run coverage:full -- --out test-results\\full-1",
+      "npm run coverage:full -- --out test-results\\full-2"
+    ]
+  },
+  "outputFolderUrl": "https://drive.google.com/drive/folders/1dnp7iri4vw-38f0qa54IkFwMqBFJQFgh",
+  "role": "Runner and packed UI tests",
+  "schemaVersion": "1.1.0",
+  "sharedPlanUrl": "https://docs.google.com/document/d/1Wez4MROkaiJWai8qQMn67FI66p8q-iYREoLObgzUl68/edit",
+  "slot": "02",
+  "status": "FROZEN_FOR_04_AND_03",
+  "supersededRunnerRevision": {
+    "bundleDriveId": "1m1ML4Zsahu779d5lR1i8Cekp6rj8ukWC",
+    "bundleSha256": "c758a740efdedefd869ecdc5e3ec8d636c2ad3ed65166004ef8e32fd894dc087",
+    "bundleUrl": "https://drive.google.com/file/d/1m1ML4Zsahu779d5lR1i8Cekp6rj8ukWC/view?usp=drivesdk",
+    "commit": "c7140d0b512d9b12865852d7520783072ad8a027",
+    "manifestDriveId": "1SiFmsuzC_gk6cOwnZMwzQZiiQRCbl979",
+    "manifestSha256": "78f07c621370a06b843d67b519f845ec17b0f03b1a30df18080d5d7126065793",
+    "manifestUrl": "https://drive.google.com/file/d/1SiFmsuzC_gk6cOwnZMwzQZiiQRCbl979/view?usp=drivesdk",
+    "parent": "0631330d757de420f1b406b37d705339e4c2d2d3",
+    "parentTree": "cf3b4b0e647e9491ee7d2c4a576f5dab674cdf62",
+    "reasonSuperseded": "F-03-006 (bound to archived 01 v1.0.0 catalog 0631330d instead of active v1.1.0 catalog a39a7a65) and F-03-009 (closed .gui3-chart-table-wrap prior to axe scan); preserved read-only.",
+    "schemaVersion": "1.0.0",
+    "tree": "a4639b7a4cc07c5eaa5884a8533c354db2e8e571"
+  }
+}

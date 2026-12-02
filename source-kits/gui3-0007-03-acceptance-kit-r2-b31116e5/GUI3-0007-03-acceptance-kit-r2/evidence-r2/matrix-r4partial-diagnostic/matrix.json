@@ -1,0 +1,177 @@
+{
+  "environment": {
+    "date": "2026-11-30T15:39:43+00:00",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "git": "git version 2.43.0",
+    "offline": true
+  },
+  "checkerRev": "02 commit 365be2f9 / tree 3e5ecdc8",
+  "checkerCmd": "python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir {release} --selection {selection} --drive-inventory {inventory} --json-out {report}",
+  "selection": {
+    "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in02/r4-provisional-selection-from-register.json",
+    "sha256": "c048718a39f4e8a259b14bdcdb03a3d998ba89b6e9c11812bd88d9f6cde1436f",
+    "label": "DIAGNOSTIC: 02 r4-provisional-selection-from-register.json c048718a (not 01 frozen)"
+  },
+  "passed": 6,
+  "total": 7,
+  "rows": [
+    {
+      "case": "N5a-bridge-misplaced-parent",
+      "change": "bridge folder re-parented from Charts to the Latest root in the copied snapshot",
+      "layer": "Drive ownership (snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5a-bridge-misplaced-parent/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in02/r4-provisional-selection-from-register.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5a-bridge-misplaced-parent/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4partial-diagnostic/N5a-bridge-misplaced-parent.report.json",
+      "exit": 1,
+      "seconds": 1.93,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5a-bridge-misplaced-parent/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip | expected=\"existing file for --runtime-zip\" | observed=\"missing\" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5a-bridge-misplaced-parent/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip' (--runtime-zip) was not found.",
+        "[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5a-bridge-misplaced-parent/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle | expected=\"existing file for --bundle\" | observed=\"missing\" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5a-bridge-misplaced-parent/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle' (--bundle) was not found.",
+        "[ERROR] DRIVE_BRIDGE_PARENT_MISMATCH | target=1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M | expected=\"1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7\" | observed=\"1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK\" | Drive folder '1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M' (@gui3/echarts-offline-bridge@5.6.1) has parent '1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK', expected '1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7'."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "c9dc88c3755b42f3a4b0467a528c49186c1b84e005d45cf4a83e70a311ae7656"
+      },
+      "reportSha256": "4f600fa34d0ea317be154a33ce7831d1d54dabaee8b93995d893c60adc45ad5c"
+    },
+    {
+      "case": "N5b-bridge-duplicated",
+      "change": "second gui3-echarts-offline-bridge folder (with copied children) at the Latest root",
+      "layer": "Drive ownership (snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5b-bridge-duplicated/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in02/r4-provisional-selection-from-register.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5b-bridge-duplicated/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4partial-diagnostic/N5b-bridge-duplicated.report.json",
+      "exit": 1,
+      "seconds": 2.42,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5b-bridge-duplicated/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip | expected=\"existing file for --runtime-zip\" | observed=\"missing\" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5b-bridge-duplicated/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip' (--runtime-zip) was not found.",
+        "[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5b-bridge-duplicated/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle | expected=\"existing file for --bundle\" | observed=\"missing\" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N5b-bridge-duplicated/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle' (--bundle) was not found.",
+        "[ERROR] DRIVE_DUPLICATE_PACKAGE_OBSERVATION | target=1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M | expected=\"single Drive folder under 1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7\" | observed=[{\"id\": \"1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M\", \"parentId\": \"1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7\"}, {\"id\": \"FIXTURE03-duplicate-bridge-folder\", \"parentId\": \"1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK\"}] | Duplicate Drive folders observed for 'gui3-echarts-offline-bridge' (@gui3/echarts-offline-bridge@5.6.1).",
+        "[ERROR] DRIVE_DUPLICATE_PACKAGE_OBSERVATION | target=gui3-echarts-offline-bridge-5.6.1.tgz | expected=\"single tarball in 1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M\" | observed=[{\"id\": \"1Kc4PlzjlbytBP4LOOP6vHlw6jZ2N0hJi\", \"parentId\": \"1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M\"}, {\"id\": \"FIXTURE03-dup-1Kc4PlzjlbytBP4LOOP6vHlw6jZ2N0hJi\", \"parentId\": \"FIXTURE03-duplicate-bridge-folder\"}] | Duplicate tarball 'gui3-echarts-offline-bridge-5.6.1.tgz' observed in multiple Drive locations."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "dfce3c5ca30798c39d0f279441512f8efa56b123ba4077a35a9dd375e55ac3a3"
+      },
+      "reportSha256": "c722840d9ac2e01268382e67a0544382094a5c594094cae00fa4a5f2d1416e55"
+    },
+    {
+      "case": "N7-source-zip-other-tree",
+      "change": "repo ZIP from a different Git tree under the expected name, with a matching test receipt",
+      "layer": "source tree (repo ZIP vs recorded tree / bundle)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N7-source-zip-other-tree/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in02/r4-provisional-selection-from-register.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N7-source-zip-other-tree/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4partial-diagnostic/N7-source-zip-other-tree.report.json",
+      "exit": 1,
+      "seconds": 2.48,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N7-source-zip-other-tree/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip | expected=\"existing file for --runtime-zip\" | observed=\"missing\" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N7-source-zip-other-tree/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip' (--runtime-zip) was not found.",
+        "[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N7-source-zip-other-tree/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle | expected=\"existing file for --bundle\" | observed=\"missing\" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N7-source-zip-other-tree/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle' (--bundle) was not found.",
+        "[ERROR] REPO_ZIP_EXPECTED_TREE_MISMATCH | target=GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip | expected=\"20d8a05f2785d3a21c32559a1b9d2b5430042c0b\" | observed=\"2ce48023a311d4c1219e8e675325c08116480d73\" | Repository source ZIP Git tree OID differs from selection expectedTree.",
+        "[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=16gphmlB051Q_r2I0ppPjEtKbuExsCQMC | expected=7796582 | observed=7789105 | Drive byte size mismatch for 'GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip' (16gphmlB051Q_r2I0ppPjEtKbuExsCQMC)."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "cf133290d79a260811d505a2f2b413a65500285ad1f76366b614c133c2c5e682",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "f67cace93d99091efa9c6daf58b8dbfe2716c2cccde5f5f84ff6b2d5b0772b3a",
+        "drive-inventory.json": "b0243bf54b4dc94031e79ec8b22da510d96267176731537f1f9162718f8cc333"
+      },
+      "reportSha256": "82195613bf9ed64799447b74da1a6b5db10087cc9b5358d688ae1d1f4bcf5dcb"
+    },
+    {
+      "case": "N8a-stale-release-file-local",
+      "change": "old release file present beside the four r4 files",
+      "layer": "four-file delivery (local folder)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N8a-stale-release-file-local/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in02/r4-provisional-selection-from-register.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N8a-stale-release-file-local/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4partial-diagnostic/N8a-stale-release-file-local.report.json",
+      "exit": 1,
+      "seconds": 0.06,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] AMBIGUOUS_RELEASE_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N8a-stale-release-file-local/release | expected=\"1 external .sha256 checksum file (or pass --checksums)\" | observed=[\"GUI3-Latest-Standard-2026-11-30-r4.sha256\", \"GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256\"] | Multiple .sha256 files found in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N8a-stale-release-file-local/release'; specify --checksums.",
+        "[ERROR] EXTRA_RELEASE_DIR_ARTIFACT | target=GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256 | expected=\"absent (only the 4 current release files belong in the release directory)\" | observed=\"GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256\" | Unexpected extra release file 'GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256' in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N8a-stale-release-file-local/release'."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256": "e791876648421c7c2f1658c92e582f0c3493f718377997ba86bcfa008cd61992",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "d70fbe795150d947d87fdc4b3ebe7c1bf21e8d0ac4e1999ec53cc334d5057b8d"
+      },
+      "reportSha256": "66e27da2f6fb0a500e19fd6effbef01400640a1ddc863b1cb767bc135e1f5877"
+    },
+    {
+      "case": "N8b-stale-release-file-snapshot",
+      "change": "old release file listed in the releases folder snapshot",
+      "layer": "four-file delivery (Drive snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N8b-stale-release-file-snapshot/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in02/r4-provisional-selection-from-register.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N8b-stale-release-file-snapshot/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4partial-diagnostic/N8b-stale-release-file-snapshot.report.json",
+      "exit": 1,
+      "seconds": 2.74,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] DRIVE_RELEASES_MEMBERSHIP_MISMATCH | target=1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM | expected=[\"GUI3-Latest-Standard-2026-11-30-r4.sha256\", \"GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip\", \"GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle\", \"GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip\"] | observed={\"count\": 5, \"files\": [\"GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip\", \"GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip\", \"GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle\", \"GUI3-Latest-Standard-2026-11-30-r4.sha256\", \"GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256\"], \"extra\": [{\"id\": \"FIXTURE03-stale-release-file\", \"title\": \"GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256\"}], \"missing\": []} | Drive releases folder '1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM' must contain exactly the 4 current release files."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "2257cb1f3a7e983a379f54b25f1383cb5eabd48d7eb58bad679b47056a79ecb2"
+      },
+      "reportSha256": "142ee20d429e8ef7e92527c010f10d11f0bb567fff67a07f4f2a8769d4f9ab23"
+    },
+    {
+      "case": "N9a-swapped-outer-digests",
+      "change": "repository ZIP and bundle digests exchanged in the outer receipt",
+      "layer": "outer receipt",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N9a-swapped-outer-digests/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in02/r4-provisional-selection-from-register.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N9a-swapped-outer-digests/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4partial-diagnostic/N9a-swapped-outer-digests.report.json",
+      "exit": 1,
+      "seconds": 2.7,
+      "verdict": "PASS",
+      "missingTokens": [],
+      "diagnostic": [
+        "[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N9a-swapped-outer-digests/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle | expected=\"existing file for --bundle\" | observed=\"missing\" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N9a-swapped-outer-digests/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle' (--bundle) was not found.",
+        "[ERROR] OUTER_RECEIPT_HASH_MISMATCH | target=GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip | expected=\"4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0\" | observed=\"62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2\" | SHA-256 mismatch for GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip against external checksum receipt."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "c019a02dbf0e3c304c7206daae5b0b301df2880337d48eafcf464130fcdc9d1c",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "d70fbe795150d947d87fdc4b3ebe7c1bf21e8d0ac4e1999ec53cc334d5057b8d"
+      },
+      "reportSha256": "ecae957549243d84915da4edb6c475e52f264d3fdb6245ee9531d070fc0610f4"
+    },
+    {
+      "case": "P0-pristine",
+      "change": "none: byte-identical copies of the delivery files and Drive snapshot",
+      "layer": "all",
+      "expect": "pass",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in02/r4-provisional-selection-from-register.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4partial-diagnostic/P0-pristine.report.json",
+      "exit": 2,
+      "seconds": 2.72,
+      "verdict": "FAIL(rejected known-good)",
+      "missingTokens": [],
+      "diagnostic": [
+        "  - held_exclusions: blocked",
+        "  - git_parity: blocked",
+        "  - drive_snapshot: passed",
+        "  - strict_consumer_replay: untested",
+        "[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip | expected=\"existing file for --runtime-zip\" | observed=\"missing\" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip' (--runtime-zip) was not found.",
+        "[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle | expected=\"existing file for --bundle\" | observed=\"missing\" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle' (--bundle) was not found."
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "d70fbe795150d947d87fdc4b3ebe7c1bf21e8d0ac4e1999ec53cc334d5057b8d"
+      },
+      "reportSha256": "bbd192884035d0e710de47c34d9f744c2cfcfdafda7800d735d9227af2443965"
+    }
+  ]
+}

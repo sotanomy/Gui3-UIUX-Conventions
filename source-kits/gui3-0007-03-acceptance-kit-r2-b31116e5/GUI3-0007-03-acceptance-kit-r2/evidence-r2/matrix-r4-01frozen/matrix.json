@@ -1,0 +1,207 @@
+{
+  "environment": {
+    "date": "2026-11-30T15:41:00+00:00",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "node": "v22.23.5",
+    "git": "git version 2.43.0",
+    "offline": true
+  },
+  "checkerRev": "02 commit 365be2f9 / tree 3e5ecdc8",
+  "checkerCmd": "python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir {release} --selection {selection} --drive-inventory {inventory} --json-out {report}",
+  "selection": {
+    "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json",
+    "sha256": "da1c4df5c91dccd8b4dc2d5d8b5bf6ef32bacccca8d045e1e776fc881b2db7a8",
+    "label": "01 selection-r4.json da1c4df5 (1WfMSDSBz6jvEfsG_j6ArMkQv-HhwBw_a)"
+  },
+  "passed": 0,
+  "total": 7,
+  "rows": [
+    {
+      "case": "N5a-bridge-misplaced-parent",
+      "change": "bridge folder re-parented from Charts to the Latest root in the copied snapshot",
+      "layer": "Drive ownership (snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/N5a-bridge-misplaced-parent/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/N5a-bridge-misplaced-parent/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4-01frozen/N5a-bridge-misplaced-parent.report.json",
+      "exit": 2,
+      "seconds": 0.07,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M"
+        ],
+        [
+          "1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7",
+          "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "parent"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "350ec1dc72b1cd3f29e89b943bb1847f77620f9b3b679c3f448709fcf0236198"
+      },
+      "reportSha256": "2cafdb741955cf5863fa928bf402d4efed65eedddee8316c90872c8405618c20"
+    },
+    {
+      "case": "N5b-bridge-duplicated",
+      "change": "second gui3-echarts-offline-bridge folder (with copied children) at the Latest root",
+      "layer": "Drive ownership (snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/N5b-bridge-duplicated/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/N5b-bridge-duplicated/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4-01frozen/N5b-bridge-duplicated.report.json",
+      "exit": 2,
+      "seconds": 0.08,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "FIXTURE03-duplicate-bridge-folder",
+          "duplicate",
+          "more than one"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "76e2ab64e451757e4e4ee8bd48e5408b9aa9d141d1f172273b40cd620c342eb3"
+      },
+      "reportSha256": "2cafdb741955cf5863fa928bf402d4efed65eedddee8316c90872c8405618c20"
+    },
+    {
+      "case": "N7-source-zip-other-tree",
+      "change": "repo ZIP from a different Git tree under the expected name, with a matching test receipt",
+      "layer": "source tree (repo ZIP vs recorded tree / bundle)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/N7-source-zip-other-tree/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/N7-source-zip-other-tree/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4-01frozen/N7-source-zip-other-tree.report.json",
+      "exit": 2,
+      "seconds": 0.07,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip",
+          "tree"
+        ],
+        [
+          "20d8a05f2785d3a21c32559a1b9d2b5430042c0b",
+          "2ce48023a311d4c1219e8e675325c08116480d73"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "cf133290d79a260811d505a2f2b413a65500285ad1f76366b614c133c2c5e682",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "f67cace93d99091efa9c6daf58b8dbfe2716c2cccde5f5f84ff6b2d5b0772b3a",
+        "drive-inventory.json": "76e2c70980091f4efc588923d0873916d05b51daa510b6da077de9aec6ac31b2"
+      },
+      "reportSha256": "2cafdb741955cf5863fa928bf402d4efed65eedddee8316c90872c8405618c20"
+    },
+    {
+      "case": "N8a-stale-release-file-local",
+      "change": "old release file present beside the four r4 files",
+      "layer": "four-file delivery (local folder)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/N8a-stale-release-file-local/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/N8a-stale-release-file-local/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4-01frozen/N8a-stale-release-file-local.report.json",
+      "exit": 2,
+      "seconds": 0.06,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256": "e791876648421c7c2f1658c92e582f0c3493f718377997ba86bcfa008cd61992",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "153ab5808917b14dd9b5fb6bd38f05935d848929c61e6d324dcf96dd9409bbaf"
+      },
+      "reportSha256": "2cafdb741955cf5863fa928bf402d4efed65eedddee8316c90872c8405618c20"
+    },
+    {
+      "case": "N8b-stale-release-file-snapshot",
+      "change": "old release file listed in the releases folder snapshot",
+      "layer": "four-file delivery (Drive snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/N8b-stale-release-file-snapshot/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/N8b-stale-release-file-snapshot/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4-01frozen/N8b-stale-release-file-snapshot.report.json",
+      "exit": 2,
+      "seconds": 0.06,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256",
+          "FIXTURE03-stale-release-file"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "62684102829c70fec7b7707ee9e930a58d74a82f2fe9a50bf136725d38a6eb23"
+      },
+      "reportSha256": "2cafdb741955cf5863fa928bf402d4efed65eedddee8316c90872c8405618c20"
+    },
+    {
+      "case": "N9a-swapped-outer-digests",
+      "change": "repository ZIP and bundle digests exchanged in the outer receipt",
+      "layer": "outer receipt",
+      "expect": "fail",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/N9a-swapped-outer-digests/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/N9a-swapped-outer-digests/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4-01frozen/N9a-swapped-outer-digests.report.json",
+      "exit": 2,
+      "seconds": 0.09,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip",
+          "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "c019a02dbf0e3c304c7206daae5b0b301df2880337d48eafcf464130fcdc9d1c",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "153ab5808917b14dd9b5fb6bd38f05935d848929c61e6d324dcf96dd9409bbaf"
+      },
+      "reportSha256": "2cafdb741955cf5863fa928bf402d4efed65eedddee8316c90872c8405618c20"
+    },
+    {
+      "case": "P0-pristine",
+      "change": "none: byte-identical copies of the delivery files and Drive snapshot",
+      "layer": "all",
+      "expect": "pass",
+      "command": "unshare -rn python3 /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/checker/tree/tools/repository/verify-release.py --release-dir /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/P0-pristine/release --selection /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json --drive-inventory /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4-01inv-cases/P0-pristine/drive-inventory.json --json-out /tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/evidence2/matrix-r4-01frozen/P0-pristine.report.json",
+      "exit": 2,
+      "seconds": 0.07,
+      "verdict": "FAIL(rejected known-good)",
+      "missingTokens": [],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "153ab5808917b14dd9b5fb6bd38f05935d848929c61e6d324dcf96dd9409bbaf"
+      },
+      "reportSha256": "2cafdb741955cf5863fa928bf402d4efed65eedddee8316c90872c8405618c20"
+    }
+  ]
+}

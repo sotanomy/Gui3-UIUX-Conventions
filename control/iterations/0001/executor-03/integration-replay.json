@@ -1,0 +1,5681 @@
+{
+ "schema": "gui3-i0001-e03-integration-replay/2",
+ "iteration": "0001",
+ "executor": "03",
+ "role": "independent acceptance + publish/hold",
+ "recordedAt": "2026-11-29T17:37:30Z",
+ "supersedes": {
+  "title": "integration-replay.json (15:32Z, renamed integration-replay.r1-1532Z.json)",
+  "driveFileId": "1YeP4RyLCclXjM2d8YVjQJFItlM1s0r9Q"
+ },
+ "decision": {
+  "value": "hold",
+  "coversBytes": null,
+  "reason": "No staged revision exists. Executor 04 folder holds only staged-handoff.md (15:16Z, HOLD BEFORE STAGING); no staged chooser, source ZIP, Site output, revision or candidate hash. Nothing can be accepted or published. Slots 01 and 02 inputs are now present and were preflighted below.",
+  "nextAction": "Executor 04 stages chooser + source ZIP + Site output from release-inputs.json (dafa9c97…348d) and host-offline.html (9aa76f31…6ff7) and sends a frozen handoff; Executor 03 then runs the full matrix on those exact bytes."
+ },
+ "stagedRevision": null,
+ "environment": {
+  "os": "Linux 6.18.44 x86_64 (cloud container)",
+  "node": "v22.23.5",
+  "playwright": "1.63.0",
+  "browsers": {
+   "chromium": {
+    "engine": "Playwright headless shell chromium_headless_shell-1243",
+    "version": "158.0.8127.36"
+   },
+   "chromium-full": {
+    "engine": "Playwright chromium-1243, new headless",
+    "version": "158.0.8127.36"
+   },
+   "firefox": {
+    "engine": "Playwright firefox-1543",
+    "version": "155.0",
+    "note": "Now obtainable in this workspace; CF-FIREFOX-WORKSPACE from r1 is resolved."
+   }
+  },
+  "network": "fresh context per check, context.offline=true, every http(s)/ws request aborted and logged as external; file/data/blob/about logged as local",
+  "cacheUsage": "unmeasured"
+ },
+ "inputs": {
+  "release01": {
+   "releaseInputsJson": {
+    "driveFileId": "1Od3YLyahbffk4m3rUQrW7-BkVWKoU4AZ",
+    "sha256": "dafa9c97277aa0a48cc2586d6c0e3f2fc27c3f002713b713a40d8df95d40348d",
+    "source": "executor-01-handoff (not re-downloaded in r2)"
+   },
+   "chartsTgz": {
+    "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+    "verifiedBy": "Executor 03 r1 against SHA256SUMS"
+   },
+   "chartsAtlasHtml": {
+    "driveFileId": "1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3",
+    "bytes": 408061,
+    "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4"
+   },
+   "registry": {
+    "driveFileId": "1D7DuEtS7e4GZ-Kt4CpLBQVWdnzZNxF9Y",
+    "sha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674"
+   },
+   "upstreamEcharts": "blocked at slot 01 (tools/verify-upstream-echarts.mjs exit 2; upstream tarballs absent)"
+  },
+  "host02": {
+   "hostOfflineHtml": {
+    "driveFileId": "1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd",
+    "bytes": 488725,
+    "sha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7"
+   },
+   "hostSourceZip": {
+    "driveFileId": "1mX6yVabVf1p63u7t5ZE5B0fzQUsMJb-j",
+    "sha256": "3fa8f7f6cedd3e3552148a44ffcac14f004ddeb4a6460b96fd8593205d015336",
+    "distHostOfflineHtmlSha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+    "distMatchesDrive": true
+   },
+   "hostVerificationResults": {
+    "driveFileId": "1DNKYN5KChQDAKF60-Und0tN3mhUANSPv",
+    "sha256": "d85dcf39297d6decc8923cc83beefd98df6d80d8ebbf9be9c3cee720f413bb15"
+   },
+   "versionLabel": "@gui3/table 0.1.0-alpha.2 · @gui3/charts 0.1.0 · SVG renderer · React 19.2.0 · offline ECharts bridge (5.6.0-gui3-offline-bridge)",
+   "fixtureFromSource": "host/main.tsx",
+   "fixture": [
+    {
+     "rowId": 0,
+     "title": "Core clock samples",
+     "series": "Core clock",
+     "renderer": "svg",
+     "x": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "pointIds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "values": [
+      0,
+      2,
+      4,
+      null,
+      3,
+      1
+     ]
+    },
+    {
+     "rowId": 1,
+     "title": "Bus clock samples",
+     "series": "Bus clock",
+     "renderer": "svg",
+     "x": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "pointIds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "values": [
+      1,
+      3,
+      2,
+      4,
+      3,
+      5
+     ]
+    }
+   ],
+   "handoffDoc": {
+    "driveFileId": "1wCGxlBYvb5lLAEwxWKP5dMePuxE45GHPibiZEsXKWWY",
+    "note": "Read back truncated at 1,024 bytes (\"Build the N10 chart-detail fixtur\"); fixture taken from source instead."
+   }
+  },
+  "historicalChooser": {
+   "driveFileId": "17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb",
+   "bytes": 6451002,
+   "sha256": "2824e9dfc178c1dad8fb541e21fea1330bca7fb14bf4c14685da816492de8dfa"
+  },
+  "staged04": null
+ },
+ "runtime": {
+  "react": "19.2.0",
+  "echarts": "5.6.0-gui3-offline-bridge (@gui3/echarts-offline-bridge 5.6.0)",
+  "source": "visible host marker + slot 01 lock; bridge-only"
+ },
+ "acceptanceChecks": {
+  "status": "untested",
+  "reason": "no staged revision",
+  "ids": [
+   "ID-STAGED",
+   "ID-ROUTE-charts",
+   "ID-ROUTE-host",
+   "ID-HIST-*",
+   "ID-RUNTIME",
+   "S1-OPEN-CHARTS #package=N11",
+   "S1-OPEN-CHARTS #decision=chart-data",
+   "S1-RECIPES all six",
+   "S1-RELOAD charts|host",
+   "S2-HOST rows 0,1",
+   "S2-HOST from package directory + reload",
+   "S3-ROUTE historical",
+   "S3-ROUTE unrelated",
+   "S3-LINKS historical entries",
+   "S3-LAYOUT @320|@1280",
+   "S3-PALETTE x4",
+   "S3-PALETTE-DISTINCT",
+   "SITE-STAGED"
+  ]
+ },
+ "preflight": {
+  "note": "Preflight on slot 01/02 inputs, outside any staged chooser. Supports routing a defect early; it is not acceptance evidence for publication.",
+  "PF-HOST-DIRECT": {
+   "title": "host-offline.html opened from disk; rows 0 and 1 by keyboard, plot + table, exact focus return, reload; 4 palettes @1280 + light @320",
+   "status": "passed",
+   "summary": "15/15 runs passed (5 per engine x 3 engines); 60/60 row passes; 75 Escapes with exact focus return including reload; 0 external, 0 page/console errors, no page overflow",
+   "runs": [
+    {
+     "browser": "chromium",
+     "version": "158.0.8127.36",
+     "width": 1280,
+     "palette": "light",
+     "paletteMechanism": "default",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "stroke": "#0969da",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "stroke": "#0969da",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "chromium",
+     "version": "158.0.8127.36",
+     "width": 1280,
+     "palette": "dark",
+     "paletteMechanism": "page Theme control",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(40, 44, 52)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "stroke": "#61afef",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(40, 44, 52)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(40, 44, 52)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "stroke": "#61afef",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(40, 44, 52)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "chromium",
+     "version": "158.0.8127.36",
+     "width": 1280,
+     "palette": "hc-light",
+     "paletteMechanism": "page Theme control",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "stroke": "#002080",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "stroke": "#002080",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "chromium",
+     "version": "158.0.8127.36",
+     "width": 1280,
+     "palette": "hc-dark",
+     "paletteMechanism": "page Theme control",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(0, 0, 0)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "stroke": "#6fcfff",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(0, 0, 0)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(0, 0, 0)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "stroke": "#6fcfff",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(0, 0, 0)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "chromium",
+     "version": "158.0.8127.36",
+     "width": 320,
+     "palette": "light",
+     "paletteMechanism": "default",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 26.9M229.6 80.4L274.0 187.6",
+        "stroke": "#0969da",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 8,
+        "y": 220,
+        "w": 304,
+        "h": 461,
+        "right": 312,
+        "cardRight": 307,
+        "viewport": 320
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 8,
+        "y": 220,
+        "w": 304,
+        "h": 461,
+        "right": 312,
+        "cardRight": 307,
+        "viewport": 320
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 187.6L185.2 80.4L229.6 134.0L274.0 26.9",
+        "stroke": "#0969da",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 8,
+        "y": 220,
+        "w": 304,
+        "h": 461,
+        "right": 312,
+        "cardRight": 307,
+        "viewport": 320
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 8,
+        "y": 220,
+        "w": 304,
+        "h": 461,
+        "right": 312,
+        "cardRight": 307,
+        "viewport": 320
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "chromium-full",
+     "version": "158.0.8127.36",
+     "width": 1280,
+     "palette": "light",
+     "paletteMechanism": "default",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "stroke": "#0969da",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "stroke": "#0969da",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "chromium-full",
+     "version": "158.0.8127.36",
+     "width": 1280,
+     "palette": "dark",
+     "paletteMechanism": "page Theme control",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(40, 44, 52)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "stroke": "#61afef",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(40, 44, 52)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(40, 44, 52)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "stroke": "#61afef",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(40, 44, 52)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "chromium-full",
+     "version": "158.0.8127.36",
+     "width": 1280,
+     "palette": "hc-light",
+     "paletteMechanism": "page Theme control",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "stroke": "#002080",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "stroke": "#002080",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "chromium-full",
+     "version": "158.0.8127.36",
+     "width": 1280,
+     "palette": "hc-dark",
+     "paletteMechanism": "page Theme control",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(0, 0, 0)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "stroke": "#6fcfff",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(0, 0, 0)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(0, 0, 0)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "stroke": "#6fcfff",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(0, 0, 0)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "chromium-full",
+     "version": "158.0.8127.36",
+     "width": 320,
+     "palette": "light",
+     "paletteMechanism": "default",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 26.9M229.6 80.4L274.0 187.6",
+        "stroke": "#0969da",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 8,
+        "y": 220,
+        "w": 304,
+        "h": 461,
+        "right": 312,
+        "cardRight": 307,
+        "viewport": 320
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 8,
+        "y": 220,
+        "w": 304,
+        "h": 461,
+        "right": 312,
+        "cardRight": 307,
+        "viewport": 320
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 187.6L185.2 80.4L229.6 134.0L274.0 26.9",
+        "stroke": "#0969da",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 8,
+        "y": 220,
+        "w": 304,
+        "h": 461,
+        "right": 312,
+        "cardRight": 307,
+        "viewport": 320
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 8,
+        "y": 220,
+        "w": 304,
+        "h": 461,
+        "right": 312,
+        "cardRight": 307,
+        "viewport": 320
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "firefox",
+     "version": "155.0",
+     "width": 1280,
+     "palette": "light",
+     "paletteMechanism": "default",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "stroke": "#0969da",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "stroke": "#0969da",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "firefox",
+     "version": "155.0",
+     "width": 1280,
+     "palette": "dark",
+     "paletteMechanism": "page Theme control",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(40, 44, 52)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "stroke": "#61afef",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(40, 44, 52)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(40, 44, 52)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "stroke": "#61afef",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(40, 44, 52)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "firefox",
+     "version": "155.0",
+     "width": 1280,
+     "palette": "hc-light",
+     "paletteMechanism": "page Theme control",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "stroke": "#002080",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "stroke": "#002080",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "firefox",
+     "version": "155.0",
+     "width": 1280,
+     "palette": "hc-dark",
+     "paletteMechanism": "page Theme control",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(0, 0, 0)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6",
+        "stroke": "#6fcfff",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(0, 0, 0)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(0, 0, 0)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9",
+        "stroke": "#6fcfff",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(0, 0, 0)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 368,
+        "y": 225,
+        "w": 544,
+        "h": 451,
+        "right": 912,
+        "cardRight": 903,
+        "viewport": 1280
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    },
+    {
+     "browser": "firefox",
+     "version": "155.0",
+     "width": 320,
+     "palette": "light",
+     "paletteMechanism": "default",
+     "status": "passed",
+     "pageOverflow": false,
+     "passes": [
+      {
+       "rowId": 0,
+       "mode": "plot",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowRight"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 26.9M229.6 80.4L274.0 187.6",
+        "stroke": "#0969da",
+        "zeroPlotted": true,
+        "missingNotPlotted": [
+         true
+        ],
+        "gapPreserved": true,
+        "invisibleSamples": [],
+        "matchedSamples": 5
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 8,
+        "y": 220,
+        "w": 304,
+        "h": 461,
+        "right": 312,
+        "cardRight": 307,
+        "viewport": 320
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 0,
+       "mode": "table",
+       "ok": true,
+       "title": "Core clock samples",
+       "legend": [
+        "Core clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "5/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "5/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "2.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "4.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "Missing sample"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "1.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 8,
+        "y": 220,
+        "w": 304,
+        "h": 461,
+        "right": 312,
+        "cardRight": 307,
+        "viewport": 320
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 0"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "plot",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [
+         "ArrowDown"
+        ],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": {
+        "pass": true,
+        "lineD": "M52.0 241.1L96.4 134.0L140.8 187.6L185.2 80.4L229.6 134.0L274.0 26.9",
+        "stroke": "#0969da",
+        "zeroPlotted": null,
+        "missingNotPlotted": [],
+        "gapPreserved": null,
+        "invisibleSamples": [],
+        "matchedSamples": 6
+       },
+       "table": null,
+       "dialogRect": {
+        "x": 8,
+        "y": 220,
+        "w": 304,
+        "h": 461,
+        "right": 312,
+        "cardRight": 307,
+        "viewport": 320
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      },
+      {
+       "rowId": 1,
+       "mode": "table",
+       "ok": true,
+       "title": "Bus clock samples",
+       "legend": [
+        "Bus clock"
+       ],
+       "renderer": "svg",
+       "cardBg": "rgb(255, 255, 255)",
+       "keyboard": {
+        "tabIntoGrid": 13,
+        "arrows": [],
+        "focusBeforeEnter": {
+         "tag": "td",
+         "role": "gridcell",
+         "label": "6/6 pts",
+         "href": null,
+         "inDialog": false
+        }
+       },
+       "focusBeforeEnter": {
+        "tag": "td",
+        "role": "gridcell",
+        "label": "6/6 pts",
+        "href": null,
+        "inDialog": false
+       },
+       "plot": null,
+       "table": {
+        "equal": true,
+        "rows": [
+         [
+          "0",
+          "0.00",
+          "1.00"
+         ],
+         [
+          "1",
+          "1.00",
+          "3.00"
+         ],
+         [
+          "2",
+          "2.00",
+          "2.00"
+         ],
+         [
+          "3",
+          "3.00",
+          "4.00"
+         ],
+         [
+          "4",
+          "4.00",
+          "3.00"
+         ],
+         [
+          "5",
+          "5.00",
+          "5.00"
+         ]
+        ]
+       },
+       "dialogRect": {
+        "x": 8,
+        "y": 220,
+        "w": 304,
+        "h": 461,
+        "right": 312,
+        "cardRight": 307,
+        "viewport": 320
+       },
+       "focusAfterEscape": {
+        "exact": true,
+        "connected": true,
+        "ownerDocumentHasFocus": true,
+        "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+        "ownerIsTopDocument": true,
+        "active": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        },
+        "trigger": {
+         "tag": "button",
+         "label": "Open chart detail for History",
+         "rowLabel": "Select row 1"
+        }
+       }
+      }
+     ],
+     "afterReloadRow0": {
+      "ok": true,
+      "focus": {
+       "exact": true,
+       "connected": true,
+       "ownerDocumentHasFocus": true,
+       "ownerDocumentURL": "file:///tmp/claude-0/-home-user/43e38c38-30f3-517d-ba02-e962d48ce486/scratchpad/in/host/host-offline.html",
+       "ownerIsTopDocument": true,
+       "active": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       },
+       "trigger": {
+        "tag": "button",
+        "label": "Open chart detail for History",
+        "rowLabel": "Select row 0"
+       }
+      }
+     },
+     "externalRequests": [],
+     "pageErrors": [],
+     "consoleErrors": [],
+     "failedLocalRequests": []
+    }
+   ]
+  },
+  "PF-F1-LONE-SAMPLE": {
+   "title": "Probe: row 0 literal changed to [0,2,4,null,3,null] in a scratch copy (sha256 e80e0c05…8adc)",
+   "status": "failed (defect reproduced)",
+   "observed": {
+    "chromium": {
+     "pass": false,
+     "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4",
+     "stroke": "#0969da",
+     "zeroPlotted": true,
+     "missingNotPlotted": [
+      true,
+      true
+     ],
+     "gapPreserved": true,
+     "invisibleSamples": [
+      4
+     ],
+     "matchedSamples": 4
+    },
+    "firefox": {
+     "pass": false,
+     "lineD": "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4",
+     "stroke": "#0969da",
+     "zeroPlotted": true,
+     "missingNotPlotted": [
+      true,
+      true
+     ],
+     "gapPreserved": true,
+     "invisibleSamples": [
+      4
+     ],
+     "matchedSamples": 4
+    }
+   }
+  },
+  "PF-REHEARSAL-MOCK": {
+   "title": "v11 chooser with n11 -> Charts Atlas 0.1.0 bytes and n10-n11 -> host-offline.html bytes (mock sha256 e47f874c…9797)",
+   "summary": {
+    "passed": 62,
+    "failed": 2
+   },
+   "browsers": {
+    "chromium": {
+     "version": "158.0.8127.36",
+     "blocked": null
+    },
+    "chromium-full": {
+     "version": "158.0.8127.36",
+     "blocked": null
+    },
+    "firefox": {
+     "version": "155.0",
+     "blocked": null
+    }
+   },
+   "expectedFailures": [
+    "ID-HIST-n11",
+    "ID-HIST-n10-n11 (payloads deliberately swapped)"
+   ],
+   "status": "passed (62/62 non-swap checks, incl. Firefox: keyboard entry from both entries, six recipes, reloads, host rows 0/1, layout 320/1280, four palettes)"
+  },
+  "PF-BASELINE-V11": {
+   "title": "Harness v2 against unmodified v11 chooser",
+   "summary": {
+    "passed": 40,
+    "failed": 27
+   },
+   "browsers": {
+    "chromium": {
+     "version": "158.0.8127.36",
+     "blocked": null
+    },
+    "chromium-full": {
+     "version": "158.0.8127.36",
+     "blocked": null
+    },
+    "firefox": {
+     "version": "155.0",
+     "blocked": null
+    }
+   },
+   "status": "as expected: every failure is F-1 on v11 row 0 (invisible index 4); all Escapes exact; 0 external; 0 errors"
+  }
+ },
+ "findings": [
+  {
+   "id": "F-1",
+   "severity": "renderer defect, pre-existing, not triggered by shipped fixture",
+   "owner": [
+    "Executor 01 (renderer provenance)",
+    "Executor 02 (host label)"
+   ],
+   "summary": "Offline bridge SVG renders a lone valid sample after a gap as a bare move-to: no stroke, no marker. Confirmed in the 0.1.0 host bytes in Chromium 158 and Firefox 155.",
+   "reproducer": "F-1-lone-sample-repro.md",
+   "blocksStep2": false,
+   "note": "The shipped fixture [0,2,4,null,3,1] passes on its own data. Missing-sample handling is verified only for that shape; record it as bridge-only."
+  },
+  {
+   "id": "F-2",
+   "severity": "documentation",
+   "owner": [
+    "Executor 01"
+   ],
+   "summary": "Charts 0.1.0 tarball package/README.md line 1 and THIRD-PARTY-NOTICES.md lines 1, 3 say 0.1.0-alpha.1.",
+   "blocksStep2": false
+  },
+  {
+   "id": "H-1",
+   "severity": "harness (fixed)",
+   "owner": [
+    "Executor 03"
+   ],
+   "summary": "Firefox resumes Tab from a blurred element and Playwright Firefox does not wrap past the last tabbable element, so harness v1 tabTo stalled. Control page reproduces it with three plain buttons. Fixed in v2 with a non-tabbable start sentinel; not a host defect (Escape focus and dialog Tab cycle are identical to Chromium).",
+   "reproducer": "firefox-tab-wrap-control.mjs"
+  }
+ ],
+ "carriedForward": [
+  {
+   "id": "CF-UPSTREAM-ECHARTS",
+   "status": "blocked (slot 01)"
+  },
+  {
+   "id": "CF-NATIVE-CODE-OSS",
+   "status": "untested"
+  },
+  {
+   "id": "CF-PHYSICAL-DISPLAY",
+   "status": "untested"
+  },
+  {
+   "id": "CF-SCREEN-READER",
+   "status": "untested"
+  },
+  {
+   "id": "CF-VISUAL-BASELINE",
+   "status": "untested"
+  },
+  {
+   "id": "CF-OS-FORCED-COLORS",
+   "status": "untested"
+  },
+  {
+   "id": "CF-HOSTED-LIVE",
+   "status": "untested (Executor 04 readback)"
+  },
+  {
+   "id": "M6-Charts",
+   "status": "open"
+  },
+  {
+   "id": "M6-Table",
+   "status": "open"
+  },
+  {
+   "id": "CF-FIREFOX-WORKSPACE",
+   "status": "resolved in r2 (Firefox 155.0 available)"
+  }
+ ],
+ "harness": {
+  "file": "harness-source-v2.zip",
+  "sha256": "b1d603e4eb106ea157ac1252a61163193213ef66c6b109ef7ec021b8996a8c84",
+  "change": "lib.mjs tabTo v2 start sentinel; v1 kept as lib.v1.mjs; added preflight-host.mjs, probe-lone.mjs, control.mjs"
+ }
+}

@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "schemaVersion": "1.1.0",
+  "name": "GUI3 conventions coverage catalog",
+  "scope": "Iteration 0013 r5 conventions coverage and six-layer governance controls",
+  "checks": [
+    {
+      "id": "TOKENS.BUILD",
+      "layer": 1,
+      "owner": "01",
+      "adapter": "tokens",
+      "source": "assets/tokens/geometry.dtcg.json",
+      "expectation": "Build the published shell-width token and consumer alias twice with Style Dictionary.",
+      "profiles": [
+        "static",
+        "pilot",
+        "full"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "repeatable",
+          "aliasValue",
+          "matchesPublished"
+        ],
+        "properties": {
+          "repeatable": {
+            "const": true
+          },
+          "aliasValue": {
+            "const": "48px"
+          },
+          "matchesPublished": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "id": "STYLE.CONTRACT",
+      "layer": 2,
+      "owner": "02",
+      "adapter": "styles",
+      "source": "assets/starter/src/InspectSelection.tsx",
+      "expectation": "Type-check the released TSX. Require matching theme roles and reject a literal CSS color.",
+      "profiles": [
+        "static",
+        "pilot",
+        "full"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "typeExit",
+          "missingThemeRejected",
+          "clean",
+          "rawColorRejected"
+        ],
+        "properties": {
+          "typeExit": {
+            "const": 0
+          },
+          "missingThemeRejected": {
+            "const": true
+          },
+          "clean": {
+            "const": true
+          },
+          "rawColorRejected": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ARCH.IMPORTS",
+      "layer": 3,
+      "owner": "02",
+      "adapter": "imports",
+      "source": "config/eslint.config.mjs",
+      "expectation": "Accept a public GUI3 import and reject a private source import and a raw button using ESLint.",
+      "profiles": [
+        "static",
+        "pilot",
+        "full"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "publicAllowed",
+          "privateRejected",
+          "rawControlRejected"
+        ],
+        "properties": {
+          "publicAllowed": {
+            "const": true
+          },
+          "privateRejected": {
+            "const": true
+          },
+          "rawControlRejected": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "id": "PKG.IDENTITY",
+      "layer": 3,
+      "owner": "01",
+      "adapter": "inventory",
+      "source": "assets/repository/package-catalog.json",
+      "expectation": "Read actual npm manifests and archive bytes for the selected population and host compatibility copy.",
+      "profiles": [
+        "static",
+        "pilot",
+        "full"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "selected",
+          "compatibility",
+          "standalone",
+          "formalPins",
+          "held"
+        ],
+        "properties": {
+          "selected": {
+            "const": 13
+          },
+          "compatibility": {
+            "const": "0.1.0-alpha.3"
+          },
+          "standalone": {
+            "const": "0.1.0-alpha.5"
+          },
+          "formalPins": {
+            "const": 5
+          },
+          "held": {
+            "const": [
+              "@gui3/patterns"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "AGENT.ROUTING",
+      "layer": 4,
+      "owner": "04",
+      "adapter": "routing",
+      "source": "policy/roles.json",
+      "expectation": "Validate the four role cards and their handoff schema. Reject an incomplete receipt and a mismatched candidate.",
+      "profiles": [
+        "static",
+        "pilot",
+        "full"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "roles",
+          "substantiveAccepted",
+          "incompleteRejected",
+          "staleRejected"
+        ],
+        "properties": {
+          "roles": {
+            "const": 4
+          },
+          "substantiveAccepted": {
+            "const": true
+          },
+          "incompleteRejected": {
+            "const": true
+          },
+          "staleRejected": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "id": "UI.WORKBENCH.CHROMIUM",
+      "layer": 5,
+      "owner": "03",
+      "adapter": "browser",
+      "source": "assets/n07/atlas.html",
+      "expectation": "On Chromium restore Workspace/Search, return focus to its chooser, invoke register ID 0 and scan the real starter with axe.",
+      "profiles": [
+        "pilot",
+        "full"
+      ],
+      "engine": "chromium",
+      "assert": {
+        "type": "object",
+        "required": [
+          "restoredSearch",
+          "focusReturned",
+          "inspectedZero",
+          "a11yViolations",
+          "negativeAxeDetected",
+          "requests",
+          "pageErrors"
+        ],
+        "properties": {
+          "restoredSearch": {
+            "const": true
+          },
+          "focusReturned": {
+            "const": true
+          },
+          "inspectedZero": {
+            "const": true
+          },
+          "a11yViolations": {
+            "const": 0
+          },
+          "negativeAxeDetected": {
+            "const": true
+          },
+          "requests": {
+            "const": 0
+          },
+          "pageErrors": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "UI.WORKBENCH.FIREFOX",
+      "layer": 5,
+      "owner": "03",
+      "adapter": "browser",
+      "source": "assets/n07/atlas.html",
+      "expectation": "Repeat the packed N07 and starter flows independently in Firefox with network disabled.",
+      "profiles": [
+        "pilot",
+        "full"
+      ],
+      "engine": "firefox",
+      "assert": {
+        "type": "object",
+        "required": [
+          "restoredSearch",
+          "focusReturned",
+          "inspectedZero",
+          "a11yViolations",
+          "negativeAxeDetected",
+          "requests",
+          "pageErrors"
+        ],
+        "properties": {
+          "restoredSearch": {
+            "const": true
+          },
+          "focusReturned": {
+            "const": true
+          },
+          "inspectedZero": {
+            "const": true
+          },
+          "a11yViolations": {
+            "const": 0
+          },
+          "negativeAxeDetected": {
+            "const": true
+          },
+          "requests": {
+            "const": 0
+          },
+          "pageErrors": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "VISUAL.N13",
+      "layer": 5,
+      "owner": "03",
+      "adapter": "visual",
+      "source": "assets/n13/visual-baseline.json",
+      "expectation": "Compare all four released N13 PNGs under their recorded rendering profile. Run a deliberate visual mutation and retain each scene, digest and measured ratio.",
+      "profiles": [
+        "pilot",
+        "full"
+      ],
+      "engine": "chromium",
+      "assert": {
+        "type": "object",
+        "required": [
+          "profileMatches",
+          "withinBudget",
+          "negativeDiffDetected",
+          "sceneCount",
+          "archivedFixtureAxeIds"
+        ],
+        "properties": {
+          "profileMatches": {
+            "const": true
+          },
+          "withinBudget": {
+            "const": true
+          },
+          "negativeDiffDetected": {
+            "const": true
+          },
+          "sceneCount": {
+            "const": 4
+          },
+          "archivedFixtureAxeIds": {
+            "const": []
+          }
+        }
+      },
+      "knownHold": {
+        "status": "HOLD",
+        "owner": "03",
+        "reason": "Pilot four-theme pixel comparison differs by 2.2533%-2.2826% (>0.1% allowance) and archived hc-dark fixture reports aria-required-children; render as HOLD until qualified."
+      }
+    },
+    {
+      "id": "DEBT.RATCHET",
+      "layer": 6,
+      "owner": "02",
+      "adapter": "debt",
+      "source": "policy/debt.json",
+      "expectation": "Run Knip on a scoped consumer, pair the broken/restored controls and reject new or expired exceptions.",
+      "profiles": [
+        "static",
+        "pilot",
+        "full"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "cleanExit",
+          "orphanDetected",
+          "newRejected",
+          "expiredRejected",
+          "ownedExceptionAccepted",
+          "expiredOrUnowned",
+          "newFindings",
+          "unusedExportDetected",
+          "retired"
+        ],
+        "properties": {
+          "cleanExit": {
+            "const": 0
+          },
+          "orphanDetected": {
+            "const": true
+          },
+          "newRejected": {
+            "const": true
+          },
+          "expiredRejected": {
+            "const": true
+          },
+          "ownedExceptionAccepted": {
+            "const": true
+          },
+          "expiredOrUnowned": {
+            "const": 0
+          },
+          "newFindings": {
+            "const": []
+          },
+          "unusedExportDetected": {
+            "const": true
+          },
+          "retired": {
+            "const": []
+          }
+        }
+      }
+    },
+    {
+      "id": "PKG.CONTRACTS",
+      "layer": 3,
+      "owner": "02",
+      "adapter": "contracts",
+      "source": "tools/gui3-conventions-coverage/catalog/contract-cases.json",
+      "expectation": "Discover all 13 selected packages from config/package-catalog.json, pass all 13 positive contracts, and catch all 13 deliberate faults with their expected finding IDs.",
+      "profiles": [
+        "changed",
+        "full"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "discoveredPackages",
+          "positivePassed",
+          "faultsCaughtWithExpectedFinding",
+          "unexpectedSkips"
+        ],
+        "properties": {
+          "discoveredPackages": {
+            "const": 13
+          },
+          "positivePassed": {
+            "const": 13
+          },
+          "faultsCaughtWithExpectedFinding": {
+            "const": 13
+          },
+          "unexpectedSkips": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "UI.SURFACES.CHROMIUM",
+      "layer": 5,
+      "owner": "02",
+      "adapter": "browser",
+      "engine": "chromium",
+      "source": "tools/gui3-conventions-coverage/catalog/ui-journeys.json",
+      "expectation": "Execute all 12 N06-N11 packed-Atlas UI journeys (two per surface) plus STARTER.REGISTER in offline Chromium with keyboard, focus return, 320px narrow layout, themes, and scoped axe.",
+      "profiles": [
+        "changed",
+        "full"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "surfacesCovered",
+          "journeysPassed",
+          "axeViolations",
+          "externalRequests",
+          "pageErrors"
+        ],
+        "properties": {
+          "surfacesCovered": {
+            "const": 6
+          },
+          "journeysPassed": {
+            "const": 13
+          },
+          "axeViolations": {
+            "const": 0
+          },
+          "externalRequests": {
+            "const": 0
+          },
+          "pageErrors": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "UI.SURFACES.FIREFOX",
+      "layer": 5,
+      "owner": "02",
+      "adapter": "browser",
+      "engine": "firefox",
+      "source": "tools/gui3-conventions-coverage/catalog/ui-journeys.json",
+      "expectation": "Execute the identical 12 N06-N11 packed-Atlas UI journeys plus STARTER.REGISTER in offline Firefox with matching case IDs and scoped axe.",
+      "profiles": [
+        "changed",
+        "full"
+      ],
+      "assert": {
+        "type": "object",
+        "required": [
+          "surfacesCovered",
+          "journeysPassed",
+          "axeViolations",
+          "externalRequests",
+          "pageErrors"
+        ],
+        "properties": {
+          "surfacesCovered": {
+            "const": 6
+          },
+          "journeysPassed": {
+            "const": 13
+          },
+          "axeViolations": {
+            "const": 0
+          },
+          "externalRequests": {
+            "const": 0
+          },
+          "pageErrors": {
+            "const": 0
+          }
+        }
+      }
+    }
+  ]
+}

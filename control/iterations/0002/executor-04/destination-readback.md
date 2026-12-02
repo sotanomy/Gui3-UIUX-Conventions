@@ -1,0 +1,34 @@
+# GUI3 Iteration 0002 r1 · destination readback
+
+**30 November 2026 (Asia/Saigon) · Executor 04 · Staging verified, independent acceptance pending.**
+
+The exact Atlas build was frozen and the four links were posted on the [Executor 03 assignment](https://docs.google.com/document/d/1Ha7AbbaJux0eFj1Aoo0R51zDsnKUS5vtDpVGRvueT7w/edit). The comment was reopened and its ID is `doco.9mhd8T3B0qS1r5-A3sCT_g`. There was no reply or exact-byte decision in [Slot 03](https://drive.google.com/drive/folders/185b2O2pg_Tj_qmmg3VQUGzatQJsxvLHM) at readback. The [Slot 01](https://drive.google.com/drive/folders/1Y1bkdW9nRfxAjhByrr0n-CH0Lnn-GFld) index wording was not yet filed. Cache usage unmeasured.
+
+| Destination | Before | After / readback | Access | Decision and outstanding work |
+| --- | --- | --- | --- | --- |
+| [Slot 04](https://drive.google.com/drive/folders/10yjwsT4cvEKtBrVnzIVArTV3DjYR-r3K) | Assignment only | Four new immutable review inputs, revisions and SHA-256 values below | Owner and existing Drive writer. All four downloaded under the writer's access. No public access grant added. | Stage and handoff complete. Artifact assembly verification is not independent acceptance. |
+| [Dev index](https://docs.google.com/document/d/18cgn64caboUb2zu8BYadJYjww93FGFXfhaoQtLCZZSU/edit) and [Dev folder](https://drive.google.com/drive/folders/1V2QR-DZICpkcZUn6XgkXxY4Qk_OlccWq) | `AHj4eMRofhbJuYaL1ncoj93ukU8D78u3N2A1opHIswViUeDli-tdNUrumZHMl9aJuutioFYFCpulkrD766PKKF262GxTZGSFxyPOcYiZVfY` | `AHj4eMRofhbJuYaL1ncoj93ukU8D78u3N2A1opHIswViUeDli-tdNUrumZHMl9aJuutioFYFCpulkrD766PKKF262GxTZGSFxyPOcYiZVfY`. No new Dev files or edits. | Existing Drive permissions preserved. Historical chooser and source links reopened with the same IDs. | File exact chooser, source, evidence and this readback after acceptance. Then apply only the reviewed index edit with guarded revision. |
+| [Latest Standard index](https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit) | `AHj4eMQ7idcevslG9V5VIYxu_ARQwbOoOJEOn_GEVU8zDHRJi1BDdtPOwtg3rB8S2b3tTprFXViVNsR6G-4gUw863gfkqRYzgNFm78nszLQ` | `AHj4eMQ7idcevslG9V5VIYxu_ARQwbOoOJEOn_GEVU8zDHRJi1BDdtPOwtg3rB8S2b3tTprFXViVNsR6G-4gUw863gfkqRYzgNFm78nszLQ`. Pin stays `@gui3/charts@0.1.0`. | Existing Drive permissions and package bytes left as-is. Older N10-only pair and stable package links reopened with the same IDs. | After review link the accepted offline integration as a Dev example. Keep the older pair as historical and live link at actual version. |
+| [Live Site](https://gui3-ux-core-atlas.duongtu.chatgpt.site/package-decision-atlas.html#decision=chart-data) | v11 `b2133a98f2b6f557cc1bf52fe912e9ca6928cd07` | Still v11. Native deployment succeeded at `appgdep_6b0c2b4e266c81918c5d5bc7e95609e3`. v11 TAR SHA-256 `d269a5e1e4f362ca23715ebc03e496236f219887d6a7871e4e2fb0405f812ad7`. | Custom policy revision 1 with owner only. Signed-out request returned 401. Signed-in live browser interaction not rerun. | No push, save or deployment. Production publication requires explicit instruction. Local staged Source commit `e15fb10f588ed1c96bd302c1cb7ea5e8deb59bae` is not live. |
+| [Reference catalog](https://docs.google.com/document/d/18sCXFEhfdviPyPFlL_eRiiIkV3xZF9f1dOPz_JKSV8E/edit) | Outside Slot 04 scope | No edits by Slot 04. No independent readback yet in [Slot 02](https://drive.google.com/drive/folders/1WyWhz2G945gq_t1_gpu_e_4rF1vkBq7W). | No changes by Slot 04. | Agent 02 owns any change and its readback. |
+
+## Stage download verification
+
+Each staged file was downloaded from its direct Drive link using the existing writer's access. Local and downloaded bytes matched with `cmp`. No revisions were replaced. Link the manifest for per-file hosted hashes and both input/entry-point mappings.
+
+| Artifact | Drive revision | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| [Offline chooser](https://drive.google.com/file/d/1BdzGcTP16U-zFOeDf5cUnt42qym12Zzm/view) | `0B8rPA87arommSFR4dDRvOWxUNW5ZSWk0Vk9YYndmZCtWTGRvPQ` | 7,649,156 | `e54f600a35226b60b67d371dedf5bc02e34fb0cac939e039aa7d475fb85f9858` |
+| [Source ZIP](https://drive.google.com/file/d/1whSEytW8KN24d2DlWVhKN4PxZGBOG5s8/view) | `0B8rPA87arommTm9HMlBVR3N6b2J0Wmgwc1NiWE9hMlRLU3JjPQ` | 27,106,214 | `d43c8680bd0ec0df7457913cd46b79a00cc0f0c104acf97c9fa2278042cc65dd` |
+| [Site archive](https://drive.google.com/file/d/10XJanochteuplzZ9nZjLre8_k7yeSPq0/view) | `0B8rPA87arommNGtUNHBMVFBDdVkzVkxOT21SY2QrY3J3NVhJPQ` | 2,965,281 | `44319562002c39184f6402a118f94894a253e9ef77abf39017b6baebbfdbfaf4` |
+| [Route manifest](https://drive.google.com/file/d/1Tdsx8yLTAk9kroeOGo8uxNpnRxb7lcpW/view) | `0B8rPA87arommeU1INHNHdGNGVytTVm03TzJob1NWL0JNOFd3PQ` | 25,303 | `6c17f6e9ddb4530ebec61752ff942a8aee93dee20b1181c953eef913b3587d7d` |
+
+The frozen host input `1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd`, revision `0B8rPA87arommY1ZiUTh4RC8rVXJCR0ZKUWtZUmJtckhmYXNRPQ`, is 488,725 bytes and matched `9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7`, including the exact embedded and source-kit bytes.
+
+## Preflight scope
+
+- Offline chooser verified in Chromium 158.0.8127.0 and Firefox 146.0.1. Both N11 entry points open both versioned routes by keyboard. Ten historical embedded payloads are byte-identical. Across both browsers, 32 Escape checks returned focus to the exact History trigger in its document for rows 0 and 1, covering four palettes and 1280/320 px. The shipped zero/gap fixture passed with no external requests or browser errors. Offline replay evidence is inside the Source ZIP.
+- Exact Site archive replayed at a synthetic HTTPS origin in the same two browsers, covering both entry points, all six released recipes, historical redirects retaining query and hash, and Row 0/1 focus return. The archive includes 55 files and preserves 46 existing non-chooser assets byte-for-byte. [Hosted engineering preflight](https://drive.google.com/file/d/1tat3O_-MtAQk6zeqB4FS5sTTrIg8KX9j/view) has SHA-256 `d9d41d77601ba75c6940a4df55c67ef8473b5ce2f049228779c53bfb12a7a846`.
+- These results use the delivered ECharts `5.6.0-gui3-offline-bridge`, not upstream Apache ECharts. The upstream replay was blocked in the inherited run. F-1 can omit an isolated valid sample from the bridge SVG and remains recorded separately from the passing shipped fixture. **M6-Table and M6-Charts both remain open.**
+
+Historical Dev [v11 chooser](https://drive.google.com/file/d/17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb/view) · [v11 source](https://drive.google.com/file/d/1tPIkPDfDHBSKSvBOA-lPP8w_O6DGNQot/view) · Latest Standard [older N10-only chooser](https://drive.google.com/file/d/1GtohBwBuOFfGKhEiewrTJt6jxRSNNUdJ/view) · [older N10-only source](https://drive.google.com/file/d/19JOhnI1AsAQO-TBD44gDB-eMKnOw5Cwx/view) · [released Charts 0.1.0 package](https://drive.google.com/file/d/1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC/view)

@@ -1,0 +1,28 @@
+{
+  "expect": "fail",
+  "layer": "outer receipt",
+  "blessed": false,
+  "log": [
+    "outer receipt: repo ZIP and bundle digests swapped"
+  ],
+  "change": "repository ZIP and bundle digests exchanged in the outer receipt",
+  "mustMention": [
+    [
+      "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip",
+      "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle"
+    ]
+  ],
+  "checksumLayerExpected": true,
+  "id": "N9a-swapped-outer-digests",
+  "inputs": {
+    "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "c019a02dbf0e3c304c7206daae5b0b301df2880337d48eafcf464130fcdc9d1c",
+    "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+    "drive-inventory.json": "d70fbe795150d947d87fdc4b3ebe7c1bf21e8d0ac4e1999ec53cc334d5057b8d"
+  },
+  "delivery": {
+    "receipt": "GUI3-Latest-Standard-2026-11-30-r4.sha256",
+    "runtime": "GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip",
+    "repo": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip",
+    "bundle": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle"
+  }
+}

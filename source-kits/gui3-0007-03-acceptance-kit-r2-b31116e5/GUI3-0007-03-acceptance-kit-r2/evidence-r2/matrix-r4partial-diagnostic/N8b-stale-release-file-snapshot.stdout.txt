@@ -1,0 +1,15 @@
+GUI3 release verification [2026-11-30-r4]: FAILED (exit 1)
+  - outer_receipt: partial_blocked
+  - runtime_membership: blocked
+  - runtime_hashes: blocked
+  - packages: blocked
+  - demos: blocked
+  - compatibility: blocked
+  - references: blocked
+  - held_exclusions: blocked
+  - git_parity: blocked
+  - drive_snapshot: failed
+  - strict_consumer_replay: untested
+[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N8b-stale-release-file-snapshot/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip | expected="existing file for --runtime-zip" | observed="missing" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N8b-stale-release-file-snapshot/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip' (--runtime-zip) was not found.
+[ERROR] MISSING_REQUIRED_INPUT | target=/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N8b-stale-release-file-snapshot/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle | expected="existing file for --bundle" | observed="missing" | Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/N8b-stale-release-file-snapshot/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle' (--bundle) was not found.
+[ERROR] DRIVE_RELEASES_MEMBERSHIP_MISMATCH | target=1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM | expected=["GUI3-Latest-Standard-2026-11-30-r4.sha256", "GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip", "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle", "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip"] | observed={"count": 5, "files": ["GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip", "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip", "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle", "GUI3-Latest-Standard-2026-11-30-r4.sha256", "GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256"], "extra": [{"id": "FIXTURE03-stale-release-file", "title": "GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256"}], "missing": []} | Drive releases folder '1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM' must contain exactly the 4 current release files.

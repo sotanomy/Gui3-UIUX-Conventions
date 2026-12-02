@@ -1,0 +1,15 @@
+GUI3 release verification [2026-11-30-r4-miniature]: FAILED (exit 1)
+  - outer_receipt: passed
+  - runtime_membership: failed
+  - runtime_hashes: passed
+  - packages: passed
+  - demos: passed
+  - compatibility: passed
+  - references: passed
+  - held_exclusions: passed
+  - git_parity: passed
+  - drive_snapshot: failed
+  - strict_consumer_replay: untested
+[ERROR] UNAPPROVED_RUNTIME_MEMBER | target=packages/gui3-echarts-offline-bridge/before-5.6.0-f1-index4.svg | expected="absent (not in independent selection)" | observed={"present": true, "sha256": "6903463a013dd56bae9798470bb2d220c99223f5323aec3b56268488be0f724a", "bytes": 2839, "blessedByCandidateManifest": true} | Unapproved unselected_file 'packages/gui3-echarts-offline-bridge/before-5.6.0-f1-index4.svg' in runtime ZIP (blessed by candidate release-manifest.json, rejected by independent selection).
+[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO | expected=9303 | observed=10233 | Drive byte size mismatch for 'GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip' (1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO).
+[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO | expected="f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54" | observed="7fe5b2e8cc87ca5666c24f0094ebf4379d92792ed7794558abdbedbda9cae837" | Drive recorded SHA-256 mismatch for 'GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip' (1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO).

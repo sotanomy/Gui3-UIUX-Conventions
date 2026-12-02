@@ -1,0 +1,964 @@
+{
+ "record": "Executor 03 \u00b7 Iteration 0004 \u00b7 F-1 historical bridge baseline (pre-candidate; not a decision)",
+ "recorded_utc": "2026-11-30T04:17:50Z",
+ "inputs": {
+  "released_charts_tgz": {
+   "drive_id": "1fMefAlWIAe71_C4e3B3Mjoa_mpkSZwMC",
+   "bytes": 38238,
+   "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+   "expected": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+   "match": true
+  },
+  "original_bridge_tgz (in N11 0.1.0 dev kit)": {
+   "kit_drive_id": "1y7dVIeeon2pLxgis1wKFQoZ608zRKhac",
+   "kit_sha256": "c1e3e12baa406da22a94bd831c5cafda48a06ddea2e921879e2f20b648e5d4b3",
+   "member": "gui3-charts-0.1.0/packages/gui3-echarts-offline-bridge-5.6.0.tgz",
+   "sha256": "b6755d5847d61707ef14243991d1ec46ea901ca14e97519a42d2225a6ffde48b",
+   "expected": "b6755d5847d61707ef14243991d1ec46ea901ca14e97519a42d2225a6ffde48b",
+   "match": true
+  },
+  "host_offline_html": {
+   "drive_id": "1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd",
+   "bytes": 488725,
+   "sha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+   "expected": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+   "match": true
+  },
+  "probe_lone (sed row0 -> [0,2,4,null,3,null])": {
+   "sha256": "e80e0c0532c22ab96db787292de5e0114b60af49e4969d55dcbd1018648f8adc",
+   "expected": "e80e0c0532c22ab96db787292de5e0114b60af49e4969d55dcbd1018648f8adc",
+   "match": true
+  },
+  "probe_lead (sed row0 -> [0,null,4,null,3,1])": {
+   "sha256": "c388bf51af7b27e9bad74084d074f6bb833ec4b36a637b123b88252724d7da71",
+   "expected_prefix_suffix": "c388bf51\u2026da71",
+   "match": true
+  }
+ },
+ "renderer": "SVG via @gui3/echarts-offline-bridge 5.6.0 as embedded in host payload 9aa76f31\u2026",
+ "network": "all non-file: requests aborted in-browser; Chromium additionally --proxy-server=127.0.0.1:9; Firefox proxy prefs to 127.0.0.1:9",
+ "method": "keyboard entry: focus grid roving cell, ArrowDown x row, ArrowRight to History, Enter; SVG series parsed into sub-paths; expected (x,y) from rendered tick-label positions; sample painted iff on a stroked sub-path of >=2 distinct points, a round/square-capped zero-length segment, or a visible mark at that coordinate; accessible table opened by keyboard (Enter on 'Toggle accessible data table'); Escape until dialog closes",
+ "summary": {
+  "shipped_fixture": "PASS both engines (rows 0 and 1)",
+  "lone_probe": "F-1 REPRODUCED: index 4 bare move-to, both engines",
+  "lead_probe": "F-1 REPRODUCED: indexes 0 (zero) and 2 bare move-to, both engines",
+  "tables": "correct in all runs incl. 0.00 vs Missing sample",
+  "focus": "Escape returns to the History cell's button (dialog opener), hasFocus true; the gridcell itself is not refocused"
+ },
+ "runs": [
+  {
+   "input_sha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+   "browser": "chromium",
+   "version": "158.0.8127.36",
+   "engine": "Chromium (Playwright 1.63.0)",
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "row": 0,
+   "samples": [
+    0,
+    2,
+    4,
+    null,
+    3,
+    1
+   ],
+   "runtime_label": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.0-gui3-offline-bridge)",
+   "series_paths": [
+    "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6"
+   ],
+   "per_index": [
+    {
+     "i": 0,
+     "v": 0,
+     "expect": {
+      "x": 52,
+      "y": 241.1
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 1,
+     "v": 2,
+     "expect": {
+      "x": 142.8,
+      "y": 134
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 2,
+     "v": 4,
+     "expect": {
+      "x": 233.6,
+      "y": 26.9
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 3,
+     "v": null,
+     "expect": "gap",
+     "vertexAtX": false,
+     "crossing": false,
+     "markAtX": false,
+     "pass": true
+    },
+    {
+     "i": 4,
+     "v": 3,
+     "expect": {
+      "x": 415.2,
+      "y": 80.4
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 5,
+     "v": 1,
+     "expect": {
+      "x": 506,
+      "y": 187.6
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    }
+   ],
+   "all_painted_and_gaps_ok": true,
+   "table_values": [
+    "0.00",
+    "2.00",
+    "4.00",
+    "Missing sample",
+    "3.00",
+    "1.00"
+   ],
+   "escape_presses_to_close": 1,
+   "focus": {
+    "exactCell": false,
+    "exactCellButton": true,
+    "hasFocus": true,
+    "sameDocument": true
+   },
+   "page_overflow_px": 0,
+   "external_requests_blocked": 0,
+   "failed_requests": 0,
+   "page_errors": 0,
+   "console_errors": 0
+  },
+  {
+   "input_sha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+   "browser": "chromium",
+   "version": "158.0.8127.36",
+   "engine": "Chromium (Playwright 1.63.0)",
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "row": 1,
+   "samples": [
+    1,
+    3,
+    2,
+    4,
+    3,
+    5
+   ],
+   "runtime_label": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.0-gui3-offline-bridge)",
+   "series_paths": [
+    "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9"
+   ],
+   "per_index": [
+    {
+     "i": 0,
+     "v": 1,
+     "expect": {
+      "x": 52,
+      "y": 241.1
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 1,
+     "v": 3,
+     "expect": {
+      "x": 142.8,
+      "y": 134
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 2,
+     "v": 2,
+     "expect": {
+      "x": 233.6,
+      "y": 187.6
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 3,
+     "v": 4,
+     "expect": {
+      "x": 324.4,
+      "y": 80.4
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 4,
+     "v": 3,
+     "expect": {
+      "x": 415.2,
+      "y": 134
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 5,
+     "v": 5,
+     "expect": {
+      "x": 506,
+      "y": 26.9
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    }
+   ],
+   "all_painted_and_gaps_ok": true,
+   "table_values": [
+    "1.00",
+    "3.00",
+    "2.00",
+    "4.00",
+    "3.00",
+    "5.00"
+   ],
+   "escape_presses_to_close": 1,
+   "focus": {
+    "exactCell": false,
+    "exactCellButton": true,
+    "hasFocus": true,
+    "sameDocument": true
+   },
+   "page_overflow_px": 0,
+   "external_requests_blocked": 0,
+   "failed_requests": 0,
+   "page_errors": 0,
+   "console_errors": 0
+  },
+  {
+   "input_sha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+   "browser": "firefox",
+   "version": "firefox/155.0",
+   "engine": "Firefox via WebDriver BiDi (puppeteer-core 24.43.1)",
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "row": 0,
+   "samples": [
+    0,
+    2,
+    4,
+    null,
+    3,
+    1
+   ],
+   "runtime_label": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.0-gui3-offline-bridge)",
+   "series_paths": [
+    "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4L506.0 187.6"
+   ],
+   "per_index": [
+    {
+     "i": 0,
+     "v": 0,
+     "expect": {
+      "x": 52,
+      "y": 241.1
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 1,
+     "v": 2,
+     "expect": {
+      "x": 142.8,
+      "y": 134
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 2,
+     "v": 4,
+     "expect": {
+      "x": 233.6,
+      "y": 26.9
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 3,
+     "v": null,
+     "expect": "gap",
+     "vertexAtX": false,
+     "crossing": false,
+     "markAtX": false,
+     "pass": true
+    },
+    {
+     "i": 4,
+     "v": 3,
+     "expect": {
+      "x": 415.2,
+      "y": 80.4
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 5,
+     "v": 1,
+     "expect": {
+      "x": 506,
+      "y": 187.6
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    }
+   ],
+   "all_painted_and_gaps_ok": true,
+   "table_values": [
+    "0.00",
+    "2.00",
+    "4.00",
+    "Missing sample",
+    "3.00",
+    "1.00"
+   ],
+   "escape_presses_to_close": 1,
+   "focus": {
+    "exactCell": false,
+    "exactCellButton": true,
+    "hasFocus": true,
+    "sameDocument": true
+   },
+   "page_overflow_px": 0,
+   "external_requests_blocked": 0,
+   "failed_requests": 0,
+   "page_errors": 0,
+   "console_errors": 0
+  },
+  {
+   "input_sha256": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7",
+   "browser": "firefox",
+   "version": "firefox/155.0",
+   "engine": "Firefox via WebDriver BiDi (puppeteer-core 24.43.1)",
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "row": 1,
+   "samples": [
+    1,
+    3,
+    2,
+    4,
+    3,
+    5
+   ],
+   "runtime_label": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.0-gui3-offline-bridge)",
+   "series_paths": [
+    "M52.0 241.1L142.8 134.0L233.6 187.6L324.4 80.4L415.2 134.0L506.0 26.9"
+   ],
+   "per_index": [
+    {
+     "i": 0,
+     "v": 1,
+     "expect": {
+      "x": 52,
+      "y": 241.1
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 1,
+     "v": 3,
+     "expect": {
+      "x": 142.8,
+      "y": 134
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 2,
+     "v": 2,
+     "expect": {
+      "x": 233.6,
+      "y": 187.6
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 3,
+     "v": 4,
+     "expect": {
+      "x": 324.4,
+      "y": 80.4
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 4,
+     "v": 3,
+     "expect": {
+      "x": 415.2,
+      "y": 134
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 5,
+     "v": 5,
+     "expect": {
+      "x": 506,
+      "y": 26.9
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    }
+   ],
+   "all_painted_and_gaps_ok": true,
+   "table_values": [
+    "1.00",
+    "3.00",
+    "2.00",
+    "4.00",
+    "3.00",
+    "5.00"
+   ],
+   "escape_presses_to_close": 1,
+   "focus": {
+    "exactCell": false,
+    "exactCellButton": true,
+    "hasFocus": true,
+    "sameDocument": true
+   },
+   "page_overflow_px": 0,
+   "external_requests_blocked": 0,
+   "failed_requests": 0,
+   "page_errors": 0,
+   "console_errors": 0
+  },
+  {
+   "input_sha256": "e80e0c0532c22ab96db787292de5e0114b60af49e4969d55dcbd1018648f8adc",
+   "browser": "chromium",
+   "version": "158.0.8127.36",
+   "engine": "Chromium (Playwright 1.63.0)",
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "row": 0,
+   "samples": [
+    0,
+    2,
+    4,
+    null,
+    3,
+    null
+   ],
+   "runtime_label": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.0-gui3-offline-bridge)",
+   "series_paths": [
+    "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4"
+   ],
+   "per_index": [
+    {
+     "i": 0,
+     "v": 0,
+     "expect": {
+      "x": 52,
+      "y": 241.1
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 1,
+     "v": 2,
+     "expect": {
+      "x": 142.8,
+      "y": 134
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 2,
+     "v": 4,
+     "expect": {
+      "x": 233.6,
+      "y": 26.9
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 3,
+     "v": null,
+     "expect": "gap",
+     "vertexAtX": false,
+     "crossing": false,
+     "markAtX": false,
+     "pass": true
+    },
+    {
+     "i": 4,
+     "v": 3,
+     "expect": {
+      "x": 415.2,
+      "y": 80.4
+     },
+     "geometry": "bare-moveto",
+     "mark": null,
+     "painted": false,
+     "pass": false
+    },
+    {
+     "i": 5,
+     "v": null,
+     "expect": "gap",
+     "vertexAtX": false,
+     "crossing": false,
+     "markAtX": false,
+     "pass": true
+    }
+   ],
+   "all_painted_and_gaps_ok": false,
+   "table_values": [
+    "0.00",
+    "2.00",
+    "4.00",
+    "Missing sample",
+    "3.00",
+    "Missing sample"
+   ],
+   "escape_presses_to_close": 1,
+   "focus": {
+    "exactCell": false,
+    "exactCellButton": true,
+    "hasFocus": true,
+    "sameDocument": true
+   },
+   "page_overflow_px": 0,
+   "external_requests_blocked": 0,
+   "failed_requests": 0,
+   "page_errors": 0,
+   "console_errors": 0
+  },
+  {
+   "input_sha256": "e80e0c0532c22ab96db787292de5e0114b60af49e4969d55dcbd1018648f8adc",
+   "browser": "firefox",
+   "version": "firefox/155.0",
+   "engine": "Firefox via WebDriver BiDi (puppeteer-core 24.43.1)",
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "row": 0,
+   "samples": [
+    0,
+    2,
+    4,
+    null,
+    3,
+    null
+   ],
+   "runtime_label": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.0-gui3-offline-bridge)",
+   "series_paths": [
+    "M52.0 241.1L142.8 134.0L233.6 26.9M415.2 80.4"
+   ],
+   "per_index": [
+    {
+     "i": 0,
+     "v": 0,
+     "expect": {
+      "x": 52,
+      "y": 241.1
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 1,
+     "v": 2,
+     "expect": {
+      "x": 142.8,
+      "y": 134
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 2,
+     "v": 4,
+     "expect": {
+      "x": 233.6,
+      "y": 26.9
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 3,
+     "v": null,
+     "expect": "gap",
+     "vertexAtX": false,
+     "crossing": false,
+     "markAtX": false,
+     "pass": true
+    },
+    {
+     "i": 4,
+     "v": 3,
+     "expect": {
+      "x": 415.2,
+      "y": 80.4
+     },
+     "geometry": "bare-moveto",
+     "mark": null,
+     "painted": false,
+     "pass": false
+    },
+    {
+     "i": 5,
+     "v": null,
+     "expect": "gap",
+     "vertexAtX": false,
+     "crossing": false,
+     "markAtX": false,
+     "pass": true
+    }
+   ],
+   "all_painted_and_gaps_ok": false,
+   "table_values": [
+    "0.00",
+    "2.00",
+    "4.00",
+    "Missing sample",
+    "3.00",
+    "Missing sample"
+   ],
+   "escape_presses_to_close": 1,
+   "focus": {
+    "exactCell": false,
+    "exactCellButton": true,
+    "hasFocus": true,
+    "sameDocument": true
+   },
+   "page_overflow_px": 0,
+   "external_requests_blocked": 0,
+   "failed_requests": 0,
+   "page_errors": 0,
+   "console_errors": 0
+  },
+  {
+   "input_sha256": "c388bf51af7b27e9bad74084d074f6bb833ec4b36a637b123b88252724d7da71",
+   "browser": "chromium",
+   "version": "158.0.8127.36",
+   "engine": "Chromium (Playwright 1.63.0)",
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "row": 0,
+   "samples": [
+    0,
+    null,
+    4,
+    null,
+    3,
+    1
+   ],
+   "runtime_label": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.0-gui3-offline-bridge)",
+   "series_paths": [
+    "M52.0 241.1M233.6 26.9M415.2 80.4L506.0 187.6"
+   ],
+   "per_index": [
+    {
+     "i": 0,
+     "v": 0,
+     "expect": {
+      "x": 52,
+      "y": 241.1
+     },
+     "geometry": "bare-moveto",
+     "mark": null,
+     "painted": false,
+     "pass": false
+    },
+    {
+     "i": 1,
+     "v": null,
+     "expect": "gap",
+     "vertexAtX": false,
+     "crossing": false,
+     "markAtX": false,
+     "pass": true
+    },
+    {
+     "i": 2,
+     "v": 4,
+     "expect": {
+      "x": 233.6,
+      "y": 26.9
+     },
+     "geometry": "bare-moveto",
+     "mark": null,
+     "painted": false,
+     "pass": false
+    },
+    {
+     "i": 3,
+     "v": null,
+     "expect": "gap",
+     "vertexAtX": false,
+     "crossing": false,
+     "markAtX": false,
+     "pass": true
+    },
+    {
+     "i": 4,
+     "v": 3,
+     "expect": {
+      "x": 415.2,
+      "y": 80.4
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 5,
+     "v": 1,
+     "expect": {
+      "x": 506,
+      "y": 187.6
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    }
+   ],
+   "all_painted_and_gaps_ok": false,
+   "table_values": [
+    "0.00",
+    "Missing sample",
+    "4.00",
+    "Missing sample",
+    "3.00",
+    "1.00"
+   ],
+   "escape_presses_to_close": 1,
+   "focus": {
+    "exactCell": false,
+    "exactCellButton": true,
+    "hasFocus": true,
+    "sameDocument": true
+   },
+   "page_overflow_px": 0,
+   "external_requests_blocked": 0,
+   "failed_requests": 0,
+   "page_errors": 0,
+   "console_errors": 0
+  },
+  {
+   "input_sha256": "c388bf51af7b27e9bad74084d074f6bb833ec4b36a637b123b88252724d7da71",
+   "browser": "firefox",
+   "version": "firefox/155.0",
+   "engine": "Firefox via WebDriver BiDi (puppeteer-core 24.43.1)",
+   "viewport": {
+    "width": 1280,
+    "height": 800
+   },
+   "row": 0,
+   "samples": [
+    0,
+    null,
+    4,
+    null,
+    3,
+    1
+   ],
+   "runtime_label": "@gui3/table 0.1.0-alpha.2 \u00b7 @gui3/charts 0.1.0 \u00b7 SVG renderer \u00b7 React 19.2.0 \u00b7 offline ECharts bridge (5.6.0-gui3-offline-bridge)",
+   "series_paths": [
+    "M52.0 241.1M233.6 26.9M415.2 80.4L506.0 187.6"
+   ],
+   "per_index": [
+    {
+     "i": 0,
+     "v": 0,
+     "expect": {
+      "x": 52,
+      "y": 241.1
+     },
+     "geometry": "bare-moveto",
+     "mark": null,
+     "painted": false,
+     "pass": false
+    },
+    {
+     "i": 1,
+     "v": null,
+     "expect": "gap",
+     "vertexAtX": false,
+     "crossing": false,
+     "markAtX": false,
+     "pass": true
+    },
+    {
+     "i": 2,
+     "v": 4,
+     "expect": {
+      "x": 233.6,
+      "y": 26.9
+     },
+     "geometry": "bare-moveto",
+     "mark": null,
+     "painted": false,
+     "pass": false
+    },
+    {
+     "i": 3,
+     "v": null,
+     "expect": "gap",
+     "vertexAtX": false,
+     "crossing": false,
+     "markAtX": false,
+     "pass": true
+    },
+    {
+     "i": 4,
+     "v": 3,
+     "expect": {
+      "x": 415.2,
+      "y": 80.4
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    },
+    {
+     "i": 5,
+     "v": 1,
+     "expect": {
+      "x": 506,
+      "y": 187.6
+     },
+     "geometry": "stroke",
+     "mark": null,
+     "painted": true,
+     "pass": true
+    }
+   ],
+   "all_painted_and_gaps_ok": false,
+   "table_values": [
+    "0.00",
+    "Missing sample",
+    "4.00",
+    "Missing sample",
+    "3.00",
+    "1.00"
+   ],
+   "escape_presses_to_close": 1,
+   "focus": {
+    "exactCell": false,
+    "exactCellButton": true,
+    "hasFocus": true,
+    "sameDocument": true
+   },
+   "page_overflow_px": 0,
+   "external_requests_blocked": 0,
+   "failed_requests": 0,
+   "page_errors": 0,
+   "console_errors": 0
+  }
+ ]
+}

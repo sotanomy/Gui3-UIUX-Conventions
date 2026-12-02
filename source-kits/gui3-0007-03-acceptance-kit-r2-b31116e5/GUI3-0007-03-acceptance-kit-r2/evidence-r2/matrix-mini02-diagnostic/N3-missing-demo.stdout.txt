@@ -1,0 +1,17 @@
+GUI3 release verification [2026-11-30-r4-miniature]: FAILED (exit 1)
+  - outer_receipt: passed
+  - runtime_membership: failed
+  - runtime_hashes: passed
+  - packages: passed
+  - demos: failed
+  - compatibility: passed
+  - references: passed
+  - held_exclusions: passed
+  - git_parity: passed
+  - drive_snapshot: failed
+  - strict_consumer_replay: untested
+[ERROR] MISSING_RUNTIME_MEMBER | target=packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html | expected={"present": true, "role": "dedicated_demo_atlas", "sha256": "e9063de904ab98dcfc8a3683d2011208c64ceab2f1ce0f62d23a54864525f51c"} | observed="missing" | Expected dedicated_demo_atlas member 'packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html' is missing from runtime ZIP.
+[ERROR] MISSING_DEDICATED_DEMO | target=@gui3/table@0.1.0-alpha.2 | expected={"member": "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html", "sha256": "e9063de904ab98dcfc8a3683d2011208c64ceab2f1ce0f62d23a54864525f51c"} | observed="missing" | Missing dedicated offline demo 'packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html' for @gui3/table@0.1.0-alpha.2.
+[ERROR] BROKEN_START_HERE_LINK | target=START-HERE.html | expected="existing archive member 'packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html'" | observed="missing target" | START-HERE.html links to missing relative path 'packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html'.
+[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO | expected=9303 | observed=8723 | Drive byte size mismatch for 'GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip' (1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO).
+[ERROR] DRIVE_RELEASE_FILE_MISMATCH | target=1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO | expected="f1aafaa1f16eafd51ef51b2cccfa9465a917586bcc84cf817a3a61aa4e965c54" | observed="2d22bd691c4c9568998dcc9244657c040b244765d7a88bccab511aa1699bef6b" | Drive recorded SHA-256 mismatch for 'GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip' (1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO).

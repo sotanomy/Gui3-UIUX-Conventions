@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "name",
+    "scope",
+    "checks"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "layer",
+          "owner",
+          "adapter",
+          "source",
+          "expectation",
+          "profiles",
+          "assert"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9.]+$"
+          },
+          "layer": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "owner": {
+            "enum": [
+              "01",
+              "02",
+              "03",
+              "04"
+            ]
+          },
+          "adapter": {
+            "enum": [
+              "tokens",
+              "styles",
+              "imports",
+              "inventory",
+              "routing",
+              "browser",
+              "visual",
+              "debt"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expectation": {
+            "type": "string",
+            "minLength": 10
+          },
+          "profiles": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "static",
+                "pilot"
+              ]
+            }
+          },
+          "engine": {
+            "enum": [
+              "chromium",
+              "firefox"
+            ]
+          },
+          "assert": {
+            "type": "object",
+            "required": [
+              "type",
+              "required",
+              "properties"
+            ],
+            "properties": {
+              "type": {
+                "const": "object"
+              },
+              "required": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "properties": {
+                "type": "object",
+                "minProperties": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "adapter": {
+                  "enum": [
+                    "browser",
+                    "visual"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "engine"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "engine"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

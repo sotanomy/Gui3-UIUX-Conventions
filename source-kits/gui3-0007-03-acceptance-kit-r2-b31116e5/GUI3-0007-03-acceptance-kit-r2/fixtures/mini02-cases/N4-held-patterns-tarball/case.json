@@ -1,0 +1,33 @@
+{
+  "expect": "fail",
+  "layer": "held package identity",
+  "blessed": true,
+  "log": [
+    "manifest: added file entry packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz (shape cloned from START-HERE.html)",
+    "SHA256SUMS.txt: rebuilt 18 entries",
+    "test-only outer receipt: GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip -> 47f71b48e59192686b9f8467d6c97f46cd658ee0848b809aaef3abf72825db23",
+    "test-only snapshot: releases/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip node(s) ['1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO'] digest/bytes set to the candidate file"
+  ],
+  "change": "added held @gui3/patterns 0.1.0-alpha.1 tarball (sha256 be066edb8017f9b4e30ef3a0377766bfbc17599401a0660cdbafd135f460aaab) and rebuilt manifest, sums, receipt",
+  "mustMention": [
+    [
+      "@gui3/patterns",
+      "gui3-patterns",
+      "packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz"
+    ]
+  ],
+  "id": "N4-held-patterns-tarball",
+  "inputs": {
+    "release/GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256": "8bbef2fb42f38e7a93e49a22f3e8bbe8b9df446b3b4ddfd8c7093ece9177e63f",
+    "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip": "47f71b48e59192686b9f8467d6c97f46cd658ee0848b809aaef3abf72825db23",
+    "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle": "8c80f1da48464c1df09461fafc98988a27b9de604bd09f6d2061838c9d87d8f0",
+    "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip": "0b5687bcd22b09e58d4eb8e20c79f5e30c4c7f015e0d73b8cfcfa22c0565b3d2",
+    "drive-inventory.json": "9ab87d7874bc98aadd3dc940ce79dd40f6a35c131eb70e97b68ef714493eddbb"
+  },
+  "delivery": {
+    "receipt": "GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256",
+    "runtime": "GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip",
+    "repo": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip",
+    "bundle": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle"
+  }
+}

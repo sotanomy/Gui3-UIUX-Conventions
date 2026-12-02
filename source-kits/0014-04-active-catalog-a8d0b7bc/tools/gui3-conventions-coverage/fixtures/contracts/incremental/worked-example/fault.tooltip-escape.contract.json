@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.PRIMITIVES.TOOLTIP_ESC.FAULT",
+  "variant": "fault",
+  "package": "@gui3/primitives",
+  "version": "0.1.0-alpha.2",
+  "population": "workingSelection",
+  "rules": [
+    "PRM-CONV-007",
+    "COMP-01",
+    "MECH-03",
+    "GOV-COV-001"
+  ],
+  "contractSubject": {
+    "component": "Tooltip",
+    "triggerControl": "Button('Fit markers')",
+    "ariaDescribedByMatchesTooltipId": true,
+    "escapeDismissedTooltip": false,
+    "triggerCommandCountAfterEscape": 1
+  },
+  "evaluatedFacts": {
+    "tooltipLinkedViaAriaDescribedBy": true,
+    "escapeHidTooltipWithoutCommand": false,
+    "triggerRetainedFocus": false
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.PRIMITIVES.TOOLTIP_ESCAPE_DISMISS",
+    "requiredFacts": {
+      "tooltipLinkedViaAriaDescribedBy": true,
+      "escapeHidTooltipWithoutCommand": true,
+      "triggerRetainedFocus": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "FAIL",
+    "findingId": "FINDING.N06.TOOLTIP_ESCAPE_ACTIVATES_TRIGGER",
+    "summary": "Deliberate fault lets Escape bubble into host dialog dismissal or trigger activation and blurs the focused trigger control."
+  }
+}

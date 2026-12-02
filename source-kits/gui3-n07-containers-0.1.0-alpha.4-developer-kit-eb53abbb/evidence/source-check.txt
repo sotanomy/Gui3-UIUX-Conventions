@@ -1,0 +1,34 @@
+
+> @gui3/containers@0.1.0-alpha.4 check
+> npm test && npm run lint
+
+
+> @gui3/containers@0.1.0-alpha.4 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> @gui3/containers@0.1.0-alpha.4 build
+> tsc -p tsconfig.json && node scripts/build-styles.mjs
+
+✔ bounds reserve the sash and content at 320px; layout survives smaller parents (1.243401ms)
+✔ keyboard supports fine and coarse steps, end stops and logical right-to-left resizing (0.150345ms)
+✔ action labels respond at exact container boundaries (1.672012ms)
+✔ registry names match public exports and the action bar shares one implementation (0.371606ms)
+✔ packed workbench semantics render on the server without a window (7.090651ms)
+✔ pointer move coalesces to one frame; only release issues one persisted command (2.421663ms)
+✔ cancel, lost capture and unrelated pointers cannot persist or publish an unfinished gesture (0.619918ms)
+✔ controlled parent may reject a resize; shrinking and growing preserve the requested width (0.245708ms)
+✔ invalid persisted values fall back to initial token or default (0.306579ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.387893
+
+> @gui3/containers@0.1.0-alpha.4 lint
+> gui3-lint --max-warnings 0 src
+
+24 file(s), 0 error(s), 0 warning(s).

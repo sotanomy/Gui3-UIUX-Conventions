@@ -1,0 +1,31 @@
+{
+  "expect": "fail",
+  "layer": "selection membership (independent selection)",
+  "blessed": true,
+  "log": [
+    "manifest: added entry packages/gui3-echarts-offline-bridge/before-5.6.0-f1-index4.svg",
+    "SHA256SUMS.txt: rebuilt 11 entries",
+    "test-only outer receipt: GUI3-Mini-Working-Release-2026-11-30-r4.zip -> b8d0e105c78ec4efdbed05ac5a86fcda8428f3277810855c9b8938030abc235d",
+    "test-only snapshot: releases/GUI3-Mini-Working-Release-2026-11-30-r4.zip node(s) ['mini-rt-zip'] digest/bytes set to the candidate file"
+  ],
+  "change": "added raw bridge QA capture packages/gui3-echarts-offline-bridge/before-5.6.0-f1-index4.svg and rebuilt the candidate manifest, SHA256SUMS and outer receipt",
+  "mustMention": [
+    [
+      "packages/gui3-echarts-offline-bridge/before-5.6.0-f1-index4.svg"
+    ]
+  ],
+  "id": "N1-raw-bridge-qa-blessed",
+  "inputs": {
+    "release/GUI3-Mini-2026-11-30-r4.sha256": "3042966c6a2ddb4a01145b618ed9d73cbf529733310130d02648340c49ed2417",
+    "release/GUI3-Mini-Repository-2026-11-30-r4.bundle": "7844387e2db1c60fa52491078eebab34fdeb5e1b24a0b33ace6cb62d30d3b8a1",
+    "release/GUI3-Mini-Repository-2026-11-30-r4.zip": "2d258dd5d0b4d6be6c4a00b35dc2de825bb26264ba49f58a0de6ce6e28a5f61b",
+    "release/GUI3-Mini-Working-Release-2026-11-30-r4.zip": "b8d0e105c78ec4efdbed05ac5a86fcda8428f3277810855c9b8938030abc235d",
+    "drive-inventory.json": "e7396f82732ae6e0c121c2af61b42935527faddc9848abaeb705c0c97b7bb6f3"
+  },
+  "delivery": {
+    "receipt": "GUI3-Mini-2026-11-30-r4.sha256",
+    "runtime": "GUI3-Mini-Working-Release-2026-11-30-r4.zip",
+    "repo": "GUI3-Mini-Repository-2026-11-30-r4.zip",
+    "bundle": "GUI3-Mini-Repository-2026-11-30-r4.bundle"
+  }
+}

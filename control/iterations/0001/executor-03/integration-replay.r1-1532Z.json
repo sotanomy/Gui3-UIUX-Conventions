@@ -1,0 +1,1000 @@
+{
+  "schema": "gui3.integration-replay/1",
+  "iteration": "0001",
+  "slot": "03",
+  "executor": "Opus 5.5",
+  "role": "independent QA and publish/hold recommendation",
+  "generatedAt": "2026-11-29T15:30:51.624Z",
+  "status": "waiting-for-staged-revision",
+  "decision": {
+    "value": "hold",
+    "scope": "No staged revision exists. Slot 04 filed staged-handoff.md (HOLD BEFORE STAGING) because slot 01 release-inputs.json and slot 02 host-offline.html are absent. There are no candidate bytes to accept, so nothing may be published.",
+    "appliesTo": {
+      "stagedRevision": null,
+      "stagedChooserSha256": null
+    },
+    "supersededWhen": "Slot 04 freezes a staged chooser + source ZIP + Site output and posts their Drive IDs, revision and SHA-256s."
+  },
+  "stagedRevision": null,
+  "upstreamState": [
+    {
+      "slot": "01",
+      "folder": "https://drive.google.com/drive/folders/1PLWYtkmLGZErC1-NY4hg52X26mfQREjo",
+      "observed": "executor prompt only; no release-inputs.json"
+    },
+    {
+      "slot": "02",
+      "folder": "https://drive.google.com/drive/folders/1n5ynHHxTkKZUIGBnAob1W6tQkCOqT-mE",
+      "observed": "executor prompt only; no host-offline.html / host-source.zip / standalone-table-results.json"
+    },
+    {
+      "slot": "04",
+      "folder": "https://drive.google.com/drive/folders/1DgyRH2CrcdyYvsI1RdKovT8EKWwczEQl",
+      "observed": "staged-handoff.md (1BIguGE4wRu2IohWat3_muUrpOhEQaHrH, 2026-11-29T15:16:20Z): HOLD BEFORE STAGING; proposed ?atlas=n11-0.1.0 and ?atlas=n10-alpha.2-n11-0.1.0; hosted /n11-charts-atlas-0.1.0.html and /n10-n11-chart-detail-0.1.0.html"
+    }
+  ],
+  "environment": {
+    "os": "Linux 6.18.44 (Anthropic cloud workspace)",
+    "node": "v22.23.5",
+    "playwright": "1.63.0",
+    "chromium": {
+      "headlessShell": "Chrome for Testing headless shell 158.0.8127.36 (Playwright chromium_headless_shell-1243, engine \"chromium\")",
+      "full": "Chrome for Testing 153.0.8010.12 (Playwright chromium-1243, channel \"chromium\", new headless, engine \"chromium-full\")"
+    },
+    "firefox": {
+      "status": "blocked",
+      "reason": "Playwright firefox-1543 download refused by the egress allowlist (cdn.playwright.dev, playwright.download.prss.microsoft.com); packages.mozilla.org also refused; Ubuntu 24.04 firefox is a snap stub.",
+      "remedy": "Run harness/replay.mjs with FIREFOX_EXECUTABLE on a runner that has Firefox, or allow the Playwright Firefox build for this workspace."
+    },
+    "network": "context offline + all http(s)/ws aborted and recorded",
+    "cache": "unmeasured"
+  },
+  "referenceInputs": [
+    {
+      "name": "N11 release tarball",
+      "driveFileId": "19vkXedZBvfUhDrpcAJbZRrxqbirUEYT_",
+      "file": "gui3-charts-0.1.0.tgz",
+      "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "publishedSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "matchesPublished": true
+    },
+    {
+      "name": "N11 registry",
+      "driveFileId": "1D7DuEtS7e4GZ-Kt4CpLBQVWdnzZNxF9Y",
+      "file": "charts.registry.json",
+      "sha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+      "publishedSha256": "bd73b796780c4c731bf16ce045a3a0b6d11b6385e8bc7798313ac9ce23807674",
+      "matchesPublished": true
+    },
+    {
+      "name": "N11 offline Atlas",
+      "driveFileId": "1broCqF9WMDSsNv2mHrLlohS_T0_IS5e3",
+      "file": "GUI3-Charts-Atlas-0.1.0.html",
+      "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "publishedSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "matchesPublished": true
+    },
+    {
+      "name": "N11 tested lock",
+      "driveFileId": "1Og_PtCLGUX8ln7Xw0EHmsYy3Zaq0gsZ2",
+      "file": "tested-dependency-lock.json",
+      "sha256": "ca4b729fb171b1992a578c3f1cc83176f74c216504694f14adb460cbe10f2f0c",
+      "publishedSha256": "ca4b729fb171b1992a578c3f1cc83176f74c216504694f14adb460cbe10f2f0c",
+      "matchesPublished": true
+    },
+    {
+      "name": "M6-Charts gate",
+      "driveFileId": "10PIpQrZEKYTgnffnL6NfvNVKSlCwaJIK",
+      "file": "M6-Charts.json",
+      "sha256": "a0a19963c67f22a7d0ff8fb5ccd3fc89a9ce21e6ad1689474474f6e84417f3b7",
+      "publishedSha256": "a0a19963c67f22a7d0ff8fb5ccd3fc89a9ce21e6ad1689474474f6e84417f3b7",
+      "matchesPublished": true
+    },
+    {
+      "name": "N11 developer kit",
+      "driveFileId": "1y7dVIeeon2pLxgis1wKFQoZ608zRKhac",
+      "file": "GUI3-N11-Charts-0.1.0-Developer-Kit.zip",
+      "sha256": "c1e3e12baa406da22a94bd831c5cafda48a06ddea2e921879e2f20b648e5d4b3",
+      "publishedSha256": "c1e3e12baa406da22a94bd831c5cafda48a06ddea2e921879e2f20b648e5d4b3",
+      "matchesPublished": true
+    },
+    {
+      "name": "N11 node manifest",
+      "driveFileId": "1lcC3H9-X20AarHUZiNAP9_PaZcFduTZC",
+      "file": "node.graph.json",
+      "sha256": "a2a546266323725573a7530407d717d4fe4d612293aa9f9804470f0f74df28eb",
+      "publishedSha256": "a2a546266323725573a7530407d717d4fe4d612293aa9f9804470f0f74df28eb",
+      "matchesPublished": true
+    },
+    {
+      "name": "N10 alpha.2 tarball",
+      "driveFileId": "1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl",
+      "file": "gui3-table-0.1.0-alpha.2.tgz",
+      "sha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "publishedSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "matchesPublished": true
+    },
+    {
+      "name": "N10 node manifest",
+      "driveFileId": "1Nm87FRa8SbLxKzLH_y3dbHtHXWm_83oS",
+      "file": "node.graph.json",
+      "sha256": "5acc7aaaa831e722d04fe5e1ffde0b3e53a03661df23dc9a2e0aecc202a90d33",
+      "publishedSha256": null,
+      "matchesPublished": "no published hash (recorded only)"
+    },
+    {
+      "name": "N10 alpha.2 report",
+      "driveFileId": "1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s",
+      "file": "N10-Table-Verification-0.1.0-alpha.2.html",
+      "sha256": "2d378c66006decac7dcbfae1c4523479cdc56d09bf0c3927d059293b341cedc5",
+      "publishedSha256": null,
+      "matchesPublished": "no published hash (recorded only)"
+    },
+    {
+      "name": "Historical offline chooser (v11)",
+      "driveFileId": "17NSNt_-MDgTSuU2AdbXRqqlZuJRCEMhb",
+      "file": "GUI3-Dev-Package-Decision-Atlas-N11-alpha.1.html",
+      "sha256": "2824e9dfc178c1dad8fb541e21fea1330bca7fb14bf4c14685da816492de8dfa",
+      "publishedSha256": "2824e9dfc178c1dad8fb541e21fea1330bca7fb14bf4c14685da816492de8dfa",
+      "matchesPublished": true
+    },
+    {
+      "name": "Chooser source and integration tests (v11)",
+      "driveFileId": "1tPIkPDfDHBSKSvBOA-lPP8w_O6DGNQot",
+      "file": "GUI3-Dev-Package-Decision-Atlas-N11-alpha.1-Source.zip",
+      "sha256": "b3a6a987d7c4f14058fcfdefe072ae3ae20fc79ca60e8c0b60decf3766223be5",
+      "publishedSha256": "b3a6a987d7c4f14058fcfdefe072ae3ae20fc79ca60e8c0b60decf3766223be5",
+      "matchesPublished": true
+    },
+    {
+      "name": "N10 alpha.2 kit",
+      "driveFileId": "1YnlFGXWQJYWcQRJohO6_0wG2Ld_RGXpF",
+      "sha256": null,
+      "matchesPublished": "not downloaded: over the connector's 10 MB download limit; not needed for this replay"
+    }
+  ],
+  "publishedHashSource": {
+    "name": "N11 SHA256SUMS.txt",
+    "driveFileId": "1JMDOS86t3sWPLSf55wbYhjL0ytNiDAGf",
+    "note": "tarball hash also pinned in the execution plan; N10 hash cross-checked in its alpha.2 report; v11 chooser/source hashes per slot 04 staged-handoff.md"
+  },
+  "runtimeFromReferenceBytes": {
+    "Charts Atlas 0.1.0 (67be13b8…)": {
+      "react": "19.2.0",
+      "echarts": "5.6.0-gui3-offline-bridge",
+      "upstreamApacheECharts": "not present (bridge build)"
+    },
+    "v11 host n10-n11 (ea5a8225…)": {
+      "react": "19.2.0",
+      "echarts": "5.6.0-gui3-offline-bridge",
+      "label": "N10 Table alpha.2 · N11 Charts alpha.1 · offline ECharts bridge"
+    },
+    "lockBridge": {
+      "package": "@gui3/echarts-offline-bridge",
+      "version": "5.6.0",
+      "sha256": "b6755d5847d61707ef14243991d1ec46ea901ca14e97519a42d2225a6ffde48b",
+      "upstreamReplay": "untested per lock"
+    }
+  },
+  "matrix": [
+    {
+      "id": "ID-INPUTS",
+      "step": "identity",
+      "check": "Reference release inputs (N11 tgz, registry, Atlas HTML, lock, gate, kit) match published SHA256SUMS; N10 alpha.2 tgz matches its report",
+      "expected": "all equal",
+      "owner": "01",
+      "status": "passed (reference inputs)",
+      "reason": "see referenceInputs",
+      "results": []
+    },
+    {
+      "id": "ID-STAGED",
+      "step": "identity",
+      "check": "Staged chooser HTML + matching source ZIP: Drive ID, revision, bytes, SHA-256 equal to slot 04's frozen handoff",
+      "expected": "equal",
+      "owner": "04",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "ID-ROUTE-charts",
+      "step": "identity",
+      "check": "embedded-n11-0.1.0 payload SHA-256",
+      "expected": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4 (released Charts Atlas 0.1.0)",
+      "owner": "04",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "ID-ROUTE-host",
+      "step": "identity",
+      "check": "embedded host payload SHA-256",
+      "expected": "equal to slot 02 host-offline.html SHA-256",
+      "owner": "02/04",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "ID-HIST-*",
+      "step": "identity",
+      "check": "Every v11 payload (n07, n07-review, n13, n08, n09, n08-n09, n08-n09-review, n10, n11, n10-n11) byte-identical to the v11 chooser",
+      "expected": "equal",
+      "owner": "04",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "ID-RUNTIME",
+      "step": "identity",
+      "check": "React and ECharts engine strings read from embedded bytes; agree with slot 01 lock",
+      "expected": "React 19.2.0; ECharts 5.6.0-gui3-offline-bridge unless slot 01 delivers an upstream build",
+      "owner": "01",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "S1-OPEN-CHARTS #package=N11",
+      "step": 1,
+      "check": "Tab from document start to the 0.1.0 Charts entry, Enter; route, marker, no alpha label; run LineChart recipe by keyboard; code equals registry; keyboard readout; T table; reload",
+      "expected": "?atlas=n11-0.1.0; '@gui3/charts 0.1.0'; 0 external, 0 page/console errors",
+      "owner": "04",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "S1-OPEN-CHARTS #decision=chart-data",
+      "step": 1,
+      "check": "Same from the chart decision",
+      "expected": "as above",
+      "owner": "04",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "S1-RECIPES all six",
+      "step": 1,
+      "check": "Each decision-tree question opens its recipe by keyboard; rendered code equals charts.registry.json",
+      "expected": "6/6",
+      "owner": "01/04",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "S1-RELOAD charts|host",
+      "step": 1,
+      "check": "Direct ?atlas= route in a fresh context, then reload",
+      "expected": "same title/marker; 0 external; 0 errors",
+      "owner": "04",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "S2-HOST rows 0,1",
+      "step": 2,
+      "check": "Keyboard into grid, arrows to row's History cell, Enter. Per row, two opens: (a) SVG geometry vs fixture: zero on baseline, missing sample has no vertex and gap kept, every valid sample visible (segment or marker); (b) Space on Table toggle, table rows equal fixture ('0.00', 'Missing sample'). After every Escape: trigger.ownerDocument.activeElement === the exact originating button node and ownerDocument.hasFocus()",
+      "expected": "4/4 Escapes exact; both rows' title/series/data correct",
+      "owner": "02",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "S2-HOST from package directory + reload",
+      "step": 2,
+      "check": "Host opened by keyboard from #package=N11; row 0 plot + focus before and after reload",
+      "expected": "pass both",
+      "owner": "02/04",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "S3-ROUTE historical",
+      "step": 3,
+      "check": "?atlas=n10 (Table alpha.1), ?atlas=n11 (Charts alpha.1), ?atlas=n10-n11 (v11 host: rows 0/1 exact focus return) open offline and reload",
+      "expected": "unchanged from v11",
+      "owner": "04",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "S3-ROUTE unrelated",
+      "step": 3,
+      "check": "?atlas=n09 Forms alpha.1 opens offline and reloads",
+      "expected": "heading '@gui3/forms 0.1.0-alpha.1'",
+      "owner": "04",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "S3-LINKS historical entries",
+      "step": 3,
+      "check": "?atlas=n11 and ?atlas=n10-n11 links still present from both entries",
+      "expected": "present",
+      "owner": "04",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "S3-LAYOUT @320|@1280",
+      "step": 3,
+      "check": "Changed surfaces (both entries, Charts route, host + dialog): no page-level horizontal overflow; focused entry in viewport with ≥2 px outline; dialog and chart card inside viewport; row 0 exact focus return",
+      "expected": "pass at both widths",
+      "owner": "04/02",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "S3-PALETTE x4",
+      "step": 3,
+      "check": "Per palette: entry link text ≥4.5:1, focus outline ≥2 px and ≥3:1 on chooser entries and Charts toolbar; host row 0 plot + exact focus return; record mechanism (page Theme control or data-gui3-theme on .gui3-root)",
+      "expected": "pass for all four",
+      "owner": "04/02",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "S3-PALETTE-DISTINCT",
+      "step": 3,
+      "check": "Charts route chart background and host chart-detail dialog background/stroke follow the palette",
+      "expected": "≥3 distinct backgrounds across 4 palettes on each surface",
+      "owner": "02",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    },
+    {
+      "id": "SITE-STAGED",
+      "step": "site",
+      "check": "Slot 04 staged Site output served from 127.0.0.1: /n11-charts-atlas-0.1.0.html and /n10-n11-chart-detail-0.1.0.html render the same release/demo as the embedded routes; expected same-origin assets listed separately from external requests; asset hashes equal slot 04 route manifest",
+      "expected": "all expected local assets 200; 0 external",
+      "owner": "04",
+      "status": "untested",
+      "reason": "no staged revision",
+      "results": []
+    }
+  ],
+  "decisionRule": {
+    "publish": "Every identity, S1, S2, S3 and SITE-STAGED check passed for the exact staged bytes in Chromium AND Firefox, with 0 external requests and 0 page/console errors. Gates and untested items stay open and the host is labelled as a bridge example.",
+    "publishScoped": "Only if the planner explicitly accepts single-browser scope: everything above passed in the browsers actually run, and the record names the missing browser as untested.",
+    "hold": "Any failed or blocked acceptance check, any hash mismatch, any external request or page error, or no staged revision. Each failure goes to its owning slot with a reproducer; the corrected staged revision is retested in full."
+  },
+  "carriedForward": [
+    {
+      "id": "CF-FIREFOX-WORKSPACE",
+      "status": "blocked",
+      "note": "This workspace cannot obtain a Firefox build: cdn.playwright.dev / playwright.download.prss.microsoft.com and packages.mozilla.org are refused by the egress allowlist. The harness accepts FIREFOX_EXECUTABLE; the Firefox leg needs a runner with Firefox (Playwright firefox-1543 or a compatible build)."
+    },
+    {
+      "id": "CF-UPSTREAM-ECHARTS",
+      "status": "untested here",
+      "note": "Upstream apache/echarts 5.6.0 replay belongs to slot 01; chart results here are labelled bridge-only."
+    },
+    {
+      "id": "CF-NATIVE-CODE-OSS",
+      "status": "untested",
+      "note": "Native Code-OSS windows / auxiliary windows not available."
+    },
+    {
+      "id": "CF-PHYSICAL-DISPLAY",
+      "status": "untested",
+      "note": "Physical 60 Hz GPU cadence not measurable in headless runs."
+    },
+    {
+      "id": "CF-SCREEN-READER",
+      "status": "untested",
+      "note": "Manual screen-reader review not run."
+    },
+    {
+      "id": "CF-VISUAL-BASELINE",
+      "status": "untested",
+      "note": "Approved visual comparison not run; screenshots are recorded as evidence only."
+    },
+    {
+      "id": "CF-OS-FORCED-COLORS",
+      "status": "untested",
+      "note": "OS forced colors not run; palettes exercised through GUI3 theme attributes/controls only."
+    },
+    {
+      "id": "CF-HOSTED-LIVE",
+      "status": "untested",
+      "note": "Live Site uses owner-only custom access; signed-in hosted interaction is slot 04's publication readback."
+    },
+    {
+      "id": "M6-Charts",
+      "status": "open",
+      "note": "Gate remains open; a passing bridge replay does not close it."
+    },
+    {
+      "id": "M6-Table",
+      "status": "open",
+      "note": "Scroll and 2,000-row query budgets missed; Tier 1 38,684 gzip bytes vs 15,000 budget."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-1",
+      "severity": "pre-existing (v11), regression risk for the new host",
+      "status": "reported",
+      "title": "Bridge SVG renderer drops a lone valid sample after a gap",
+      "scope": "Historical v11 host ?atlas=n10-n11 (embedded payload ea5a822516d6aba1…, ECharts 5.6.0-gui3-offline-bridge, renderer=\"svg\"), Chromium headless shell 158.0.8127.36 and full Chromium 153.0.8010.12",
+      "reproducer": [
+        "Open the v11 chooser from disk with ?atlas=n10-n11 (offline).",
+        "Focus row 0 History cell (Core clock, samples [0, 2, 3, null, 2]) and press Enter.",
+        "Observed SVG series path: \"M52.0 241.1L165.5 98.3L279.0 26.9M506.0 98.3\": index 4 (value 2) is a lone move-to with no stroke and no symbol marker (0 markers in the SVG).",
+        "Expected: every valid sample visible; index 3 missing; the zero at index 0 on the baseline (correct: y=241.1 = fitted 0)."
+      ],
+      "evidence": "baseline-v11-harness-validation.json (S2-HOST rows 0,1 → passes[0].plot) and v11-row0-dropped-sample.png",
+      "cause": "Bridge draws symbols only on the canvas path (`S.showSymbol&&C.length<=300` inside canvas stroke code); the SVG path has no symbol output. Upstream ECharts draws symbols when showSymbol is true (CartesianChart sets showSymbol for n ≤ 96).",
+      "owner": "N11 bridge (slot 01 renderer provenance) / slot 02 host renderer choice",
+      "impact": "A new host using the bridge with renderer=\"svg\" and the same gap pattern would fail S2 (plotted series ≠ fixture). Slot 04's v11 Firefox replay only checked that SVG paths exist, so it would not have caught this."
+    },
+    {
+      "id": "F-2",
+      "severity": "documentation, non-blocking for routing/focus",
+      "status": "reported",
+      "title": "Released 0.1.0 tarball README and notices still say 0.1.0-alpha.1",
+      "scope": "gui3-charts-0.1.0.tgz (c549f18e…): package/README.md line 1 and package/THIRD-PARTY-NOTICES.md lines 1 and 3; package.json, registry and Atlas title say 0.1.0",
+      "owner": "slot 01 (archive identity)"
+    }
+  ],
+  "harnessValidation": {
+    "note": "Not acceptance evidence. Validates selectors, keyboard paths and assertions against known bytes.",
+    "baselineV11": {
+      "chooserSha256": "2824e9dfc178c1dad8fb541e21fea1330bca7fb14bf4c14685da816492de8dfa",
+      "browsers": {
+        "chromium": {
+          "version": "158.0.8127.36",
+          "blocked": null
+        },
+        "chromium-full": {
+          "version": "153.0.8010.12",
+          "blocked": null
+        },
+        "firefox": {
+          "version": null,
+          "blocked": "browserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1543/firefox/firefox"
+        }
+      },
+      "summary": {
+        "passed": 31,
+        "failed": 18,
+        "blocked": 1
+      },
+      "results": [
+        {
+          "id": "ID-ROUTE-charts",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-ROUTE-host",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-HIST-n07",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-HIST-n07-review",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-HIST-n13",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-HIST-n08",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-HIST-n09",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-HIST-n08-n09",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-HIST-n08-n09-review",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-HIST-n10",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-HIST-n11",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-HIST-n10-n11",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-RUNTIME",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S1-OPEN-CHARTS #package=N11",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S1-OPEN-CHARTS #decision=chart-data",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S1-RELOAD charts",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S1-RELOAD host",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S2-HOST rows 0,1",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S2-HOST from package directory + reload",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S3-ROUTE ?atlas=n10",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S3-ROUTE ?atlas=n11",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S3-ROUTE ?atlas=n10-n11",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S3-ROUTE ?atlas=n09",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S3-LINKS historical entries",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S3-LAYOUT",
+          "browser": "chromium",
+          "width": 320,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S3-LAYOUT",
+          "browser": "chromium",
+          "width": 1280,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE",
+          "browser": "chromium",
+          "width": null,
+          "palette": "light",
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE",
+          "browser": "chromium",
+          "width": null,
+          "palette": "dark",
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE",
+          "browser": "chromium",
+          "width": null,
+          "palette": "hc-light",
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE",
+          "browser": "chromium",
+          "width": null,
+          "palette": "hc-dark",
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE-DISTINCT",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S1-OPEN-CHARTS #package=N11",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S1-OPEN-CHARTS #decision=chart-data",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S1-RELOAD charts",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S1-RELOAD host",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S2-HOST rows 0,1",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S2-HOST from package directory + reload",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S3-ROUTE ?atlas=n10",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S3-ROUTE ?atlas=n11",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S3-ROUTE ?atlas=n10-n11",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S3-ROUTE ?atlas=n09",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S3-LINKS historical entries",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S3-LAYOUT",
+          "browser": "chromium-full",
+          "width": 320,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S3-LAYOUT",
+          "browser": "chromium-full",
+          "width": 1280,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": "light",
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": "dark",
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": "hc-light",
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": "hc-dark",
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE-DISTINCT",
+          "browser": "chromium-full",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ENV-BROWSER",
+          "browser": "firefox",
+          "width": null,
+          "palette": null,
+          "status": "blocked"
+        }
+      ],
+      "interpretation": "All failures (9 per Chromium build, identical in headless shell 158 and full 153) are F-1 only (row 0 sample index 4 invisible). Every Escape returned focus to the exact originating button; 0 external requests; 0 page/console errors; no overflow at 320/1280; all four palettes followed."
+    },
+    "selftestMock": {
+      "label": "harness self-test: MOCK chooser (v11 with n11 payload replaced by Charts 0.1.0 Atlas bytes) — not evidence",
+      "summary": {
+        "passed": 13,
+        "failed": 9
+      },
+      "results": [
+        {
+          "id": "ID-ROUTE-charts",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-ROUTE-host",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-HIST-n10",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "ID-HIST-n10-n11",
+          "browser": null,
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S1-OPEN-CHARTS #package=N11",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S1-OPEN-CHARTS #decision=chart-data",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S1-RECIPES all six",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S1-RELOAD charts",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S1-RELOAD host",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S2-HOST rows 0,1",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S2-HOST from package directory + reload",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S3-ROUTE ?atlas=n10",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S3-ROUTE ?atlas=n10-n11",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S3-ROUTE ?atlas=n09",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S3-LINKS historical entries",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        },
+        {
+          "id": "S3-LAYOUT",
+          "browser": "chromium",
+          "width": 320,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S3-LAYOUT",
+          "browser": "chromium",
+          "width": 1280,
+          "palette": null,
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE",
+          "browser": "chromium",
+          "width": null,
+          "palette": "light",
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE",
+          "browser": "chromium",
+          "width": null,
+          "palette": "dark",
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE",
+          "browser": "chromium",
+          "width": null,
+          "palette": "hc-light",
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE",
+          "browser": "chromium",
+          "width": null,
+          "palette": "hc-dark",
+          "status": "failed"
+        },
+        {
+          "id": "S3-PALETTE-DISTINCT",
+          "browser": "chromium",
+          "width": null,
+          "palette": null,
+          "status": "passed"
+        }
+      ],
+      "interpretation": "v11 chooser with the n11 payload swapped for the released 0.1.0 Atlas bytes: route hash, 0.1.0 marker with no alpha label, LineChart recipe code equal to registry, all six recipes, keyboard readout and reloads passed. Host failures are F-1 (unchanged v11 host)."
+    },
+    "standaloneRecipes": "Released Charts Atlas 0.1.0 opened offline from disk: all six registry recipes mounted by keyboard with code identical to charts.registry.json; 0 external requests; 0 errors (Chromium headless shell 158.0.8127.36)."
+  },
+  "stagedResults": null,
+  "siteResults": null
+}

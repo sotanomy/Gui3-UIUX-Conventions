@@ -1,0 +1,40 @@
+name: GUI3 design governance
+on:
+  pull_request:
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  governance:
+    name: GUI3 design governance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: tools/design-governance
+    env:
+      SUBJECT: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SUBJECT }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - run: npm ci --strict-peer-deps --no-audit --no-fund
+      - run: npx --no-install playwright install --with-deps chromium firefox
+      - run: npm test
+      - run: npm run verify -- --out results/ci
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gui3-governance-receipt-${{ env.SUBJECT }}-${{ github.run_attempt }}
+          path: tools/design-governance/results/ci/decision.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gui3-governance-evidence-${{ env.SUBJECT }}-${{ github.run_attempt }}
+          path: tools/design-governance/results/ci/
+          if-no-files-found: error

@@ -1,0 +1,89 @@
+{
+  "name": "@gui3/forms",
+  "version": "0.1.0-alpha.1",
+  "description": "GUI3 dense two-column property inspectors, draft-retaining numeric/hex controls, accessible validation summaries and progressive JSON-Schema forms",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./src/styles.css",
+    "./registry": "./registry/forms.registry.json",
+    "./registry/forms.registry.json": "./registry/forms.registry.json",
+    "./package.json": "./package.json",
+    "./PropertyInspector": {
+      "types": "./dist/PropertyInspector.d.ts",
+      "import": "./dist/PropertyInspector.js"
+    },
+    "./InspectorRow": {
+      "types": "./dist/InspectorRow.d.ts",
+      "import": "./dist/InspectorRow.js"
+    },
+    "./NumericField": {
+      "types": "./dist/NumericField.d.ts",
+      "import": "./dist/NumericField.js"
+    },
+    "./HexAddressField": {
+      "types": "./dist/HexAddressField.d.ts",
+      "import": "./dist/HexAddressField.js"
+    },
+    "./ValidationSummary": {
+      "types": "./dist/ValidationSummary.d.ts",
+      "import": "./dist/ValidationSummary.js"
+    },
+    "./ArrayField": {
+      "types": "./dist/ArrayField.d.ts",
+      "import": "./dist/ArrayField.js"
+    },
+    "./SchemaForm": {
+      "types": "./dist/SchemaForm.d.ts",
+      "import": "./dist/SchemaForm.js"
+    },
+    "./validation": {
+      "types": "./dist/validation.d.ts",
+      "import": "./dist/validation.js"
+    },
+    "./schema": {
+      "types": "./dist/schema.d.ts",
+      "import": "./dist/schema.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src/*.css",
+    "registry",
+    "node.graph.json",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "peerDependencies": {
+    "@gui3/containers": "0.1.0-alpha.2 || 0.1.0-alpha.3",
+    "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
+    "@gui3/tokens": "^0.4.0",
+    "@gui3/ux-core": "^0.1.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@gui3/lint": "0.1.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": ">=5.9.0 <8"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-styles.mjs",
+    "lint": "gui3-lint --max-warnings 0 src",
+    "test": "npm run build && node scripts/check-manifest.mjs && node --test tests/*.test.mjs",
+    "prepack": "npm run build",
+    "check": "npm test && npm run lint"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.TREE.PASS",
+  "variant": "positive",
+  "package": "@gui3/tree",
+  "version": "0.1.0-alpha.1",
+  "population": "workingSelection",
+  "rules": [
+    "COMP-03",
+    "MECH-03",
+    "ARCH-03"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./node.graph.json",
+      "./package.json",
+      "./registry",
+      "./registry/tree.registry.json",
+      "./styles.css"
+    ],
+    "gui3Peers": {
+      "@gui3/ux-core": "0.1.0",
+      "@gui3/primitives": "0.1.0-alpha.2",
+      "@gui3/containers": "0.1.0-alpha.3"
+    },
+    "nodes": [
+      {
+        "id": 50000,
+        "parentId": null,
+        "label": "SoC Root"
+      },
+      {
+        "id": 51000,
+        "parentId": 50000,
+        "label": "Bank 00 · Control"
+      },
+      {
+        "id": 0,
+        "parentId": 51000,
+        "label": "CONTROL"
+      },
+      {
+        "id": 1,
+        "parentId": 51000,
+        "label": "STATUS"
+      }
+    ],
+    "collapseBank51000": {
+      "activeFocusNodeId": 51000,
+      "retainedSelectedIds": [
+        0
+      ]
+    }
+  },
+  "evaluatedFacts": {
+    "exportsComplete": true,
+    "containersPeerExactAlpha3": true,
+    "zeroNodeIdValid": true,
+    "snapshotAcyclicAndCollapseSafe": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.TREE.SNAPSHOT_AND_PEER_CONTRACT",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "containersPeerExactAlpha3": true,
+      "zeroNodeIdValid": true,
+      "snapshotAcyclicAndCollapseSafe": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "PASS",
+    "findingId": null,
+    "summary": "@gui3/tree@0.1.0-alpha.1 exports all 6 subpaths, pins @gui3/containers@0.1.0-alpha.3, indexes numeric node ID 0 cleanly in 50k-scale acyclic snapshots, and moves active focus to visible ancestor while preserving hidden selected ID 0."
+  }
+}

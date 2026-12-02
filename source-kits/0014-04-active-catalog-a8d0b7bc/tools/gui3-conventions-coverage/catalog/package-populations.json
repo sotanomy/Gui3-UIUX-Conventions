@@ -1,0 +1,852 @@
+{
+  "schemaVersion": "1.1.0",
+  "discoverySource": "config/package-catalog.json",
+  "discoveryRule": "Every entry in config/package-catalog.json#packages[] is dynamically discovered at validation and runtime. Adding a package to config/package-catalog.json without a matching coverage binding and PASS/FAULT contract pair fails closed with FINDING.COV.UNCOVERED_SELECTED_PACKAGE.",
+  "formalPins": [
+    {
+      "name": "@gui3/charts",
+      "version": "0.1.0",
+      "node": "N11",
+      "status": "Mature pin",
+      "formalPin": "0.1.0",
+      "repositoryDirectory": "packages/gui3-charts",
+      "packageSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "publicExports": [
+        ".",
+        "./AreaChart",
+        "./BarChart",
+        "./Heatmap",
+        "./LineChart",
+        "./ScatterChart",
+        "./Sparkline",
+        "./echarts-options",
+        "./node.graph.json",
+        "./package.json",
+        "./registry",
+        "./registry/charts.registry.json",
+        "./registry/charts.registry.schema.json",
+        "./registry/node.graph.schema.json",
+        "./styles.css"
+      ],
+      "gui3Peers": {
+        "@gui3/tokens": "0.4.0",
+        "@gui3/ux-core": "0.1.0",
+        "@gui3/primitives": "0.1.0-alpha.2",
+        "@gui3/containers": "0.1.0-alpha.3"
+      },
+      "dedicatedAtlas": {
+        "member": "packages/gui3-charts/GUI3-Charts-Atlas-0.1.0.html",
+        "sha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+        "bytes": 408061,
+        "latestUrl": "https://drive.google.com/file/d/1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C/view"
+      },
+      "accountableRole": "N11 owner + release coordinator",
+      "evidenceUrl": "https://drive.google.com/file/d/1oinnZyogfVR8USxys_H4BPlv-GLcNa-l/view",
+      "hostCompatibility": "Charts 0.1.0 requires Containers alpha.3 exactly in a shared host."
+    },
+    {
+      "name": "@gui3/lint",
+      "version": "0.1.0",
+      "node": "N04",
+      "status": "Mature pin",
+      "formalPin": "0.1.0",
+      "repositoryDirectory": "packages/gui3-lint",
+      "packageSha256": "ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51",
+      "publicExports": [
+        ".",
+        "./eslint",
+        "./eslint-config",
+        "./registry",
+        "./stylelint",
+        "./stylelint-config"
+      ],
+      "gui3Peers": {
+        "@gui3/tokens": "^0.4.0 || ^1.0.0",
+        "@gui3/standards": "^0.4.1 || ^1.0.0",
+        "@gui3/icons-meta": "*"
+      },
+      "dedicatedAtlas": {
+        "member": "packages/gui3-lint/GUI3-Lint-0.1.0-Rule-Atlas-1.0.0.html",
+        "sha256": "5bb79905ed050cd9e7e97a83767e85a38ccb0c317333335b27acc13d9b31924d",
+        "bytes": 267867,
+        "latestUrl": "https://drive.google.com/file/d/1UmKl9ioGwhuF4RM4Lu25o0e2CzEpJiB3/view"
+      },
+      "accountableRole": "Release coordinator",
+      "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+      "hostCompatibility": null
+    },
+    {
+      "name": "@gui3/standards",
+      "version": "0.4.1",
+      "node": "N01",
+      "status": "Mature pin",
+      "formalPin": "0.4.1",
+      "repositoryDirectory": "packages/gui3-standards",
+      "packageSha256": "5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08",
+      "publicExports": [
+        "./node.graph.json",
+        "./pro-desktop-checklist.json",
+        "./workbench.json"
+      ],
+      "gui3Peers": {},
+      "dedicatedAtlas": {
+        "member": "packages/gui3-standards/GUI3-Standards-Demo-Atlas-0.4.1.html",
+        "sha256": "98491de0a63c0204a49ddd83da85a817471c19ec1cfce030385ab60d22d33397",
+        "bytes": 160042,
+        "latestUrl": "https://drive.google.com/file/d/1GYB0nNVZUrKQ6Ax8Paq01JTBz-yJjzzJ/view"
+      },
+      "accountableRole": "Release coordinator",
+      "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+      "hostCompatibility": null
+    },
+    {
+      "name": "@gui3/tokens",
+      "version": "0.4.0",
+      "node": "N03",
+      "status": "Mature pin",
+      "formalPin": "0.4.0",
+      "repositoryDirectory": "packages/gui3-tokens",
+      "packageSha256": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d",
+      "publicExports": [
+        ".",
+        "./geometry.dtcg.json",
+        "./package.json",
+        "./palette.dtcg.json",
+        "./profiles",
+        "./registry",
+        "./registry/tokens.registry.json",
+        "./tokens.css"
+      ],
+      "gui3Peers": {},
+      "dedicatedAtlas": {
+        "member": "packages/gui3-tokens/GUI3-N03-Tokens-0.4.0-Atlas.html",
+        "sha256": "54959320e7eca2b1fba33043d33902ff7f8766a48b7c7e3956791029725b76d7",
+        "bytes": 282985,
+        "latestUrl": "https://drive.google.com/file/d/1M1IF3cbhqyqkbgFenIlcCxYMvfnXyOHa/view"
+      },
+      "accountableRole": "Release coordinator",
+      "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+      "hostCompatibility": null
+    },
+    {
+      "name": "@gui3/ux-core",
+      "version": "0.1.0",
+      "node": "N05",
+      "status": "Mature pin",
+      "formalPin": "0.1.0",
+      "repositoryDirectory": "packages/gui3-ux-core",
+      "packageSha256": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf",
+      "publicExports": [
+        ".",
+        "./dom",
+        "./icons",
+        "./icons/commercial",
+        "./package.json",
+        "./registry",
+        "./registry/ux-core.registry.json"
+      ],
+      "gui3Peers": {
+        "@gui3/tokens": "^0.4.0"
+      },
+      "dedicatedAtlas": {
+        "member": "packages/gui3-ux-core/GUI3-UX-Core-Atlas-0.2.0.html",
+        "sha256": "9e351a04bc399caf1bbed264ef3e41102b3232ded6dcd65257250c3209894d7e",
+        "bytes": 1341077,
+        "latestUrl": "https://drive.google.com/file/d/1wJOWGECXkblMtyssfaef3GT8z_zL_wbs/view"
+      },
+      "accountableRole": "Release coordinator",
+      "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+      "hostCompatibility": null
+    }
+  ],
+  "workingSelections": [
+    {
+      "name": "@gui3/atlas-framework",
+      "version": "0.1.0-alpha.1",
+      "node": null,
+      "status": "Selected working alpha",
+      "formalPin": null,
+      "repositoryDirectory": "packages/gui3-atlas-framework",
+      "packageSha256": "586562476e5bc697260705d6d72266336146de9b8f0f2bba7ca4419ea925950c",
+      "publicExports": [
+        ".",
+        "./casebook",
+        "./package.json",
+        "./registry",
+        "./styles.css"
+      ],
+      "gui3Peers": {
+        "@gui3/tokens": "0.4.0",
+        "@gui3/ux-core": "0.1.0"
+      },
+      "dedicatedAtlas": {
+        "member": "packages/gui3-atlas-framework/GUI3-Atlas-Framework-Demo.html",
+        "sha256": "4675482c50695f0a66376ab098b68384f1db5848912bb76f331815547a879d12",
+        "bytes": 290974,
+        "latestUrl": "https://drive.google.com/file/d/1Pzjx1ucNtAYZsexkCtzz6WLnHrp3vAwj/view"
+      },
+      "accountableRole": "Atlas Framework owner",
+      "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+      "hostCompatibility": null
+    },
+    {
+      "name": "@gui3/containers",
+      "version": "0.1.0-alpha.5",
+      "node": "N07",
+      "status": "Selected working alpha",
+      "formalPin": null,
+      "repositoryDirectory": "packages/gui3-containers",
+      "packageSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "publicExports": [
+        ".",
+        "./package.json",
+        "./registry",
+        "./registry/containers.registry.json",
+        "./styles.css"
+      ],
+      "gui3Peers": {
+        "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
+        "@gui3/tokens": "^0.4.0",
+        "@gui3/ux-core": "^0.1.0"
+      },
+      "dedicatedAtlas": {
+        "member": "packages/gui3-containers/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+        "sha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+        "bytes": 319677,
+        "latestUrl": "https://drive.google.com/file/d/1-oeLefBKo0dmJ8xECmTC6_-5XQEQJG5q/view?usp=drivesdk"
+      },
+      "accountableRole": "N07 owner",
+      "evidenceUrl": "https://docs.google.com/document/d/1CAQfL3vp_FFs8Dt3G3VrCGPFemAauZd0/edit?usp=drivesdk&ouid=111787059483450456582&rtpof=true&sd=true",
+      "hostCompatibility": "Standalone alpha.5. Shared workbenches with Charts, Tree, Table or Forms continue to use alpha.3."
+    },
+    {
+      "name": "@gui3/forms",
+      "version": "0.1.0-alpha.2",
+      "node": "N09",
+      "status": "Selected working alpha",
+      "formalPin": null,
+      "repositoryDirectory": "packages/gui3-forms",
+      "packageSha256": "b264a9379ccf24199c98f757c9fc1797717e412ca98b7891c80d67e43a02f3d6",
+      "publicExports": [
+        ".",
+        "./ArrayField",
+        "./HexAddressField",
+        "./InspectorRow",
+        "./NumericField",
+        "./PropertyInspector",
+        "./SchemaForm",
+        "./ValidationSummary",
+        "./package.json",
+        "./registry",
+        "./registry/forms.registry.json",
+        "./schema",
+        "./styles.css",
+        "./validation"
+      ],
+      "gui3Peers": {
+        "@gui3/containers": "0.1.0-alpha.2 || 0.1.0-alpha.3",
+        "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
+        "@gui3/tokens": "^0.4.0",
+        "@gui3/ux-core": "^0.1.0"
+      },
+      "dedicatedAtlas": {
+        "member": "packages/gui3-forms/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+        "sha256": "044611126a84ea73603237d2d9413e097198ccfb9419f971e872e242fb52db70",
+        "bytes": 877913,
+        "latestUrl": "https://drive.google.com/file/d/12dp-VLZWHkSb-7szWqEUPqMN44JGVtqz/view"
+      },
+      "accountableRole": "N09 owner",
+      "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+      "hostCompatibility": "Forms alpha.2 accepts Containers alpha.2 or alpha.3. Use alpha.3 for the shared workbench."
+    },
+    {
+      "name": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "node": "N06",
+      "status": "Selected working alpha",
+      "formalPin": null,
+      "repositoryDirectory": "packages/gui3-primitives",
+      "packageSha256": "2fe4ae5fa609c3d8458a6b1e31e2f8b1ecec86267cad1315ba171d4c45dfc428",
+      "publicExports": [
+        ".",
+        "./Badge",
+        "./Button",
+        "./ButtonGroup",
+        "./CloseButton",
+        "./Combobox",
+        "./CopyButton",
+        "./DropdownButton",
+        "./HoverCard",
+        "./IconButton",
+        "./Input",
+        "./Kbd",
+        "./Popover",
+        "./SegmentedButton",
+        "./Select",
+        "./Skeleton",
+        "./SplitButton",
+        "./ToggleButton",
+        "./Tooltip",
+        "./package.json",
+        "./registry",
+        "./registry/primitives.registry.json",
+        "./styles.css"
+      ],
+      "gui3Peers": {
+        "@gui3/tokens": "^0.4.0",
+        "@gui3/ux-core": "^0.1.0"
+      },
+      "dedicatedAtlas": {
+        "member": "packages/gui3-primitives/GUI3-N06-Primitives-0.1.0-alpha.2-Atlas.html",
+        "sha256": "497ae61b9bf8311ff0019ab9e7c0f398b3a387046eb4172c8c13ff3d1484254a",
+        "bytes": 315486,
+        "latestUrl": "https://drive.google.com/file/d/18k6OzfJAF_UOOaxa8YiKVn7-RWfpoUJ7/view"
+      },
+      "accountableRole": "N06 owner",
+      "evidenceUrl": "https://drive.google.com/file/d/1ASJGwxu2F0qy3oz2k1xI7YED6F3zk1dQ/view",
+      "hostCompatibility": null
+    },
+    {
+      "name": "@gui3/qa",
+      "version": "0.1.0-alpha.1",
+      "node": "N13",
+      "status": "Selected working alpha",
+      "formalPin": null,
+      "repositoryDirectory": "packages/gui3-qa",
+      "packageSha256": "af1ad29b20490988d6d226d675640e63acfe9f10cdd325222975746991b1fbec",
+      "publicExports": [
+        ".",
+        "./a11y",
+        "./browser",
+        "./contrast",
+        "./fixtures",
+        "./fonts/custom-icons.css",
+        "./fonts/custom-icons.woff2",
+        "./fonts/gui3-icon.css",
+        "./geometry",
+        "./host",
+        "./matrix",
+        "./node.graph.json",
+        "./package.json",
+        "./report",
+        "./styles.css",
+        "./visual"
+      ],
+      "gui3Peers": {
+        "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2 || ^0.1.0",
+        "@gui3/tokens": "^0.4.0",
+        "@gui3/ux-core": "^0.1.0"
+      },
+      "dedicatedAtlas": {
+        "member": "packages/gui3-qa/GUI3-N13-QA-Conformance-Atlas.html",
+        "sha256": "6b7f4fd4f4e539b690a1d212173f18577e6b2faabd3baf4c95ab21f9b1aeec4d",
+        "bytes": 435418,
+        "latestUrl": "https://drive.google.com/file/d/1SGuCk0xrWkRItMlVlxtPRsR1I9F30SXZ/view"
+      },
+      "accountableRole": "N13 owner",
+      "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+      "hostCompatibility": null
+    },
+    {
+      "name": "@gui3/table",
+      "version": "0.1.0-alpha.2",
+      "node": "N10",
+      "status": "Selected working alpha",
+      "formalPin": null,
+      "repositoryDirectory": "packages/gui3-table",
+      "packageSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "publicExports": [
+        ".",
+        "./node.graph.json",
+        "./package.json",
+        "./registry/node.graph.schema.json",
+        "./registry/table.registry.json",
+        "./registry/table.registry.schema.json",
+        "./styles.css"
+      ],
+      "gui3Peers": {
+        "@gui3/tokens": "0.4.0",
+        "@gui3/ux-core": "0.1.0",
+        "@gui3/primitives": "0.1.0-alpha.2",
+        "@gui3/containers": "0.1.0-alpha.3"
+      },
+      "dedicatedAtlas": {
+        "member": "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+        "sha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+        "bytes": 495667,
+        "latestUrl": "https://drive.google.com/file/d/1T4eeMGjJOsYUg_tqVuiMtNtKTBqp3qKB/view"
+      },
+      "accountableRole": "N10 owner",
+      "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+      "hostCompatibility": "Table alpha.2 requires Containers alpha.3 exactly."
+    },
+    {
+      "name": "@gui3/tree",
+      "version": "0.1.0-alpha.1",
+      "node": "N08",
+      "status": "Selected working alpha",
+      "formalPin": null,
+      "repositoryDirectory": "packages/gui3-tree",
+      "packageSha256": "12fb2dd9c6d5ff4b4454522dd15be828aa789ff7d627b3be029cd4b67026f7e7",
+      "publicExports": [
+        ".",
+        "./node.graph.json",
+        "./package.json",
+        "./registry",
+        "./registry/tree.registry.json",
+        "./styles.css"
+      ],
+      "gui3Peers": {
+        "@gui3/ux-core": "0.1.0",
+        "@gui3/primitives": "0.1.0-alpha.2",
+        "@gui3/containers": "0.1.0-alpha.3"
+      },
+      "dedicatedAtlas": {
+        "member": "packages/gui3-tree/GUI3-N08-Tree-Atlas.html",
+        "sha256": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+        "bytes": 449173,
+        "latestUrl": "https://drive.google.com/file/d/1HhzdHKzwAI13A24A-MWweNyhq2Wkq_Vp/view"
+      },
+      "accountableRole": "N08 owner",
+      "evidenceUrl": "https://drive.google.com/file/d/1ut0P0SBTnzGjHmS9nD14AHJSOUMHeAxd/view",
+      "hostCompatibility": "Tree alpha.1 requires Containers alpha.3 exactly."
+    }
+  ],
+  "scopedBridgeSelections": [
+    {
+      "name": "@gui3/echarts-offline-bridge",
+      "version": "5.6.1",
+      "node": null,
+      "status": "Scoped SVG acceptance",
+      "formalPin": null,
+      "repositoryDirectory": "packages/gui3-echarts-offline-bridge",
+      "packageSha256": "afce9a2ee455003f364bedd0f29891c13c8510d38d9c292b5eb22bf121012f9b",
+      "publicExports": [
+        ".",
+        "./package.json"
+      ],
+      "gui3Peers": {},
+      "dedicatedAtlas": {
+        "member": "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+        "sha256": "6a45dbf6348af53d6ca17861dd06312459cf2efea314c225d56f757632c64c28",
+        "bytes": 353398,
+        "latestUrl": "https://drive.google.com/file/d/1q-IaMzNkyTMsp3n262IMFEV8K531udM5/view"
+      },
+      "accountableRole": "N11 integration owner",
+      "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk",
+      "hostCompatibility": null,
+      "runtimeIdentity": "5.6.1-gui3-offline-bridge",
+      "consumerAlias": "echarts@npm:@gui3/echarts-offline-bridge@5.6.1",
+      "driveParentRelation": "Nested under gui3-charts on Drive while retaining independent npm identity @gui3/echarts-offline-bridge.",
+      "historicalAtlasNote": "Decision Atlas r1 embeds historical 5.6.0-gui3-offline-bridge; Dev/r5 SVG isolated-sample fix uses 5.6.1."
+    }
+  ],
+  "compatibilityCopies": [
+    {
+      "name": "@gui3/containers",
+      "version": "0.1.0-alpha.3",
+      "archive": "compatibility/gui3-containers-0.1.0-alpha.3.tgz",
+      "sha256": "fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e",
+      "directory": "compatibility/gui3-containers-0.1.0-alpha.3",
+      "usedBy": [
+        "@gui3/charts",
+        "@gui3/tree",
+        "@gui3/table",
+        "@gui3/forms"
+      ],
+      "reason": "Charts, Table and Tree pin alpha.3. Forms accepts alpha.2 or alpha.3. The combined strict-peer replay used alpha.3 for all four.",
+      "populationNote": "Recorded separately from the 13 selected working/pinned package identities; never counted twice in the selected package denominator."
+    }
+  ],
+  "heldCandidates": [
+    {
+      "node": "N12",
+      "name": "@gui3/patterns",
+      "version": "0.1.0-alpha.1",
+      "reason": "Copied recipe H-1 keyboard navigation, H-2 scroll continuity, H-3 host styling. No previous working distribution identified.",
+      "devAtlasUrl": "https://drive.google.com/file/d/1OVr9ldZ3-8bhuhrP01JIW848TZoJIW4h/view",
+      "decisionUrl": "https://drive.google.com/file/d/1iJXHWsTTlXNTGuO0IDHEP-rxpdqbZP9T/view",
+      "populationNote": "Held in Dev; excluded from Latest Standard selection until H-1, H-2, and H-3 pass independent review."
+    }
+  ],
+  "reverseConsumers": {
+    "@gui3/atlas-framework": {
+      "direct": [],
+      "transitive": [],
+      "bridgeHostConsumers": [],
+      "note": null
+    },
+    "@gui3/charts": {
+      "direct": [],
+      "transitive": [],
+      "bridgeHostConsumers": [],
+      "note": null
+    },
+    "@gui3/containers": {
+      "direct": [
+        "@gui3/charts",
+        "@gui3/forms",
+        "@gui3/table",
+        "@gui3/tree"
+      ],
+      "transitive": [
+        "@gui3/charts",
+        "@gui3/forms",
+        "@gui3/table",
+        "@gui3/tree"
+      ],
+      "bridgeHostConsumers": [],
+      "note": "Standalone consumers use 0.1.0-alpha.5; shared Charts/Tree/Table/Forms hosts bind compatibility copy 0.1.0-alpha.3."
+    },
+    "@gui3/echarts-offline-bridge": {
+      "direct": [],
+      "transitive": [],
+      "bridgeHostConsumers": [
+        "@gui3/charts",
+        "@gui3/table"
+      ],
+      "note": "Installed via npm alias 'echarts': 'npm:@gui3/echarts-offline-bridge@5.6.1' in packed @gui3/charts and N10+N11 host consumers."
+    },
+    "@gui3/forms": {
+      "direct": [],
+      "transitive": [],
+      "bridgeHostConsumers": [],
+      "note": null
+    },
+    "@gui3/lint": {
+      "direct": [],
+      "transitive": [],
+      "bridgeHostConsumers": [],
+      "note": null
+    },
+    "@gui3/primitives": {
+      "direct": [
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/tree"
+      ],
+      "transitive": [
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/tree"
+      ],
+      "bridgeHostConsumers": [],
+      "note": null
+    },
+    "@gui3/qa": {
+      "direct": [],
+      "transitive": [],
+      "bridgeHostConsumers": [],
+      "note": null
+    },
+    "@gui3/standards": {
+      "direct": [
+        "@gui3/lint"
+      ],
+      "transitive": [
+        "@gui3/lint"
+      ],
+      "bridgeHostConsumers": [],
+      "note": null
+    },
+    "@gui3/table": {
+      "direct": [],
+      "transitive": [],
+      "bridgeHostConsumers": [],
+      "note": null
+    },
+    "@gui3/tokens": {
+      "direct": [
+        "@gui3/atlas-framework",
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/lint",
+        "@gui3/primitives",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/ux-core"
+      ],
+      "transitive": [
+        "@gui3/atlas-framework",
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/lint",
+        "@gui3/primitives",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/tree",
+        "@gui3/ux-core"
+      ],
+      "bridgeHostConsumers": [],
+      "note": null
+    },
+    "@gui3/tree": {
+      "direct": [],
+      "transitive": [],
+      "bridgeHostConsumers": [],
+      "note": null
+    },
+    "@gui3/ux-core": {
+      "direct": [
+        "@gui3/atlas-framework",
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/primitives",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/tree"
+      ],
+      "transitive": [
+        "@gui3/atlas-framework",
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/primitives",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/tree"
+      ],
+      "bridgeHostConsumers": [],
+      "note": null
+    }
+  },
+  "versionedReverseConsumers": {
+    "@gui3/atlas-framework@0.1.0-alpha.1": {
+      "population": "workingSelection",
+      "selected": true,
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "affectedSelectedPackages": [
+        "@gui3/atlas-framework"
+      ]
+    },
+    "@gui3/charts@0.1.0": {
+      "population": "formalPin",
+      "selected": true,
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "affectedSelectedPackages": [
+        "@gui3/charts"
+      ]
+    },
+    "@gui3/containers@0.1.0-alpha.3": {
+      "population": "compatibilityCopy",
+      "selected": false,
+      "directConsumerIdentities": [
+        "@gui3/charts@0.1.0",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "transitiveConsumerIdentities": [
+        "@gui3/charts@0.1.0",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "affectedSelectedPackages": [
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/table",
+        "@gui3/tree"
+      ]
+    },
+    "@gui3/containers@0.1.0-alpha.5": {
+      "population": "workingSelection",
+      "selected": true,
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "affectedSelectedPackages": [
+        "@gui3/containers"
+      ]
+    },
+    "@gui3/echarts-offline-bridge@5.6.1": {
+      "population": "scopedBridgeSelection",
+      "selected": true,
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "affectedSelectedPackages": [
+        "@gui3/echarts-offline-bridge"
+      ]
+    },
+    "@gui3/forms@0.1.0-alpha.2": {
+      "population": "workingSelection",
+      "selected": true,
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "affectedSelectedPackages": [
+        "@gui3/forms"
+      ]
+    },
+    "@gui3/lint@0.1.0": {
+      "population": "formalPin",
+      "selected": true,
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "affectedSelectedPackages": [
+        "@gui3/lint"
+      ]
+    },
+    "@gui3/primitives@0.1.0-alpha.2": {
+      "population": "workingSelection",
+      "selected": true,
+      "directConsumerIdentities": [
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "transitiveConsumerIdentities": [
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "affectedSelectedPackages": [
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/primitives",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/tree"
+      ]
+    },
+    "@gui3/qa@0.1.0-alpha.1": {
+      "population": "workingSelection",
+      "selected": true,
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "affectedSelectedPackages": [
+        "@gui3/qa"
+      ]
+    },
+    "@gui3/standards@0.4.1": {
+      "population": "formalPin",
+      "selected": true,
+      "directConsumerIdentities": [
+        "@gui3/lint@0.1.0"
+      ],
+      "transitiveConsumerIdentities": [
+        "@gui3/lint@0.1.0"
+      ],
+      "affectedSelectedPackages": [
+        "@gui3/lint",
+        "@gui3/standards"
+      ]
+    },
+    "@gui3/table@0.1.0-alpha.2": {
+      "population": "workingSelection",
+      "selected": true,
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "affectedSelectedPackages": [
+        "@gui3/table"
+      ]
+    },
+    "@gui3/tokens@0.4.0": {
+      "population": "formalPin",
+      "selected": true,
+      "directConsumerIdentities": [
+        "@gui3/atlas-framework@0.1.0-alpha.1",
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/lint@0.1.0",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/ux-core@0.1.0"
+      ],
+      "transitiveConsumerIdentities": [
+        "@gui3/atlas-framework@0.1.0-alpha.1",
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/lint@0.1.0",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1",
+        "@gui3/ux-core@0.1.0"
+      ],
+      "affectedSelectedPackages": [
+        "@gui3/atlas-framework",
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/lint",
+        "@gui3/primitives",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/tokens",
+        "@gui3/tree",
+        "@gui3/ux-core"
+      ]
+    },
+    "@gui3/tree@0.1.0-alpha.1": {
+      "population": "workingSelection",
+      "selected": true,
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "affectedSelectedPackages": [
+        "@gui3/tree"
+      ]
+    },
+    "@gui3/ux-core@0.1.0": {
+      "population": "formalPin",
+      "selected": true,
+      "directConsumerIdentities": [
+        "@gui3/atlas-framework@0.1.0-alpha.1",
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "transitiveConsumerIdentities": [
+        "@gui3/atlas-framework@0.1.0-alpha.1",
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "affectedSelectedPackages": [
+        "@gui3/atlas-framework",
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/primitives",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/tree",
+        "@gui3/ux-core"
+      ]
+    }
+  }
+}

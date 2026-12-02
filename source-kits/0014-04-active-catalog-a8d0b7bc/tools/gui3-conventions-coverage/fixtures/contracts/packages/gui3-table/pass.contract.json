@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.TABLE.PASS",
+  "variant": "positive",
+  "package": "@gui3/table",
+  "version": "0.1.0-alpha.2",
+  "population": "workingSelection",
+  "rules": [
+    "COMP-03",
+    "MECH-03",
+    "STD-REQ-004",
+    "ARCH-03"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./node.graph.json",
+      "./package.json",
+      "./registry/node.graph.schema.json",
+      "./registry/table.registry.json",
+      "./registry/table.registry.schema.json",
+      "./styles.css"
+    ],
+    "gui3Peers": {
+      "@gui3/tokens": "0.4.0",
+      "@gui3/ux-core": "0.1.0",
+      "@gui3/primitives": "0.1.0-alpha.2",
+      "@gui3/containers": "0.1.0-alpha.3"
+    },
+    "directChartsDependency": false,
+    "registeredRecipesCount": 8,
+    "rowZeroSupported": true,
+    "matchingSelectionResetOnFilterChange": true
+  },
+  "evaluatedFacts": {
+    "exportsComplete": true,
+    "standaloneTableHasNoChartsDependency": true,
+    "recipesMatchRegistry": true,
+    "filterChangeScopesMatchingSelection": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.TABLE.STANDALONE_AND_SELECTION_CONTRACT",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "standaloneTableHasNoChartsDependency": true,
+      "recipesMatchRegistry": true,
+      "filterChangeScopesMatchingSelection": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "PASS",
+    "findingId": null,
+    "summary": "@gui3/table@0.1.0-alpha.2 exports all 7 subpaths, pins @gui3/containers@0.1.0-alpha.3 without depending on @gui3/charts, keeps all 8 recipes aligned with table.registry.json, and scopes/resets 'matching' selection on filter/search changes while preserving row ID 0."
+  }
+}

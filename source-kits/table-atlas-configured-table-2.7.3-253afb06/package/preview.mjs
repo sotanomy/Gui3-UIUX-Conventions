@@ -1,0 +1,4 @@
+import http from "node:http";
+import {build} from "esbuild";
+const markup='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ConfiguredTable</title><div id="root"></div><script type="module" src="/demo.js"></script></html>';
+const server=http.createServer(async (req,res)=>{try{if(req.url==="/demo.js"){const result=await build({stdin:{contents:'import {createRoot} from "react-dom/client";import Table from "./src/index";createRoot(document.getElementById("root")).render(<Table/>);',resolveDir:process.cwd(),loader:"tsx"},jsx:"automatic",bundle:true,format:"esm",write:false});res.setHeader("Content-Type","text/javascript");res.end(result.outputFiles[0].text)}else{res.setHeader("Content-Type","text/html");res.end(markup)}}catch(e){res.writeHead(500);res.end(String(e))}});server.listen(0,"127.0.0.1",()=>console.log("http://127.0.0.1:"+server.address().port));

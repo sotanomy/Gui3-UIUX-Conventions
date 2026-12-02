@@ -1,0 +1,1357 @@
+{
+  "baseline": {
+    "catalogDigest": "b7d0ce797fce4843777bd37d38ba70163495d3d58f7dbf422da87b5d4951bbc4",
+    "catalogIndexSha256": "8617c8ceffca7fa2c0c52461d57ba80937cdede738e523d35dfcac2a0ce22751",
+    "catalogOrigin": "catalog",
+    "catalogSchemaVersion": "1.1.0",
+    "packageCatalogSha256": "8971ca0b53b149f7f575726fcf112ac35cd2e383c8944f0fc2c41755b565ecc6",
+    "releaseInputsLockSha256": "5a96990a74ed18c2fae8f6a201409782518495634826899ad03cec84c1e72d0a",
+    "sourceCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+    "sourceTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+    "tag": "release/repo-2026-12-01-r5"
+  },
+  "blockingReasons": [
+    {
+      "a11yViolations": [
+        {
+          "help": "Scrollable region must have keyboard access",
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "targets": [
+            [
+              ".gui3-chart-table-wrap"
+            ]
+          ]
+        }
+      ],
+      "caseId": "N11.BOUNDARY.SPARSE_ZERO_VS_NULL",
+      "engine": "chromium",
+      "findingId": "FINDING.UI.AXE_VIOLATION",
+      "gateDisposition": "FAIL",
+      "owner": "N11 owner + release coordinator (@gui3/charts@0.1.0)",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N11.BOUNDARY.SPARSE_ZERO_VS_NULL --browsers chromium --out test-results/replay-N11.BOUNDARY.SPARSE_ZERO_VS_NULL-chromium",
+      "status": "FAIL"
+    },
+    {
+      "a11yViolations": [
+        {
+          "help": "Scrollable region must have keyboard access",
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "targets": [
+            [
+              ".gui3-chart-table-wrap"
+            ]
+          ]
+        }
+      ],
+      "caseId": "N11.BOUNDARY.SPARSE_ZERO_VS_NULL",
+      "engine": "firefox",
+      "findingId": "FINDING.UI.AXE_VIOLATION",
+      "gateDisposition": "FAIL",
+      "owner": "N11 owner + release coordinator (@gui3/charts@0.1.0)",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N11.BOUNDARY.SPARSE_ZERO_VS_NULL --browsers firefox --out test-results/replay-N11.BOUNDARY.SPARSE_ZERO_VS_NULL-firefox",
+      "status": "FAIL"
+    }
+  ],
+  "contracts": [
+    {
+      "approvedPin": "0.1.0",
+      "atlas": "GUI3-Charts-Atlas-0.1.0.html",
+      "atlasSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "controlId": "PKG.CONTRACTS",
+      "evidenceType": "SIMULATED_FIXTURE",
+      "expectedAssertion": "ASSERT.CHARTS.PUBLIC_CONTRACT",
+      "expectedFindingId": null,
+      "facts": {
+        "containersPeerExactAlpha3": true,
+        "exportsComplete": true,
+        "noTableImport": true,
+        "nullGapDistinctFromZero": true
+      },
+      "faultReachedIntendedAssertion": null,
+      "fixtureSha256": "3a41607693b253a2fd80f860b624b30c2e288a9584207e1bd3dfaf9b5220981b",
+      "id": "CONTRACT.CHARTS.PASS",
+      "kind": "positive",
+      "layer": 3,
+      "message": "",
+      "observedAssertion": "ASSERT.CHARTS.PUBLIC_CONTRACT",
+      "observedFindingCategory": null,
+      "observedFindingId": null,
+      "owner": "01",
+      "package": "@gui3/charts",
+      "pairId": "PAIR.@gui3/charts",
+      "ruleId": "CHT-REQ-003",
+      "status": "PASS",
+      "tarballSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "version": "0.1.0"
+    },
+    {
+      "approvedPin": "0.1.0",
+      "atlas": "GUI3-Charts-Atlas-0.1.0.html",
+      "atlasSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "controlId": "PKG.CONTRACTS",
+      "evidenceType": "SIMULATED_FIXTURE",
+      "expectedAssertion": "ASSERT.CHARTS.PUBLIC_CONTRACT",
+      "expectedFindingId": "FINDING.N11.DATA_GAP_OR_COUPLING_VIOLATION",
+      "facts": {
+        "containersPeerExactAlpha3": false,
+        "exportsComplete": false,
+        "noTableImport": false,
+        "nullGapDistinctFromZero": false
+      },
+      "faultReachedIntendedAssertion": true,
+      "fixtureSha256": "1e72338a96dcfe6128029cf5fa21d7657b3b1ca82d656acf936deb3aaa2c72b7",
+      "id": "CONTRACT.CHARTS.FAULT",
+      "kind": "fault",
+      "layer": 3,
+      "message": "Drops ./Sparkline and ./registry/* exports, imports @gui3/table directly inside @gui3/charts, substitutes @gui3/containers@0.1.0-alpha.5 without consumer qualification, and coerces null samples to 0 with connectNulls: true.",
+      "observedAssertion": "ASSERT.CHARTS.PUBLIC_CONTRACT",
+      "observedFindingCategory": "COMPAT_SUBSTITUTION",
+      "observedFindingId": "FINDING.N11.DATA_GAP_OR_COUPLING_VIOLATION",
+      "owner": "01",
+      "package": "@gui3/charts",
+      "pairId": "PAIR.@gui3/charts",
+      "ruleId": "CHT-REQ-003",
+      "status": "PASS",
+      "tarballSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "version": "0.1.0"
+    },
+    {
+      "approvedPin": null,
+      "atlas": "GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "controlId": "PKG.CONTRACTS",
+      "evidenceType": "SIMULATED_FIXTURE",
+      "expectedAssertion": "ASSERT.CONTAINERS.DUAL_POPULATION_CONTRACT",
+      "expectedFindingId": null,
+      "facts": {
+        "registryExportsAligned": true,
+        "sashControllerPersistsOnReleaseOnly": true,
+        "sharedHostRetainsAlpha3": true,
+        "standaloneUsesAlpha5": true
+      },
+      "faultReachedIntendedAssertion": null,
+      "fixtureSha256": "d41ac5a01e3c581b5b73c9c14db4c5dbb5d3a3349f578d05044a2e7db5d3d59c",
+      "id": "CONTRACT.CONTAINERS.PASS",
+      "kind": "positive",
+      "layer": 3,
+      "message": "",
+      "observedAssertion": "ASSERT.CONTAINERS.DUAL_POPULATION_CONTRACT",
+      "observedFindingCategory": null,
+      "observedFindingId": null,
+      "owner": "01",
+      "package": "@gui3/containers",
+      "pairId": "PAIR.@gui3/containers",
+      "ruleId": "ARCH-03",
+      "status": "PASS",
+      "tarballSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "version": "0.1.0-alpha.5"
+    },
+    {
+      "approvedPin": null,
+      "atlas": "GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "controlId": "PKG.CONTRACTS",
+      "evidenceType": "SIMULATED_FIXTURE",
+      "expectedAssertion": "ASSERT.CONTAINERS.DUAL_POPULATION_CONTRACT",
+      "expectedFindingId": "FINDING.N07.UNSUPPORTED_HOST_COMPATIBILITY_SUBSTITUTION",
+      "facts": {
+        "registryExportsAligned": false,
+        "sashControllerPersistsOnReleaseOnly": true,
+        "sharedHostRetainsAlpha3": false,
+        "standaloneUsesAlpha5": true
+      },
+      "faultReachedIntendedAssertion": true,
+      "fixtureSha256": "056bb6f7331bb0d4912436e408f7b46dbd769b0a09c288376850ea3126b00154",
+      "id": "CONTRACT.CONTAINERS.FAULT",
+      "kind": "fault",
+      "layer": 3,
+      "message": "Forces @gui3/containers@0.1.0-alpha.5 into shared @gui3/table + @gui3/charts strict-peer hosts (violating exact 0.1.0-alpha.3 peer lock) and omits NestedActivityBar + ./registry/containers.registry.json.",
+      "observedAssertion": "ASSERT.CONTAINERS.DUAL_POPULATION_CONTRACT",
+      "observedFindingCategory": "COMPAT_SUBSTITUTION",
+      "observedFindingId": "FINDING.N07.UNSUPPORTED_HOST_COMPATIBILITY_SUBSTITUTION",
+      "owner": "01",
+      "package": "@gui3/containers",
+      "pairId": "PAIR.@gui3/containers",
+      "ruleId": "ARCH-03",
+      "status": "PASS",
+      "tarballSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "version": "0.1.0-alpha.5"
+    },
+    {
+      "approvedPin": null,
+      "atlas": "GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+      "atlasSha256": "044611126a84ea73603237d2d9413e097198ccfb9419f971e872e242fb52db70",
+      "controlId": "PKG.CONTRACTS",
+      "evidenceType": "SIMULATED_FIXTURE",
+      "expectedAssertion": "ASSERT.FORMS.TRUST_BOUNDARY_AND_EXPORTS",
+      "expectedFindingId": null,
+      "facts": {
+        "committedValuePreservedOnInvalidDraft": true,
+        "exportsComplete": true,
+        "issueTargetsControlId": true,
+        "zeroEntityIdPreserved": true
+      },
+      "faultReachedIntendedAssertion": null,
+      "fixtureSha256": "dc582cd29e7fd25a82add57dbb33fb1616107140f49b91f45e78acf1d7f41f07",
+      "id": "CONTRACT.FORMS.PASS",
+      "kind": "positive",
+      "layer": 3,
+      "message": "",
+      "observedAssertion": "ASSERT.FORMS.TRUST_BOUNDARY_AND_EXPORTS",
+      "observedFindingCategory": null,
+      "observedFindingId": null,
+      "owner": "01",
+      "package": "@gui3/forms",
+      "pairId": "PAIR.@gui3/forms",
+      "ruleId": "FRM-REQ-001",
+      "status": "PASS",
+      "tarballSha256": "b264a9379ccf24199c98f757c9fc1797717e412ca98b7891c80d67e43a02f3d6",
+      "version": "0.1.0-alpha.2"
+    },
+    {
+      "approvedPin": null,
+      "atlas": "GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+      "atlasSha256": "044611126a84ea73603237d2d9413e097198ccfb9419f971e872e242fb52db70",
+      "controlId": "PKG.CONTRACTS",
+      "evidenceType": "SIMULATED_FIXTURE",
+      "expectedAssertion": "ASSERT.FORMS.TRUST_BOUNDARY_AND_EXPORTS",
+      "expectedFindingId": "FINDING.N09.DRAFT_BOUNDARY_OR_EXPORT_VIOLATION",
+      "facts": {
+        "committedValuePreservedOnInvalidDraft": false,
+        "exportsComplete": false,
+        "issueTargetsControlId": false,
+        "zeroEntityIdPreserved": false
+      },
+      "faultReachedIntendedAssertion": true,
+      "fixtureSha256": "3663c6257984a0a98f78cfcb6033166a39277406386d39ce45090698f25fa980",
+      "id": "CONTRACT.FORMS.FAULT",
+      "kind": "fault",
+      "layer": 3,
+      "message": "Omits ./ValidationSummary and ./NumericField exports, overwrites committed value 128 with unvalidated draft 17, and drops controlId and entityId 0 from validation issue payload.",
+      "observedAssertion": "ASSERT.FORMS.TRUST_BOUNDARY_AND_EXPORTS",
+      "observedFindingCategory": "MISSING_EXPORT",
+      "observedFindingId": "FINDING.N09.DRAFT_BOUNDARY_OR_EXPORT_VIOLATION",
+      "owner": "01",
+      "package": "@gui3/forms",
+      "pairId": "PAIR.@gui3/forms",
+      "ruleId": "FRM-REQ-001",
+      "status": "PASS",
+      "tarballSha256": "b264a9379ccf24199c98f757c9fc1797717e412ca98b7891c80d67e43a02f3d6",
+      "version": "0.1.0-alpha.2"
+    },
+    {
+      "approvedPin": null,
+      "atlas": "GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+      "atlasSha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+      "controlId": "PKG.CONTRACTS",
+      "evidenceType": "SIMULATED_FIXTURE",
+      "expectedAssertion": "ASSERT.TABLE.STANDALONE_AND_SELECTION_CONTRACT",
+      "expectedFindingId": null,
+      "facts": {
+        "exportsComplete": true,
+        "filterChangeScopesMatchingSelection": true,
+        "recipesMatchRegistry": true,
+        "standaloneTableHasNoChartsDependency": true
+      },
+      "faultReachedIntendedAssertion": null,
+      "fixtureSha256": "27c795f4db47dde1e72477294fa7a68b79e06ea90d2c0b5cff38102b2148ca4b",
+      "id": "CONTRACT.TABLE.PASS",
+      "kind": "positive",
+      "layer": 3,
+      "message": "",
+      "observedAssertion": "ASSERT.TABLE.STANDALONE_AND_SELECTION_CONTRACT",
+      "observedFindingCategory": null,
+      "observedFindingId": null,
+      "owner": "01",
+      "package": "@gui3/table",
+      "pairId": "PAIR.@gui3/table",
+      "ruleId": "COMP-03",
+      "status": "PASS",
+      "tarballSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "version": "0.1.0-alpha.2"
+    },
+    {
+      "approvedPin": null,
+      "atlas": "GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+      "atlasSha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+      "controlId": "PKG.CONTRACTS",
+      "evidenceType": "SIMULATED_FIXTURE",
+      "expectedAssertion": "ASSERT.TABLE.STANDALONE_AND_SELECTION_CONTRACT",
+      "expectedFindingId": "FINDING.N10.STANDALONE_BOUNDARY_OR_SELECTION_SCOPE_VIOLATION",
+      "facts": {
+        "exportsComplete": false,
+        "filterChangeScopesMatchingSelection": false,
+        "recipesMatchRegistry": false,
+        "standaloneTableHasNoChartsDependency": false
+      },
+      "faultReachedIntendedAssertion": true,
+      "fixtureSha256": "ae71094888ebbefd5452beee38b72c39427b665a01fd27f3265b1e0a992cd531",
+      "id": "CONTRACT.TABLE.FAULT",
+      "kind": "fault",
+      "layer": 3,
+      "message": "Introduces direct @gui3/charts dependency into standalone @gui3/table, adds unregistered recipe server-edit-unregistered out of sync with table.registry.json, and leaks stale 'matching' bulk selection across filter edits.",
+      "observedAssertion": "ASSERT.TABLE.STANDALONE_AND_SELECTION_CONTRACT",
+      "observedFindingCategory": "FORBIDDEN_CROSS_IMPORT",
+      "observedFindingId": "FINDING.N10.STANDALONE_BOUNDARY_OR_SELECTION_SCOPE_VIOLATION",
+      "owner": "01",
+      "package": "@gui3/table",
+      "pairId": "PAIR.@gui3/table",
+      "ruleId": "COMP-03",
+      "status": "PASS",
+      "tarballSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "version": "0.1.0-alpha.2"
+    },
+    {
+      "approvedPin": null,
+      "atlas": "GUI3-N08-Tree-Atlas.html",
+      "atlasSha256": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+      "controlId": "PKG.CONTRACTS",
+      "evidenceType": "SIMULATED_FIXTURE",
+      "expectedAssertion": "ASSERT.TREE.SNAPSHOT_AND_PEER_CONTRACT",
+      "expectedFindingId": null,
+      "facts": {
+        "containersPeerExactAlpha3": true,
+        "exportsComplete": true,
+        "snapshotAcyclicAndCollapseSafe": true,
+        "zeroNodeIdValid": true
+      },
+      "faultReachedIntendedAssertion": null,
+      "fixtureSha256": "ee9c5bb9d14757d07203df0efd4f09230c252f8f9a3d10f99975f2f92aa1fda4",
+      "id": "CONTRACT.TREE.PASS",
+      "kind": "positive",
+      "layer": 3,
+      "message": "",
+      "observedAssertion": "ASSERT.TREE.SNAPSHOT_AND_PEER_CONTRACT",
+      "observedFindingCategory": null,
+      "observedFindingId": null,
+      "owner": "01",
+      "package": "@gui3/tree",
+      "pairId": "PAIR.@gui3/tree",
+      "ruleId": "COMP-03",
+      "status": "PASS",
+      "tarballSha256": "12fb2dd9c6d5ff4b4454522dd15be828aa789ff7d627b3be029cd4b67026f7e7",
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "approvedPin": null,
+      "atlas": "GUI3-N08-Tree-Atlas.html",
+      "atlasSha256": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+      "controlId": "PKG.CONTRACTS",
+      "evidenceType": "SIMULATED_FIXTURE",
+      "expectedAssertion": "ASSERT.TREE.SNAPSHOT_AND_PEER_CONTRACT",
+      "expectedFindingId": "FINDING.N08.PEER_OR_SNAPSHOT_INVARIANT_FAILURE",
+      "facts": {
+        "containersPeerExactAlpha3": false,
+        "exportsComplete": false,
+        "snapshotAcyclicAndCollapseSafe": false,
+        "zeroNodeIdValid": false
+      },
+      "faultReachedIntendedAssertion": true,
+      "fixtureSha256": "eb115a0fa84b1278670bb68a30dc19e2d0ff4f3a1bd24144b3e9458d6829f0d2",
+      "id": "CONTRACT.TREE.FAULT",
+      "kind": "fault",
+      "layer": 3,
+      "message": "Substitutes unverified @gui3/containers@^0.1.0-alpha.5 peer, drops ./registry/tree.registry.json export, treats node ID 0 as falsy/missing, and introduces cyclic parent pointers (51000 <-> 0).",
+      "observedAssertion": "ASSERT.TREE.SNAPSHOT_AND_PEER_CONTRACT",
+      "observedFindingCategory": "COMPAT_SUBSTITUTION",
+      "observedFindingId": "FINDING.N08.PEER_OR_SNAPSHOT_INVARIANT_FAILURE",
+      "owner": "01",
+      "package": "@gui3/tree",
+      "pairId": "PAIR.@gui3/tree",
+      "ruleId": "COMP-03",
+      "status": "PASS",
+      "tarballSha256": "12fb2dd9c6d5ff4b4454522dd15be828aa789ff7d627b3be029cd4b67026f7e7",
+      "version": "0.1.0-alpha.1"
+    }
+  ],
+  "counts": {
+    "contractsFailed": 0,
+    "contractsPassed": 10,
+    "contractsSelected": 10,
+    "faultContractsSelected": 5,
+    "manualOnlyRegistered": 8,
+    "perEngineJourneys": {
+      "chromium": {
+        "blocked": 0,
+        "failed": 1,
+        "passed": 8,
+        "selected": 9
+      },
+      "firefox": {
+        "blocked": 0,
+        "failed": 1,
+        "passed": 8,
+        "selected": 9
+      }
+    },
+    "positiveContractsSelected": 5,
+    "requestedEngines": [
+      "chromium",
+      "firefox"
+    ],
+    "unexpectedSkips": 0,
+    "uniqueJourneysBlocked": 0,
+    "uniqueJourneysFailed": 1,
+    "uniqueJourneysPassed": 8,
+    "uniqueJourneysSelected": 9,
+    "visualControlsHeld": 0,
+    "visualControlsSelected": 0
+  },
+  "decision": "FAIL",
+  "denominator": {
+    "chartsBridgeRelationship": {
+      "bridge": "@gui3/echarts-offline-bridge@5.6.1",
+      "charts": "@gui3/charts@0.1.0",
+      "distinctNpmIdentities": true,
+      "openCanvasGate": "F-1c"
+    },
+    "compatibilityCopies": [
+      {
+        "name": "@gui3/containers",
+        "sha256": "fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e",
+        "usedBy": [
+          "@gui3/charts",
+          "@gui3/forms",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "version": "0.1.0-alpha.3"
+      }
+    ],
+    "formalPinCount": 5,
+    "formalPins": [
+      {
+        "approvedPin": "0.1.0",
+        "name": "@gui3/charts",
+        "version": "0.1.0"
+      },
+      {
+        "approvedPin": "0.1.0",
+        "name": "@gui3/lint",
+        "version": "0.1.0"
+      },
+      {
+        "approvedPin": "0.4.1",
+        "name": "@gui3/standards",
+        "version": "0.4.1"
+      },
+      {
+        "approvedPin": "0.4.0",
+        "name": "@gui3/tokens",
+        "version": "0.4.0"
+      },
+      {
+        "approvedPin": "0.1.0",
+        "name": "@gui3/ux-core",
+        "version": "0.1.0"
+      }
+    ],
+    "heldExcluded": [
+      {
+        "name": "@gui3/patterns",
+        "node": "N12",
+        "reason": "Copied recipe H-1 keyboard navigation, H-2 scroll continuity, H-3 host styling. No previous working distribution identified.",
+        "version": "0.1.0-alpha.1"
+      }
+    ],
+    "selectedPackages": 13,
+    "standaloneContainers": {
+      "name": "@gui3/containers",
+      "sha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "version": "0.1.0-alpha.5"
+    }
+  },
+  "evidenceByType": {
+    "DIRECT_BROWSER": {
+      "blocked": 0,
+      "caseIds": [
+        "N07.WORKSPACE",
+        "N07.SASH.TOOLBAR_BREAKPOINTS",
+        "N08.COLLAPSE.ZERO_SELECTION",
+        "N08.FILTER.EXPANSION_ORDER",
+        "N09.VALIDATION.SUMMARY_REPAIR",
+        "N09.DRAFT.RESET_DISCARD",
+        "N10.QUERY.SORT_FILTER_ZERO",
+        "N10.BULK.SELECTION_AND_CHART_RETURN",
+        "N11.BOUNDARY.SPARSE_ZERO_VS_NULL"
+      ],
+      "failed": 1,
+      "passed": 8,
+      "uniqueJourneyCount": 9,
+      "visualControlCount": 0,
+      "visualHoldCount": 0
+    },
+    "HOSTED": {
+      "count": 0,
+      "note": "Hosted PR / merge_group provider runs are verified by Executor 04 in Phase 5.",
+      "status": "DEFERRED_TO_EXECUTOR_04_PHASE_5"
+    },
+    "NATIVE_MANUAL": {
+      "count": 8,
+      "items": [
+        {
+          "gate": null,
+          "id": "MANUAL.N06.ASSISTIVE_TECH",
+          "owner": "N06 owner",
+          "package": "@gui3/primitives",
+          "reason": "Live NVDA, VoiceOver, and Orca speech output ordering and OS-level CJK IME composition candidate windows cannot be verified by headless Playwright DOM/AX tree snapshots alone.",
+          "surface": "N06"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N07.CODEOSS_AUX_WINDOW",
+          "owner": "N07 owner + Host integration owner",
+          "package": "@gui3/containers",
+          "reason": "Native Code-OSS 1.140.0 Electron AuxiliaryWindow OS window-manager focus handoff and ICommandService global keybinding routing cannot be certified from standalone browser window.open popups.",
+          "surface": "N07"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N08.SCREEN_READER_AND_60FPS_HW",
+          "owner": "N08 owner",
+          "package": "@gui3/tree",
+          "reason": "Sustained uninterrupted 60 fps physical hardware scrolling over 50,000 virtualized tree rows and live screen-reader announcement cadence require physical desktop GPU/display and live AT.",
+          "surface": "N08"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N09.NATIVE_HOST_AND_AT",
+          "owner": "N09 owner",
+          "package": "@gui3/forms",
+          "reason": "Polite aria-live ValidationSummary spoken feedback timing during collapsed-section reveal and native Code-OSS inspector pane docking require human AT and Electron host trials.",
+          "surface": "N09"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N10.M6_TABLE_AT_AND_NATIVE",
+          "owner": "N10 owner",
+          "package": "@gui3/table",
+          "reason": "M6-Table live assistive-technology grid cell navigation review, native Code-OSS host window checks, and 15 KB gzip / 100k-row target-hardware budget adjudication remain open outside headless browser runs.",
+          "surface": "N10"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N11.PHYSICAL_60HZ_AND_CODEOSS",
+          "owner": "N11 owner + release coordinator",
+          "package": "@gui3/charts",
+          "reason": "Physical 60 Hz v-sync GPU cadence over 50,000-point pan/zoom traces, native Code-OSS AuxiliaryWindow rendering, and manual screen-reader telemetry review (M6-Charts) cannot be satisfied by software-composited headless browsers.",
+          "surface": "N11"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N13.VISUAL_BASELINE_ADJUDICATION",
+          "owner": "Executor 03 (Claude Opus 5.5) + N13 owner",
+          "package": "@gui3/qa",
+          "reason": "VISUAL.N13 four-theme captures differ by 2.2533%-2.2826% (>0.1% budget) under Chrome for Testing 156 and archived hc-dark reports aria-required-children; human/independent reviewer baseline disposition is mandatory before clearing HOLD.",
+          "surface": "N13"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.HOST.WINDOWS_NATIVE_SHELL",
+          "owner": "Executor 02 + Executor 04",
+          "package": "@gui3/qa",
+          "reason": "Native Windows PowerShell command execution, drive-letter file:// URLs, and DirectWrite font metrics cannot be inferred from Linux container replays and must be recorded in their own host evidence field.",
+          "surface": "HOST"
+        }
+      ],
+      "status": "EXPLICIT_MANUAL_ONLY_GATES"
+    },
+    "SIMULATED_FIXTURE": {
+      "caseIds": [
+        "CONTRACT.CHARTS.PASS",
+        "CONTRACT.CHARTS.FAULT",
+        "CONTRACT.CONTAINERS.PASS",
+        "CONTRACT.CONTAINERS.FAULT",
+        "CONTRACT.FORMS.PASS",
+        "CONTRACT.FORMS.FAULT",
+        "CONTRACT.TABLE.PASS",
+        "CONTRACT.TABLE.FAULT",
+        "CONTRACT.TREE.PASS",
+        "CONTRACT.TREE.FAULT"
+      ],
+      "count": 10,
+      "failed": 0,
+      "passed": 10
+    }
+  },
+  "exitCode": 1,
+  "journeys": [
+    {
+      "accountableOwner": "N07 owner (@gui3/containers@0.1.0-alpha.5)",
+      "atlas": "GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "compactWidth": 320,
+      "controlId": "UI.WORKBENCH.CHROMIUM",
+      "engines": {
+        "chromium": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "chromium",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "focusReturned": true,
+            "restoredSearch": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N07.WORKSPACE --browsers chromium --out test-results/replay-N07.WORKSPACE-chromium",
+          "routedOwner": null,
+          "status": "PASS"
+        },
+        "firefox": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "firefox",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "focusReturned": true,
+            "restoredSearch": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N07.WORKSPACE --browsers firefox --out test-results/replay-N07.WORKSPACE-firefox",
+          "routedOwner": null,
+          "status": "PASS"
+        }
+      },
+      "evidenceType": "DIRECT_BROWSER",
+      "findingId": null,
+      "gateDisposition": "PASS",
+      "id": "N07.WORKSPACE",
+      "layer": 5,
+      "owner": "03",
+      "package": "@gui3/containers",
+      "packageSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N07.WORKSPACE --out test-results/replay-N07.WORKSPACE",
+      "requiredEngines": [
+        "chromium",
+        "firefox"
+      ],
+      "routedOwner": null,
+      "ruleId": "COMP-03",
+      "status": "PASS",
+      "surface": "N07",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "version": "0.1.0-alpha.5"
+    },
+    {
+      "accountableOwner": "N07 owner (@gui3/containers@0.1.0-alpha.5)",
+      "atlas": "GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html",
+      "atlasSha256": "5f1695a410ef51cf28a8a68316c346c4562d95bc45c8f49d88aca2141e13e0e9",
+      "compactWidth": 320,
+      "controlId": "UI.SURFACES.CHROMIUM",
+      "engines": {
+        "chromium": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "chromium",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n07SashArrowLeftRestored": true,
+            "n07SashKeyboardResized": true,
+            "n07ToolbarIconsAt530And320": true,
+            "n07ToolbarShortAt735": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N07.SASH.TOOLBAR_BREAKPOINTS --browsers chromium --out test-results/replay-N07.SASH.TOOLBAR_BREAKPOINTS-chromium",
+          "routedOwner": null,
+          "status": "PASS"
+        },
+        "firefox": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "firefox",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n07SashArrowLeftRestored": true,
+            "n07SashKeyboardResized": true,
+            "n07ToolbarIconsAt530And320": true,
+            "n07ToolbarShortAt735": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N07.SASH.TOOLBAR_BREAKPOINTS --browsers firefox --out test-results/replay-N07.SASH.TOOLBAR_BREAKPOINTS-firefox",
+          "routedOwner": null,
+          "status": "PASS"
+        }
+      },
+      "evidenceType": "DIRECT_BROWSER",
+      "findingId": null,
+      "gateDisposition": "PASS",
+      "id": "N07.SASH.TOOLBAR_BREAKPOINTS",
+      "layer": 5,
+      "owner": "01",
+      "package": "@gui3/containers",
+      "packageSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N07.SASH.TOOLBAR_BREAKPOINTS --out test-results/replay-N07.SASH.TOOLBAR_BREAKPOINTS",
+      "requiredEngines": [
+        "chromium",
+        "firefox"
+      ],
+      "routedOwner": null,
+      "ruleId": "STD-REQ-004",
+      "status": "PASS",
+      "surface": "N07",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "version": "0.1.0-alpha.5"
+    },
+    {
+      "accountableOwner": "N08 owner (@gui3/tree@0.1.0-alpha.1)",
+      "atlas": "GUI3-N08-Tree-Atlas.html",
+      "atlasSha256": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+      "compactWidth": 320,
+      "controlId": "UI.SURFACES.CHROMIUM",
+      "engines": {
+        "chromium": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "chromium",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n08CollapsedFocusVisibleAncestor": true,
+            "n08RecoveredZeroSelectionAfterExpand": true,
+            "n08RetainedZeroSelection": true,
+            "n08SelectedZeroBeforeCollapse": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N08.COLLAPSE.ZERO_SELECTION --browsers chromium --out test-results/replay-N08.COLLAPSE.ZERO_SELECTION-chromium",
+          "routedOwner": null,
+          "status": "PASS"
+        },
+        "firefox": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "firefox",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n08CollapsedFocusVisibleAncestor": true,
+            "n08RecoveredZeroSelectionAfterExpand": true,
+            "n08RetainedZeroSelection": true,
+            "n08SelectedZeroBeforeCollapse": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N08.COLLAPSE.ZERO_SELECTION --browsers firefox --out test-results/replay-N08.COLLAPSE.ZERO_SELECTION-firefox",
+          "routedOwner": null,
+          "status": "PASS"
+        }
+      },
+      "evidenceType": "DIRECT_BROWSER",
+      "findingId": null,
+      "gateDisposition": "PASS",
+      "id": "N08.COLLAPSE.ZERO_SELECTION",
+      "layer": 5,
+      "owner": "01",
+      "package": "@gui3/tree",
+      "packageSha256": "12fb2dd9c6d5ff4b4454522dd15be828aa789ff7d627b3be029cd4b67026f7e7",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N08.COLLAPSE.ZERO_SELECTION --out test-results/replay-N08.COLLAPSE.ZERO_SELECTION",
+      "requiredEngines": [
+        "chromium",
+        "firefox"
+      ],
+      "routedOwner": null,
+      "ruleId": "COMP-03",
+      "status": "PASS",
+      "surface": "N08",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "accountableOwner": "N08 owner (@gui3/tree@0.1.0-alpha.1)",
+      "atlas": "GUI3-N08-Tree-Atlas.html",
+      "atlasSha256": "d4e4c22383e8a8c7a12fb31de0e1a1a819afea82633c32088bfc5a058d733078",
+      "compactWidth": 320,
+      "controlId": "UI.SURFACES.CHROMIUM",
+      "engines": {
+        "chromium": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "chromium",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n08ClearedFilterPreservedExpansionAndOrder": true,
+            "n08FilterEmptyOnNoMatch": true,
+            "n08FilterProjectedPath": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N08.FILTER.EXPANSION_ORDER --browsers chromium --out test-results/replay-N08.FILTER.EXPANSION_ORDER-chromium",
+          "routedOwner": null,
+          "status": "PASS"
+        },
+        "firefox": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "firefox",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n08ClearedFilterPreservedExpansionAndOrder": true,
+            "n08FilterEmptyOnNoMatch": true,
+            "n08FilterProjectedPath": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N08.FILTER.EXPANSION_ORDER --browsers firefox --out test-results/replay-N08.FILTER.EXPANSION_ORDER-firefox",
+          "routedOwner": null,
+          "status": "PASS"
+        }
+      },
+      "evidenceType": "DIRECT_BROWSER",
+      "findingId": null,
+      "gateDisposition": "PASS",
+      "id": "N08.FILTER.EXPANSION_ORDER",
+      "layer": 5,
+      "owner": "01",
+      "package": "@gui3/tree",
+      "packageSha256": "12fb2dd9c6d5ff4b4454522dd15be828aa789ff7d627b3be029cd4b67026f7e7",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N08.FILTER.EXPANSION_ORDER --out test-results/replay-N08.FILTER.EXPANSION_ORDER",
+      "requiredEngines": [
+        "chromium",
+        "firefox"
+      ],
+      "routedOwner": null,
+      "ruleId": "COMP-03",
+      "status": "PASS",
+      "surface": "N08",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "version": "0.1.0-alpha.1"
+    },
+    {
+      "accountableOwner": "N09 owner (@gui3/forms@0.1.0-alpha.2)",
+      "atlas": "GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+      "atlasSha256": "044611126a84ea73603237d2d9413e097198ccfb9419f971e872e242fb52db70",
+      "compactWidth": 320,
+      "controlId": "UI.SURFACES.CHROMIUM",
+      "engines": {
+        "chromium": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "chromium",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n09RepairClearedInvalidAndCommitted": true,
+            "n09SummaryRevealedCollapsedZeroEntityField": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N09.VALIDATION.SUMMARY_REPAIR --browsers chromium --out test-results/replay-N09.VALIDATION.SUMMARY_REPAIR-chromium",
+          "routedOwner": null,
+          "status": "PASS"
+        },
+        "firefox": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "firefox",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n09RepairClearedInvalidAndCommitted": true,
+            "n09SummaryRevealedCollapsedZeroEntityField": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N09.VALIDATION.SUMMARY_REPAIR --browsers firefox --out test-results/replay-N09.VALIDATION.SUMMARY_REPAIR-firefox",
+          "routedOwner": null,
+          "status": "PASS"
+        }
+      },
+      "evidenceType": "DIRECT_BROWSER",
+      "findingId": null,
+      "gateDisposition": "PASS",
+      "id": "N09.VALIDATION.SUMMARY_REPAIR",
+      "layer": 5,
+      "owner": "01",
+      "package": "@gui3/forms",
+      "packageSha256": "b264a9379ccf24199c98f757c9fc1797717e412ca98b7891c80d67e43a02f3d6",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N09.VALIDATION.SUMMARY_REPAIR --out test-results/replay-N09.VALIDATION.SUMMARY_REPAIR",
+      "requiredEngines": [
+        "chromium",
+        "firefox"
+      ],
+      "routedOwner": null,
+      "ruleId": "FRM-REQ-001",
+      "status": "PASS",
+      "surface": "N09",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "version": "0.1.0-alpha.2"
+    },
+    {
+      "accountableOwner": "N09 owner (@gui3/forms@0.1.0-alpha.2)",
+      "atlas": "GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html",
+      "atlasSha256": "044611126a84ea73603237d2d9413e097198ccfb9419f971e872e242fb52db70",
+      "compactWidth": 320,
+      "controlId": "UI.SURFACES.CHROMIUM",
+      "engines": {
+        "chromium": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "chromium",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n09DiscardOrEscapeRestoredVisibleValue": true,
+            "n09InvalidDraftRetainedCommitted": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N09.DRAFT.RESET_DISCARD --browsers chromium --out test-results/replay-N09.DRAFT.RESET_DISCARD-chromium",
+          "routedOwner": null,
+          "status": "PASS"
+        },
+        "firefox": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "firefox",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n09DiscardOrEscapeRestoredVisibleValue": true,
+            "n09InvalidDraftRetainedCommitted": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N09.DRAFT.RESET_DISCARD --browsers firefox --out test-results/replay-N09.DRAFT.RESET_DISCARD-firefox",
+          "routedOwner": null,
+          "status": "PASS"
+        }
+      },
+      "evidenceType": "DIRECT_BROWSER",
+      "findingId": null,
+      "gateDisposition": "PASS",
+      "id": "N09.DRAFT.RESET_DISCARD",
+      "layer": 5,
+      "owner": "01",
+      "package": "@gui3/forms",
+      "packageSha256": "b264a9379ccf24199c98f757c9fc1797717e412ca98b7891c80d67e43a02f3d6",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N09.DRAFT.RESET_DISCARD --out test-results/replay-N09.DRAFT.RESET_DISCARD",
+      "requiredEngines": [
+        "chromium",
+        "firefox"
+      ],
+      "routedOwner": null,
+      "ruleId": "FRM-REQ-002",
+      "status": "PASS",
+      "surface": "N09",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "version": "0.1.0-alpha.2"
+    },
+    {
+      "accountableOwner": "N10 owner (@gui3/table@0.1.0-alpha.2)",
+      "atlas": "GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+      "atlasSha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+      "compactWidth": 320,
+      "controlId": "UI.SURFACES.CHROMIUM",
+      "engines": {
+        "chromium": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "chromium",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n10ColumnHeaderAriaSortAscending": true,
+            "n10ColumnHeaderAriaSortDescending": true,
+            "n10ResetRestoredRowCount": true,
+            "n10SortedAndFilteredRowZero": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N10.QUERY.SORT_FILTER_ZERO --browsers chromium --out test-results/replay-N10.QUERY.SORT_FILTER_ZERO-chromium",
+          "routedOwner": null,
+          "status": "PASS"
+        },
+        "firefox": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "firefox",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n10ColumnHeaderAriaSortAscending": true,
+            "n10ColumnHeaderAriaSortDescending": true,
+            "n10ResetRestoredRowCount": true,
+            "n10SortedAndFilteredRowZero": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N10.QUERY.SORT_FILTER_ZERO --browsers firefox --out test-results/replay-N10.QUERY.SORT_FILTER_ZERO-firefox",
+          "routedOwner": null,
+          "status": "PASS"
+        }
+      },
+      "evidenceType": "DIRECT_BROWSER",
+      "findingId": null,
+      "gateDisposition": "PASS",
+      "id": "N10.QUERY.SORT_FILTER_ZERO",
+      "layer": 5,
+      "owner": "01",
+      "package": "@gui3/table",
+      "packageSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N10.QUERY.SORT_FILTER_ZERO --out test-results/replay-N10.QUERY.SORT_FILTER_ZERO",
+      "requiredEngines": [
+        "chromium",
+        "firefox"
+      ],
+      "routedOwner": null,
+      "ruleId": "COMP-03",
+      "status": "PASS",
+      "surface": "N10",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "version": "0.1.0-alpha.2"
+    },
+    {
+      "accountableOwner": "N10 owner (@gui3/table@0.1.0-alpha.2)",
+      "atlas": "GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+      "atlasSha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+      "compactWidth": 320,
+      "controlId": "UI.SURFACES.CHROMIUM",
+      "engines": {
+        "chromium": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "chromium",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n10BulkSelectionOutcomeVerified": true,
+            "n10ChartDialogEscapeReturnedFocus": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N10.BULK.SELECTION_AND_CHART_RETURN --browsers chromium --out test-results/replay-N10.BULK.SELECTION_AND_CHART_RETURN-chromium",
+          "routedOwner": null,
+          "status": "PASS"
+        },
+        "firefox": {
+          "a11yViolationDetails": [],
+          "a11yViolations": 0,
+          "engine": "firefox",
+          "externalRequests": 0,
+          "falseObservations": [],
+          "findingId": null,
+          "gateDisposition": "PASS",
+          "message": "",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": true,
+            "compactLayoutVerified": true,
+            "n10BulkSelectionOutcomeVerified": true,
+            "n10ChartDialogEscapeReturnedFocus": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N10.BULK.SELECTION_AND_CHART_RETURN --browsers firefox --out test-results/replay-N10.BULK.SELECTION_AND_CHART_RETURN-firefox",
+          "routedOwner": null,
+          "status": "PASS"
+        }
+      },
+      "evidenceType": "DIRECT_BROWSER",
+      "findingId": null,
+      "gateDisposition": "PASS",
+      "id": "N10.BULK.SELECTION_AND_CHART_RETURN",
+      "layer": 5,
+      "owner": "01",
+      "package": "@gui3/table",
+      "packageSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N10.BULK.SELECTION_AND_CHART_RETURN --out test-results/replay-N10.BULK.SELECTION_AND_CHART_RETURN",
+      "requiredEngines": [
+        "chromium",
+        "firefox"
+      ],
+      "routedOwner": null,
+      "ruleId": "COMP-03",
+      "status": "PASS",
+      "surface": "N10",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "version": "0.1.0-alpha.2"
+    },
+    {
+      "accountableOwner": "N11 owner + release coordinator (@gui3/charts@0.1.0)",
+      "atlas": "GUI3-Charts-Atlas-0.1.0.html",
+      "atlasSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "compactWidth": 320,
+      "controlId": "UI.SURFACES.CHROMIUM",
+      "engines": {
+        "chromium": {
+          "a11yViolationDetails": [
+            {
+              "help": "Scrollable region must have keyboard access",
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "targets": [
+                [
+                  ".gui3-chart-table-wrap"
+                ]
+              ]
+            }
+          ],
+          "a11yViolations": 1,
+          "engine": "chromium",
+          "externalRequests": 0,
+          "falseObservations": [
+            "axeClean"
+          ],
+          "findingId": "FINDING.UI.AXE_VIOLATION",
+          "gateDisposition": "FAIL",
+          "message": "axe-core reported 1 violation(s): scrollable-region-focusable (.gui3-chart-table-wrap) — routed to N11 owner + release coordinator (@gui3/charts@0.1.0)",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": false,
+            "compactLayoutVerified": true,
+            "n11KeyboardReadoutAnnouncedPoint": true,
+            "n11SparseZeroDistinctFromNullGap": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N11.BOUNDARY.SPARSE_ZERO_VS_NULL --browsers chromium --out test-results/replay-N11.BOUNDARY.SPARSE_ZERO_VS_NULL-chromium",
+          "routedOwner": "N11 owner + release coordinator (@gui3/charts@0.1.0)",
+          "status": "FAIL"
+        },
+        "firefox": {
+          "a11yViolationDetails": [
+            {
+              "help": "Scrollable region must have keyboard access",
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "targets": [
+                [
+                  ".gui3-chart-table-wrap"
+                ]
+              ]
+            }
+          ],
+          "a11yViolations": 1,
+          "engine": "firefox",
+          "externalRequests": 0,
+          "falseObservations": [
+            "axeClean"
+          ],
+          "findingId": "FINDING.UI.AXE_VIOLATION",
+          "gateDisposition": "FAIL",
+          "message": "axe-core reported 1 violation(s): scrollable-region-focusable (.gui3-chart-table-wrap) — routed to N11 owner + release coordinator (@gui3/charts@0.1.0)",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": false,
+            "compactLayoutVerified": true,
+            "n11KeyboardReadoutAnnouncedPoint": true,
+            "n11SparseZeroDistinctFromNullGap": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N11.BOUNDARY.SPARSE_ZERO_VS_NULL --browsers firefox --out test-results/replay-N11.BOUNDARY.SPARSE_ZERO_VS_NULL-firefox",
+          "routedOwner": "N11 owner + release coordinator (@gui3/charts@0.1.0)",
+          "status": "FAIL"
+        }
+      },
+      "evidenceType": "DIRECT_BROWSER",
+      "findingId": "FINDING.UI.AXE_VIOLATION",
+      "gateDisposition": "FAIL",
+      "id": "N11.BOUNDARY.SPARSE_ZERO_VS_NULL",
+      "layer": 5,
+      "owner": "01",
+      "package": "@gui3/charts",
+      "packageSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N11.BOUNDARY.SPARSE_ZERO_VS_NULL --browsers chromium --out test-results/replay-N11.BOUNDARY.SPARSE_ZERO_VS_NULL-chromium",
+      "requiredEngines": [
+        "chromium",
+        "firefox"
+      ],
+      "routedOwner": "N11 owner + release coordinator (@gui3/charts@0.1.0)",
+      "ruleId": "CHT-REQ-003",
+      "status": "FAIL",
+      "surface": "N11",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "version": "0.1.0"
+    }
+  ],
+  "mode": "changed",
+  "rule": "GOV-COV-001",
+  "schema": "gui3-conventions-coverage-report/1.0.0",
+  "selection": {
+    "affectedPackages": [
+      "@gui3/charts",
+      "@gui3/containers",
+      "@gui3/forms",
+      "@gui3/table",
+      "@gui3/tree"
+    ],
+    "baseStamp": "f709ea44391b0273e83a72c1634f76005a2634365fb3778c7002b39b483479f5",
+    "blocked": false,
+    "changeCounts": {
+      "added": 1,
+      "changed": 0,
+      "retired": 0
+    },
+    "directPackages": [
+      "@gui3/containers"
+    ],
+    "findingId": null,
+    "git": {
+      "base": "9146624aede89d62e8936964dddaf68a48de64d7",
+      "baseTree": "8a2f9d57300090dc57f4d5414cda4e1b03a500ee",
+      "head": "f1163e58492118d963a6f0e65339b1e32f0eb06a",
+      "headTree": "067b924276a5db7368d58b173a0490d7fe4edbd4"
+    },
+    "headStamp": "8049dcf8db0fc69ecbf5465b6cb6a6061139ecde15cd6f7a23654cf2b64d0be9",
+    "mappingStatus": "MAPPED",
+    "problems": [],
+    "requiredRun": "affected",
+    "selectedContractCount": 10,
+    "selectedContractIds": [
+      "CONTRACT.CHARTS.FAULT",
+      "CONTRACT.CHARTS.PASS",
+      "CONTRACT.CONTAINERS.FAULT",
+      "CONTRACT.CONTAINERS.PASS",
+      "CONTRACT.FORMS.FAULT",
+      "CONTRACT.FORMS.PASS",
+      "CONTRACT.TABLE.FAULT",
+      "CONTRACT.TABLE.PASS",
+      "CONTRACT.TREE.FAULT",
+      "CONTRACT.TREE.PASS"
+    ],
+    "selectedJourneyCount": 9,
+    "selectedJourneyIds": [
+      "N07.SASH.TOOLBAR_BREAKPOINTS",
+      "N07.WORKSPACE",
+      "N08.COLLAPSE.ZERO_SELECTION",
+      "N08.FILTER.EXPANSION_ORDER",
+      "N09.DRAFT.RESET_DISCARD",
+      "N09.VALIDATION.SUMMARY_REPAIR",
+      "N10.BULK.SELECTION_AND_CHART_RETURN",
+      "N10.QUERY.SORT_FILTER_ZERO",
+      "N11.BOUNDARY.SPARSE_ZERO_VS_NULL"
+    ],
+    "unresolvedEdges": []
+  },
+  "visualControls": []
+}

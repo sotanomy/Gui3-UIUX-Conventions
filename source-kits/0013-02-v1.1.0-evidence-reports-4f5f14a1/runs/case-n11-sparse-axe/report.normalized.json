@@ -1,0 +1,337 @@
+{
+  "baseline": {
+    "catalogDigest": "b7d0ce797fce4843777bd37d38ba70163495d3d58f7dbf422da87b5d4951bbc4",
+    "catalogIndexSha256": "8617c8ceffca7fa2c0c52461d57ba80937cdede738e523d35dfcac2a0ce22751",
+    "catalogOrigin": "catalog",
+    "catalogSchemaVersion": "1.1.0",
+    "packageCatalogSha256": "8971ca0b53b149f7f575726fcf112ac35cd2e383c8944f0fc2c41755b565ecc6",
+    "releaseInputsLockSha256": "5a96990a74ed18c2fae8f6a201409782518495634826899ad03cec84c1e72d0a",
+    "sourceCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+    "sourceTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+    "tag": "release/repo-2026-12-01-r5"
+  },
+  "blockingReasons": [
+    {
+      "a11yViolations": [
+        {
+          "help": "Scrollable region must have keyboard access",
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "targets": [
+            [
+              ".gui3-chart-table-wrap"
+            ]
+          ]
+        }
+      ],
+      "caseId": "N11.BOUNDARY.SPARSE_ZERO_VS_NULL",
+      "engine": "chromium",
+      "findingId": "FINDING.UI.AXE_VIOLATION",
+      "gateDisposition": "FAIL",
+      "owner": "N11 owner + release coordinator (@gui3/charts@0.1.0)",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N11.BOUNDARY.SPARSE_ZERO_VS_NULL --browsers chromium --out test-results/replay-N11.BOUNDARY.SPARSE_ZERO_VS_NULL-chromium",
+      "status": "FAIL"
+    }
+  ],
+  "contracts": [],
+  "counts": {
+    "contractsFailed": 0,
+    "contractsPassed": 0,
+    "contractsSelected": 0,
+    "faultContractsSelected": 0,
+    "manualOnlyRegistered": 8,
+    "perEngineJourneys": {
+      "chromium": {
+        "blocked": 0,
+        "failed": 1,
+        "passed": 0,
+        "selected": 1
+      }
+    },
+    "positiveContractsSelected": 0,
+    "requestedEngines": [
+      "chromium"
+    ],
+    "unexpectedSkips": 0,
+    "uniqueJourneysBlocked": 0,
+    "uniqueJourneysFailed": 1,
+    "uniqueJourneysPassed": 0,
+    "uniqueJourneysSelected": 1,
+    "visualControlsHeld": 0,
+    "visualControlsSelected": 0
+  },
+  "decision": "FAIL",
+  "denominator": {
+    "chartsBridgeRelationship": {
+      "bridge": "@gui3/echarts-offline-bridge@5.6.1",
+      "charts": "@gui3/charts@0.1.0",
+      "distinctNpmIdentities": true,
+      "openCanvasGate": "F-1c"
+    },
+    "compatibilityCopies": [
+      {
+        "name": "@gui3/containers",
+        "sha256": "fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e",
+        "usedBy": [
+          "@gui3/charts",
+          "@gui3/forms",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "version": "0.1.0-alpha.3"
+      }
+    ],
+    "formalPinCount": 5,
+    "formalPins": [
+      {
+        "approvedPin": "0.1.0",
+        "name": "@gui3/charts",
+        "version": "0.1.0"
+      },
+      {
+        "approvedPin": "0.1.0",
+        "name": "@gui3/lint",
+        "version": "0.1.0"
+      },
+      {
+        "approvedPin": "0.4.1",
+        "name": "@gui3/standards",
+        "version": "0.4.1"
+      },
+      {
+        "approvedPin": "0.4.0",
+        "name": "@gui3/tokens",
+        "version": "0.4.0"
+      },
+      {
+        "approvedPin": "0.1.0",
+        "name": "@gui3/ux-core",
+        "version": "0.1.0"
+      }
+    ],
+    "heldExcluded": [
+      {
+        "name": "@gui3/patterns",
+        "node": "N12",
+        "reason": "Copied recipe H-1 keyboard navigation, H-2 scroll continuity, H-3 host styling. No previous working distribution identified.",
+        "version": "0.1.0-alpha.1"
+      }
+    ],
+    "selectedPackages": 13,
+    "standaloneContainers": {
+      "name": "@gui3/containers",
+      "sha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "version": "0.1.0-alpha.5"
+    }
+  },
+  "evidenceByType": {
+    "DIRECT_BROWSER": {
+      "blocked": 0,
+      "caseIds": [
+        "N11.BOUNDARY.SPARSE_ZERO_VS_NULL"
+      ],
+      "failed": 1,
+      "passed": 0,
+      "uniqueJourneyCount": 1,
+      "visualControlCount": 0,
+      "visualHoldCount": 0
+    },
+    "HOSTED": {
+      "count": 0,
+      "note": "Hosted PR / merge_group provider runs are verified by Executor 04 in Phase 5.",
+      "status": "DEFERRED_TO_EXECUTOR_04_PHASE_5"
+    },
+    "NATIVE_MANUAL": {
+      "count": 8,
+      "items": [
+        {
+          "gate": null,
+          "id": "MANUAL.N06.ASSISTIVE_TECH",
+          "owner": "N06 owner",
+          "package": "@gui3/primitives",
+          "reason": "Live NVDA, VoiceOver, and Orca speech output ordering and OS-level CJK IME composition candidate windows cannot be verified by headless Playwright DOM/AX tree snapshots alone.",
+          "surface": "N06"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N07.CODEOSS_AUX_WINDOW",
+          "owner": "N07 owner + Host integration owner",
+          "package": "@gui3/containers",
+          "reason": "Native Code-OSS 1.140.0 Electron AuxiliaryWindow OS window-manager focus handoff and ICommandService global keybinding routing cannot be certified from standalone browser window.open popups.",
+          "surface": "N07"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N08.SCREEN_READER_AND_60FPS_HW",
+          "owner": "N08 owner",
+          "package": "@gui3/tree",
+          "reason": "Sustained uninterrupted 60 fps physical hardware scrolling over 50,000 virtualized tree rows and live screen-reader announcement cadence require physical desktop GPU/display and live AT.",
+          "surface": "N08"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N09.NATIVE_HOST_AND_AT",
+          "owner": "N09 owner",
+          "package": "@gui3/forms",
+          "reason": "Polite aria-live ValidationSummary spoken feedback timing during collapsed-section reveal and native Code-OSS inspector pane docking require human AT and Electron host trials.",
+          "surface": "N09"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N10.M6_TABLE_AT_AND_NATIVE",
+          "owner": "N10 owner",
+          "package": "@gui3/table",
+          "reason": "M6-Table live assistive-technology grid cell navigation review, native Code-OSS host window checks, and 15 KB gzip / 100k-row target-hardware budget adjudication remain open outside headless browser runs.",
+          "surface": "N10"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N11.PHYSICAL_60HZ_AND_CODEOSS",
+          "owner": "N11 owner + release coordinator",
+          "package": "@gui3/charts",
+          "reason": "Physical 60 Hz v-sync GPU cadence over 50,000-point pan/zoom traces, native Code-OSS AuxiliaryWindow rendering, and manual screen-reader telemetry review (M6-Charts) cannot be satisfied by software-composited headless browsers.",
+          "surface": "N11"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.N13.VISUAL_BASELINE_ADJUDICATION",
+          "owner": "Executor 03 (Claude Opus 5.5) + N13 owner",
+          "package": "@gui3/qa",
+          "reason": "VISUAL.N13 four-theme captures differ by 2.2533%-2.2826% (>0.1% budget) under Chrome for Testing 156 and archived hc-dark reports aria-required-children; human/independent reviewer baseline disposition is mandatory before clearing HOLD.",
+          "surface": "N13"
+        },
+        {
+          "gate": null,
+          "id": "MANUAL.HOST.WINDOWS_NATIVE_SHELL",
+          "owner": "Executor 02 + Executor 04",
+          "package": "@gui3/qa",
+          "reason": "Native Windows PowerShell command execution, drive-letter file:// URLs, and DirectWrite font metrics cannot be inferred from Linux container replays and must be recorded in their own host evidence field.",
+          "surface": "HOST"
+        }
+      ],
+      "status": "EXPLICIT_MANUAL_ONLY_GATES"
+    },
+    "SIMULATED_FIXTURE": {
+      "caseIds": [],
+      "count": 0,
+      "failed": 0,
+      "passed": 0
+    }
+  },
+  "exitCode": 1,
+  "journeys": [
+    {
+      "accountableOwner": "N11 owner + release coordinator (@gui3/charts@0.1.0)",
+      "atlas": "GUI3-Charts-Atlas-0.1.0.html",
+      "atlasSha256": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4",
+      "compactWidth": 320,
+      "controlId": "UI.SURFACES.CHROMIUM",
+      "engines": {
+        "chromium": {
+          "a11yViolationDetails": [
+            {
+              "help": "Scrollable region must have keyboard access",
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "targets": [
+                [
+                  ".gui3-chart-table-wrap"
+                ]
+              ]
+            }
+          ],
+          "a11yViolations": 1,
+          "engine": "chromium",
+          "externalRequests": 0,
+          "falseObservations": [
+            "axeClean"
+          ],
+          "findingId": "FINDING.UI.AXE_VIOLATION",
+          "gateDisposition": "FAIL",
+          "message": "axe-core reported 1 violation(s): scrollable-region-focusable (.gui3-chart-table-wrap) — routed to N11 owner + release coordinator (@gui3/charts@0.1.0)",
+          "missingObservations": [],
+          "observations": {
+            "axeClean": false,
+            "compactLayoutVerified": true,
+            "n11KeyboardReadoutAnnouncedPoint": true,
+            "n11SparseZeroDistinctFromNullGap": true,
+            "themesVerified": true
+          },
+          "pageErrors": 0,
+          "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N11.BOUNDARY.SPARSE_ZERO_VS_NULL --browsers chromium --out test-results/replay-N11.BOUNDARY.SPARSE_ZERO_VS_NULL-chromium",
+          "routedOwner": "N11 owner + release coordinator (@gui3/charts@0.1.0)",
+          "status": "FAIL"
+        }
+      },
+      "evidenceType": "DIRECT_BROWSER",
+      "findingId": "FINDING.UI.AXE_VIOLATION",
+      "gateDisposition": "FAIL",
+      "id": "N11.BOUNDARY.SPARSE_ZERO_VS_NULL",
+      "layer": 5,
+      "owner": "01",
+      "package": "@gui3/charts",
+      "packageSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "replayCommand": "cd tools/gui3-conventions-coverage && npm run coverage:case -- --case N11.BOUNDARY.SPARSE_ZERO_VS_NULL --browsers chromium --out test-results/replay-N11.BOUNDARY.SPARSE_ZERO_VS_NULL-chromium",
+      "requiredEngines": [
+        "chromium"
+      ],
+      "routedOwner": "N11 owner + release coordinator (@gui3/charts@0.1.0)",
+      "ruleId": "CHT-REQ-003",
+      "status": "FAIL",
+      "surface": "N11",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "version": "0.1.0"
+    }
+  ],
+  "mode": "case",
+  "rule": "GOV-COV-001",
+  "schema": "gui3-conventions-coverage-report/1.0.0",
+  "selection": {
+    "affectedPackages": [
+      "@gui3/atlas-framework",
+      "@gui3/charts",
+      "@gui3/containers",
+      "@gui3/echarts-offline-bridge",
+      "@gui3/forms",
+      "@gui3/lint",
+      "@gui3/primitives",
+      "@gui3/qa",
+      "@gui3/standards",
+      "@gui3/table",
+      "@gui3/tokens",
+      "@gui3/tree",
+      "@gui3/ux-core"
+    ],
+    "blocked": false,
+    "directPackages": [
+      "@gui3/atlas-framework",
+      "@gui3/charts",
+      "@gui3/containers",
+      "@gui3/echarts-offline-bridge",
+      "@gui3/forms",
+      "@gui3/lint",
+      "@gui3/primitives",
+      "@gui3/qa",
+      "@gui3/standards",
+      "@gui3/table",
+      "@gui3/tokens",
+      "@gui3/tree",
+      "@gui3/ux-core"
+    ],
+    "findingId": null,
+    "mappingStatus": "FULL_PROFILE",
+    "problems": [],
+    "requiredRun": "full",
+    "selectedContractCount": 0,
+    "selectedContractIds": [],
+    "selectedJourneyCount": 1,
+    "selectedJourneyIds": [
+      "N11.BOUNDARY.SPARSE_ZERO_VS_NULL"
+    ],
+    "unresolvedEdges": []
+  },
+  "visualControls": []
+}

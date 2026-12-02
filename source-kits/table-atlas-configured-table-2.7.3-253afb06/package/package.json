@@ -1,0 +1,32 @@
+{
+  "name": "@table-atlas/configured-table",
+  "version": "2.7.3",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./styles.css": "./styles.css",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@tanstack/react-table": "9.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "~7.0.2"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node preview.mjs"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "affectedPackages": [
+    "@gui3/charts",
+    "@gui3/containers",
+    "@gui3/forms",
+    "@gui3/table",
+    "@gui3/tree"
+  ],
+  "allPackages": false,
+  "base": "56d30eb9a91a0516a5b10d32e946629111aa04c1ec64a490e2f25561fd1e0325",
+  "changeCounts": {
+    "added": 0,
+    "changed": 1,
+    "retired": 1
+  },
+  "checks": [
+    "UI.WORKBENCH.CHROMIUM",
+    "UI.WORKBENCH.FIREFOX"
+  ],
+  "commands": [
+    "npm run verify"
+  ],
+  "directPackages": [
+    "@gui3/containers"
+  ],
+  "fullPilotBeforeAdoption": "npm run verify",
+  "head": "ccda4f85ce4ff42b2b48d6d39ac02d4d929031cfae46daca1c2ccb353eef0c3e",
+  "mappingStatus": "MAPPED",
+  "packagesWithoutTargetedBindings": [
+    "@gui3/charts",
+    "@gui3/forms",
+    "@gui3/table",
+    "@gui3/tree"
+  ],
+  "problems": [],
+  "qualification": "Not evaluated by this mapping check",
+  "registryCounts": {
+    "after": {
+      "controls": 9,
+      "packageBindings": 9,
+      "packages": 13,
+      "requiredByProfile": {
+        "pilot": 9,
+        "static": 6
+      },
+      "scenarios": 2
+    },
+    "before": {
+      "controls": 9,
+      "packageBindings": 9,
+      "packages": 13,
+      "requiredByProfile": {
+        "pilot": 9,
+        "static": 6
+      },
+      "scenarios": 2
+    }
+  },
+  "requiredRun": "full",
+  "retired": [
+    "assertion:UI.WORKBENCH.CHROMIUM:focusReturned"
+  ],
+  "rule": "GOV-COV-001",
+  "scenarios": [
+    "N07.WORKSPACE"
+  ],
+  "schema": 1
+}

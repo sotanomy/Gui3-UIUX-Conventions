@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.TREE.FAULT",
+  "variant": "fault",
+  "package": "@gui3/tree",
+  "version": "0.1.0-alpha.1",
+  "population": "workingSelection",
+  "rules": [
+    "COMP-03",
+    "MECH-03",
+    "ARCH-03"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./styles.css"
+    ],
+    "gui3Peers": {
+      "@gui3/ux-core": "0.1.0",
+      "@gui3/primitives": "0.1.0-alpha.2",
+      "@gui3/containers": "^0.1.0-alpha.5"
+    },
+    "nodes": [
+      {
+        "id": 51000,
+        "parentId": 0,
+        "label": "Bank 00 · Control"
+      },
+      {
+        "id": 0,
+        "parentId": 51000,
+        "label": "CONTROL"
+      }
+    ],
+    "zeroNodeDroppedAsFalsy": true
+  },
+  "evaluatedFacts": {
+    "exportsComplete": false,
+    "containersPeerExactAlpha3": false,
+    "zeroNodeIdValid": false,
+    "snapshotAcyclicAndCollapseSafe": false
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.TREE.SNAPSHOT_AND_PEER_CONTRACT",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "containersPeerExactAlpha3": true,
+      "zeroNodeIdValid": true,
+      "snapshotAcyclicAndCollapseSafe": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "FAIL",
+    "findingId": "FINDING.N08.PEER_OR_SNAPSHOT_INVARIANT_FAILURE",
+    "summary": "Substitutes unverified @gui3/containers@^0.1.0-alpha.5 peer, drops ./registry/tree.registry.json export, treats node ID 0 as falsy/missing, and introduces cyclic parent pointers (51000 <-> 0)."
+  }
+}

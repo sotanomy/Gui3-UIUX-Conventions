@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gui3.local/schemas/conventions-coverage/v1.1/incremental-fixture.schema.json",
+  "title": "GUI3 GOV-COV-001 Incremental Coverage Fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "category",
+    "rule",
+    "description",
+    "preservedCaseIds",
+    "preservedEvidenceRefs",
+    "baseSnapshot",
+    "headSnapshot",
+    "decisions",
+    "expectedDelta",
+    "expectedRouting"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^INC\\.[0-9]{2}\\.[A-Z0-9_]+$"
+    },
+    "category": {
+      "enum": [
+        "no-change",
+        "nested-convention-added",
+        "direct-and-transitive-consumers",
+        "unrelated-package",
+        "unknown-scope",
+        "missing-mapping",
+        "renamed-rule",
+        "retired-assertion",
+        "replacement-or-retirement-decision",
+        "worked-example-new-convention",
+        "wrong-host-compatibility-pin",
+        "compatibility-copy-version-impact",
+        "standalone-version-scoped-impact"
+      ]
+    },
+    "rule": {
+      "const": "GOV-COV-001"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 15
+    },
+    "preservedCaseIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "preservedEvidenceRefs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object"
+      }
+    },
+    "baseSnapshot": {
+      "type": "object"
+    },
+    "headSnapshot": {
+      "type": "object"
+    },
+    "decisions": {
+      "type": "object"
+    },
+    "expectedDelta": {
+      "type": "object"
+    },
+    "expectedRouting": {
+      "type": "object"
+    },
+    "negativeCompanionCheck": {
+      "type": "object"
+    },
+    "workedExampleArtifacts": {
+      "type": "object"
+    },
+    "qaMatrixRef": {
+      "type": "string",
+      "pattern": "^X03-INC-[0-9]{2}$"
+    }
+  }
+}

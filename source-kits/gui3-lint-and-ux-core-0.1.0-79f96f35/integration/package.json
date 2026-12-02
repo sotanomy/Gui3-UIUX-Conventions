@@ -1,0 +1,14 @@
+{
+  "name": "gui3-foundation-release-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:graph": "node check-graph.mjs",
+    "check:accessibility": "node check-accessibility.mjs",
+    "check:install": "node check-install.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.1",
+    "playwright": "1.58.2"
+  }
+}

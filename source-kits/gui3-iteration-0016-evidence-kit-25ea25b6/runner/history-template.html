@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GUI3 iteration handoffs</title>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color:#1f2328;background:#fff;color-scheme:light dark;--fg:#1f2328;--soft:#59636e;--line:#d1d9e0;--bg:#fff;--panel:#f6f8fa;--link:#0969da}
+@media(prefers-color-scheme:dark){:root{--fg:#dbe2e8;--soft:#a8b3be;--line:#414750;--bg:#202329;--panel:#2b3037;--link:#80bcff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg)}main{max-width:1120px;margin:auto;padding:26px 24px}h1{font-size:26px;margin:0 0 5px}p{margin:5px 0 14px}.muted,small{color:var(--soft)}a{color:var(--link)}a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--link);outline-offset:2px}.bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}label{display:grid;gap:3px;font-size:12px;color:var(--soft)}input,select{font:inherit;font-size:14px;padding:6px 8px;min-height:32px;border:1px solid var(--line);border-radius:4px;color:var(--fg);background:var(--bg)}input{width:min(350px,86vw)}details.it{border-top:1px solid var(--line)}summary{cursor:pointer;padding:10px 0}summary strong{font-family:ui-monospace,monospace;margin-right:9px}section{padding:0 0 16px 15px}.gate{border-left:3px solid var(--line);padding:5px 11px;margin:6px 0 11px}.gate h3{font-size:15px;margin:4px 0}.gate p{margin:3px 0}.ref{font-size:13px;margin-right:12px}.label{font:600 12px ui-monospace,monospace;color:var(--soft)}.grid{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(14rem,5fr);gap:3px 9px}.file{padding:3px 0;overflow-wrap:anywhere}.lines{border-top:1px solid var(--line);margin-top:12px}button{font:inherit}.selected{font-size:12px}.summary{font-size:13px;color:var(--soft)}@media(max-width:600px){main{padding:15px 12px}.grid{display:block}section{padding-left:6px}}
+</style><main><h1>GUI3 iteration handoffs</h1><p class="muted" id="summary"></p><div class="bar"><label>Search files, decisions and owners<input id="q" aria-label="Search files, decisions and owners" type="search" placeholder="e.g. N13, HOLD, 0015"></label><label>Iteration<select id="it" aria-label="Iteration"><option value="">All iterations</option></select></label><label>Decision<select id="state" aria-label="Decision"><option value="">All statuses</option></select></label></div><p id="count" aria-live="polite"></p><div id="list"></div></main>
+<script id="data" type="application/json">__HISTORY__</script><script>
+const d=JSON.parse(document.getElementById('data').textContent),byId=new Map(d.files.map(x=>[x.id,x]));
+const e=(tag,t,cls)=>{const v=document.createElement(tag);if(t!==undefined)v.textContent=t;if(cls)v.className=cls;return v};
+const link=(name,url)=>{if(!url)return e('small',name+' unavailable','ref');const a=e('a',name,'ref');a.href=url;a.target='_blank';a.rel='noopener';return a};
+const pretty=x=>x.replaceAll('_',' ').toLowerCase();const list=document.getElementById('list'),q=document.getElementById('q'),its=document.getElementById('it'),select=document.getElementById('state');
+for(const s of d.iterations){its.append(new Option(s.iteration,s.iteration));}for(const s of [...new Set(Object.values(d.reviews).flat().map(x=>x.status))].sort())select.append(new Option(pretty(s),s));
+document.getElementById('summary').textContent='Drive snapshot '+d.observedAt.replace('T',' ').slice(0,19)+' UTC. '+d.slots.length+' assigned executor folders. File presence and scoped decisions are recorded separately.';
+function addFiles(parent,files,label){
+ const group=e('details');group.append(e('summary',label+' ('+files.length+')'));const box=e('div',undefined,'grid');
+ for(const f of files){box.append(e('small',f.role));const cell=e('div',undefined,'file');cell.append(link(f.name,f.url));const refs=d.iterations.flatMap(i=>i.decisions).filter(g=>g.sources.some(s=>s.id===f.id));const meta=[f.modified?.slice(0,10),Number.isFinite(f.size)?f.size.toLocaleString()+' B':'',...refs.map(g=>g.key+' '+g.status)];cell.append(e('small',meta.filter(Boolean).join(' · ')));box.append(cell)}
+ group.append(box);parent.append(group);
+}
+function show(){
+ const needle=q.value.trim().toLowerCase();list.replaceChildren();let count=0;
+ for(const r of [...d.iterations].reverse()){
+ const files=d.files.filter(f=>f.iteration===r.iteration&&f.kind==='file');
+ const gates=r.decisions.filter(g=>!select.value||g.status===select.value);
+ if((its.value&&its.value!==r.iteration)||select.value&&!gates.length)continue;
+ const ft=files.filter(f=>!needle||f.name.toLowerCase().includes(needle));
+ if(needle&&!ft.length&&!JSON.stringify(r).toLowerCase().includes(needle))continue;
+ count++;const it=e('details',undefined,'it');it.open=Boolean(its.value||select.value||needle);
+ const heading=e('summary');heading.append(e('strong',r.iteration),document.createTextNode(r.objective));
+ it.append(heading);const sec=e('section');sec.append(link('Plan',r.plan),link('Workspace',r.workspace),e('span',r.fileCount+' files • '+r.assignedSlots+' assigned slots • '+pretty(r.reviewStatus),'summary'));
+ const missing=(d.missingFiles||[]).filter(f=>f.iteration===r.iteration&&f.kind==='file');if(missing.length)addFiles(sec,missing,'Previously listed but missing now');for(const g of gates){const card=e('div',undefined,'gate');card.append(e('div',g.status+'  /  '+g.freshness,'label'),e('h3',g.scope),e('p',g.note),e('p',g.owner+' — '+g.nextAction));if(g.lanes)card.append(e('p','Scripts '+g.lanes.script+'  /  UI '+g.lanes.ui+'  /  visual '+g.lanes.visual,'summary'));for(const f of g.sources)card.append(link(f.name,f.url));sec.append(card);}
+ for(const slot of d.slots.filter(s=>s.iteration===r.iteration)){
+ const title='Executor '+slot.slot+' — '+pretty(slot.delivery);const grp=e('details');grp.append(e('summary',title+' ('+slot.outputIds.length+' filed outputs)'));grp.append(link('Open executor folder',slot.url));
+ addFiles(grp,slot.outputIds.map(id=>byId.get(id)).filter(Boolean),'Outputs');addFiles(grp,slot.instructionIds.map(id=>byId.get(id)).filter(Boolean),'Assignments');sec.append(grp);}
+ addFiles(sec,needle&&ft.length?ft:files,needle&&ft.length?'Matching files':'All indexed files');it.append(sec);list.append(it);}
+ document.getElementById('count').textContent=count+' iteration'+(count===1?'':'s')+' shown';
+}
+q.oninput=show;its.onchange=show;select.onchange=show;show();
+</script></html>

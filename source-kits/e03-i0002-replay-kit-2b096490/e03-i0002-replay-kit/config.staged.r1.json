@@ -1,0 +1,201 @@
+{
+ "label": "STAGED acceptance — Iteration 0002 r1 (Executor 04 frozen handoff, destination-readback.md 1BbqxFN556gd1HTuExF09d553vNdK3-UW)",
+ "chooser": "/tmp/claude-0/-home-user/062c092f-80cb-584f-8e77-747d6ca8e950/scratchpad/r1/chooser/GUI3-Atlas-Iteration-0002-r1-Offline.html",
+ "chooserIdentity": {
+  "driveFileId": "1BdzGcTP16U-zFOeDf5cUnt42qym12Zzm",
+  "driveRevisionId": "0B8rPA87arommSFR4dDRvOWxUNW5ZSWk0Vk9YYndmZCtWTGRvPQ",
+  "name": "GUI3-Atlas-Iteration-0002-r1-Offline.html",
+  "sourceZipDriveId": "1whSEytW8KN24d2DlWVhKN4PxZGBOG5s8",
+  "sourceZipSha256": "d43c8680bd0ec0df7457913cd46b79a00cc0f0c104acf97c9fa2278042cc65dd (claimed by 04; not downloadable via connector)",
+  "siteStagingRevision": "r1 · Site tar 10XJanochteuplzZ9nZjLre8_k7yeSPq0 · staged source commit e15fb10f588ed1c96bd302c1cb7ea5e8deb59bae"
+ },
+ "historicalChooser": "/tmp/claude-0/-home-user/062c092f-80cb-584f-8e77-747d6ca8e950/scratchpad/in/v11/GUI3-Dev-Package-Decision-Atlas-N11-alpha.1.html",
+ "registry": "/tmp/claude-0/-home-user/062c092f-80cb-584f-8e77-747d6ca8e950/scratchpad/in/registry/charts.registry.json",
+ "browsers": [
+  "chromium",
+  "chromium-full",
+  "firefox"
+ ],
+ "entries": [
+  "#package=N11",
+  "#decision=chart-data"
+ ],
+ "hostEntry": "#decision=chart-data",
+ "widths": [
+  320,
+  1280
+ ],
+ "routes": {
+  "charts": {
+   "atlas": "n11-0.1.0",
+   "link": "Released Charts Atlas · @gui3/charts 0.1.0",
+   "marker": "@gui3/charts 0.1.0",
+   "forbid": "@gui3/charts 0.1.0-alpha.1",
+   "expectSha": "67be13b8b0ce627792349a787274d5df0d6f60cb03b1e5c66c1ac5074fe0a1b4"
+  },
+  "host": {
+   "atlas": "n10-alpha.2-n11-0.1.0",
+   "link": "Table → Chart detail · N10 0.1.0-alpha.2 + N11 0.1.0",
+   "marker": "@gui3/table 0.1.0-alpha.2 · @gui3/charts 0.1.0 · SVG renderer · React 19.2.0 · offline ECharts bridge (5.6.0-gui3-offline-bridge)",
+   "expectSha": "9aa76f319b0c7299bf63421b12a029e9739d7dce645c4eaf8af8d6d562626ff7"
+  }
+ },
+ "recipe": {
+  "button": "Open LineChart for Trend over time or sample order",
+  "codeProbe": "TelemetryLineExample",
+  "recipeId": "trend"
+ },
+ "fixture": [
+  {
+   "rowId": 0,
+   "title": "Core clock samples",
+   "series": "Core clock",
+   "renderer": "svg",
+   "x": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "pointIds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "values": [
+    0,
+    2,
+    4,
+    null,
+    3,
+    1
+   ]
+  },
+  {
+   "rowId": 1,
+   "title": "Bus clock samples",
+   "series": "Bus clock",
+   "renderer": "svg",
+   "x": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "pointIds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "values": [
+    1,
+    3,
+    2,
+    4,
+    3,
+    5
+   ]
+  }
+ ],
+ "historical": [
+  {
+   "atlas": "n10",
+   "marker": {
+    "role": "heading",
+    "name": "Register explorer"
+   }
+  },
+  {
+   "atlas": "n11",
+   "marker": "@gui3/charts 0.1.0-alpha.1"
+  },
+  {
+   "atlas": "n10-n11",
+   "marker": "N10 Table alpha.2 · N11 Charts alpha.1 · offline ECharts bridge",
+   "fixture": [
+    {
+     "rowId": 0,
+     "title": "Core clock samples",
+     "series": "Core clock",
+     "renderer": "svg",
+     "x": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "pointIds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "values": [
+      0,
+      2,
+      3,
+      null,
+      2
+     ]
+    },
+    {
+     "rowId": 1,
+     "title": "Bus clock samples",
+     "series": "Bus clock",
+     "renderer": "svg",
+     "x": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "pointIds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "focusOnly": true
+  }
+ ],
+ "unrelated": {
+  "atlas": "n09",
+  "kind": "unrelated",
+  "marker": {
+   "role": "heading",
+   "name": "@gui3/forms 0.1.0-alpha.1",
+   "regex": true
+  }
+ },
+ "historicalLinks": [
+  {
+   "href": "?atlas=n11"
+  },
+  {
+   "href": "?atlas=n10-n11"
+  }
+ ]
+}

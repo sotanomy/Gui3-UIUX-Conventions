@@ -1,0 +1,286 @@
+.gui3-root.g3af-shell :focus-visible {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: calc(-1 * var(--gui3-focus-width));
+}
+
+.gui3-root.g3af-shell .g3af-body.g3af-shell-body {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.gui3-root.g3af-shell .g3af-shell-body > .g3af-editor,
+.gui3-root.g3af-shell .g3af-shell-host,
+.gui3-root.g3af-shell .gui3-nested-activity {
+  block-size: 100%;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.gui3-root.g3af-shell .g3af-shell-body > .g3af-editor {
+  overflow: hidden;
+}
+
+.gui3-root.g3af-shell .g3af-titlebar,
+.gui3-root.g3af-shell .g3af-statusbar,
+.gui3-root.g3af-shell .g3af-shell-top-actions,
+.gui3-root.g3af-shell .g3af-shell-status-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--gui3-space-4);
+  min-inline-size: 0;
+}
+
+.gui3-root.g3af-shell .g3af-titlebar {
+  padding-inline: var(--gui3-space-5);
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+  background: var(--gui3-title-bg);
+  color: var(--gui3-title-fg);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.gui3-root.g3af-shell .g3af-shell-brand {
+  color: var(--gui3-editor-fg);
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gui3-root.g3af-shell .g3af-shell-divider,
+.gui3-root.g3af-shell .g3af-shell-workspace-name {
+  color: var(--gui3-muted-fg);
+}
+
+.gui3-root.g3af-shell .g3af-shell-workspace-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gui3-root.g3af-shell .g3af-shell-top-actions {
+  margin-inline-start: auto;
+  flex: none;
+}
+
+.gui3-root.g3af-shell .g3af-titlebar .gui3-button,
+.gui3-root.g3af-shell .g3af-titlebar .gui3-field {
+  min-block-size: min(
+    var(--gui3-control-height),
+    calc(var(--gui3-title-bar-height) - var(--gui3-space-2))
+  );
+  block-size: min(
+    var(--gui3-control-height),
+    calc(var(--gui3-title-bar-height) - var(--gui3-space-2))
+  );
+  padding-inline: var(--gui3-space-4);
+  gap: var(--gui3-space-3);
+}
+
+.gui3-root.g3af-shell .g3af-shell-theme-select {
+  max-inline-size: 11.5em;
+}
+
+.gui3-root.g3af-shell .gui3-nested-activity[data-with-editor="true"] {
+  --g3-side: clamp(
+    max(var(--gui3-sidebar-min-width), 14rem),
+    23vw,
+    var(--gui3-sidebar-width)
+  );
+}
+
+.gui3-root.g3af-shell .gui3-nested-primary {
+  border-inline-end: var(--gui3-border-width) solid var(--gui3-border);
+}
+
+.gui3-root.g3af-shell .gui3-nested-sidebar {
+  border-inline-end: var(--gui3-border-width) solid var(--gui3-border);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-sidebar-fg);
+}
+
+.gui3-root.g3af-shell .g3af-shell-explorer-slot {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.gui3-root.g3af-shell .g3af-shell-workspace {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    clamp(
+      var(--gui3-sidebar-min-width),
+      22vw,
+      var(--gui3-inspector-width)
+    );
+  block-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.gui3-root.g3af-shell .g3af-shell-workspace[data-inspector-open="false"],
+.gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="inspector-hidden"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="stacked"] {
+  display: flex;
+  flex-direction: column;
+  block-size: auto;
+  min-block-size: 100%;
+}
+
+.gui3-root.g3af-shell .g3af-shell-editor-slot,
+.gui3-root.g3af-shell .g3af-shell-inspector-slot {
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+}
+
+.gui3-root.g3af-shell .g3af-shell-editor-slot {
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+}
+
+.gui3-root.g3af-shell .g3af-shell-inspector-slot {
+  border-inline-start: var(--gui3-border-width) solid var(--gui3-border);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-sidebar-fg);
+}
+
+.gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="stacked"] .g3af-shell-editor-slot,
+.gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="stacked"] .g3af-shell-inspector-slot {
+  overflow: visible;
+}
+
+.gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="stacked"] .g3af-shell-inspector-slot {
+  border-inline-start: 0;
+  border-block-start: var(--gui3-border-width) solid var(--gui3-border);
+}
+
+.gui3-root.g3af-shell .g3af-statusbar {
+  justify-content: space-between;
+  padding-inline: var(--gui3-space-5);
+  border-block-start: var(--gui3-border-width) solid var(--gui3-border);
+  background: var(--gui3-status-bg);
+  color: var(--gui3-status-fg);
+  font-size: var(--gui3-font-size-status);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.gui3-root.g3af-shell .g3af-shell-status-summary,
+.gui3-root.g3af-shell .g3af-shell-status-notice {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gui3-root.g3af-shell .g3af-shell-narrow-bar {
+  display: none;
+  align-items: center;
+  padding: var(--gui3-space-1) var(--gui3-space-4);
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+  background: var(--gui3-sidebar-bg);
+}
+
+@media (max-width: 62.5em) {
+  .gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="beside-then-after"] {
+    display: flex;
+    flex-direction: column;
+    block-size: auto;
+    min-block-size: 100%;
+  }
+
+  .gui3-root.g3af-shell .gui3-nested-editor {
+    overflow: auto;
+  }
+
+  .gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="beside-then-after"] .g3af-shell-editor-slot,
+  .gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="beside-then-after"] .g3af-shell-inspector-slot {
+    overflow: visible;
+  }
+
+  .gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="beside-then-after"] .g3af-shell-inspector-slot {
+    border-inline-start: 0;
+    border-block-start: var(--gui3-border-width) solid var(--gui3-border);
+  }
+}
+
+@media (max-width: 40.625em) {
+  .gui3-root.g3af-shell .g3af-shell-divider,
+  .gui3-root.g3af-shell .g3af-shell-workspace-name,
+  .gui3-root.g3af-shell .g3af-shell-wide-only {
+    display: none;
+  }
+
+  .gui3-root.g3af-shell .g3af-titlebar {
+    padding-inline: var(--gui3-space-1);
+    gap: var(--gui3-space-1);
+  }
+
+  .gui3-root.g3af-shell .g3af-shell-top-actions {
+    gap: var(--gui3-space-1);
+  }
+
+  .gui3-root.g3af-shell .g3af-titlebar .gui3-button,
+  .gui3-root.g3af-shell .g3af-titlebar .gui3-field {
+    padding-inline: var(--gui3-space-1);
+    gap: var(--gui3-space-1);
+  }
+
+  .gui3-root.g3af-shell .g3af-shell-theme-select {
+    max-inline-size: 9em;
+  }
+
+  .gui3-root.g3af-shell:not(.g3af-shell-narrow-open) .gui3-nested-activity[data-with-editor="true"] {
+    display: block;
+  }
+
+  .gui3-root.g3af-shell:not(.g3af-shell-narrow-open) .gui3-nested-primary,
+  .gui3-root.g3af-shell:not(.g3af-shell-narrow-open) .gui3-nested-sidebar {
+    display: none;
+  }
+
+  .gui3-root.g3af-shell:not(.g3af-shell-narrow-open) .gui3-nested-editor {
+    block-size: 100%;
+  }
+
+  .gui3-root.g3af-shell.g3af-shell-narrow-open .g3af-shell-host {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .gui3-root.g3af-shell.g3af-shell-narrow-open .g3af-shell-narrow-bar {
+    display: flex;
+  }
+
+  .gui3-root.g3af-shell.g3af-shell-narrow-open .gui3-nested-activity[data-with-editor="true"] {
+    display: grid;
+    grid-template-columns: var(--gui3-activity-bar-width) minmax(0, 1fr);
+    block-size: 100%;
+  }
+
+  .gui3-root.g3af-shell.g3af-shell-narrow-open .gui3-nested-activity[data-primary-rail="host"][data-with-editor="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gui3-root.g3af-shell.g3af-shell-narrow-open .gui3-nested-primary,
+  .gui3-root.g3af-shell.g3af-shell-narrow-open .gui3-nested-sidebar {
+    display: flex;
+  }
+
+  .gui3-root.g3af-shell.g3af-shell-narrow-open .gui3-nested-sidebar {
+    border-inline-end: 0;
+  }
+
+  .gui3-root.g3af-shell.g3af-shell-narrow-open .gui3-nested-editor {
+    display: none;
+  }
+
+  .gui3-root.g3af-shell .g3af-statusbar {
+    padding-inline: var(--gui3-space-3);
+    gap: var(--gui3-space-2);
+  }
+}

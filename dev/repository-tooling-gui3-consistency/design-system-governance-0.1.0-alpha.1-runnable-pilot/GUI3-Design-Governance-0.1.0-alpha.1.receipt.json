@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-alpha.1",
+  "decision": "HOLD",
+  "stage": "Dev tooling evaluation",
+  "asOf": "2026-12-02",
+  "kit": {
+    "id": "1fkkCEQ64oQFwAA6a-kp-cLPbTVBAYSqg",
+    "download": "https://drive.google.com/uc?export=download&id=1fkkCEQ64oQFwAA6a-kp-cLPbTVBAYSqg",
+    "bytes": 6272756,
+    "sha256": "1de3af5ae115a5df02eee869c42170e5e564d3e855e99d19034fdc2f619e406d",
+    "members": 184,
+    "downloadVerified": true
+  },
+  "git": {
+    "base": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+    "baseTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+    "commit": "80d6e765052c5da0b3d746c13ed4fe8ffe18391b",
+    "tree": "a0bdde8d3e75a833e84b4b5ee9990cde52bc4d32",
+    "incremental": {
+      "file": "GUI3-Design-Governance-0.1.0-alpha.1.bundle",
+      "bytes": 1471689,
+      "sha256": "30c5c9675bfbecc02cecb3e9036e5c1d48abdebe420070485cc071e0e24d6946"
+    }
+  },
+  "inputs": {
+    "inputSha256": "d636d602161ac597b1b24deed1f5351452fc3b8c2dcc0d0ac9ef86180c92ed1b",
+    "policySha256": "28d3306d9afa43ca998e6580700d5ddd9e374b2b865954a98cfbe4ab4443a23d",
+    "lockSha256": "be7e31cea58ef0d7a03636a29b1350f0c1b8670505429bb50741e8156ceabd99"
+  },
+  "reportSha256": "9062e94b6f990bb4e540b286c5189627603b64722736b740dcfb781abd6e9dd9",
+  "evidenceDirectory": "evidence/",
+  "independentCleanCheckoutsByAuthor": 2,
+  "byteIdentical": true,
+  "regressionTests": {
+    "governance": 12,
+    "r5Repository": 5,
+    "r5ReleaseChecker": 12
+  },
+  "static": {
+    "passed": 6,
+    "required": 6,
+    "exit": 0
+  },
+  "pilot": {
+    "passed": 8,
+    "required": 9,
+    "exit": 1,
+    "sourceCheckoutAndExtractedZip": "reproduced same facts",
+    "rows": [
+      {
+        "id": "TOKENS.BUILD",
+        "status": "PASS",
+        "owner": "01",
+        "replay": "npm run case -- TOKENS.BUILD --as-of 2026-12-02"
+      },
+      {
+        "id": "STYLE.CONTRACT",
+        "status": "PASS",
+        "owner": "02",
+        "replay": "npm run case -- STYLE.CONTRACT --as-of 2026-12-02"
+      },
+      {
+        "id": "ARCH.IMPORTS",
+        "status": "PASS",
+        "owner": "02",
+        "replay": "npm run case -- ARCH.IMPORTS --as-of 2026-12-02"
+      },
+      {
+        "id": "PKG.IDENTITY",
+        "status": "PASS",
+        "owner": "01",
+        "replay": "npm run case -- PKG.IDENTITY --as-of 2026-12-02"
+      },
+      {
+        "id": "AGENT.ROUTING",
+        "status": "PASS",
+        "owner": "04",
+        "replay": "npm run case -- AGENT.ROUTING --as-of 2026-12-02"
+      },
+      {
+        "id": "UI.WORKBENCH.CHROMIUM",
+        "status": "PASS",
+        "owner": "03",
+        "replay": "npm run case -- UI.WORKBENCH.CHROMIUM --as-of 2026-12-02"
+      },
+      {
+        "id": "UI.WORKBENCH.FIREFOX",
+        "status": "PASS",
+        "owner": "03",
+        "replay": "npm run case -- UI.WORKBENCH.FIREFOX --as-of 2026-12-02"
+      },
+      {
+        "id": "VISUAL.N13",
+        "status": "BLOCKED",
+        "owner": "03",
+        "replay": "npm run case -- VISUAL.N13 --as-of 2026-12-02"
+      },
+      {
+        "id": "DEBT.RATCHET",
+        "status": "PASS",
+        "owner": "02",
+        "replay": "npm run case -- DEBT.RATCHET --as-of 2026-12-02"
+      }
+    ]
+  },
+  "scope": {
+    "selectedPackageArchives": 13,
+    "frozenAssetFiles": 37,
+    "controlUnitTests": 12,
+    "scopedInteractionSurfaces": [
+      "N07 Containers standalone alpha.5 Atlas",
+      "r5 developer starter register inspector"
+    ],
+    "visualScenes": [
+      "light-plus",
+      "dark-plus",
+      "hc-light",
+      "hc-dark"
+    ]
+  },
+  "browserEngines": {
+    "UI.WORKBENCH.CHROMIUM": "158.0.8127.0",
+    "UI.WORKBENCH.FIREFOX": "153.0",
+    "VISUAL.N13": "156.0.8078.80"
+  },
+  "issue": [
+    {
+      "id": "VISUAL.N13",
+      "reviewOwner": "03",
+      "rendererAndFixtureOwner": "02",
+      "findings": {
+        "light-plus": {
+          "ratio": 0.022606,
+          "ok": false,
+          "referenceSha256": "3a880642966383c807daff8384e22a577357c4299d43a3821078cf9e785b246a",
+          "captureSha256": "2459e4d4ebeefb96ec47ade857975f0e98d3de3def2ec5cff75b16096eabbd6f"
+        },
+        "dark-plus": {
+          "ratio": 0.022533,
+          "ok": false,
+          "referenceSha256": "e651068fd70bbb58641ef3cb09ddf784211ffb65695b7d6a3c78496e9a327861",
+          "captureSha256": "8712663cc33e23cb849c326d31246767883517ba0ddbc34e2dbbf12d6b4aaed4"
+        },
+        "hc-light": {
+          "ratio": 0.022743,
+          "ok": false,
+          "referenceSha256": "24cbd7318f1bfd2aaafe2e4d9f6683894567b8118181e2b5e1557bff9b470606",
+          "captureSha256": "341aeabcf23529f667c9cbc5b4a8142274c7f7c630ade25ed8eac7f2d9fc1173"
+        },
+        "hc-dark": {
+          "ratio": 0.022826,
+          "ok": false,
+          "referenceSha256": "5b0e1149992ed4008bfa57161d40ef53cf0d20a330e0d9137a1e6f896c2f0507",
+          "captureSha256": "e5fd62aba9a3d7fbb9a928d1bc9a2a020aef914f973b83710e8c468230b52664"
+        }
+      },
+      "archivedAxe": [
+        "aria-required-children"
+      ],
+      "replay": "npm run case -- VISUAL.N13 --as-of 2026-12-02"
+    }
+  ],
+  "reviewerVerdict": null,
+  "hostedRuns": [],
+  "nativeWindowsCodeOSS": "OPEN",
+  "humanAssistiveTech": "OPEN",
+  "adoptionCommandNoInputs": {
+    "exit": 1,
+    "outcome": "HOLD"
+  },
+  "commandsFileInKit": "evidence/commands.json",
+  "candidateFolder": "https://drive.google.com/drive/folders/1YHn9p9gzA1riushAoViup0SZX95W6f5A",
+  "operatorGuide": "https://docs.google.com/document/d/1nacWU0cLGfHWEGn3Eur-Y9ScyFxCys7dZ6Vawh4H74I/edit",
+  "assignment": "https://docs.google.com/document/d/1SV2uiAx0F6-MTKV3lIv_NZnrwmOo8k9tWKHIfOIbru4/edit"
+}

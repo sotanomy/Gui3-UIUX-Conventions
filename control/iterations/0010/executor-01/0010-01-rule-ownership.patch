@@ -1,0 +1,320 @@
+From 4b32bfed893c3e6141788f0241825cbca28e8308 Mon Sep 17 00:00:00 2001
+From: "GUI3 Executor 01 (Gemini Carbon A)" <executor-01@gui3.local>
+Date: Tue, 1 Dec 2026 06:57:58 +0000
+Subject: [PATCH] Implement rule ownership, role routing, and scoped N07
+ handbook navigation
+
+---
+ .agent/CONSTITUTION.md             | 22 ++++++++--------
+ .agent/INDEX.md                    | 41 ++++++++++++++++++++----------
+ .agent/roles/auditor.md            |  7 +++++
+ .agent/roles/builder.md            |  9 ++++---
+ .agent/roles/planner.md            |  8 ++++++
+ .agent/roles/reviewer.md           |  8 +++---
+ .agent/rules/ARCHITECTURE.md       | 10 ++++----
+ .agent/rules/COMPONENTS.md         | 10 ++++----
+ .agent/rules/MECHANISMS.md         | 10 ++++----
+ .agent/rules/OUTPUT.md             | 24 ++++++++---------
+ .agent/rules/UI_TOKENS.md          |  8 +++---
+ AGENTS.md                          |  3 ++-
+ packages/gui3-containers/AGENTS.md |  9 +++----
+ 13 files changed, 101 insertions(+), 68 deletions(-)
+ create mode 100644 .agent/roles/auditor.md
+ create mode 100644 .agent/roles/planner.md
+
+diff --git a/.agent/CONSTITUTION.md b/.agent/CONSTITUTION.md
+index 35c7661..ff66db2 100644
+--- a/.agent/CONSTITUTION.md
++++ b/.agent/CONSTITUTION.md
+@@ -7,8 +7,8 @@ Apply the first applicable authority when two instructions disagree.
+ 1. Safety & Security Invariants — [SAFE-01] and [SAFE-02] apply throughout the repository.
+ 2. Executable Gates & Code Contracts — applicable CI checks, types, schemas, validated generated registries and package export contracts govern what can ship. A prose claim cannot turn a failing check into a pass.
+ 3. Explicit Task Prompt — an explicit instruction for the current ticket or chat overrides lower-ranked defaults within the first two layers.
+-4. Agent Role / Handoff Contract — the assigned role controls write access and who may claim a result. A package request for automatic repair stays with the builder when the assigned reviewer is read-only.
+-5. Scoped Domain Playbook — an applicable playbook may add a narrower convention within the permitted range of a root default. An attempted weakening of a higher rule is invalid.
++4. Agent Role / Handoff Contract — the active contract in [roles](roles/) governs write access, verification duties and who may claim a result across Delivery Phases 0–5. A package request for automatic repair stays with the builder when the assigned planner or reviewer is read-only.
++5. Scoped Domain Playbook — an applicable playbook in [rules](rules/) or a package `AGENTS.md` may add a narrower convention within the permitted range of a root default. An attempted weakening of a higher rule is invalid.
+ 6. Root Constitution Defaults — apply the tradeoffs below to questions left open by the other layers.
+ 
+ Directory depth never changes rank. Two incompatible requirements at the same rank trigger the conflict protocol in section 5. A task that explicitly changes an executable contract must update the owning contract and its consumers through their normal review gates.
+@@ -23,23 +23,25 @@ Directory depth never changes rank. Two incompatible requirements at the same ra
+ 
+ ## 3. Read the relevant route
+ 
+-Use the [routing index](INDEX.md) to choose the playbook, generated lookup and role for this change. Open additional routes only when the change crosses into their scope. Consult the owning package's local guide for its build and fixture. Determine selected versions and compatibility copies from the [package catalog](../config/package-catalog.json). Consult the [node plans](../plans-specs/) before changing public behavior.
++Use the [routing index](INDEX.md) to choose the active role contract, domain playbook and generated lookup for the task across Delivery Phases 0–5 (delivery phases order verification; L0–L5 describes consistency maturity). The coordinating session owns Phase 0 planning, scope changes and consolidation outside the numbered execution slots, while [INDEX.md](INDEX.md) routes parallel scoped implementation writers, independent review and integration/audit handoff without duplicating role text.
++
++Open additional routes only when the change crosses into their scope. Consult the owning package's local `AGENTS.md` for its build and fixture, determine selected versions and compatibility copies from the [package catalog](../config/package-catalog.json), and read the [node plans](../plans-specs/) before changing public behavior.
+ 
+ ## 4. Safety and security invariants
+ 
+ - [SAFE-01] Keep secrets, access tokens, personal information and internal URLs out of commits. Use environment-variable names, sanitized fixture values and local repository references.
+-- [SAFE-02] Keep lint, type checking and CI active. A source suppression requires gate support, a tracked approval and a reason. Mark the directive on the same or immediately preceding source line, for example `// @consistency-override(UI-01, GUI3-123): upstream fixture uses a fixed color` or the CSS block-comment equivalent. The [affected-change check](../tools/consistency/check-affected.mjs) validates the marker. The reviewer verifies ticket approval. Replacing or skipping a failed gate to obtain a green result is prohibited.
++- [SAFE-02] Keep lint, type checking and CI active. A source suppression requires gate support, a tracked approval and a reason. Mark the directive on the same or immediately preceding source line, for example `// @consistency-override(UI-01, GUI3-123): upstream fixture uses a fixed color` or the CSS block-comment equivalent. The [affected-change check](../tools/consistency/check-affected.mjs) validates the marker against owned rule IDs ([OUT-03]). The reviewer verifies ticket approval. Replacing or skipping a failed gate to obtain a green result is prohibited.
+ 
+ ## 5. Conflict, gap and scope protocol
+ 
+-Pause the affected operation, capture the evidence and continue independent work within the assignment.
++Pause the affected operation, capture the evidence and route the decision to the coordinating planner while continuing independent work within your assigned scope.
+ 
+-- For two incompatible same-rank rules, report `[CONFLICT: RULE-A vs RULE-B | Context | Proposed Resolution]`. Name the owner who can settle it. For an executable check, identify its command, schema or exported contract.
+-- For a missing required component, token, schema or host mechanism, report `[GAP: Missing item | Where it should live | Blocked step]`. Check the registry's declared coverage and the owning source before issuing a gap.
+-- When a change leaves its assigned architectural layer or needs more than two **unrelated** modules, stop that expansion. Name the affected modules and request a scope decision. An assigned cross-package change can exercise its related consumers.
++- For two incompatible same-rank rules, report `[CONFLICT: RULE-A vs RULE-B | Context | Proposed Resolution]` to the coordinating planner and name the owner who can settle it. For an executable check, identify its command, schema or exported contract.
++- For a missing required component, token, wire schema ([OUT-01]) or host mechanism ([MECH-02]), report `[GAP: Missing item | Where it should live | Blocked step]` to the coordinating planner after checking registry coverage ([OUT-04]) and the owning source.
++- When a change leaves its assigned architectural layer ([ARCH-01]), touches more than two **unrelated** modules, or proposes a new policy or external reference adoption ([OUT-03]), stop that expansion and route the proposal to the coordinating planner. An assigned cross-package change may exercise its related consumers.
+ 
+ ## 6. Definition of done
+ 
+-Run the repository's `npm run verify:all` from the root and record the actual exit status. On a host with pnpm installed, `pnpm verify:all` invokes the same package script. The [package build guide](../docs/package-development.md) gives the additional checks and dependency fixtures for changed packages. Preserve existing exports and documented consumer behavior unless the task explicitly changes their contract.
++Run `npm run consistency:check` during iteration and `npm run verify:all` from the root before handoff, recording exact commands and exit codes (`pnpm verify:all` invokes the same root script when pnpm is installed). Follow the [package build guide](../docs/package-development.md) for changed package checks and dependency fixtures, keep generated catalogs zero-drift ([OUT-04]), and preserve existing exports and consumer behavior unless the task explicitly changes their contract.
+ 
+-A pass on the repository gate establishes only the checks it actually ran. Verify the affected package and user path, remove incidental debug logging and dead code from the diff, and report any outstanding fixture or platform gate. Follow [OUT-02] in the [output playbook](rules/OUTPUT.md) for the final handoff.
++A pass on the repository gate establishes only the checks it actually ran. Verify the affected package and user path, remove incidental debug logging and dead code from the diff, and deliver the four-heading [OUT-02] handoff report in the [output playbook](rules/OUTPUT.md), writing `None` for any empty field and assigning an owner to every open gate or gap.
+diff --git a/.agent/INDEX.md b/.agent/INDEX.md
+index 744d822..ab6bca5 100644
+--- a/.agent/INDEX.md
++++ b/.agent/INDEX.md
+@@ -1,15 +1,30 @@
+ # Route a change
+ 
+-Start at the [constitution](CONSTITUTION.md). Match the files and behavior in the task to the rows below. When a package has a local guide, its package-only procedures supplement the selected row.
+-
+-| Change | Read | Check against |
+-|---|---|---|
+-| Themes, CSS, geometry, icons or visual tokens | [UI tokens](rules/UI_TOKENS.md) | [Token manifest](generated/token-manifest.json) |
+-| Reusable control, container, slot or interactive recipe | [Components](rules/COMPONENTS.md) | [Component registry](generated/component-registry.json) |
+-| Async data, state, shortcuts, command dispatch or focus | [Mechanisms](rules/MECHANISMS.md) | [Command registry](generated/command-registry.json) |
+-| New module, dependency, import or export boundary | [Architecture](rules/ARCHITECTURE.md) | [Package catalog](../config/package-catalog.json) and owning package manifest |
+-| IPC, external payload, error schema, rule change or review handoff | [Output](rules/OUTPUT.md) | Owning wire schema or [contribution workflow](../CONTRIBUTING.md) |
+-| Evidence review or independent acceptance | [Reviewer](roles/reviewer.md) | [Output](rules/OUTPUT.md) |
+-| Implementation, source repair or integration | [Builder](roles/builder.md) | [Package development](../docs/package-development.md) |
+-
+-Use the catalog's recorded source and scope to check each lookup. An empty lookup alone is insufficient evidence that a native host command, a new token or a new component must exist. Resolve uncertain ownership using section 5 of the constitution.
++Start at the [constitution](CONSTITUTION.md). Open only the domain playbooks, generated catalogs and role contract matching the assigned paths and delivery phase. When a touched package has a local `AGENTS.md` (for example [N07 `@gui3/containers`](../packages/gui3-containers/AGENTS.md) or [N13 `@gui3/qa`](../packages/gui3-qa/AGENTS.md)), read its additive package-only navigation and fixtures alongside the selected rows below.
++
++## 1. Domain and catalog routing
++
++| Change scope | Read | Check against | Root gate |
++|---|---|---|---|
++| Themes, CSS variables, workbench geometry, icons or contrast | [UI tokens](rules/UI_TOKENS.md) | [Token manifest](generated/token-manifest.json) | `npm run consistency:check` |
++| Reusable control, container, slot layout or interactive recipe | [Components](rules/COMPONENTS.md) | [Component registry](generated/component-registry.json) | `npm run consistency:check` |
++| Async 5-state views, state, shortcut hints, command bridge or focus | [Mechanisms](rules/MECHANISMS.md) | [Command registry](generated/command-registry.json) | `npm run consistency:check` |
++| New module, package dependency, public export map or layer edge | [Architecture](rules/ARCHITECTURE.md) | [Package catalog](../config/package-catalog.json) and [layer policy](../tools/consistency/package-layers.json) | `npm run consistency:check` |
++| External/IPC payload, rule authorship, catalog drift or handoff report | [Output](rules/OUTPUT.md) | [Contribution workflow](../CONTRIBUTING.md) and [guidelines check](../tools/consistency/check-guidelines.mjs) | `npm run verify:all` |
++| Entrypoints (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), `.agent/*.md` or package `AGENTS.md` | [Constitution](CONSTITUTION.md) and [Output](rules/OUTPUT.md) ([OUT-03], [OUT-04]) | `.agent/generated/*.json` | `node tools/consistency/check-guidelines.mjs` |
++
++Cross-domain changes combine their matching rows. For example, N07 two-level Activity Bar navigation walks [Components](rules/COMPONENTS.md) (`NestedActivityBar` from `@gui3/containers`), [UI tokens](rules/UI_TOKENS.md) (`focus-ring` / `--gui3-focus-ring`), [Mechanisms](rules/MECHANISMS.md) (per-group view selection, Escape focus return and `@gui3/qa/host` bridge vs. native host shortcuts) and [packages/gui3-containers/AGENTS.md](../packages/gui3-containers/AGENTS.md).
++
++## 2. Delivery phase and session routing (Phases 0–5)
++
++Delivery Phases 0–5 order execution from pre-flight intake to merge-stack audit; consistency maturity (L0–L5) is tracked separately. Follow each linked role file directly rather than copying role rules into prompts or package guides.
++
++| Delivery phase | Session & slot topology | Role contract | Primary output & handoff |
++|---|---|---|---|
++| Phase 0 · Intake, scope & consolidation | Coordinating session (outside numbered executor slots) | [Planner](roles/planner.md) | Phase 0 blueprint, pinned base seed, `[CONFLICT]` / `[GAP]` / proposal disposition and up to four executor assignments |
++| Phases 1–2 · Parallel scoped implementation | Two disjoint implementation writers (e.g., Slots 01 & 02 on separate handbook vs. tooling or package paths) | [Builder](roles/builder.md) | Tested seed-relative patches, SHA-256 digests and [OUT-02] receipts handed to the integration slot ([package development](../docs/package-development.md)) |
++| Phases 2 & 5 · Staging integration & combined freeze | Integration executor (e.g., Slot 04 isolated staging checkout) | [Builder](roles/builder.md) then [Auditor](roles/auditor.md) | Reconciled staging tree, zero-drift catalogs ([OUT-04]), frozen review kit for independent QA, and final [OUT-02] filing receipt to the coordinating planner |
++| Phases 3–4 · Independent static & browser review | Review executor (e.g., Slot 03 in clean temporary extraction) | [Reviewer](roles/reviewer.md) | Read-only static, fault-injection and Chromium 5-state/focus verification plus `VERDICT: APPROVED` or `VERDICT: CHANGES_REQUESTED` ([OUT-02]) |
++| Phase 5 · Merge-stack & scheduled debt ratchet | Merge queue or scheduled maintenance audit | [Auditor](roles/auditor.md) | Override count, age and owner audit ([SAFE-02]), suppression & dead-export check, catalog zero-drift ([OUT-04]) and `<150`-line constitution check |
++
++Use each catalog's recorded `scope` and `source` fields to interpret lookups. An empty lookup alone does not authorize a new control, token or native host command; escalate unresolved ownership or reference proposals to the coordinating planner under section 5 of the [constitution](CONSTITUTION.md).
+diff --git a/.agent/roles/auditor.md b/.agent/roles/auditor.md
+new file mode 100644
+index 0000000..9593c02
+--- /dev/null
++++ b/.agent/roles/auditor.md
+@@ -0,0 +1,7 @@
++# Auditor
++
++Precedence Rank 4 (`Agent Role / Handoff Contract`) in the [constitution](../CONSTITUTION.md), active during Phase 5 merge-stack verification, integration debt checks and scheduled ratchet maintenance.
++
++- **Scoped maintenance and non-weakening boundary**: Never downgrade a rule from error to warning, widen an ignore pattern, skip a gate or introduce new source suppressions ([SAFE-02]). Restrict maintenance mutations to deterministic catalog regeneration (`npm run consistency:generate` under [OUT-04]), supported suppression pruning, or isolated dead-export and unused-dependency cleanup verified by `npm run verify:all`.
++- **Merge-stack and debt telemetry**: Verify the exact staged or merge-stack commit/tree, match the independent [reviewer](reviewer.md) verdict to the frozen candidate SHA-256 before filing ([OUT-05]), and distinguish local simulation from hosted CI or merge-queue runs. Audit and summarize active `@consistency-override` count, age and owner ([SAFE-02]), suppression drift, unused dependencies or dead exports ([ARCH-01], [ARCH-02]), twice-regenerated zero-drift `.agent/generated/*.json` catalogs ([OUT-04]), and physical line count of the [constitution](../CONSTITUTION.md) (strictly `<150` lines).
++- **Filing and hold discipline**: Report outcomes with the four-heading [OUT-02] format in the [output playbook](../rules/OUTPUT.md). When any required gate, digest match or native host check remains open, record `HOLD` with the missing evidence, accountable owner and exact rerun command while leaving existing consumer release pins unchanged.
+diff --git a/.agent/roles/builder.md b/.agent/roles/builder.md
+index 20b3458..cdbdbe8 100644
+--- a/.agent/roles/builder.md
++++ b/.agent/roles/builder.md
+@@ -1,7 +1,8 @@
+ # Builder
+ 
+-Implement the assigned change in its owning source and identify the consumer that exercises it. Before adding an API, open the route in the [index](../INDEX.md). Carry checked source and registry changes through the same review.
++Precedence Rank 4 (`Agent Role / Handoff Contract`) in the [constitution](../CONSTITUTION.md), active during Phases 1–2 for scoped implementation writers and for assigned staging integration.
+ 
+-Keep the work inside the assignment's writable paths. When policy or an executable gate requires a repair outside those paths, record the conflicting IDs, owner and reproduction using the [constitution](../CONSTITUTION.md). An integrator may reconcile accepted changes in the owning checkout when the assignment grants that authority.
+-
+-Hand the reviewer the tested revision, input hashes or fixture IDs and the [OUT-02] report. Distinguish the author of a change from the person or process that exercised it.
++- **Minimal disjoint write scope**: Modify only files within the assignment's declared writable paths ([ARCH-03]); never perform opportunistic refactors in untouched modules or another parallel writer's paths. When an assignment grants staging integration authority, reconcile accepted writer patches from the pinned base, verify parent and patch digests, and return source defects to the owning writer or scope decisions to the coordinating [planner](planner.md).
++- **Inner-loop checks and zero-drift catalogs**: Consult the [routing index](../INDEX.md) and `.agent/generated/*.json` before adding an API, control, token or command ([COMP-01], [UI-01], [MECH-02]). Run `npm run consistency:check` and the applicable affected or package checks ([package development](../../docs/package-development.md)) after each coherent edit batch, resolving every `[RULE-ID]` diagnostic. When the assigned scope owns catalog inputs, run `npm run consistency:generate` so generated registries stay zero-drift ([OUT-04]).
++- **Zero unapproved suppressions and behavioral parity**: Follow [SAFE-02]; never insert untracked `@ts-ignore`, `@ts-expect-error`, `eslint-disable` or `stylelint-disable` directives to make a gate pass—escalate genuine platform or schema blockers via `[GAP: ...]` ([OUT-01]). Exercise changed UI surfaces across [MECH-01] five-state async outcomes, [MECH-03] keyboard/Escape focus restoration and [UI-02] narrow-layout and theme profiles where applicable.
++- **Traceable delivery handoff**: Hand the integration or [reviewer](reviewer.md) slot a replayable commit or seed-relative patch with SHA-256, tested input revisions, and the four-heading [OUT-02] report ([output playbook](../rules/OUTPUT.md)), distinguishing the change author from independent verification.
+diff --git a/.agent/roles/planner.md b/.agent/roles/planner.md
+new file mode 100644
+index 0000000..c7bcf73
+--- /dev/null
++++ b/.agent/roles/planner.md
+@@ -0,0 +1,8 @@
++# Planner
++
++Precedence Rank 4 (`Agent Role / Handoff Contract`) in the [constitution](../CONSTITUTION.md), active during Phase 0 in the coordinating session outside the numbered execution slots.
++
++- **Read-only repository boundary**: Never create, edit, format or delete repository source files, manifests, generated catalogs or tool configs. Even when a lower-ranked playbook mentions regeneration or lint repair, the planner leaves the working tree untouched.
++- **Pre-flight routing and registry audit**: Open the [routing index](../INDEX.md) to select the exact domain playbooks and package `AGENTS.md` guides in scope. Inspect [component-registry.json](../generated/component-registry.json), [token-manifest.json](../generated/token-manifest.json), [command-registry.json](../generated/command-registry.json) and the [package catalog](../../config/package-catalog.json) to map every required control, token and command to an existing non-deprecated owner ([COMP-01], [COMP-02], [UI-01], [MECH-02]).
++- **Conflict, gap and proposal disposition**: Settle or surface `[CONFLICT: ...]`, `[GAP: ...]`, cross-layer boundary questions ([ARCH-01]), missing shared wire schemas ([OUT-01]) and proposed new rules or reference adoptions ([OUT-03]) under section 5 of the [constitution](../CONSTITUTION.md) before dispatching implementation slots.
++- **Executable Phase 0 blueprint**: Pin the base commit, tree and archive digests; assign disjoint writable paths to scoped implementation writers, an isolated staging/audit slot and an independent read-only review slot; and specify target exports, [MECH-01] async or [MECH-03] focus fixtures, verification gates and [OUT-02] handoff artifacts.
+diff --git a/.agent/roles/reviewer.md b/.agent/roles/reviewer.md
+index 266ae5a..8f12c5c 100644
+--- a/.agent/roles/reviewer.md
++++ b/.agent/roles/reviewer.md
+@@ -1,7 +1,7 @@
+ # Reviewer
+ 
+-Review the submitted revision read-only. Reproduce the claimed checks against its exact source or artifacts. Store findings, logs and the verdict in the assigned evidence destination. Implementation changes belong in a builder handoff.
++Precedence Rank 4 (`Agent Role / Handoff Contract`) in the [constitution](../CONSTITUTION.md), active during Phases 3–4 for independent static, handoff and browser acceptance.
+ 
+-For each discrepancy, name its authority layer, Rule ID when applicable, expected and observed behavior, smallest reproduction and repair owner. Treat an unavailable runner or missing fixture as an open check and identify the exact retest. Use [OUT-02] in the [output playbook](../rules/OUTPUT.md).
+-
+-The independent decision covers the recorded input and surface. Preserve the distinction between browser, native host, manual review and another runner's results.
++- **Strictly read-only candidate verification**: Never edit delivered source files, run write or autofix flags in place, or commit code changes. Verify the frozen candidate's SHA-256 and commit/tree first, and run fault-injection negatives and browser fixtures in separate temporary directories outside the delivered source. Implementation repairs belong in a [builder](builder.md) handoff.
++- **Static, semantic and browser checklist**: Reproduce `npm run consistency:check` and candidate gates from a clean extraction. Check section 2 tradeoff alignment in the [constitution](../CONSTITUTION.md) (flagging premature abstractions before three uses or bypassed [component-registry.json](../generated/component-registry.json) exports under [COMP-01] and [COMP-02]), audit every `@consistency-override` against [SAFE-02] for tracked approval and valid rationale, verify [OUT-04] zero-drift catalogs, and exercise [MECH-01] five-state async views, [MECH-03] keyboard/Escape focus return and [UI-02] theme/contrast parity in real browser runs.
++- **Surface provenance and verdict format**: Keep standalone browser, secondary `Window` document isolation, native Code-OSS Electron host and external runner results distinct; treat any unavailable runner or missing fixture as an open check with an exact retest command. Begin the verdict with `VERDICT: APPROVED` or `VERDICT: CHANGES_REQUESTED`, key each finding to its authority rank, `[RULE-ID]`, `file:line`, expected versus observed behavior, smallest reproduction and repair owner, and include the four-heading [OUT-02] report ([output playbook](../rules/OUTPUT.md)).
+diff --git a/.agent/rules/ARCHITECTURE.md b/.agent/rules/ARCHITECTURE.md
+index 3b03a21..6638c05 100644
+--- a/.agent/rules/ARCHITECTURE.md
++++ b/.agent/rules/ARCHITECTURE.md
+@@ -1,9 +1,9 @@
+ # Architecture and imports
+ 
+-Apply these rules to new modules, new dependency edges and changes to public package boundaries.
++Apply these rules to new modules, dependency edges and public package boundaries (Precedence Rank 5 in the [constitution](../CONSTITUTION.md)).
+ 
+-- [ARCH-01] Direct new dependency edges from application host to features to shared UI to core mechanisms to tokens. Sibling features exchange data through public contracts coordinated by the host. A feature must not import a sibling feature's implementation. Confirm the actual allowed edge in its owning node graph and package manifest.
+-- [ARCH-02] Cross a module boundary through its public entry point. Use the package export map, including a declared public subpath when appropriate. Do not deep-import another module's private source, build output or vendor internals.
+-- [ARCH-03] Edit the owning implementation under [packages](../../packages/). Keep historical consumers, compatibility snapshots, design references and release fixtures at their original versions unless they are explicitly in scope. Preserve fixture digests and license notices. Keep dependency caches and generated distribution output out of source changes.
++- [ARCH-01] Direct dependency edges strictly downward from `app` to `features` to `shared-ui` to `core` to `tokens` ([package-layers.json](../../tools/consistency/package-layers.json)). Sibling features never import each other's implementation and coordinate only through host composition and public contracts. Confirm every allowed edge in the owning `node.graph.json` and `package.json`.
++- [ARCH-02] Cross a module boundary only through its public entry point or a subpath declared in its `exports` map (for example `@gui3/containers`, `@gui3/tokens/registry`, `@gui3/qa/host`). Never deep-import another package's private `src/`, `dist/` or `vendor/` internals.
++- [ARCH-03] Edit the authoritative implementation under [packages](../../packages/). Keep historical consumers, compatibility snapshots, design references and release fixtures at their pinned versions and digests unless the assignment explicitly scopes them in, and keep dependency caches and packed distribution output out of source commits.
+ 
+-The [package boundary check](../../tools/consistency/check-boundaries.mjs) reads the [layer assignments](../../tools/consistency/package-layers.json) and checks dependency direction and cycles in the selected package manifests. Reviewers inspect source imports and undeclared coupling in the affected code. Resolve compatible peers from the [package catalog](../../config/package-catalog.json), node graph and package manifests. Two consuming features that need an interaction together supply a host fixture. For a changed public component, also follow [COMP-03].
++The [package boundary check](../../tools/consistency/check-boundaries.mjs) validates manifest dependency direction and cycles against [package-layers.json](../../tools/consistency/package-layers.json), while reviewers inspect source imports and undeclared coupling. Resolve compatible peers from the [package catalog](../../config/package-catalog.json), node graph and package manifests, promote shared helpers only after three real uses per section 2 of the [constitution](../CONSTITUTION.md), and supply a host fixture when two features interact. Route any proposal for a blanket wildcard-barrel (`export *`) ban to the coordinating planner under section 5 of the [constitution](../CONSTITUTION.md), and follow [COMP-03] when changing a public component.
+diff --git a/.agent/rules/COMPONENTS.md b/.agent/rules/COMPONENTS.md
+index 094ff4c..0cbadd7 100644
+--- a/.agent/rules/COMPONENTS.md
++++ b/.agent/rules/COMPONENTS.md
+@@ -1,9 +1,9 @@
+ # Components, slots and lifecycle
+ 
+-Apply these rules to reusable controls and their consumers, including interactive workbench recipes.
++Apply these rules to reusable controls and their consumers, including interactive workbench recipes (Precedence Rank 5 in the [constitution](../CONSTITUTION.md)).
+ 
+-- [COMP-01] Resolve each interactive control through the [component registry](../generated/component-registry.json) and public package exports. Consumer features compose existing GUI3 controls. Native buttons, inputs, selects, dialogs and anchors belong at the owning implementation or native host contribution. When a consumer needs a missing control, use the gap protocol before introducing raw markup.
+-- [COMP-02] Exclude deprecated components from new or modified usage. Look for the declared replacement in the owning API or registry. Report a gap when the owner supplies none.
+-- [COMP-03] Give the parent ownership of slot allocation, collapse and overflow. A child owns its rendering and local interaction. For a public behavior change, exercise the component through its real parent, narrow allocation and keyboard entry and exit.
++- [COMP-01] Resolve each interactive control through the [component registry](../generated/component-registry.json) and public package exports (for example `Button` from `@gui3/primitives` and `NestedActivityBar` from `@gui3/containers`). Consumer features compose existing GUI3 controls and keep render functions pure; native `<button>`, `<input>`, `<select>`, `<dialog>` and `<a>` markup belongs only at the owning primitive/container boundary or native host contribution. Emit a `[GAP]` before introducing raw markup in a consumer.
++- [COMP-02] Exclude deprecated components from new or modified usage. Resolve the declared replacement in the owning API or [component registry](../generated/component-registry.json), or report a `[GAP]` when none is declared.
++- [COMP-03] Give the parent ownership of slot allocation, collapse and overflow while each child owns its rendering and local interaction (without an arbitrary variation-count threshold). For a public behavior change, exercise the component inside its real parent at narrow width allocation across keyboard entry, roving movement and dismissal.
+ 
+-Check existing native ownership in the [primitives package](../../packages/gui3-primitives/), the [headless interaction package](../../packages/gui3-ux-core/) and the [dialog and layout package](../../packages/gui3-containers/). Package exports and the existing lint rule define which button implementations the checker accepts. Legacy consumers outside those checks need an explicit review when changed.
++Check existing native ownership in the [primitives package](../../packages/gui3-primitives/), the [headless interaction package](../../packages/gui3-ux-core/) and the [dialog and layout package](../../packages/gui3-containers/), styling exclusively via [UI-01]. Package exports and `@gui3/lint` define accepted control boundaries, and package consumer or Atlas fixtures verify behavior. Route proposals for universal polymorphic `asChild` triggers, repository-wide React Compiler gates, or `@lifecycle` and Storybook Portable Stories mandates (with a failing fixture where applicable) to the coordinating planner per section 5 of the [constitution](../CONSTITUTION.md).
+diff --git a/.agent/rules/MECHANISMS.md b/.agent/rules/MECHANISMS.md
+index 67be496..bea0bf5 100644
+--- a/.agent/rules/MECHANISMS.md
++++ b/.agent/rules/MECHANISMS.md
+@@ -1,9 +1,9 @@
+ # State, commands and host integration
+ 
+-Apply these rules to feature data views, event ownership and application commands.
++Apply these rules to feature data views, event ownership and application commands (Precedence Rank 5 in the [constitution](../CONSTITUTION.md)).
+ 
+-- [MECH-01] Model and exercise loading, empty, recoverable error, stale and populated outcomes in every new or changed asynchronous data view. Preserve the last usable data during revalidation and provide a retry or recovery action after failure. Treat outcomes as distinct UI states even if several share a render function.
+-- [MECH-02] Route queries, shared state, shortcut dispatch and modal coordination through the owning public mechanism. Feature code must not introduce raw fetches, ad hoc global stores or global window listeners for shortcuts and modals. Use the host adapter or typed callbacks for the specific surface. Report a gap when the required adapter is absent.
+-- [MECH-03] Keep command targets stable across selection changes and preserve a valid numeric entity ID of zero. Derive focus, keyboard listeners and portal ownership from the invoking control's document. Verify activation, dismissal and focus return in that same document.
++- [MECH-01] Model and exercise all five asynchronous outcomes—loading, empty, recoverable error with a retry or recovery action, stale preserving the last usable data during revalidation, and populated—in every new or changed async data view, composing feedback controls through [COMP-01]. Treat these outcomes as distinct testable UI states even when several share a render path.
++- [MECH-02] Route queries, shared or per-group view state, shortcut dispatch and modal/popover coordination through the owning public mechanism, host adapter or typed callbacks. Feature code must not introduce raw `fetch` calls, ad hoc global stores or global `window` listeners for shortcuts and modals; emit a `[GAP]` when a required host adapter is absent.
++- [MECH-03] Keep command targets stable across selection changes and preserve a valid numeric or string entity ID of zero (`0` / `'0'`). Derive focus, roving-tabindex keyboard listeners and overlay/popover portals from the invoking control's `ownerDocument`, and verify activation, `Escape` dismissal and focus return to the opener in that same document.
+ 
+-Consult the [command registry](../generated/command-registry.json) for its supported command sources and coverage. The [UX Core API](../../packages/gui3-ux-core/src/index.d.ts) and the [desktop interaction contract](../../packages/gui3-standards/contracts/pro-desktop-checklist.json) identify existing mechanisms. Application command registration remains with its host. A successful browser fixture covers only its recorded host and operations.
++Consult the [command registry](../generated/command-registry.json) for its declared coverage: it indexes `qa-command-bridge` commands (`ui.inspect` and `engine.execute` exported from `@gui3/qa/host` in [packages/gui3-qa/src/host.ts](../../packages/gui3-qa/src/host.ts)) and manifest `contributes.commands` entries (`extension-contribution`). Distinguish the QA command bridge from native Code-OSS shortcut registration (`ICommandService`): containers such as `NestedActivityBar` display caller-supplied shortcut hints without registering global keybindings, so native shortcut behavior requires the host command service or an explicit `[GAP]` record. The [UX Core API](../../packages/gui3-ux-core/src/index.d.ts) and [desktop interaction contract](../../packages/gui3-standards/contracts/pro-desktop-checklist.json) define existing interaction primitives; route desktop view-serialization or URL-state proposals to the coordinating planner under section 5 of the [constitution](../CONSTITUTION.md) after verifying a real consumer.
+diff --git a/.agent/rules/OUTPUT.md b/.agent/rules/OUTPUT.md
+index 5d6a7c3..68a095e 100644
+--- a/.agent/rules/OUTPUT.md
++++ b/.agent/rules/OUTPUT.md
+@@ -1,18 +1,18 @@
+ # Wire contracts, rule authorship and handoff
+ 
+-Apply these rules to external boundaries, guideline maintenance and delivery evidence.
++Apply these rules to external trust boundaries, handbook governance and delivery evidence (Precedence Rank 5 in the [constitution](../CONSTITUTION.md)).
+ 
+-- [OUT-01] Validate every new or changed external or IPC payload and error against an adopted shared Zod schema at its trust boundary. Use the canonical error fields `{ code, message, details, retryable }`. The r5 source supplies package-specific contracts but no repository-wide Zod wire schema. Report the missing schema and owner before adding a boundary that depends on it. Changes to an existing wire format require its contract owner's compatible migration.
+-- [OUT-02] Report the exact handoff fields below. Associate a pass with the command, input revision and environment actually exercised. Preserve the owner and precise retest for each open check.
+-- [OUT-03] Assign each authored rule one permanent domain-prefixed ID and one defining file. Cite the ID from every other location. Place a new rule beside related rules in its domain file. Once an executable gate owns a detail, keep only the intent, the Rule ID and a link to the gate in prose. Package playbooks can add scoped requirements by reference and must preserve their parent invariants.
+-- [OUT-04] Generate component, token and command catalogs from their declared owners. Commit deterministic regenerated output alongside the owning change. A stale catalog or broken path blocks the repository gate. Keep inventories out of prose.
+-- [OUT-05] Use [the contribution workflow](../../CONTRIBUTING.md) for source, packaging and releases. Relate each reported finding to its rule, owning package, conflicting evidence and next action. A review of existing evidence must identify the runner that produced it.
++- [OUT-01] Validate every new or changed external or IPC payload and error against an adopted shared Zod schema at its trust boundary using the canonical error envelope `{ code, message, details, retryable }` rather than throwing untyped failures into React trees. Because the r5 seed supplies package-local validators without a repository-wide Zod wire schema, emit a `[GAP]` naming the wire owner and blocked step before adding a boundary that depends on one, and coordinate wire-format migrations with the contract owner.
++- [OUT-02] Deliver every implementation, review and audit handoff with the four exact report headings below, recording the tested revision or digest, exact command, exit code and concrete observation under `Verification Proof:`. Write `None` for any empty field and assign each open gap, override or unrun host check to an accountable owner with its exact retest.
++- [OUT-03] Assign each adopted rule one permanent domain-prefixed two-digit ID (`SAFE`, `UI`, `COMP`, `MECH`, `ARCH`, `OUT`) in a single canonical defining file and cite `[ID]` everywhere else without duplicating rule wording. Once an executable gate enforces a detail, keep only the intent, `[ID]` and gate link in prose; keep domain and package guides strictly additive, and route proposed new rules (including schema-derived type mandates or Changesets workflows) to the coordinating planner per section 5 of the [constitution](../CONSTITUTION.md).
++- [OUT-04] Generate [component-registry.json](../generated/component-registry.json), [token-manifest.json](../generated/token-manifest.json) and [command-registry.json](../generated/command-registry.json) deterministically from their declared package owners via [generate-registries.mjs](../../tools/consistency/generate-registries.mjs) (`npm run consistency:generate`), committing zero-drift outputs alongside any owning change and keeping manual inventories out of prose.
++- [OUT-05] Follow the [contribution workflow](../../CONTRIBUTING.md) for source, packaging, four-folder filing and release checks. Key every reported finding to its authority rank, `[RULE-ID]`, owning package, runner provenance, conflicting evidence and next owner action.
+ 
+-Use these field names in the final report. Write `None` for an empty set.
++Use these exact four report headings in every [OUT-02] handoff (`None` when empty):
+ 
+-| Field | What to record |
++| Heading | Required contents |
+ |---|---|
+-| Layers Touched | Architectural layers, owning package or host and changed paths |
+-| Registry Items Reused / Added | Source-owned entries or IDs, or a recorded registry gap |
+-| Verification Proof | Exact commands and exit codes, runtime and tested revision or artifact digest |
+-| Overrides / Gaps / Follow-ups | Tracked IDs and reasons, remaining scope, next owner and retest |
++| `Layers Touched:` | Architectural layers, owning package or handbook scope and changed repository paths |
++| `Registry Items Reused / Added:` | Source-owned components, tokens or commands reused/added, or a recorded `[GAP]` |
++| `Verification Proof:` | Tested Git revision or artifact SHA-256, exact commands run, exit codes and concrete observations |
++| `Overrides / Gaps / Follow-ups:` | `None`, or tracked `@consistency-override` IDs, open platform/schema gaps, assigned owner and retest |
+diff --git a/.agent/rules/UI_TOKENS.md b/.agent/rules/UI_TOKENS.md
+index 7b1d975..7018666 100644
+--- a/.agent/rules/UI_TOKENS.md
++++ b/.agent/rules/UI_TOKENS.md
+@@ -1,8 +1,8 @@
+ # UI tokens and themes
+ 
+-Apply these rules to feature presentation and its owning design-system sources.
++Apply these rules to feature presentation and its owning design-system sources (Precedence Rank 5 in the [constitution](../CONSTITUTION.md)).
+ 
+-- [UI-01] Use semantic tokens from the [token manifest](../generated/token-manifest.json) for feature colors, spacing, radii, shadows and stacking order. Trace host theme overrides through the token owner. Author a literal only at the owning token or geometry definition, where the source measurement and affected profile can be reviewed.
+-- [UI-02] Mount feature styling under its GUI3 root. Exercise a changed visual state at the narrow supported layout and across the affected standalone and host theme profiles. Keep the fixture, allocated width, profile and observed accessibility result with the change.
++- [UI-01] Use semantic tokens from the [token manifest](../generated/token-manifest.json) (for example `focus-ring` / `--gui3-focus-ring`) for feature colors, spacing, radii, shadows and stacking order. Trace host `--vscode-*` overrides through the `@gui3/tokens` owner, resolve runtime `<canvas>` or SVG styles from the mounted root's `ownerDocument` through the package's token API, and author raw literals only at the owning token or geometry definition where source measurements and profiles are reviewed.
++- [UI-02] Mount feature styling under its `.gui3-root` container. Exercise every changed visual state at the narrow supported layout and across the affected standalone and host theme profiles (`light`, `dark`, `hcLight`, `hcDark`), recording the fixture, allocated width, profile and measured accessibility/contrast outcome with the change.
+ 
+-For checked CSS and icon syntax, follow the [published lint rules](../../packages/gui3-lint/README.md) and the [theme and geometry inputs](../../packages/gui3-tokens/tokens/). The [workbench contract](../../packages/gui3-standards/contracts/workbench.json) owns host measurements. Use [OUT-03] when adding enforcement.
++For checked CSS and icon syntax, follow the [published lint rules](../../packages/gui3-lint/README.md) and the [theme and geometry inputs](../../packages/gui3-tokens/tokens/). The [workbench contract](../../packages/gui3-standards/contracts/workbench.json) owns host chrome measurements independently of content density. Inspect owning motion tokens and the changed interaction under [UI-02] before proposing any shared reduced-motion gate to the coordinating planner under section 5 of the [constitution](../CONSTITUTION.md), and follow [OUT-03] when adding static enforcement.
+diff --git a/AGENTS.md b/AGENTS.md
+index 9bbcb5d..7c1d761 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,3 +1,4 @@
+ # GUI3 repository instructions
+ 
+-Read [.agent/CONSTITUTION.md](.agent/CONSTITUTION.md) first. Use its router to open the playbook for the files you will change.
++1. Read [.agent/CONSTITUTION.md](.agent/CONSTITUTION.md) first for authority precedence, safety invariants, conflict/gap escalation and completion criteria.
++2. Open [.agent/INDEX.md](.agent/INDEX.md) to load only the role contract, domain playbook and generated catalog matching your assigned scope, supplemented by any local package guide.
+diff --git a/packages/gui3-containers/AGENTS.md b/packages/gui3-containers/AGENTS.md
+index 8c3fd6a..04bcae1 100644
+--- a/packages/gui3-containers/AGENTS.md
++++ b/packages/gui3-containers/AGENTS.md
+@@ -1,8 +1,7 @@
+ # Working on @gui3/containers
+ 
+-N07 implements [COMP-03] for the sidebar, split pane and action toolbar. Selection, application commands and host chrome stay with the consuming feature.
++Start from [../../.agent/INDEX.md](../../.agent/INDEX.md) and load [COMPONENTS.md](../../.agent/rules/COMPONENTS.md), [UI_TOKENS.md](../../.agent/rules/UI_TOKENS.md) and [MECHANISMS.md](../../.agent/rules/MECHANISMS.md). N07 (`@gui3/containers`) implements [COMP-03] for the sidebar, split pane, action toolbar, overlays and two-level `NestedActivityBar`; domain selection, application commands and host chrome remain with the consuming feature.
+ 
+-- Start with the affected component in `src/`. Keep sash geometry and gesture handling in `pane-model.ts` and `split-controller.ts`.
+-- Resolve [UI-01] and [UI-02] through N03, shared interactions through N05, and buttons through N06. The canonical graph edges are recorded in `node.graph.json`.
+-- When a public export changes, update its declaration source, `registry/containers.registry.json`, the README's consumer example and the focused regression test together.
+-- Install the local GUI3 tarballs as described in the README. Run `npm run check` before packing. Browser and host evidence belong to the relevant M5 acceptance record.
++- **Split panes, toolbars and overlays**: Edit the owning control under [./src/](./src/), keeping sash geometry and gesture state in [./src/pane-model.ts](./src/pane-model.ts) and [./src/split-controller.ts](./src/split-controller.ts).
++- **Scoped N07 `NestedActivityBar` navigation**: [./src/NestedActivityBar.tsx](./src/NestedActivityBar.tsx), [./src/ActivityChooser.tsx](./src/ActivityChooser.tsx), [./src/nested-activity-state.ts](./src/nested-activity-state.ts) and [./src/nested-activity.css](./src/nested-activity.css) own the vertical outer group rail (`primaryRail="render"` or host-supplied `"host"`) and horizontal inner view strip while keeping the sibling `editor` slot mounted ([COMP-03]). Compose controls from `@gui3/primitives` ([COMP-01]), style keyboard focus outlines via semantic token `focus-ring` (`--gui3-focus-ring`, [UI-01]) across narrow widths and theme profiles ([UI-02]), retain per-group `activeViewByGroup` and `pinnedViewIdsByGroup` (`NestedActivityState`), and verify roving focus plus `Escape` focus return to the `"Choose <Group> view"` opener in `opener.ownerDocument` ([MECH-03]) using [./tests/nested-activity.test.mjs](./tests/nested-activity.test.mjs) and the standalone two-layer [NestedActivityRecipe.tsx](../../development/gui3-containers/nested-activity-atlas/src/NestedActivityRecipe.tsx). `ActivityView.shortcut` renders a caller-supplied hint only—native shortcut registration stays with the host ([MECH-02]), distinct from `@gui3/qa/host` QA bridge commands (`ui.inspect`, `engine.execute`).
++- **Registry and package checks**: Resolve foundations through N03 (`@gui3/tokens`), N05 (`@gui3/ux-core`) and N06 (`@gui3/primitives`) per [./node.graph.json](./node.graph.json). When changing a public export, update its declaration source, [./registry/containers.registry.json](./registry/containers.registry.json) ([OUT-04]), [./README.md](./README.md) and focused tests together, then run `npm --prefix packages/gui3-containers run check` with local GUI3 tarballs installed before packing.
+-- 
+2.39.5
+

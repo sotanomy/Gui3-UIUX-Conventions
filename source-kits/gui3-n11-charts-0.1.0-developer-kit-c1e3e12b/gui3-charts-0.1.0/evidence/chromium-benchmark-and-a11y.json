@@ -1,0 +1,453 @@
+{
+  "environment": {
+    "os": "Linux 6.12.105+ (x86_64)",
+    "node": "v18.20.4",
+    "browser": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+    "firefoxAvailableOnVm": false,
+    "nativeCodeOssAvailableOnVm": false,
+    "upstreamApacheEChartsTarballCachedOnVm": false,
+    "offlineNetworkingBlockedViaCdp": true,
+    "documentLoadMechanism": "CDP Page.setDocumentContent over about:blank with Network.emulateNetworkConditions(offline=True) (VM Chromium policy blocks file:// URLs)"
+  },
+  "checks": {
+    "offlineCleanLoad": {
+      "passed": true,
+      "severeBrowserErrors": 0,
+      "externalHttpRequests": 0
+    },
+    "decisionTreeAndSixSurfaces": {
+      "passed": true,
+      "surfaces": {
+        "trend": {
+          "canvasHeight": 280,
+          "canvasWidth": 1126,
+          "codeLength": 1971,
+          "codeMentionsComponent": true,
+          "hasCanvas": true,
+          "nonEmptyPixels": 13500,
+          "passed": true
+        },
+        "comparison": {
+          "canvasHeight": 280,
+          "canvasWidth": 1126,
+          "codeLength": 982,
+          "codeMentionsComponent": true,
+          "hasCanvas": true,
+          "nonEmptyPixels": 13500,
+          "passed": true
+        },
+        "magnitude": {
+          "canvasHeight": 280,
+          "canvasWidth": 1126,
+          "codeLength": 1027,
+          "codeMentionsComponent": true,
+          "hasCanvas": true,
+          "nonEmptyPixels": 13500,
+          "passed": true
+        },
+        "correlation": {
+          "canvasHeight": 280,
+          "canvasWidth": 1126,
+          "codeLength": 1173,
+          "codeMentionsComponent": true,
+          "hasCanvas": true,
+          "nonEmptyPixels": 13500,
+          "passed": true
+        },
+        "matrix": {
+          "canvasHeight": 280,
+          "canvasWidth": 1126,
+          "codeLength": 762,
+          "codeMentionsComponent": true,
+          "hasCanvas": true,
+          "nonEmptyPixels": 13500,
+          "passed": true
+        },
+        "sparkline": {
+          "canvasHeight": 20,
+          "canvasWidth": 96,
+          "codeLength": 2196,
+          "codeMentionsComponent": true,
+          "hasCanvas": true,
+          "nonEmptyPixels": 69,
+          "passed": true
+        }
+      }
+    },
+    "canvasAndSvgFourPalettes": {
+      "passed": true,
+      "combinations": [
+        {
+          "renderer": "canvas",
+          "theme": "light",
+          "hasCanvas": true,
+          "hasEcAttr": true,
+          "hasSvg": false,
+          "svgElements": 0,
+          "passed": true
+        },
+        {
+          "renderer": "canvas",
+          "theme": "dark",
+          "hasCanvas": true,
+          "hasEcAttr": true,
+          "hasSvg": false,
+          "svgElements": 0,
+          "passed": true
+        },
+        {
+          "renderer": "canvas",
+          "theme": "hc-light",
+          "hasCanvas": true,
+          "hasEcAttr": true,
+          "hasSvg": false,
+          "svgElements": 0,
+          "passed": true
+        },
+        {
+          "renderer": "canvas",
+          "theme": "hc-dark",
+          "hasCanvas": true,
+          "hasEcAttr": true,
+          "hasSvg": false,
+          "svgElements": 0,
+          "passed": true
+        },
+        {
+          "renderer": "svg",
+          "theme": "light",
+          "hasCanvas": false,
+          "hasEcAttr": true,
+          "hasSvg": true,
+          "svgElements": 31,
+          "passed": true
+        },
+        {
+          "renderer": "svg",
+          "theme": "dark",
+          "hasCanvas": false,
+          "hasEcAttr": true,
+          "hasSvg": true,
+          "svgElements": 31,
+          "passed": true
+        },
+        {
+          "renderer": "svg",
+          "theme": "hc-light",
+          "hasCanvas": false,
+          "hasEcAttr": true,
+          "hasSvg": true,
+          "svgElements": 31,
+          "passed": true
+        },
+        {
+          "renderer": "svg",
+          "theme": "hc-dark",
+          "hasCanvas": false,
+          "hasEcAttr": true,
+          "hasSvg": true,
+          "svgElements": 31,
+          "passed": true
+        }
+      ]
+    },
+    "responsiveGeometry041": {
+      "passed": true,
+      "widths": {
+        "735": {
+          "cardWidth": 735,
+          "headerHeight": 40,
+          "paneBand": "short",
+          "passed": true
+        },
+        "530": {
+          "cardWidth": 530,
+          "headerHeight": 40,
+          "paneBand": "glyph",
+          "passed": true
+        },
+        "320": {
+          "cardWidth": 320,
+          "headerHeight": 40,
+          "paneBand": "glyph",
+          "passed": true
+        },
+        "auto": {
+          "cardWidth": 1128,
+          "headerHeight": 40,
+          "paneBand": "full",
+          "passed": true
+        }
+      }
+    },
+    "performance50k": {
+      "passed": true,
+      "pointCount": 50000,
+      "pan": {
+        "frames": 90,
+        "renderMedianMs": 1,
+        "renderMeanMs": 1.18,
+        "renderP95Ms": 2.2,
+        "renderMaxMs": 5.8,
+        "rafMeanIntervalMs": 16.67,
+        "rafScheduledFps": 60.0,
+        "sub16msRenderPassed": true
+      },
+      "zoom": {
+        "frames": 90,
+        "renderMedianMs": 1.2,
+        "renderMeanMs": 1.4,
+        "renderP95Ms": 2.5,
+        "renderMaxMs": 4.4,
+        "rafMeanIntervalMs": 17.22,
+        "rafScheduledFps": 58.07,
+        "sub16msRenderPassed": true
+      },
+      "crosshair": {
+        "frames": 90,
+        "renderMedianMs": 0.2,
+        "renderMeanMs": 0.19,
+        "renderP95Ms": 0.3,
+        "renderMaxMs": 0.4,
+        "rafMeanIntervalMs": 16.67,
+        "rafScheduledFps": 60.0,
+        "sub16msRenderPassed": true
+      },
+      "tooltipAnchoredDuringSweep": true
+    },
+    "themeRepaintAndStateSurvival": {
+      "passed": true,
+      "details": {
+        "transitions": [
+          {
+            "brushSurvived": true,
+            "canvasChanged": true,
+            "frameCommitMs": 29.3,
+            "hiddenSeriesSurvived": true,
+            "instancePreservedWithoutRemount": true,
+            "scrollSurvived": true,
+            "syncRepaintMs": 0.7,
+            "toTheme": "dark",
+            "zoomSurvived": true
+          },
+          {
+            "brushSurvived": true,
+            "canvasChanged": true,
+            "frameCommitMs": 25.9,
+            "hiddenSeriesSurvived": true,
+            "instancePreservedWithoutRemount": true,
+            "scrollSurvived": true,
+            "syncRepaintMs": 0.6,
+            "toTheme": "hc-light",
+            "zoomSurvived": true
+          },
+          {
+            "brushSurvived": true,
+            "canvasChanged": true,
+            "frameCommitMs": 34.3,
+            "hiddenSeriesSurvived": true,
+            "instancePreservedWithoutRemount": true,
+            "scrollSurvived": true,
+            "syncRepaintMs": 0.5,
+            "toTheme": "hc-dark",
+            "zoomSurvived": true
+          },
+          {
+            "brushSurvived": true,
+            "canvasChanged": true,
+            "frameCommitMs": 30.7,
+            "hiddenSeriesSurvived": true,
+            "instancePreservedWithoutRemount": true,
+            "scrollSurvived": true,
+            "syncRepaintMs": 0.9,
+            "toTheme": "light",
+            "zoomSurvived": true
+          }
+        ],
+        "vscodeOverrideSyncMs": 0.8,
+        "vscodeStateSurvived": true
+      }
+    },
+    "sparseAndMissingSamples": {
+      "hasMissingSample": true,
+      "hasZeroPointZeroZero": true,
+      "rowCount": 12,
+      "passed": true
+    },
+    "sparklineCompactHostAndRow0FocusReturn": {
+      "passed": true,
+      "densities": {
+        "compact": {
+          "expectedRowPx": 32,
+          "measuredRowPx": 32,
+          "sparklinePx": 20,
+          "fitsWithoutOverflow": true
+        },
+        "comfortable": {
+          "expectedRowPx": 36,
+          "measuredRowPx": 36,
+          "sparklinePx": 20,
+          "fitsWithoutOverflow": true
+        },
+        "touch": {
+          "expectedRowPx": 44,
+          "measuredRowPx": 45,
+          "sparklinePx": 20,
+          "fitsWithoutOverflow": true
+        }
+      },
+      "coordinatedRow0SeriesId": 0,
+      "coordinatedPointId": 18,
+      "modalOpenedFromRow0": true,
+      "escapeRestoredFocusToRow0Trigger": true
+    },
+    "keyboardOnlyInspection": {
+      "passed": true,
+      "readoutHome": "PLL Lock Margin, point win-0, domain 0.00, 14.20 ps",
+      "readoutZeroSample": "PLL Lock Margin, point win-3, domain 3.00, 0.00 ps",
+      "readoutMissingSample": "PLL Lock Margin, point win-5, domain 5.00, Missing sample",
+      "readoutSwitchedSeries": "Deskew Residual, point win-5, domain 5.00, 4.90 ps",
+      "keyboardZoomAndReset": true
+    },
+    "reducedMotionAndForcedColors": {
+      "passed": true,
+      "reducedMotion": {
+        "mediaMatches": true,
+        "motionFastToken": "0ms",
+        "tooltipTransitionDuration": "0s"
+      },
+      "forcedColorsEmulated": true
+    },
+    "statesAndAuxiliaryWindowPortal": {
+      "passed": true,
+      "statesBeforeRetry": {
+        "hasAlert": true,
+        "hasBusyLoading": true,
+        "hasEmptyCard": true
+      },
+      "retryRecoveredToReady": true,
+      "auxiliaryWindowPortal": {
+        "leakedTooltipsInParentBody": 0,
+        "portalHostHasGui3Root": true,
+        "tooltipInChildBody": true,
+        "tooltipOwnerDocMatchesChild": true
+      }
+    },
+    "accessibility12Profiles": {
+      "passed": true,
+      "profilesTested": 12,
+      "totalViolations": 0,
+      "profiles": [
+        {
+          "theme": "light",
+          "density": "compact",
+          "ok": true,
+          "inspectedNodes": 43,
+          "violationCount": 0,
+          "violations": [],
+          "cdpAxNodeCount": 593
+        },
+        {
+          "theme": "light",
+          "density": "comfortable",
+          "ok": true,
+          "inspectedNodes": 43,
+          "violationCount": 0,
+          "violations": [],
+          "cdpAxNodeCount": 593
+        },
+        {
+          "theme": "light",
+          "density": "touch",
+          "ok": true,
+          "inspectedNodes": 43,
+          "violationCount": 0,
+          "violations": [],
+          "cdpAxNodeCount": 593
+        },
+        {
+          "theme": "dark",
+          "density": "compact",
+          "ok": true,
+          "inspectedNodes": 43,
+          "violationCount": 0,
+          "violations": [],
+          "cdpAxNodeCount": 593
+        },
+        {
+          "theme": "dark",
+          "density": "comfortable",
+          "ok": true,
+          "inspectedNodes": 43,
+          "violationCount": 0,
+          "violations": [],
+          "cdpAxNodeCount": 593
+        },
+        {
+          "theme": "dark",
+          "density": "touch",
+          "ok": true,
+          "inspectedNodes": 43,
+          "violationCount": 0,
+          "violations": [],
+          "cdpAxNodeCount": 593
+        },
+        {
+          "theme": "hc-light",
+          "density": "compact",
+          "ok": true,
+          "inspectedNodes": 43,
+          "violationCount": 0,
+          "violations": [],
+          "cdpAxNodeCount": 593
+        },
+        {
+          "theme": "hc-light",
+          "density": "comfortable",
+          "ok": true,
+          "inspectedNodes": 43,
+          "violationCount": 0,
+          "violations": [],
+          "cdpAxNodeCount": 593
+        },
+        {
+          "theme": "hc-light",
+          "density": "touch",
+          "ok": true,
+          "inspectedNodes": 43,
+          "violationCount": 0,
+          "violations": [],
+          "cdpAxNodeCount": 593
+        },
+        {
+          "theme": "hc-dark",
+          "density": "compact",
+          "ok": true,
+          "inspectedNodes": 43,
+          "violationCount": 0,
+          "violations": [],
+          "cdpAxNodeCount": 593
+        },
+        {
+          "theme": "hc-dark",
+          "density": "comfortable",
+          "ok": true,
+          "inspectedNodes": 43,
+          "violationCount": 0,
+          "violations": [],
+          "cdpAxNodeCount": 593
+        },
+        {
+          "theme": "hc-dark",
+          "density": "touch",
+          "ok": true,
+          "inspectedNodes": 43,
+          "violationCount": 0,
+          "violations": [],
+          "cdpAxNodeCount": 593
+        }
+      ]
+    }
+  },
+  "allExecutedPassed": true
+}

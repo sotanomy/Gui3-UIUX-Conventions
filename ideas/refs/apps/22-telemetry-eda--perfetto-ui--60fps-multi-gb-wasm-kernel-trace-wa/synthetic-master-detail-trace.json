@@ -1,0 +1,110 @@
+{
+  "displayTimeUnit": "ms",
+  "metadata": {
+    "fixtureId": "gui3-iter0002-perfetto-master-detail-v1",
+    "purpose": "Deterministic Chrome JSON Trace Event Format fixture with numeric slice index 0 and adjacent same-track slices for replaying Perfetto event selection, Current Selection detail inspection, Q drawer toggle, and Escape clear.",
+    "formatSpec": "https://perfetto.dev/docs/getting-started/other-formats",
+    "executedInLivePerfettoUiDuringSession": false,
+    "sessionMode": "documentation-only (air-gapped VM without outbound internet access to https://ui.perfetto.dev)"
+  },
+  "traceEvents": [
+    {
+      "name": "process_name",
+      "ph": "M",
+      "pid": 100,
+      "tid": 0,
+      "args": {
+        "name": "gui3_workbench_host"
+      }
+    },
+    {
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 100,
+      "tid": 101,
+      "args": {
+        "name": "RenderThread"
+      }
+    },
+    {
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 100,
+      "tid": 102,
+      "args": {
+        "name": "TraceWorker"
+      }
+    },
+    {
+      "name": "FrameCommit#0",
+      "cat": "gui3.render",
+      "ph": "X",
+      "ts": 1000,
+      "dur": 4000,
+      "pid": 100,
+      "tid": 101,
+      "args": {
+        "event_index": 0,
+        "frame_id": 0,
+        "surface": "N12.MasterDetail",
+        "dirty_regions": 3,
+        "vsync_budget_us": 16667
+      }
+    },
+    {
+      "name": "LayoutMeasure#0.1",
+      "cat": "gui3.layout",
+      "ph": "X",
+      "ts": 1400,
+      "dur": 1800,
+      "pid": 100,
+      "tid": 101,
+      "args": {
+        "event_index": 1,
+        "parent_event_index": 0,
+        "pane_width_px": 320
+      }
+    },
+    {
+      "name": "ShaderWarmup#1",
+      "cat": "gui3.render",
+      "ph": "X",
+      "ts": 6000,
+      "dur": 2500,
+      "pid": 100,
+      "tid": 101,
+      "args": {
+        "event_index": 2,
+        "frame_id": 1,
+        "pipeline_cache_hit": true
+      }
+    },
+    {
+      "name": "PresentFrame#2",
+      "cat": "gui3.render",
+      "ph": "X",
+      "ts": 9500,
+      "dur": 1500,
+      "pid": 100,
+      "tid": 101,
+      "args": {
+        "event_index": 3,
+        "frame_id": 2,
+        "swap_status": "ok"
+      }
+    },
+    {
+      "name": "QuerySliceDetails",
+      "cat": "gui3.sql",
+      "ph": "X",
+      "ts": 2000,
+      "dur": 1200,
+      "pid": 100,
+      "tid": 102,
+      "args": {
+        "sql_table": "slice",
+        "target_event_index": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "$schema": "./schemas/graph.schema.json",
+  "version": "1.0.0",
+  "org": "org",
+  "workspaceRootDefault": "../gui3-dev",
+  "npmScope": "@gui3",
+  "groups": {
+    "meta": "Graph Controller & Topology",
+    "assets": "Standards, Icons, Fonts, Tokens & Lint",
+    "ux-ui": "Basic UX Mechanics, Primitives, Containers, Tree & Forms",
+    "engines": "Delivery-Independent Data Verticals",
+    "tooling": "Patterns, QA Conformance & Federated Gallery/Registry",
+    "codeoss": "CodeOSS Fork Bridge & Electron Product"
+  },
+  "nodes": [
+    {
+      "id": "N00",
+      "repo": "gui3-graph",
+      "package": "@gui3/graph",
+      "group": "meta",
+      "wave": 0,
+      "gates": [
+        "M0"
+      ],
+      "deliveryIndependent": true,
+      "summary": "Zero-code graph controller: graph.json topology, DAG cycle checker, blast-radius CI trigger, and gui3-link local workspace CLI.",
+      "links": {
+        "runtime": [],
+        "peer": [],
+        "dev": []
+      },
+      "registry": null
+    },
+    {
+      "id": "N01",
+      "repo": "gui3-standards",
+      "package": "@gui3/standards",
+      "group": "assets",
+      "wave": 0,
+      "gates": [
+        "M0"
+      ],
+      "deliveryIndependent": true,
+      "summary": "AGENTS.md, prop grammar RFC, CodeOSS fork-isolation policy (95/5 contrib rule), and reusable GitHub Actions workflows.",
+      "links": {
+        "runtime": [],
+        "peer": [],
+        "dev": []
+      },
+      "registry": null
+    },
+    {
+      "id": "N02",
+      "repo": "gui3-icons",
+      "package": "@gui3/icons-meta",
+      "publishes": [
+        "@gui3/icons-font",
+        "@gui3/icons-svg",
+        "@gui3/fonts",
+        "@gui3/icons-meta"
+      ],
+      "group": "assets",
+      "wave": 0,
+      "gates": [
+        "MI-0",
+        "MI-1",
+        "MI-2"
+      ],
+      "deliveryIndependent": true,
+      "summary": "Standalone asset domain for all icons and all fonts: canonical currentColor SVGs (Codicons, Material, Custom), UI Sans & Tabular Mono fonts, .woff2/sprite compiler, SPDX/PUA linter, and catalog.",
+      "links": {
+        "runtime": [
+          "N01"
+        ],
+        "peer": [],
+        "dev": []
+      },
+      "registry": "./registry/icons.registry.json"
+    },
+    {
+      "id": "N03",
+      "repo": "gui3-tokens",
+      "package": "@gui3/tokens",
+      "group": "assets",
+      "wave": 1,
+      "gates": [
+        "M2"
+      ],
+      "deliveryIndependent": true,
+      "summary": "CodeOSS --vscode-* to --gui3-* CSS custom properties with standalone Light+/Dark+ fallbacks, motion durations, elevation, z-index ladder, and DTCG compiler.",
+      "links": {
+        "runtime": [
+          "N01",
+          "N02"
+        ],
+        "peer": [],
+        "dev": []
+      },
+      "registry": "./registry/tokens.registry.json"
+    },
+    {
+      "id": "N04",
+      "repo": "gui3-lint",
+      "package": "@gui3/lint",
+      "group": "assets",
+      "wave": 1,
+      "gates": [
+        "M2"
+      ],
+      "deliveryIndependent": true,
+      "summary": "ESLint + Stylelint guardrails blocking raw hex/px, unknown IconName IDs, raw HTML button tags, global CSS resets, and document.body portals.",
+      "links": {
+        "runtime": [
+          "N01",
+          "N02",
+          "N03"
+        ],
+        "peer": [],
+        "dev": []
+      },
+      "registry": null
+    },
+    {
+      "id": "N05",
+      "repo": "gui3-ux-core",
+      "package": "@gui3/ux-core",
+      "group": "ux-ui",
+      "wave": 2,
+      "gates": [
+        "M1",
+        "M3"
+      ],
+      "deliveryIndependent": false,
+      "summary": "Headless Basic UX mechanics: hover-intent delay + safe-triangle pointer bridge, AuxiliaryWindow-safe portals, Escape/dismiss stack, focus traps, roving arrow-key nav, BasePressable, and typed Icon adapter.",
+      "links": {
+        "runtime": [
+          "N02",
+          "N03"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "registry": "./registry/ux-core.registry.json"
+    },
+    {
+      "id": "N06",
+      "repo": "gui3-primitives",
+      "package": "@gui3/primitives",
+      "group": "ux-ui",
+      "wave": 2,
+      "gates": [
+        "M3"
+      ],
+      "deliveryIndependent": false,
+      "summary": "All Button families (Button, IconButton, CloseButton, CopyButton, ToggleButton, SegmentedButton, DropdownButton, SplitButton, ButtonGroup), Input, Select, Combobox, Badge, Tooltip, HoverCard, Popover, Kbd, and Skeleton.",
+      "links": {
+        "runtime": [
+          "N02",
+          "N03",
+          "N05"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "registry": "./registry/primitives.registry.json"
+    },
+    {
+      "id": "N07",
+      "repo": "gui3-containers",
+      "package": "@gui3/containers",
+      "group": "ux-ui",
+      "wave": 3,
+      "gates": [
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "summary": "Inner UI/UX containers: SidebarViewFrame, SplitPane + Sash, CollapsibleSection, Tabs, Toolbar/ActionBar, Card, ScrollArea, Modal, Drawer, PreviewModal (hover-to-modal + Pin/Expand), and CommandPalette.",
+      "links": {
+        "runtime": [
+          "N03",
+          "N05",
+          "N06"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "registry": "./registry/containers.registry.json"
+    },
+    {
+      "id": "N08",
+      "repo": "gui3-tree",
+      "package": "@gui3/tree",
+      "group": "ux-ui",
+      "wave": 3,
+      "gates": [
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "summary": "Virtualized hierarchical explorer for file, register, and state trees with indent guides, keyboard navigation, inline search highlighting, and context menus.",
+      "links": {
+        "runtime": [
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "registry": "./registry/tree.registry.json"
+    },
+    {
+      "id": "N09",
+      "repo": "gui3-forms",
+      "package": "@gui3/forms",
+      "group": "ux-ui",
+      "wave": 3,
+      "gates": [
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "summary": "Dense 2-column property inspectors, field arrays, validation summary banners, and JSON-schema-driven form renderers.",
+      "links": {
+        "runtime": [
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "registry": "./registry/forms.registry.json"
+    },
+    {
+      "id": "N10",
+      "repo": "gui3-table",
+      "package": "@gui3/table",
+      "group": "engines",
+      "wave": 4,
+      "gates": [
+        "M6-Table"
+      ],
+      "deliveryIndependent": true,
+      "summary": "Delivery-independent TanStack Table v9 data grid: virtualization, cell/row selection, sticky/pinned columns, faceted filter bar, 100k-row benchmarks, standalone playground, and federated registry.",
+      "links": {
+        "runtime": [],
+        "peer": [
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": "./registry/table.registry.json"
+    },
+    {
+      "id": "N11",
+      "repo": "gui3-charts",
+      "package": "@gui3/charts",
+      "group": "engines",
+      "wave": 4,
+      "gates": [
+        "M6-Charts"
+      ],
+      "deliveryIndependent": true,
+      "summary": "Delivery-independent themed chart wrappers (Line, Bar, Area, Scatter, Heatmap, Sparkline), CSS-var theme bridge, AuxiliaryWindow-safe tooltips, 50k-point benchmarks, and federated registry.",
+      "links": {
+        "runtime": [],
+        "peer": [
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": "./registry/charts.registry.json"
+    },
+    {
+      "id": "N12",
+      "repo": "gui3-patterns",
+      "package": "@gui3/patterns",
+      "group": "tooling",
+      "wave": 5,
+      "gates": [
+        "M7"
+      ],
+      "deliveryIndependent": false,
+      "summary": "Cross-widget UX recipes: FilterBarLayout, MasterDetail, DiffViewerShell, LogStreamViewer, SettingsShell, EmptyState, ErrorBoundary, and ToastCenter.",
+      "links": {
+        "runtime": [
+          "N07",
+          "N08",
+          "N09",
+          "N10",
+          "N11"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": "./registry/patterns.registry.json"
+    },
+    {
+      "id": "N13",
+      "repo": "gui3-qa",
+      "package": "@gui3/qa",
+      "group": "tooling",
+      "wave": 2,
+      "gates": [
+        "M4"
+      ],
+      "deliveryIndependent": true,
+      "summary": "Dual-mode Playwright + CodeOSS ICommandService control harness (ui.inspect, engine.execute), WCAG contrast checks, a11y tree assertions, and Light+/Dark+ visual diffing.",
+      "links": {
+        "runtime": [
+          "N05",
+          "N06"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "registry": null
+    },
+    {
+      "id": "N14",
+      "repo": "gui3-gallery",
+      "package": "@gui3/gallery",
+      "group": "tooling",
+      "wave": 5,
+      "gates": [
+        "M4",
+        "M7"
+      ],
+      "deliveryIndependent": false,
+      "summary": "Unified sub-second Vite Copy-Code showcase, federated npx gui3 add CLI aggregating every node registry.json, AI MCP server + SKILL.md + llms-full.txt, and Figma Variables sync.",
+      "links": {
+        "runtime": [
+          "N02",
+          "N03",
+          "N06",
+          "N07",
+          "N08",
+          "N09",
+          "N10",
+          "N11",
+          "N12"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": "./registry/index.registry.json"
+    },
+    {
+      "id": "N15",
+      "repo": "gui3-codeoss-bridge",
+      "package": "@gui3/codeoss-bridge",
+      "group": "codeoss",
+      "wave": 3,
+      "gates": [
+        "M0.5",
+        "M3",
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "summary": "CodeOSS patch & React bridge: .gui3-root CSS scoper, esbuild ESM bundler for Gulp, mountReactRoot (IDisposable), DI hooks, IContextKeyService firewall, CommandButton, native ViewPane/EditorPane adapters, and Mock Host Shim.",
+      "links": {
+        "runtime": [
+          "N02",
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": "./registry/codeoss-bridge.registry.json"
+    },
+    {
+      "id": "N16",
+      "repo": "codeoss-gui3",
+      "package": "@gui3/codeoss-app",
+      "group": "codeoss",
+      "wave": 5,
+      "gates": [
+        "M0.5",
+        "M8"
+      ],
+      "deliveryIndependent": false,
+      "summary": "Patched CodeOSS Electron fork (src/vs/workbench/contrib/gui3/) integrating gui3-codeoss-bridge, bundled offline .woff2 fonts, opt-in UI/engine nodes, and pilot screen ports.",
+      "links": {
+        "runtime": [
+          "N02",
+          "N10",
+          "N11",
+          "N12",
+          "N15"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": null
+    }
+  ]
+}

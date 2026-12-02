@@ -1,0 +1,106 @@
+{
+  "$schema": "./patterns.registry.schema.json",
+  "schemaVersion": 1,
+  "node": "N12",
+  "package": "@gui3/patterns",
+  "version": "0.1.0-alpha.1",
+  "group": "tooling",
+  "stage": "developer-candidate",
+  "gate": "M7",
+  "gateStatus": "open",
+  "bindingStandard": "https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit",
+  "patternsSpec": "https://docs.google.com/document/d/1Kw5XP4PkhjXp6WAR5Jo8RIqMqa_yu3vKW95zBo2e-Ww/edit",
+  "peers": {
+    "@gui3/tokens": "0.4.0",
+    "@gui3/ux-core": "0.1.0",
+    "@gui3/primitives": "0.1.0-alpha.2",
+    "@gui3/containers": "0.1.0-alpha.3",
+    "@gui3/tree": "0.1.0-alpha.1",
+    "@gui3/forms": "0.1.0-alpha.1",
+    "@gui3/table": "0.1.0-alpha.2",
+    "@gui3/charts": "0.1.0",
+    "echarts": "^5.5.0 || ^6.0.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "entries": [
+    {
+      "name": "MasterDetail",
+      "entry": ".",
+      "subpath": "./MasterDetail",
+      "kind": "component",
+      "gate": "M7"
+    },
+    {
+      "name": "createSyntheticRegisters",
+      "entry": ".",
+      "subpath": "./fixtures",
+      "kind": "fixture",
+      "gate": "M7"
+    },
+    {
+      "name": "resolveEffectiveLayout",
+      "entry": ".",
+      "subpath": "./state",
+      "kind": "mechanic",
+      "gate": "M7"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "master-detail",
+      "name": "MasterDetail",
+      "component": "MasterDetail",
+      "title": "Register Bank Tree + DataGrid + PropertyInspector + SVG Telemetry History MasterDetail",
+      "dependencies": {
+        "@gui3/tokens": "0.4.0",
+        "@gui3/ux-core": "0.1.0",
+        "@gui3/primitives": "0.1.0-alpha.2",
+        "@gui3/containers": "0.1.0-alpha.3",
+        "@gui3/tree": "0.1.0-alpha.1",
+        "@gui3/forms": "0.1.0-alpha.1",
+        "@gui3/table": "0.1.0-alpha.2",
+        "@gui3/charts": "0.1.0",
+        "echarts": "^5.5.0 || ^6.0.0",
+        "react": "^18.2.0 || ^19.0.0",
+        "react-dom": "^18.2.0 || ^19.0.0"
+      },
+      "fixtureSemantics": {
+        "synthetic": true,
+        "registerCount": 32,
+        "row0": {
+          "id": 0,
+          "name": "SYS_CORE_CLK_CTRL",
+          "samples": [
+            0,
+            2,
+            4,
+            null,
+            3,
+            1
+          ]
+        },
+        "row1": {
+          "id": 1,
+          "name": "SYS_BUS_CLK_CTRL",
+          "samples": [
+            1,
+            3,
+            2,
+            4,
+            3,
+            5
+          ]
+        },
+        "renderer": "svg-offline-bridge",
+        "f1Note": "Shipped two-row fixture passes on SVG bridge; isolated single valid post-gap samples (F-1) are tracked separately."
+      },
+      "files": [
+        {
+          "path": "MasterDetailRecipe.tsx",
+          "content": "// Copyable MasterDetail recipe (PAT-REQ-001, PAT-REQ-002, PAT-REQ-004)\n// Composes packed public APIs of @gui3/containers, @gui3/tree, @gui3/forms, @gui3/table, and @gui3/charts/LineChart.\n// Synthetic SoC register fixture: ID 0 uses [0, 2, 4, null, 3, 1] (zero + null gap) and ID 1 uses [1, 3, 2, 4, 3, 5].\nimport { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';\nimport { Badge, Button, Input, Select } from '@gui3/primitives';\nimport { Drawer, SidebarViewFrame, SplitPane } from '@gui3/containers';\nimport { Tree, type TreeCommand, type TreeNode } from '@gui3/tree';\nimport {\n  HexAddressField,\n  InspectorRow,\n  NumericField,\n  PropertyInspector,\n  fieldErrorId,\n  type FieldValidationIssue,\n  type HexFieldCommand,\n  type NumericFieldCommand,\n} from '@gui3/forms';\nimport {\n  DataGrid,\n  createSelectionStore,\n  setRowsSelected,\n  type DataSource,\n  type TableColumn,\n  type TableSlots,\n} from '@gui3/table';\nimport { LineChart } from '@gui3/charts/LineChart';\nimport '@gui3/tokens/tokens.css';\nimport '@gui3/primitives/styles.css';\nimport '@gui3/containers/styles.css';\nimport '@gui3/tree/styles.css';\nimport '@gui3/forms/styles.css';\nimport '@gui3/table/styles.css';\nimport '@gui3/charts/styles.css';\n\nexport interface SyntheticRegister {\n  readonly id: number;\n  readonly name: string;\n  readonly bank: string;\n  readonly bankNodeId: number;\n  readonly address: string;\n  readonly access: 'RW' | 'RO';\n  readonly divider: number;\n  readonly thresholdMv: number;\n  readonly seriesLabel: string;\n  readonly samples: readonly (number | null)[];\n}\n\nconst BANKS = [\n  { id: 1000, name: 'System', prefix: 'SYS' },\n  { id: 1001, name: 'Clock', prefix: 'CLK' },\n  { id: 1002, name: 'PCIe0', prefix: 'PCIE0' },\n  { id: 1003, name: 'DMA', prefix: 'DMA' },\n] as const;\n\nfunction makeSyntheticRegisters(): SyntheticRegister[] {\n  const out: SyntheticRegister[] = [];\n  for (let b = 0; b < BANKS.length; b++) {\n    const bank = BANKS[b];\n    for (let i = 0; i < 8; i++) {\n      const id = b * 8 + i;\n      const hex = ((0x4000_0000 + id * 4) >>> 0).toString(16).toUpperCase().padStart(8, '0');\n      const address = `0x${hex.slice(0, 4)}_${hex.slice(4)}`;\n      if (id === 0) {\n        out.push({\n          id: 0,\n          name: 'SYS_CORE_CLK_CTRL',\n          bank: bank.name,\n          bankNodeId: bank.id,\n          address: '0x4000_0000',\n          access: 'RW',\n          divider: 4,\n          thresholdMv: 850,\n          seriesLabel: 'Core clock',\n          samples: [0, 2, 4, null, 3, 1],\n        });\n      } else if (id === 1) {\n        out.push({\n          id: 1,\n          name: 'SYS_BUS_CLK_CTRL',\n          bank: bank.name,\n          bankNodeId: bank.id,\n          address: '0x4000_0004',\n          access: 'RW',\n          divider: 8,\n          thresholdMv: 900,\n          seriesLabel: 'Bus clock',\n          samples: [1, 3, 2, 4, 3, 5],\n        });\n      } else {\n        out.push({\n          id,\n          name: `${bank.prefix}_REG_${i}`,\n          bank: bank.name,\n          bankNodeId: bank.id,\n          address,\n          access: i === 3 ? 'RO' : 'RW',\n          divider: (id % 16) + 1,\n          thresholdMv: 750 + id * 10,\n          seriesLabel: `${bank.prefix}_REG_${i}`,\n          samples: [id % 6, (id + 2) % 8, 0, id % 3 === 0 ? null : 4, 3, 2],\n        });\n      }\n    }\n  }\n  return out;\n}\n\nconst useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;\n\nexport default function MasterDetailRecipe() {\n  const [registers, setRegisters] = useState<readonly SyntheticRegister[]>(makeSyntheticRegisters);\n  const [selectedId, setSelectedId] = useState<number>(0);\n  const [expandedIds, setExpandedIds] = useState<readonly number[]>([900, 1000, 1001, 1002]);\n  const [treeFilter, setTreeFilter] = useState<string>('');\n  const [dockMode, setDockMode] = useState<'auto' | 'split' | 'drawer'>('auto');\n  const [detailOpen, setDetailOpen] = useState<boolean>(true);\n  const [width, setWidth] = useState<number>(1280);\n  const [drafts, setDrafts] = useState<Record<string, { raw: string; valid: boolean; error?: string }>>({});\n\n  const shellRef = useRef<HTMLElement | null>(null);\n  const treeRef = useRef<HTMLDivElement | null>(null);\n  const firstFieldRef = useRef<HTMLInputElement | null>(null);\n  const invokingRef = useRef<HTMLElement | null>(null);\n  const [selectionStore] = useState(() => {\n    const s = createSelectionStore();\n    setRowsSelected(s, [0], true, true);\n    return s;\n  });\n\n  useIsoLayoutEffect(() => {\n    const el = shellRef.current;\n    const win = el?.ownerDocument.defaultView;\n    if (!el || !win) return;\n    const measure = () => setWidth(el.clientWidth || win.innerWidth);\n    measure();\n    const ro = new win.ResizeObserver(measure);\n    ro.observe(el);\n    return () => ro.disconnect();\n  }, []);\n\n  const effectiveLayout = dockMode === 'split' ? 'split' : dockMode === 'drawer' ? 'drawer' : width < 720 ? 'drawer' : 'split';\n  const byId = useMemo(() => new Map(registers.map((r) => [r.id, r])), [registers]);\n  const active = byId.get(selectedId) ?? registers[0];\n\n  const treeNodes = useMemo<TreeNode[]>(\n    () => [\n      { id: 900, parentId: null, label: 'SoC Register Map (Synthetic)' },\n      ...BANKS.map((b) => ({ id: b.id, parentId: 900, label: `${b.name} Bank` })),\n      ...registers.map((r) => ({ id: r.id, parentId: r.bankNodeId, label: `${r.name} · ${r.address}` })),\n    ],\n    [registers]\n  );\n\n  const selectRegister = useCallback(\n    (id: number, trigger: HTMLElement | null) => {\n      if (trigger) invokingRef.current = trigger;\n      setSelectedId(id);\n      setRowsSelected(selectionStore, [id], true, true);\n      setDetailOpen(true);\n    },\n    [selectionStore]\n  );\n\n  const onTreeCommand = useCallback(\n    (cmd: TreeCommand) => {\n      if (cmd.type === 'expand') {\n        setExpandedIds((prev) =>\n          cmd.expanded ? Array.from(new Set([...prev, cmd.id])) : prev.filter((x) => x !== cmd.id)\n        );\n      } else if ((cmd.type === 'select' || cmd.type === 'activate') && byId.has(cmd.id)) {\n        selectRegister(cmd.id, treeRef.current);\n      }\n    },\n    [byId, selectRegister]\n  );\n\n  const columns = useMemo<readonly TableColumn<SyntheticRegister>[]>(\n    () => [\n      { id: 'name', label: 'Register', width: 152, pin: 'start', value: (r) => r.name },\n      {\n        id: 'inspect',\n        label: 'Detail',\n        width: 86,\n        value: (r) => r.id,\n        format: (r) => (\n          <Button\n            aria-label={`Inspect ${r.name} (ID ${r.id})`}\n            onCommand={() => selectRegister(r.id, treeRef.current)}\n          >\n            Inspect\n          </Button>\n        ),\n      },\n      {\n        id: 'samples',\n        label: 'History',\n        kind: 'chart',\n        width: 96,\n        value: (r) => r.samples.filter((v): v is number => v !== null).length,\n      },\n      { id: 'address', label: 'Address', width: 112, value: (r) => r.address },\n      { id: 'bank', label: 'Bank', width: 92, facets: BANKS.map((b) => b.name), value: (r) => r.bank },\n      { id: 'divider', label: 'Divider', kind: 'number', width: 78, value: (r) => r.divider },\n      { id: 'id', label: 'ID', kind: 'number', width: 64, value: (r) => r.id },\n    ],\n    [selectRegister]\n  );\n\n  const source = useMemo<DataSource<SyntheticRegister>>(() => ({ mode: 'client', rows: registers }), [registers]);\n  const slots = useMemo<TableSlots<SyntheticRegister>>(\n    () => ({\n      chartDetail: ({ row }) => (\n        <LineChart\n          title={`${row.seriesLabel} samples`}\n          renderer=\"svg\"\n          defaultShowTable\n          x={[0, 1, 2, 3, 4, 5]}\n          pointIds={[0, 1, 2, 3, 4, 5]}\n          series={[{ id: row.id, label: row.seriesLabel, values: row.samples }]}\n        />\n      ),\n    }),\n    []\n  );\n\n  const divKey = `div-${active.id}`;\n  const addrKey = `addr-${active.id}`;\n  const divDraft = drafts[divKey];\n  const addrDraft = drafts[addrKey];\n\n  const onNumeric = (cmd: NumericFieldCommand) => {\n    if (cmd.type === 'draftNumber') {\n      setDrafts((d) => ({ ...d, [divKey]: { raw: cmd.raw, valid: cmd.valid, error: cmd.error } }));\n    } else if (cmd.type === 'commitNumber') {\n      setRegisters((rs) => rs.map((r) => (r.id === active.id ? { ...r, divider: cmd.value } : r)));\n      setDrafts((d) => {\n        const next = { ...d };\n        delete next[divKey];\n        return next;\n      });\n    } else if (cmd.type === 'revertDraft') {\n      setDrafts((d) => {\n        const next = { ...d };\n        delete next[divKey];\n        return next;\n      });\n    }\n  };\n\n  const onHex = (cmd: HexFieldCommand) => {\n    if (cmd.type === 'draftHex') {\n      setDrafts((d) => ({ ...d, [addrKey]: { raw: cmd.raw, valid: cmd.valid, error: cmd.error } }));\n    } else if (cmd.type === 'commitHex') {\n      setRegisters((rs) => rs.map((r) => (r.id === active.id ? { ...r, address: cmd.formatted } : r)));\n      setDrafts((d) => {\n        const next = { ...d };\n        delete next[addrKey];\n        return next;\n      });\n    } else if (cmd.type === 'revertHexDraft') {\n      setDrafts((d) => {\n        const next = { ...d };\n        delete next[addrKey];\n        return next;\n      });\n    }\n  };\n\n  const issues: FieldValidationIssue[] = [];\n  if (divDraft && !divDraft.valid && divDraft.error) {\n    issues.push({ fieldId: 'divider', controlId: divKey, label: 'Clock Divider', message: divDraft.error, entityId: active.id });\n  }\n  if (addrDraft && !addrDraft.valid && addrDraft.error) {\n    issues.push({ fieldId: 'address', controlId: addrKey, label: 'CSR Address', message: addrDraft.error, entityId: active.id });\n  }\n\n  const inspector = (\n    <PropertyInspector\n      title={active.name}\n      subjectId={active.id}\n      subjectBadge={`ID ${active.id}`}\n      entityId={active.id}\n      fluid\n      issues={issues}\n      sections={[\n        {\n          id: 'config',\n          title: 'Register Parameters',\n          defaultOpen: true,\n          children: (\n            <div>\n              <InspectorRow controlId={divKey} label=\"Clock Divider\" dirty={Boolean(divDraft)} error={divDraft?.error}>\n                <NumericField\n                  ref={firstFieldRef}\n                  id={divKey}\n                  fieldId=\"divider\"\n                  entityId={active.id}\n                  value={active.divider}\n                  draft={divDraft?.raw ?? null}\n                  min={1}\n                  max={64}\n                  integer\n                  aria-invalid={Boolean(divDraft?.error)}\n                  aria-describedby={divDraft?.error ? fieldErrorId(divKey) : undefined}\n                  onCommand={onNumeric}\n                />\n              </InspectorRow>\n              <InspectorRow controlId={addrKey} label=\"CSR Address\" dirty={Boolean(addrDraft)} error={addrDraft?.error}>\n                <HexAddressField\n                  id={addrKey}\n                  fieldId=\"address\"\n                  entityId={active.id}\n                  value={active.address}\n                  draft={addrDraft?.raw ?? null}\n                  bitWidth={32}\n                  alignBytes={4}\n                  aria-invalid={Boolean(addrDraft?.error)}\n                  aria-describedby={addrDraft?.error ? fieldErrorId(addrKey) : undefined}\n                  onCommand={onHex}\n                />\n              </InspectorRow>\n            </div>\n          ),\n        },\n      ]}\n    />\n  );\n\n  const master = (\n    <div style={{ display: 'grid', gridTemplateRows: '10rem minmax(14rem, 1fr)', blockSize: '100%', minInlineSize: 0 }}>\n      <SidebarViewFrame title=\"Bank Explorer\" actions={<Badge>{`${registers.length} regs`}</Badge>}>\n        <Input\n          type=\"search\"\n          aria-label=\"Filter register tree\"\n          placeholder=\"Filter banks\"\n          value={treeFilter}\n          onCommand={(c) => setTreeFilter(c.value)}\n        />\n        <Tree\n          ref={treeRef}\n          label=\"Register hierarchy\"\n          nodes={treeNodes}\n          expandedIds={expandedIds}\n          selectedIds={[selectedId]}\n          activeId={selectedId}\n          query={treeFilter}\n          onCommand={onTreeCommand}\n        />\n      </SidebarViewFrame>\n      <DataGrid\n        label=\"Register Map\"\n        source={source}\n        columns={columns}\n        getRowId={(r) => r.id}\n        selectionMode=\"single\"\n        selectionStore={selectionStore}\n        slots={slots}\n      />\n    </div>\n  );\n\n  return (\n    <section ref={shellRef} className=\"gui3-root\" data-gui3-theme=\"light\" data-gui3-density=\"compact\" style={{ blockSize: '32rem', display: 'flex', flexDirection: 'column', minInlineSize: 0 }}>\n      <header style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--gui3-space-2)', alignItems: 'center', justifyContent: 'space-between', padding: 'var(--gui3-space-2)' }}>\n        <strong>{`Subject ID ${active.id} · ${active.name}`}</strong>\n        <Select aria-label=\"Dock mode\" value={dockMode} onCommand={(c) => setDockMode(c.value as 'auto' | 'split' | 'drawer')}>\n          <option value=\"auto\">Auto</option>\n          <option value=\"split\">Split</option>\n          <option value=\"drawer\">Drawer</option>\n        </Select>\n      </header>\n      <div style={{ flex: 1, minBlockSize: 0, minInlineSize: 0 }}>\n        <SplitPane primaryLabel=\"Resize master pane\" defaultSize={720} primary={master}>\n          <div\n            onKeyDown={(e) => {\n              if (e.key === 'Escape' && !e.defaultPrevented && !divDraft && !addrDraft) {\n                e.preventDefault();\n                (invokingRef.current ?? treeRef.current)?.focus({ preventScroll: true });\n              }\n            }}\n          >\n            {effectiveLayout === 'split' && detailOpen ? inspector : null}\n          </div>\n        </SplitPane>\n        <Drawer\n          open={effectiveLayout === 'drawer' && detailOpen}\n          title={`${active.name} (ID ${active.id})`}\n          triggerRef={invokingRef}\n          initialFocusRef={firstFieldRef}\n          returnFocusRef={invokingRef}\n          onClose={() => setDetailOpen(false)}\n        >\n          {inspector}\n        </Drawer>\n      </div>\n    </section>\n  );\n}\n"
+        }
+      ]
+    }
+  ]
+}

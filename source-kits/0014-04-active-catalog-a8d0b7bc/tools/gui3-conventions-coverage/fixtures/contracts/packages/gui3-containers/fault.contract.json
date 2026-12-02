@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.CONTAINERS.FAULT",
+  "variant": "fault",
+  "package": "@gui3/containers",
+  "version": "0.1.0-alpha.5",
+  "population": "workingSelection",
+  "rules": [
+    "ARCH-03",
+    "COMP-03",
+    "MECH-03"
+  ],
+  "contractSubject": {
+    "standaloneSelection": {
+      "version": "0.1.0-alpha.5",
+      "components": [
+        "SplitPane",
+        "Toolbar"
+      ]
+    },
+    "sharedHostCompatibility": {
+      "version": "0.1.0-alpha.5",
+      "forcedIntoStrictAlpha3Peers": [
+        "@gui3/charts",
+        "@gui3/tree",
+        "@gui3/table"
+      ]
+    },
+    "manifestExports": [
+      ".",
+      "./styles.css"
+    ]
+  },
+  "evaluatedFacts": {
+    "standaloneUsesAlpha5": true,
+    "sharedHostRetainsAlpha3": false,
+    "registryExportsAligned": false,
+    "sashControllerPersistsOnReleaseOnly": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.CONTAINERS.DUAL_POPULATION_CONTRACT",
+    "requiredFacts": {
+      "standaloneUsesAlpha5": true,
+      "sharedHostRetainsAlpha3": true,
+      "registryExportsAligned": true,
+      "sashControllerPersistsOnReleaseOnly": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "FAIL",
+    "findingId": "FINDING.N07.UNSUPPORTED_HOST_COMPATIBILITY_SUBSTITUTION",
+    "summary": "Forces @gui3/containers@0.1.0-alpha.5 into shared @gui3/table + @gui3/charts strict-peer hosts (violating exact 0.1.0-alpha.3 peer lock) and omits NestedActivityBar + ./registry/containers.registry.json."
+  }
+}

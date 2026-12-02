@@ -1,0 +1,966 @@
+{
+  "iteration": "0008",
+  "date": "2026-12-01",
+  "reviewer": "Independent Codex QA",
+  "scope": "Standalone Dev use of the two-level Activity Bar",
+  "verdict": "PASS",
+  "artifacts": {
+    "gui3-containers-0.1.0-alpha.5.tgz": {
+      "bytes": 24793,
+      "sha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926"
+    },
+    "GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html": {
+      "bytes": 319677,
+      "sha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037"
+    },
+    "package-lock.json": {
+      "bytes": 5703,
+      "sha256": "9f45888b7b752c6bf9a4dd831b847ada6efd71b2e781201a6dfc08d3b994f576"
+    }
+  },
+  "deps": {
+    "@gui3/primitives": "0.1.0-alpha.2",
+    "@gui3/ux-core": "0.1.0",
+    "@gui3/tokens": "0.4.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "typescript": "5.9.3",
+    "playwright-core": "1.58.2",
+    "axe-core": "4.11.0"
+  },
+  "runs": [
+    {
+      "reviewer": "Independent Codex QA",
+      "environment": {
+        "os": "Linux 6.18.57 x64",
+        "node": "v24.22.3",
+        "playwright": "1.58.2",
+        "axe": "4.11.0",
+        "engine": "chromium",
+        "browserVersion": "158.0.8127.0"
+      },
+      "package": "@gui3/containers@0.1.0-alpha.5",
+      "packageSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "atlas": "GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "fixtureSha256": "2e148146b348be78e17eca14997222e71ac2ade00cbda56bf21db525cc331496",
+      "cases": [
+        {
+          "id": "F1. Independent keyboard entry, roving and activation",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "tabTrail": [
+              "Toggle chrome",
+              "Toggle content density",
+              "Toggle host-owned rail",
+              "Clear acquisition pins",
+              "Acquisition"
+            ],
+            "finalFocus": "Choose Acquisition view",
+            "finalChild": "Run preview",
+            "pinOnlyKeptChild": "Capture search"
+          }
+        },
+        {
+          "id": "F2. Overlapping IDs, independent pin and controlled host",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "parentLocal": {
+              "A": "shared",
+              "B": "shared",
+              "pinsA": [
+                "summary",
+                "pins"
+              ],
+              "pinsB": [
+                "summary",
+                "shared"
+              ]
+            },
+            "editor": {
+              "sameNode": true,
+              "range": [
+                2,
+                6
+              ],
+              "record": 0
+            },
+            "controlledHost": {
+              "hostRails": 1,
+              "renderedPrimary": 0,
+              "selected": "Inspection details"
+            }
+          }
+        },
+        {
+          "id": "F3. Pane shrink, focus transfer, empty pins, expand",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "narrow": 40,
+            "wide": 320,
+            "narrowFocus": "Choose Acquisition view",
+            "allUnpinnedStrip": [
+              "Run preview",
+              "Choose Acquisition view"
+            ]
+          }
+        },
+        {
+          "id": "F4. Registry removal while selected child owns focus",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "removedChildFallback": "Capture overview",
+            "removedGroupFallback": "Inspection",
+            "emptyRegistryRetainsEditor": true
+          }
+        },
+        {
+          "id": "F5. Removal of focused chooser row or group",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "afterChildRemoval": {
+              "focus": "Capture overview",
+              "location": "Capture overview"
+            },
+            "afterParentRemoval": "Inspection overview"
+          }
+        },
+        {
+          "id": "F6. Regular and compact outer geometry independent of content density",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "regular": [
+              48,
+              48
+            ],
+            "compact": [
+              36,
+              28
+            ],
+            "compactChild": [
+              28,
+              28
+            ],
+            "stripHeight": 35,
+            "contentDensity": [
+              "compact",
+              "touch"
+            ]
+          }
+        },
+        {
+          "id": "F7. End and Home keep keyboard focus visible in a short primary rail",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "tabTrail": [
+              "Toggle chrome",
+              "Toggle content density",
+              "Toggle host-owned rail",
+              "Clear acquisition pins",
+              "Acquisition"
+            ],
+            "allocatedHeight": 62,
+            "end": {
+              "scrollTop": 82,
+              "railTop": 29,
+              "railBottom": 91,
+              "focusTop": 43,
+              "focusBottom": 91,
+              "windowScroll": 0
+            },
+            "home": {
+              "scrollTop": 0,
+              "railTop": 29,
+              "railBottom": 91,
+              "focusTop": 29,
+              "focusBottom": 77,
+              "windowScroll": 0
+            }
+          }
+        },
+        {
+          "id": "F8. A browser companion owns its chooser and Escape target",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "companionRail": "host",
+            "companionPanel": "Run preview",
+            "openerRestoredInCompanion": true,
+            "mainPanel": "Capture overview",
+            "hostKind": "browser window with a React portal"
+          }
+        },
+        {
+          "id": "A1. Distributed workbench geometry and package identity",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "outerButton": [
+              48,
+              48
+            ],
+            "outerIcon": [
+              24,
+              24
+            ],
+            "strip": [
+              320,
+              35
+            ],
+            "innerButton": [
+              28,
+              28
+            ],
+            "innerIcon": [
+              16,
+              16
+            ],
+            "embeddedPackageDigest": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926"
+          }
+        },
+        {
+          "id": "A2. Workspace → Search → Analysis → Events → Workspace and keyboard-only chooser",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "keyboardTrail": [
+              "Sidebar width",
+              "Color theme",
+              "Atlas details",
+              "Workspace"
+            ],
+            "rowLabels": [
+              "Explorer",
+              "Search",
+              "Source Control",
+              "Extensions",
+              "Run and Debug"
+            ],
+            "shortcutHints": [
+              "Ctrl+Shift+E",
+              "Ctrl+Shift+F",
+              "Ctrl+Shift+G",
+              "Ctrl+Shift+X",
+              "Ctrl+Shift+D"
+            ],
+            "returnedTo": "Search",
+            "pinOnlyRetained": "Search",
+            "escapeTo": "Choose Workspace view",
+            "finalPanel": "Run and Debug"
+          }
+        },
+        {
+          "id": "A3. Wide, compact, compressed and restored pane allocations",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": [
+            {
+              "width": 520,
+              "buttonCount": 6
+            },
+            {
+              "width": 320,
+              "buttonCount": 6
+            },
+            {
+              "width": 160,
+              "buttonCount": 5
+            },
+            {
+              "width": 120,
+              "buttonCount": 3
+            },
+            {
+              "width": 320,
+              "buttonCount": 6
+            },
+            {
+              "width": 520,
+              "buttonCount": 6
+            }
+          ]
+        },
+        {
+          "id": "A4. Editor file, draft, caret and persisted preferences",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "editorSameNodeAndCaret": [
+              true,
+              2,
+              7
+            ],
+            "document": "notes.md",
+            "persistedDraft": "independent QA note",
+            "persistedChildren": [
+              "Search",
+              "Events"
+            ],
+            "outsideDismissFocus": "Notes editor"
+          }
+        },
+        {
+          "id": "A5. Four theme scans of the workbench and open chooser",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": [
+            {
+              "theme": "light",
+              "selectedStyle": {
+                "background": "rgb(239, 241, 243)",
+                "foreground": "rgb(31, 35, 40)"
+              },
+              "states": [
+                {
+                  "state": "Workbench with selected signal and source line",
+                  "violations": []
+                },
+                {
+                  "state": "All views chooser open",
+                  "violations": []
+                }
+              ]
+            },
+            {
+              "theme": "dark",
+              "selectedStyle": {
+                "background": "rgb(50, 56, 66)",
+                "foreground": "rgb(215, 218, 224)"
+              },
+              "states": [
+                {
+                  "state": "Workbench with selected signal and source line",
+                  "violations": []
+                },
+                {
+                  "state": "All views chooser open",
+                  "violations": []
+                }
+              ]
+            },
+            {
+              "theme": "hc-light",
+              "selectedStyle": {
+                "background": "rgb(221, 221, 221)",
+                "foreground": "rgb(0, 0, 0)"
+              },
+              "states": [
+                {
+                  "state": "Workbench with selected signal and source line",
+                  "violations": []
+                },
+                {
+                  "state": "All views chooser open",
+                  "violations": []
+                },
+                {
+                  "state": "Analysis / Events after parent and child switch",
+                  "violations": []
+                }
+              ]
+            },
+            {
+              "theme": "hc-dark",
+              "selectedStyle": {
+                "background": "rgb(38, 38, 38)",
+                "foreground": "rgb(255, 255, 255)"
+              },
+              "states": [
+                {
+                  "state": "Workbench with selected signal and source line",
+                  "violations": []
+                },
+                {
+                  "state": "All views chooser open",
+                  "violations": []
+                },
+                {
+                  "state": "Analysis / Events after parent and child switch",
+                  "violations": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "open": [
+        "Native Code-OSS primary/AuxiliaryWindow and OS-specific host commands",
+        "Windows native and screen-reader manual review",
+        "Product-owner visual signoff"
+      ],
+      "pass": true
+    },
+    {
+      "reviewer": "Independent Codex QA",
+      "environment": {
+        "os": "Linux 6.18.57 x64",
+        "node": "v24.22.3",
+        "playwright": "1.58.2",
+        "axe": "4.11.0",
+        "engine": "firefox",
+        "browserVersion": "146.0.1"
+      },
+      "package": "@gui3/containers@0.1.0-alpha.5",
+      "packageSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "atlas": "GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+      "atlasSha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+      "fixtureSha256": "2e148146b348be78e17eca14997222e71ac2ade00cbda56bf21db525cc331496",
+      "cases": [
+        {
+          "id": "F1. Independent keyboard entry, roving and activation",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "tabTrail": [
+              "Toggle chrome",
+              "Toggle content density",
+              "Toggle host-owned rail",
+              "Clear acquisition pins",
+              "Acquisition"
+            ],
+            "finalFocus": "Choose Acquisition view",
+            "finalChild": "Run preview",
+            "pinOnlyKeptChild": "Capture search"
+          }
+        },
+        {
+          "id": "F2. Overlapping IDs, independent pin and controlled host",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "parentLocal": {
+              "A": "shared",
+              "B": "shared",
+              "pinsA": [
+                "summary",
+                "pins"
+              ],
+              "pinsB": [
+                "summary",
+                "shared"
+              ]
+            },
+            "editor": {
+              "sameNode": true,
+              "range": [
+                2,
+                6
+              ],
+              "record": 0
+            },
+            "controlledHost": {
+              "hostRails": 1,
+              "renderedPrimary": 0,
+              "selected": "Inspection details"
+            }
+          }
+        },
+        {
+          "id": "F3. Pane shrink, focus transfer, empty pins, expand",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "narrow": 40,
+            "wide": 320,
+            "narrowFocus": "Choose Acquisition view",
+            "allUnpinnedStrip": [
+              "Run preview",
+              "Choose Acquisition view"
+            ]
+          }
+        },
+        {
+          "id": "F4. Registry removal while selected child owns focus",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "removedChildFallback": "Capture overview",
+            "removedGroupFallback": "Inspection",
+            "emptyRegistryRetainsEditor": true
+          }
+        },
+        {
+          "id": "F5. Removal of focused chooser row or group",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "afterChildRemoval": {
+              "focus": "Capture overview",
+              "location": "Capture overview"
+            },
+            "afterParentRemoval": "Inspection overview"
+          }
+        },
+        {
+          "id": "F6. Regular and compact outer geometry independent of content density",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "regular": [
+              48,
+              48
+            ],
+            "compact": [
+              36,
+              28
+            ],
+            "compactChild": [
+              28,
+              28
+            ],
+            "stripHeight": 35,
+            "contentDensity": [
+              "compact",
+              "touch"
+            ]
+          }
+        },
+        {
+          "id": "F7. End and Home keep keyboard focus visible in a short primary rail",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "tabTrail": [
+              "Toggle chrome",
+              "Toggle content density",
+              "Toggle host-owned rail",
+              "Clear acquisition pins",
+              "Primary activities",
+              "Acquisition"
+            ],
+            "allocatedHeight": 62,
+            "end": {
+              "scrollTop": 82,
+              "railTop": 32,
+              "railBottom": 94,
+              "focusTop": 46,
+              "focusBottom": 94,
+              "windowScroll": 0
+            },
+            "home": {
+              "scrollTop": 0,
+              "railTop": 32,
+              "railBottom": 94,
+              "focusTop": 32,
+              "focusBottom": 80,
+              "windowScroll": 0
+            }
+          }
+        },
+        {
+          "id": "F8. A browser companion owns its chooser and Escape target",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "companionRail": "host",
+            "companionPanel": "Run preview",
+            "openerRestoredInCompanion": true,
+            "mainPanel": "Capture overview",
+            "hostKind": "browser window with a React portal"
+          }
+        },
+        {
+          "id": "A1. Distributed workbench geometry and package identity",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "outerButton": [
+              48,
+              48
+            ],
+            "outerIcon": [
+              24,
+              24
+            ],
+            "strip": [
+              320,
+              35
+            ],
+            "innerButton": [
+              28,
+              28
+            ],
+            "innerIcon": [
+              16,
+              16
+            ],
+            "embeddedPackageDigest": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926"
+          }
+        },
+        {
+          "id": "A2. Workspace → Search → Analysis → Events → Workspace and keyboard-only chooser",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "keyboardTrail": [
+              "Sidebar width",
+              "Color theme",
+              "Atlas details",
+              "Workspace"
+            ],
+            "rowLabels": [
+              "Explorer",
+              "Search",
+              "Source Control",
+              "Extensions",
+              "Run and Debug"
+            ],
+            "shortcutHints": [
+              "Ctrl+Shift+E",
+              "Ctrl+Shift+F",
+              "Ctrl+Shift+G",
+              "Ctrl+Shift+X",
+              "Ctrl+Shift+D"
+            ],
+            "returnedTo": "Search",
+            "pinOnlyRetained": "Search",
+            "escapeTo": "Choose Workspace view",
+            "finalPanel": "Run and Debug"
+          }
+        },
+        {
+          "id": "A3. Wide, compact, compressed and restored pane allocations",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": [
+            {
+              "width": 520,
+              "buttonCount": 6
+            },
+            {
+              "width": 320,
+              "buttonCount": 6
+            },
+            {
+              "width": 160,
+              "buttonCount": 5
+            },
+            {
+              "width": 120,
+              "buttonCount": 3
+            },
+            {
+              "width": 320,
+              "buttonCount": 6
+            },
+            {
+              "width": 520,
+              "buttonCount": 6
+            }
+          ]
+        },
+        {
+          "id": "A4. Editor file, draft, caret and persisted preferences",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": {
+            "editorSameNodeAndCaret": [
+              true,
+              2,
+              7
+            ],
+            "document": "notes.md",
+            "persistedDraft": "independent QA note",
+            "persistedChildren": [
+              "Search",
+              "Events"
+            ],
+            "outsideDismissFocus": "Notes editor"
+          }
+        },
+        {
+          "id": "A5. Four theme scans of the workbench and open chooser",
+          "pass": true,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "externalRequests": [],
+          "observed": [
+            {
+              "theme": "light",
+              "selectedStyle": {
+                "background": "rgb(239, 241, 243)",
+                "foreground": "rgb(31, 35, 40)"
+              },
+              "states": [
+                {
+                  "state": "Workbench with selected signal and source line",
+                  "violations": []
+                },
+                {
+                  "state": "All views chooser open",
+                  "violations": []
+                }
+              ]
+            },
+            {
+              "theme": "dark",
+              "selectedStyle": {
+                "background": "rgb(50, 56, 66)",
+                "foreground": "rgb(215, 218, 224)"
+              },
+              "states": [
+                {
+                  "state": "Workbench with selected signal and source line",
+                  "violations": []
+                },
+                {
+                  "state": "All views chooser open",
+                  "violations": []
+                }
+              ]
+            },
+            {
+              "theme": "hc-light",
+              "selectedStyle": {
+                "background": "rgb(221, 221, 221)",
+                "foreground": "rgb(0, 0, 0)"
+              },
+              "states": [
+                {
+                  "state": "Workbench with selected signal and source line",
+                  "violations": []
+                },
+                {
+                  "state": "All views chooser open",
+                  "violations": []
+                },
+                {
+                  "state": "Analysis / Events after parent and child switch",
+                  "violations": []
+                }
+              ]
+            },
+            {
+              "theme": "hc-dark",
+              "selectedStyle": {
+                "background": "rgb(38, 38, 38)",
+                "foreground": "rgb(255, 255, 255)"
+              },
+              "states": [
+                {
+                  "state": "Workbench with selected signal and source line",
+                  "violations": []
+                },
+                {
+                  "state": "All views chooser open",
+                  "violations": []
+                },
+                {
+                  "state": "Analysis / Events after parent and child switch",
+                  "violations": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "open": [
+        "Native Code-OSS primary/AuxiliaryWindow and OS-specific host commands",
+        "Windows native and screen-reader manual review",
+        "Product-owner visual signoff"
+      ],
+      "pass": true
+    }
+  ],
+  "pinnedPreviewRegressions": [
+    {
+      "html": "n07-container-atlas.html",
+      "sha256": "dce71e9335f3afb1851047adcff91369d8d1215e5da07b5f29e5b33dd9e8c7d7",
+      "network": [],
+      "errors": [],
+      "engine": "chromium",
+      "browser": "158.0.8127.0",
+      "master": "CAP-B",
+      "detail": "CAP-A",
+      "compact": {
+        "scrollHeight": 547,
+        "clientHeight": 481,
+        "top": 0,
+        "tabIndex": 0,
+        "label": "Capture preview content",
+        "role": "region",
+        "focused": true
+      },
+      "afterPage": {
+        "scrollHeight": 547,
+        "clientHeight": 481,
+        "top": 22,
+        "tabIndex": 0,
+        "label": "Capture preview content",
+        "role": "region",
+        "focused": true
+      },
+      "wrap": true,
+      "reverse": true,
+      "large": {
+        "scrollHeight": 547,
+        "clientHeight": 547,
+        "top": 0,
+        "tabIndex": -1,
+        "label": null,
+        "role": null,
+        "focused": false
+      },
+      "restored": {
+        "scrollHeight": 547,
+        "clientHeight": 481,
+        "top": 0,
+        "tabIndex": 0,
+        "label": "Capture preview content",
+        "role": "region",
+        "focused": false
+      },
+      "focusReturned": true,
+      "assertions": {
+        "pinnedId": true,
+        "overflowIsFocusable": true,
+        "pageDown": true,
+        "wrap": true,
+        "resize": true,
+        "focusReturn": true,
+        "noErrors": true
+      },
+      "passed": true
+    },
+    {
+      "html": "n07-container-atlas.html",
+      "sha256": "dce71e9335f3afb1851047adcff91369d8d1215e5da07b5f29e5b33dd9e8c7d7",
+      "network": [],
+      "errors": [],
+      "engine": "firefox",
+      "browser": "146.0.1",
+      "master": "CAP-B",
+      "detail": "CAP-A",
+      "compact": {
+        "scrollHeight": 557,
+        "clientHeight": 481,
+        "top": 0,
+        "tabIndex": 0,
+        "label": "Capture preview content",
+        "role": "region",
+        "focused": true
+      },
+      "afterPage": {
+        "scrollHeight": 557,
+        "clientHeight": 481,
+        "top": 54,
+        "tabIndex": 0,
+        "label": "Capture preview content",
+        "role": "region",
+        "focused": true
+      },
+      "wrap": true,
+      "reverse": true,
+      "large": {
+        "scrollHeight": 557,
+        "clientHeight": 557,
+        "top": 0,
+        "tabIndex": -1,
+        "label": null,
+        "role": null,
+        "focused": true
+      },
+      "restored": {
+        "scrollHeight": 557,
+        "clientHeight": 481,
+        "top": 0,
+        "tabIndex": 0,
+        "label": "Capture preview content",
+        "role": "region",
+        "focused": true
+      },
+      "focusReturned": true,
+      "assertions": {
+        "pinnedId": true,
+        "overflowIsFocusable": true,
+        "pageDown": true,
+        "wrap": true,
+        "resize": true,
+        "focusReturn": true,
+        "noErrors": true
+      },
+      "passed": true
+    }
+  ],
+  "initialBuildFindings": [
+    {
+      "tarballSha256": "c685e2b646421117ca62eeb6207adb561d995b9c21482cd0a216aebadbb60561",
+      "atlasSha256": "a867ffbd93c3532536b1a90a7e8d6879b67c0918f46640d0995e2dab7ea123a1",
+      "observation": "End focused the third button outside a 62 px rail. Seven adjacent 22 px Explorer fixture targets triggered axe target-size.",
+      "disposition": "Resolved and replayed on the accepted hashes"
+    }
+  ],
+  "source_baseline": {
+    "alpha4KitDriveId": "1LGf2H62Yq3DIkAzXScBqfbcDpQLvwpfx",
+    "alpha4KitSha256": "eb53abbb1c42013dbf95ea6fb3f42edc0606d043aac48bf7a1e1d9ca5e9c8bfa",
+    "qaLegacyRunnerSha256": "3fe2f4b6f1dd76c666dde6cc371d3f450c7385bd8f9a400bdc55dc72152fb909",
+    "legacyConsumerLockSha256": "9c218eea42374b46e663c7760df4746921ef4bd32b7fa98270e986820775f945",
+    "publicConsumerLockSha256": "40bfd1b55d34bb64f2c72e4dd477102c809c2784aab03e406911fff52e8ec3f0"
+  },
+  "remainingGates": {
+    "productOwner": "Approve the two-level layout and density against the wireframe",
+    "CodeOSSHostOwner": "Supply a fork revision, Windows build, real primary/AuxiliaryWindow and command binding observations",
+    "accessibilityOwner": "Run the target screen reader/version on the native windows and record announcements and focus return",
+    "releaseOwner": "Decide selected package and consumer scope independently of this Dev verification"
+  },
+  "cacheReadTelemetry": "unmeasured"
+}

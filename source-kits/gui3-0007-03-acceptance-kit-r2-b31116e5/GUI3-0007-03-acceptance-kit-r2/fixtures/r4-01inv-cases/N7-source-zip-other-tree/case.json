@@ -1,0 +1,33 @@
+{
+  "expect": "fail",
+  "layer": "source tree (repo ZIP vs recorded tree / bundle)",
+  "blessed": true,
+  "log": [
+    "repository ZIP replaced by bytes of GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.zip",
+    "test-only outer receipt: GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip -> f67cace93d99091efa9c6daf58b8dbfe2716c2cccde5f5f84ff6b2d5b0772b3a",
+    "test-only snapshot: releases/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip node(s) ['16gphmlB051Q_r2I0ppPjEtKbuExsCQMC'] digest/bytes set to the candidate file"
+  ],
+  "change": "repo ZIP from a different Git tree under the expected name, with a matching test receipt",
+  "mustMention": [
+    [
+      "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip",
+      "tree"
+    ],
+    [
+      "20d8a05f2785d3a21c32559a1b9d2b5430042c0b",
+      "2ce48023a311d4c1219e8e675325c08116480d73"
+    ]
+  ],
+  "id": "N7-source-zip-other-tree",
+  "inputs": {
+    "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "cf133290d79a260811d505a2f2b413a65500285ad1f76366b614c133c2c5e682",
+    "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "f67cace93d99091efa9c6daf58b8dbfe2716c2cccde5f5f84ff6b2d5b0772b3a",
+    "drive-inventory.json": "76e2c70980091f4efc588923d0873916d05b51daa510b6da077de9aec6ac31b2"
+  },
+  "delivery": {
+    "receipt": "GUI3-Latest-Standard-2026-11-30-r4.sha256",
+    "runtime": "GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip",
+    "repo": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip",
+    "bundle": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle"
+  }
+}

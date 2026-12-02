@@ -1,0 +1,38 @@
+# Executor 03 | Independent static and browser review
+
+GUI3 Iteration 0011 · Claude Opus 5.5 · Independent reviewer
+
+Prepare your own expected inventory and observable outcomes from the shipped r5 bytes. Start this preflight before the builders return. Own only the independent test evidence, verdict and matrix. Keep the test run read-only toward the frozen source.
+
+File work in [your 03 output folder](https://drive.google.com/drive/folders/1Fr9YcYnzcwAfASVd04czGZJLpF0bYmaE). The [planner’s blueprint](https://docs.google.com/document/d/1oXSf9CHWB-X4XImhfvRzpH9D1DHuKNFbARH6coU_cJk/edit) names all four writers and explains which handoffs unlock the next step. Use the [v7 development router](https://docs.google.com/document/d/1NVF5VtJ6WIXInSWaYUb7HXedQMyip4MaxQlMG3O0ZPA/edit) and [six-phase playbook](https://docs.google.com/document/d/1aEsfCouKDkaHEaaXWAYncI-CZZ-pc_S16BaSQ8Mti80/edit) for role and phase guidance. Follow the [Reviewer contract](https://docs.google.com/document/d/193qh_tfAw3YBYaBba45obBQc1UM8y1UqdGzK_vFffzA/edit) and [released UI standard](https://docs.google.com/document/d/15W0xZJAdKRI3ohNMtbQ9pHqaV8rgDQzNDCRajaBQw18/edit).
+
+## Starting revision
+
+Verify the [r5 Git bundle](https://drive.google.com/file/d/1s5FyED4fxDISB662z1lupTVjZjY_buLT/view) against SHA-256 `e7461b1b288b17b6f9ca171fa715b7a1de8dade3a0a621f80a0253f165b72d32`. Clone it, check out `release/repo-2026-12-01-r5`, and verify commit `6db2fa4720dd21761ae8a3631e52c732efa4282a` and tree `a388390d65d9bb4f3720c91554321b701d8497e8`. Open the root `AGENTS.md`, the package instructions and `config/package-catalog.json`. The [working suite](https://drive.google.com/file/d/1hLHr2B9NfN-hxf_i_Idy_Cn2TouemEJG/view) contains the shipped tarballs, versioned Atlases and compatibility consumer. The [Developer Starter](https://drive.google.com/file/d/188M3MYAHEZDToMuaWy_BWyD3KnjAaDPo/view) contains the offline React, lint and QA example.
+
+Use released r5 as the common base. The [0010 F2 receipt](https://docs.google.com/document/d/1L85bnbVgQtNZr0nfg9aU3NaasaiptpmC/edit) records a Dev HOLD. Its candidate-only constitution, generated catalogs and commands have their own owner and review.
+
+## Phase 3 | Static review of the freeze
+
+Before reading the builders’ results, list the 13 selected identities and their versions, the standalone and shared N07 uses, held N12 and expected cases for tools/foundations. Preserve this expectation as a dated file. Include your own Tree → Forms and Table → Charts observations. The [package quality plan](https://docs.google.com/document/d/1jKLv0QPhTd98tOTSSzNrgkThKq_Q4AyAVITzSflqTwo/edit) and [Distribution register](https://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit#gid=480263902) define the selection scope.
+
+Open [04’s output folder](https://drive.google.com/drive/folders/1jXvTSLnY59qCF8JDWIPvpIIWXNvsXMHE) and resolve `0011-04-LATEST-FREEZE.md` to its immutable receipt and ZIP. Verify the downloaded byte count and SHA-256, release base, staged commit, tree, dependency lock and both patches. Reconstruct the checkout from those inputs. An r5-only run is preflight. A new freeze requires a new matched verdict and matrix.
+
+Run `npm run conformance:full` without a filter and compare the entire observed population with your expectation. Independently install representative archives, exercise public exports, rerun applicable registry generation twice and check Git drift. Inspect 02’s replay of package-guide controls and its stated availability on r5. In disposable copies prove that a missing required package, stale result, missing Firefox run and broken focus return each cause the full gate to fail. Restore and replay each control.
+
+## Phase 4 | Independent Playwright and visual checks
+
+Run all required case/profile rows. Replay these flows independently in actual Chromium and Firefox with external requests blocked. Capture browser versions, console/page errors, external requests and the failed-attempt trace.
+
+**Standalone N07 alpha.5.** Workspace → Search → Analysis → Workspace restores Search. Open and dismiss the chooser with Escape. Verify the exact opener regains visible focus. Measure the narrow pane.
+
+**Shared N07 alpha.3.** Select ID 0 in Tree, edit the Forms draft, then submit an invalid collapsed field. Inspect field visibility, focus and draft identity. Open a chart from Table row 0, read a value, then close and verify focus returns to the same trigger. Attribute the result to the actual bridge and renderer.
+
+**Async state and accessibility.** Observe loading, empty, recoverable error, retry, stale-with-retained-data and populated ID 0. Exercise keyboard and pointer input. Verify the intentionally unnamed control triggers the expected axe finding. Measure compact geometry, readable truncation, scroll and clipped overlays at 320/360/520 px of allocated pane plus desktop. Cover light, dark and both high-contrast profiles according to the register.
+
+Compare screenshots to an identified visual baseline with the same browser, font, viewport, theme and device scale. Same-build repeats prove repeatability only. A Storybook fixture can establish its isolated state. Exercise integrated focus and selection in the packed host. For a native Code-OSS or screen-reader claim, require the actual host/build, OS, window, assistive technology and observed result. Carry unavailable required checks as BLOCKED with owner and replay.
+
+## Handoff to 04
+
+File `0011-03-verdict.md` and `0011-03-matrix.json` with the identical freeze SHA-256, commit and tree. Report passed/required counts by population, actual commands/exits, linked evidence per row, owner and exact rerun. List checker defects separately from failures of the package under test. Issue APPROVED only when all required Phase 3–4 rows for the stated scope pass. Otherwise file HOLD with the smallest reproducible failure. Identify Phase 5 as 04’s next gate. Send both links to [04](https://docs.google.com/document/d/1udM2P4WVYddGYWzobcXyjnHG3qzgmgEWrd_abV5d74c/edit). Use the four literal handoff headings `Layers Touched:`, `Registry Items Reused / Added:`, `Verification Proof:` and `Overrides / Gaps / Follow-ups:`. For each proof give the revision, exact command, literal exit code (for example `exit 1`), expected and observed result, and log. For each gap give the owner and exact replay.
+

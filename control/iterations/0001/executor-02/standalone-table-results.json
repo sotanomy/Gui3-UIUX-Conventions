@@ -1,0 +1,657 @@
+{
+  "iteration": "0001",
+  "executor": {
+    "slot": "02",
+    "agent": "Gemini Carbon B",
+    "role": "Build the N10 chart-detail fixture (Phase 1: Standalone N10 verification with N11 absent)"
+  },
+  "candidate": {
+    "nodeId": "N10",
+    "package": "@gui3/table",
+    "version": "0.1.0-alpha.2",
+    "tarball": "gui3-table-0.1.0-alpha.2.tgz",
+    "driveFileId": "1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl",
+    "driveUrl": "https://drive.google.com/file/d/1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl/view",
+    "bytes": 35231,
+    "sha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+    "repacked": false,
+    "nodeGraphDriveId": "1Nm87FRa8SbLxKzLH_y3dbHtHXWm_83oS",
+    "nodeGraphSha256": "e7e0f36875964ec369fcb9cfe055a801a41707e0cfc1af1b54df25a88372f20f",
+    "registryPath": "./registry/table.registry.json",
+    "registrySha256": "e9ee0248b81fdecf0abd28f20eb3791e662dce57309127f9b74012fcfcbb9750",
+    "offlineTableAtlas": {
+      "filename": "GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+      "driveFileId": "1PZKVL8mK13QRwntZTT8bsQq6NcZh-1JW",
+      "driveUrl": "https://drive.google.com/file/d/1PZKVL8mK13QRwntZTT8bsQq6NcZh-1JW/view",
+      "sha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d"
+    },
+    "priorVerificationReport": {
+      "filename": "N10-Table-Verification-0.1.0-alpha.2.html",
+      "driveFileId": "1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s",
+      "driveUrl": "https://drive.google.com/file/d/1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s/view"
+    }
+  },
+  "distinctReferencePackage": {
+    "package": "@table-atlas/configured-table",
+    "version": "2.7.3",
+    "sha256": "253afb0675525733cae58b574fe26f5ded57ebb01cb9a8baa0a73be40876af44",
+    "referenceFolderUrl": "https://drive.google.com/drive/folders/1wPM3XNqiDS9xlfwwr0KfMLg6VNEdDn1O",
+    "installedInConsumer": false,
+    "note": "Table Atlas 2.7.3 (@table-atlas/configured-table@2.7.3) is the separate design reference and is not @gui3/table@0.1.0-alpha.2."
+  },
+  "n11IndependenceCheck": {
+    "n11Installed": false,
+    "absentPackagesVerified": [
+      "@gui3/charts",
+      "echarts",
+      "@gui3/echarts-offline-bridge",
+      "@table-atlas/configured-table"
+    ],
+    "nodeGraphLinks": {
+      "deliveryIndependent": true,
+      "runtime": [],
+      "peer": [
+        "N03",
+        "N05",
+        "N06",
+        "N07"
+      ],
+      "dev": [
+        "N04",
+        "N13"
+      ]
+    },
+    "passed": true
+  },
+  "environment": {
+    "os": "Linux 6.12.105+ (x86_64)",
+    "node": "v18.20.4",
+    "browser": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+    "firefoxAvailableOnVm": false,
+    "offlineNetworkingBlockedViaCdp": true,
+    "documentLoadMechanism": "CDP Page.setDocumentContent over about:blank with Network.emulateNetworkConditions(offline=True)",
+    "reactRuntime": "19.2.0",
+    "reactDomRuntime": "19.2.0",
+    "echartsRuntime": "absent (not installed in standalone N10 consumer)",
+    "bundler": "esbuild-wasm@0.28.2",
+    "n13Qa": "@gui3/qa@0.1.0-alpha.1 (sha256: af1ad29b20490988d6d226d675640e63acfe9f10cdd325222975746991b1fbec)",
+    "standardsPin": "@gui3/standards@0.4.1 (sha256: 5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08)",
+    "lintPin": "@gui3/lint@0.1.0 (sha256: ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51)",
+    "cacheUsage": "unmeasured"
+  },
+  "dependencyTree": {
+    "installCommand": "npm install --offline --no-audit --no-fund --strict-peer-deps --cache <empty-temp-cache>",
+    "packageLockSha256": "5c5cddfe546bb1ceaf5d64f9d0028019ea4ce3f4288e5ea3d9a625b7c6216f4d",
+    "resolvedPeers": {
+      "@gui3/tokens": "0.4.0",
+      "@gui3/ux-core": "0.1.0",
+      "@gui3/primitives": "0.1.0-alpha.2",
+      "@gui3/containers": "0.1.0-alpha.3",
+      "react": "19.2.0",
+      "react-dom": "19.2.0"
+    },
+    "resolvedRuntimeDependencies": {
+      "@tanstack/react-table": "9.3.1",
+      "@tanstack/react-virtual": "3.14.28",
+      "@tanstack/react-store": "0.11.4",
+      "@tanstack/store": "0.11.3",
+      "@tanstack/table-core": "9.3.1"
+    },
+    "vendorArchiveSha256": {
+      "gui3-table-0.1.0-alpha.2.tgz": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "gui3-tokens-0.4.0.tgz": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d",
+      "gui3-ux-core-0.1.0.tgz": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf",
+      "gui3-primitives-0.1.0-alpha.2.tgz": "2fe4ae5fa609c3d8458a6b1e31e2f8b1ecec86267cad1315ba171d4c45dfc428",
+      "gui3-containers-0.1.0-alpha.3.tgz": "fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e",
+      "react-19.2.0.tgz": "4de5ae8fd4773b2356f95a22e58cb154a161c35376aef7c006490fb964556d66",
+      "react-dom-19.2.0.tgz": "6c47e801364162210540ccee8bc5d813e032ae361ba4e2be72102e76093ecf5b",
+      "scheduler-0.27.0.tgz": "ab26ce35ce4032f04b78cfc5bbb4cfe13358e9fe7a5433a8aa6315c3debc5095",
+      "use-sync-external-store-1.7.0.tgz": "4f62a44660396a55417322fb0c71c14413b784192e4cd18acfec6bdf3157e359",
+      "tanstack-react-table-9.3.1.tgz": "1065d9ce5603ff52b7207dacea492bc7eb4ed95b56dbcee903eb0a4efd32e3aa",
+      "tanstack-table-core-9.3.1.tgz": "719995a9db209370ab724d3ea9d56cc3156ceeba9fba42fc5979c49babc254fb",
+      "tanstack-react-virtual-3.14.28.tgz": "a7009cbb49409c12e7b6c316c23c4ce1fc56719b0f4f65d7156682b025b0764f",
+      "tanstack-virtual-core-3.19.13.tgz": "4a85771a886c85d88d680f788c8a37a35d550e4cf4ee866d2de7032e3574dea5",
+      "tanstack-react-store-0.11.4.tgz": "927b144a2e53650d118678173f9cc48e7b29fad4981b98b211aed7323f94233a",
+      "tanstack-store-0.11.3.tgz": "fa21f3998717fc748dc337b78089464c7676f6f88e4359ab09c187eea3d3ea64"
+    },
+    "npmLsText": "gui3-n10-standalone-consumer@0.0.0 /working_dir/c_3a9e564855967032/work/n10-standalone-consumer\n\u251c\u2500\u252c @gui3/containers@0.1.0-alpha.3\n\u2502 \u251c\u2500\u2500 @gui3/primitives@0.1.0-alpha.2 deduped\n\u2502 \u251c\u2500\u2500 @gui3/tokens@0.4.0 deduped\n\u2502 \u251c\u2500\u2500 @gui3/ux-core@0.1.0 deduped\n\u2502 \u251c\u2500\u2500 react-dom@19.2.0 deduped\n\u2502 \u2514\u2500\u2500 react@19.2.0 deduped\n\u251c\u2500\u252c @gui3/primitives@0.1.0-alpha.2\n\u2502 \u251c\u2500\u2500 @gui3/tokens@0.4.0 deduped\n\u2502 \u251c\u2500\u2500 @gui3/ux-core@0.1.0 deduped\n\u2502 \u251c\u2500\u2500 react-dom@19.2.0 deduped\n\u2502 \u2514\u2500\u2500 react@19.2.0 deduped\n\u251c\u2500\u252c @gui3/table@0.1.0-alpha.2\n\u2502 \u251c\u2500\u2500 @gui3/containers@0.1.0-alpha.3 deduped\n\u2502 \u251c\u2500\u2500 @gui3/primitives@0.1.0-alpha.2 deduped\n\u2502 \u251c\u2500\u2500 @gui3/tokens@0.4.0 deduped\n\u2502 \u251c\u2500\u2500 @gui3/ux-core@0.1.0 deduped\n\u2502 \u251c\u2500\u2500 @tanstack/react-store@0.11.4 deduped\n\u2502 \u251c\u2500\u2500 @tanstack/react-table@9.3.1 deduped\n\u2502 \u251c\u2500\u2500 @tanstack/react-virtual@3.14.28 deduped\n\u2502 \u251c\u2500\u2500 @tanstack/store@0.11.3 deduped\n\u2502 \u251c\u2500\u2500 @tanstack/table-core@9.3.1 deduped\n\u2502 \u251c\u2500\u2500 react-dom@19.2.0 deduped\n\u2502 \u2514\u2500\u2500 react@19.2.0 deduped\n\u251c\u2500\u2500 @gui3/tokens@0.4.0\n\u251c\u2500\u252c @gui3/ux-core@0.1.0\n\u2502 \u251c\u2500\u2500 @gui3/tokens@0.4.0 deduped\n\u2502 \u251c\u2500\u2500 react-dom@19.2.0 deduped\n\u2502 \u2514\u2500\u2500 react@19.2.0 deduped\n\u251c\u2500\u252c @tanstack/react-store@0.11.4\n\u2502 \u251c\u2500\u2500 @tanstack/store@0.11.3 deduped\n\u2502 \u251c\u2500\u2500 UNMET OPTIONAL DEPENDENCY @types/react@*\n\u2502 \u251c\u2500\u2500 react-dom@19.2.0 deduped\n\u2502 \u251c\u2500\u2500 react@19.2.0 deduped\n\u2502 \u2514\u2500\u2500 use-sync-external-store@1.7.0 deduped\n\u251c\u2500\u252c @tanstack/react-table@9.3.1\n\u2502 \u251c\u2500\u2500 @tanstack/react-store@0.11.4 deduped\n\u2502 \u251c\u2500\u2500 @tanstack/table-core@9.3.1 deduped\n\u2502 \u2514\u2500\u2500 react@19.2.0 deduped\n\u251c\u2500\u252c @tanstack/react-virtual@3.14.28\n\u2502 \u251c\u2500\u2500 @tanstack/virtual-core@3.19.13 deduped\n\u2502 \u251c\u2500\u2500 react-dom@19.2.0 deduped\n\u2502 \u2514\u2500\u2500 react@19.2.0 deduped\n\u251c\u2500\u2500 @tanstack/store@0.11.3\n\u251c\u2500\u252c @tanstack/table-core@9.3.1\n\u2502 \u2514\u2500\u2500 @tanstack/store@0.11.3 deduped\n\u251c\u2500\u2500 @tanstack/virtual-core@3.19.13\n\u251c\u2500\u252c react-dom@19.2.0\n\u2502 \u251c\u2500\u2500 react@19.2.0 deduped\n\u2502 \u2514\u2500\u2500 scheduler@0.27.0 deduped\n\u251c\u2500\u2500 react@19.2.0\n\u251c\u2500\u2500 scheduler@0.27.0\n\u2514\u2500\u252c use-sync-external-store@1.7.0\n  \u2514\u2500\u2500 react@19.2.0 deduped",
+    "npmLsJson": {
+      "version": "0.0.0",
+      "name": "gui3-n10-standalone-consumer",
+      "dependencies": {
+        "@gui3/containers": {
+          "version": "0.1.0-alpha.3",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/gui3-containers-0.1.0-alpha.3.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@gui3/primitives": {
+              "version": "0.1.0-alpha.2"
+            },
+            "@gui3/tokens": {
+              "version": "0.4.0"
+            },
+            "@gui3/ux-core": {
+              "version": "0.1.0"
+            },
+            "react-dom": {
+              "version": "19.2.0"
+            },
+            "react": {
+              "version": "19.2.0"
+            }
+          }
+        },
+        "@gui3/primitives": {
+          "version": "0.1.0-alpha.2",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/gui3-primitives-0.1.0-alpha.2.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@gui3/tokens": {
+              "version": "0.4.0"
+            },
+            "@gui3/ux-core": {
+              "version": "0.1.0"
+            },
+            "react-dom": {
+              "version": "19.2.0"
+            },
+            "react": {
+              "version": "19.2.0"
+            }
+          }
+        },
+        "@gui3/table": {
+          "version": "0.1.0-alpha.2",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/gui3-table-0.1.0-alpha.2.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@gui3/containers": {
+              "version": "0.1.0-alpha.3"
+            },
+            "@gui3/primitives": {
+              "version": "0.1.0-alpha.2"
+            },
+            "@gui3/tokens": {
+              "version": "0.4.0"
+            },
+            "@gui3/ux-core": {
+              "version": "0.1.0"
+            },
+            "@tanstack/react-store": {
+              "version": "0.11.4"
+            },
+            "@tanstack/react-table": {
+              "version": "9.3.1"
+            },
+            "@tanstack/react-virtual": {
+              "version": "3.14.28"
+            },
+            "@tanstack/store": {
+              "version": "0.11.3"
+            },
+            "@tanstack/table-core": {
+              "version": "9.3.1"
+            },
+            "react-dom": {
+              "version": "19.2.0"
+            },
+            "react": {
+              "version": "19.2.0"
+            }
+          }
+        },
+        "@gui3/tokens": {
+          "version": "0.4.0",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/gui3-tokens-0.4.0.tgz",
+          "overridden": false
+        },
+        "@gui3/ux-core": {
+          "version": "0.1.0",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/gui3-ux-core-0.1.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@gui3/tokens": {
+              "version": "0.4.0"
+            },
+            "react-dom": {
+              "version": "19.2.0"
+            },
+            "react": {
+              "version": "19.2.0"
+            }
+          }
+        },
+        "@tanstack/react-store": {
+          "version": "0.11.4",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/tanstack-react-store-0.11.4.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@tanstack/store": {
+              "version": "0.11.3"
+            },
+            "@types/react": {},
+            "react-dom": {
+              "version": "19.2.0"
+            },
+            "react": {
+              "version": "19.2.0"
+            },
+            "use-sync-external-store": {
+              "version": "1.7.0"
+            }
+          }
+        },
+        "@tanstack/react-table": {
+          "version": "9.3.1",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/tanstack-react-table-9.3.1.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@tanstack/react-store": {
+              "version": "0.11.4"
+            },
+            "@tanstack/table-core": {
+              "version": "9.3.1"
+            },
+            "react": {
+              "version": "19.2.0"
+            }
+          }
+        },
+        "@tanstack/react-virtual": {
+          "version": "3.14.28",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/tanstack-react-virtual-3.14.28.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@tanstack/virtual-core": {
+              "version": "3.19.13"
+            },
+            "react-dom": {
+              "version": "19.2.0"
+            },
+            "react": {
+              "version": "19.2.0"
+            }
+          }
+        },
+        "@tanstack/store": {
+          "version": "0.11.3",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/tanstack-store-0.11.3.tgz",
+          "overridden": false
+        },
+        "@tanstack/table-core": {
+          "version": "9.3.1",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/tanstack-table-core-9.3.1.tgz",
+          "overridden": false,
+          "dependencies": {
+            "@tanstack/store": {
+              "version": "0.11.3"
+            }
+          }
+        },
+        "@tanstack/virtual-core": {
+          "version": "3.19.13",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/tanstack-virtual-core-3.19.13.tgz",
+          "overridden": false
+        },
+        "react-dom": {
+          "version": "19.2.0",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/react-dom-19.2.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "react": {
+              "version": "19.2.0"
+            },
+            "scheduler": {
+              "version": "0.27.0"
+            }
+          }
+        },
+        "react": {
+          "version": "19.2.0",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/react-19.2.0.tgz",
+          "overridden": false
+        },
+        "scheduler": {
+          "version": "0.27.0",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/scheduler-0.27.0.tgz",
+          "overridden": false
+        },
+        "use-sync-external-store": {
+          "version": "1.7.0",
+          "resolved": "file:/working_dir/c_3a9e564855967032/work/n10-standalone-consumer/vendor/use-sync-external-store-1.7.0.tgz",
+          "overridden": false,
+          "dependencies": {
+            "react": {
+              "version": "19.2.0"
+            }
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "packageExportsAndIdentity": {
+      "status": "passed",
+      "verifiedExports": [
+        "@gui3/table",
+        "@gui3/table/styles.css",
+        "@gui3/table/registry/table.registry.json",
+        "@gui3/table/registry/table.registry.schema.json",
+        "@gui3/table/registry/node.graph.schema.json",
+        "@gui3/table/node.graph.json",
+        "@gui3/table/package.json"
+      ]
+    },
+    "jsonSchemasAndRegistryRecipes": {
+      "status": "passed",
+      "registrySchemaDraft07Valid": true,
+      "nodeGraphSchemaDraft07Valid": true,
+      "recipesCount": 8,
+      "allRecipesBundledWithoutN11": true,
+      "recipes": [
+        {
+          "name": "register-local-browse-single",
+          "path": "RegisterMap.tsx",
+          "sourceBytes": 9190,
+          "bundledBytes": 188055,
+          "passed": true
+        },
+        {
+          "name": "register-local-browse-bulk",
+          "path": "RegisterMap.tsx",
+          "sourceBytes": 9188,
+          "bundledBytes": 188053,
+          "passed": true
+        },
+        {
+          "name": "register-local-edit-single",
+          "path": "RegisterMap.tsx",
+          "sourceBytes": 9188,
+          "bundledBytes": 188053,
+          "passed": true
+        },
+        {
+          "name": "register-local-edit-bulk",
+          "path": "RegisterMap.tsx",
+          "sourceBytes": 9186,
+          "bundledBytes": 188051,
+          "passed": true
+        },
+        {
+          "name": "register-server-browse-single",
+          "path": "RegisterMap.tsx",
+          "sourceBytes": 9191,
+          "bundledBytes": 188056,
+          "passed": true
+        },
+        {
+          "name": "register-server-browse-bulk",
+          "path": "RegisterMap.tsx",
+          "sourceBytes": 9189,
+          "bundledBytes": 188054,
+          "passed": true
+        },
+        {
+          "name": "register-server-edit-single",
+          "path": "RegisterMap.tsx",
+          "sourceBytes": 9189,
+          "bundledBytes": 188054,
+          "passed": true
+        },
+        {
+          "name": "register-server-edit-bulk",
+          "path": "RegisterMap.tsx",
+          "sourceBytes": 9187,
+          "bundledBytes": 188052,
+          "passed": true
+        }
+      ]
+    },
+    "selectionAndClientQueryEngine": {
+      "status": "passed",
+      "numericRowIdZeroExplicitSelection": true,
+      "numericRowIdZeroMatchingExclusion": true,
+      "multiWordCrossColumnSearch": true,
+      "exactFacetZeroCountsPreserved": true,
+      "nullValuesSortedLast": true,
+      "ssrRenderToStaticMarkup": true
+    },
+    "offlineStandaloneConsumerBrowser": {
+      "status": "passed",
+      "externalHttpRequests": [],
+      "severeConsoleErrors": [],
+      "profilesTested": 12,
+      "geometryAll12ProfilesPassed": true,
+      "n13A11yAll12ProfilesPassed": true,
+      "narrow320pxToolbarAndZeroShift": {
+        "widthModeAt320px": "icons",
+        "toolbarHeightAt320px": 40,
+        "headerShiftPxOnFilterOpen": 0,
+        "passed": true
+      },
+      "reactiveIsolation": {
+        "hover": {
+          "targetRowRenders": 0,
+          "siblingRowRenders": 0,
+          "toolbarRenders": 0
+        },
+        "toggleRow0": {
+          "targetRowRenders": 1,
+          "siblingRowRenders": 0,
+          "toolbarRenders": 0
+        },
+        "passed": true
+      },
+      "keyboardColumnResize": {
+        "beforePx": 160,
+        "afterPx": 172,
+        "passed": true
+      },
+      "standaloneChartDetailSlotWithoutN11": {
+        "dialogOpen": true,
+        "slotText": "SYS_CONTROL standalone slot (id=0)Sample value: 0 (no @gui3/charts installed)Close detail",
+        "activeAriaLabel": "Open chart detail for History",
+        "activeTag": "BUTTON",
+        "dialogClosed": true,
+        "ownerRowId": "0",
+        "returnedToOriginatingButton": true,
+        "passed": true
+      },
+      "profileMatrix": [
+        {
+          "theme": "light",
+          "density": "compact",
+          "headerPx": 28,
+          "rowPx": 32,
+          "toolbarPx": 40,
+          "geometryPassed": true,
+          "n13Violations": 0,
+          "a11yPassed": true
+        },
+        {
+          "theme": "light",
+          "density": "comfortable",
+          "headerPx": 36,
+          "rowPx": 36,
+          "toolbarPx": 44,
+          "geometryPassed": true,
+          "n13Violations": 0,
+          "a11yPassed": true
+        },
+        {
+          "theme": "light",
+          "density": "touch",
+          "headerPx": 44,
+          "rowPx": 44,
+          "toolbarPx": 52,
+          "geometryPassed": true,
+          "n13Violations": 0,
+          "a11yPassed": true
+        },
+        {
+          "theme": "dark",
+          "density": "compact",
+          "headerPx": 28,
+          "rowPx": 32,
+          "toolbarPx": 40,
+          "geometryPassed": true,
+          "n13Violations": 0,
+          "a11yPassed": true
+        },
+        {
+          "theme": "dark",
+          "density": "comfortable",
+          "headerPx": 36,
+          "rowPx": 36,
+          "toolbarPx": 44,
+          "geometryPassed": true,
+          "n13Violations": 0,
+          "a11yPassed": true
+        },
+        {
+          "theme": "dark",
+          "density": "touch",
+          "headerPx": 44,
+          "rowPx": 44,
+          "toolbarPx": 52,
+          "geometryPassed": true,
+          "n13Violations": 0,
+          "a11yPassed": true
+        },
+        {
+          "theme": "hc-light",
+          "density": "compact",
+          "headerPx": 28,
+          "rowPx": 32,
+          "toolbarPx": 40,
+          "geometryPassed": true,
+          "n13Violations": 0,
+          "a11yPassed": true
+        },
+        {
+          "theme": "hc-light",
+          "density": "comfortable",
+          "headerPx": 36,
+          "rowPx": 36,
+          "toolbarPx": 44,
+          "geometryPassed": true,
+          "n13Violations": 0,
+          "a11yPassed": true
+        },
+        {
+          "theme": "hc-light",
+          "density": "touch",
+          "headerPx": 44,
+          "rowPx": 44,
+          "toolbarPx": 52,
+          "geometryPassed": true,
+          "n13Violations": 0,
+          "a11yPassed": true
+        },
+        {
+          "theme": "hc-dark",
+          "density": "compact",
+          "headerPx": 28,
+          "rowPx": 32,
+          "toolbarPx": 40,
+          "geometryPassed": true,
+          "n13Violations": 0,
+          "a11yPassed": true
+        },
+        {
+          "theme": "hc-dark",
+          "density": "comfortable",
+          "headerPx": 36,
+          "rowPx": 36,
+          "toolbarPx": 44,
+          "geometryPassed": true,
+          "n13Violations": 0,
+          "a11yPassed": true
+        },
+        {
+          "theme": "hc-dark",
+          "density": "touch",
+          "headerPx": 44,
+          "rowPx": 44,
+          "toolbarPx": 52,
+          "geometryPassed": true,
+          "n13Violations": 0,
+          "a11yPassed": true
+        }
+      ]
+    },
+    "offlineTableAtlasPlayground": {
+      "status": "passed",
+      "file": "GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+      "driveFileId": "1PZKVL8mK13QRwntZTT8bsQq6NcZh-1JW",
+      "externalHttpRequests": [],
+      "severeConsoleErrors": [],
+      "domSummary": {
+        "hasGrid": true,
+        "headings": [
+          "Recipe builder",
+          "Register explorer",
+          "Package capabilities"
+        ],
+        "mentionsChartsPackage": false,
+        "rowCount": 12,
+        "title": "GUI3 Table Atlas"
+      },
+      "passed": true
+    }
+  },
+  "m6TableGateStatus": {
+    "gateId": "M6-Table",
+    "overallStatus": "open",
+    "newRegressions": [],
+    "knownOpenFindingsPreserved": [
+      {
+        "id": "TBL-REQ-002 / M6-benchmark",
+        "status": "failed (known open finding from alpha.2 report)",
+        "detail": "One-shot 2,000-row queryRows p95/max spikes exceed strict <16 ms budget on filter/search, and 100,000-row scroll cadence in software-composited headless Chromium (~16.7 ms rAF) misses strict <16 ms every-frame target.",
+        "observed2000RowClientTimings": {
+          "filter": {
+            "maxMs": 37.3,
+            "medianMs": 3.4,
+            "p95Ms": 33.9
+          },
+          "search": {
+            "maxMs": 27.7,
+            "medianMs": 2.6,
+            "p95Ms": 24.6
+          },
+          "sort": {
+            "maxMs": 18.7,
+            "medianMs": 4.4,
+            "p95Ms": 17
+          }
+        },
+        "reactiveIsolationSubcheck": "passed (0 sibling-row and 0 toolbar renders on hover and row 0 toggle)"
+      },
+      {
+        "id": "TBL-REQ-003",
+        "status": "failed (known open finding from alpha.2 report)",
+        "detail": "Tree-shaken Tier 1 JS including @tanstack/* runtime dependencies exceeds 15,000-byte gzip budget (alpha.2 report: 38,684 gzip bytes; this consumer esbuild-wasm@0.28.2 probe: 38,720 gzip bytes).",
+        "observedBundleMetrics": {
+          "jsMinifiedBytes": 128019,
+          "jsGzipBytes": 38720,
+          "cssMinifiedBytes": 8856,
+          "cssGzipBytes": 1995,
+          "combinedGzipBytes": 40561,
+          "budgetGzipBytes": 15000,
+          "exceedsBudgetKnownM6": true
+        }
+      },
+      {
+        "id": "M6-cross-browser-firefox",
+        "status": "untested (in this VM)",
+        "detail": "Firefox binary is not installed in this Linux verification VM; previously exercised on Firefox 146.0.1 in alpha.2 report (1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s)."
+      },
+      {
+        "id": "M6-visual-reference-and-native-host",
+        "status": "untested (open under M6-Table)",
+        "detail": "Historical approved N10 visual baseline comparison, native Code-OSS Electron primary/AuxiliaryWindow runs, physical high-refresh display, and manual screen-reader sign-off remain open."
+      }
+    ]
+  }
+}

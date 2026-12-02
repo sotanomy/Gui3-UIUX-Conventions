@@ -1,0 +1,56 @@
+{
+  "package": "@gui3/table",
+  "version": "0.1.0-alpha.2",
+  "platform": "linux",
+  "architecture": "x64",
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "cacheInitiallyEmpty": true,
+  "installation": "npm ci --offline --no-audit --no-fund",
+  "steps": [
+    {
+      "command": "npm ci --offline --no-audit --no-fund",
+      "seconds": 3.601,
+      "result": "passed",
+      "output": "added 210 packages in 3s"
+    },
+    {
+      "command": "npm run check",
+      "seconds": 6.014,
+      "result": "passed",
+      "output": "> @gui3/table@0.1.0-alpha.2 check\n> npm run build && npm run lint && node atlas/sync-recipe.mjs --check && node scripts/registry.mjs --check && npm test\n\n\n> @gui3/table@0.1.0-alpha.2 build\n> node scripts/build.mjs && node scripts/registry.mjs --write\n\nN10 graph links and 8 distinct decision recipes verified.\n\n> @gui3/table@0.1.0-alpha.2 lint\n> gui3-lint --max-warnings 0 src atlas\n\n29 file(s), 0 error(s), 0 warning(s).\nN10 graph links and 8 distinct decision recipes verified.\n\n> @gui3/table@0.1.0-alpha.2 test\n> node --test qa/*.test.mjs\n\n✔ client query sorts numerical values and preserves the type of zero-valued IDs (7.561148ms)\n✔ facet counts retain alternative exact values, apply other constraints and precede pagination (3.587668ms)\n✔ two consumers have independently owned selection stores (0.215484ms)\n✔ registry entry points and recipes resolve through the public export map (10.606756ms)\n✔ selection mutations preserve older snapshots and distinct numeric and string IDs (1.177018ms)\n✔ matching selection remains a query plus sparse exclusions, including zero (0.885006ms)\n✔ single-row selection replaces prior IDs with the last selected ID (0.315825ms)\n✔ multiword search spans columns and sort breaks ties using the secondary column (6.350856ms)\n✔ missing values stay last in both directions and secondary sort resolves missing ties (2.267219ms)\n✔ search and exact facet counts handle false, zero, blanks and unlisted values (2.964121ms)\n✔ paging without columns preserves row identities and input order (1.436588ms)\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 257.735799"
+    },
+    {
+      "command": "npm run build:atlas",
+      "seconds": 4.2,
+      "result": "passed",
+      "output": "> @gui3/table@0.1.0-alpha.2 build:atlas\n> tsc -p tsconfig.atlas.json && node atlas/sync-recipe.mjs --check && node scripts/build-atlas.mjs\n\nWrote offline Atlas (495,667 bytes)."
+    },
+    {
+      "command": "npm run pack:candidate",
+      "seconds": 0.681,
+      "result": "passed",
+      "output": "> @gui3/table@0.1.0-alpha.2 pack:candidate\n> npm pack --ignore-scripts --pack-destination artifacts\n\ngui3-table-0.1.0-alpha.2.tgz"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "gui3-table-0.1.0-alpha.2.tgz",
+      "shippedSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "rebuiltSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "shippedBytes": 35231,
+      "rebuiltBytes": 35231,
+      "byteIdentical": true
+    },
+    {
+      "name": "GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+      "shippedSha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+      "rebuiltSha256": "430beb24c2a5977ded3c992741724822950050b84c154752c3b2bde78706375d",
+      "shippedBytes": 495667,
+      "rebuiltBytes": 495667,
+      "byteIdentical": true
+    }
+  ],
+  "rebuiltConsumer": "separate empty directory and cache; packed DataGrid import and row ID 0 query passed",
+  "status": "passed"
+}

@@ -2,12 +2,14 @@
 
 This repository holds the components, interaction conventions and engineering Atlases for the GUI3 workbench. Package implementations live in [packages/](packages/). Use the root to find a package, check the repository and run a package’s own commands.
 
+Use the [Latest Standard release index](latest-standard/00.-gui3-latest-standard-release-index.md) for selected versions and the [Dev index](dev/00.-gui3-dev-package-and-atlas-index.md) for candidates. [Ideas](ideas/) collects reference material. [Control](control/) holds the decisions, reconciliation workbook and iteration evidence. The [migration guide](docs/drive-migration.md) links the release downloads and the inventory of all 853 original files. [Searchable source from packaged kits](source-kits/) supplements the owning package implementations.
+
 ## Get started
 
-With Git 2.31+, Python 3.9+, Node.js 22.13+ and npm on your PATH, clone the downloaded Git bundle to a short local path. These commands work in PowerShell and a POSIX shell.
+With access to this private repository, Git 2.31+, Python 3.9+, Node.js 22.13+ and npm on your PATH, clone to a short local path. These commands work in PowerShell and a POSIX shell.
 
 ```sh
-git clone GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle gui3-uiux-conventions
+git clone https://github.com/duongtu-codex/Gui3-UIUX-Conventions.git gui3-uiux-conventions
 cd gui3-uiux-conventions
 npm run packages
 npm run check
@@ -31,10 +33,10 @@ The root checks run offline without a dependency install. Open [the VS Code work
 
 ## Release and compatibility
 
-Open `START-HERE.html` from the **r5 consumer runtime** to review the 13 selected packages. Its Container Atlas opens the standalone two-level Activity Bar and six container scenarios. The runtime filename is `GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip`. Repository edition r5 contains their editable source and the release checker introduced in r4.1. The source ZIP and Git bundle share the tagged tree at `release/repo-2026-12-01-r5`. Verify all three files against `GUI3-Latest-Standard-2026-12-01-r5.sha256`. [Current downloads](https://drive.google.com/drive/folders/1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM).
+Open `START-HERE.html` from the **r5 consumer runtime** to review the 13 selected packages. Its Container Atlas opens the standalone two-level Activity Bar and six container scenarios. The runtime filename is `GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip`. Repository edition r5 contains their editable source and the release checker introduced in r4.1. The source ZIP and Git bundle share the tagged tree at `release/repo-2026-12-01-r5`. Verify all three files against `GUI3-Latest-Standard-2026-12-01-r5.sha256`. [Current downloads](latest-standard/releases).
 
 The r4 selection carries the same thirteen package versions and npm tarball digests as r3. Five carry formal mature pins. The remaining selections have a named working scope, including the bridge’s SVG support. Inspect the exact replay and owner in the [package catalog](config/package-catalog.json). Patterns alpha.1 is still held in Dev.
 
-**Add a chart.** Start with `@gui3/charts` for the six React components. The offline host uses `@gui3/echarts-offline-bridge` for the `echarts` peer. Its Drive location is under Charts, and its Git and runtime package directory remains `packages/gui3-echarts-offline-bridge/`. For a shared host with Tree, Table, Forms or Charts, use the supplied [Containers alpha.3 compatibility source](compatibility/gui3-containers-0.1.0-alpha.3/). Containers alpha.5 serves standalone use. The [build guide](docs/package-development.md) records the outstanding Charts source rebuild limitations.
+**Add a chart.** Start with `@gui3/charts` for the six React components. The offline host uses `@gui3/echarts-offline-bridge` for the `echarts` peer. Its release records are under [Charts](latest-standard/gui3-charts/), and its Git and runtime package directory is `packages/gui3-echarts-offline-bridge/`. For a shared host with Tree, Table, Forms or Charts, use the supplied [Containers alpha.3 compatibility source](compatibility/gui3-containers-0.1.0-alpha.3/). Containers alpha.5 serves standalone use. The [build guide](docs/package-development.md) records the outstanding Charts source rebuild limitations.
 
 Editable implementation, build fixtures, and the earlier repository history support development and reproducible checks. Per-run QA, withdrawn candidates and archived downloads are linked from their owning Dev records. See the [r3 migration notes](docs/repository-layout.md) to restore legacy fixtures and replay earlier packages.

@@ -1,0 +1,567 @@
+{
+  "schemaVersion": "1.1.0",
+  "discoverySource": "config/package-catalog.json",
+  "resolutionPolicy": "Edges are resolved by exact package@version semver satisfaction against config/package-catalog.json#packages[].gui3Peers and verified against config/package-catalog.json#compatibility[].usedBy. Standalone @gui3/containers@0.1.0-alpha.5 has zero selected peer consumers (selecting @gui3/containers alone on alpha.5-only changes), whereas shared-host compatibility copy @gui3/containers@0.1.0-alpha.3 selects @gui3/charts, @gui3/containers, @gui3/forms, @gui3/table, and @gui3/tree (closing F-03-002 / X03-INC-10 / X03-INC-11).",
+  "heldExclusions": [
+    "@gui3/patterns@0.1.0-alpha.1"
+  ],
+  "nodes": [
+    {
+      "id": "@gui3/atlas-framework@0.1.0-alpha.1",
+      "name": "@gui3/atlas-framework",
+      "version": "0.1.0-alpha.1",
+      "population": "workingSelection",
+      "selected": true,
+      "sha256": "586562476e5bc697260705d6d72266336146de9b8f0f2bba7ca4419ea925950c",
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "allRuntimeAndPeerConsumerIdentities": [],
+      "usedByFromCatalog": [],
+      "affectedSelectedPackages": [
+        "@gui3/atlas-framework"
+      ]
+    },
+    {
+      "id": "@gui3/charts@0.1.0",
+      "name": "@gui3/charts",
+      "version": "0.1.0",
+      "population": "formalPin",
+      "selected": true,
+      "sha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "allRuntimeAndPeerConsumerIdentities": [],
+      "usedByFromCatalog": [],
+      "affectedSelectedPackages": [
+        "@gui3/charts"
+      ]
+    },
+    {
+      "id": "@gui3/containers@0.1.0-alpha.3",
+      "name": "@gui3/containers",
+      "version": "0.1.0-alpha.3",
+      "population": "compatibilityCopy",
+      "selected": false,
+      "sha256": "fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e",
+      "directConsumerIdentities": [
+        "@gui3/charts@0.1.0",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "transitiveConsumerIdentities": [
+        "@gui3/charts@0.1.0",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "allRuntimeAndPeerConsumerIdentities": [
+        "@gui3/charts@0.1.0",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "usedByFromCatalog": [
+        "@gui3/charts",
+        "@gui3/forms",
+        "@gui3/table",
+        "@gui3/tree"
+      ],
+      "affectedSelectedPackages": [
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/table",
+        "@gui3/tree"
+      ]
+    },
+    {
+      "id": "@gui3/containers@0.1.0-alpha.5",
+      "name": "@gui3/containers",
+      "version": "0.1.0-alpha.5",
+      "population": "workingSelection",
+      "selected": true,
+      "sha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "allRuntimeAndPeerConsumerIdentities": [],
+      "usedByFromCatalog": [],
+      "affectedSelectedPackages": [
+        "@gui3/containers"
+      ]
+    },
+    {
+      "id": "@gui3/echarts-offline-bridge@5.6.1",
+      "name": "@gui3/echarts-offline-bridge",
+      "version": "5.6.1",
+      "population": "scopedBridgeSelection",
+      "selected": true,
+      "sha256": "afce9a2ee455003f364bedd0f29891c13c8510d38d9c292b5eb22bf121012f9b",
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "allRuntimeAndPeerConsumerIdentities": [
+        "@gui3/charts@0.1.0",
+        "@gui3/table@0.1.0-alpha.2"
+      ],
+      "usedByFromCatalog": [],
+      "affectedSelectedPackages": [
+        "@gui3/echarts-offline-bridge"
+      ]
+    },
+    {
+      "id": "@gui3/forms@0.1.0-alpha.2",
+      "name": "@gui3/forms",
+      "version": "0.1.0-alpha.2",
+      "population": "workingSelection",
+      "selected": true,
+      "sha256": "b264a9379ccf24199c98f757c9fc1797717e412ca98b7891c80d67e43a02f3d6",
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "allRuntimeAndPeerConsumerIdentities": [],
+      "usedByFromCatalog": [],
+      "affectedSelectedPackages": [
+        "@gui3/forms"
+      ]
+    },
+    {
+      "id": "@gui3/lint@0.1.0",
+      "name": "@gui3/lint",
+      "version": "0.1.0",
+      "population": "formalPin",
+      "selected": true,
+      "sha256": "ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51",
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "allRuntimeAndPeerConsumerIdentities": [],
+      "usedByFromCatalog": [],
+      "affectedSelectedPackages": [
+        "@gui3/lint"
+      ]
+    },
+    {
+      "id": "@gui3/primitives@0.1.0-alpha.2",
+      "name": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "population": "workingSelection",
+      "selected": true,
+      "sha256": "2fe4ae5fa609c3d8458a6b1e31e2f8b1ecec86267cad1315ba171d4c45dfc428",
+      "directConsumerIdentities": [
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "transitiveConsumerIdentities": [
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "allRuntimeAndPeerConsumerIdentities": [
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "usedByFromCatalog": [],
+      "affectedSelectedPackages": [
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/primitives",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/tree"
+      ]
+    },
+    {
+      "id": "@gui3/qa@0.1.0-alpha.1",
+      "name": "@gui3/qa",
+      "version": "0.1.0-alpha.1",
+      "population": "workingSelection",
+      "selected": true,
+      "sha256": "af1ad29b20490988d6d226d675640e63acfe9f10cdd325222975746991b1fbec",
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "allRuntimeAndPeerConsumerIdentities": [],
+      "usedByFromCatalog": [],
+      "affectedSelectedPackages": [
+        "@gui3/qa"
+      ]
+    },
+    {
+      "id": "@gui3/standards@0.4.1",
+      "name": "@gui3/standards",
+      "version": "0.4.1",
+      "population": "formalPin",
+      "selected": true,
+      "sha256": "5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08",
+      "directConsumerIdentities": [
+        "@gui3/lint@0.1.0"
+      ],
+      "transitiveConsumerIdentities": [
+        "@gui3/lint@0.1.0"
+      ],
+      "allRuntimeAndPeerConsumerIdentities": [
+        "@gui3/lint@0.1.0"
+      ],
+      "usedByFromCatalog": [],
+      "affectedSelectedPackages": [
+        "@gui3/lint",
+        "@gui3/standards"
+      ]
+    },
+    {
+      "id": "@gui3/table@0.1.0-alpha.2",
+      "name": "@gui3/table",
+      "version": "0.1.0-alpha.2",
+      "population": "workingSelection",
+      "selected": true,
+      "sha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "allRuntimeAndPeerConsumerIdentities": [],
+      "usedByFromCatalog": [],
+      "affectedSelectedPackages": [
+        "@gui3/table"
+      ]
+    },
+    {
+      "id": "@gui3/tokens@0.4.0",
+      "name": "@gui3/tokens",
+      "version": "0.4.0",
+      "population": "formalPin",
+      "selected": true,
+      "sha256": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d",
+      "directConsumerIdentities": [
+        "@gui3/atlas-framework@0.1.0-alpha.1",
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/lint@0.1.0",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/ux-core@0.1.0"
+      ],
+      "transitiveConsumerIdentities": [
+        "@gui3/atlas-framework@0.1.0-alpha.1",
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/lint@0.1.0",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1",
+        "@gui3/ux-core@0.1.0"
+      ],
+      "allRuntimeAndPeerConsumerIdentities": [
+        "@gui3/atlas-framework@0.1.0-alpha.1",
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/lint@0.1.0",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1",
+        "@gui3/ux-core@0.1.0"
+      ],
+      "usedByFromCatalog": [],
+      "affectedSelectedPackages": [
+        "@gui3/atlas-framework",
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/lint",
+        "@gui3/primitives",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/tokens",
+        "@gui3/tree",
+        "@gui3/ux-core"
+      ]
+    },
+    {
+      "id": "@gui3/tree@0.1.0-alpha.1",
+      "name": "@gui3/tree",
+      "version": "0.1.0-alpha.1",
+      "population": "workingSelection",
+      "selected": true,
+      "sha256": "12fb2dd9c6d5ff4b4454522dd15be828aa789ff7d627b3be029cd4b67026f7e7",
+      "directConsumerIdentities": [],
+      "transitiveConsumerIdentities": [],
+      "allRuntimeAndPeerConsumerIdentities": [],
+      "usedByFromCatalog": [],
+      "affectedSelectedPackages": [
+        "@gui3/tree"
+      ]
+    },
+    {
+      "id": "@gui3/ux-core@0.1.0",
+      "name": "@gui3/ux-core",
+      "version": "0.1.0",
+      "population": "formalPin",
+      "selected": true,
+      "sha256": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf",
+      "directConsumerIdentities": [
+        "@gui3/atlas-framework@0.1.0-alpha.1",
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "transitiveConsumerIdentities": [
+        "@gui3/atlas-framework@0.1.0-alpha.1",
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "allRuntimeAndPeerConsumerIdentities": [
+        "@gui3/atlas-framework@0.1.0-alpha.1",
+        "@gui3/charts@0.1.0",
+        "@gui3/containers@0.1.0-alpha.3",
+        "@gui3/containers@0.1.0-alpha.5",
+        "@gui3/forms@0.1.0-alpha.2",
+        "@gui3/primitives@0.1.0-alpha.2",
+        "@gui3/qa@0.1.0-alpha.1",
+        "@gui3/table@0.1.0-alpha.2",
+        "@gui3/tree@0.1.0-alpha.1"
+      ],
+      "usedByFromCatalog": [],
+      "affectedSelectedPackages": [
+        "@gui3/atlas-framework",
+        "@gui3/charts",
+        "@gui3/containers",
+        "@gui3/forms",
+        "@gui3/primitives",
+        "@gui3/qa",
+        "@gui3/table",
+        "@gui3/tree",
+        "@gui3/ux-core"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "@gui3/atlas-framework@0.1.0-alpha.1",
+      "to": "@gui3/tokens@0.4.0",
+      "kind": "strict-peer",
+      "declaredRange": "0.4.0"
+    },
+    {
+      "from": "@gui3/atlas-framework@0.1.0-alpha.1",
+      "to": "@gui3/ux-core@0.1.0",
+      "kind": "strict-peer",
+      "declaredRange": "0.1.0"
+    },
+    {
+      "from": "@gui3/charts@0.1.0",
+      "to": "@gui3/containers@0.1.0-alpha.3",
+      "kind": "compatibility-host-peer",
+      "declaredRange": "0.1.0-alpha.3"
+    },
+    {
+      "from": "@gui3/charts@0.1.0",
+      "to": "@gui3/primitives@0.1.0-alpha.2",
+      "kind": "strict-peer",
+      "declaredRange": "0.1.0-alpha.2"
+    },
+    {
+      "from": "@gui3/charts@0.1.0",
+      "to": "@gui3/tokens@0.4.0",
+      "kind": "strict-peer",
+      "declaredRange": "0.4.0"
+    },
+    {
+      "from": "@gui3/charts@0.1.0",
+      "to": "@gui3/ux-core@0.1.0",
+      "kind": "strict-peer",
+      "declaredRange": "0.1.0"
+    },
+    {
+      "from": "@gui3/containers@0.1.0-alpha.3",
+      "to": "@gui3/primitives@0.1.0-alpha.2",
+      "kind": "strict-peer",
+      "declaredRange": "0.1.0-alpha.1 || 0.1.0-alpha.2"
+    },
+    {
+      "from": "@gui3/containers@0.1.0-alpha.3",
+      "to": "@gui3/tokens@0.4.0",
+      "kind": "strict-peer",
+      "declaredRange": "^0.4.0"
+    },
+    {
+      "from": "@gui3/containers@0.1.0-alpha.3",
+      "to": "@gui3/ux-core@0.1.0",
+      "kind": "strict-peer",
+      "declaredRange": "^0.1.0"
+    },
+    {
+      "from": "@gui3/containers@0.1.0-alpha.5",
+      "to": "@gui3/primitives@0.1.0-alpha.2",
+      "kind": "strict-peer",
+      "declaredRange": "0.1.0-alpha.1 || 0.1.0-alpha.2"
+    },
+    {
+      "from": "@gui3/containers@0.1.0-alpha.5",
+      "to": "@gui3/tokens@0.4.0",
+      "kind": "strict-peer",
+      "declaredRange": "^0.4.0"
+    },
+    {
+      "from": "@gui3/containers@0.1.0-alpha.5",
+      "to": "@gui3/ux-core@0.1.0",
+      "kind": "strict-peer",
+      "declaredRange": "^0.1.0"
+    },
+    {
+      "from": "@gui3/forms@0.1.0-alpha.2",
+      "to": "@gui3/containers@0.1.0-alpha.3",
+      "kind": "compatibility-host-peer",
+      "declaredRange": "0.1.0-alpha.2 || 0.1.0-alpha.3"
+    },
+    {
+      "from": "@gui3/forms@0.1.0-alpha.2",
+      "to": "@gui3/primitives@0.1.0-alpha.2",
+      "kind": "strict-peer",
+      "declaredRange": "0.1.0-alpha.1 || 0.1.0-alpha.2"
+    },
+    {
+      "from": "@gui3/forms@0.1.0-alpha.2",
+      "to": "@gui3/tokens@0.4.0",
+      "kind": "strict-peer",
+      "declaredRange": "^0.4.0"
+    },
+    {
+      "from": "@gui3/forms@0.1.0-alpha.2",
+      "to": "@gui3/ux-core@0.1.0",
+      "kind": "strict-peer",
+      "declaredRange": "^0.1.0"
+    },
+    {
+      "from": "@gui3/lint@0.1.0",
+      "to": "@gui3/standards@0.4.1",
+      "kind": "strict-peer",
+      "declaredRange": "^0.4.1 || ^1.0.0"
+    },
+    {
+      "from": "@gui3/lint@0.1.0",
+      "to": "@gui3/tokens@0.4.0",
+      "kind": "strict-peer",
+      "declaredRange": "^0.4.0 || ^1.0.0"
+    },
+    {
+      "from": "@gui3/primitives@0.1.0-alpha.2",
+      "to": "@gui3/tokens@0.4.0",
+      "kind": "strict-peer",
+      "declaredRange": "^0.4.0"
+    },
+    {
+      "from": "@gui3/primitives@0.1.0-alpha.2",
+      "to": "@gui3/ux-core@0.1.0",
+      "kind": "strict-peer",
+      "declaredRange": "^0.1.0"
+    },
+    {
+      "from": "@gui3/qa@0.1.0-alpha.1",
+      "to": "@gui3/primitives@0.1.0-alpha.2",
+      "kind": "strict-peer",
+      "declaredRange": "0.1.0-alpha.1 || 0.1.0-alpha.2 || ^0.1.0"
+    },
+    {
+      "from": "@gui3/qa@0.1.0-alpha.1",
+      "to": "@gui3/tokens@0.4.0",
+      "kind": "strict-peer",
+      "declaredRange": "^0.4.0"
+    },
+    {
+      "from": "@gui3/qa@0.1.0-alpha.1",
+      "to": "@gui3/ux-core@0.1.0",
+      "kind": "strict-peer",
+      "declaredRange": "^0.1.0"
+    },
+    {
+      "from": "@gui3/table@0.1.0-alpha.2",
+      "to": "@gui3/containers@0.1.0-alpha.3",
+      "kind": "compatibility-host-peer",
+      "declaredRange": "0.1.0-alpha.3"
+    },
+    {
+      "from": "@gui3/table@0.1.0-alpha.2",
+      "to": "@gui3/primitives@0.1.0-alpha.2",
+      "kind": "strict-peer",
+      "declaredRange": "0.1.0-alpha.2"
+    },
+    {
+      "from": "@gui3/table@0.1.0-alpha.2",
+      "to": "@gui3/tokens@0.4.0",
+      "kind": "strict-peer",
+      "declaredRange": "0.4.0"
+    },
+    {
+      "from": "@gui3/table@0.1.0-alpha.2",
+      "to": "@gui3/ux-core@0.1.0",
+      "kind": "strict-peer",
+      "declaredRange": "0.1.0"
+    },
+    {
+      "from": "@gui3/tree@0.1.0-alpha.1",
+      "to": "@gui3/containers@0.1.0-alpha.3",
+      "kind": "compatibility-host-peer",
+      "declaredRange": "0.1.0-alpha.3"
+    },
+    {
+      "from": "@gui3/tree@0.1.0-alpha.1",
+      "to": "@gui3/primitives@0.1.0-alpha.2",
+      "kind": "strict-peer",
+      "declaredRange": "0.1.0-alpha.2"
+    },
+    {
+      "from": "@gui3/tree@0.1.0-alpha.1",
+      "to": "@gui3/ux-core@0.1.0",
+      "kind": "strict-peer",
+      "declaredRange": "0.1.0"
+    },
+    {
+      "from": "@gui3/ux-core@0.1.0",
+      "to": "@gui3/tokens@0.4.0",
+      "kind": "strict-peer",
+      "declaredRange": "^0.4.0"
+    },
+    {
+      "from": "@gui3/charts@0.1.0",
+      "to": "@gui3/echarts-offline-bridge@5.6.1",
+      "kind": "runtime-npm-alias",
+      "declaredRange": "npm:@gui3/echarts-offline-bridge@5.6.1"
+    },
+    {
+      "from": "@gui3/table@0.1.0-alpha.2",
+      "to": "@gui3/echarts-offline-bridge@5.6.1",
+      "kind": "runtime-npm-alias",
+      "declaredRange": "npm:@gui3/echarts-offline-bridge@5.6.1"
+    }
+  ]
+}

@@ -1,0 +1,882 @@
+{
+  "scope": "Supplemental isolated toolbar built from source; release acceptance uses the packed consumer.",
+  "reproduction": "node qa/toolbar-source.mjs",
+  "sourceDigests": {
+    "src/Toolbar.tsx": "e7f47b536d8cbe07618dc95026ff1d492dc329c34b524556fabcf9860cbdc111",
+    "src/toolbar.css": "3ffa61c6cecb63df674a4fb902e9227a2421ce6ce0ea5a9bd50d7a29bb6bee3a",
+    "qa/toolbar-source-fixture.tsx": "e105e996ee1cfda066c825a2ff37a1b741a9b24a643b8296b2377c61b5c7c4a9"
+  },
+  "viewport": [
+    1000,
+    660
+  ],
+  "offline": true,
+  "engines": {
+    "chromium": {
+      "version": "158.0.8127.0",
+      "measurements": [
+        {
+          "width": 320,
+          "density": "compact",
+          "expectedMode": "icons",
+          "rowHeight": 40,
+          "toolbarWidth": 320,
+          "scrollWidth": 320,
+          "searchWidth": 157,
+          "searchHeight": 28,
+          "triggerWidths": [
+            30,
+            30,
+            49,
+            30
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 529,
+          "density": "compact",
+          "expectedMode": "icons",
+          "rowHeight": 40,
+          "toolbarWidth": 529,
+          "scrollWidth": 529,
+          "searchWidth": 231.359375,
+          "searchHeight": 28,
+          "triggerWidths": [
+            30,
+            30,
+            49,
+            30
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 530,
+          "density": "compact",
+          "expectedMode": "icons",
+          "rowHeight": 40,
+          "toolbarWidth": 530,
+          "scrollWidth": 530,
+          "searchWidth": 231.359375,
+          "searchHeight": 28,
+          "triggerWidths": [
+            30,
+            30,
+            49,
+            30
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 531,
+          "density": "compact",
+          "expectedMode": "short",
+          "rowHeight": 40,
+          "toolbarWidth": 531,
+          "scrollWidth": 531,
+          "searchWidth": 97.921875,
+          "searchHeight": 28,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 734,
+          "density": "compact",
+          "expectedMode": "short",
+          "rowHeight": 40,
+          "toolbarWidth": 734,
+          "scrollWidth": 734,
+          "searchWidth": 231.359375,
+          "searchHeight": 28,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 735,
+          "density": "compact",
+          "expectedMode": "short",
+          "rowHeight": 40,
+          "toolbarWidth": 735,
+          "scrollWidth": 735,
+          "searchWidth": 231.359375,
+          "searchHeight": 28,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 736,
+          "density": "compact",
+          "expectedMode": "full",
+          "rowHeight": 40,
+          "toolbarWidth": 736,
+          "scrollWidth": 736,
+          "searchWidth": 230.734375,
+          "searchHeight": 28,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 920,
+          "density": "compact",
+          "expectedMode": "full",
+          "rowHeight": 40,
+          "toolbarWidth": 920,
+          "scrollWidth": 920,
+          "searchWidth": 231.359375,
+          "searchHeight": 28,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 320,
+          "density": "comfortable",
+          "expectedMode": "icons",
+          "rowHeight": 44,
+          "toolbarWidth": 320,
+          "scrollWidth": 320,
+          "searchWidth": 151,
+          "searchHeight": 32,
+          "triggerWidths": [
+            32,
+            32,
+            49,
+            32
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 529,
+          "density": "comfortable",
+          "expectedMode": "icons",
+          "rowHeight": 44,
+          "toolbarWidth": 529,
+          "scrollWidth": 529,
+          "searchWidth": 231.359375,
+          "searchHeight": 32,
+          "triggerWidths": [
+            32,
+            32,
+            49,
+            32
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 530,
+          "density": "comfortable",
+          "expectedMode": "icons",
+          "rowHeight": 44,
+          "toolbarWidth": 530,
+          "scrollWidth": 530,
+          "searchWidth": 231.359375,
+          "searchHeight": 32,
+          "triggerWidths": [
+            32,
+            32,
+            49,
+            32
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 531,
+          "density": "comfortable",
+          "expectedMode": "short",
+          "rowHeight": 44,
+          "toolbarWidth": 531,
+          "scrollWidth": 531,
+          "searchWidth": 97.921875,
+          "searchHeight": 32,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 734,
+          "density": "comfortable",
+          "expectedMode": "short",
+          "rowHeight": 44,
+          "toolbarWidth": 734,
+          "scrollWidth": 734,
+          "searchWidth": 231.359375,
+          "searchHeight": 32,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 735,
+          "density": "comfortable",
+          "expectedMode": "short",
+          "rowHeight": 44,
+          "toolbarWidth": 735,
+          "scrollWidth": 735,
+          "searchWidth": 231.359375,
+          "searchHeight": 32,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 736,
+          "density": "comfortable",
+          "expectedMode": "full",
+          "rowHeight": 44,
+          "toolbarWidth": 736,
+          "scrollWidth": 736,
+          "searchWidth": 230.734375,
+          "searchHeight": 32,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 920,
+          "density": "comfortable",
+          "expectedMode": "full",
+          "rowHeight": 44,
+          "toolbarWidth": 920,
+          "scrollWidth": 920,
+          "searchWidth": 231.359375,
+          "searchHeight": 32,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 320,
+          "density": "touch",
+          "expectedMode": "icons",
+          "rowHeight": 52,
+          "toolbarWidth": 320,
+          "scrollWidth": 320,
+          "searchWidth": 115,
+          "searchHeight": 44,
+          "triggerWidths": [
+            44,
+            44,
+            49,
+            44
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 529,
+          "density": "touch",
+          "expectedMode": "icons",
+          "rowHeight": 52,
+          "toolbarWidth": 529,
+          "scrollWidth": 529,
+          "searchWidth": 231.359375,
+          "searchHeight": 44,
+          "triggerWidths": [
+            44,
+            44,
+            49,
+            44
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 530,
+          "density": "touch",
+          "expectedMode": "icons",
+          "rowHeight": 52,
+          "toolbarWidth": 530,
+          "scrollWidth": 530,
+          "searchWidth": 231.359375,
+          "searchHeight": 44,
+          "triggerWidths": [
+            44,
+            44,
+            49,
+            44
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 531,
+          "density": "touch",
+          "expectedMode": "short",
+          "rowHeight": 52,
+          "toolbarWidth": 531,
+          "scrollWidth": 531,
+          "searchWidth": 97.921875,
+          "searchHeight": 44,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 734,
+          "density": "touch",
+          "expectedMode": "short",
+          "rowHeight": 52,
+          "toolbarWidth": 734,
+          "scrollWidth": 734,
+          "searchWidth": 231.359375,
+          "searchHeight": 44,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 735,
+          "density": "touch",
+          "expectedMode": "short",
+          "rowHeight": 52,
+          "toolbarWidth": 735,
+          "scrollWidth": 735,
+          "searchWidth": 231.359375,
+          "searchHeight": 44,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 736,
+          "density": "touch",
+          "expectedMode": "full",
+          "rowHeight": 52,
+          "toolbarWidth": 736,
+          "scrollWidth": 736,
+          "searchWidth": 230.734375,
+          "searchHeight": 44,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 920,
+          "density": "touch",
+          "expectedMode": "full",
+          "rowHeight": 52,
+          "toolbarWidth": 920,
+          "scrollWidth": 920,
+          "searchWidth": 231.359375,
+          "searchHeight": 44,
+          "triggerWidths": [
+            62.890625,
+            57.84375,
+            95.625,
+            108.421875
+          ],
+          "singleLine": true
+        }
+      ],
+      "headerShift": 0,
+      "escapeRestoredFocus": true,
+      "resultingQuery": {
+        "search": "",
+        "filters": {
+          "status": "Warning"
+        },
+        "sorting": [
+          {
+            "id": "id",
+            "desc": false
+          },
+          {
+            "id": "status",
+            "desc": false
+          }
+        ],
+        "pageIndex": 0,
+        "pageSize": 30
+      }
+    },
+    "firefox": {
+      "version": "146.0.1",
+      "measurements": [
+        {
+          "width": 320,
+          "density": "compact",
+          "expectedMode": "icons",
+          "rowHeight": 40,
+          "toolbarWidth": 320,
+          "scrollWidth": 320,
+          "searchWidth": 157,
+          "searchHeight": 28,
+          "triggerWidths": [
+            30,
+            30,
+            49,
+            30
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 529,
+          "density": "compact",
+          "expectedMode": "icons",
+          "rowHeight": 40,
+          "toolbarWidth": 529,
+          "scrollWidth": 529,
+          "searchWidth": 231.46665954589844,
+          "searchHeight": 28,
+          "triggerWidths": [
+            30,
+            30,
+            49,
+            30
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 530,
+          "density": "compact",
+          "expectedMode": "icons",
+          "rowHeight": 40,
+          "toolbarWidth": 530,
+          "scrollWidth": 530,
+          "searchWidth": 231.46665954589844,
+          "searchHeight": 28,
+          "triggerWidths": [
+            30,
+            30,
+            49,
+            30
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 531,
+          "density": "compact",
+          "expectedMode": "short",
+          "rowHeight": 40,
+          "toolbarWidth": 531,
+          "scrollWidth": 531,
+          "searchWidth": 97.86666870117188,
+          "searchHeight": 28,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 734,
+          "density": "compact",
+          "expectedMode": "short",
+          "rowHeight": 40,
+          "toolbarWidth": 734,
+          "scrollWidth": 734,
+          "searchWidth": 231.4666748046875,
+          "searchHeight": 28,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 735,
+          "density": "compact",
+          "expectedMode": "short",
+          "rowHeight": 40,
+          "toolbarWidth": 735,
+          "scrollWidth": 735,
+          "searchWidth": 231.4666748046875,
+          "searchHeight": 28,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 736,
+          "density": "compact",
+          "expectedMode": "full",
+          "rowHeight": 40,
+          "toolbarWidth": 736,
+          "scrollWidth": 736,
+          "searchWidth": 230.6999969482422,
+          "searchHeight": 28,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 920,
+          "density": "compact",
+          "expectedMode": "full",
+          "rowHeight": 40,
+          "toolbarWidth": 920,
+          "scrollWidth": 920,
+          "searchWidth": 231.46665954589844,
+          "searchHeight": 28,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 320,
+          "density": "comfortable",
+          "expectedMode": "icons",
+          "rowHeight": 44,
+          "toolbarWidth": 320,
+          "scrollWidth": 320,
+          "searchWidth": 151,
+          "searchHeight": 32,
+          "triggerWidths": [
+            32,
+            32,
+            49,
+            32
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 529,
+          "density": "comfortable",
+          "expectedMode": "icons",
+          "rowHeight": 44,
+          "toolbarWidth": 529,
+          "scrollWidth": 529,
+          "searchWidth": 231.46665954589844,
+          "searchHeight": 32,
+          "triggerWidths": [
+            32,
+            32,
+            49,
+            32
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 530,
+          "density": "comfortable",
+          "expectedMode": "icons",
+          "rowHeight": 44,
+          "toolbarWidth": 530,
+          "scrollWidth": 530,
+          "searchWidth": 231.46665954589844,
+          "searchHeight": 32,
+          "triggerWidths": [
+            32,
+            32,
+            49,
+            32
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 531,
+          "density": "comfortable",
+          "expectedMode": "short",
+          "rowHeight": 44,
+          "toolbarWidth": 531,
+          "scrollWidth": 531,
+          "searchWidth": 97.86666870117188,
+          "searchHeight": 32,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 734,
+          "density": "comfortable",
+          "expectedMode": "short",
+          "rowHeight": 44,
+          "toolbarWidth": 734,
+          "scrollWidth": 734,
+          "searchWidth": 231.4666748046875,
+          "searchHeight": 32,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 735,
+          "density": "comfortable",
+          "expectedMode": "short",
+          "rowHeight": 44,
+          "toolbarWidth": 735,
+          "scrollWidth": 735,
+          "searchWidth": 231.4666748046875,
+          "searchHeight": 32,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 736,
+          "density": "comfortable",
+          "expectedMode": "full",
+          "rowHeight": 44,
+          "toolbarWidth": 736,
+          "scrollWidth": 736,
+          "searchWidth": 230.6999969482422,
+          "searchHeight": 32,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 920,
+          "density": "comfortable",
+          "expectedMode": "full",
+          "rowHeight": 44,
+          "toolbarWidth": 920,
+          "scrollWidth": 920,
+          "searchWidth": 231.46665954589844,
+          "searchHeight": 32,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 320,
+          "density": "touch",
+          "expectedMode": "icons",
+          "rowHeight": 52,
+          "toolbarWidth": 320,
+          "scrollWidth": 320,
+          "searchWidth": 115,
+          "searchHeight": 44,
+          "triggerWidths": [
+            44,
+            44,
+            49,
+            44
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 529,
+          "density": "touch",
+          "expectedMode": "icons",
+          "rowHeight": 52,
+          "toolbarWidth": 529,
+          "scrollWidth": 529,
+          "searchWidth": 231.46665954589844,
+          "searchHeight": 44,
+          "triggerWidths": [
+            44,
+            44,
+            49,
+            44
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 530,
+          "density": "touch",
+          "expectedMode": "icons",
+          "rowHeight": 52,
+          "toolbarWidth": 530,
+          "scrollWidth": 530,
+          "searchWidth": 231.46665954589844,
+          "searchHeight": 44,
+          "triggerWidths": [
+            44,
+            44,
+            49,
+            44
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 531,
+          "density": "touch",
+          "expectedMode": "short",
+          "rowHeight": 52,
+          "toolbarWidth": 531,
+          "scrollWidth": 531,
+          "searchWidth": 97.86666870117188,
+          "searchHeight": 44,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 734,
+          "density": "touch",
+          "expectedMode": "short",
+          "rowHeight": 52,
+          "toolbarWidth": 734,
+          "scrollWidth": 734,
+          "searchWidth": 231.4666748046875,
+          "searchHeight": 44,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 735,
+          "density": "touch",
+          "expectedMode": "short",
+          "rowHeight": 52,
+          "toolbarWidth": 735,
+          "scrollWidth": 735,
+          "searchWidth": 231.4666748046875,
+          "searchHeight": 44,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 736,
+          "density": "touch",
+          "expectedMode": "full",
+          "rowHeight": 52,
+          "toolbarWidth": 736,
+          "scrollWidth": 736,
+          "searchWidth": 230.6999969482422,
+          "searchHeight": 44,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        },
+        {
+          "width": 920,
+          "density": "touch",
+          "expectedMode": "full",
+          "rowHeight": 52,
+          "toolbarWidth": 920,
+          "scrollWidth": 920,
+          "searchWidth": 231.46665954589844,
+          "searchHeight": 44,
+          "triggerWidths": [
+            62.883331298828125,
+            57.850006103515625,
+            95.61666870117188,
+            108.44999694824219
+          ],
+          "singleLine": true
+        }
+      ],
+      "headerShift": 0,
+      "escapeRestoredFocus": true,
+      "resultingQuery": {
+        "search": "",
+        "filters": {
+          "status": "Warning"
+        },
+        "sorting": [
+          {
+            "id": "id",
+            "desc": false
+          },
+          {
+            "id": "status",
+            "desc": false
+          }
+        ],
+        "pageIndex": 0,
+        "pageSize": 30
+      }
+    }
+  }
+}

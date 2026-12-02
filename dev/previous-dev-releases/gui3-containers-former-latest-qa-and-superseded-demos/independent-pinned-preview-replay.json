@@ -1,0 +1,133 @@
+{
+  "scope": "Pinned preview keyboard scroll and focus regression only",
+  "reviewer": "Inventory reviewer (independent of N07 candidate author)",
+  "package": "@gui3/containers@0.1.0-alpha.4",
+  "tarballSha256": "598e38f9e69802057637ebed27631b727f5320267d905d450779507c65e94051",
+  "cleanOfflineConsumer": {
+    "install": "npm ci --offline --strict-peer-deps, initially empty npm cache, 12 packages",
+    "typecheck": "passed",
+    "rebuild": "byte-identical to tested 332293-byte HTML",
+    "sha256": "2bc7dbbcbd715a279d69d1838c13f8aa180088486549a4664632bcf40f7ca68a"
+  },
+  "baseline": {
+    "html": "GUI3-N07-Container-Atlas.html",
+    "sha256": "4c4409bdd5ebe6029cc08b62705fd0b283bccb2f7063fd190fb5e03add24eaa2",
+    "network": [],
+    "errors": [],
+    "browser": "158.0.8127.0",
+    "master": "CAP-B",
+    "detail": "CAP-A",
+    "compact": {
+      "scrollHeight": 547,
+      "clientHeight": 481,
+      "top": 0,
+      "tabIndex": -1,
+      "label": null,
+      "role": null,
+      "focused": false
+    },
+    "afterPage": {
+      "scrollHeight": 547,
+      "clientHeight": 481,
+      "top": 0,
+      "tabIndex": -1,
+      "label": null,
+      "role": null,
+      "focused": false
+    },
+    "wrap": true,
+    "reverse": false,
+    "large": {
+      "scrollHeight": 547,
+      "clientHeight": 547,
+      "top": 0,
+      "tabIndex": -1,
+      "label": null,
+      "role": null,
+      "focused": false
+    },
+    "restored": {
+      "scrollHeight": 547,
+      "clientHeight": 481,
+      "top": 0,
+      "tabIndex": -1,
+      "label": null,
+      "role": null,
+      "focused": false
+    },
+    "focusReturned": true,
+    "assertions": {
+      "pinnedId": true,
+      "overflowIsFocusable": false,
+      "pageDown": false,
+      "wrap": false,
+      "resize": false,
+      "focusReturn": true,
+      "noErrors": true
+    },
+    "passed": false
+  },
+  "candidate": {
+    "html": "n07-container-atlas.html",
+    "sha256": "2bc7dbbcbd715a279d69d1838c13f8aa180088486549a4664632bcf40f7ca68a",
+    "network": [],
+    "errors": [],
+    "browser": "158.0.8127.0",
+    "master": "CAP-B",
+    "detail": "CAP-A",
+    "compact": {
+      "scrollHeight": 547,
+      "clientHeight": 481,
+      "top": 0,
+      "tabIndex": 0,
+      "label": "Capture preview content",
+      "role": "region",
+      "focused": true
+    },
+    "afterPage": {
+      "scrollHeight": 547,
+      "clientHeight": 481,
+      "top": 21,
+      "tabIndex": 0,
+      "label": "Capture preview content",
+      "role": "region",
+      "focused": true
+    },
+    "wrap": true,
+    "reverse": true,
+    "large": {
+      "scrollHeight": 547,
+      "clientHeight": 547,
+      "top": 0,
+      "tabIndex": -1,
+      "label": null,
+      "role": null,
+      "focused": false
+    },
+    "restored": {
+      "scrollHeight": 547,
+      "clientHeight": 481,
+      "top": 11,
+      "tabIndex": 0,
+      "label": "Capture preview content",
+      "role": "region",
+      "focused": false
+    },
+    "focusReturned": true,
+    "assertions": {
+      "pinnedId": true,
+      "overflowIsFocusable": true,
+      "pageDown": true,
+      "wrap": true,
+      "resize": true,
+      "focusReturn": true,
+      "noErrors": true
+    },
+    "passed": true
+  },
+  "open": [
+    "Fresh Firefox run on exact alpha.4",
+    "Native Code-OSS owner-window matrix, manual screen-reader and visual baseline",
+    "Integrated M5 gate and release decision"
+  ]
+}

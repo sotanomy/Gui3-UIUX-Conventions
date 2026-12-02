@@ -1,0 +1,126 @@
+[
+  {
+    "path": ".agent/CONSTITUTION.md",
+    "command": [
+      "node",
+      "tools/consistency/check-guidelines.mjs"
+    ],
+    "exit": 0,
+    "expected": "exit 0",
+    "matched": true,
+    "diagnostic": "Guideline structure, rule ownership and routed references passed."
+  },
+  {
+    "path": ".agent/CONSTITUTION.md",
+    "command": [
+      "node",
+      "tools/consistency/check-guidelines.mjs"
+    ],
+    "exit": 1,
+    "expected": "constitution-lines",
+    "matched": true,
+    "diagnostic": ".agent/CONSTITUTION.md:150 [constitution-lines] The constitution must have fewer than 150 physical lines; observed 150"
+  },
+  {
+    "path": ".agent/rules/COMPONENTS.md",
+    "command": [
+      "node",
+      "tools/consistency/check-guidelines.mjs"
+    ],
+    "exit": 0,
+    "expected": "exit 0",
+    "matched": true,
+    "diagnostic": "Guideline structure, rule ownership and routed references passed."
+  },
+  {
+    "path": ".agent/rules/COMPONENTS.md",
+    "command": [
+      "node",
+      "tools/consistency/check-guidelines.mjs"
+    ],
+    "exit": 1,
+    "expected": "duplicate-rule",
+    "matched": true,
+    "diagnostic": ".agent/rules/COMPONENTS.md:11 [rule-owner] UI-01 belongs in .agent/rules/UI_TOKENS.md\n.agent/rules/UI_TOKENS.md:5 [duplicate-rule] UI-01 also defined at .agent/rules/COMPONENTS.md:11"
+  },
+  {
+    "path": ".agent/CONSTITUTION.md",
+    "command": [
+      "node",
+      "tools/consistency/check-guidelines.mjs"
+    ],
+    "exit": 1,
+    "expected": "precedence",
+    "matched": true,
+    "diagnostic": ".agent/CONSTITUTION.md:10 [precedence] Rank 4 must begin with Agent Role / Handoff Contract"
+  },
+  {
+    "path": ".agent/rules/COMPONENTS.md",
+    "command": [
+      "node",
+      "tools/consistency/check-guidelines.mjs"
+    ],
+    "exit": 1,
+    "expected": "missing",
+    "matched": true,
+    "diagnostic": ".agent/rules/COMPONENTS.md:11 [path] Missing repository target missing-0010-file.md"
+  },
+  {
+    "path": ".agent/rules/COMPONENTS.md",
+    "command": [
+      "node",
+      "tools/consistency/check-guidelines.mjs"
+    ],
+    "exit": 1,
+    "expected": "missing:0010",
+    "matched": true,
+    "diagnostic": ".agent/rules/COMPONENTS.md:11 [command] Undefined package script missing:0010 in package.json"
+  },
+  {
+    "path": ".agent/generated/token-manifest.json",
+    "command": [
+      "node",
+      "tools/consistency/generate-registries.mjs",
+      "--check"
+    ],
+    "exit": 1,
+    "expected": "token-manifest.json",
+    "matched": true,
+    "diagnostic": "Missing or stale: .agent/generated/token-manifest.json\nRun node tools/consistency/generate-registries.mjs --write"
+  },
+  {
+    "path": "packages/gui3-tokens/package.json",
+    "command": [
+      "node",
+      "tools/consistency/check-boundaries.mjs"
+    ],
+    "exit": 1,
+    "expected": "ARCH-01",
+    "matched": true,
+    "diagnostic": "[ARCH-01] packages/gui3-tokens/package.json: @gui3/tokens (tokens) -> @gui3/containers (shared-ui)\n[ARCH-01] Runtime dependency cycle: @gui3/tokens -> @gui3/containers -> @gui3/primitives -> @gui3/tokens\n[ARCH-01] Runtime dependency cycle: @gui3/tokens -> @gui3/containers -> @gui3/primitives -> @gui3/ux-core -> @gui3/tokens\n[ARCH-01] Runtime dependency cycle: @gui3/tokens -> @gui3/containers -> @gui3/tokens"
+  },
+  {
+    "path": "tools/consistency/temporary-suppression-fixture.mjs",
+    "command": [
+      "node",
+      "tools/consistency/check-affected.mjs",
+      "--files",
+      "tools/consistency/temporary-suppression-fixture.mjs"
+    ],
+    "exit": 1,
+    "expected": "SAFE-02",
+    "matched": true,
+    "diagnostic": "tools/consistency/temporary-suppression-fixture.mjs:1 [SAFE-02] A suppression needs a known rule, ticket and reason in an adjacent @consistency-override comment."
+  },
+  {
+    "path": ".agent/CONSTITUTION.md",
+    "command": [
+      "node",
+      "tools/consistency/check-guidelines.mjs"
+    ],
+    "exit": 0,
+    "expected": "exit 0",
+    "matched": true,
+    "diagnostic": "Guideline structure, rule ownership and routed references passed."
+  }
+]

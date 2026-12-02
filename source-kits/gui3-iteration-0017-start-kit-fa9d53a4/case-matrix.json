@@ -1,0 +1,155 @@
+{
+  "basis": "Proposed 0017 coverage. The eight TB/SB rows and the joined CH-01 row cover the standalone edition; native decisions are tracked independently.",
+  "engines": [
+    "chromium",
+    "firefox"
+  ],
+  "widthsCSS": [
+    320,
+    960,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark",
+    "hc-light",
+    "hc-dark"
+  ],
+  "cases": [
+    {
+      "id": "TB-01",
+      "owner": "01",
+      "title": "Window identity",
+      "action": "Open timing.ts, make a reversible edit, then save in the local fixture.",
+      "expected": "Active file, workspace and dirty state agree with the focused editor; clearing the dirty state preserves selection.",
+      "requiredRegions": [
+        "title-identity-clean",
+        "title-identity-dirty"
+      ],
+      "host": "standalone"
+    },
+    {
+      "id": "TB-02",
+      "owner": "01",
+      "title": "Command Center",
+      "action": "Activate the top search button, search timing.ts, accept it. Repeat from editor with Ctrl+P/Cmd+P, then Escape. Use F1 or Ctrl+Shift+P/Cmd+Shift+P for command mode.",
+      "expected": "Opening a file changes the active editor. A command dispatches once. Cancelling returns focus to the actual invoker for that entry path.",
+      "requiredRegions": [
+        "top-search-opener",
+        "quick-result",
+        "editor-opened",
+        "opener-focus-ring"
+      ],
+      "host": "standalone"
+    },
+    {
+      "id": "TB-03",
+      "owner": "01",
+      "title": "Back and Forward",
+      "action": "Open two files, go Back then Forward. Go Back and open a different target.",
+      "expected": "History restores the correct resource and position. Endpoints disable and the abandoned forward branch disappears.",
+      "requiredRegions": [
+        "navigation-enabled",
+        "navigation-endpoint"
+      ],
+      "host": "standalone"
+    },
+    {
+      "id": "TB-04",
+      "owner": "01",
+      "title": "Menus and layout",
+      "action": "Use View or its compact menu and the layout control. Toggle Explorer, Panel and Status Bar. Restore each, also at 320 px.",
+      "expected": "The actual named regions change. Restore works while the status bar is hidden. Theme, density and active draft survive.",
+      "requiredRegions": [
+        "view-menu",
+        "layout-toggle",
+        "hidden-region-context",
+        "restored-region-context"
+      ],
+      "host": "standalone"
+    },
+    {
+      "id": "SB-01",
+      "owner": "02",
+      "title": "Problems",
+      "action": "Activate the left Problems item with Enter. Select D1 from the panel. Resolve D1 in the fixture.",
+      "expected": "Panel receives focus. D1 goes to signals.ts 17:5; the error count falls to zero and the warning count stays one.",
+      "requiredRegions": [
+        "problems-count",
+        "problems-panel",
+        "diagnostic-target",
+        "updated-count"
+      ],
+      "host": "standalone"
+    },
+    {
+      "id": "SB-02",
+      "owner": "02",
+      "title": "Caret and language",
+      "action": "Move the real caret. Activate the right position item and enter 17:5. Open the language picker and select Plain Text.",
+      "expected": "Caret and displayed line/column match in both directions. Only the active file’s language changes. Cancelling a picker restores its triggering item.",
+      "requiredRegions": [
+        "editor-caret",
+        "position-item",
+        "go-to-input",
+        "language-before-after"
+      ],
+      "host": "standalone"
+    },
+    {
+      "id": "SB-03",
+      "owner": "02",
+      "title": "Contribution lifecycle",
+      "action": "Register two items on one side, update one, hide it from Manage Status Items, reload, restore it, then dispose its provider.",
+      "expected": "Ordering uses alignment and priority, updates retain identity, visibility persists for the workspace, and disposal removes only the owned item. Reopen the manager from View if every item is hidden.",
+      "requiredRegions": [
+        "item-order",
+        "status-menu",
+        "hidden-restored",
+        "disposed-group"
+      ],
+      "host": "standalone"
+    },
+    {
+      "id": "SB-04",
+      "owner": "02",
+      "title": "Keyboard and engineering context",
+      "action": "From editor focus enter the status bar through the command. Exercise arrows, Home, End, Enter and Escape. Select layer ID 0, invoke its contextual item, then return to the editor.",
+      "expected": "Roving focus skips hidden items. Escape restores editor focus. Inspect opens the actual ID 0 layer; editor-only status items follow the active view.",
+      "requiredRegions": [
+        "focused-status-item",
+        "focus-restored",
+        "zero-layer-item",
+        "zero-layer-inspector"
+      ],
+      "host": "standalone"
+    },
+    {
+      "id": "CH-01",
+      "owner": "04",
+      "title": "Cross-bar and recovery",
+      "action": "Use the title menu to hide/restore the status bar after a draft and selection change. Change viewport and theme between the two actions.",
+      "expected": "Single pair of bars, correct state, accessible recovery and no clipping or duplicate command. Existing three cases/11 static states and supported exports still work.",
+      "requiredRegions": [
+        "workbench-context",
+        "narrow-overflow",
+        "restored-status",
+        "retained-draft"
+      ],
+      "host": "standalone"
+    },
+    {
+      "id": "NATIVE-01",
+      "owner": "03",
+      "title": "Windows host",
+      "action": "In a disposable empty GUI3 fork window, record custom/native title mode, drag from a noninteractive zone, double-click, minimize, maximize/restore and close only that window. Exercise a contributed status command in the real extension host and auxiliary window if available.",
+      "expected": "Bind observations to host build and window ID. Web-only evidence leaves this scope unverified.",
+      "requiredRegions": [
+        "window-before",
+        "window-after",
+        "native-status-item"
+      ],
+      "host": "windows-code-oss"
+    }
+  ]
+}

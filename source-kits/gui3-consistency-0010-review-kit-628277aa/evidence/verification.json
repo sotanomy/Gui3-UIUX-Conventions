@@ -1,0 +1,58 @@
+{
+  "scope": "Coordinator preflight on the 0010 tooling seed",
+  "commit": "023b086b73915784f7160205d923cc9ef05447c9",
+  "tree": "3cd935547569b4db6481e92ef547ae9d613b7c38",
+  "runtime": {
+    "os": "Linux",
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "pnpm": "11.25.0",
+    "git": "git version 2.56.1",
+    "python": "3.12.14"
+  },
+  "runs": [
+    {
+      "input": "full Git checkout",
+      "command": "npm run verify:all -- --base release/repo-2026-12-01-r5",
+      "exit": 0,
+      "consistencyAndRepoTests": 34,
+      "releaseFixtureTests": 12
+    },
+    {
+      "input": "full Git checkout",
+      "command": "pnpm verify:all --base release/repo-2026-12-01-r5",
+      "exit": 0,
+      "consistencyAndRepoTests": 34,
+      "releaseFixtureTests": 12
+    },
+    {
+      "input": "fresh full archive",
+      "command": "node verify-candidate.mjs ../source",
+      "exit": 0,
+      "consistencyAndRepoTests": 34,
+      "releaseFixtureTests": 12
+    },
+    {
+      "input": "extracted tooling inputs",
+      "command": "node verify-candidate.mjs",
+      "exit": 0,
+      "consistencyAndRepoTests": 34,
+      "releaseFixtureTests": 12
+    }
+  ],
+  "faultInjection": {
+    "matched": 11,
+    "total": 11
+  },
+  "otherChecks": [
+    "Three registries regenerated twice with zero changed outputs",
+    "Git patch reproduced the frozen tree on r5",
+    "Incremental Git bundle resolved to the exact commit from an r5 clone"
+  ],
+  "pending": [
+    "Independent 0010 slot 03 verdict after 04 freezes the integrated revision",
+    "Hosted Windows/Ubuntu CI execution",
+    "Natural-language contradiction review and native-host checks when applicable"
+  ],
+  "packageRelease": "Tooling-only iteration. Existing r5 pins have a separate release process."
+}

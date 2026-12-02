@@ -1,0 +1,23 @@
+import { firefoxContext } from './vsc-lib.mjs';
+const [,, ffbin, outDir, tpl] = process.argv;
+const { ctx } = await firefoxContext(ffbin, tpl, { viewport:{width:1440,height:900} });
+const b = ctx.browser() ?? { version: ()=>'persistent' };
+const p = ctx.pages()[0] ?? await ctx.newPage();
+await p.goto('https://vscode.dev/', {waitUntil:'domcontentloaded', timeout:60000});
+await p.waitForSelector('.monaco-workbench', {timeout:60000}); await p.waitForTimeout(4000);
+console.log('version', b.version(), 'ua', await p.evaluate(()=>navigator.userAgent));
+console.log('fsapi', await p.evaluate(()=>({sdp:'showDirectoryPicker' in window, sofp:'showOpenFilePicker' in window, opfs:!!navigator.storage?.getDirectory, webkitdirectory:'webkitdirectory' in document.createElement('input')})));
+const welcome = await p.locator('.welcome-view-content, .monaco-workbench .pane-body').first().innerText().catch(()=>'');
+console.log('EXPLORER-WELCOME', JSON.stringify(welcome.slice(0,400)));
+// Attempt the product path: Open Folder
+const chooserP = p.waitForEvent('filechooser', {timeout:8000}).catch(()=>null);
+const btn = p.getByRole('button', {name:/^Open Folder/}).first();
+console.log('open-folder buttons', await p.getByRole('button', {name:/Open Folder/}).count());
+await btn.click().catch(e=>console.log('click fail', String(e).slice(0,200)));
+const ch = await chooserP; console.log('filechooser', ch ? {multiple: ch.isMultiple(), dir: await ch.element().evaluate(e=>e.webkitdirectory).catch(()=>null)} : null);
+await p.waitForTimeout(3000);
+console.log('DIALOG', await p.locator('.monaco-dialog-box').allInnerTexts());
+console.log('NOTIF', await p.locator('.notifications-toasts').allInnerTexts());
+console.log('QUICKINPUT', await p.locator('.quick-input-widget:visible').allInnerTexts());
+await p.screenshot({path: outDir+'/vsc-firefox-open-folder.png'});
+await ctx.close();

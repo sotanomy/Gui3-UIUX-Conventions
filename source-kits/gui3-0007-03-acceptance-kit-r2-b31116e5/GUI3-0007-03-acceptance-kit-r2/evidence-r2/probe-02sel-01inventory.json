@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "gui3-release-verification/v1",
+  "overallStatus": "missing_input",
+  "exitCode": 2,
+  "release": "2026-11-30-r4",
+  "inputsUntouched": true,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "inputs": {
+    "selection": {
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in02/r4-provisional-selection-from-register.json",
+      "sha256": "c048718a39f4e8a259b14bdcdb03a3d998ba89b6e9c11812bd88d9f6cde1436f"
+    },
+    "runtimeZip": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip",
+      "exists": false
+    },
+    "repoZip": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip",
+      "exists": true,
+      "bytes": 7796582,
+      "sha256": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2"
+    },
+    "bundle": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle",
+      "exists": false
+    },
+    "checksums": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-Latest-Standard-2026-11-30-r4.sha256",
+      "exists": true,
+      "bytes": 358,
+      "sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845"
+    },
+    "driveInventory": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/in01/drive-inventory.json",
+      "exists": true,
+      "bytes": 125248,
+      "sha256": "153ab5808917b14dd9b5fb6bd38f05935d848929c61e6d324dcf96dd9409bbaf"
+    }
+  },
+  "sections": {
+    "outer_receipt": {
+      "status": "partial_blocked",
+      "receiptSha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+      "entries": {
+        "runtime_zip": {
+          "receiptFilename": "GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip",
+          "expectedSha256": "99eb908dfa9444c9e1f336f1b6db65533c786e5be4a00a813bfd37271e863f17",
+          "status": "missing_local_file"
+        },
+        "repo_zip": {
+          "receiptFilename": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip",
+          "expectedSha256": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+          "localFilename": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip",
+          "observedSha256": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+          "bytes": 7796582,
+          "status": "passed"
+        },
+        "bundle": {
+          "receiptFilename": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle",
+          "expectedSha256": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+          "status": "missing_local_file"
+        }
+      }
+    },
+    "runtime_membership": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "runtime_hashes": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "packages": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "demos": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "compatibility": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "references": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "held_exclusions": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "git_parity": {
+      "tag": "release/repo-2026-11-30-r4",
+      "repoZipTrackedFiles": 2082,
+      "repoZipTree": "20d8a05f2785d3a21c32559a1b9d2b5430042c0b",
+      "repoZipComment": "e380dee70a7cf0b79faef1154e102bcf8c19345c",
+      "repoZipRootCheckExitCode": 0,
+      "bundleStatus": "blocked",
+      "status": "blocked"
+    },
+    "drive_snapshot": {
+      "status": "unverified",
+      "observationMode": "offline_snapshot",
+      "capturedAt": null,
+      "observedItemCount": 107,
+      "liveDriveObservation": {
+        "status": "unverified",
+        "mode": "offline_no_credentials",
+        "detail": "Offline verifier performs zero live Google Drive API requests; Drive checks use the supplied dated snapshot."
+      }
+    },
+    "strict_consumer_replay": {
+      "status": "untested",
+      "detail": "Pass --run-strict-consumer to execute offline strict shared-host npm replay."
+    }
+  },
+  "findingCount": 3,
+  "findings": [
+    {
+      "layer": "inputs",
+      "severity": "error",
+      "code": "MISSING_REQUIRED_INPUT",
+      "target": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip",
+      "expected": "existing file for --runtime-zip",
+      "observed": "missing",
+      "message": "Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip' (--runtime-zip) was not found."
+    },
+    {
+      "layer": "inputs",
+      "severity": "error",
+      "code": "MISSING_REQUIRED_INPUT",
+      "target": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle",
+      "expected": "existing file for --bundle",
+      "observed": "missing",
+      "message": "Required input file '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/r4partial-cases/P0-pristine/release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle' (--bundle) was not found."
+    },
+    {
+      "layer": "drive_snapshot",
+      "severity": "unverified",
+      "code": "DRIVE_INVENTORY_UNVERIFIED",
+      "target": "drive-inventory.json",
+      "expected": "fresh dated RFC3339 snapshot >= release artifact timestamps",
+      "observed": "missing or invalid RFC3339 capturedAt (None)",
+      "message": "Drive inventory snapshot is stale or undated: missing or invalid RFC3339 capturedAt (None)"
+    }
+  ]
+}

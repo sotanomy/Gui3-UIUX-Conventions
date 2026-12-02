@@ -1,0 +1,455 @@
+{
+  "schemaVersion": "1.1.0",
+  "iteration": "0013",
+  "owner": "01",
+  "governanceRule": "GOV-COV-001",
+  "discoverySource": "config/package-catalog.json",
+  "baseRelease": {
+    "baseline": "2026-12-01-r5",
+    "tag": "release/repo-2026-12-01-r5",
+    "commit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+    "tree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+    "packageCatalogSha256": "8971ca0b53b149f7f575726fcf112ac35cd2e383c8944f0fc2c41755b565ecc6",
+    "gitBundleSha256": "e7461b1b288b17b6f9ca171fa715b7a1de8dade3a0a621f80a0253f165b72d32"
+  },
+  "counts": {
+    "selectedPackages": 13,
+    "formalPins": 5,
+    "workingSelections": 7,
+    "scopedBridgeSelections": 1,
+    "compatibilityCopies": 1,
+    "heldCandidates": 1,
+    "contractCases": 26,
+    "positiveContractCases": 13,
+    "faultContractCases": 13,
+    "dslValidationCases": 18,
+    "uiJourneysTotal": 13,
+    "uiSurfaceJourneysN06ToN11": 12,
+    "manualRequirements": 8,
+    "incrementalFixtures": 13,
+    "controls": 12
+  },
+  "files": [
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/README.md",
+      "role": "documentation",
+      "sha256": "facd45102d98ee30df70e8523b42cc80a76a15cc0903e3009fcbba239a6dc40d",
+      "bytes": 2492
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/contract-cases.json",
+      "role": "catalog-record",
+      "sha256": "c69cd0c23d0fa75f4273d5c54f3f8249eb3885d15adc2a06b4b59fb082e76f25",
+      "bytes": 79151
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/controls.json",
+      "role": "catalog-record",
+      "sha256": "409a089888258da030a705ec880b0aa321f93b59c2d33a66df9ba66d494b0226",
+      "bytes": 12420
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/dependency-graph.json",
+      "role": "catalog-record",
+      "sha256": "c923061778fea07a9bfbd7885911ce5678823be06008dca73c8203215736463e",
+      "bytes": 17537
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/dsl-extensions.json",
+      "role": "catalog-record",
+      "sha256": "3edf3cec008b992c0c9b496415890306eb4cc23d888582e1ae97c85c9037d5e0",
+      "bytes": 7803
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/manual-requirements.json",
+      "role": "catalog-record",
+      "sha256": "73f8ed7997d41859a7730c4e39e48d23d74b41988cadd8ffa27e0521febefb4d",
+      "bytes": 5281
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/package-coverage.json",
+      "role": "catalog-record",
+      "sha256": "826c99467f10705e36146647e8deb4e570cd8a7de2bee11dc79910fa3ad1c428",
+      "bytes": 15586
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/package-populations.json",
+      "role": "catalog-record",
+      "sha256": "ac254e7e4b2194d6bc73a9425e5314f4931349843c75ca0be099038147c951a7",
+      "bytes": 28184
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/required.json",
+      "role": "catalog-record",
+      "sha256": "480846241f35a7baaa6ebe33b0d2bdcd333769bbd3627347c922706170835b08",
+      "bytes": 744
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/rules.json",
+      "role": "catalog-record",
+      "sha256": "786d80aa9bf3953d1ddb4eaf2cdb948bd64774910bb1109f3c91ec9d70f96384",
+      "bytes": 10404
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/scenarios.json",
+      "role": "catalog-record",
+      "sha256": "2eb9a7fb2fd9473af87e37c5dbdc0625ebc193312656546321b7c56093a0fb9f",
+      "bytes": 22262
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/catalog-index.schema.json",
+      "role": "schema",
+      "sha256": "56fc4c82db3991dbf62f54556046c7315f2ae5daf6bb9435f2a064a5b21a106d",
+      "bytes": 4349
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/contract-cases.schema.json",
+      "role": "schema",
+      "sha256": "2e87f6441fa5018e85f0076baafb07bc302d326f53e57b7bb8b4754f504e40aa",
+      "bytes": 7243
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/contract-fixture.schema.json",
+      "role": "schema",
+      "sha256": "c708c72908e6870465d1e26846dc9d389ca3bdd3ca68e5030b5509202da4be2b",
+      "bytes": 2313
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/controls.schema.json",
+      "role": "schema",
+      "sha256": "fe480a9601a0018c293ce288048e6b780182a3da22f2cf77d4b503b41a6df3bb",
+      "bytes": 4084
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/dependency-graph.schema.json",
+      "role": "schema",
+      "sha256": "3c5fbcbe6aff53d7c2e24ef62f996a4ccf39a104715c634834fbee6ef0cf6a44",
+      "bytes": 3489
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/dsl-extension-cases.schema.json",
+      "role": "schema",
+      "sha256": "49c7214ee89872f98b8486cab59d974f5fec7b05d46d1c9ed32bd46a05ddf600",
+      "bytes": 1521
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/dsl-extensions.schema.json",
+      "role": "schema",
+      "sha256": "c0adda423e4ca1d66222d34c80af58b0c036f2b4f6f195f718964dcf670e31cb",
+      "bytes": 801
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/incremental-fixture.schema.json",
+      "role": "schema",
+      "sha256": "1731ca05a4974d2d21d8e7bfdc755150c727d3bf50aa52331fb0335492b2e399",
+      "bytes": 2048
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/manual-requirements.schema.json",
+      "role": "schema",
+      "sha256": "0a772937a1eed42ff9eae9a940709a39602c09c2855d369c4663a4602185d3e4",
+      "bytes": 2147
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/package-coverage.schema.json",
+      "role": "schema",
+      "sha256": "2f3c4687214eda4d69772c028a38e40dd685239faa6c3de2530ea4a915bda2c8",
+      "bytes": 4061
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/package-populations.schema.json",
+      "role": "schema",
+      "sha256": "570694df3bd1049a7f415aa50fa995ba8ca0cc56a6e1ec08778b05f9d6ced4ee",
+      "bytes": 1570
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/rules.schema.json",
+      "role": "schema",
+      "sha256": "fdc353826793d9d2760c84f75b5b682dbc1b1985a957b9da6d5b04515da26d6a",
+      "bytes": 1426
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/scenarios.schema.json",
+      "role": "schema",
+      "sha256": "06bde9484f5d1f82abff5181cbaf71f406f3464b1fd8692e45f6ebe4a0179d34",
+      "bytes": 37363
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/schemas/ui-journeys.schema.json",
+      "role": "schema",
+      "sha256": "be9613b74145ebad45c82667cdaa1412513325284e23a359e284faf56b319f1a",
+      "bytes": 42483
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/ui-journeys.json",
+      "role": "catalog-record",
+      "sha256": "70f8d94749259ee9b0977b3258d8d62c0006bf9f4bb5cbce95311e6318fb488f",
+      "bytes": 52415
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/catalog/validate-catalog.mjs",
+      "role": "validator",
+      "sha256": "597cb5189c4c26557b7ab2b70eccdffd7ccda076b150bfe063640c7d0da723c6",
+      "bytes": 22105
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/dsl/dsl-extension-cases.json",
+      "role": "dsl-validation-fixture",
+      "sha256": "61a28d1e0d217e721985d52ed09cc73fed64732c5bfa96e3fb2f898d74422608",
+      "bytes": 14667
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/01-no-change.fixture.json",
+      "role": "incremental-fixture",
+      "sha256": "461a4ce9660794172bbdab44d9f21521e54a70bca7787e602a5e63dbaafd1cfc",
+      "bytes": 6389
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/02-nested-convention-added.fixture.json",
+      "role": "incremental-fixture",
+      "sha256": "5f606fe89e23c6356208f830577f60ae177daf68887aacb2bfcc10f2e2e04edc",
+      "bytes": 11844
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/03-direct-and-transitive-consumers.fixture.json",
+      "role": "incremental-fixture",
+      "sha256": "32b6d64f4dbd7c9f3a117a0049e13ceb477b1197dd4d55b7e153d0f0feea1059",
+      "bytes": 9980
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/04-unrelated-package.fixture.json",
+      "role": "incremental-fixture",
+      "sha256": "7c7154e04437b8d29f413b127f1f9ccb20cf0ce80a735b023bda62b7f2a35d81",
+      "bytes": 9395
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/05-unknown-scope.fixture.json",
+      "role": "incremental-fixture",
+      "sha256": "6145ecbb3729866ab5573a80c5af5e95fa78efda819e7498f4701c4e204b9628",
+      "bytes": 8683
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/06-missing-mapping.fixture.json",
+      "role": "incremental-fixture",
+      "sha256": "b605e61e4224699c599e8519f5411cf0337ed6f36196c4a62aad8e31cfe9892f",
+      "bytes": 6970
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/07-renamed-rule.fixture.json",
+      "role": "incremental-fixture",
+      "sha256": "ab5c6a5e9c1ba5013c875aae665ced0fe59c08f2241f35446f8ba286ffe38933",
+      "bytes": 11472
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/08-retired-assertion.fixture.json",
+      "role": "incremental-fixture",
+      "sha256": "c8403ffcf03b54ce64029204bcef604923dcd136ce54a3f9f75193e2f115b5c9",
+      "bytes": 7486
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/09-replacement-or-retirement-decision.fixture.json",
+      "role": "incremental-fixture",
+      "sha256": "7c0df9bf68c12938b361a1fd20ef3f1df0566fcb0cc94e5e609dae487ff8cdc2",
+      "bytes": 13681
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/10-worked-example-new-convention.fixture.json",
+      "role": "incremental-fixture",
+      "sha256": "d25ca9dc8412d9b03521037e499c5eab6165ea82c3e08454018727634145cedb",
+      "bytes": 23783
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/11-wrong-host-pin-compatibility-drift.fixture.json",
+      "role": "incremental-fixture",
+      "sha256": "20ac97a5ca502d43da98a3c5aa02890611ac46f49a05f6b75fe185108f94148b",
+      "bytes": 7272
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/12-compatibility-copy-alpha3-impact.fixture.json",
+      "role": "incremental-fixture",
+      "sha256": "333a2a8cf9e257a3338e45c3a5ce21623c9cd7b8af1f8eadd9bc24e2360f963b",
+      "bytes": 9104
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/13-standalone-containers-alpha5-impact.fixture.json",
+      "role": "incremental-fixture",
+      "sha256": "05bb4fd2f3ac39b627fcb616ba2e98226c1d7438470b4564cb05fd35ee15e427",
+      "bytes": 8754
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/worked-example/README.md",
+      "role": "incremental-fixture",
+      "sha256": "e481a7b1fdc3c6defd8856f0c7738430a0cec5c4384856718d11f6f4d97c0532",
+      "bytes": 1794
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/worked-example/fault.tooltip-escape.contract.json",
+      "role": "incremental-fixture",
+      "sha256": "11dd3415b45594197585267472c41b5613edffd056e7a7d4f44f3f00c96a63d8",
+      "bytes": 1164
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/incremental/worked-example/pass.tooltip-escape.contract.json",
+      "role": "incremental-fixture",
+      "sha256": "2e004b22ec9a829841b61952cc144543f4e50b6b9c8e22e7e4ac720e519d342a",
+      "bytes": 1206
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-atlas-framework/fault.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "926c66757274411910dd9de2cdf79cda4161313cf6d93b0b1a1251640c63210b",
+      "bytes": 1378
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-atlas-framework/pass.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "0308c42051b8493a5aea01399ef78db01e0003618d7fc36aac90103522ca266b",
+      "bytes": 1722
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-charts/fault.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "1e72338a96dcfe6128029cf5fa21d7657b3b1ca82d656acf936deb3aaa2c72b7",
+      "bytes": 1533
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-charts/pass.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "3a41607693b253a2fd80f860b624b30c2e288a9584207e1bd3dfaf9b5220981b",
+      "bytes": 1829
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-containers/fault.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "056bb6f7331bb0d4912436e408f7b46dbd769b0a09c288376850ea3126b00154",
+      "bytes": 1483
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-containers/pass.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "d41ac5a01e3c581b5b73c9c14db4c5dbb5d3a3349f578d05044a2e7db5d3d59c",
+      "bytes": 1763
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-echarts-offline-bridge/fault.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "6b11f05c4a10f7a0cff2616cd571c9386640c108da9d82fc6422370db2da5a91",
+      "bytes": 1465
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-echarts-offline-bridge/pass.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "a6a8a298c19065716657031dd193b253ae3675221bc2104bf051ce5f9df20660",
+      "bytes": 1545
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-forms/fault.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "3663c6257984a0a98f78cfcb6033166a39277406386d39ce45090698f25fa980",
+      "bytes": 1354
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-forms/pass.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "dc582cd29e7fd25a82add57dbb33fb1616107140f49b91f45e78acf1d7f41f07",
+      "bytes": 1632
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-lint/fault.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "f1e26ad6e2fcfbf8676213f1f905ff2c4e3d54c15f32bbd9d6ae1f232652ba38",
+      "bytes": 1401
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-lint/pass.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "196bc58ea04716bc8220de96fe13a2565d5cab4d4ce8ca02e4d24d46a45895fe",
+      "bytes": 1362
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-primitives/fault.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "b928a41fe429bd4b985a2fff0c87866dbbc013e4ef48cd2086c95f8b2d6d184d",
+      "bytes": 1290
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-primitives/pass.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "4c9f2645c38da82eeb0ee4fbaf600d83ecc42b3d4db95649b3b16146a53947d4",
+      "bytes": 1723
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-qa/fault.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "cc4a8024059764d26e608c4b382b511ff808ee0b85884ec8666f81a84ce475bb",
+      "bytes": 1279
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-qa/pass.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "46c00aac6621087f5fb507444d043f306479e1c438721c84bf8afa0eece6f0ca",
+      "bytes": 1587
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-standards/fault.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "b792b8692265d439b15f114001a97f20b88aa0616f039da54e65088b11a3efe5",
+      "bytes": 1597
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-standards/pass.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "32771d0dd385ca3c1c84c58cb0f848c4b0e40db2d56e7acb3ece0189fb2f935f",
+      "bytes": 1868
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-table/fault.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "ae71094888ebbefd5452beee38b72c39427b665a01fd27f3265b1e0a992cd531",
+      "bytes": 1594
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-table/pass.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "27c795f4db47dde1e72477294fa7a68b79e06ea90d2c0b5cff38102b2148ca4b",
+      "bytes": 1694
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tokens/fault.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "7568da39f63e4ad6fae0d0204a25c18f9ebba1de791efcc15fcf242c93f24ab2",
+      "bytes": 1416
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tokens/pass.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "7c24a8584291e483b9c3b3a87bc1cf6b919f0871d80b4453b8dd087a94c90086",
+      "bytes": 1594
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tree/fault.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "eb115a0fa84b1278670bb68a30dc19e2d0ff4f3a1bd24144b3e9458d6829f0d2",
+      "bytes": 1479
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tree/pass.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "ee9c5bb9d14757d07203df0efd4f09230c252f8f9a3d10f99975f2f92aa1fda4",
+      "bytes": 1847
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-ux-core/fault.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "e0a0e3f5468ed7dce56ee8aa88f4fb25b51810bf5e46ac0a8a73621e16a612cc",
+      "bytes": 1358
+    },
+    {
+      "path": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-ux-core/pass.contract.json",
+      "role": "package-contract-fixture",
+      "sha256": "cb48746dc500821cef243fdcb7005420fbd2b1401f5009cb4970c0fe5d23ba72",
+      "bytes": 1435
+    }
+  ],
+  "artifactIdentityNote": "catalog/index.json records the exact bytes and SHA-256 of every sibling catalog, schema, validator, and fixture file; its own SHA-256 and Git blob/tree/commit identities are recorded in Executor 01's frozen manifest and handoff receipt."
+}

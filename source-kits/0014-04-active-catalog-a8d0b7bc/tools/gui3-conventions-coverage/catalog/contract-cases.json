@@ -1,0 +1,1796 @@
+{
+  "schemaVersion": "1.1.0",
+  "discoverySource": "config/package-catalog.json",
+  "cases": [
+    {
+      "id": "CONTRACT.ATLAS_FRAMEWORK.PASS",
+      "variant": "positive",
+      "package": "@gui3/atlas-framework",
+      "version": "0.1.0-alpha.1",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": null,
+      "surface": "non-ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "ARCH-02",
+        "MECH-03",
+        "GOV-COV-001"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": null,
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "586562476e5bc697260705d6d72266336146de9b8f0f2bba7ca4419ea925950c",
+        "manifestPath": "packages/gui3-atlas-framework/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-atlas-framework/package.json",
+        "packages/gui3-atlas-framework/gui3-atlas-framework-0.1.0-alpha.1.tgz"
+      ],
+      "steps": [
+        "Read packed package.json exports and peerDependencies from gui3-atlas-framework-0.1.0-alpha.1.tgz.",
+        "Compare exported subpaths and peer ranges against config/package-catalog.json.",
+        "Verify every state referenced by ConventionAtlas / AtlasFrame exists in casebook/registry.json."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-atlas-framework/pass.contract.json",
+      "fixtureSha256": "0308c42051b8493a5aea01399ef78db01e0003618d7fc36aac90103522ca266b",
+      "expectedObservation": "Packed @gui3/atlas-framework@0.1.0-alpha.1 exposes all 5 public subpaths, pins @gui3/tokens@0.4.0 and @gui3/ux-core@0.1.0, and resolves every frame-referenced state in casebook/registry.json.",
+      "assertion": {
+        "id": "ASSERT.ATLAS_FRAMEWORK.PUBLIC_CONTRACT",
+        "expression": "exportsComplete === true && peersMatchCatalog === true && allCasesRegistered === true && sourcePreviewRoundtrip === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "peersMatchCatalog": true,
+          "allCasesRegistered": true,
+          "sourcePreviewRoundtrip": true
+        }
+      },
+      "expectedStatus": "PASS",
+      "expectedFindingId": null,
+      "fault": null,
+      "evidenceRequirement": "Normalized JSON contract report recording package tarball SHA-256, evaluated facts matching expectedFacts, status PASS, and findingId null.",
+      "qaMatrixRef": "X03-PKG-01"
+    },
+    {
+      "id": "CONTRACT.ATLAS_FRAMEWORK.FAULT",
+      "variant": "fault",
+      "package": "@gui3/atlas-framework",
+      "version": "0.1.0-alpha.1",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": null,
+      "surface": "non-ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "ARCH-02",
+        "MECH-03",
+        "GOV-COV-001"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": null,
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "586562476e5bc697260705d6d72266336146de9b8f0f2bba7ca4419ea925950c",
+        "manifestPath": "packages/gui3-atlas-framework/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-atlas-framework/package.json",
+        "packages/gui3-atlas-framework/gui3-atlas-framework-0.1.0-alpha.1.tgz"
+      ],
+      "steps": [
+        "Read packed package.json exports and peerDependencies from gui3-atlas-framework-0.1.0-alpha.1.tgz.",
+        "Compare exported subpaths and peer ranges against config/package-catalog.json.",
+        "Verify every state referenced by ConventionAtlas / AtlasFrame exists in casebook/registry.json."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-atlas-framework/fault.contract.json",
+      "fixtureSha256": "926c66757274411910dd9de2cdf79cda4161313cf6d93b0b1a1251640c63210b",
+      "expectedObservation": "Deliberate fault rejected by ASSERT.ATLAS_FRAMEWORK.PUBLIC_CONTRACT with machine-readable finding FINDING.ATLAS.UNREGISTERED_CASE_OR_PEER_MISMATCH.",
+      "assertion": {
+        "id": "ASSERT.ATLAS_FRAMEWORK.PUBLIC_CONTRACT",
+        "expression": "exportsComplete === true && peersMatchCatalog === true && allCasesRegistered === true && sourcePreviewRoundtrip === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "peersMatchCatalog": true,
+          "allCasesRegistered": true,
+          "sourcePreviewRoundtrip": true
+        }
+      },
+      "expectedStatus": "FAIL",
+      "expectedFindingId": "FINDING.ATLAS.UNREGISTERED_CASE_OR_PEER_MISMATCH",
+      "fault": "Omits ./casebook from package exports, drifts @gui3/tokens peer to 0.3.0, and mounts unregistered state ID track-settings--unregistered.",
+      "evidenceRequirement": "Normalized JSON contract report proving the injected fault reached ASSERT.ATLAS_FRAMEWORK.PUBLIC_CONTRACT and emitted findingId FINDING.ATLAS.UNREGISTERED_CASE_OR_PEER_MISMATCH (nonzero exit in negative control mode).",
+      "qaMatrixRef": "X03-PKG-01"
+    },
+    {
+      "id": "CONTRACT.CHARTS.PASS",
+      "variant": "positive",
+      "package": "@gui3/charts",
+      "version": "0.1.0",
+      "population": "formalPin",
+      "formalPin": "0.1.0",
+      "node": "N11",
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "CHT-REQ-003",
+        "gui3/engine-decoupling",
+        "ARCH-02",
+        "ARCH-03"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": "Charts 0.1.0 requires Containers alpha.3 exactly in a shared host.",
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+        "manifestPath": "packages/gui3-charts/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-charts/package.json",
+        "packages/gui3-charts/gui3-charts-0.1.0.tgz"
+      ],
+      "steps": [
+        "Verify all 15 public exports and exact shared-host peer @gui3/containers@0.1.0-alpha.3 on gui3-charts-0.1.0.tgz.",
+        "Scan module graph to confirm @gui3/table is never imported.",
+        "Evaluate buildLineEChartsOption on [0, 2, 4, null, 3, 1] to confirm index 0 plots 0 while index 3 remains an unconnected null gap."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-charts/pass.contract.json",
+      "fixtureSha256": "3a41607693b253a2fd80f860b624b30c2e288a9584207e1bd3dfaf9b5220981b",
+      "expectedObservation": "Formal pin @gui3/charts@0.1.0 exports all 15 subpaths, keeps zero @gui3/table imports, pins @gui3/containers@0.1.0-alpha.3 for shared hosts, and keeps 0 distinct from null missing-sample gaps.",
+      "assertion": {
+        "id": "ASSERT.CHARTS.PUBLIC_CONTRACT",
+        "expression": "exportsComplete === true && noTableImport === true && containersPeerExactAlpha3 === true && nullGapDistinctFromZero === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "noTableImport": true,
+          "containersPeerExactAlpha3": true,
+          "nullGapDistinctFromZero": true
+        }
+      },
+      "expectedStatus": "PASS",
+      "expectedFindingId": null,
+      "fault": null,
+      "evidenceRequirement": "Normalized JSON contract report recording package tarball SHA-256, evaluated facts matching expectedFacts, status PASS, and findingId null.",
+      "qaMatrixRef": "X03-PKG-02"
+    },
+    {
+      "id": "CONTRACT.CHARTS.FAULT",
+      "variant": "fault",
+      "package": "@gui3/charts",
+      "version": "0.1.0",
+      "population": "formalPin",
+      "formalPin": "0.1.0",
+      "node": "N11",
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "CHT-REQ-003",
+        "gui3/engine-decoupling",
+        "ARCH-02",
+        "ARCH-03"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": "Charts 0.1.0 requires Containers alpha.3 exactly in a shared host.",
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
+        "manifestPath": "packages/gui3-charts/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-charts/package.json",
+        "packages/gui3-charts/gui3-charts-0.1.0.tgz"
+      ],
+      "steps": [
+        "Verify all 15 public exports and exact shared-host peer @gui3/containers@0.1.0-alpha.3 on gui3-charts-0.1.0.tgz.",
+        "Scan module graph to confirm @gui3/table is never imported.",
+        "Evaluate buildLineEChartsOption on [0, 2, 4, null, 3, 1] to confirm index 0 plots 0 while index 3 remains an unconnected null gap."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-charts/fault.contract.json",
+      "fixtureSha256": "1e72338a96dcfe6128029cf5fa21d7657b3b1ca82d656acf936deb3aaa2c72b7",
+      "expectedObservation": "Deliberate fault rejected by ASSERT.CHARTS.PUBLIC_CONTRACT with machine-readable finding FINDING.N11.DATA_GAP_OR_COUPLING_VIOLATION.",
+      "assertion": {
+        "id": "ASSERT.CHARTS.PUBLIC_CONTRACT",
+        "expression": "exportsComplete === true && noTableImport === true && containersPeerExactAlpha3 === true && nullGapDistinctFromZero === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "noTableImport": true,
+          "containersPeerExactAlpha3": true,
+          "nullGapDistinctFromZero": true
+        }
+      },
+      "expectedStatus": "FAIL",
+      "expectedFindingId": "FINDING.N11.DATA_GAP_OR_COUPLING_VIOLATION",
+      "fault": "Drops ./Sparkline and ./registry/* exports, imports @gui3/table directly inside @gui3/charts, substitutes @gui3/containers@0.1.0-alpha.5 without consumer qualification, and coerces null samples to 0 with connectNulls: true.",
+      "evidenceRequirement": "Normalized JSON contract report proving the injected fault reached ASSERT.CHARTS.PUBLIC_CONTRACT and emitted findingId FINDING.N11.DATA_GAP_OR_COUPLING_VIOLATION (nonzero exit in negative control mode).",
+      "qaMatrixRef": "X03-PKG-02"
+    },
+    {
+      "id": "CONTRACT.CONTAINERS.PASS",
+      "variant": "positive",
+      "package": "@gui3/containers",
+      "version": "0.1.0-alpha.5",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": "N07",
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "ARCH-03",
+        "COMP-03",
+        "MECH-03"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [
+          "@gui3/charts",
+          "@gui3/forms",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "transitive": [
+          "@gui3/charts",
+          "@gui3/forms",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "hostCompatibility": "Standalone alpha.5. Shared workbenches with Charts, Tree, Table or Forms continue to use alpha.3.",
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+        "manifestPath": "packages/gui3-containers/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-containers/package.json",
+        "packages/gui3-containers/gui3-containers-0.1.0-alpha.5.tgz"
+      ],
+      "steps": [
+        "Verify standalone tarball 0.1.0-alpha.5 exports NestedActivityBar and ActivityChooser in containers.registry.json.",
+        "Verify compatibility/gui3-containers-0.1.0-alpha.3.tgz SHA-256 and strict peer satisfaction for Charts, Tree, Table, and Forms.",
+        "Reject unreviewed substitution of alpha.5 into alpha.3-pinned shared hosts."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-containers/pass.contract.json",
+      "fixtureSha256": "d41ac5a01e3c581b5b73c9c14db4c5dbb5d3a3349f578d05044a2e7db5d3d59c",
+      "expectedObservation": "Standalone consumers bind @gui3/containers@0.1.0-alpha.5 with NestedActivityBar and ActivityChooser registered, while shared Charts/Tree/Table/Forms hosts bind compatibility @gui3/containers@0.1.0-alpha.3.",
+      "assertion": {
+        "id": "ASSERT.CONTAINERS.DUAL_POPULATION_CONTRACT",
+        "expression": "standaloneUsesAlpha5 === true && sharedHostRetainsAlpha3 === true && registryExportsAligned === true && sashControllerPersistsOnReleaseOnly === true",
+        "expectedFacts": {
+          "standaloneUsesAlpha5": true,
+          "sharedHostRetainsAlpha3": true,
+          "registryExportsAligned": true,
+          "sashControllerPersistsOnReleaseOnly": true
+        }
+      },
+      "expectedStatus": "PASS",
+      "expectedFindingId": null,
+      "fault": null,
+      "evidenceRequirement": "Normalized JSON contract report recording package tarball SHA-256, evaluated facts matching expectedFacts, status PASS, and findingId null.",
+      "qaMatrixRef": "X03-PKG-03"
+    },
+    {
+      "id": "CONTRACT.CONTAINERS.FAULT",
+      "variant": "fault",
+      "package": "@gui3/containers",
+      "version": "0.1.0-alpha.5",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": "N07",
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "ARCH-03",
+        "COMP-03",
+        "MECH-03"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [
+          "@gui3/charts",
+          "@gui3/forms",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "transitive": [
+          "@gui3/charts",
+          "@gui3/forms",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "hostCompatibility": "Standalone alpha.5. Shared workbenches with Charts, Tree, Table or Forms continue to use alpha.3.",
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926",
+        "manifestPath": "packages/gui3-containers/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-containers/package.json",
+        "packages/gui3-containers/gui3-containers-0.1.0-alpha.5.tgz"
+      ],
+      "steps": [
+        "Verify standalone tarball 0.1.0-alpha.5 exports NestedActivityBar and ActivityChooser in containers.registry.json.",
+        "Verify compatibility/gui3-containers-0.1.0-alpha.3.tgz SHA-256 and strict peer satisfaction for Charts, Tree, Table, and Forms.",
+        "Reject unreviewed substitution of alpha.5 into alpha.3-pinned shared hosts."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-containers/fault.contract.json",
+      "fixtureSha256": "056bb6f7331bb0d4912436e408f7b46dbd769b0a09c288376850ea3126b00154",
+      "expectedObservation": "Deliberate fault rejected by ASSERT.CONTAINERS.DUAL_POPULATION_CONTRACT with machine-readable finding FINDING.N07.UNSUPPORTED_HOST_COMPATIBILITY_SUBSTITUTION.",
+      "assertion": {
+        "id": "ASSERT.CONTAINERS.DUAL_POPULATION_CONTRACT",
+        "expression": "standaloneUsesAlpha5 === true && sharedHostRetainsAlpha3 === true && registryExportsAligned === true && sashControllerPersistsOnReleaseOnly === true",
+        "expectedFacts": {
+          "standaloneUsesAlpha5": true,
+          "sharedHostRetainsAlpha3": true,
+          "registryExportsAligned": true,
+          "sashControllerPersistsOnReleaseOnly": true
+        }
+      },
+      "expectedStatus": "FAIL",
+      "expectedFindingId": "FINDING.N07.UNSUPPORTED_HOST_COMPATIBILITY_SUBSTITUTION",
+      "fault": "Forces @gui3/containers@0.1.0-alpha.5 into shared @gui3/table + @gui3/charts strict-peer hosts (violating exact 0.1.0-alpha.3 peer lock) and omits NestedActivityBar + ./registry/containers.registry.json.",
+      "evidenceRequirement": "Normalized JSON contract report proving the injected fault reached ASSERT.CONTAINERS.DUAL_POPULATION_CONTRACT and emitted findingId FINDING.N07.UNSUPPORTED_HOST_COMPATIBILITY_SUBSTITUTION (nonzero exit in negative control mode).",
+      "qaMatrixRef": "X03-PKG-03"
+    },
+    {
+      "id": "CONTRACT.ECHARTS_BRIDGE.PASS",
+      "variant": "positive",
+      "package": "@gui3/echarts-offline-bridge",
+      "version": "5.6.1",
+      "population": "scopedBridgeSelection",
+      "formalPin": null,
+      "node": null,
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "CHT-REQ-003",
+        "gui3/engine-decoupling",
+        "QA-REQ-004"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": null,
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "afce9a2ee455003f364bedd0f29891c13c8510d38d9c292b5eb22bf121012f9b",
+        "manifestPath": "packages/gui3-echarts-offline-bridge/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-echarts-offline-bridge/package.json",
+        "packages/gui3-echarts-offline-bridge/gui3-echarts-offline-bridge-5.6.1.tgz"
+      ],
+      "steps": [
+        "Inspect packed package.json name, version, exports, and SHA-256 of gui3-echarts-offline-bridge-5.6.1.tgz.",
+        "Verify consumer alias resolution preserves @gui3/echarts-offline-bridge@5.6.1 alongside @gui3/charts@0.1.0.",
+        "Render [4, null, null, 0, null, 2] in SVG mode and assert [data-isolated='true'][data-data-index='3'] is emitted while F-1c remains recorded open."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-echarts-offline-bridge/pass.contract.json",
+      "fixtureSha256": "a6a8a298c19065716657031dd193b253ae3675221bc2104bf051ce5f9df20660",
+      "expectedObservation": "@gui3/echarts-offline-bridge@5.6.1 preserves its distinct npm identity (aliased to echarts in consumer locks without renaming the package), renders isolated SVG sample 0 between null gaps, and keeps F-1c Canvas open.",
+      "assertion": {
+        "id": "ASSERT.ECHARTS_BRIDGE.DISTINCT_IDENTITY_AND_F1_SVG",
+        "expression": "distinctPackageName === true && runtimeVersionMatches561 === true && isolatedZeroSvgVisible === true && openCanvasGateRecorded === true",
+        "expectedFacts": {
+          "distinctPackageName": true,
+          "runtimeVersionMatches561": true,
+          "isolatedZeroSvgVisible": true,
+          "openCanvasGateRecorded": true
+        }
+      },
+      "expectedStatus": "PASS",
+      "expectedFindingId": null,
+      "fault": null,
+      "evidenceRequirement": "Normalized JSON contract report recording package tarball SHA-256, evaluated facts matching expectedFacts, status PASS, and findingId null.",
+      "qaMatrixRef": "X03-PKG-04"
+    },
+    {
+      "id": "CONTRACT.ECHARTS_BRIDGE.FAULT",
+      "variant": "fault",
+      "package": "@gui3/echarts-offline-bridge",
+      "version": "5.6.1",
+      "population": "scopedBridgeSelection",
+      "formalPin": null,
+      "node": null,
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "CHT-REQ-003",
+        "gui3/engine-decoupling",
+        "QA-REQ-004"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": null,
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "afce9a2ee455003f364bedd0f29891c13c8510d38d9c292b5eb22bf121012f9b",
+        "manifestPath": "packages/gui3-echarts-offline-bridge/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-echarts-offline-bridge/package.json",
+        "packages/gui3-echarts-offline-bridge/gui3-echarts-offline-bridge-5.6.1.tgz"
+      ],
+      "steps": [
+        "Inspect packed package.json name, version, exports, and SHA-256 of gui3-echarts-offline-bridge-5.6.1.tgz.",
+        "Verify consumer alias resolution preserves @gui3/echarts-offline-bridge@5.6.1 alongside @gui3/charts@0.1.0.",
+        "Render [4, null, null, 0, null, 2] in SVG mode and assert [data-isolated='true'][data-data-index='3'] is emitted while F-1c remains recorded open."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-echarts-offline-bridge/fault.contract.json",
+      "fixtureSha256": "6b11f05c4a10f7a0cff2616cd571c9386640c108da9d82fc6422370db2da5a91",
+      "expectedObservation": "Deliberate fault rejected by ASSERT.ECHARTS_BRIDGE.DISTINCT_IDENTITY_AND_F1_SVG with machine-readable finding FINDING.BRIDGE.IDENTITY_OR_ISOLATED_SAMPLE_REGRESSION.",
+      "assertion": {
+        "id": "ASSERT.ECHARTS_BRIDGE.DISTINCT_IDENTITY_AND_F1_SVG",
+        "expression": "distinctPackageName === true && runtimeVersionMatches561 === true && isolatedZeroSvgVisible === true && openCanvasGateRecorded === true",
+        "expectedFacts": {
+          "distinctPackageName": true,
+          "runtimeVersionMatches561": true,
+          "isolatedZeroSvgVisible": true,
+          "openCanvasGateRecorded": true
+        }
+      },
+      "expectedStatus": "FAIL",
+      "expectedFindingId": "FINDING.BRIDGE.IDENTITY_OR_ISOLATED_SAMPLE_REGRESSION",
+      "fault": "Rewrites package name to upstream 'echarts' (erasing distinct @gui3/echarts-offline-bridge identity), regresses isolated 0 sample SVG mark to invisible 5.6.0 behavior, and silently drops open F-1c gate metadata.",
+      "evidenceRequirement": "Normalized JSON contract report proving the injected fault reached ASSERT.ECHARTS_BRIDGE.DISTINCT_IDENTITY_AND_F1_SVG and emitted findingId FINDING.BRIDGE.IDENTITY_OR_ISOLATED_SAMPLE_REGRESSION (nonzero exit in negative control mode).",
+      "qaMatrixRef": "X03-PKG-04"
+    },
+    {
+      "id": "CONTRACT.FORMS.PASS",
+      "variant": "positive",
+      "package": "@gui3/forms",
+      "version": "0.1.0-alpha.2",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": "N09",
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "FRM-REQ-001",
+        "FRM-REQ-002",
+        "FRM-REQ-003",
+        "FRM-REQ-004"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": "Forms alpha.2 accepts Containers alpha.2 or alpha.3. Use alpha.3 for the shared workbench.",
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "b264a9379ccf24199c98f757c9fc1797717e412ca98b7891c80d67e43a02f3d6",
+        "manifestPath": "packages/gui3-forms/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-forms/package.json",
+        "packages/gui3-forms/gui3-forms-0.1.0-alpha.2.tgz"
+      ],
+      "steps": [
+        "Verify all 14 public exports and compatible Containers peer (0.1.0-alpha.2 || 0.1.0-alpha.3) on gui3-forms-0.1.0-alpha.2.tgz.",
+        "Run validateNumericDraft and validateSchemaRecord on entityId 0 with invalid draft '17' against multipleOf: 16.",
+        "Confirm committed value remains 128 and FieldValidationIssue carries non-empty controlId and entityId === 0."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-forms/pass.contract.json",
+      "fixtureSha256": "dc582cd29e7fd25a82add57dbb33fb1616107140f49b91f45e78acf1d7f41f07",
+      "expectedObservation": "@gui3/forms@0.1.0-alpha.2 exports all 14 documented subpaths, preserves committed value 128 when invalid draft '17' (not a multiple of 16) is entered, and binds controlId + entityId 0 on ValidationSummary issues.",
+      "assertion": {
+        "id": "ASSERT.FORMS.TRUST_BOUNDARY_AND_EXPORTS",
+        "expression": "exportsComplete === true && committedValuePreservedOnInvalidDraft === true && issueTargetsControlId === true && zeroEntityIdPreserved === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "committedValuePreservedOnInvalidDraft": true,
+          "issueTargetsControlId": true,
+          "zeroEntityIdPreserved": true
+        }
+      },
+      "expectedStatus": "PASS",
+      "expectedFindingId": null,
+      "fault": null,
+      "evidenceRequirement": "Normalized JSON contract report recording package tarball SHA-256, evaluated facts matching expectedFacts, status PASS, and findingId null.",
+      "qaMatrixRef": "X03-PKG-05"
+    },
+    {
+      "id": "CONTRACT.FORMS.FAULT",
+      "variant": "fault",
+      "package": "@gui3/forms",
+      "version": "0.1.0-alpha.2",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": "N09",
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "FRM-REQ-001",
+        "FRM-REQ-002",
+        "FRM-REQ-003",
+        "FRM-REQ-004"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": "Forms alpha.2 accepts Containers alpha.2 or alpha.3. Use alpha.3 for the shared workbench.",
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "b264a9379ccf24199c98f757c9fc1797717e412ca98b7891c80d67e43a02f3d6",
+        "manifestPath": "packages/gui3-forms/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-forms/package.json",
+        "packages/gui3-forms/gui3-forms-0.1.0-alpha.2.tgz"
+      ],
+      "steps": [
+        "Verify all 14 public exports and compatible Containers peer (0.1.0-alpha.2 || 0.1.0-alpha.3) on gui3-forms-0.1.0-alpha.2.tgz.",
+        "Run validateNumericDraft and validateSchemaRecord on entityId 0 with invalid draft '17' against multipleOf: 16.",
+        "Confirm committed value remains 128 and FieldValidationIssue carries non-empty controlId and entityId === 0."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-forms/fault.contract.json",
+      "fixtureSha256": "3663c6257984a0a98f78cfcb6033166a39277406386d39ce45090698f25fa980",
+      "expectedObservation": "Deliberate fault rejected by ASSERT.FORMS.TRUST_BOUNDARY_AND_EXPORTS with machine-readable finding FINDING.N09.DRAFT_BOUNDARY_OR_EXPORT_VIOLATION.",
+      "assertion": {
+        "id": "ASSERT.FORMS.TRUST_BOUNDARY_AND_EXPORTS",
+        "expression": "exportsComplete === true && committedValuePreservedOnInvalidDraft === true && issueTargetsControlId === true && zeroEntityIdPreserved === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "committedValuePreservedOnInvalidDraft": true,
+          "issueTargetsControlId": true,
+          "zeroEntityIdPreserved": true
+        }
+      },
+      "expectedStatus": "FAIL",
+      "expectedFindingId": "FINDING.N09.DRAFT_BOUNDARY_OR_EXPORT_VIOLATION",
+      "fault": "Omits ./ValidationSummary and ./NumericField exports, overwrites committed value 128 with unvalidated draft 17, and drops controlId and entityId 0 from validation issue payload.",
+      "evidenceRequirement": "Normalized JSON contract report proving the injected fault reached ASSERT.FORMS.TRUST_BOUNDARY_AND_EXPORTS and emitted findingId FINDING.N09.DRAFT_BOUNDARY_OR_EXPORT_VIOLATION (nonzero exit in negative control mode).",
+      "qaMatrixRef": "X03-PKG-05"
+    },
+    {
+      "id": "CONTRACT.LINT.PASS",
+      "variant": "positive",
+      "package": "@gui3/lint",
+      "version": "0.1.0",
+      "population": "formalPin",
+      "formalPin": "0.1.0",
+      "node": "N04",
+      "surface": "non-ui",
+      "layer": 2,
+      "owner": "01",
+      "rules": [
+        "LNT-REQ-001",
+        "LNT-REQ-003",
+        "ARCH-02"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": null,
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51",
+        "manifestPath": "packages/gui3-lint/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-lint/package.json",
+        "packages/gui3-lint/gui3-lint-0.1.0.tgz"
+      ],
+      "steps": [
+        "Verify all 6 public exports and foundation peers (@gui3/tokens, @gui3/standards, @gui3/icons-meta) in gui3-lint-0.1.0.tgz.",
+        "Run packed ESLint and Stylelint rules against compliant TSX/CSS fixture (expect 0 errors).",
+        "Run packed ESLint and Stylelint rules against raw-button / private-import / raw-hex fixture (expect rule diagnostics)."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-lint/pass.contract.json",
+      "fixtureSha256": "196bc58ea04716bc8220de96fe13a2565d5cab4d4ce8ca02e4d24d46a45895fe",
+      "expectedObservation": "Formal pin @gui3/lint@0.1.0 exports all 6 subpaths, passes compliant .gui3-root / @gui3/primitives consumers with 0 diagnostics, and flags raw <button>, private /src/ imports, unscoped selectors, and literal #hex colors.",
+      "assertion": {
+        "id": "ASSERT.LINT.POLICY_DETECTION_CONTRACT",
+        "expression": "exportsComplete === true && validConsumerZeroErrors === true && rawControlRejected === true && privateImportAndRawColorRejected === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "validConsumerZeroErrors": true,
+          "rawControlRejected": true,
+          "privateImportAndRawColorRejected": true
+        }
+      },
+      "expectedStatus": "PASS",
+      "expectedFindingId": null,
+      "fault": null,
+      "evidenceRequirement": "Normalized JSON contract report recording package tarball SHA-256, evaluated facts matching expectedFacts, status PASS, and findingId null.",
+      "qaMatrixRef": "X03-PKG-06"
+    },
+    {
+      "id": "CONTRACT.LINT.FAULT",
+      "variant": "fault",
+      "package": "@gui3/lint",
+      "version": "0.1.0",
+      "population": "formalPin",
+      "formalPin": "0.1.0",
+      "node": "N04",
+      "surface": "non-ui",
+      "layer": 2,
+      "owner": "01",
+      "rules": [
+        "LNT-REQ-001",
+        "LNT-REQ-003",
+        "ARCH-02"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": null,
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51",
+        "manifestPath": "packages/gui3-lint/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-lint/package.json",
+        "packages/gui3-lint/gui3-lint-0.1.0.tgz"
+      ],
+      "steps": [
+        "Verify all 6 public exports and foundation peers (@gui3/tokens, @gui3/standards, @gui3/icons-meta) in gui3-lint-0.1.0.tgz.",
+        "Run packed ESLint and Stylelint rules against compliant TSX/CSS fixture (expect 0 errors).",
+        "Run packed ESLint and Stylelint rules against raw-button / private-import / raw-hex fixture (expect rule diagnostics)."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-lint/fault.contract.json",
+      "fixtureSha256": "f1e26ad6e2fcfbf8676213f1f905ff2c4e3d54c15f32bbd9d6ae1f232652ba38",
+      "expectedObservation": "Deliberate fault rejected by ASSERT.LINT.POLICY_DETECTION_CONTRACT with machine-readable finding FINDING.N04.LINT_POLICY_VIOLATION.",
+      "assertion": {
+        "id": "ASSERT.LINT.POLICY_DETECTION_CONTRACT",
+        "expression": "exportsComplete === true && validConsumerZeroErrors === true && rawControlRejected === true && privateImportAndRawColorRejected === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "validConsumerZeroErrors": true,
+          "rawControlRejected": true,
+          "privateImportAndRawColorRejected": true
+        }
+      },
+      "expectedStatus": "FAIL",
+      "expectedFindingId": "FINDING.N04.LINT_POLICY_VIOLATION",
+      "fault": "Drops ./eslint-config and ./stylelint-config exports and permits raw <button>, private @gui3/primitives/src/Button import, and unscoped #ff0055 CSS color without lint failure.",
+      "evidenceRequirement": "Normalized JSON contract report proving the injected fault reached ASSERT.LINT.POLICY_DETECTION_CONTRACT and emitted findingId FINDING.N04.LINT_POLICY_VIOLATION (nonzero exit in negative control mode).",
+      "qaMatrixRef": "X03-PKG-06"
+    },
+    {
+      "id": "CONTRACT.PRIMITIVES.PASS",
+      "variant": "positive",
+      "package": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": "N06",
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "COMP-01",
+        "MECH-03",
+        "PRM-REQ-004"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "transitive": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "hostCompatibility": null,
+        "versionedDirect": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "versionedTransitive": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ]
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "2fe4ae5fa609c3d8458a6b1e31e2f8b1ecec86267cad1315ba171d4c45dfc428",
+        "manifestPath": "packages/gui3-primitives/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-primitives/package.json",
+        "packages/gui3-primitives/gui3-primitives-0.1.0-alpha.2.tgz"
+      ],
+      "steps": [
+        "Verify all 23 public exports and primitives.registry.json parity in gui3-primitives-0.1.0-alpha.2.tgz.",
+        "Assert requireLabel rejects or flags glyph-only IconButton missing aria-label/aria-labelledby.",
+        "Invoke control command with entityId: 0 and verify payload.entityId === 0."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-primitives/pass.contract.json",
+      "fixtureSha256": "4c9f2645c38da82eeb0ee4fbaf600d83ecc42b3d4db95649b3b16146a53947d4",
+      "expectedObservation": "@gui3/primitives@0.1.0-alpha.2 exports all 23 subpaths (including all 18 Wave 2 atomic controls), enforces accessible names on glyph-only IconButton, and preserves numeric entityId: 0 in command payloads.",
+      "assertion": {
+        "id": "ASSERT.PRIMITIVES.CONTROLS_AND_LABEL_CONTRACT",
+        "expression": "exportsComplete === true && glyphAccessibleNameRequired === true && zeroEntityIdPreserved === true && peersMatchCatalog === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "glyphAccessibleNameRequired": true,
+          "zeroEntityIdPreserved": true,
+          "peersMatchCatalog": true
+        }
+      },
+      "expectedStatus": "PASS",
+      "expectedFindingId": null,
+      "fault": null,
+      "evidenceRequirement": "Normalized JSON contract report recording package tarball SHA-256, evaluated facts matching expectedFacts, status PASS, and findingId null.",
+      "qaMatrixRef": "X03-PKG-07"
+    },
+    {
+      "id": "CONTRACT.PRIMITIVES.FAULT",
+      "variant": "fault",
+      "package": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": "N06",
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "COMP-01",
+        "MECH-03",
+        "PRM-REQ-004"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "transitive": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "hostCompatibility": null,
+        "versionedDirect": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "versionedTransitive": [
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ]
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "2fe4ae5fa609c3d8458a6b1e31e2f8b1ecec86267cad1315ba171d4c45dfc428",
+        "manifestPath": "packages/gui3-primitives/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-primitives/package.json",
+        "packages/gui3-primitives/gui3-primitives-0.1.0-alpha.2.tgz"
+      ],
+      "steps": [
+        "Verify all 23 public exports and primitives.registry.json parity in gui3-primitives-0.1.0-alpha.2.tgz.",
+        "Assert requireLabel rejects or flags glyph-only IconButton missing aria-label/aria-labelledby.",
+        "Invoke control command with entityId: 0 and verify payload.entityId === 0."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-primitives/fault.contract.json",
+      "fixtureSha256": "b928a41fe429bd4b985a2fff0c87866dbbc013e4ef48cd2086c95f8b2d6d184d",
+      "expectedObservation": "Deliberate fault rejected by ASSERT.PRIMITIVES.CONTROLS_AND_LABEL_CONTRACT with machine-readable finding FINDING.N06.MISSING_EXPORT_OR_ACCESSIBLE_LABEL.",
+      "assertion": {
+        "id": "ASSERT.PRIMITIVES.CONTROLS_AND_LABEL_CONTRACT",
+        "expression": "exportsComplete === true && glyphAccessibleNameRequired === true && zeroEntityIdPreserved === true && peersMatchCatalog === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "glyphAccessibleNameRequired": true,
+          "zeroEntityIdPreserved": true,
+          "peersMatchCatalog": true
+        }
+      },
+      "expectedStatus": "FAIL",
+      "expectedFindingId": "FINDING.N06.MISSING_EXPORT_OR_ACCESSIBLE_LABEL",
+      "fault": "Omits ./Combobox from package exports and primitives.registry.json, allows unnamed glyph-only IconButton, and coerces entityId: 0 to undefined.",
+      "evidenceRequirement": "Normalized JSON contract report proving the injected fault reached ASSERT.PRIMITIVES.CONTROLS_AND_LABEL_CONTRACT and emitted findingId FINDING.N06.MISSING_EXPORT_OR_ACCESSIBLE_LABEL (nonzero exit in negative control mode).",
+      "qaMatrixRef": "X03-PKG-07"
+    },
+    {
+      "id": "CONTRACT.QA.PASS",
+      "variant": "positive",
+      "package": "@gui3/qa",
+      "version": "0.1.0-alpha.1",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": "N13",
+      "surface": "non-ui",
+      "layer": 5,
+      "owner": "01",
+      "rules": [
+        "QA-REQ-001",
+        "QA-REQ-002",
+        "QA-REQ-003",
+        "QA-REQ-004"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": null,
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "af1ad29b20490988d6d226d675640e63acfe9f10cdd325222975746991b1fbec",
+        "manifestPath": "packages/gui3-qa/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-qa/package.json",
+        "packages/gui3-qa/gui3-qa-0.1.0-alpha.1.tgz"
+      ],
+      "steps": [
+        "Verify all 16 public exports and zero external runtime dependencies on core Node verifiers in gui3-qa-0.1.0-alpha.1.tgz.",
+        "Verify Honest Scope Reporter rejects native Code-OSS PASS claims when executed outside Electron.",
+        "Verify visual comparator enforces <=0.001 drift ratio and reports HOLD on the 0.022606 N13 baseline discrepancy."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-qa/pass.contract.json",
+      "fixtureSha256": "46c00aac6621087f5fb507444d043f306479e1c438721c84bf8afa0eece6f0ca",
+      "expectedObservation": "@gui3/qa@0.1.0-alpha.1 exports all 16 subpaths, separates standalone browser vs window.open vs native Code-OSS host evidence, enforces <0.1% pixel drift budget, and renders open VISUAL.N13 (2.2606% drift) as HOLD.",
+      "assertion": {
+        "id": "ASSERT.QA.HONEST_SCOPE_AND_VISUAL_BUDGET",
+        "expression": "exportsComplete === true && honestHostScope === true && visualDriftBudgetStrict === true && openVisualN13StatusHold === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "honestHostScope": true,
+          "visualDriftBudgetStrict": true,
+          "openVisualN13StatusHold": true
+        }
+      },
+      "expectedStatus": "PASS",
+      "expectedFindingId": null,
+      "fault": null,
+      "evidenceRequirement": "Normalized JSON contract report recording package tarball SHA-256, evaluated facts matching expectedFacts, status PASS, and findingId null.",
+      "qaMatrixRef": "X03-PKG-08"
+    },
+    {
+      "id": "CONTRACT.QA.FAULT",
+      "variant": "fault",
+      "package": "@gui3/qa",
+      "version": "0.1.0-alpha.1",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": "N13",
+      "surface": "non-ui",
+      "layer": 5,
+      "owner": "01",
+      "rules": [
+        "QA-REQ-001",
+        "QA-REQ-002",
+        "QA-REQ-003",
+        "QA-REQ-004"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": null,
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "af1ad29b20490988d6d226d675640e63acfe9f10cdd325222975746991b1fbec",
+        "manifestPath": "packages/gui3-qa/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-qa/package.json",
+        "packages/gui3-qa/gui3-qa-0.1.0-alpha.1.tgz"
+      ],
+      "steps": [
+        "Verify all 16 public exports and zero external runtime dependencies on core Node verifiers in gui3-qa-0.1.0-alpha.1.tgz.",
+        "Verify Honest Scope Reporter rejects native Code-OSS PASS claims when executed outside Electron.",
+        "Verify visual comparator enforces <=0.001 drift ratio and reports HOLD on the 0.022606 N13 baseline discrepancy."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-qa/fault.contract.json",
+      "fixtureSha256": "cc4a8024059764d26e608c4b382b511ff808ee0b85884ec8666f81a84ce475bb",
+      "expectedObservation": "Deliberate fault rejected by ASSERT.QA.HONEST_SCOPE_AND_VISUAL_BUDGET with machine-readable finding FINDING.N13.DISHONEST_SCOPE_OR_SUPPRESSED_VISUAL_HOLD.",
+      "assertion": {
+        "id": "ASSERT.QA.HONEST_SCOPE_AND_VISUAL_BUDGET",
+        "expression": "exportsComplete === true && honestHostScope === true && visualDriftBudgetStrict === true && openVisualN13StatusHold === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "honestHostScope": true,
+          "visualDriftBudgetStrict": true,
+          "openVisualN13StatusHold": true
+        }
+      },
+      "expectedStatus": "FAIL",
+      "expectedFindingId": "FINDING.N13.DISHONEST_SCOPE_OR_SUPPRESSED_VISUAL_HOLD",
+      "fault": "Claims native Code-OSS PASS from a simulated JSDOM mock (violating QA-REQ-004) and relaxes visual drift allowance to 5.0% to mask the open VISUAL.N13 HOLD.",
+      "evidenceRequirement": "Normalized JSON contract report proving the injected fault reached ASSERT.QA.HONEST_SCOPE_AND_VISUAL_BUDGET and emitted findingId FINDING.N13.DISHONEST_SCOPE_OR_SUPPRESSED_VISUAL_HOLD (nonzero exit in negative control mode).",
+      "qaMatrixRef": "X03-PKG-08"
+    },
+    {
+      "id": "CONTRACT.STANDARDS.PASS",
+      "variant": "positive",
+      "package": "@gui3/standards",
+      "version": "0.4.1",
+      "population": "formalPin",
+      "formalPin": "0.4.1",
+      "node": "N01",
+      "surface": "non-ui",
+      "layer": 1,
+      "owner": "01",
+      "rules": [
+        "STD-REQ-001",
+        "STD-REQ-004",
+        "STD-REQ-007"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [
+          "@gui3/lint"
+        ],
+        "transitive": [
+          "@gui3/lint"
+        ],
+        "hostCompatibility": null,
+        "versionedDirect": [
+          "@gui3/lint"
+        ],
+        "versionedTransitive": [
+          "@gui3/lint"
+        ]
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08",
+        "manifestPath": "packages/gui3-standards/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-standards/package.json",
+        "packages/gui3-standards/gui3-standards-0.4.1.tgz"
+      ],
+      "steps": [
+        "Inspect gui3-standards-0.4.1.tgz package.json exports and confirm all dependency objects are empty.",
+        "Validate workbench.json compact/comfortable/touch monotonicity and 735/530/320px toolbar rules.",
+        "Confirm content density overrides cannot mutate shell Activity Bar or tab dimensions."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-standards/pass.contract.json",
+      "fixtureSha256": "32771d0dd385ca3c1c84c58cb0f848c4b0e40db2d56e7acb3ece0189fb2f935f",
+      "expectedObservation": "Formal pin @gui3/standards@0.4.1 exports all 3 JSON contracts, keeps all dependency sections empty, enforces touch >= comfortable metrics (22/32/44 tree, 32/36/44 table, 28/32/44 control, 40/44/52 toolbar), and decouples shell dimensions from content density.",
+      "assertion": {
+        "id": "ASSERT.STANDARDS.GEOMETRY_AND_ZERO_DEPS",
+        "expression": "exportsComplete === true && dependenciesEmpty === true && touchAtLeastComfortable === true && shellDecoupledFromDensity === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "dependenciesEmpty": true,
+          "touchAtLeastComfortable": true,
+          "shellDecoupledFromDensity": true
+        }
+      },
+      "expectedStatus": "PASS",
+      "expectedFindingId": null,
+      "fault": null,
+      "evidenceRequirement": "Normalized JSON contract report recording package tarball SHA-256, evaluated facts matching expectedFacts, status PASS, and findingId null.",
+      "qaMatrixRef": "X03-PKG-09"
+    },
+    {
+      "id": "CONTRACT.STANDARDS.FAULT",
+      "variant": "fault",
+      "package": "@gui3/standards",
+      "version": "0.4.1",
+      "population": "formalPin",
+      "formalPin": "0.4.1",
+      "node": "N01",
+      "surface": "non-ui",
+      "layer": 1,
+      "owner": "01",
+      "rules": [
+        "STD-REQ-001",
+        "STD-REQ-004",
+        "STD-REQ-007"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [
+          "@gui3/lint"
+        ],
+        "transitive": [
+          "@gui3/lint"
+        ],
+        "hostCompatibility": null,
+        "versionedDirect": [
+          "@gui3/lint"
+        ],
+        "versionedTransitive": [
+          "@gui3/lint"
+        ]
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08",
+        "manifestPath": "packages/gui3-standards/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-standards/package.json",
+        "packages/gui3-standards/gui3-standards-0.4.1.tgz"
+      ],
+      "steps": [
+        "Inspect gui3-standards-0.4.1.tgz package.json exports and confirm all dependency objects are empty.",
+        "Validate workbench.json compact/comfortable/touch monotonicity and 735/530/320px toolbar rules.",
+        "Confirm content density overrides cannot mutate shell Activity Bar or tab dimensions."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-standards/fault.contract.json",
+      "fixtureSha256": "b792b8692265d439b15f114001a97f20b88aa0616f039da54e65088b11a3efe5",
+      "expectedObservation": "Deliberate fault rejected by ASSERT.STANDARDS.GEOMETRY_AND_ZERO_DEPS with machine-readable finding FINDING.N01.STANDARDS_CONTRACT_BREACH.",
+      "assertion": {
+        "id": "ASSERT.STANDARDS.GEOMETRY_AND_ZERO_DEPS",
+        "expression": "exportsComplete === true && dependenciesEmpty === true && touchAtLeastComfortable === true && shellDecoupledFromDensity === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "dependenciesEmpty": true,
+          "touchAtLeastComfortable": true,
+          "shellDecoupledFromDensity": true
+        }
+      },
+      "expectedStatus": "FAIL",
+      "expectedFindingId": "FINDING.N01.STANDARDS_CONTRACT_BREACH",
+      "fault": "Adds runtime dependency @gui3/tokens, drops ./pro-desktop-checklist.json export, sets touch.treeRow (28) below comfortable.treeRow (32), and couples Activity Bar width to content density.",
+      "evidenceRequirement": "Normalized JSON contract report proving the injected fault reached ASSERT.STANDARDS.GEOMETRY_AND_ZERO_DEPS and emitted findingId FINDING.N01.STANDARDS_CONTRACT_BREACH (nonzero exit in negative control mode).",
+      "qaMatrixRef": "X03-PKG-09"
+    },
+    {
+      "id": "CONTRACT.TABLE.PASS",
+      "variant": "positive",
+      "package": "@gui3/table",
+      "version": "0.1.0-alpha.2",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": "N10",
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "COMP-03",
+        "MECH-03",
+        "STD-REQ-004",
+        "ARCH-03"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": "Table alpha.2 requires Containers alpha.3 exactly.",
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+        "manifestPath": "packages/gui3-table/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-table/package.json",
+        "packages/gui3-table/gui3-table-0.1.0-alpha.2.tgz"
+      ],
+      "steps": [
+        "Verify all 7 exports, exact peers, and absence of @gui3/charts dependency in gui3-table-0.1.0-alpha.2.tgz.",
+        "Compare playground recipe matrix (local/server x browse/edit x single/bulk = 8) with registry/table.registry.json.",
+        "Verify selection store retains row ID 0 across pages and clears/scopes 'matching' mode when search or facet filters change."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-table/pass.contract.json",
+      "fixtureSha256": "27c795f4db47dde1e72477294fa7a68b79e06ea90d2c0b5cff38102b2148ca4b",
+      "expectedObservation": "@gui3/table@0.1.0-alpha.2 exports all 7 subpaths, pins @gui3/containers@0.1.0-alpha.3 without depending on @gui3/charts, keeps all 8 recipes aligned with table.registry.json, and scopes/resets 'matching' selection on filter/search changes while preserving row ID 0.",
+      "assertion": {
+        "id": "ASSERT.TABLE.STANDALONE_AND_SELECTION_CONTRACT",
+        "expression": "exportsComplete === true && standaloneTableHasNoChartsDependency === true && recipesMatchRegistry === true && filterChangeScopesMatchingSelection === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "standaloneTableHasNoChartsDependency": true,
+          "recipesMatchRegistry": true,
+          "filterChangeScopesMatchingSelection": true
+        }
+      },
+      "expectedStatus": "PASS",
+      "expectedFindingId": null,
+      "fault": null,
+      "evidenceRequirement": "Normalized JSON contract report recording package tarball SHA-256, evaluated facts matching expectedFacts, status PASS, and findingId null.",
+      "qaMatrixRef": "X03-PKG-10"
+    },
+    {
+      "id": "CONTRACT.TABLE.FAULT",
+      "variant": "fault",
+      "package": "@gui3/table",
+      "version": "0.1.0-alpha.2",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": "N10",
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "COMP-03",
+        "MECH-03",
+        "STD-REQ-004",
+        "ARCH-03"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": "Table alpha.2 requires Containers alpha.3 exactly.",
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+        "manifestPath": "packages/gui3-table/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-table/package.json",
+        "packages/gui3-table/gui3-table-0.1.0-alpha.2.tgz"
+      ],
+      "steps": [
+        "Verify all 7 exports, exact peers, and absence of @gui3/charts dependency in gui3-table-0.1.0-alpha.2.tgz.",
+        "Compare playground recipe matrix (local/server x browse/edit x single/bulk = 8) with registry/table.registry.json.",
+        "Verify selection store retains row ID 0 across pages and clears/scopes 'matching' mode when search or facet filters change."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-table/fault.contract.json",
+      "fixtureSha256": "ae71094888ebbefd5452beee38b72c39427b665a01fd27f3265b1e0a992cd531",
+      "expectedObservation": "Deliberate fault rejected by ASSERT.TABLE.STANDALONE_AND_SELECTION_CONTRACT with machine-readable finding FINDING.N10.STANDALONE_BOUNDARY_OR_SELECTION_SCOPE_VIOLATION.",
+      "assertion": {
+        "id": "ASSERT.TABLE.STANDALONE_AND_SELECTION_CONTRACT",
+        "expression": "exportsComplete === true && standaloneTableHasNoChartsDependency === true && recipesMatchRegistry === true && filterChangeScopesMatchingSelection === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "standaloneTableHasNoChartsDependency": true,
+          "recipesMatchRegistry": true,
+          "filterChangeScopesMatchingSelection": true
+        }
+      },
+      "expectedStatus": "FAIL",
+      "expectedFindingId": "FINDING.N10.STANDALONE_BOUNDARY_OR_SELECTION_SCOPE_VIOLATION",
+      "fault": "Introduces direct @gui3/charts dependency into standalone @gui3/table, adds unregistered recipe server-edit-unregistered out of sync with table.registry.json, and leaks stale 'matching' bulk selection across filter edits.",
+      "evidenceRequirement": "Normalized JSON contract report proving the injected fault reached ASSERT.TABLE.STANDALONE_AND_SELECTION_CONTRACT and emitted findingId FINDING.N10.STANDALONE_BOUNDARY_OR_SELECTION_SCOPE_VIOLATION (nonzero exit in negative control mode).",
+      "qaMatrixRef": "X03-PKG-10"
+    },
+    {
+      "id": "CONTRACT.TOKENS.PASS",
+      "variant": "positive",
+      "package": "@gui3/tokens",
+      "version": "0.4.0",
+      "population": "formalPin",
+      "formalPin": "0.4.0",
+      "node": "N03",
+      "surface": "non-ui",
+      "layer": 1,
+      "owner": "01",
+      "rules": [
+        "TOK-REQ-006",
+        "TOK-REQ-008",
+        "GOV-COV-001"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/lint",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/ux-core"
+        ],
+        "transitive": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/lint",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree",
+          "@gui3/ux-core"
+        ],
+        "hostCompatibility": null,
+        "versionedDirect": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/lint",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/ux-core"
+        ],
+        "versionedTransitive": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/lint",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree",
+          "@gui3/ux-core"
+        ]
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d",
+        "manifestPath": "packages/gui3-tokens/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-tokens/package.json",
+        "packages/gui3-tokens/gui3-tokens-0.4.0.tgz"
+      ],
+      "steps": [
+        "Verify all 8 public exports and deterministic regeneration of tokens.css and registry/tokens.registry.json.",
+        "Resolve DTCG alias graph across light, dark, hc-light, and hc-dark profiles and reject missing or cyclic references.",
+        "Confirm every CSS selector scopes under .gui3-root and prioritizes --vscode-* variables."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tokens/pass.contract.json",
+      "fixtureSha256": "7c24a8584291e483b9c3b3a87bc1cf6b919f0871d80b4453b8dd087a94c90086",
+      "expectedObservation": "Formal pin @gui3/tokens@0.4.0 exports all 8 subpaths, builds deterministic 48px shell-width and acyclic DTCG aliases, resolves --vscode-* overrides ahead of fallbacks across all 4 themes, and scopes CSS to .gui3-root.",
+      "assertion": {
+        "id": "ASSERT.TOKENS.DTCG_ALIAS_AND_THEME_PARITY",
+        "expression": "exportsComplete === true && aliasesResolvedAndAcyclic === true && vscodeHostPrecedence === true && rootScopedAcrossFourThemes === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "aliasesResolvedAndAcyclic": true,
+          "vscodeHostPrecedence": true,
+          "rootScopedAcrossFourThemes": true
+        }
+      },
+      "expectedStatus": "PASS",
+      "expectedFindingId": null,
+      "fault": null,
+      "evidenceRequirement": "Normalized JSON contract report recording package tarball SHA-256, evaluated facts matching expectedFacts, status PASS, and findingId null.",
+      "qaMatrixRef": "X03-PKG-11"
+    },
+    {
+      "id": "CONTRACT.TOKENS.FAULT",
+      "variant": "fault",
+      "package": "@gui3/tokens",
+      "version": "0.4.0",
+      "population": "formalPin",
+      "formalPin": "0.4.0",
+      "node": "N03",
+      "surface": "non-ui",
+      "layer": 1,
+      "owner": "01",
+      "rules": [
+        "TOK-REQ-006",
+        "TOK-REQ-008",
+        "GOV-COV-001"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/lint",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/ux-core"
+        ],
+        "transitive": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/lint",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree",
+          "@gui3/ux-core"
+        ],
+        "hostCompatibility": null,
+        "versionedDirect": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/lint",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/ux-core"
+        ],
+        "versionedTransitive": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/lint",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree",
+          "@gui3/ux-core"
+        ]
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d",
+        "manifestPath": "packages/gui3-tokens/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-tokens/package.json",
+        "packages/gui3-tokens/gui3-tokens-0.4.0.tgz"
+      ],
+      "steps": [
+        "Verify all 8 public exports and deterministic regeneration of tokens.css and registry/tokens.registry.json.",
+        "Resolve DTCG alias graph across light, dark, hc-light, and hc-dark profiles and reject missing or cyclic references.",
+        "Confirm every CSS selector scopes under .gui3-root and prioritizes --vscode-* variables."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tokens/fault.contract.json",
+      "fixtureSha256": "7568da39f63e4ad6fae0d0204a25c18f9ebba1de791efcc15fcf242c93f24ab2",
+      "expectedObservation": "Deliberate fault rejected by ASSERT.TOKENS.DTCG_ALIAS_AND_THEME_PARITY with machine-readable finding FINDING.N03.INVALID_TOKEN_ALIAS.",
+      "assertion": {
+        "id": "ASSERT.TOKENS.DTCG_ALIAS_AND_THEME_PARITY",
+        "expression": "exportsComplete === true && aliasesResolvedAndAcyclic === true && vscodeHostPrecedence === true && rootScopedAcrossFourThemes === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "aliasesResolvedAndAcyclic": true,
+          "vscodeHostPrecedence": true,
+          "rootScopedAcrossFourThemes": true
+        }
+      },
+      "expectedStatus": "FAIL",
+      "expectedFindingId": "FINDING.N03.INVALID_TOKEN_ALIAS",
+      "fault": "Introduces broken/cyclic DTCG token alias {color.nonexistent.focusCycle}, drops hcLight/hcDark theme modes and --vscode-focusBorder precedence, and leaks selectors onto global :root.",
+      "evidenceRequirement": "Normalized JSON contract report proving the injected fault reached ASSERT.TOKENS.DTCG_ALIAS_AND_THEME_PARITY and emitted findingId FINDING.N03.INVALID_TOKEN_ALIAS (nonzero exit in negative control mode).",
+      "qaMatrixRef": "X03-PKG-11"
+    },
+    {
+      "id": "CONTRACT.TREE.PASS",
+      "variant": "positive",
+      "package": "@gui3/tree",
+      "version": "0.1.0-alpha.1",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": "N08",
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "COMP-03",
+        "MECH-03",
+        "ARCH-03"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": "Tree alpha.1 requires Containers alpha.3 exactly.",
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "12fb2dd9c6d5ff4b4454522dd15be828aa789ff7d627b3be029cd4b67026f7e7",
+        "manifestPath": "packages/gui3-tree/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-tree/package.json",
+        "packages/gui3-tree/gui3-tree-0.1.0-alpha.1.tgz"
+      ],
+      "steps": [
+        "Verify all 6 public exports and exact peer @gui3/containers@0.1.0-alpha.3 in gui3-tree-0.1.0-alpha.1.tgz.",
+        "Build tree snapshot containing node ID 0 under ancestor 51000 and assert cycle/duplicate rejection.",
+        "Collapse ancestor 51000 while node 0 is focused and selected; assert active focus === 51000 and selectedIds retains 0."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tree/pass.contract.json",
+      "fixtureSha256": "ee9c5bb9d14757d07203df0efd4f09230c252f8f9a3d10f99975f2f92aa1fda4",
+      "expectedObservation": "@gui3/tree@0.1.0-alpha.1 exports all 6 subpaths, pins @gui3/containers@0.1.0-alpha.3, indexes numeric node ID 0 cleanly in 50k-scale acyclic snapshots, and moves active focus to visible ancestor while preserving hidden selected ID 0.",
+      "assertion": {
+        "id": "ASSERT.TREE.SNAPSHOT_AND_PEER_CONTRACT",
+        "expression": "exportsComplete === true && containersPeerExactAlpha3 === true && zeroNodeIdValid === true && snapshotAcyclicAndCollapseSafe === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "containersPeerExactAlpha3": true,
+          "zeroNodeIdValid": true,
+          "snapshotAcyclicAndCollapseSafe": true
+        }
+      },
+      "expectedStatus": "PASS",
+      "expectedFindingId": null,
+      "fault": null,
+      "evidenceRequirement": "Normalized JSON contract report recording package tarball SHA-256, evaluated facts matching expectedFacts, status PASS, and findingId null.",
+      "qaMatrixRef": "X03-PKG-12"
+    },
+    {
+      "id": "CONTRACT.TREE.FAULT",
+      "variant": "fault",
+      "package": "@gui3/tree",
+      "version": "0.1.0-alpha.1",
+      "population": "workingSelection",
+      "formalPin": null,
+      "node": "N08",
+      "surface": "ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "COMP-03",
+        "MECH-03",
+        "ARCH-03"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [],
+        "transitive": [],
+        "hostCompatibility": "Tree alpha.1 requires Containers alpha.3 exactly.",
+        "versionedDirect": [],
+        "versionedTransitive": []
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "12fb2dd9c6d5ff4b4454522dd15be828aa789ff7d627b3be029cd4b67026f7e7",
+        "manifestPath": "packages/gui3-tree/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-tree/package.json",
+        "packages/gui3-tree/gui3-tree-0.1.0-alpha.1.tgz"
+      ],
+      "steps": [
+        "Verify all 6 public exports and exact peer @gui3/containers@0.1.0-alpha.3 in gui3-tree-0.1.0-alpha.1.tgz.",
+        "Build tree snapshot containing node ID 0 under ancestor 51000 and assert cycle/duplicate rejection.",
+        "Collapse ancestor 51000 while node 0 is focused and selected; assert active focus === 51000 and selectedIds retains 0."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-tree/fault.contract.json",
+      "fixtureSha256": "eb115a0fa84b1278670bb68a30dc19e2d0ff4f3a1bd24144b3e9458d6829f0d2",
+      "expectedObservation": "Deliberate fault rejected by ASSERT.TREE.SNAPSHOT_AND_PEER_CONTRACT with machine-readable finding FINDING.N08.PEER_OR_SNAPSHOT_INVARIANT_FAILURE.",
+      "assertion": {
+        "id": "ASSERT.TREE.SNAPSHOT_AND_PEER_CONTRACT",
+        "expression": "exportsComplete === true && containersPeerExactAlpha3 === true && zeroNodeIdValid === true && snapshotAcyclicAndCollapseSafe === true",
+        "expectedFacts": {
+          "exportsComplete": true,
+          "containersPeerExactAlpha3": true,
+          "zeroNodeIdValid": true,
+          "snapshotAcyclicAndCollapseSafe": true
+        }
+      },
+      "expectedStatus": "FAIL",
+      "expectedFindingId": "FINDING.N08.PEER_OR_SNAPSHOT_INVARIANT_FAILURE",
+      "fault": "Substitutes unverified @gui3/containers@^0.1.0-alpha.5 peer, drops ./registry/tree.registry.json export, treats node ID 0 as falsy/missing, and introduces cyclic parent pointers (51000 <-> 0).",
+      "evidenceRequirement": "Normalized JSON contract report proving the injected fault reached ASSERT.TREE.SNAPSHOT_AND_PEER_CONTRACT and emitted findingId FINDING.N08.PEER_OR_SNAPSHOT_INVARIANT_FAILURE (nonzero exit in negative control mode).",
+      "qaMatrixRef": "X03-PKG-12"
+    },
+    {
+      "id": "CONTRACT.UX_CORE.PASS",
+      "variant": "positive",
+      "package": "@gui3/ux-core",
+      "version": "0.1.0",
+      "population": "formalPin",
+      "formalPin": "0.1.0",
+      "node": "N05",
+      "surface": "non-ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "MECH-03",
+        "ARCH-02",
+        "GOV-COV-001"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "transitive": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "hostCompatibility": null,
+        "versionedDirect": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "versionedTransitive": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ]
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf",
+        "manifestPath": "packages/gui3-ux-core/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-ux-core/package.json",
+        "packages/gui3-ux-core/gui3-ux-core-0.1.0.tgz"
+      ],
+      "steps": [
+        "Verify all 7 public exports and @gui3/tokens@^0.4.0 peer in gui3-ux-core-0.1.0.tgz.",
+        "Verify @gui3/ux-core/icons/commercial excludes the 72 internal-only glyphs.",
+        "Mount Portal from a secondary ownerDocument trigger and verify host container belongs to trigger.ownerDocument.body."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-ux-core/pass.contract.json",
+      "fixtureSha256": "cb48746dc500821cef243fdcb7005420fbd2b1401f5009cb4970c0fe5d23ba72",
+      "expectedObservation": "Formal pin @gui3/ux-core@0.1.0 exports all 7 subpaths including ./icons/commercial (excluding internal Marvell glyphs), mounts Portal into trigger.ownerDocument.body across secondary windows, and preserves submenu corridor geometry.",
+      "assertion": {
+        "id": "ASSERT.UX_CORE.PORTAL_AND_COMMERCIAL_ICONS",
+        "expression": "exportsMatchCatalog === true && usesTriggerOwnerDocument === true && commercialSubsetIsolated === true && diagonalCorridorGeometryValid === true",
+        "expectedFacts": {
+          "exportsMatchCatalog": true,
+          "usesTriggerOwnerDocument": true,
+          "commercialSubsetIsolated": true,
+          "diagonalCorridorGeometryValid": true
+        }
+      },
+      "expectedStatus": "PASS",
+      "expectedFindingId": null,
+      "fault": null,
+      "evidenceRequirement": "Normalized JSON contract report recording package tarball SHA-256, evaluated facts matching expectedFacts, status PASS, and findingId null.",
+      "qaMatrixRef": "X03-PKG-13"
+    },
+    {
+      "id": "CONTRACT.UX_CORE.FAULT",
+      "variant": "fault",
+      "package": "@gui3/ux-core",
+      "version": "0.1.0",
+      "population": "formalPin",
+      "formalPin": "0.1.0",
+      "node": "N05",
+      "surface": "non-ui",
+      "layer": 3,
+      "owner": "01",
+      "rules": [
+        "MECH-03",
+        "ARCH-02",
+        "GOV-COV-001"
+      ],
+      "control": "PKG.CONTRACTS",
+      "consumers": {
+        "direct": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "transitive": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "hostCompatibility": null,
+        "versionedDirect": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ],
+        "versionedTransitive": [
+          "@gui3/atlas-framework",
+          "@gui3/charts",
+          "@gui3/containers",
+          "@gui3/forms",
+          "@gui3/primitives",
+          "@gui3/qa",
+          "@gui3/table",
+          "@gui3/tree"
+        ]
+      },
+      "sourceRevision": {
+        "gitCommit": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+        "gitTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+        "tarballSha256": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf",
+        "manifestPath": "packages/gui3-ux-core/package.json"
+      },
+      "inputs": [
+        "config/package-catalog.json",
+        "packages/gui3-ux-core/package.json",
+        "packages/gui3-ux-core/gui3-ux-core-0.1.0.tgz"
+      ],
+      "steps": [
+        "Verify all 7 public exports and @gui3/tokens@^0.4.0 peer in gui3-ux-core-0.1.0.tgz.",
+        "Verify @gui3/ux-core/icons/commercial excludes the 72 internal-only glyphs.",
+        "Mount Portal from a secondary ownerDocument trigger and verify host container belongs to trigger.ownerDocument.body."
+      ],
+      "fixturePath": "tools/gui3-conventions-coverage/fixtures/contracts/packages/gui3-ux-core/fault.contract.json",
+      "fixtureSha256": "e0a0e3f5468ed7dce56ee8aa88f4fb25b51810bf5e46ac0a8a73621e16a612cc",
+      "expectedObservation": "Deliberate fault rejected by ASSERT.UX_CORE.PORTAL_AND_COMMERCIAL_ICONS with machine-readable finding FINDING.N05.PORTAL_AND_EXPORT_CONTRACT_VIOLATION.",
+      "assertion": {
+        "id": "ASSERT.UX_CORE.PORTAL_AND_COMMERCIAL_ICONS",
+        "expression": "exportsMatchCatalog === true && usesTriggerOwnerDocument === true && commercialSubsetIsolated === true && diagonalCorridorGeometryValid === true",
+        "expectedFacts": {
+          "exportsMatchCatalog": true,
+          "usesTriggerOwnerDocument": true,
+          "commercialSubsetIsolated": true,
+          "diagonalCorridorGeometryValid": true
+        }
+      },
+      "expectedStatus": "FAIL",
+      "expectedFindingId": "FINDING.N05.PORTAL_AND_EXPORT_CONTRACT_VIOLATION",
+      "fault": "Omits ./icons/commercial and ./registry/ux-core.registry.json exports, leaks internal-only glyphs into commercial icon set, and mounts Portal onto global window.document instead of trigger.ownerDocument.",
+      "evidenceRequirement": "Normalized JSON contract report proving the injected fault reached ASSERT.UX_CORE.PORTAL_AND_COMMERCIAL_ICONS and emitted findingId FINDING.N05.PORTAL_AND_EXPORT_CONTRACT_VIOLATION (nonzero exit in negative control mode).",
+      "qaMatrixRef": "X03-PKG-13"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.PRIMITIVES.TOOLTIP_ESC.PASS",
+  "variant": "positive",
+  "package": "@gui3/primitives",
+  "version": "0.1.0-alpha.2",
+  "population": "workingSelection",
+  "rules": [
+    "PRM-CONV-007",
+    "COMP-01",
+    "MECH-03",
+    "GOV-COV-001"
+  ],
+  "contractSubject": {
+    "component": "Tooltip",
+    "triggerControl": "Button('Fit markers')",
+    "ariaDescribedByMatchesTooltipId": true,
+    "escapeDismissedTooltip": true,
+    "trigger remainedFocused": true,
+    "triggerCommandCountAfterEscape": 0
+  },
+  "evaluatedFacts": {
+    "tooltipLinkedViaAriaDescribedBy": true,
+    "escapeHidTooltipWithoutCommand": true,
+    "triggerRetainedFocus": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.PRIMITIVES.TOOLTIP_ESCAPE_DISMISS",
+    "requiredFacts": {
+      "tooltipLinkedViaAriaDescribedBy": true,
+      "escapeHidTooltipWithoutCommand": true,
+      "triggerRetainedFocus": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "PASS",
+    "findingId": null,
+    "summary": "Pressing Escape while a focused Button displays its @gui3/primitives Tooltip hides the tooltip, keeps activeElement on the trigger Button, and fires 0 command invocations."
+  }
+}

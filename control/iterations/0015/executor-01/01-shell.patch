@@ -1,0 +1,1455 @@
+diff --git a/packages/gui3-atlas-framework/src/shell/AtlasShell.tsx b/packages/gui3-atlas-framework/src/shell/AtlasShell.tsx
+new file mode 100644
+index 0000000..40a0e66
+--- /dev/null
++++ b/packages/gui3-atlas-framework/src/shell/AtlasShell.tsx
+@@ -0,0 +1,329 @@
++import {
++  useEffect,
++  useLayoutEffect,
++  useRef,
++  useState,
++  type KeyboardEvent,
++} from "react";
++import { NestedActivityBar, type NestedActivityState } from "@gui3/containers";
++import { Button, Select } from "@gui3/primitives";
++import { Icon } from "@gui3/ux-core/icons";
++import { AtlasFrame } from "../AtlasFrame.js";
++import {
++  DEFAULT_ATLAS_THEME_OPTIONS,
++  applyFindTargetToActivities,
++  resolveInitialShellActivities,
++  shouldDismissNarrowExplorerOnKey,
++} from "./shell-state.js";
++import type { AtlasShellCommand, AtlasShellProps } from "./types.js";
++
++const useIsomorphicLayoutEffect =
++  typeof window !== "undefined" ? useLayoutEffect : useEffect;
++
++export function AtlasShell(props: AtlasShellProps) {
++  const {
++    title = "Atlas Framework",
++    workspaceLabel = "Convention workbench",
++    findLabel = "Find state",
++    closeExplorerLabel = "Close explorer",
++    themeLabel = "Color theme",
++    themeOptions = DEFAULT_ATLAS_THEME_OPTIONS,
++    groups,
++    primaryRail = "render",
++    explorer,
++    editor,
++    inspector,
++    density = "compact",
++    chrome = "regular",
++    tabs = "regular",
++    layout = "beside-then-after",
++  } = props;
++
++  const [localTheme, setLocalTheme] = useState<string>(
++    props.defaultTheme ?? "light",
++  );
++  const [localNarrowOpen, setLocalNarrowOpen] = useState<boolean>(
++    props.defaultNarrowExplorerOpen ?? false,
++  );
++  const [localActivities, setLocalActivities] = useState<NestedActivityState>(
++    () =>
++      resolveInitialShellActivities(
++        groups,
++        props.activityState,
++        props.defaultActivityState,
++      ),
++  );
++  const [findFocusTick, setFindFocusTick] = useState<number>(0);
++
++  const internalFindButtonRef = useRef<HTMLButtonElement>(null);
++  const hostBodyRef = useRef<HTMLDivElement>(null);
++
++  const resolvedFindRef = props.findTriggerRef ?? internalFindButtonRef;
++  const resolvedTheme = props.theme ?? localTheme;
++  const isNarrowOpen = props.narrowExplorerOpen ?? localNarrowOpen;
++  const resolvedActivities = resolveInitialShellActivities(
++    groups,
++    props.activityState ?? localActivities,
++    props.defaultActivityState,
++  );
++  const inspectorVisible =
++    layout !== "inspector-hidden" &&
++    (props.inspectorOpen ?? inspector != null) &&
++    inspector != null;
++
++  useIsomorphicLayoutEffect(() => {
++    const rootEl = hostBodyRef.current?.closest(".gui3-root");
++    if (!rootEl) {
++      return;
++    }
++    if (chrome === "compact") {
++      rootEl.setAttribute("data-gui3-chrome", "compact");
++    } else {
++      rootEl.removeAttribute("data-gui3-chrome");
++    }
++    if (tabs === "compact") {
++      rootEl.setAttribute("data-gui3-tabs", "compact");
++    } else {
++      rootEl.removeAttribute("data-gui3-tabs");
++    }
++    rootEl.setAttribute("data-shell-layout", layout);
++    rootEl.setAttribute("data-primary-rail", primaryRail);
++  }, [chrome, tabs, layout, primaryRail]);
++
++  useIsomorphicLayoutEffect(() => {
++    if (findFocusTick === 0) {
++      return;
++    }
++    props.onFindOpen?.();
++  }, [findFocusTick]);
++
++  function emit(command: AtlasShellCommand) {
++    props.onCommand?.(command);
++  }
++
++  function setNarrowOpen(next: boolean) {
++    if (props.narrowExplorerOpen === undefined) {
++      setLocalNarrowOpen(next);
++    }
++    props.onNarrowExplorerOpenChange?.(next);
++  }
++
++  function commitActivities(next: NestedActivityState) {
++    if (props.activityState === undefined) {
++      setLocalActivities(next);
++    }
++    props.onActivityStateChange?.(next);
++    emit({ type: "changeActivityState", state: next });
++  }
++
++  function handleOpenFind() {
++    const updated = applyFindTargetToActivities(
++      groups,
++      resolvedActivities,
++      props.findTarget,
++    );
++    commitActivities(updated);
++    setNarrowOpen(true);
++    emit({ type: "openFind" });
++    if (typeof window !== "undefined") {
++      setFindFocusTick((n) => n + 1);
++    } else {
++      props.onFindOpen?.();
++    }
++  }
++
++  function dismissNarrowExplorer(reason: "escape" | "button" | "selection") {
++    setNarrowOpen(false);
++    emit({ type: "closeNarrowExplorer", reason });
++    if (reason === "escape" || reason === "button") {
++      resolvedFindRef.current?.focus({ preventScroll: true });
++    }
++  }
++
++  function handleThemeSelect(nextTheme: string) {
++    if (props.theme === undefined) {
++      setLocalTheme(nextTheme);
++    }
++    props.onThemeChange?.(nextTheme);
++    emit({ type: "changeTheme", theme: nextTheme });
++  }
++
++  function handleShellKeyDown(event: KeyboardEvent<HTMLDivElement>) {
++    if (!isNarrowOpen) {
++      return;
++    }
++    const targetNode = event.target as HTMLElement | null;
++    if (!targetNode) {
++      return;
++    }
++    const container = event.currentTarget;
++    const sidebarEl = container.querySelector(".gui3-nested-sidebar");
++    const primaryEl = container.querySelector(".gui3-nested-primary");
++    const closeBarEl = container.querySelector(".g3af-shell-narrow-bar");
++    const insideSidebar = Boolean(
++      sidebarEl?.contains(targetNode) ||
++        primaryEl?.contains(targetNode) ||
++        closeBarEl?.contains(targetNode),
++    );
++    let insideDialogOrPopover = false;
++    const dialogAncestor = targetNode.closest('[role="dialog"]');
++    if (dialogAncestor) {
++      insideDialogOrPopover = true;
++    } else if (typeof targetNode.closest === "function") {
++      try {
++        insideDialogOrPopover = Boolean(targetNode.closest(":popover-open"));
++      } catch {
++        insideDialogOrPopover = false;
++      }
++    }
++    if (
++      shouldDismissNarrowExplorerOnKey({
++        key: event.key,
++        narrowExplorerOpen: isNarrowOpen,
++        targetInsideSidebar: insideSidebar,
++        targetInsideDialogOrPopover: insideDialogOrPopover,
++        defaultPrevented: event.defaultPrevented,
++      })
++    ) {
++      event.preventDefault();
++      event.stopPropagation();
++      dismissNarrowExplorer("escape");
++    }
++  }
++
++  const defaultTitleBar = (
++    <header className="g3af-shell-titlebar">
++      <strong className="g3af-shell-brand">{title}</strong>
++      {workspaceLabel !== "" && (
++        <>
++          <span className="g3af-shell-divider" aria-hidden="true">
++            /
++          </span>
++          <span className="g3af-shell-workspace-name">{workspaceLabel}</span>
++        </>
++      )}
++      <div className="g3af-shell-top-actions">
++        {props.titleActions}
++        <Button
++          ref={resolvedFindRef}
++          className="g3af-shell-find-btn"
++          onCommand={handleOpenFind}
++        >
++          {props.findIcon ?? <Icon name="search" size="standard" />}
++          <span>{findLabel}</span>
++        </Button>
++        <Select
++          aria-label={themeLabel}
++          title={themeLabel}
++          className="g3af-shell-theme-select"
++          value={resolvedTheme}
++          onCommand={(cmd) => handleThemeSelect(cmd.value)}
++        >
++          {themeOptions.map((option) => (
++            <option key={option.value} value={option.value}>
++              {option.label}
++            </option>
++          ))}
++        </Select>
++      </div>
++    </header>
++  );
++
++  const defaultStatusBar = (
++    <footer className="g3af-shell-statusbar">
++      <span className="g3af-shell-status-summary">
++        {props.statusIcon ?? <Icon name="list-tree" size="status" />}
++        <span>{props.statusSummary ?? "Atlas workspace"}</span>
++      </span>
++      <span
++        className="g3af-shell-status-notice"
++        role="status"
++        aria-live="polite"
++      >
++        {props.statusMessage ?? ""}
++      </span>
++    </footer>
++  );
++
++  const frameClasses = [
++    "g3af-shell",
++    isNarrowOpen ? "g3af-shell-narrow-open" : "",
++    chrome === "compact" ? "g3af-shell-chrome-compact" : "",
++    tabs === "compact" ? "g3af-shell-tabs-compact" : "",
++    `g3af-shell-layout-${layout}`,
++    props.className ?? "",
++  ]
++    .filter(Boolean)
++    .join(" ");
++
++  return (
++    <AtlasFrame
++      className={frameClasses}
++      bodyClassName="g3af-shell-body"
++      theme={resolvedTheme}
++      density={density}
++      titlebar={props.titlebar ?? defaultTitleBar}
++      activitybar={null}
++      editor={
++        <div
++          ref={hostBodyRef}
++          className="g3af-shell-host"
++          data-primary-rail={primaryRail}
++          data-shell-layout={layout}
++          data-narrow-open={isNarrowOpen ? "true" : "false"}
++          onKeyDown={handleShellKeyDown}
++        >
++          <div className="g3af-shell-narrow-bar" hidden={!isNarrowOpen}>
++            <Button
++              className="g3af-shell-close-explorer"
++              onCommand={() => dismissNarrowExplorer("button")}
++            >
++              {props.closeExplorerIcon}
++              <span>{closeExplorerLabel}</span>
++            </Button>
++          </div>
++          <NestedActivityBar
++            groups={groups}
++            state={resolvedActivities}
++            onStateChange={commitActivities}
++            primaryRail={primaryRail}
++            {...(props.style !== undefined ? { style: props.style } : {})}
++            renderPanel={(group, view) => (
++              <div className="g3af-shell-explorer-slot" data-slot="explorer">
++                {typeof explorer === "function"
++                  ? explorer({
++                      group,
++                      view,
++                      narrowExplorerOpen: isNarrowOpen,
++                      closeNarrowExplorer: () =>
++                        dismissNarrowExplorer("selection"),
++                    })
++                  : explorer}
++              </div>
++            )}
++            editor={
++              <div
++                className="g3af-shell-workspace"
++                data-shell-layout={layout}
++                data-inspector-open={inspectorVisible ? "true" : "false"}
++              >
++                <div className="g3af-shell-editor-slot" data-slot="editor">
++                  {editor}
++                </div>
++                {inspectorVisible && (
++                  <div
++                    className="g3af-shell-inspector-slot"
++                    data-slot="inspector"
++                  >
++                    {inspector}
++                  </div>
++                )}
++              </div>
++            }
++          />
++        </div>
++      }
++      statusbar={props.statusbar ?? defaultStatusBar}
++    />
++  );
++}
+diff --git a/packages/gui3-atlas-framework/src/shell/index.ts b/packages/gui3-atlas-framework/src/shell/index.ts
+new file mode 100644
+index 0000000..1bc3a20
+--- /dev/null
++++ b/packages/gui3-atlas-framework/src/shell/index.ts
+@@ -0,0 +1,25 @@
++export { AtlasShell } from "./AtlasShell.js";
++export {
++  CODE_OSS_REGION_TRACE,
++  DEFAULT_ATLAS_THEME_OPTIONS,
++  applyFindTargetToActivities,
++  normalizeShellActivities,
++  resolveInitialShellActivities,
++  shouldDismissNarrowExplorerOnKey,
++  type NarrowDismissKeyInput,
++} from "./shell-state.js";
++export type {
++  AtlasChromeSize,
++  AtlasDensityMode,
++  AtlasExplorerSlot,
++  AtlasExplorerSlotContext,
++  AtlasFindTarget,
++  AtlasPrimaryRailMode,
++  AtlasRegionTraceRecord,
++  AtlasShellCommand,
++  AtlasShellLayout,
++  AtlasShellProps,
++  AtlasTabSize,
++  AtlasThemeOption,
++  AtlasThemeProfile,
++} from "./types.js";
+diff --git a/packages/gui3-atlas-framework/src/shell/shell-state.ts b/packages/gui3-atlas-framework/src/shell/shell-state.ts
+new file mode 100644
+index 0000000..a3b14a4
+--- /dev/null
++++ b/packages/gui3-atlas-framework/src/shell/shell-state.ts
+@@ -0,0 +1,297 @@
++import type {
++  ActivityGroup,
++  NestedActivityState,
++} from "@gui3/containers";
++import type {
++  AtlasFindTarget,
++  AtlasRegionTraceRecord,
++  AtlasThemeOption,
++} from "./types.js";
++
++export const DEFAULT_ATLAS_THEME_OPTIONS: readonly AtlasThemeOption[] = [
++  { value: "light", label: "GitHub Light" },
++  { value: "dark", label: "One Dark Pro" },
++];
++
++export const CODE_OSS_REGION_TRACE: readonly AtlasRegionTraceRecord[] = [
++  {
++    region: "A",
++    title: "Title and commands",
++    codeOssContainerIds: ["codeoss.quick-pick"],
++    shellSelector: ".g3af-titlebar",
++    standardsMetrics: ["title-bar-height (35px)", "control-height (28px)"],
++    tokenVariables: [
++      "--gui3-title-bar-height",
++      "--gui3-title-bg",
++      "--gui3-title-fg",
++      "--gui3-control-height",
++    ],
++    vscodeHostVariables: [
++      "--vscode-titleBar-activeBackground",
++      "--vscode-titleBar-activeForeground",
++      "--vscode-input-background",
++      "--vscode-input-foreground",
++    ],
++  },
++  {
++    region: "B",
++    title: "Primary activities",
++    codeOssContainerIds: ["codeoss.activity-bar"],
++    shellSelector: ".gui3-nested-primary",
++    standardsMetrics: [
++      "activity-bar-width (48px regular / 36px compact)",
++      "activity-item-size (48px regular / 28px compact)",
++      "activity-icon-size (24px regular / 16px compact)",
++    ],
++    tokenVariables: [
++      "--gui3-activity-bar-width",
++      "--gui3-activity-item-size",
++      "--gui3-activity-icon-size",
++      "--gui3-activity-indicator-width",
++      "--gui3-activity-bg",
++      "--gui3-activity-fg",
++      "--gui3-activity-inactive-fg",
++      "--gui3-activity-active-border",
++    ],
++    vscodeHostVariables: [
++      "--vscode-activityBar-background",
++      "--vscode-activityBar-foreground",
++      "--vscode-activityBar-inactiveForeground",
++      "--vscode-activityBar-activeBorder",
++      "--vscode-focusBorder",
++    ],
++  },
++  {
++    region: "C",
++    title: "Primary sidebar and horizontal child strip",
++    codeOssContainerIds: ["codeoss.primary-sidebar", "codeoss.view-container"],
++    shellSelector: ".gui3-nested-sidebar",
++    standardsMetrics: [
++      "sidebar-min-width (170px)",
++      "sidebar-width (320px)",
++      "view-title-height (35px)",
++      "control-height (28px)",
++      "row-height (22px)",
++    ],
++    tokenVariables: [
++      "--gui3-sidebar-min-width",
++      "--gui3-sidebar-width",
++      "--gui3-view-title-height",
++      "--gui3-control-height",
++      "--gui3-sidebar-bg",
++      "--gui3-sidebar-fg",
++      "--gui3-selection-bg",
++      "--gui3-selection-fg",
++    ],
++    vscodeHostVariables: [
++      "--vscode-sideBar-background",
++      "--vscode-sideBar-foreground",
++      "--vscode-list-activeSelectionBackground",
++      "--vscode-list-activeSelectionForeground",
++    ],
++  },
++  {
++    region: "D",
++    title: "Editor (Live specimen and TSX source)",
++    codeOssContainerIds: ["codeoss.editor-tabs"],
++    shellSelector: "[data-slot=\"editor\"]",
++    standardsMetrics: [
++      "tab-height (35px regular / 22px compact)",
++      "toolbar-height (40px)",
++      "control-height (28px)",
++    ],
++    tokenVariables: [
++      "--gui3-tab-height",
++      "--gui3-editor-bg",
++      "--gui3-editor-fg",
++      "--gui3-tab-active-bg",
++      "--gui3-tab-active-fg",
++      "--gui3-tab-inactive-bg",
++      "--gui3-tab-inactive-fg",
++    ],
++    vscodeHostVariables: [
++      "--vscode-editor-background",
++      "--vscode-editor-foreground",
++      "--vscode-tab-activeBackground",
++      "--vscode-tab-activeForeground",
++      "--vscode-tab-inactiveBackground",
++      "--vscode-tab-inactiveForeground",
++    ],
++  },
++  {
++    region: "E",
++    title: "Inspector (Active or pinned state)",
++    codeOssContainerIds: ["codeoss.secondary-sidebar"],
++    shellSelector: "[data-slot=\"inspector\"]",
++    standardsMetrics: [
++      "inspector-width (280px)",
++      "view-title-height (35px)",
++      "space-5 (12px)",
++    ],
++    tokenVariables: [
++      "--gui3-inspector-width",
++      "--gui3-sidebar-bg",
++      "--gui3-sidebar-fg",
++      "--gui3-border",
++      "--gui3-muted-fg",
++    ],
++    vscodeHostVariables: [
++      "--vscode-sideBar-background",
++      "--vscode-sideBar-foreground",
++      "--vscode-panel-border",
++      "--vscode-descriptionForeground",
++    ],
++  },
++  {
++    region: "F",
++    title: "Status bar and compact narrow feedback",
++    codeOssContainerIds: ["codeoss.status-bar"],
++    shellSelector: ".g3af-statusbar",
++    standardsMetrics: [
++      "status-bar-height (22px)",
++      "icon-status-size (14px)",
++    ],
++    tokenVariables: [
++      "--gui3-status-bar-height",
++      "--gui3-icon-status-size",
++      "--gui3-font-size-status",
++      "--gui3-status-bg",
++      "--gui3-status-fg",
++    ],
++    vscodeHostVariables: [
++      "--vscode-statusBar-background",
++      "--vscode-statusBar-foreground",
++      "--vscode-statusBar-focusBorder",
++    ],
++  },
++];
++
++function readOwnProperty<T>(
++  record: Readonly<Record<string, T>> | undefined,
++  key: string,
++): T | undefined {
++  return record !== undefined && Object.hasOwn(record, key)
++    ? record[key]
++    : undefined;
++}
++
++export function normalizeShellActivities(
++  groups: readonly ActivityGroup[],
++  stored?: Partial<NestedActivityState>,
++): NestedActivityState {
++  const activeViewByGroup: Record<string, string> = Object.create(null);
++  const pinnedViewIdsByGroup: Record<string, readonly string[]> =
++    Object.create(null);
++  for (const group of groups) {
++    if (!group.id || Object.hasOwn(pinnedViewIdsByGroup, group.id)) {
++      throw new Error("Activity groups require unique, nonempty IDs.");
++    }
++    const ids = group.views.map((view) => view.id);
++    if (ids.includes("") || new Set(ids).size !== ids.length) {
++      throw new Error(
++        `Activity views require unique, nonempty IDs within ${group.id}.`,
++      );
++    }
++    const previousView = readOwnProperty(stored?.activeViewByGroup, group.id);
++    if (ids.length > 0) {
++      const firstId = ids[0] as string;
++      activeViewByGroup[group.id] =
++        previousView !== undefined && ids.includes(previousView)
++          ? previousView
++          : firstId;
++    }
++    const storedPins = readOwnProperty(stored?.pinnedViewIdsByGroup, group.id);
++    pinnedViewIdsByGroup[group.id] = group.views
++      .filter((view) =>
++        Array.isArray(storedPins)
++          ? storedPins.includes(view.id)
++          : view.defaultPinned !== false,
++      )
++      .map((view) => view.id);
++  }
++  const activeGroupId =
++    stored?.activeGroupId !== undefined &&
++    groups.some((group) => group.id === stored.activeGroupId)
++      ? stored.activeGroupId
++      : (groups[0]?.id ?? "");
++  return {
++    activeGroupId,
++    activeViewByGroup,
++    pinnedViewIdsByGroup,
++  };
++}
++
++export function resolveInitialShellActivities(
++  groups: readonly ActivityGroup[],
++  controlledState?: NestedActivityState,
++  defaultState?: Partial<NestedActivityState>,
++): NestedActivityState {
++  return normalizeShellActivities(groups, controlledState ?? defaultState);
++}
++
++/**
++ * Activates the group and child view targeted by "Find state" while preserving
++ * every other group's remembered active child view and pinned child strip IDs.
++ */
++export function applyFindTargetToActivities(
++  groups: readonly ActivityGroup[],
++  current: NestedActivityState,
++  target?: AtlasFindTarget,
++): NestedActivityState {
++  const normalized = normalizeShellActivities(groups, current);
++  if (groups.length === 0) {
++    return normalized;
++  }
++  const resolvedGroup =
++    (target
++      ? groups.find((group) => group.id === target.groupId)
++      : undefined) ?? groups[0];
++  if (!resolvedGroup) {
++    return normalized;
++  }
++  const requestedViewId = target?.viewId;
++  const validView =
++    requestedViewId !== undefined &&
++    resolvedGroup.views.some((view) => view.id === requestedViewId)
++      ? requestedViewId
++      : normalized.activeViewByGroup[resolvedGroup.id];
++  const nextActiveViews =
++    validView !== undefined
++      ? {
++          ...normalized.activeViewByGroup,
++          [resolvedGroup.id]: validView,
++        }
++      : normalized.activeViewByGroup;
++  return normalizeShellActivities(groups, {
++    activeGroupId: resolvedGroup.id,
++    activeViewByGroup: nextActiveViews,
++    pinnedViewIdsByGroup: normalized.pinnedViewIdsByGroup,
++  });
++}
++
++export interface NarrowDismissKeyInput {
++  readonly key: string;
++  readonly narrowExplorerOpen: boolean;
++  readonly targetInsideSidebar: boolean;
++  readonly targetInsideDialogOrPopover: boolean;
++  readonly defaultPrevented?: boolean;
++}
++
++/**
++ * Dismisses the narrow explorer sheet on Escape only when focus resides inside
++ * the explorer/rail surface and no nested modal or chooser popover owns Escape.
++ */
++export function shouldDismissNarrowExplorerOnKey(
++  input: NarrowDismissKeyInput,
++): boolean {
++  if (input.defaultPrevented === true) {
++    return false;
++  }
++  if (input.key !== "Escape" || !input.narrowExplorerOpen) {
++    return false;
++  }
++  if (!input.targetInsideSidebar || input.targetInsideDialogOrPopover) {
++    return false;
++  }
++  return true;
++}
+diff --git a/packages/gui3-atlas-framework/src/shell/shell.css b/packages/gui3-atlas-framework/src/shell/shell.css
+new file mode 100644
+index 0000000..9eb0bb0
+--- /dev/null
++++ b/packages/gui3-atlas-framework/src/shell/shell.css
+@@ -0,0 +1,286 @@
++.gui3-root.g3af-shell :focus-visible {
++  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
++  outline-offset: calc(-1 * var(--gui3-focus-width));
++}
++
++.gui3-root.g3af-shell .g3af-body.g3af-shell-body {
++  display: block;
++  block-size: 100%;
++  inline-size: 100%;
++  min-inline-size: 0;
++  min-block-size: 0;
++}
++
++.gui3-root.g3af-shell .g3af-shell-body > .g3af-editor,
++.gui3-root.g3af-shell .g3af-shell-host,
++.gui3-root.g3af-shell .gui3-nested-activity {
++  block-size: 100%;
++  inline-size: 100%;
++  min-inline-size: 0;
++  min-block-size: 0;
++}
++
++.gui3-root.g3af-shell .g3af-shell-body > .g3af-editor {
++  overflow: hidden;
++}
++
++.gui3-root.g3af-shell .g3af-titlebar,
++.gui3-root.g3af-shell .g3af-statusbar,
++.gui3-root.g3af-shell .g3af-shell-top-actions,
++.gui3-root.g3af-shell .g3af-shell-status-summary {
++  display: flex;
++  align-items: center;
++  gap: var(--gui3-space-4);
++  min-inline-size: 0;
++}
++
++.gui3-root.g3af-shell .g3af-titlebar {
++  padding-inline: var(--gui3-space-5);
++  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
++  background: var(--gui3-title-bg);
++  color: var(--gui3-title-fg);
++  white-space: nowrap;
++  overflow: hidden;
++}
++
++.gui3-root.g3af-shell .g3af-shell-brand {
++  color: var(--gui3-editor-fg);
++  min-inline-size: 0;
++  overflow: hidden;
++  text-overflow: ellipsis;
++}
++
++.gui3-root.g3af-shell .g3af-shell-divider,
++.gui3-root.g3af-shell .g3af-shell-workspace-name {
++  color: var(--gui3-muted-fg);
++}
++
++.gui3-root.g3af-shell .g3af-shell-workspace-name {
++  overflow: hidden;
++  text-overflow: ellipsis;
++}
++
++.gui3-root.g3af-shell .g3af-shell-top-actions {
++  margin-inline-start: auto;
++  flex: none;
++}
++
++.gui3-root.g3af-shell .g3af-titlebar .gui3-button,
++.gui3-root.g3af-shell .g3af-titlebar .gui3-field {
++  min-block-size: min(
++    var(--gui3-control-height),
++    calc(var(--gui3-title-bar-height) - var(--gui3-space-2))
++  );
++  block-size: min(
++    var(--gui3-control-height),
++    calc(var(--gui3-title-bar-height) - var(--gui3-space-2))
++  );
++  padding-inline: var(--gui3-space-4);
++  gap: var(--gui3-space-3);
++}
++
++.gui3-root.g3af-shell .g3af-shell-theme-select {
++  max-inline-size: 11.5em;
++}
++
++.gui3-root.g3af-shell .gui3-nested-activity[data-with-editor="true"] {
++  --g3-side: clamp(
++    max(var(--gui3-sidebar-min-width), 14rem),
++    23vw,
++    var(--gui3-sidebar-width)
++  );
++}
++
++.gui3-root.g3af-shell .gui3-nested-primary {
++  border-inline-end: var(--gui3-border-width) solid var(--gui3-border);
++}
++
++.gui3-root.g3af-shell .gui3-nested-sidebar {
++  border-inline-end: var(--gui3-border-width) solid var(--gui3-border);
++  background: var(--gui3-sidebar-bg);
++  color: var(--gui3-sidebar-fg);
++}
++
++.gui3-root.g3af-shell .g3af-shell-explorer-slot {
++  min-inline-size: 0;
++  min-block-size: 0;
++}
++
++.gui3-root.g3af-shell .g3af-shell-workspace {
++  display: grid;
++  grid-template-columns:
++    minmax(0, 1fr)
++    clamp(
++      var(--gui3-sidebar-min-width),
++      22vw,
++      var(--gui3-inspector-width)
++    );
++  block-size: 100%;
++  min-inline-size: 0;
++  min-block-size: 0;
++}
++
++.gui3-root.g3af-shell .g3af-shell-workspace[data-inspector-open="false"],
++.gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="inspector-hidden"] {
++  grid-template-columns: minmax(0, 1fr);
++}
++
++.gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="stacked"] {
++  display: flex;
++  flex-direction: column;
++  block-size: auto;
++  min-block-size: 100%;
++}
++
++.gui3-root.g3af-shell .g3af-shell-editor-slot,
++.gui3-root.g3af-shell .g3af-shell-inspector-slot {
++  min-inline-size: 0;
++  min-block-size: 0;
++  overflow: auto;
++}
++
++.gui3-root.g3af-shell .g3af-shell-editor-slot {
++  background: var(--gui3-editor-bg);
++  color: var(--gui3-editor-fg);
++}
++
++.gui3-root.g3af-shell .g3af-shell-inspector-slot {
++  border-inline-start: var(--gui3-border-width) solid var(--gui3-border);
++  background: var(--gui3-sidebar-bg);
++  color: var(--gui3-sidebar-fg);
++}
++
++.gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="stacked"] .g3af-shell-editor-slot,
++.gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="stacked"] .g3af-shell-inspector-slot {
++  overflow: visible;
++}
++
++.gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="stacked"] .g3af-shell-inspector-slot {
++  border-inline-start: 0;
++  border-block-start: var(--gui3-border-width) solid var(--gui3-border);
++}
++
++.gui3-root.g3af-shell .g3af-statusbar {
++  justify-content: space-between;
++  padding-inline: var(--gui3-space-5);
++  border-block-start: var(--gui3-border-width) solid var(--gui3-border);
++  background: var(--gui3-status-bg);
++  color: var(--gui3-status-fg);
++  font-size: var(--gui3-font-size-status);
++  white-space: nowrap;
++  overflow: hidden;
++}
++
++.gui3-root.g3af-shell .g3af-shell-status-summary,
++.gui3-root.g3af-shell .g3af-shell-status-notice {
++  overflow: hidden;
++  text-overflow: ellipsis;
++}
++
++.gui3-root.g3af-shell .g3af-shell-narrow-bar {
++  display: none;
++  align-items: center;
++  padding: var(--gui3-space-1) var(--gui3-space-4);
++  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
++  background: var(--gui3-sidebar-bg);
++}
++
++@media (max-width: 62.5em) {
++  .gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="beside-then-after"] {
++    display: flex;
++    flex-direction: column;
++    block-size: auto;
++    min-block-size: 100%;
++  }
++
++  .gui3-root.g3af-shell .gui3-nested-editor {
++    overflow: auto;
++  }
++
++  .gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="beside-then-after"] .g3af-shell-editor-slot,
++  .gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="beside-then-after"] .g3af-shell-inspector-slot {
++    overflow: visible;
++  }
++
++  .gui3-root.g3af-shell .g3af-shell-workspace[data-shell-layout="beside-then-after"] .g3af-shell-inspector-slot {
++    border-inline-start: 0;
++    border-block-start: var(--gui3-border-width) solid var(--gui3-border);
++  }
++}
++
++@media (max-width: 40.625em) {
++  .gui3-root.g3af-shell .g3af-shell-divider,
++  .gui3-root.g3af-shell .g3af-shell-workspace-name,
++  .gui3-root.g3af-shell .g3af-shell-wide-only {
++    display: none;
++  }
++
++  .gui3-root.g3af-shell .g3af-titlebar {
++    padding-inline: var(--gui3-space-1);
++    gap: var(--gui3-space-1);
++  }
++
++  .gui3-root.g3af-shell .g3af-shell-top-actions {
++    gap: var(--gui3-space-1);
++  }
++
++  .gui3-root.g3af-shell .g3af-titlebar .gui3-button,
++  .gui3-root.g3af-shell .g3af-titlebar .gui3-field {
++    padding-inline: var(--gui3-space-1);
++    gap: var(--gui3-space-1);
++  }
++
++  .gui3-root.g3af-shell .g3af-shell-theme-select {
++    max-inline-size: 9em;
++  }
++
++  .gui3-root.g3af-shell:not(.g3af-shell-narrow-open) .gui3-nested-activity[data-with-editor="true"] {
++    display: block;
++  }
++
++  .gui3-root.g3af-shell:not(.g3af-shell-narrow-open) .gui3-nested-primary,
++  .gui3-root.g3af-shell:not(.g3af-shell-narrow-open) .gui3-nested-sidebar {
++    display: none;
++  }
++
++  .gui3-root.g3af-shell:not(.g3af-shell-narrow-open) .gui3-nested-editor {
++    block-size: 100%;
++  }
++
++  .gui3-root.g3af-shell.g3af-shell-narrow-open .g3af-shell-host {
++    display: grid;
++    grid-template-rows: auto minmax(0, 1fr);
++  }
++
++  .gui3-root.g3af-shell.g3af-shell-narrow-open .g3af-shell-narrow-bar {
++    display: flex;
++  }
++
++  .gui3-root.g3af-shell.g3af-shell-narrow-open .gui3-nested-activity[data-with-editor="true"] {
++    display: grid;
++    grid-template-columns: var(--gui3-activity-bar-width) minmax(0, 1fr);
++    block-size: 100%;
++  }
++
++  .gui3-root.g3af-shell.g3af-shell-narrow-open .gui3-nested-activity[data-primary-rail="host"][data-with-editor="true"] {
++    grid-template-columns: minmax(0, 1fr);
++  }
++
++  .gui3-root.g3af-shell.g3af-shell-narrow-open .gui3-nested-primary,
++  .gui3-root.g3af-shell.g3af-shell-narrow-open .gui3-nested-sidebar {
++    display: flex;
++  }
++
++  .gui3-root.g3af-shell.g3af-shell-narrow-open .gui3-nested-sidebar {
++    border-inline-end: 0;
++  }
++
++  .gui3-root.g3af-shell.g3af-shell-narrow-open .gui3-nested-editor {
++    display: none;
++  }
++
++  .gui3-root.g3af-shell .g3af-statusbar {
++    padding-inline: var(--gui3-space-3);
++    gap: var(--gui3-space-2);
++  }
++}
+diff --git a/packages/gui3-atlas-framework/src/shell/types.ts b/packages/gui3-atlas-framework/src/shell/types.ts
+new file mode 100644
+index 0000000..90a1786
+--- /dev/null
++++ b/packages/gui3-atlas-framework/src/shell/types.ts
+@@ -0,0 +1,116 @@
++import type { CSSProperties, ReactNode, RefObject } from "react";
++import type {
++  ActivityGroup,
++  ActivityView,
++  NestedActivityState,
++} from "@gui3/containers";
++
++export type AtlasPrimaryRailMode = "render" | "host";
++export type AtlasChromeSize = "regular" | "compact";
++export type AtlasTabSize = "regular" | "compact";
++export type AtlasDensityMode = "compact" | "comfortable" | "touch";
++export type AtlasThemeProfile =
++  | "light"
++  | "dark"
++  | "hc-light"
++  | "hc-dark"
++  | "auto";
++
++/**
++ * Parent-owned outer arrangement for Region D (Editor) and Region E (Inspector).
++ * - "beside-then-after": Phase 0 A-F default (beside editor on wide viewports, vertically after editor at <=62.5em and <=40.625em).
++ * - "stacked": Places the inspector vertically after the editor at all viewport widths without modifying child specimens.
++ * - "inspector-hidden": Collapses the inspector track while keeping editor specimens mounted.
++ */
++export type AtlasShellLayout =
++  | "beside-then-after"
++  | "stacked"
++  | "inspector-hidden";
++
++export interface AtlasFindTarget {
++  readonly groupId: string;
++  readonly viewId?: string;
++}
++
++export interface AtlasThemeOption {
++  readonly value: string;
++  readonly label: string;
++}
++
++export interface AtlasExplorerSlotContext {
++  readonly group: ActivityGroup;
++  readonly view: ActivityView | undefined;
++  readonly narrowExplorerOpen: boolean;
++  readonly closeNarrowExplorer: () => void;
++}
++
++export type AtlasExplorerSlot =
++  | ReactNode
++  | ((context: AtlasExplorerSlotContext) => ReactNode);
++
++export type AtlasShellCommand =
++  | { readonly type: "openFind" }
++  | {
++      readonly type: "closeNarrowExplorer";
++      readonly reason: "escape" | "button" | "selection";
++    }
++  | { readonly type: "changeTheme"; readonly theme: string }
++  | { readonly type: "changeChrome"; readonly chrome: AtlasChromeSize }
++  | { readonly type: "changeTabs"; readonly tabs: AtlasTabSize }
++  | { readonly type: "changeLayout"; readonly layout: AtlasShellLayout }
++  | {
++      readonly type: "changeActivityState";
++      readonly state: NestedActivityState;
++    };
++
++export interface AtlasRegionTraceRecord {
++  readonly region: "A" | "B" | "C" | "D" | "E" | "F";
++  readonly title: string;
++  readonly codeOssContainerIds: readonly string[];
++  readonly shellSelector: string;
++  readonly standardsMetrics: readonly string[];
++  readonly tokenVariables: readonly string[];
++  readonly vscodeHostVariables: readonly string[];
++}
++
++export interface AtlasShellProps {
++  readonly title?: string;
++  readonly workspaceLabel?: string;
++  readonly titlebar?: ReactNode;
++  readonly titleActions?: ReactNode;
++  readonly findLabel?: string;
++  readonly findIcon?: ReactNode;
++  readonly closeExplorerLabel?: string;
++  readonly closeExplorerIcon?: ReactNode;
++  readonly themeLabel?: string;
++  readonly themeOptions?: readonly AtlasThemeOption[];
++  readonly groups: readonly ActivityGroup[];
++  readonly activityState?: NestedActivityState;
++  readonly defaultActivityState?: Partial<NestedActivityState>;
++  readonly onActivityStateChange?: (state: NestedActivityState) => void;
++  readonly primaryRail?: AtlasPrimaryRailMode;
++  readonly findTarget?: AtlasFindTarget;
++  readonly onFindOpen?: () => void;
++  readonly findTriggerRef?: RefObject<HTMLButtonElement | null>;
++  readonly explorer: AtlasExplorerSlot;
++  readonly editor: ReactNode;
++  readonly inspector?: ReactNode;
++  readonly statusbar?: ReactNode;
++  readonly statusSummary?: ReactNode;
++  readonly statusIcon?: ReactNode;
++  readonly statusMessage?: string;
++  readonly theme?: string;
++  readonly defaultTheme?: string;
++  readonly onThemeChange?: (theme: string) => void;
++  readonly density?: string;
++  readonly chrome?: AtlasChromeSize;
++  readonly tabs?: AtlasTabSize;
++  readonly layout?: AtlasShellLayout;
++  readonly inspectorOpen?: boolean;
++  readonly narrowExplorerOpen?: boolean;
++  readonly defaultNarrowExplorerOpen?: boolean;
++  readonly onNarrowExplorerOpenChange?: (open: boolean) => void;
++  readonly onCommand?: (command: AtlasShellCommand) => void;
++  readonly className?: string;
++  readonly style?: CSSProperties;
++}
+diff --git a/packages/gui3-atlas-framework/test/shell/shell-browser-check.mjs b/packages/gui3-atlas-framework/test/shell/shell-browser-check.mjs
+new file mode 100644
+index 0000000..3f16b58
+--- /dev/null
++++ b/packages/gui3-atlas-framework/test/shell/shell-browser-check.mjs
+@@ -0,0 +1,87 @@
++// Browser verification for A15-SHELL and A15-FOCUS against a built Atlas shell HTML fixture.
++import assert from "node:assert/strict";
++import { createRequire } from "node:module";
++import { resolve } from "node:path";
++import { pathToFileURL } from "node:url";
++
++const require = createRequire(import.meta.url);
++const { chromium, firefox } = require(process.env.PLAYWRIGHT_MODULE || "playwright-core");
++const targetHtml = resolve(process.argv[2] || "atlas-0015-shell-fixture.html");
++const targetUrl = pathToFileURL(targetHtml).href;
++
++for (const [name, engine, executablePath] of [
++  ["chromium", chromium, process.env.CHROMIUM_BIN],
++  ...(process.env.FIREFOX_BIN ? [["firefox", firefox, process.env.FIREFOX_BIN]] : []),
++]) {
++  const browser = await engine.launch({
++    headless: true,
++    ...(executablePath ? { executablePath } : {}),
++    ...(name === "chromium" ? { args: ["--no-sandbox"] } : {}),
++  });
++  try {
++    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, offline: true });
++    const page = await context.newPage();
++    await page.goto(targetUrl + "#case=register-draft&state=pending");
++    await page.getByRole("heading", { name: "Preserved draft", level: 1 }).waitFor();
++
++    // Verify regular rail (48/48/24 px) and compact rail (36/28/16 px) in both themes
++    for (const theme of ["light", "dark"]) {
++      await page.getByRole("combobox", { name: "Color theme" }).selectOption(theme);
++      assert.equal(await page.locator(".gui3-root").getAttribute("data-gui3-theme"), theme);
++      await page.getByRole("combobox", { name: "Activity rail" }).selectOption("regular");
++      assert.equal(Math.round((await page.locator(".gui3-nested-primary").boundingBox()).width), 48);
++      await page.getByRole("combobox", { name: "Activity rail" }).selectOption("compact");
++      assert.equal(Math.round((await page.locator(".gui3-nested-primary").boundingBox()).width), 36);
++      await page.getByRole("combobox", { name: "Activity rail" }).selectOption("regular");
++    }
++
++    // Verify roving keys, per-group child choice retention, and overflow chooser Escape focus return
++    const conventionsBtn = page.locator('[data-primary-id="conventions"]');
++    await conventionsBtn.focus();
++    await page.keyboard.press("ArrowDown");
++    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-primary-id")), "review");
++    await page.keyboard.press("ArrowUp");
++    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-primary-id")), "conventions");
++
++    await page.locator('[data-child-id="cases"]').click();
++    await page.locator('[data-primary-id="review"]').click();
++    await page.locator('[data-primary-id="conventions"]').click();
++    assert.equal(await page.locator('[data-child-id="cases"]').getAttribute("aria-pressed"), "true");
++
++    const chooserBtn = page.getByRole("button", { name: "Choose Conventions view" });
++    await chooserBtn.click();
++    await page.getByRole("dialog", { name: "Conventions view chooser" }).waitFor();
++    await page.keyboard.press("Escape");
++    assert.equal(await chooserBtn.evaluate((el) => el === document.activeElement), true);
++
++    // Verify parent layout change preserves mounted child specimen draft
++    await page.locator('[data-part="draft-byte"]').fill("C4");
++    await page.getByRole("combobox", { name: "Workspace layout" }).selectOption("stacked");
++    assert.equal(await page.locator('[data-part="draft-byte"]').inputValue(), "C4");
++    await page.getByRole("combobox", { name: "Workspace layout" }).selectOption("beside-then-after");
++    assert.equal(await page.locator('[data-part="draft-byte"]').inputValue(), "C4");
++
++    // Verify 1440, 960, and 320 px widths, narrow reading order, and Find -> Escape focus return
++    for (const width of [1440, 960, 320]) {
++      await page.setViewportSize({ width, height: 860 });
++      const overflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
++      assert.equal(overflow, true, `Overflow detected at ${width}px`);
++    }
++    const order = await page.evaluate(() => {
++      const ed = document.querySelector('[data-slot="editor"]').getBoundingClientRect();
++      const ins = document.querySelector('[data-slot="inspector"]').getBoundingClientRect();
++      return ins.top >= ed.bottom - 1;
++    });
++    assert.equal(order, true, "Inspector must follow Editor vertically at 320px");
++
++    const findBtn = page.getByRole("button", { name: "Find state", exact: true });
++    await findBtn.click();
++    await page.getByRole("searchbox").waitFor();
++    await page.keyboard.press("Escape");
++    assert.equal(await findBtn.evaluate((el) => el === document.activeElement), true);
++    console.log(`PASS ${name} ${browser.version()} A15-SHELL + A15-FOCUS`);
++    await context.close();
++  } finally {
++    await browser.close();
++  }
++}
+diff --git a/packages/gui3-atlas-framework/test/shell/shell-state.test.mjs b/packages/gui3-atlas-framework/test/shell/shell-state.test.mjs
+new file mode 100644
+index 0000000..2a36081
+--- /dev/null
++++ b/packages/gui3-atlas-framework/test/shell/shell-state.test.mjs
+@@ -0,0 +1,273 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { mkdtemp, readFile, rm } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import { dirname, join, resolve } from "node:path";
++import { fileURLToPath, pathToFileURL } from "node:url";
++import { createRequire } from "node:module";
++
++const here = dirname(fileURLToPath(import.meta.url));
++const pkgRoot = resolve(here, "../..");
++
++async function loadCompiledShell(moduleResolverDir) {
++  const req = createRequire(join(moduleResolverDir, "package.json"));
++  let esbuild;
++  try {
++    esbuild = req("esbuild");
++  } catch {
++    esbuild = req("esbuild-wasm");
++  }
++  const React = req("react");
++  const ReactDOMServer = req("react-dom/server");
++  const tmp = await mkdtemp(join(tmpdir(), "gui3-atlas-shell-test-"));
++  try {
++    const outFile = join(tmp, "shell-bundle.mjs");
++    await esbuild.build({
++      entryPoints: [join(pkgRoot, "src/shell/index.ts")],
++      outfile: outFile,
++      bundle: true,
++      format: "esm",
++      platform: "node",
++      jsx: "automatic",
++      nodePaths: [join(moduleResolverDir, "node_modules")],
++      external: [
++        "react",
++        "react-dom",
++        "react/jsx-runtime",
++        "@gui3/containers",
++        "@gui3/primitives",
++        "@gui3/ux-core",
++        "@gui3/ux-core/icons",
++      ],
++    });
++    const symlinkTarget = join(tmp, "node_modules");
++    const { symlink } = await import("node:fs/promises");
++    await symlink(join(moduleResolverDir, "node_modules"), symlinkTarget);
++    const mod = await import(pathToFileURL(outFile).href);
++    return { mod, React, ReactDOMServer, cleanup: () => rm(tmp, { recursive: true, force: true }) };
++  } catch (err) {
++    await rm(tmp, { recursive: true, force: true });
++    throw err;
++  }
++}
++
++const resolverDir = process.env.GUI3_SHELL_RESOLVER_DIR ?? pkgRoot;
++
++test("A15-SHELL: CODE_OSS_REGION_TRACE maps regions A-F to Code-OSS 0.8.1 containers and 0.4.1/0.4.0 tokens", async () => {
++  const { mod, cleanup } = await loadCompiledShell(resolverDir);
++  try {
++    const regions = mod.CODE_OSS_REGION_TRACE.map((r) => r.region);
++    assert.deepEqual(regions, ["A", "B", "C", "D", "E", "F"]);
++    const containerIds = mod.CODE_OSS_REGION_TRACE.flatMap((r) => r.codeOssContainerIds);
++    for (const required of [
++      "codeoss.activity-bar",
++      "codeoss.primary-sidebar",
++      "codeoss.editor-tabs",
++      "codeoss.secondary-sidebar",
++      "codeoss.quick-pick",
++    ]) {
++      assert.ok(containerIds.includes(required), `Missing traced container ${required}`);
++    }
++  } finally {
++    await cleanup();
++  }
++});
++
++test("A15-SHELL: per-group child activity choice and pins survive switching groups, Find state, and deliberate invalid target faults", async () => {
++  const { mod, cleanup } = await loadCompiledShell(resolverDir);
++  try {
++    const groups = [
++      {
++        id: "conventions",
++        label: "Conventions",
++        views: [
++          { id: "all", label: "Find a state" },
++          { id: "cases", label: "Browse cases" },
++          { id: "sources", label: "Source files" },
++        ],
++      },
++      {
++        id: "review",
++        label: "Review",
++        views: [
++          { id: "pinned", label: "Pinned state" },
++          { id: "recent", label: "Visited states" },
++        ],
++      },
++    ];
++    const initial = mod.resolveInitialShellActivities(groups, undefined, {
++      activeGroupId: "conventions",
++      activeViewByGroup: { conventions: "cases", review: "recent" },
++      pinnedViewIdsByGroup: { conventions: ["all", "cases"], review: ["recent"] },
++    });
++    assert.equal(initial.activeGroupId, "conventions");
++    assert.equal(initial.activeViewByGroup.conventions, "cases");
++    assert.equal(initial.activeViewByGroup.review, "recent");
++
++    const afterFind = mod.applyFindTargetToActivities(groups, initial, {
++      groupId: "conventions",
++      viewId: "all",
++    });
++    assert.equal(afterFind.activeGroupId, "conventions");
++    assert.equal(afterFind.activeViewByGroup.conventions, "all");
++    assert.equal(afterFind.activeViewByGroup.review, "recent");
++    assert.deepEqual(afterFind.pinnedViewIdsByGroup.conventions, ["all", "cases"]);
++    assert.deepEqual(afterFind.pinnedViewIdsByGroup.review, ["recent"]);
++
++    // Deliberate fault control: unknown groupId / viewId in findTarget or corrupted state must never drop valid pins or crash
++    const faulted = mod.applyFindTargetToActivities(groups, afterFind, {
++      groupId: "non-existent-group",
++      viewId: "non-existent-view",
++    });
++    assert.equal(faulted.activeGroupId, "conventions");
++    assert.equal(faulted.activeViewByGroup.conventions, "all");
++    assert.equal(faulted.activeViewByGroup.review, "recent");
++
++    const recovered = mod.resolveInitialShellActivities(groups, {
++      activeGroupId: "bogus-group",
++      activeViewByGroup: { conventions: "bogus-view", review: "recent" },
++      pinnedViewIdsByGroup: { conventions: ["bogus-pin", "sources"], review: [] },
++    });
++    assert.equal(recovered.activeGroupId, "conventions");
++    assert.equal(recovered.activeViewByGroup.conventions, "all");
++    assert.equal(recovered.activeViewByGroup.review, "recent");
++    assert.deepEqual(recovered.pinnedViewIdsByGroup.conventions, ["sources"]);
++  } finally {
++    await cleanup();
++  }
++});
++
++test("A15-FOCUS: narrow Escape dismissal respects nested dialog/chooser overlays and rejects deliberate fault cases", async () => {
++  const { mod, cleanup } = await loadCompiledShell(resolverDir);
++  try {
++    // Deliberate fault 1: Escape inside open child chooser dialog must NOT dismiss narrow explorer
++    assert.equal(
++      mod.shouldDismissNarrowExplorerOnKey({
++        key: "Escape",
++        narrowExplorerOpen: true,
++        targetInsideSidebar: true,
++        targetInsideDialogOrPopover: true,
++      }),
++      false,
++    );
++    // Deliberate fault 2: Escape originating outside sidebar (e.g. specimen modal dialog) must NOT dismiss narrow explorer
++    assert.equal(
++      mod.shouldDismissNarrowExplorerOnKey({
++        key: "Escape",
++        narrowExplorerOpen: true,
++        targetInsideSidebar: false,
++        targetInsideDialogOrPopover: false,
++      }),
++      false,
++    );
++    // Deliberate fault 3: Escape already defaultPrevented by inner widget must NOT double-dismiss
++    assert.equal(
++      mod.shouldDismissNarrowExplorerOnKey({
++        key: "Escape",
++        narrowExplorerOpen: true,
++        targetInsideSidebar: true,
++        targetInsideDialogOrPopover: false,
++        defaultPrevented: true,
++      }),
++      false,
++    );
++    // Positive pass: Escape inside open narrow sidebar with no open inner dialog dismisses explorer
++    assert.equal(
++      mod.shouldDismissNarrowExplorerOnKey({
++        key: "Escape",
++        narrowExplorerOpen: true,
++        targetInsideSidebar: true,
++        targetInsideDialogOrPopover: false,
++      }),
++      true,
++    );
++  } finally {
++    await cleanup();
++  }
++});
++
++test("A15-SHELL: AtlasShell renders named slots, primaryRail='host', themes, and parent layout variants", async () => {
++  const { mod, React, ReactDOMServer, cleanup } = await loadCompiledShell(resolverDir);
++  try {
++    const groups = [
++      {
++        id: "conventions",
++        label: "Conventions",
++        views: [{ id: "all", label: "Find a state" }],
++      },
++    ];
++    const renderMarkup = mod.AtlasShell;
++    const standaloneHtml = ReactDOMServer.renderToStaticMarkup(
++      React.createElement(renderMarkup, {
++        groups,
++        theme: "dark",
++        chrome: "compact",
++        layout: "beside-then-after",
++        explorer: ({ group, view }) =>
++          React.createElement("div", { "data-test-explorer": `${group.id}/${view?.id}` }, "Explorer tree"),
++        editor: React.createElement("article", null, "Specimen live editor"),
++        inspector: React.createElement("aside", null, "Pinned state inspector"),
++        statusSummary: "3 cases · 11 states",
++        statusMessage: "Pinned · Preserved draft",
++      }),
++    );
++    assert.match(standaloneHtml, /data-gui3-theme="dark"/);
++    assert.match(standaloneHtml, /g3af-shell-chrome-compact/);
++    assert.match(standaloneHtml, /gui3-nested-primary/);
++    assert.match(standaloneHtml, /data-slot="explorer"/);
++    assert.match(standaloneHtml, /data-slot="editor"/);
++    assert.match(standaloneHtml, /data-slot="inspector"/);
++    assert.ok(
++      standaloneHtml.indexOf('data-slot="editor"') <
++        standaloneHtml.indexOf('data-slot="inspector"'),
++      "Editor must precede Inspector in DOM reading order",
++    );
++
++    const hostRailHtml = ReactDOMServer.renderToStaticMarkup(
++      React.createElement(renderMarkup, {
++        groups,
++        primaryRail: "host",
++        layout: "stacked",
++        explorer: React.createElement("div", null, "Hosted explorer"),
++        editor: React.createElement("article", null, "Hosted editor"),
++        inspector: React.createElement("aside", null, "Hosted inspector"),
++      }),
++    );
++    assert.doesNotMatch(hostRailHtml, /gui3-nested-primary/);
++    assert.match(hostRailHtml, /data-primary-rail="host"/);
++    assert.match(hostRailHtml, /data-shell-layout="stacked"/);
++
++    const hiddenInspectorHtml = ReactDOMServer.renderToStaticMarkup(
++      React.createElement(renderMarkup, {
++        groups,
++        layout: "inspector-hidden",
++        explorer: React.createElement("div", null, "Explorer"),
++        editor: React.createElement("article", null, "Editor"),
++        inspector: React.createElement("aside", null, "Should not render"),
++      }),
++    );
++    assert.doesNotMatch(hiddenInspectorHtml, /data-slot="inspector"/);
++  } finally {
++    await cleanup();
++  }
++});
++
++test("LNT-REQ-001/003: shell.css uses only .gui3-root scoped rules, registered --gui3-* tokens, and zero raw px/hex values", async () => {
++  const css = await readFile(join(pkgRoot, "src/shell/shell.css"), "utf8");
++  const stripped = css.replace(/\/\*[\s\S]*?\*\//g, "");
++  assert.doesNotMatch(stripped, /#[0-9a-fA-F]{3,8}\b/, "No literal hex colors allowed in shell.css");
++  assert.doesNotMatch(stripped, /\brgba?\s*\(/i, "No rgb()/rgba() colors allowed in shell.css");
++  assert.doesNotMatch(stripped, /\b\d+(?:\.\d+)?px\b/i, "No raw px lengths allowed in shell.css");
++  const tokensReq = createRequire(join(resolverDir, "package.json"));
++  const registryPath = tokensReq.resolve("@gui3/tokens/registry");
++  const tokenRegistry = JSON.parse(await readFile(registryPath, "utf8"));
++  const validTokens = new Set((tokenRegistry.tokens ?? []).map((t) => t.css));
++  for (const match of stripped.matchAll(/--gui3-[a-z0-9-]+/g)) {
++    assert.ok(validTokens.has(match[0]), `Unknown token ${match[0]} in shell.css`);
++  }
++  // Deliberate fault check: ensure detector catches an injected raw px and unregistered --gui3-bogus token
++  const faultySample = ".gui3-root { padding: 4px; color: var(--gui3-bogus-nonexistent); }";
++  assert.match(faultySample, /\b\d+(?:\.\d+)?px\b/i);
++  const bogusMatch = [...faultySample.matchAll(/--gui3-[a-z0-9-]+/g)].map((m) => m[0]);
++  assert.equal(validTokens.has(bogusMatch[0]), false);
++});

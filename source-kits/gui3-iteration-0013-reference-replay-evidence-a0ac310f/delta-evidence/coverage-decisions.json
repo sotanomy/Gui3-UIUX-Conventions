@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "base": "9ca8203e63d935d7519904163be3a2bc13d05ebd9b345a224e8bc307cde070f2",
+  "head": "dae54cceb70191b766547be5360ba67010d48c47848582e81eec82b228c67d22",
+  "rows": [
+    {
+      "key": "source:1N-yl7r9RQpkkS0UQZ5C5CiF7vQ6MBMVo",
+      "rules": [
+        "GOV-COV-001"
+      ],
+      "owner": "GUI3 governance planner",
+      "sourceRevision": {
+        "after": "2bb1f687b3495205bc041f20f4689f7b23026c52a2feed6b6ae70089555666ae"
+      },
+      "reason": "A new runnable reference suite bundles pinned r5 package checks and replays actual N07 Workbench and nested Activity Bar pages.",
+      "disposition": "cover",
+      "surface": "ui",
+      "packages": [
+        "*"
+      ],
+      "checks": [
+        "GOV.COVERAGE.DELTA",
+        "PKG.IDENTITY",
+        "UI.WORKBENCH.CHROMIUM",
+        "UI.WORKBENCH.FIREFOX"
+      ],
+      "cases": [
+        "N07.WORKSPACE"
+      ],
+      "expected": "All kit files match, 56 named Node cases pass, both engines replay seven journeys and each default Workbench viewport scan records an empty violation list.",
+      "fault": "Change the case inventory bytes while keeping the signed-off kit inventory. The extraction integrity replay returns nonzero. Remove a required mapping and the change checker returns HOLD."
+    },
+    {
+      "key": "source:1ihTU_Gq0OoynJqXpJaKM20RL8Hyg_uAVyPBjGNoEi-8",
+      "rules": [
+        "GOV-COV-001"
+      ],
+      "owner": "GUI3 governance planner",
+      "sourceRevision": {
+        "after": "AHj4eMQZo_hJpmGSNlHqYp4bQP8TB1n5vqszC80LuwtTSxzySaneDbgNQqj9Lz-UsWi5j7eUcrv0aabN3jCvFhzoIVS3cwBi9J3vslNeJG8"
+      },
+      "reason": "The new developer guide documents how to replay the scoped reference and add coverage incrementally.",
+      "disposition": "cover",
+      "surface": "non-ui",
+      "packages": [
+        "*"
+      ],
+      "checks": [
+        "GOV.COVERAGE.DELTA"
+      ],
+      "cases": [],
+      "expected": "Its replay commands produce the named suite and browser evidence. The new guide and binary appear in the coverage diff.",
+      "fault": "Remove the guide decision from this handoff. The delta returns HOLD and names its Drive identity."
+    },
+    {
+      "key": "source:1svbl-yWnuJaMvWB2QWuC2IBNLUHmOw9Y",
+      "rules": [
+        "GOV-COV-001"
+      ],
+      "owner": "GUI3 governance planner",
+      "sourceRevision": {
+        "after": "cdc014b1bf1e0b8f0c4c972ef4bba882e90a9cfd529d71841dfbb21274821a3c"
+      },
+      "reason": "New folder metadata groups reference tests and instructions.",
+      "disposition": "editorial",
+      "noBehaviorChange": "Folder placement gives developers a stable entry point. All tests and new guide content are mapped under their own file identities."
+    },
+    {
+      "key": "source:1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4",
+      "rules": [
+        "GOV-COV-001"
+      ],
+      "owner": "GUI3 governance planner",
+      "sourceRevision": {
+        "before": "AHj4eMS4OUGnWB7D3f1QR-AEvRtbxi72cdFImRNXX-sHKkHbGrhZLN2eNP8y9xdeGb51EpnRNa-lsUD-2efGBtTsJNt6txkQAVcKCI4WrCo",
+        "after": "AHj4eMRpn6b3D9qM6LA4Dn2mPCD2pnhLP89wc1Ig4wagOrRrvgyVKcabTmgWJhLWrZZb1qK0BqHauTgBcz4gaLLhdai2zpn8QODHW03AVb0"
+      },
+      "reason": "The release index links to the new reference tests.",
+      "disposition": "editorial",
+      "noBehaviorChange": "Link and scope summary only. Existing package selections, download identities and product behavior remain as published."
+    }
+  ]
+}

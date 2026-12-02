@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "node": "N13",
+  "package": "@gui3/qa",
+  "version": "0.1.0-alpha.1",
+  "generatedAt": "2026-11-28T19:35:00Z",
+  "smokeBudgetMs": 30000,
+  "durationMs": 4144,
+  "withinSmokeBudget": true,
+  "honestScope": {
+    "standaloneBrowser": {
+      "executed": true,
+      "engine": "HeadlessChrome/156.0.0.0",
+      "platform": "linux x86_64",
+      "offlineVerified": true,
+      "externalRequests": 0,
+      "uncaughtErrors": 0,
+      "matrix48Passed": true,
+      "contrastPassed": true,
+      "a11yPassed": true,
+      "zeroShiftPassed": true,
+      "visualDiffPassed": true,
+      "maxVisualDriftRatio": 0
+    },
+    "browserAuxiliaryWindow": {
+      "executed": true,
+      "mechanism": "window.open same-origin ownerDocument (Chromium multi-window)",
+      "passed": true,
+      "note": "Exercises multi-document ownerDocument portal, CSS scoping, and Escape focus restoration in browser realm; does not substitute for native Code-OSS Electron AuxiliaryWindow."
+    },
+    "nativeCodeOssHost": {
+      "executed": false,
+      "electronVersion": null,
+      "codeOssCommit": null,
+      "passed": false,
+      "status": "pending_native_host",
+      "reason": "Pending execution inside Code-OSS 1.140.0 Electron host (N15/N16) and secondary Firefox/WebKit CI runners."
+    }
+  },
+  "packagesUnderTest": [
+    {
+      "node": "N01",
+      "name": "@gui3/standards",
+      "version": "0.4.1",
+      "sha256": "5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08"
+    },
+    {
+      "node": "N03",
+      "name": "@gui3/tokens",
+      "version": "0.4.0",
+      "sha256": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d"
+    },
+    {
+      "node": "N04",
+      "name": "@gui3/lint",
+      "version": "0.1.0",
+      "sha256": "ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51"
+    },
+    {
+      "node": "N05",
+      "name": "@gui3/ux-core",
+      "version": "0.1.0",
+      "sha256": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf"
+    },
+    {
+      "node": "N06",
+      "name": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "sha256": "2fe4ae5fa609c3d8458a6b1e31e2f8b1ecec86267cad1315ba171d4c45dfc428"
+    },
+    {
+      "node": "N07",
+      "name": "@gui3/containers",
+      "version": "0.1.0-alpha.2",
+      "sha256": "9e17c92f98f318bf72f9f8f580dbd3897435b8e1a7a278918c9daf14732ae254"
+    },
+    {
+      "node": "N13",
+      "name": "@gui3/qa",
+      "version": "0.1.0-alpha.1",
+      "sha256": "af1ad29b20490988d6d226d675640e63acfe9f10cdd325222975746991b1fbec"
+    }
+  ],
+  "openFindings": [
+    {
+      "id": "PRM-REQ-004",
+      "node": "N06",
+      "summary": "Disabled text contrast on standalone editor-bg measures 2.17:1 (light) and 3.35:1 (dark) vs 4.54:1 (hc-light) and 8.53:1 (hc-dark); WCAG 2.2 SC 1.4.3 exempts inactive controls while Wave M3 policy reconciliation remains open."
+    },
+    {
+      "id": "HOST-M4-NATIVE",
+      "node": "N13 / N15",
+      "summary": "Standalone Chromium and browser window.open isolation passed; native Code-OSS Electron AuxiliaryWindow and ICommandService workbench host runs remain open for M4/M5 gate sign-off."
+    }
+  ],
+  "standaloneM4Ready": true,
+  "fullMultiHostCertified": false
+}

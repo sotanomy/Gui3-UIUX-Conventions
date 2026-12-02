@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GUI3 Workbench Standards 0.2.0 · Geometry, density and tokens</title><link rel="stylesheet" href="field-guide.css"></head><body>
+<!-- N02 icon paths are stored in this document so printing works offline. -->
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="ico-files" viewBox="0 0 1200 1200"><path d="M876 0H424L352 76V300H124L52 376V1128L124 1200H728L800 1128V900H1036L1100 828V224ZM876 104 996 224H876ZM724 1124H124V376H352V828L424 900H724ZM1024 824H424V76H800V300H1024Z"/></symbol>
+<symbol id="ico-search" viewBox="0 0 1200 1200"><path d="M764 0Q640 0 538.0 66.0Q436 132 386.0 244.0Q336 356 354.0 476.0Q372 596 452 684L52 1144L108 1192L508 736Q616 820 750.0 824.0Q884 828 996.0 752.0Q1108 676 1152.0 548.0Q1196 420 1156.0 290.0Q1116 160 1006.0 80.0Q896 0 764 0ZM764 748Q672 748 594.0 704.0Q516 660 470.0 582.0Q424 504 424.0 412.0Q424 320 470.0 242.0Q516 164 594.0 120.0Q672 76 764.0 76.0Q856 76 932.0 120.0Q1008 164 1054.0 242.0Q1100 320 1100.0 412.0Q1100 504 1054.0 582.0Q1008 660 932.0 706.0Q856 752 764 752Z"/></symbol>
+<symbol id="ico-filter" viewBox="0 0 1200 1200"><path d="M1124 148V276L752 632V1048H452V632L76 276V148ZM524 600V976H676V600L1052 244V224H152V244Z"/></symbol>
+<symbol id="ico-sort-precedence" viewBox="0 0 1200 1200"><path d="M524 148 452 224V448H524V224H1052V408L1064 396L1124 456V224L1052 148ZM600 300H752V448H600ZM376 676H224V824H376ZM152 524 76 600V976L152 1048H676L752 976V600L676 524ZM152 976V600H676V976ZM600 748H452V900H600ZM976 300H900V588L812 500L760 556L912 708H964L1116 556L1064 500L976 588Z"/></symbol>
+<symbol id="ico-settings" viewBox="0 0 1200 1200"><path d="M452 712Q500 712 542.0 744.0Q584 776 596 824H1012Q1028 824 1040.0 836.0Q1052 848 1052.0 862.0Q1052 876 1042.0 886.0Q1032 896 1020 900H596Q584 948 542.0 980.0Q500 1012 450.0 1012.0Q400 1012 358.0 980.0Q316 948 304 900H188Q172 900 160.0 890.0Q148 880 150.0 864.0Q152 848 160.0 838.0Q168 828 180 824H304Q316 776 358.0 744.0Q400 712 448 712ZM452 788Q420 788 398.0 810.0Q376 832 376.0 862.0Q376 892 398.0 914.0Q420 936 450.0 936.0Q480 936 502.0 914.0Q524 892 524.0 862.0Q524 832 502.0 810.0Q480 788 448 788ZM752 188Q800 188 842.0 220.0Q884 252 896 300H1012Q1028 300 1040.0 310.0Q1052 320 1052.0 336.0Q1052 352 1042.0 362.0Q1032 372 1020 376H896Q884 424 842.0 456.0Q800 488 750.0 488.0Q700 488 658.0 456.0Q616 424 604 376H188Q172 376 162.0 364.0Q152 352 152.0 338.0Q152 324 160.0 314.0Q168 304 180 300H604Q616 252 658.0 220.0Q700 188 752 188ZM752 264Q720 264 698.0 286.0Q676 308 676.0 338.0Q676 368 698.0 390.0Q720 412 750.0 412.0Q780 412 802.0 390.0Q824 368 824.0 338.0Q824 308 802.0 286.0Q780 264 748 264Z"/></symbol>
+<symbol id="ico-ellipsis" viewBox="0 0 1200 1200"><path d="M300 600Q300 632 278.0 654.0Q256 676 224.0 676.0Q192 676 172.0 654.0Q152 632 152.0 600.0Q152 568 172.0 546.0Q192 524 224.0 524.0Q256 524 278.0 546.0Q300 568 300 600ZM676 600Q676 632 654.0 654.0Q632 676 600.0 676.0Q568 676 546.0 654.0Q524 632 524.0 600.0Q524 568 546.0 546.0Q568 524 600.0 524.0Q632 524 654.0 546.0Q676 568 676 600ZM1052 600Q1052 632 1030.0 654.0Q1008 676 976.0 676.0Q944 676 922.0 654.0Q900 632 900.0 600.0Q900 568 922.0 546.0Q944 524 976.0 524.0Q1008 524 1030.0 546.0Q1052 568 1052 600Z"/></symbol><symbol id="ico-list-tree" viewBox="0 0 1200 1200"><path d="M300 676H976V748H300ZM300 900H824V976H300ZM300 448H1052V524H300ZM76 224H900V300H76ZM300 300H376V976H300Z"/></symbol></defs></svg>
+<section class="page">
+<div class="mast"><span>GUI3 &nbsp; / &nbsp; Workbench standards &nbsp; · &nbsp; 0.2.0</span><span>Geometry</span></div>
+<h1>Size the workbench from the outside in</h1>
+<p class="deck">Code-OSS owns the shell. In a standalone studio, reproduce its geometry. In an embedded view, measure from the content rectangle the host supplies. Dimensions below use CSS pixels at 100% zoom.</p>
+<div class="cols shell">
+<article>
+<p class="key">Activity Bar &nbsp; / &nbsp; Left or right edge</p>
+<h2>Give the glyph its own box</h2>
+<figure class="surface">
+<svg class="diagram" viewBox="0 0 450 220" role="img" aria-label="A 24 pixel glyph within a 48 by 48 item. The compact side rail uses a 16 pixel glyph within a 36 by 28 item. Diagrams enlarged three times.">
+<g stroke="#c4d2da" fill="none"><path d="M42 54H219 M42 198H219 M240 114H402 M240 198H402" stroke-dasharray="3 4"/></g>
+<rect x="52" y="54" width="144" height="144" fill="#e4eef4" stroke="#819ba9"/>
+<rect x="266" y="114" width="108" height="84" fill="#e4eef4" stroke="#819ba9"/>
+<path d="M52 46V34M196 46V34M52 40H196 M266 104V92M374 104V92M266 98H374" stroke="#49697a" fill="none"/>
+<g fill="#334e5d" font-size="13" text-anchor="middle"><text x="124" y="32">48 px rail</text><text x="320" y="89">36 px rail</text></g>
+<g stroke="#0074a8" stroke-dasharray="3 3" fill="white"><rect x="88" y="90" width="72" height="72"/><rect x="296" y="132" width="48" height="48"/></g>
+<g fill="#24526b"><use href="#ico-files" x="88" y="90" width="72" height="72"/><use href="#ico-files" x="296" y="132" width="48" height="48"/></g>
+<g fill="#233d4a" font-size="12" text-anchor="middle"><text x="124" y="214">Default item · 48 × 48</text><text x="320" y="214">Compact item · 36 × 28</text></g>
+</svg></figure>
+<div class="legend"><span><i></i> Item hit area</span><span><i class="glyph"></i> Glyph box · 24 / 16 px</span><span>Drawing enlarged 3×</span></div>
+<h3>Keep the host’s setting independent</h3>
+<p>A compact table can run inside a default 48 px rail. Users can change the host Activity Bar and editor-tab sizing separately from GUI3 content density.</p>
+<div class="mini"><strong>Icon roles from N02.</strong> Use 16 px in tree, toolbar and tab slots, 12 px for the compact tab close glyph, and 14 px in the status bar. Each action retains its own focusable area.</div>
+</article>
+<article><p class="key">Code-OSS 1.140.0 &nbsp; / &nbsp; Host reference</p><h2>Shell and sidebar dimensions</h2>
+<table><thead><tr><th>Region or role</th><th class="num">CSS px</th><th>Application</th></tr></thead><tbody>
+<tr><td>Primary sidebar width</td><td class="num">170 min</td><td>Host minimum. Content and user resizing determine the actual width.</td></tr>
+<tr><td>GUI3 standalone sidebar</td><td class="num">320 initial</td><td>GUI3 starting allocation. Preserve the user’s resize.</td></tr>
+<tr><td>Sidebar part title</td><td class="num">35</td><td>Title of the active view container.</td></tr>
+<tr><td>Nested pane header</td><td class="num">22</td><td>Collapsible section inside the view.</td></tr>
+<tr><td>Explorer / TreeView row</td><td class="num">22</td><td>Native single-line tree row.</td></tr>
+<tr><td>Editor tab strip</td><td class="num">35 / 22</td><td>Default and compact tab modes.</td></tr>
+<tr><td>Status bar</td><td class="num">22</td><td>12 px status text. Ordinary workbench text is 13 px.</td></tr>
+</tbody></table>
+<p class="source">The layout parent allocates the region. The view owns its scroll and local controls. Store the selected resource ID above the view so docking or resizing preserves the working context.</p>
+</article></div>
+<div class="foot"><span><a href="https://github.com/microsoft/vscode/tree/1.140.0/src/vs/workbench/browser/parts">Code-OSS workbench parts, tag 1.140.0</a><span class="sep">·</span><a href="https://drive.google.com/file/d/1XrMAMlHJufIrxqwA4OnBQ9qhvo7PQjLG/view?usp=drivesdk">GUI3 App Icon Atlas v6.3.0</a></span><strong>1 / 3</strong></div></section>
+<section class="page density-page">
+<div class="mast"><span>GUI3 &nbsp; / &nbsp; Workbench standards &nbsp; · &nbsp; 0.2.0</span><span>Content density</span></div>
+<h1>Fit the controls to the work</h1>
+<p class="deck">Choose compact for precision work, comfortable for more room and touch for larger targets. Apply density to the feature root.</p>
+<div class="cols">
+<article><p class="key">N03 &nbsp; / &nbsp; Feature geometry</p><h2>Choose a role before a size</h2>
+<table><thead><tr><th>Role</th><th class="num">Compact</th><th class="num">Comfortable</th><th class="num">Touch</th></tr></thead><tbody>
+<tr><td>Tree row</td><td class="num scale">22</td><td class="num">32</td><td class="num">44</td></tr>
+<tr><td>Table row</td><td class="num scale">32</td><td class="num">36</td><td class="num">44</td></tr>
+<tr><td>Table header</td><td class="num scale">28</td><td class="num">36</td><td class="num">44</td></tr>
+<tr><td>Action target</td><td class="num scale">24</td><td class="num">32</td><td class="num">44</td></tr>
+<tr><td>Input or control</td><td class="num scale">28</td><td class="num">32</td><td class="num">44</td></tr>
+<tr><td>Toolbar</td><td class="num scale">40</td><td class="num">44</td><td class="num">52</td></tr>
+</tbody></table>
+<p class="source">GUI3 Compact React Table v2.6.0 sets the 32 px interactive row. Adobe Spectrum’s compact desktop references are 24 px (small) and 32 px (medium).</p>
+<div class="splitline"><h3>Measure clickable space</h3>
+<p>Measure the full clickable rectangle. A 22 px full-width custom tree row needs an applicable target-size exception or more height.</p></div>
+<div class="mini"><strong>Keep focus and selection distinct.</strong> Preserve the selected row when focus moves to a command. Keep the full label available to keyboard and pointer users.</div>
+</article><article><p class="key">N02 &nbsp; / &nbsp; Compact toolbar specimen</p><h2>One line at 320 px</h2>
+<p><strong>Measure the pane’s content width.</strong> At ≤735 px, shorten the collection identity. At ≤530 px, keep glyphs and active counts. At 320 px, search and all enabled command triggers fit on one compact row.</p>
+<div class="drawing-head"><h3>Resting</h3><span>40 px row · 28 px controls</span></div>
+<div class="sample"><div class="spec"><div class="bar"><div class="search"><svg class="sym" aria-hidden="true"><use href="#ico-search"/></svg> Search registers</div><span class="ibar filter"><svg class="sym" aria-hidden="true"><use href="#ico-filter"/></svg><small>1</small></span><span class="ibar"><svg class="sym" aria-hidden="true"><use href="#ico-sort-precedence"/></svg></span><span class="ibar"><svg class="sym" aria-hidden="true"><use href="#ico-list-tree"/></svg></span><span class="ibar"><svg class="sym" aria-hidden="true"><use href="#ico-settings"/></svg></span><span class="ibar"><svg class="sym" aria-hidden="true"><use href="#ico-ellipsis"/></svg></span></div><div class="gridhead">Register name</div><div class="gridrow">Link status</div></div></div>
+<div class="drawing-head"><h3>Filter open</h3><span>Header shift · 0 px</span></div>
+<div class="sample"><div class="spec"><div class="bar"><div class="search"><svg class="sym" aria-hidden="true"><use href="#ico-search"/></svg> Search registers</div><span class="ibar filter active"><svg class="sym" aria-hidden="true"><use href="#ico-filter"/></svg><small>1</small></span><span class="ibar"><svg class="sym" aria-hidden="true"><use href="#ico-sort-precedence"/></svg></span><span class="ibar"><svg class="sym" aria-hidden="true"><use href="#ico-list-tree"/></svg></span><span class="ibar"><svg class="sym" aria-hidden="true"><use href="#ico-settings"/></svg></span><span class="ibar"><svg class="sym" aria-hidden="true"><use href="#ico-ellipsis"/></svg></span></div><div class="gridhead">Register name</div><div class="gridrow">Link status</div></div><div class="pop"><strong>Filter registers</strong><span>1 active rule</span></div></div>
+<p class="source">Tab reaches each named trigger. Enter opens Filter and exposes its expanded state. Escape dismisses it and restores focus. Keep active counts in the accessible name or description when the label collapses.</p>
+</article></div>
+<div class="foot"><span><a href="https://docs.google.com/document/d/1PN2JlOsr0F4xyDGY7mmkHZqWnD1HzqHdr7IVgz7ec7A/edit">GUI3 Compact React Table</a><span class="sep">·</span><a href="https://opensource.adobe.com/spectrum-design-data/tokens/table/">Adobe Spectrum table tokens</a><span class="sep">·</span><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">W3C target size guidance</a></span><strong>2 / 3</strong></div></section>
+<section class="page dev-page">
+<div class="mast"><span>GUI3 &nbsp; / &nbsp; Workbench standards &nbsp; · &nbsp; 0.2.0</span><span>Implementation</span></div>
+<h1>Use the tokens and verify their scope</h1>
+<p class="deck">N01 owns the view contract, N02 supplies glyphs and N03 maps semantic roles to host variables and standalone palettes.</p>
+<div class="cols developer">
+<article><p class="key">N03 &nbsp; / &nbsp; Public stylesheet</p><h2>Style the feature from its root</h2>
+<pre>@import "@gui3/tokens/tokens.css";
+
+.gui3-root .register-row {
+  min-block-size: var(--gui3-table-row-height);
+  color: var(--gui3-editor-fg);
+  background: var(--gui3-editor-bg);
+}</pre>
+<h3>Standalone light theme and compact density</h3>
+<pre>&lt;main class="gui3-root"
+      data-gui3-theme="light"
+      data-gui3-density="compact"&gt;…&lt;/main&gt;</pre>
+<p class="source">Load the stylesheet once per document or shadow root. In an auxiliary window, mount the overlay in its owner document with the same GUI3 scope.</p>
+</article><article><p class="key">N03 &nbsp; / &nbsp; Color resolution</p><h2>Inspect the active source of color</h2>
+<table class="mode-table"><thead><tr><th>Context</th><th>Expected behavior</th></tr></thead><tbody>
+<tr><td>Hosted view</td><td>Injected <code>--vscode-*</code> variables win. An absent sidebar foreground falls through to the general host foreground, then the local palette.</td></tr>
+<tr><td>Standalone</td><td>Use light, dark, high-contrast light or high-contrast dark fallbacks. Keep text and surface roles paired.</td></tr>
+<tr><td>Forced colors</td><td>System colors take precedence for mapped roles. Check focus outlines, selection and control boundaries in the rendered view.</td></tr>
+</tbody></table>
+<p class="source">A high-contrast theme is a palette. Forced colors is an OS or browser rendering mode. Test both. Draw each N02 glyph with <code>currentColor</code> so it inherits its surface foreground.</p>
+</article></div>
+<div class="splitline"><h2>Release checks</h2><div class="check">
+<div><h3>CSS payload</h3><p>Compare raw and gzip sizes of <code>dist/tokens.css</code> with the plan’s 20 KB and 4 KB budgets. Record the byte counts and compression settings. Timing needs a separate measurement.</p></div>
+<div><h3>Contrast</h3><p>Check opaque text–surface pairs at 4.5:1 in all four fallback palettes. Inspect overrides, focus, selection and disabled states in the actual consuming view.</p></div>
+<div><h3>Native host</h3><p>Open the view in the GUI3 fork, dock it and launch an auxiliary window. Verify focus return, theme propagation and disposal. Native execution and M0/M2 sign-off remain open.</p></div>
+</div></div>
+<div class="foot"><span><a href="https://docs.google.com/document/d/1UEafUTq-jz0zLRmpVitMIPSH-Gcc5GqQMvdEgwY_JeM/edit">N01 standards plan</a><span class="sep">·</span><a href="https://docs.google.com/document/d/1dpFdbsIZ-p-CmT51RNIjpWRs88HqjvKamzUwU4oojks/edit">N03 tokens plan</a><span class="sep">·</span><a href="https://code.visualstudio.com/api/references/theme-color">VS Code theme colors</a><span class="sep">·</span>Glyphs adapted from <a href="https://github.com/microsoft/vscode-codicons">Microsoft Codicons</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><strong>3 / 3</strong></div></section>
+</body></html>

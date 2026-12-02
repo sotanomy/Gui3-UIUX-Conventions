@@ -1,0 +1,165 @@
+.gui3-root .g3sb-action-btn,
+.gui3-root .g3sb-clear-compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gui3-space-3);
+  color: var(--gui3-editor-fg);
+  background: var(--gui3-editor-bg);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  border-radius: var(--gui3-radius-control);
+  min-height: var(--gui3-action-target-size);
+  padding: var(--gui3-space-1) var(--gui3-space-4);
+  font: inherit;
+  cursor: pointer;
+}
+
+.gui3-root .g3sb-clear-compact {
+  border: 0;
+  background: transparent;
+  padding: 0 var(--gui3-space-1);
+  min-width: var(--gui3-action-target-size);
+}
+
+.gui3-root .g3sb-action-btn:hover,
+.gui3-root .g3sb-clear-compact:hover,
+.gui3-root .g3sb-result-row:hover,
+.gui3-root .g3sb-view-tab:hover {
+  background: var(--gui3-hover-bg);
+  color: var(--gui3-hover-fg);
+}
+
+.gui3-root .g3sb-action-btn:focus-visible,
+.gui3-root .g3sb-clear-compact:focus-visible,
+.gui3-root .g3sb-result-row:focus-visible,
+.gui3-root .g3sb-view-tab:focus-visible,
+.gui3-root .g3sb-source-pane textarea:focus-visible {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: calc(-1 * var(--gui3-focus-width));
+}
+
+.gui3-root .g3sb-explorer {
+  padding: var(--gui3-space-5) var(--gui3-space-4);
+}
+
+.gui3-root .g3sb-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--gui3-space-3);
+  background: var(--gui3-input-bg);
+  border: var(--gui3-border-width) solid var(--gui3-input-border);
+  padding: var(--gui3-space-1) var(--gui3-space-3);
+  border-radius: var(--gui3-radius-control);
+}
+
+.gui3-root .g3sb-filter:focus-within {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+}
+
+.gui3-root .g3sb-filter input {
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  color: var(--gui3-input-fg);
+  border: 0;
+  outline: 0;
+  font: inherit;
+}
+
+.gui3-root .g3sb-result-count,
+.gui3-root .g3sb-inspector-case,
+.gui3-root .g3sb-empty-hint {
+  color: var(--gui3-muted-fg);
+}
+
+.gui3-root .g3sb-result-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  text-align: start;
+  border: 0;
+  border-inline-start: var(--gui3-activity-indicator-width) solid transparent;
+  background: transparent;
+  color: var(--gui3-sidebar-fg);
+  padding: var(--gui3-space-2) var(--gui3-space-3);
+  cursor: pointer;
+  font: inherit;
+}
+
+.gui3-root .g3sb-result-row[aria-current="true"],
+.gui3-root .g3sb-view-tab[aria-pressed="true"] {
+  border-color: var(--gui3-focus-ring);
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+  font-weight: 600;
+}
+
+.gui3-root .g3sb-editor-top,
+.gui3-root .g3sb-source-pane header,
+.gui3-root .g3sb-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-4);
+  min-height: var(--gui3-tab-height);
+  padding: var(--gui3-space-2) var(--gui3-space-5);
+  background: var(--gui3-sidebar-bg);
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+}
+
+.gui3-root .g3sb-inspector-head {
+  justify-content: flex-start;
+}
+
+.gui3-root .g3sb-editor-views {
+  display: flex;
+  align-items: center;
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+  margin-block-end: var(--gui3-space-5);
+}
+
+.gui3-root .g3sb-view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gui3-space-3);
+  min-height: var(--gui3-table-row-height);
+  padding: var(--gui3-space-2) var(--gui3-space-5);
+  border: 0;
+  border-block-end: var(--gui3-activity-indicator-width) solid transparent;
+  background: transparent;
+  color: var(--gui3-editor-fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.gui3-root .g3sb-source-pane {
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  min-width: 0;
+}
+
+.gui3-root .g3sb-source-pane textarea {
+  width: 100%;
+  border: 0;
+  margin: 0;
+  padding: var(--gui3-space-5);
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+  font-family: var(--gui3-font-mono);
+  font-size: var(--gui3-font-size-small);
+  line-height: var(--gui3-line-height);
+  resize: vertical;
+}
+
+.gui3-root .g3sb-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-4);
+}
+
+.gui3-root .g3sb-statusbar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gui3-space-3);
+}

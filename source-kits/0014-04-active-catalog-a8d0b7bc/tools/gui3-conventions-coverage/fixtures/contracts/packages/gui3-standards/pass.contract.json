@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.STANDARDS.PASS",
+  "variant": "positive",
+  "package": "@gui3/standards",
+  "version": "0.4.1",
+  "population": "formalPin",
+  "rules": [
+    "STD-REQ-001",
+    "STD-REQ-004",
+    "STD-REQ-007"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      "./node.graph.json",
+      "./pro-desktop-checklist.json",
+      "./workbench.json"
+    ],
+    "dependencySections": {
+      "dependencies": {},
+      "devDependencies": {},
+      "peerDependencies": {},
+      "optionalDependencies": {}
+    },
+    "metrics": {
+      "compact": {
+        "treeRow": 22,
+        "tableRow": 32,
+        "control": 28,
+        "toolbar": 40
+      },
+      "comfortable": {
+        "treeRow": 32,
+        "tableRow": 36,
+        "control": 32,
+        "toolbar": 44
+      },
+      "touch": {
+        "treeRow": 44,
+        "tableRow": 44,
+        "control": 44,
+        "toolbar": 52
+      }
+    },
+    "toolbarBreakpointsPx": {
+      "shortenIdentity": 735,
+      "glyphOnly": 530,
+      "minSingleRow": 320
+    },
+    "densityMutatesActivityBarWidth": false
+  },
+  "evaluatedFacts": {
+    "exportsComplete": true,
+    "dependenciesEmpty": true,
+    "touchAtLeastComfortable": true,
+    "shellDecoupledFromDensity": true
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.STANDARDS.GEOMETRY_AND_ZERO_DEPS",
+    "requiredFacts": {
+      "exportsComplete": true,
+      "dependenciesEmpty": true,
+      "touchAtLeastComfortable": true,
+      "shellDecoupledFromDensity": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "PASS",
+    "findingId": null,
+    "summary": "Formal pin @gui3/standards@0.4.1 exports all 3 JSON contracts, keeps all dependency sections empty, enforces touch >= comfortable metrics (22/32/44 tree, 32/36/44 table, 28/32/44 control, 40/44/52 toolbar), and decouples shell dimensions from content density."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "affectedPackages": [
+    "@gui3/atlas-framework",
+    "@gui3/charts",
+    "@gui3/containers",
+    "@gui3/echarts-offline-bridge",
+    "@gui3/forms",
+    "@gui3/lint",
+    "@gui3/primitives",
+    "@gui3/qa",
+    "@gui3/standards",
+    "@gui3/table",
+    "@gui3/tokens",
+    "@gui3/tree",
+    "@gui3/ux-core"
+  ],
+  "allPackages": true,
+  "base": "9ca8203e63d935d7519904163be3a2bc13d05ebd9b345a224e8bc307cde070f2",
+  "changeCounts": {
+    "added": 3,
+    "changed": 1,
+    "retired": 0
+  },
+  "checks": [
+    "ARCH.IMPORTS",
+    "GOV.COVERAGE.DELTA",
+    "PKG.IDENTITY",
+    "STYLE.CONTRACT",
+    "TOKENS.BUILD",
+    "UI.WORKBENCH.CHROMIUM",
+    "UI.WORKBENCH.FIREFOX",
+    "VISUAL.N13"
+  ],
+  "commands": [
+    "node --test coverage-delta.test.mjs git-input.test.mjs retention.test.mjs",
+    "npm run verify"
+  ],
+  "directPackages": [],
+  "fullPilotBeforeAdoption": "npm run verify",
+  "head": "dae54cceb70191b766547be5360ba67010d48c47848582e81eec82b228c67d22",
+  "mappingStatus": "MAPPED",
+  "packagesWithoutTargetedBindings": [
+    "@gui3/atlas-framework",
+    "@gui3/charts",
+    "@gui3/echarts-offline-bridge",
+    "@gui3/forms",
+    "@gui3/standards",
+    "@gui3/table",
+    "@gui3/tree",
+    "@gui3/ux-core"
+  ],
+  "problems": [],
+  "qualification": "Not evaluated by this mapping check",
+  "registryCounts": {
+    "after": {
+      "controls": 9,
+      "packageBindings": 9,
+      "packages": 13,
+      "requiredByProfile": {
+        "pilot": 9,
+        "static": 6
+      },
+      "scenarios": 2
+    },
+    "before": {
+      "controls": 9,
+      "packageBindings": 9,
+      "packages": 13,
+      "requiredByProfile": {
+        "pilot": 9,
+        "static": 6
+      },
+      "scenarios": 2
+    }
+  },
+  "requiredRun": "full",
+  "retired": [],
+  "rule": "GOV-COV-001",
+  "scenarios": [
+    "N07.WORKSPACE"
+  ],
+  "schema": 1
+}

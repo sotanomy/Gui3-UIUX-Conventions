@@ -1,0 +1,104 @@
+{
+  "package": "@gui3/table",
+  "version": "0.1.0-alpha.2",
+  "sha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7",
+  "decision": "failed",
+  "criteria": [
+    {
+      "id": "TBL-REQ-001",
+      "criterion": "Geometry and anchored overlays",
+      "status": "passed",
+      "scope": "Rows, headers and toolbars measured in CSS pixels at 100% zoom. The 320 px compact toolbar check includes header displacement when Filter opens."
+    },
+    {
+      "id": "TBL-REQ-002",
+      "criterion": "Scroll, query and reactive isolation",
+      "status": "failed",
+      "scope": "See frame cadence, adapter timings and React render counts below. All three budgets must pass."
+    },
+    {
+      "id": "TBL-REQ-003",
+      "criterion": "Static feature imports and Tier 1 size",
+      "status": "failed",
+      "scope": "Individually imported TanStack v9 table features and row models. Complete tree-shaken production JS, including TanStack runtime dependencies, measured against 15,000 gzip bytes."
+    },
+    {
+      "id": "TBL-REQ-004",
+      "criterion": "Numerical and accessibility discipline",
+      "status": "passed",
+      "scope": "Number and currency columns use end alignment and tabular numerals. Twenty-four profile/browser combinations exercise geometry and numeric contrast. The functional evidence covers supported keyboard interactions."
+    },
+    {
+      "id": "TBL-REQ-005",
+      "criterion": "Typed extension boundaries",
+      "status": "passed",
+      "scope": "Tier 2 exposes grouping, aggregation, tree data and faceted sidebar contracts. Tier 3 exposes cell range, batch editing and async cell contracts. Two typed host extensions observed page rows, query changes, selected numeric ID 0 and its matching-set exclusion in both browsers."
+    },
+    {
+      "id": "TBL-REQ-006",
+      "criterion": "Offline playground and registry",
+      "status": "passed",
+      "scope": "Both browser engines run the downloaded HTML. The registry contains eight distinct installable TSX recipes. Each recipe passed strict TypeScript and a browser bundle against the tarball."
+    },
+    {
+      "id": "M6 \u00b7 architecture",
+      "criterion": "TanStack v9 grid, dual adapters",
+      "status": "passed",
+      "scope": "The locked public entry uses tableFeatures and createTableHook. React Table 9.3.1 and React Virtual 3.14.28 match the existing Table Atlas engine lock."
+    },
+    {
+      "id": "M6 \u00b7 virtualization",
+      "criterion": "Row and column windows, sticky geometry",
+      "status": "passed",
+      "scope": "Both axes exercised on a 100,000-row, 43-column fixture with pinned start/end columns."
+    },
+    {
+      "id": "M6 \u00b7 filters",
+      "criterion": "Facets and matching-page behavior",
+      "status": "passed",
+      "scope": "Exact-value facets, counts and alternate values run before pagination. Browser tests exercise a server adapter with stable ID zero and exclusions."
+    },
+    {
+      "id": "M6 \u00b7 benchmark",
+      "criterion": "100k-row scrolling",
+      "status": "failed",
+      "scope": "Both measured trajectories and both browser engines must meet the target."
+    },
+    {
+      "id": "M6 \u00b7 visual",
+      "criterion": "N13 screenshot replay",
+      "status": "passed",
+      "scope": "Each compact palette is compared with an independently reloaded instance of this same candidate."
+    },
+    {
+      "id": "M6 \u00b7 visual reference",
+      "criterion": "Comparison to a previously approved N10 baseline",
+      "status": "untested",
+      "scope": "The eight replay comparisons measure same-candidate reproducibility. Historical visual approval was outside this run."
+    },
+    {
+      "id": "M6 \u00b7 accessibility",
+      "criterion": "N13 accessibility and axe-core",
+      "status": "passed",
+      "scope": "Audits on the packed fixture across all four themes and three densities in both engines."
+    },
+    {
+      "id": "M6 \u00b7 registry",
+      "criterion": "Federated registry and copy-code validation",
+      "status": "passed",
+      "scope": "The package export resolves in a fresh consumer. Draft-07 registry schema and upstream node graph schema validated. N14 end-to-end consumption is a separate downstream check."
+    },
+    {
+      "id": "M6 \u00b7 pipeline",
+      "criterion": "All requested automated gates green",
+      "status": "failed",
+      "scope": "See the gates and exit status from the packed consumer verification command."
+    },
+    {
+      "id": "Native review",
+      "criterion": "Primary/auxiliary Code-OSS windows and assistive technology sign-off",
+      "status": "untested",
+      "scope": "Runs use Linux browser processes. No native Code-OSS, physical high-refresh display or manual screen-reader run was performed."
+    }
+  ]
+}

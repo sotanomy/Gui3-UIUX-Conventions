@@ -1,0 +1,289 @@
+{
+  "slot": "GUI3 0007 / Executor 03 (Opus 5.5)",
+  "revision": "r1",
+  "writtenAt": "2026-11-30T13:40Z",
+  "verdict": "HOLD — independent acceptance BLOCKED",
+  "environment": {
+    "os": "Linux 6.18.44 x86_64 (cloud container)",
+    "python": "3.13.18",
+    "git": "2.43.0",
+    "node": "22.23.5",
+    "npm": "10.9.9",
+    "offline": "unshare -rn (network namespace) for B6, B8a and harness runs",
+    "cacheRead": "unmeasured"
+  },
+  "rows": [
+    {
+      "id": "B1",
+      "kind": "baseline",
+      "check": "Fresh r4 outer receipt",
+      "input": "Drive 1s1Oci0fCBXqMGAk1MWYf5QhJ8m7KH4Kp sha256 84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845 (358 B)",
+      "command": "Drive download; python3 -I tools/baseline_r4.py dl/r4",
+      "expected": "names exactly the 3 downloads; digests equal register Refresh!A71:B88",
+      "actual": "3 names; all 3 digests equal register values",
+      "status": "PASS"
+    },
+    {
+      "id": "B2",
+      "kind": "baseline",
+      "check": "Fresh r4 repository ZIP bytes",
+      "input": "Drive 16gphmlB051Q_r2I0ppPjEtKbuExsCQMC",
+      "command": "Drive download; sha256sum",
+      "expected": "62d9feae…e1d2, 7,796,582 B",
+      "actual": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2, 7,796,582 B",
+      "status": "PASS"
+    },
+    {
+      "id": "B3",
+      "kind": "baseline",
+      "check": "Fresh r4 runtime ZIP bytes",
+      "input": "Drive 1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO",
+      "command": "Drive download",
+      "expected": "99eb908d…3f17, 95,767,377 B",
+      "actual": "r4 runtime ZIP (95,767,377 B) and bundle (22,114,068 B) exceed the Drive connector 10 MB download limit; Drive API token request declined in this session",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B4",
+      "kind": "baseline",
+      "check": "Fresh r4 Git bundle bytes",
+      "input": "Drive 1a1V0EXuRfc5N2UKzGhaev2HqzV7h224_",
+      "command": "Drive download",
+      "expected": "4095659e…85f0, 22,114,068 B",
+      "actual": "r4 runtime ZIP (95,767,377 B) and bundle (22,114,068 B) exceed the Drive connector 10 MB download limit; Drive API token request declined in this session",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B5",
+      "kind": "baseline",
+      "check": "Repo ZIP = recorded tree",
+      "input": "repo ZIP 62d9feae…",
+      "command": "python3 -I tools/baseline_r4.py dl/r4 (git write-tree of extracted members)",
+      "expected": "tree 20d8a05f…0c0b; 2,082 paths; repo-root layout",
+      "actual": "tree 20d8a05f2785d3a21c32559a1b9d2b5430042c0b; 2,082 paths; root layout; 1 exec (packages/gui3-lint/bin/gui3-lint.mjs); 0 symlinks",
+      "status": "PASS"
+    },
+    {
+      "id": "B6",
+      "kind": "baseline",
+      "check": "Documented root checks on fresh repo ZIP extraction, network disabled",
+      "input": "repo ZIP 62d9feae…",
+      "command": "unshare -rn sh -c 'npm run check; npm test'",
+      "expected": "exit 0 / 0",
+      "actual": "check exit 0 (13 package identities, pins, peers, exports, producers); test exit 0 (5/5)",
+      "status": "PASS"
+    },
+    {
+      "id": "B7",
+      "kind": "baseline",
+      "check": "Offline bundle clone: main and peeled tag = e380dee…, tree 20d8a05f…",
+      "input": "Drive 1a1V0EXuRfc5N2UKzGhaev2HqzV7h224_",
+      "command": "git clone <bundle>; git rev-parse main release/repo-2026-11-30-r4^{commit}",
+      "expected": "e380dee70a7cf0b79faef1154e102bcf8c19345c",
+      "actual": "r4 runtime ZIP (95,767,377 B) and bundle (22,114,068 B) exceed the Drive connector 10 MB download limit; Drive API token request declined in this session",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B8a",
+      "kind": "baseline",
+      "check": "Strict shared-host replay offline with Containers alpha.3 (reconstructed inputs)",
+      "input": "9 GUI3 tarballs from Latest by Drive ID + bridge review kit 1gaK6nucRxsm4sPIpWXQL99riN13L3ow3 (sha 1f8b68b2…); all 19 tarballs hash-checked by replay.py against input-sha256.json at tree 20d8a05f",
+      "command": "unshare -rn python3 -I tools/gui3-release/r3/compatibility/strict-consumer/replay.py <reconstructed-dir>",
+      "expected": "exit 0; all four public entries share Containers 0.1.0-alpha.3",
+      "actual": "NET=offline; added 19 packages; PASS. All four public entries share Containers alpha.3 ...; exit 0",
+      "status": "PASS",
+      "note": "Scope: byte-identical inputs by SHA-256, not extracted from the runtime ZIP. Node 22.23.5/npm 10.9.9 (recorded r4 run used Node 24.22.3/npm 11.19.1)."
+    },
+    {
+      "id": "B8b",
+      "kind": "baseline",
+      "check": "Strict shared-host replay from a fresh runtime ZIP extraction",
+      "input": "Drive 1WTOvfksg_pFUWskTmP7z6NP0gIZZPZxO",
+      "command": "python3 compatibility/strict-consumer/replay.py (from extracted root)",
+      "expected": "exit 0",
+      "actual": "r4 runtime ZIP (95,767,377 B) and bundle (22,114,068 B) exceed the Drive connector 10 MB download limit; Drive API token request declined in this session",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "B9",
+      "kind": "live-observation",
+      "check": "Live Drive readback 2026-11-30T13:34:12Z",
+      "input": "releases 1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM, Charts 1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7, bridge 1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M",
+      "command": "Drive search_files (read-only)",
+      "expected": "exactly 4 release files; bridge parent = Charts; one bridge folder in Latest scope",
+      "actual": "4 files with expected IDs/sizes; bridge parent Charts; one Latest bridge folder; separate Dev folder 1UGZO7K8dAqyOum_3MgDzQQdqOPPHhVKQ under Dev root",
+      "status": "PASS",
+      "note": "Live observation, distinct from any frozen snapshot"
+    },
+    {
+      "id": "H1",
+      "kind": "harness",
+      "check": "Mini fixture self-check: each case = exactly one intended change; blessed cases internally consistent",
+      "input": "fixtures/mini-cases",
+      "command": "python3 -I tools/selfcheck.py fixtures/mini-cases",
+      "expected": "ALL INTENDED",
+      "actual": "13/13 intended",
+      "status": "PASS"
+    },
+    {
+      "id": "H2",
+      "kind": "harness",
+      "check": "Grader self-test with stand-in commands (not a checker verdict)",
+      "input": "fixtures/mini-cases",
+      "command": "run_matrix.py with stand-ins A (exit 0), B (generic sha256 error), C (token echo)",
+      "expected": "A: 12 missed; B: 12 wrong-layer + P0 rejected; C: 13 PASS",
+      "actual": "as expected",
+      "status": "PASS"
+    },
+    {
+      "id": "P0-pristine",
+      "kind": "checker-positive",
+      "check": "02 checker passes known-good input",
+      "input": "r4 four files + 01 selection/inventory",
+      "command": "run_matrix.py --checker-cmd <02 command>",
+      "expected": "exit 0; 13 identities with bridge counted once; 13 local demos + local UI Container reference; alpha.4 standalone + alpha.3 compatibility; optional static export external",
+      "actual": "01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem); r4 runtime ZIP (95,767,377 B) and bundle (22,114,068 B) exceed the Drive connector 10 MB download limit; Drive API token request declined in this session",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "P1-small-valid-fixture",
+      "kind": "checker-positive",
+      "check": "02 checker passes known-good input",
+      "input": "01 mini fixture (03 mini fixture ready as alternate)",
+      "command": "run_matrix.py --checker-cmd <02 command>",
+      "expected": "exit 0; 13 identities with bridge counted once; 13 local demos + local UI Container reference; alpha.4 standalone + alpha.3 compatibility; optional static export external",
+      "actual": "01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem)",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "N1-raw-bridge-qa-blessed",
+      "kind": "checker-negative",
+      "check": "extra raw bridge QA file, candidate manifest/SHA256SUMS/receipt rebuilt",
+      "input": "r4 copy (not yet built) / mini copy (built)",
+      "command": "make_cases.py --profile r4 …; selfcheck.py; run_matrix.py --checker-cmd <02 command>",
+      "expected": "nonzero exit at intended layer naming member path",
+      "actual": "fixture recipe validated on mini (H1); r4 copy needs runtime ZIP + bundle + 01 inventory; 01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem)",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "N2-ordinary-unapproved-blessed",
+      "kind": "checker-negative",
+      "check": "innocuous notes.md (no Dev pattern), rebuilt",
+      "input": "r4 copy (not yet built) / mini copy (built)",
+      "command": "make_cases.py --profile r4 …; selfcheck.py; run_matrix.py --checker-cmd <02 command>",
+      "expected": "nonzero exit at intended layer naming member path",
+      "actual": "fixture recipe validated on mini (H1); r4 copy needs runtime ZIP + bundle + 01 inventory; 01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem)",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "N3-missing-table-demo",
+      "kind": "checker-negative",
+      "check": "Table dedicated demo removed, rebuilt",
+      "input": "r4 copy (not yet built) / mini copy (built)",
+      "command": "make_cases.py --profile r4 …; selfcheck.py; run_matrix.py --checker-cmd <02 command>",
+      "expected": "nonzero exit at intended layer naming @gui3/table + demo path (register: packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html)",
+      "actual": "fixture recipe validated on mini (H1); r4 copy needs runtime ZIP + bundle + 01 inventory; 01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem)",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "N4-held-patterns-tarball",
+      "kind": "checker-negative",
+      "check": "held @gui3/patterns 0.1.0-alpha.1 tarball (sha be066edb…) added, rebuilt",
+      "input": "r4 copy (not yet built) / mini copy (built)",
+      "command": "make_cases.py --profile r4 …; selfcheck.py; run_matrix.py --checker-cmd <02 command>",
+      "expected": "nonzero exit at intended layer naming @gui3/patterns or path",
+      "actual": "fixture recipe validated on mini (H1); r4 copy needs runtime ZIP + bundle + 01 inventory; 01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem)",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "N5a-bridge-misplaced-parent",
+      "kind": "checker-negative",
+      "check": "bridge folder parent changed in copied snapshot",
+      "input": "r4 copy (not yet built) / mini copy (built)",
+      "command": "make_cases.py --profile r4 …; selfcheck.py; run_matrix.py --checker-cmd <02 command>",
+      "expected": "nonzero exit at intended layer naming bridge ID + parent",
+      "actual": "fixture recipe validated on mini (H1); r4 copy needs runtime ZIP + bundle + 01 inventory; 01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem)",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "N5b-bridge-duplicated",
+      "kind": "checker-negative",
+      "check": "second bridge folder in Latest scope in copied snapshot",
+      "input": "r4 copy (not yet built) / mini copy (built)",
+      "command": "make_cases.py --profile r4 …; selfcheck.py; run_matrix.py --checker-cmd <02 command>",
+      "expected": "nonzero exit at intended layer naming duplicate ID / duplicate",
+      "actual": "fixture recipe validated on mini (H1); r4 copy needs runtime ZIP + bundle + 01 inventory; 01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem)",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "N6-changed-tarball-blessed",
+      "kind": "checker-negative",
+      "check": "one byte inside Charts tarball; candidate digests updated",
+      "input": "r4 copy (not yet built) / mini copy (built)",
+      "command": "make_cases.py --profile r4 …; selfcheck.py; run_matrix.py --checker-cmd <02 command>",
+      "expected": "nonzero exit at intended layer naming @gui3/charts + selected sha c549f18e…",
+      "actual": "fixture recipe validated on mini (H1); r4 copy needs runtime ZIP + bundle + 01 inventory; 01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem)",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "N7-source-zip-other-tree",
+      "kind": "checker-negative",
+      "check": "repo ZIP = r3.1 bytes (tree 2ce48023…) + matching test receipt",
+      "input": "r4 copy (not yet built) / mini copy (built)",
+      "command": "make_cases.py --profile r4 …; selfcheck.py; run_matrix.py --checker-cmd <02 command>",
+      "expected": "nonzero exit at intended layer naming repo ZIP/tree + 20d8a05f vs 2ce48023",
+      "actual": "fixture recipe validated on mini (H1); r4 copy needs runtime ZIP + bundle + 01 inventory; 01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem)",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "N8a-stale-release-file-local",
+      "kind": "checker-negative",
+      "check": "old r3.1 .sha256 beside the four files",
+      "input": "r4 copy (not yet built) / mini copy (built)",
+      "command": "make_cases.py --profile r4 …; selfcheck.py; run_matrix.py --checker-cmd <02 command>",
+      "expected": "nonzero exit at intended layer naming old filename",
+      "actual": "fixture recipe validated on mini (H1); r4 copy needs runtime ZIP + bundle + 01 inventory; 01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem)",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "N8b-stale-release-file-snapshot",
+      "kind": "checker-negative",
+      "check": "old file under releases in copied snapshot",
+      "input": "r4 copy (not yet built) / mini copy (built)",
+      "command": "make_cases.py --profile r4 …; selfcheck.py; run_matrix.py --checker-cmd <02 command>",
+      "expected": "nonzero exit at intended layer naming old filename / node ID",
+      "actual": "fixture recipe validated on mini (H1); r4 copy needs runtime ZIP + bundle + 01 inventory; 01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem)",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "N9a-swapped-outer-digests",
+      "kind": "checker-negative",
+      "check": "repo ZIP and bundle digests swapped in receipt",
+      "input": "r4 copy (not yet built) / mini copy (built)",
+      "command": "make_cases.py --profile r4 …; selfcheck.py; run_matrix.py --checker-cmd <02 command>",
+      "expected": "nonzero exit at intended layer naming file names",
+      "actual": "fixture recipe validated on mini (H1); r4 copy needs runtime ZIP + bundle + 01 inventory; 01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem)",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "N9b-wrong-runtime-digest",
+      "kind": "checker-negative",
+      "check": "runtime ZIP digest altered in receipt",
+      "input": "r4 copy (not yet built) / mini copy (built)",
+      "command": "make_cases.py --profile r4 …; selfcheck.py; run_matrix.py --checker-cmd <02 command>",
+      "expected": "nonzero exit at intended layer naming runtime ZIP name",
+      "actual": "fixture recipe validated on mini (H1); r4 copy needs runtime ZIP + bundle + 01 inventory; 01 selection-r4.json/drive-inventory.json not delivered (01 folder 1CGIT1OlAjsqBHRCZVMrRMdwU-tVhhul6 holds only its assignment Doc at 13:34Z); 02 checker revision not delivered (10rmSztvfyyRL7QQNf8A_NnhMj66mZqYG idem)",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "R-04",
+      "kind": "final-replay",
+      "check": "Replay affected matrix on 04 final integrated revision",
+      "input": "04 folder 13SFTFtoe-E3Vytcr0HxILgFST_lX0Y4u",
+      "command": "run_matrix.py on 04 revision",
+      "expected": "same verdicts on final hash",
+      "actual": "04 has not started (waits for 01/02/03)",
+      "status": "UNTESTED"
+    }
+  ]
+}

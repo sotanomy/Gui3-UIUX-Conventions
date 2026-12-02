@@ -1,0 +1,332 @@
+GUI3 Iteration 0009 - Executor 02 (Gemini Carbon B) - Verbatim Command and Test Log
+Timestamp (UTC): 2026-11-30T23:56:30Z
+Platform: Linux-6.12.105+-x86_64-with-glibc2.36 (x86_64)
+
+================================================================================
+STEP: Toolchain versions
+CMD: sh -c node -v && npm -v && git --version && python3 --version
+EXIT CODE: 0
+STDOUT:
+v18.20.4
+9.2.0
+git version 2.39.5
+Python 3.11.2
+
+================================================================================
+STEP: Outer SHA-256 receipt and accessible downloads check
+CMD: sh -c sha256sum GUI3-Latest-Standard-2026-12-01-r5.sha256 GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip GUI3-r5-selection.json GUI3-r5-drive-inventory.json GUI3-0009-publication-readback.json gui3-containers-0.1.0-alpha.5.tgz GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html GUI3-N07-Nested-Activity-Bar-Atlas-standalone.html N07-Containers-0.1.0-alpha.5-SHA256SUMS.txt containers.registry.json GUI3-UIUX-Conventions-Repository-2026-12-01-r4.1.zip
+EXIT CODE: 0
+STDOUT:
+b96ee0a8103e9c0e23028feccd541a0b08cdddbcdfbe7a21feb57b59998a7c0a  GUI3-Latest-Standard-2026-12-01-r5.sha256
+11fabd5405cc5c7a0132e56be96ac65192934007e1d2f3a442ba110776190c57  GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip
+70f03e36ed8216756d96598d191549f5116823fb28cfc7fbe22b1bb8c0695421  GUI3-r5-selection.json
+a2f15fc7e4141d6f4401adc0379e92f9e46122e0197d8ce9b4f1045529aadd82  GUI3-r5-drive-inventory.json
+90e54ff4f54d87d895d9aa50ba3d7119b53eaace8aecb08187ecd7e1d07b21c5  GUI3-0009-publication-readback.json
+634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926  gui3-containers-0.1.0-alpha.5.tgz
+ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037  GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html
+cca81e5d9941d3b7bd9d6ff1c572700dcc15a3b2fe23ba456303ca871cdd1601  GUI3-N07-Nested-Activity-Bar-Atlas-standalone.html
+3409a23ac1c53c9fe5131d5687b96eb20f78a56f0bfdc51d9fdd459270241471  N07-Containers-0.1.0-alpha.5-SHA256SUMS.txt
+73d5caed4a47e08ae4b7bbcd74a90839fdd0dc5f4986d670e3e2aab51ca170e8  containers.registry.json
+f0e50a004767a629b0623d130ffb832684be63e84594a95cef6cf5f75c0cd555  GUI3-UIUX-Conventions-Repository-2026-12-01-r4.1.zip
+
+================================================================================
+STEP: Root check (extracted r5 repository ZIP)
+CMD: npm run check
+EXIT CODE: 0
+STDOUT:
+
+> check
+> node tools/repository/package-workflow.mjs check
+
+Checked 13 package identities, release pins, GUI3 peer ranges, public exports and source producers.
+
+================================================================================
+STEP: Root test suite (extracted r5 repository ZIP)
+CMD: npm test
+EXIT CODE: 0
+STDOUT:
+
+> test
+> node tools/repository/package-workflow.mjs check && node --test tools/repository/package-workflow.test.mjs
+
+Checked 13 package identities, release pins, GUI3 peer ranges, public exports and source producers.
+TAP version 13
+# Subtest: rejects an unexpected package version and a missing public export
+ok 1 - rejects an unexpected package version and a missing public export
+  ---
+  duration_ms: 5.893698
+  ...
+# Subtest: Standards workbench contract, checklist and geometry agree with the shipped Tokens definitions
+ok 2 - Standards workbench contract, checklist and geometry agree with the shipped Tokens definitions
+  ---
+  duration_ms: 487.567116
+  ...
+# Subtest: Tokens builds from tracked inputs and passes its upstream suite in a temporary directory
+ok 3 - Tokens builds from tracked inputs and passes its upstream suite in a temporary directory
+  ---
+  duration_ms: 1774.001426
+  ...
+# Subtest: UX Core geometry passes its original transit and hit-testing suite
+ok 4 - UX Core geometry passes its original transit and hit-testing suite
+  ---
+  duration_ms: 246.019669
+  ...
+# Subtest: the SVG bridge delegates its public initialization to a host-provided ECharts implementation
+ok 5 - the SVG bridge delegates its public initialization to a host-provided ECharts implementation
+  ---
+  duration_ms: 12.483249
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2663.114774
+
+================================================================================
+STEP: Release verifier regression suite (extracted r5 repository ZIP)
+CMD: npm run verify:release:test
+EXIT CODE: 0
+STDOUT:
+
+> verify:release:test
+> node --test tools/repository/verify-release.test.mjs
+
+TAP version 13
+# Subtest: reproduces historical r3 verifier failure on clean v6 ZIP while preserving r3 compatibility
+ok 1 - reproduces historical r3 verifier failure on clean v6 ZIP while preserving r3 compatibility
+  ---
+  duration_ms: 757.930591
+  ...
+# Subtest: passes known-good miniature release offline and leaves all inputs byte-identical
+ok 2 - passes known-good miniature release offline and leaves all inputs byte-identical
+  ---
+  duration_ms: 816.650701
+  ...
+# Subtest: rejects an extra QA file blessed by a candidate manifest AND an innocent-looking extra file
+ok 3 - rejects an extra QA file blessed by a candidate manifest AND an innocent-looking extra file
+  ---
+  duration_ms: 1587.380882
+  ...
+# Subtest: rejects a missing Table dedicated demo, a held Patterns tarball, and a modified package tarball
+ok 4 - rejects a missing Table dedicated demo, a held Patterns tarball, and a modified package tarball
+  ---
+  duration_ms: 2268.456982
+  ...
+# Subtest: rejects misplaced or duplicated bridge parent and extra old release file in Drive snapshot
+ok 5 - rejects misplaced or duplicated bridge parent and extra old release file in Drive snapshot
+  ---
+  duration_ms: 1710.701617
+  ...
+# Subtest: rejects source ZIP from a different Git tree paired with a matching test receipt, and swapped outer digests
+ok 6 - rejects source ZIP from a different Git tree paired with a matching test receipt, and swapped outer digests
+  ---
+  duration_ms: 1313.321925
+  ...
+# Subtest: reports absent or stale Drive observation as unverified and returns nonzero on missing inputs
+ok 7 - reports absent or stale Drive observation as unverified and returns nonzero on missing inputs
+  ---
+  duration_ms: 2179.69786
+  ...
+# Subtest: accepts Executor 01 and Drive REST v3 schema aliases (listingTime, approvedPins, zipMember, hash, parents[])
+ok 8 - accepts Executor 01 and Drive REST v3 schema aliases (listingTime, approvedPins, zipMember, hash, parents[])
+  ---
+  duration_ms: 558.310085
+  ...
+# Subtest: accepts relative CLI paths (--release-dir, --selection, --drive-inventory) from a working directory
+ok 9 - accepts relative CLI paths (--release-dir, --selection, --drive-inventory) from a working directory
+  ---
+  duration_ms: 786.546977
+  ...
+# Subtest: uses the frozen receipt and identifies only the unselected release-directory entries
+ok 10 - uses the frozen receipt and identifies only the unselected release-directory entries
+  ---
+  duration_ms: 786.719764
+  ...
+# Subtest: uses the independent receipt digest even when the receipt still verifies every download
+ok 11 - uses the independent receipt digest even when the receipt still verifies every download
+  ---
+  duration_ms: 799.769223
+  ...
+# Subtest: rejects external artifact overrides when auditing the contents of a release directory
+ok 12 - rejects external artifact overrides when auditing the contents of a release directory
+  ---
+  duration_ms: 806.404461
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14532.392745
+
+================================================================================
+STEP: N07 unit tests on freshly compiled editable packages/gui3-containers/src
+CMD: node --test tests/containers.test.mjs tests/nested-activity.test.mjs tests/sash.test.mjs
+EXIT CODE: 0
+STDOUT:
+TAP version 13
+# Subtest: bounds reserve the sash and content at 320px; layout survives smaller parents
+ok 1 - bounds reserve the sash and content at 320px; layout survives smaller parents
+  ---
+  duration_ms: 2.150437
+  ...
+# Subtest: keyboard supports fine and coarse steps, end stops and logical right-to-left resizing
+ok 2 - keyboard supports fine and coarse steps, end stops and logical right-to-left resizing
+  ---
+  duration_ms: 0.235447
+  ...
+# Subtest: action labels respond at exact container boundaries
+ok 3 - action labels respond at exact container boundaries
+  ---
+  duration_ms: 0.153341
+  ...
+# Subtest: registry names match public exports and the action bar shares one implementation
+ok 4 - registry names match public exports and the action bar shares one implementation
+  ---
+  duration_ms: 0.73514
+  ...
+# Subtest: packed workbench semantics render on the server without a window
+ok 5 - packed workbench semantics render on the server without a window
+  ---
+  duration_ms: 13.196459
+  ...
+# Subtest: remembered views and pins resolve independently for each group and preserve all-unpinned
+ok 6 - remembered views and pins resolve independently for each group and preserve all-unpinned
+  ---
+  duration_ms: 2.190292
+  ...
+# Subtest: stale registrations fall back, unknown pins are removed and default hidden remains reachable
+ok 7 - stale registrations fall back, unknown pins are removed and default hidden remains reachable
+  ---
+  duration_ms: 0.262381
+  ...
+# Subtest: registration IDs may repeat across groups but remain unique within a group
+ok 8 - registration IDs may repeat across groups but remain unique within a group
+  ---
+  duration_ms: 0.570865
+  ...
+# Subtest: host adapter suppresses the emulated outer rail, preserves a separate editor, and accepts empty groups
+ok 9 - host adapter suppresses the emulated outer rail, preserves a separate editor, and accepts empty groups
+  ---
+  duration_ms: 8.366713
+  ...
+# Subtest: pointer move coalesces to one frame; only release issues one persisted command
+ok 10 - pointer move coalesces to one frame; only release issues one persisted command
+  ---
+  duration_ms: 3.260454
+  ...
+# Subtest: cancel, lost capture and unrelated pointers cannot persist or publish an unfinished gesture
+ok 11 - cancel, lost capture and unrelated pointers cannot persist or publish an unfinished gesture
+  ---
+  duration_ms: 0.320778
+  ...
+# Subtest: controlled parent may reject a resize; shrinking and growing preserve the requested width
+ok 12 - controlled parent may reject a resize; shrinking and growing preserve the requested width
+  ---
+  duration_ms: 0.283487
+  ...
+# Subtest: invalid persisted values fall back to initial token or default
+ok 13 - invalid persisted values fall back to initial token or default
+  ---
+  duration_ms: 0.525266
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 650.723907
+
+================================================================================
+STEP: Offline N07 nested-activity-atlas build + demo build + refresh-atlas.mjs
+CMD: sh -c npm --prefix nested-activity-atlas run build && npm --prefix demo run build && node refresh-atlas.mjs && sha256sum nested-activity-atlas/dist/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html atlas/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html demo/dist/n07-container-atlas.html atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html START-HERE.html
+EXIT CODE: 0
+STDOUT:
+
+> gui3-n07-nested-activity-atlas-consumer@0.1.0-alpha.5 build
+> node build.mjs
+
+Built packed N07 nested activity Atlas 319677 bytes
+
+> gui3-n07-packed-demo-consumer@0.1.0-alpha.5 build
+> node build.mjs
+
+Built offline N07 Container Atlas (337260 bytes)
+ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037  nested-activity-atlas/dist/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html
+ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037  atlas/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html
+5f1695a410ef51cf28a8a68316c346c4562d95bc45c8f49d88aca2141e13e0e9  demo/dist/n07-container-atlas.html
+5f1695a410ef51cf28a8a68316c346c4562d95bc45c8f49d88aca2141e13e0e9  atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html
+60dafcdd83a110e20709c75af164fa555d16a7e97d10aa204267fb5da529879c  START-HERE.html
+
+================================================================================
+STEP: verify:release against clean release/ directory (accessible r5 artifacts)
+EXIT CODE: 2
+STDOUT:
+
+> verify:release
+> node tools/repository/run-python.mjs tools/repository/verify-release.py --release-dir release --selection controls/GUI3-r5-selection.json --drive-inventory controls/GUI3-r5-drive-inventory.json --json-out /working_dir/c_192f5216deb1214c/artifacts/file_generation/ttl=63d/output/GUI3-0009-02-verifier-accessible.json
+
+GUI3 release verification [2026-12-01-r5]: MISSING_INPUT (exit 2)
+  - outer_receipt: partial_blocked
+  - runtime_membership: blocked
+  - runtime_hashes: blocked
+  - packages: blocked
+  - demos: blocked
+  - compatibility: blocked
+  - references: blocked
+  - held_exclusions: blocked
+  - git_parity: blocked
+  - drive_snapshot: passed
+  - strict_consumer_replay: untested
+[ERROR] MISSING_REQUIRED_INPUT | target=release/GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip | expected="existing file for --runtime-zip" | observed="missing" | Required input file 'release/GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip' (--runtime-zip) was not found.
+[ERROR] MISSING_REQUIRED_INPUT | target=release/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle | expected="existing file for --bundle" | observed="missing" | Required input file 'release/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle' (--bundle) was not found.
+
+================================================================================
+STEP: Offline HTML Self-Containment Summary (_HTMLInspector)
+{
+  "nested-activity-atlas": {
+    "path": "GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+    "bytes": 319677,
+    "sha256": "ad22a2ba79b65aa88da6bbc614df719029a8fafdac7111ac31f24505d6f72037",
+    "sawHtmlRoot": true,
+    "externalRuntimeUrls": [],
+    "anchorHrefs": []
+  },
+  "workbench-container-atlas": {
+    "path": "GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html",
+    "bytes": 337260,
+    "sha256": "5f1695a410ef51cf28a8a68316c346c4562d95bc45c8f49d88aca2141e13e0e9",
+    "sawHtmlRoot": true,
+    "externalRuntimeUrls": [],
+    "anchorHrefs": []
+  },
+  "container-start-here": {
+    "path": "START-HERE.html",
+    "bytes": 7305,
+    "sha256": "60dafcdd83a110e20709c75af164fa555d16a7e97d10aa204267fb5da529879c",
+    "sawHtmlRoot": true,
+    "externalRuntimeUrls": [],
+    "anchorHrefs": [
+      "atlas/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html",
+      "atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html#preview",
+      "atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html#panes",
+      "atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html#tabs",
+      "atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html#commands",
+      "atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html#layers",
+      "atlas/GUI3-N07-Workbench-Container-Atlas-0.1.0-alpha.5.html#windows",
+      "vendor/gui3-containers-0.1.0-alpha.5.tgz",
+      "containers.registry.json",
+      "README.md"
+    ]
+  }
+}

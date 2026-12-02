@@ -1,0 +1,40 @@
+[
+  {
+    "case": "Hidden keyboard focus outline in one profile",
+    "expectedExit": 1,
+    "observedExit": 1,
+    "message": "119/120 cropped images within 0%",
+    "matched": 119,
+    "count": 120,
+    "failedRegion": {
+      "key": "chromium/960/light/returned-focus",
+      "status": "FAIL",
+      "changedPixels": 212,
+      "changedPercent": 10.95041,
+      "referenceSha256": "637dec8f45740b0302678dcb96fb12a52fe17fac0e172a1f2e874b93450852e9",
+      "actualSha256": "b604e2eaa35931569185954b0274e7e49ae9e3c8c0dc81854910b07dd774a598",
+      "reference": "chromium-960-light-returned-focus.png",
+      "actual": "chromium-960-light-returned-focus.png",
+      "diff": "chromium-960-light-returned-focus-diff.png",
+      "sizeChanged": false
+    }
+  },
+  {
+    "case": "Missing image",
+    "expectedExit": 2,
+    "observedExit": 2,
+    "message": "Incomplete evidence: [Errno 2] No such file or directory: '<actual-run>/firefox-1440-hc-dark-returned-focus.png'"
+  },
+  {
+    "case": "Missing row",
+    "expectedExit": 2,
+    "observedExit": 2,
+    "message": "Incomplete evidence: Incomplete or duplicate region matrix; missing=['firefox/1440/hc-dark/returned-focus']"
+  },
+  {
+    "case": "Missing browser profile",
+    "expectedExit": 2,
+    "observedExit": 2,
+    "message": "Incomplete evidence: Incomplete or duplicate browser-profile run matrix"
+  }
+]

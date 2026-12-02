@@ -1,0 +1,102 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-inline-size: 100%;
+}
+
+body.gui3-root {
+  min-block-size: 100dvh;
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+  font-family: var(--gui3-font-ui);
+  font-size: var(--gui3-font-size);
+  line-height: var(--gui3-line-height);
+}
+
+.gui3-root .n12-demo-shell {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 100dvh;
+  padding: var(--gui3-space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gui3-space-2);
+}
+
+.gui3-root .n12-demo-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: var(--gui3-space-2) var(--gui3-space-3);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  border-radius: var(--gui3-radius-widget);
+  background: var(--gui3-sidebar-bg);
+  color: var(--gui3-sidebar-fg);
+}
+
+.gui3-root .n12-demo-title-wrap {
+  min-inline-size: 0;
+  flex: 1 1 12rem;
+}
+
+.gui3-root .n12-demo-title {
+  margin: 0;
+  font-size: var(--gui3-font-size);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gui3-root .n12-demo-subtitle {
+  margin: 0;
+  font-size: var(--gui3-font-size-small);
+  color: var(--gui3-muted-fg);
+  overflow-wrap: anywhere;
+}
+
+.gui3-root .n12-demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gui3-space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.gui3-root .n12-demo-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gui3-space-1);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  font-size: var(--gui3-font-size-small);
+}
+
+.gui3-root .n12-demo-main {
+  flex: 1 1 0;
+  min-block-size: 30rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.gui3-root .n12-demo-main > .g3-md-shell {
+  flex: 1 1 0;
+}
+
+.gui3-root .n12-demo-meta {
+  margin: 0;
+  font-family: var(--gui3-font-mono);
+  font-size: var(--gui3-font-size-small);
+  color: var(--gui3-muted-fg);
+  overflow-wrap: anywhere;
+}

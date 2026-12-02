@@ -1,0 +1,3676 @@
+[
+  {
+    "id": "codeoss.title-bar",
+    "title": "Title Bar",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "toolbar",
+    "description": "Hosts window identity, workspace command entry and layout controls.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.title-bar",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "focused",
+      "narrow"
+    ]
+  },
+  {
+    "id": "codeoss.status-bar",
+    "title": "Status Bar",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "status",
+    "description": "Compact workspace status and contextual actions at the bottom of the workbench.",
+    "states": 7,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.status-bar",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "focus",
+      "progress",
+      "warning",
+      "error",
+      "hidden"
+    ]
+  },
+  {
+    "id": "codeoss.activity-bar",
+    "title": "Activity Bar",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "activity",
+    "description": "Navigation items select a View Container, normally exposing its Views in the Primary Sidebar.",
+    "states": 7,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.activity-bar",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "active",
+      "keyboard-focus",
+      "badge",
+      "overflow",
+      "hidden"
+    ]
+  },
+  {
+    "id": "gui3.nested-activity",
+    "title": "Nested activity bars",
+    "collection": "engineering",
+    "author": "GUI3",
+    "pattern": "activity",
+    "description": "A vertical workspace rail owns a horizontal row of views for each activity.",
+    "states": 0,
+    "live": true,
+    "route": "../gui3-atlas-framework.html#container=gui3.nested-activity",
+    "authoredStateIds": []
+  },
+  {
+    "id": "codeoss.command-palette",
+    "title": "Command Palette",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "quickpick",
+    "description": "A searchable command surface.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.command-palette",
+    "authoredStateIds": [
+      "default",
+      "open",
+      "filtering",
+      "focused-result",
+      "no-results"
+    ]
+  },
+  {
+    "id": "gui3.topology-canvas",
+    "title": "Topology canvas & node inspector",
+    "collection": "engineering",
+    "author": "GUI3",
+    "pattern": "canvas",
+    "description": "Follow connections between a client, gateway and two downstream nodes.",
+    "states": 0,
+    "live": true,
+    "route": "../gui3-atlas-framework.html#container=gui3.topology-canvas",
+    "authoredStateIds": []
+  },
+  {
+    "id": "gui3.sequence-lanes",
+    "title": "Sequence lanes & step inspector",
+    "collection": "engineering",
+    "author": "GUI3",
+    "pattern": "timeline",
+    "description": "Walk a request across four participants and inspect each message in order.",
+    "states": 0,
+    "live": true,
+    "route": "../gui3-atlas-framework.html#container=gui3.sequence-lanes",
+    "authoredStateIds": []
+  },
+  {
+    "id": "gui3.simulator-console",
+    "title": "Simulator console & event log",
+    "collection": "engineering",
+    "author": "GUI3",
+    "pattern": "panel",
+    "description": "Run a bounded sample against a configurable queue and inspect accepted and deferred work.",
+    "states": 0,
+    "live": true,
+    "route": "../gui3-atlas-framework.html#container=gui3.simulator-console",
+    "authoredStateIds": []
+  },
+  {
+    "id": "artcraft.layer-stack",
+    "title": "Layer stack & composition",
+    "collection": "artcraft",
+    "author": "ArtCraft study",
+    "pattern": "layers",
+    "description": "Select, hide and reorder image layers while watching the composed scene.",
+    "states": 0,
+    "live": true,
+    "route": "../gui3-atlas-framework.html#container=artcraft.layer-stack",
+    "authoredStateIds": []
+  },
+  {
+    "id": "artcraft.shot-framer",
+    "title": "Shot framer & camera presets",
+    "collection": "artcraft",
+    "author": "ArtCraft study",
+    "pattern": "canvas",
+    "description": "Frame one scene with camera presets, horizontal pan and a saved shot.",
+    "states": 0,
+    "live": true,
+    "route": "../gui3-atlas-framework.html#container=artcraft.shot-framer",
+    "authoredStateIds": []
+  },
+  {
+    "id": "codeoss.workbench",
+    "title": "Workbench",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "editor",
+    "description": "The overall window composition that allocates navigation, editing, auxiliary views and status.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.workbench",
+    "authoredStateIds": [
+      "default",
+      "narrow",
+      "sidebar-hidden",
+      "panel-hidden",
+      "focused-region"
+    ]
+  },
+  {
+    "id": "codeoss.primary-sidebar",
+    "title": "Primary Sidebar",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "sidebar",
+    "description": "Hosts one or more related Views in the selected View Container.",
+    "states": 8,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.primary-sidebar",
+    "authoredStateIds": [
+      "default",
+      "expanded",
+      "collapsed",
+      "narrow",
+      "multiple-views",
+      "single-view",
+      "empty",
+      "loading"
+    ]
+  },
+  {
+    "id": "codeoss.secondary-sidebar",
+    "title": "Secondary Sidebar",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "sidebar",
+    "description": "An auxiliary location for user-arranged Views and View Containers.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.secondary-sidebar",
+    "authoredStateIds": [
+      "default",
+      "visible",
+      "hidden",
+      "narrow",
+      "relocated-view"
+    ]
+  },
+  {
+    "id": "codeoss.view-container",
+    "title": "View Container",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "panel",
+    "description": "A named parent that groups Views and is represented by a navigation item or panel tab.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.view-container",
+    "authoredStateIds": [
+      "default",
+      "selected",
+      "unselected",
+      "single-view",
+      "multiple-views",
+      "moved"
+    ]
+  },
+  {
+    "id": "codeoss.view",
+    "title": "View",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "panel",
+    "description": "A content surface in a sidebar or panel: Tree View, Welcome View, or Webview View.",
+    "states": 7,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.view",
+    "authoredStateIds": [
+      "default",
+      "expanded",
+      "collapsed",
+      "empty",
+      "loading",
+      "error",
+      "moved"
+    ]
+  },
+  {
+    "id": "codeoss.tree-view",
+    "title": "Tree View",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "tree",
+    "description": "Hierarchical or list data backed by a TreeDataProvider.",
+    "states": 8,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.tree-view",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "selected",
+      "focused",
+      "expanded",
+      "collapsed",
+      "empty",
+      "loading"
+    ]
+  },
+  {
+    "id": "codeoss.view-actions",
+    "title": "View Actions",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "toolbar",
+    "description": "Commands scoped to a View or its items.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.view-actions",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "focus",
+      "overflow-open",
+      "context-hidden"
+    ]
+  },
+  {
+    "id": "codeoss.editor-area",
+    "title": "Editor Area",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "editor",
+    "description": "One or more Editor Groups hold editors, custom editors, and webview panels.",
+    "states": 7,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.editor-area",
+    "authoredStateIds": [
+      "default",
+      "single-group",
+      "split-group",
+      "empty",
+      "active",
+      "inactive",
+      "narrow"
+    ]
+  },
+  {
+    "id": "codeoss.editor-actions",
+    "title": "Editor Actions",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "toolbar",
+    "description": "Contextual actions in the editor toolbar, with secondary commands in overflow.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.editor-actions",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "focus",
+      "disabled",
+      "overflow-open",
+      "context-hidden"
+    ]
+  },
+  {
+    "id": "codeoss.panel",
+    "title": "Panel",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "panel",
+    "description": "Supporting View Containers such as Terminal, Problems, Output and contributed tools.",
+    "states": 7,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.panel",
+    "authoredStateIds": [
+      "default",
+      "open",
+      "hidden",
+      "maximized",
+      "split",
+      "narrow",
+      "tab-selected"
+    ]
+  },
+  {
+    "id": "codeoss.quick-pick",
+    "title": "Quick Pick / command picker",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "quickpick",
+    "description": "Source-traced quick pick / command picker with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 9,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.quick-pick",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "query",
+      "keyboard-focus",
+      "multi-select",
+      "loading-delay",
+      "loading",
+      "dismissed"
+    ]
+  },
+  {
+    "id": "codeoss.notification",
+    "title": "Notification",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "notification",
+    "description": "Brief information, warnings, errors or progress surfaced at the lower right.",
+    "states": 7,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.notification",
+    "authoredStateIds": [
+      "default",
+      "information",
+      "warning",
+      "error",
+      "progress",
+      "cancelled",
+      "dismissed"
+    ]
+  },
+  {
+    "id": "codeoss.context-menu",
+    "title": "Browser context menu",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "menu",
+    "description": "Source-traced browser context menu with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 10,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.context-menu",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "keyboard-focus",
+      "disabled",
+      "confirmed",
+      "cancelled",
+      "dismissed",
+      "item-hover",
+      "submenu-open"
+    ]
+  },
+  {
+    "id": "codeoss.webview",
+    "title": "Webview / Custom Content",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "editor",
+    "description": "Custom HTML for capabilities beyond native extension surfaces; a Webview View can also live in a View Container.",
+    "states": 7,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.webview",
+    "authoredStateIds": [
+      "default",
+      "loading",
+      "ready",
+      "narrow",
+      "error",
+      "keyboard-focus",
+      "high-contrast"
+    ]
+  },
+  {
+    "id": "codeoss.settings",
+    "title": "Settings",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "table",
+    "description": "The host-rendered UI for extension configuration.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.settings",
+    "authoredStateIds": [
+      "default",
+      "modified",
+      "search-filtered",
+      "validation-error",
+      "reset"
+    ]
+  },
+  {
+    "id": "codeoss.editor-tabs",
+    "title": "Editor Tabs",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "tabs",
+    "description": "Switch between documents within one Editor Group.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.editor-tabs",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "selected",
+      "focused",
+      "overflow"
+    ]
+  },
+  {
+    "id": "codeoss.breadcrumbs",
+    "title": "Breadcrumbs",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "toolbar",
+    "description": "Show the active file and symbol location above the document.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.breadcrumbs",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "focused",
+      "overflow"
+    ]
+  },
+  {
+    "id": "codeoss.terminal",
+    "title": "Integrated Terminal",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "terminal",
+    "description": "Host terminal sessions in a supporting panel.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.terminal",
+    "authoredStateIds": [
+      "default",
+      "focused",
+      "loading",
+      "error"
+    ]
+  },
+  {
+    "id": "codeoss.output",
+    "title": "Output Channel",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "terminal",
+    "description": "Display extension diagnostics in an append-only output surface.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.output",
+    "authoredStateIds": [
+      "default",
+      "loading",
+      "empty",
+      "error"
+    ]
+  },
+  {
+    "id": "codeoss.diff-editor",
+    "title": "Diff Editor",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "editor",
+    "description": "Compare document revisions and inspect changed ranges.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.diff-editor",
+    "authoredStateIds": [
+      "default",
+      "selected",
+      "focused",
+      "narrow"
+    ]
+  },
+  {
+    "id": "codeoss.hover-card",
+    "title": "Rich hover card",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "panel",
+    "description": "Source-traced rich hover card with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 9,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.hover-card",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "hover-delay",
+      "open",
+      "hover",
+      "keyboard-focus",
+      "content-resized",
+      "edge-flipped",
+      "dismissed"
+    ]
+  },
+  {
+    "id": "codeoss.find-widget",
+    "title": "Find Widget",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "quickpick",
+    "description": "Find text within the active document without leaving its editor context.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.find-widget",
+    "authoredStateIds": [
+      "default",
+      "focused",
+      "results",
+      "empty"
+    ]
+  },
+  {
+    "id": "codeoss.suggest-widget",
+    "title": "Completion Widget",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "quickpick",
+    "description": "Present contextual completion candidates beside the editing caret.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.suggest-widget",
+    "authoredStateIds": [
+      "default",
+      "focused",
+      "loading",
+      "empty"
+    ]
+  },
+  {
+    "id": "slack.navigation",
+    "title": "Navigation rail",
+    "collection": "communication",
+    "author": "Slack",
+    "pattern": "activity",
+    "description": "Switch between Home, DMs, Activity and Files.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=slack.navigation",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "focus",
+      "selected"
+    ]
+  },
+  {
+    "id": "slack.sidebar",
+    "title": "Conversation sidebar",
+    "collection": "communication",
+    "author": "Slack",
+    "pattern": "sidebar",
+    "description": "Navigate channels and direct messages within Home.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=slack.sidebar",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "focus",
+      "collapsed",
+      "expanded",
+      "unread"
+    ]
+  },
+  {
+    "id": "slack.section",
+    "title": "Sidebar section",
+    "collection": "communication",
+    "author": "Slack",
+    "pattern": "tree",
+    "description": "Group related conversations under a named section.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=slack.section",
+    "authoredStateIds": [
+      "default",
+      "expanded",
+      "collapsed",
+      "hover",
+      "focus"
+    ]
+  },
+  {
+    "id": "slack.header",
+    "title": "Conversation header",
+    "collection": "communication",
+    "author": "Slack",
+    "pattern": "toolbar",
+    "description": "Present the channel name and conversation resource tabs.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=slack.header",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "focus",
+      "overflow"
+    ]
+  },
+  {
+    "id": "slack.messages",
+    "title": "Message viewport",
+    "collection": "communication",
+    "author": "Slack",
+    "pattern": "chat",
+    "description": "Read a channel or DM timeline.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=slack.messages",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "focus",
+      "unread",
+      "loading",
+      "empty"
+    ]
+  },
+  {
+    "id": "slack.message-actions",
+    "title": "Message action toolbar",
+    "collection": "communication",
+    "author": "Slack",
+    "pattern": "toolbar",
+    "description": "Expose contextual actions beside a message.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=slack.message-actions",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "focus",
+      "menu-open"
+    ]
+  },
+  {
+    "id": "slack.thread",
+    "title": "Thread pane",
+    "collection": "communication",
+    "author": "Slack",
+    "pattern": "thread",
+    "description": "Keep a focused discussion beside its originating conversation.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=slack.thread",
+    "authoredStateIds": [
+      "default",
+      "empty",
+      "replying",
+      "window-open"
+    ]
+  },
+  {
+    "id": "slack.composer",
+    "title": "Message composer",
+    "collection": "communication",
+    "author": "Slack",
+    "pattern": "composer",
+    "description": "Compose formatted text with mentions and attachments.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=slack.composer",
+    "authoredStateIds": [
+      "default",
+      "empty",
+      "focused",
+      "draft",
+      "attachment",
+      "sending"
+    ]
+  },
+  {
+    "id": "slack.search",
+    "title": "Search interface",
+    "collection": "communication",
+    "author": "Slack",
+    "pattern": "quickpick",
+    "description": "Find messages, files, channels and people.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=slack.search",
+    "authoredStateIds": [
+      "default",
+      "focused",
+      "results",
+      "empty"
+    ]
+  },
+  {
+    "id": "slack.activity",
+    "title": "Activity view",
+    "collection": "communication",
+    "author": "Slack",
+    "pattern": "table",
+    "description": "Review mentions, thread replies and reactions.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=slack.activity",
+    "authoredStateIds": [
+      "default",
+      "detailed",
+      "dense",
+      "empty",
+      "unread"
+    ]
+  },
+  {
+    "id": "chatgpt.sidebar",
+    "title": "History sidebar",
+    "collection": "communication",
+    "author": "ChatGPT",
+    "pattern": "sidebar",
+    "description": "Navigate recent chats and project entry points.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=chatgpt.sidebar",
+    "authoredStateIds": [
+      "default",
+      "expanded",
+      "collapsed",
+      "hover",
+      "focus"
+    ]
+  },
+  {
+    "id": "chatgpt.projects",
+    "title": "Project navigation",
+    "collection": "communication",
+    "author": "ChatGPT",
+    "pattern": "tree",
+    "description": "Group related conversations, instructions and sources.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=chatgpt.projects",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "focus",
+      "selected",
+      "empty"
+    ]
+  },
+  {
+    "id": "chatgpt.search",
+    "title": "Sidebar search",
+    "collection": "communication",
+    "author": "ChatGPT",
+    "pattern": "quickpick",
+    "description": "Find existing account content through filtered results.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=chatgpt.search",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "focused",
+      "results",
+      "empty"
+    ]
+  },
+  {
+    "id": "chatgpt.project-sources",
+    "title": "Project sources",
+    "collection": "communication",
+    "author": "ChatGPT",
+    "pattern": "panel",
+    "description": "Present source material belonging to a project.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=chatgpt.project-sources",
+    "authoredStateIds": [
+      "default",
+      "empty",
+      "loading",
+      "error"
+    ]
+  },
+  {
+    "id": "chatgpt.conversation",
+    "title": "Conversation viewport",
+    "collection": "communication",
+    "author": "ChatGPT",
+    "pattern": "chat",
+    "description": "Read prompts and assistant responses in one thread.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=chatgpt.conversation",
+    "authoredStateIds": [
+      "default",
+      "streaming",
+      "loading",
+      "empty"
+    ]
+  },
+  {
+    "id": "chatgpt.composer",
+    "title": "Prompt composer",
+    "collection": "communication",
+    "author": "ChatGPT",
+    "pattern": "composer",
+    "description": "Enter a request and choose available tools.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=chatgpt.composer",
+    "authoredStateIds": [
+      "default",
+      "empty",
+      "focused",
+      "draft",
+      "tools-open",
+      "attachment"
+    ]
+  },
+  {
+    "id": "chatgpt.tools",
+    "title": "Composer tools menu",
+    "collection": "communication",
+    "author": "ChatGPT",
+    "pattern": "menu",
+    "description": "Select available tools for the next request.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=chatgpt.tools",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "hover",
+      "focus"
+    ]
+  },
+  {
+    "id": "chatgpt.canvas",
+    "title": "Canvas workspace",
+    "collection": "communication",
+    "author": "ChatGPT",
+    "pattern": "canvas",
+    "description": "Edit writing or code alongside the conversation.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=chatgpt.canvas",
+    "authoredStateIds": [
+      "default",
+      "selected-text",
+      "editing",
+      "preview"
+    ]
+  },
+  {
+    "id": "chatgpt.canvas-toolbar",
+    "title": "Canvas toolbar",
+    "collection": "communication",
+    "author": "ChatGPT",
+    "pattern": "toolbar",
+    "description": "Access Canvas actions above editable content.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=chatgpt.canvas-toolbar",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "focus",
+      "overflow"
+    ]
+  },
+  {
+    "id": "claude-code.panel",
+    "title": "IDE conversation panel",
+    "collection": "communication",
+    "author": "Claude Code",
+    "pattern": "chat",
+    "description": "Host the assistant conversation inside VS Code.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=claude-code.panel",
+    "authoredStateIds": [
+      "default",
+      "loading",
+      "empty",
+      "error"
+    ]
+  },
+  {
+    "id": "claude-code.prompt",
+    "title": "IDE prompt box",
+    "collection": "communication",
+    "author": "Claude Code",
+    "pattern": "composer",
+    "description": "Compose requests and reference workspace files.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=claude-code.prompt",
+    "authoredStateIds": [
+      "default",
+      "empty",
+      "focused",
+      "draft",
+      "mention-open",
+      "attachment"
+    ]
+  },
+  {
+    "id": "claude-code.sessions",
+    "title": "IDE sessions list",
+    "collection": "communication",
+    "author": "Claude Code",
+    "pattern": "sidebar",
+    "description": "Find and resume previous coding conversations.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=claude-code.sessions",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "selected",
+      "filtered",
+      "empty"
+    ]
+  },
+  {
+    "id": "claude-code.plan",
+    "title": "Plan review",
+    "collection": "communication",
+    "author": "Claude Code",
+    "pattern": "panel",
+    "description": "Review proposed steps before accepting a plan.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=claude-code.plan",
+    "authoredStateIds": [
+      "default",
+      "editing",
+      "accepted"
+    ]
+  },
+  {
+    "id": "claude-code.diff",
+    "title": "Inline diff review",
+    "collection": "communication",
+    "author": "Claude Code",
+    "pattern": "editor",
+    "description": "Inspect proposed or applied source changes in context.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=claude-code.diff",
+    "authoredStateIds": [
+      "default",
+      "selected",
+      "accepted",
+      "rejected"
+    ]
+  },
+  {
+    "id": "claude-code.permission",
+    "title": "Permission card",
+    "collection": "communication",
+    "author": "Claude Code",
+    "pattern": "dialog",
+    "description": "Present a requested action and its approval choices.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=claude-code.permission",
+    "authoredStateIds": [
+      "default",
+      "pending",
+      "approved",
+      "denied"
+    ]
+  },
+  {
+    "id": "claude-code.terminal-prompt",
+    "title": "Terminal prompt",
+    "collection": "communication",
+    "author": "Claude Code",
+    "pattern": "terminal",
+    "description": "Enter interactive commands, multiline requests and shell mode.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=claude-code.terminal-prompt",
+    "authoredStateIds": [
+      "default",
+      "empty",
+      "editing",
+      "history-search",
+      "command-completion"
+    ]
+  },
+  {
+    "id": "claude-code.transcript",
+    "title": "Terminal transcript viewer",
+    "collection": "communication",
+    "author": "Claude Code",
+    "pattern": "terminal",
+    "description": "Expand execution and tool-use details.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=claude-code.transcript",
+    "authoredStateIds": [
+      "default",
+      "collapsed",
+      "expanded",
+      "scrolling"
+    ]
+  },
+  {
+    "id": "claude-code.task-list",
+    "title": "Terminal task list",
+    "collection": "communication",
+    "author": "Claude Code",
+    "pattern": "table",
+    "description": "Track session work in the terminal.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=claude-code.task-list",
+    "authoredStateIds": [
+      "default",
+      "running",
+      "complete"
+    ]
+  },
+  {
+    "id": "claude-code.config",
+    "title": "Terminal configuration dialog",
+    "collection": "communication",
+    "author": "Claude Code",
+    "pattern": "dialog",
+    "description": "Adjust terminal preferences through /config.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=claude-code.config",
+    "authoredStateIds": [
+      "default",
+      "focused",
+      "changed",
+      "error"
+    ]
+  },
+  {
+    "id": "photocraft.menu",
+    "title": "Application menu",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "menu",
+    "description": "Access editing, image, layer and window commands.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.menu",
+    "authoredStateIds": [
+      "default",
+      "focused",
+      "open",
+      "disabled"
+    ]
+  },
+  {
+    "id": "photocraft.tools",
+    "title": "Tool rail",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "activity",
+    "description": "Choose selection, painting, type and navigation tools.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.tools",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "selected",
+      "flyout-open"
+    ]
+  },
+  {
+    "id": "photocraft.canvas",
+    "title": "Document canvas",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "canvas",
+    "description": "Edit a layered image document.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.canvas",
+    "authoredStateIds": [
+      "default",
+      "selection",
+      "transform",
+      "zoomed",
+      "empty"
+    ]
+  },
+  {
+    "id": "photocraft.layers",
+    "title": "Layers panel",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "layers",
+    "description": "Manage layers, groups, masks and visibility.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.layers",
+    "authoredStateIds": [
+      "default",
+      "selected",
+      "group-expanded",
+      "hidden",
+      "locked"
+    ]
+  },
+  {
+    "id": "photocraft.properties",
+    "title": "Properties panel",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "panel",
+    "description": "Edit properties and adjustment parameters.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.properties",
+    "authoredStateIds": [
+      "default",
+      "focused",
+      "changed",
+      "empty"
+    ]
+  },
+  {
+    "id": "photocraft.history",
+    "title": "History panel",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "table",
+    "description": "Inspect document edit states and snapshots.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.history",
+    "authoredStateIds": [
+      "default",
+      "selected",
+      "snapshot",
+      "empty"
+    ]
+  },
+  {
+    "id": "photocraft.color",
+    "title": "Color / Swatches panel",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "panel",
+    "description": "Choose colors for the active editing context.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.color",
+    "authoredStateIds": [
+      "default",
+      "focused",
+      "changed",
+      "menu-open"
+    ]
+  },
+  {
+    "id": "photocraft.histogram",
+    "title": "Histogram panel",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "panel",
+    "description": "Inspect image tonal distribution.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.histogram",
+    "authoredStateIds": [
+      "default",
+      "compact",
+      "expanded",
+      "all-channels",
+      "cached"
+    ]
+  },
+  {
+    "id": "photocraft.dock",
+    "title": "Docked panel group",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "tabs",
+    "description": "Switch among a related panel group.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.dock",
+    "authoredStateIds": [
+      "default",
+      "active-tab",
+      "narrow",
+      "overflow"
+    ]
+  },
+  {
+    "id": "photocraft.layer-style",
+    "title": "Layer Style dialog and draft",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "dialog",
+    "description": "Source-traced layer style dialog and draft with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 7,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.layer-style",
+    "authoredStateIds": [
+      "default",
+      "open",
+      "preview-edited",
+      "child-open",
+      "cancelled",
+      "confirmed",
+      "stale-target"
+    ]
+  },
+  {
+    "id": "surfer.toolbar",
+    "title": "Grouped toolbar",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "toolbar",
+    "description": "Provide file, zoom, navigation and waveform commands.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.toolbar",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "disabled",
+      "overflow"
+    ]
+  },
+  {
+    "id": "surfer.hierarchy",
+    "title": "Scopes / variables side panel",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "tree",
+    "description": "Browse design scopes and variables.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.hierarchy",
+    "authoredStateIds": [
+      "default",
+      "expanded",
+      "collapsed",
+      "selected",
+      "empty"
+    ]
+  },
+  {
+    "id": "surfer.waveform",
+    "title": "Waveform viewport",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "timeline",
+    "description": "Display signal values over simulation time.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.waveform",
+    "authoredStateIds": [
+      "default",
+      "zoomed",
+      "panned",
+      "empty",
+      "loading"
+    ]
+  },
+  {
+    "id": "surfer.groups",
+    "title": "Signal group",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "tree",
+    "description": "Organize waveform items into nested groups.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.groups",
+    "authoredStateIds": [
+      "default",
+      "expanded",
+      "collapsed",
+      "focused",
+      "selected"
+    ]
+  },
+  {
+    "id": "surfer.command",
+    "title": "Command prompt window",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "dialog",
+    "description": "Source-traced command prompt window with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 7,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.command",
+    "authoredStateIds": [
+      "default",
+      "open",
+      "query",
+      "keyboard-focus",
+      "completion",
+      "input-error",
+      "closed"
+    ]
+  },
+  {
+    "id": "surfer.cursor",
+    "title": "Primary time cursor",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "timeline",
+    "description": "Select a simulation time in the waveform.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.cursor",
+    "authoredStateIds": [
+      "default",
+      "moving",
+      "snapped"
+    ]
+  },
+  {
+    "id": "surfer.markers",
+    "title": "Marker differences window",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "table",
+    "description": "Compare marker and cursor time differences.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.markers",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "empty",
+      "selected"
+    ]
+  },
+  {
+    "id": "surfer.multiview",
+    "title": "Additional waveform viewport",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "timeline",
+    "description": "Inspect more than one waveform time window.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.multiview",
+    "authoredStateIds": [
+      "default",
+      "single",
+      "split",
+      "active"
+    ]
+  },
+  {
+    "id": "surfer.memory",
+    "title": "Memory viewer window",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "table",
+    "description": "Inspect a memory array from a design scope.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.memory",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "empty"
+    ]
+  },
+  {
+    "id": "surfer.logs",
+    "title": "Log window",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "terminal",
+    "description": "Inspect viewer diagnostics.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.logs",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "empty",
+      "error"
+    ]
+  },
+  {
+    "id": "vaporview.netlist",
+    "title": "Netlist tree",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "tree",
+    "description": "Browse waveform scopes and variables.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.netlist",
+    "authoredStateIds": [
+      "default",
+      "expanded",
+      "collapsed",
+      "selected",
+      "filtered"
+    ]
+  },
+  {
+    "id": "vaporview.search",
+    "title": "Netlist search",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "quickpick",
+    "description": "Find a scope or variable in the design hierarchy.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.search",
+    "authoredStateIds": [
+      "default",
+      "focused",
+      "results",
+      "empty"
+    ]
+  },
+  {
+    "id": "vaporview.waveform",
+    "title": "Waveform editor",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "timeline",
+    "description": "Display sampled signals and simulation transitions.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.waveform",
+    "authoredStateIds": [
+      "default",
+      "zoomed",
+      "panned",
+      "empty"
+    ]
+  },
+  {
+    "id": "vaporview.toolbar",
+    "title": "Waveform toolbar",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "toolbar",
+    "description": "Group waveform file actions, time-scale controls and edge navigation above the signal viewport.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.toolbar",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "keyboard-focus",
+      "disabled",
+      "overflow-open"
+    ]
+  },
+  {
+    "id": "vaporview.signals",
+    "title": "Signal list",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "tree",
+    "description": "Select, reorder and customize visible signals.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.signals",
+    "authoredStateIds": [
+      "default",
+      "selected",
+      "dragging",
+      "renamed"
+    ]
+  },
+  {
+    "id": "vaporview.groups",
+    "title": "Signal group",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "tree",
+    "description": "Group selected waveform signals.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.groups",
+    "authoredStateIds": [
+      "default",
+      "expanded",
+      "collapsed",
+      "selected"
+    ]
+  },
+  {
+    "id": "vaporview.markers",
+    "title": "Main / alt time markers",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "timeline",
+    "description": "Measure and navigate simulation timestamps.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.markers",
+    "authoredStateIds": [
+      "default",
+      "main",
+      "alternate",
+      "moving"
+    ]
+  },
+  {
+    "id": "vaporview.value-search",
+    "title": "Waveform value search",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "quickpick",
+    "description": "Locate matching values within a waveform dump.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.value-search",
+    "authoredStateIds": [
+      "default",
+      "query",
+      "match",
+      "empty"
+    ]
+  },
+  {
+    "id": "vaporview.terminal-links",
+    "title": "Linked terminal output",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "terminal",
+    "description": "Navigate from timestamps or instance paths to waveforms.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.terminal-links",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "activated"
+    ]
+  },
+  {
+    "id": "vaporview.remote",
+    "title": "Remote viewer input sequence",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "dialog",
+    "description": "Source-traced remote viewer input sequence with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.remote",
+    "authoredStateIds": [
+      "default",
+      "cancelled",
+      "password",
+      "confirmed"
+    ]
+  },
+  {
+    "id": "codeoss.hover-actions",
+    "title": "Hover action row",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "panel",
+    "description": "Source-traced hover action row with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.hover-actions",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "hover",
+      "action-focused",
+      "confirmed"
+    ]
+  },
+  {
+    "id": "codeoss.sticky-hover",
+    "title": "Sticky and nested hover",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "panel",
+    "description": "Source-traced sticky and nested hover with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 7,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.sticky-hover",
+    "authoredStateIds": [
+      "default",
+      "open",
+      "sticky",
+      "alt-locked",
+      "nested-open",
+      "child-dismissed",
+      "closed"
+    ]
+  },
+  {
+    "id": "codeoss.context-menu-item",
+    "title": "Context menu action item",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "menu",
+    "description": "Source-traced context menu action item with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.context-menu-item",
+    "authoredStateIds": [
+      "default",
+      "hover",
+      "keyboard-focus",
+      "disabled",
+      "alternate-action",
+      "confirmed"
+    ]
+  },
+  {
+    "id": "codeoss.context-menu-checkbox",
+    "title": "Checkable menu item",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "menu",
+    "description": "Source-traced checkable menu item with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.context-menu-checkbox",
+    "authoredStateIds": [
+      "default",
+      "checked",
+      "keyboard-focus",
+      "disabled"
+    ]
+  },
+  {
+    "id": "codeoss.context-menu-submenu",
+    "title": "Hover submenu cascade",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "menu",
+    "description": "Source-traced hover submenu cascade with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 8,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.context-menu-submenu",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "hover-delay",
+      "open",
+      "edge-flipped",
+      "keyboard-focus",
+      "close-pending",
+      "parent-restored"
+    ]
+  },
+  {
+    "id": "codeoss.context-menu-separator",
+    "title": "Menu separator and group header",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "menu",
+    "description": "Source-traced menu separator and group header with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.context-menu-separator",
+    "authoredStateIds": [
+      "default",
+      "group-header",
+      "empty"
+    ]
+  },
+  {
+    "id": "codeoss.context-view",
+    "title": "Anchored context-view host",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "panel",
+    "description": "Source-traced anchored context-view host with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 7,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.context-view",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "fixed",
+      "open",
+      "fallback-fixed",
+      "edge-flipped",
+      "dismissed"
+    ]
+  },
+  {
+    "id": "codeoss.modal-dialog",
+    "title": "Browser modal dialog",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "dialog",
+    "description": "Source-traced browser modal dialog with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 8,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.modal-dialog",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "keyboard-focus",
+      "checkbox-checked",
+      "action-focused",
+      "escape-cancelled",
+      "backdrop-refocused"
+    ]
+  },
+  {
+    "id": "codeoss.dialog-input",
+    "title": "Modal input row",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "dialog",
+    "description": "Source-traced modal input row with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 7,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.dialog-input",
+    "authoredStateIds": [
+      "default",
+      "empty",
+      "prefilled",
+      "keyboard-focus",
+      "password",
+      "confirmed",
+      "cancelled"
+    ]
+  },
+  {
+    "id": "codeoss.dialog-checkbox",
+    "title": "Modal checkbox row",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "dialog",
+    "description": "Source-traced modal checkbox row with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.dialog-checkbox",
+    "authoredStateIds": [
+      "default",
+      "checked",
+      "keyboard-focus"
+    ]
+  },
+  {
+    "id": "codeoss.dialog-actions",
+    "title": "Modal action row and close control",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "dialog",
+    "description": "Source-traced modal action row and close control with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.dialog-actions",
+    "authoredStateIds": [
+      "default",
+      "keyboard-focus",
+      "cancel-focused",
+      "submenu-open",
+      "close-disabled",
+      "confirmed"
+    ]
+  },
+  {
+    "id": "codeoss.quick-input-validation",
+    "title": "Validated Quick Input prompt",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "quickpick",
+    "description": "Source-traced validated quick input prompt with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 8,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.quick-input-validation",
+    "authoredStateIds": [
+      "default",
+      "empty",
+      "query",
+      "loading",
+      "input-error",
+      "warning",
+      "confirmed",
+      "cancelled"
+    ]
+  },
+  {
+    "id": "codeoss.tree-item-context-menu",
+    "title": "Tree row context menu",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "menu",
+    "description": "Source-traced tree row context menu with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 8,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.tree-item-context-menu",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "hover",
+      "inline-actions",
+      "open",
+      "multi-select",
+      "empty",
+      "cancelled"
+    ]
+  },
+  {
+    "id": "codeoss.dropdown-menu",
+    "title": "Toolbar dropdown / overflow menu",
+    "collection": "codeoss",
+    "author": "Code-OSS",
+    "pattern": "menu",
+    "description": "Source-traced toolbar dropdown / overflow menu with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=codeoss.dropdown-menu",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "hover",
+      "keyboard-focus",
+      "open",
+      "dismissed"
+    ]
+  },
+  {
+    "id": "vaporview.signal-context-menu",
+    "title": "Signal context menu",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "menu",
+    "description": "Source-traced signal context menu with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.signal-context-menu",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "submenu-open",
+      "group-context",
+      "empty-space"
+    ]
+  },
+  {
+    "id": "vaporview.ruler-settings-menu",
+    "title": "Ruler settings menu",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "menu",
+    "description": "Source-traced ruler settings menu with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.ruler-settings-menu",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "submenu-open",
+      "ruler-lines-on",
+      "ruler-lines-off"
+    ]
+  },
+  {
+    "id": "vaporview.value-format-submenu",
+    "title": "Value format submenu",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "menu",
+    "description": "Source-traced value format submenu with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.value-format-submenu",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "integer-signal",
+      "real-signal",
+      "fixed-point-input"
+    ]
+  },
+  {
+    "id": "vaporview.toolbar-tooltip",
+    "title": "Toolbar tooltip",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "panel",
+    "description": "Source-traced toolbar tooltip with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.toolbar-tooltip",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "hover-delay",
+      "open",
+      "dismissed"
+    ]
+  },
+  {
+    "id": "vaporview.signal-name-tooltip",
+    "title": "Signal name tooltip",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "panel",
+    "description": "Source-traced signal name tooltip with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.signal-name-tooltip",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "long-name"
+    ]
+  },
+  {
+    "id": "vaporview.time-unit-picker",
+    "title": "Time unit picker",
+    "collection": "trace",
+    "author": "Vaporview",
+    "pattern": "quickpick",
+    "description": "Source-traced time unit picker with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=vaporview.time-unit-picker",
+    "authoredStateIds": [
+      "default",
+      "open",
+      "checked",
+      "cancelled"
+    ]
+  },
+  {
+    "id": "surfer.item-context-menu",
+    "title": "Item context menu and format submenu",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "menu",
+    "description": "Source-traced item context menu and format submenu with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 7,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.item-context-menu",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "submenu-open",
+      "nested-open",
+      "color-selected",
+      "multi-select"
+    ]
+  },
+  {
+    "id": "surfer.variable-tooltip",
+    "title": "Variable metadata tooltip",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "panel",
+    "description": "Source-traced variable metadata tooltip with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.variable-tooltip",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "unknown-metadata",
+      "disabled-by-setting"
+    ]
+  },
+  {
+    "id": "surfer.reload-dialog",
+    "title": "File change confirmation window",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "dialog",
+    "description": "Source-traced file change confirmation window with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.reload-dialog",
+    "authoredStateIds": [
+      "default",
+      "open",
+      "keyboard-focus",
+      "checkbox-checked",
+      "cancelled",
+      "closed"
+    ]
+  },
+  {
+    "id": "surfer.server-file-window",
+    "title": "Server file selection window",
+    "collection": "trace",
+    "author": "Surfer",
+    "pattern": "dialog",
+    "description": "Source-traced server file selection window with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=surfer.server-file-window",
+    "authoredStateIds": [
+      "default",
+      "open",
+      "checked",
+      "disabled",
+      "hover",
+      "closed"
+    ]
+  },
+  {
+    "id": "photocraft.canvas-context-menu",
+    "title": "Canvas tool context menu",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "menu",
+    "description": "Source-traced canvas tool context menu with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.canvas-context-menu",
+    "authoredStateIds": [
+      "default",
+      "closed",
+      "open",
+      "checked",
+      "disabled",
+      "stale-dismissed"
+    ]
+  },
+  {
+    "id": "photocraft.hover-submenu",
+    "title": "Hover submenu and menu aim",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "menu",
+    "description": "Source-traced hover submenu and menu aim with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.hover-submenu",
+    "authoredStateIds": [
+      "default",
+      "open",
+      "submenu-open",
+      "aim-corridor",
+      "disabled",
+      "child-dismissed"
+    ]
+  },
+  {
+    "id": "photocraft.document-tab-context",
+    "title": "Document tab context menu",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "menu",
+    "description": "Source-traced document tab context menu with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.document-tab-context",
+    "authoredStateIds": [
+      "default",
+      "open",
+      "single-document",
+      "unsaved-document",
+      "missing-file-path",
+      "target-closed"
+    ]
+  },
+  {
+    "id": "photocraft.layer-style-color-picker",
+    "title": "Layer Style Color Picker child",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "dialog",
+    "description": "Source-traced layer style color picker child with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.layer-style-color-picker",
+    "authoredStateIds": [
+      "default",
+      "open",
+      "preview-color",
+      "cancelled",
+      "confirmed",
+      "second-child-refused"
+    ]
+  },
+  {
+    "id": "photocraft.contour-editor",
+    "title": "Contour Editor child",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "dialog",
+    "description": "Source-traced contour editor child with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.contour-editor",
+    "authoredStateIds": [
+      "default",
+      "open",
+      "editing",
+      "cancelled",
+      "confirmed"
+    ]
+  },
+  {
+    "id": "photocraft.color-picker",
+    "title": "General Color Picker and sampling",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "dialog",
+    "description": "Source-traced general color picker and sampling with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.color-picker",
+    "authoredStateIds": [
+      "default",
+      "open",
+      "sampling",
+      "preview-edited",
+      "cancelled",
+      "confirmed"
+    ]
+  },
+  {
+    "id": "photocraft.unsaved-changes",
+    "title": "Unsaved changes prompt",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "dialog",
+    "description": "Source-traced unsaved changes prompt with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 6,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.unsaved-changes",
+    "authoredStateIds": [
+      "default",
+      "pending",
+      "multiple-documents",
+      "saving",
+      "save-failed",
+      "cancelled"
+    ]
+  },
+  {
+    "id": "photocraft.tooltip",
+    "title": "Control tooltip policy",
+    "collection": "design",
+    "author": "PhotoCraft",
+    "pattern": "panel",
+    "description": "Source-traced control tooltip policy with nested anatomy, lifecycle decisions and exact source references.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photocraft.tooltip",
+    "authoredStateIds": [
+      "default",
+      "hover-delay",
+      "open",
+      "disabled"
+    ]
+  },
+  {
+    "id": "photoshop.contextual-task-bar",
+    "title": "Contextual Task Bar",
+    "collection": "design",
+    "author": "Adobe Photoshop",
+    "pattern": "toolbar",
+    "description": "An on-canvas bar follows the current operation. The Adjustment Brush offers type, brush size and hardness at setup. After applying an adjustment, the bar exposes mask refinement and a choice to replace or add an adjustment.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photoshop.contextual-task-bar",
+    "authoredStateIds": [
+      "setup",
+      "refine",
+      "overlay",
+      "new-adjustment"
+    ]
+  },
+  {
+    "id": "photoshop.layers-panel",
+    "title": "Layers panel",
+    "collection": "design",
+    "author": "Adobe Photoshop",
+    "pattern": "layers",
+    "description": "The disclosure triangle changes the visible tree. The eye column separately changes document visibility. The active image or mask thumbnail carries a border. Option/Alt-clicking an eye isolates its layer. Repeating that gesture restores earlier visibility if other rows were left alone.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photoshop.layers-panel",
+    "authoredStateIds": [
+      "layer",
+      "mask",
+      "collapsed",
+      "solo"
+    ]
+  },
+  {
+    "id": "photoshop.canvas-layer-menu",
+    "title": "Canvas layer selection menu",
+    "collection": "design",
+    "author": "Adobe Photoshop",
+    "pattern": "menu",
+    "description": "With the Move tool active, right-click in the image on Windows or Control-click on macOS to choose a layer through the context menu. Auto Select can instead pick the uppermost layer or group under the pointer.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photoshop.canvas-layer-menu",
+    "authoredStateIds": [
+      "ready",
+      "menu",
+      "chosen"
+    ]
+  },
+  {
+    "id": "photoshop.filter-gallery",
+    "title": "Filter Gallery",
+    "collection": "design",
+    "author": "Adobe Photoshop",
+    "pattern": "dialog",
+    "description": "Choose a target layer and open Filter Gallery from Filter. Preview is at left, filter thumbnails in the middle and settings at right. Effects can be stacked, reordered and bypassed before confirmation.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=photoshop.filter-gallery",
+    "authoredStateIds": [
+      "preview",
+      "stacked",
+      "bypassed",
+      "applied"
+    ]
+  },
+  {
+    "id": "illustrator.contextual-task-bar",
+    "title": "Contextual Task Bar",
+    "collection": "design",
+    "author": "Adobe Illustrator",
+    "pattern": "toolbar",
+    "description": "The floating bar responds to selection and tool. Open paths, groups and linked images each offer different next steps. Its overflow can pin, reset or hide the bar. Window > Contextual Task Bar brings it back.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=illustrator.contextual-task-bar",
+    "authoredStateIds": [
+      "blank",
+      "path",
+      "group",
+      "linked-image",
+      "options"
+    ]
+  },
+  {
+    "id": "illustrator.tool-flyout",
+    "title": "Grouped tool flyout",
+    "collection": "design",
+    "author": "Adobe Illustrator",
+    "pattern": "menu",
+    "description": "A corner triangle identifies tools with hidden alternatives. Press and hold reveals the group. Hover exposes the shortcut. Repeated Alt-click (Windows) or Option-click (macOS) cycles through hidden tools.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=illustrator.tool-flyout",
+    "authoredStateIds": [
+      "rest",
+      "tooltip",
+      "flyout",
+      "selected"
+    ]
+  },
+  {
+    "id": "illustrator.appearance",
+    "title": "Appearance panel",
+    "collection": "design",
+    "author": "Adobe Illustrator",
+    "pattern": "panel",
+    "description": "The panel lists appearance attributes for the current target. The eye toggles a single attribute. Double-click Contents to drill into a group. Clicking an underlined attribute opens its settings dialog. Attributes can be dragged to reorder the rendering stack.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=illustrator.appearance",
+    "authoredStateIds": [
+      "stack",
+      "hidden",
+      "nested",
+      "settings"
+    ]
+  },
+  {
+    "id": "illustrator.properties",
+    "title": "Properties panel",
+    "collection": "design",
+    "author": "Adobe Illustrator",
+    "pattern": "panel",
+    "description": "With nothing selected the inspector offers document options. A text selection exposes character and paragraph settings; a multi-selection exposes shared properties. Section ellipses and underlined options reveal further controls.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=illustrator.properties",
+    "authoredStateIds": [
+      "document",
+      "text",
+      "multiple",
+      "expanded"
+    ]
+  },
+  {
+    "id": "premiere.properties",
+    "title": "Properties panel",
+    "collection": "design",
+    "author": "Adobe Premiere Pro",
+    "pattern": "panel",
+    "description": "Adjust the common properties of a timeline selection in one place. A multiple selection can include different values for the same property.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=premiere.properties",
+    "authoredStateIds": [
+      "mixed",
+      "video",
+      "audio",
+      "shared"
+    ]
+  },
+  {
+    "id": "premiere.comparison-view",
+    "title": "Program Monitor comparison",
+    "collection": "design",
+    "author": "Adobe Premiere Pro",
+    "pattern": "canvas",
+    "description": "Compare two shots, or compare a single frame before and after an effect. Pairing mode and display layout are independent controls.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=premiere.comparison-view",
+    "authoredStateIds": [
+      "shot",
+      "single",
+      "split",
+      "frame"
+    ]
+  },
+  {
+    "id": "premiere.markers",
+    "title": "Markers panel",
+    "collection": "design",
+    "author": "Adobe Premiere Pro",
+    "pattern": "table",
+    "description": "Inspect and filter markers from a source clip or one or more timeline items. Open a specific marker for editing.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=premiere.markers",
+    "authoredStateIds": [
+      "all",
+      "filtered",
+      "source",
+      "dialog"
+    ]
+  },
+  {
+    "id": "premiere.overlay-settings",
+    "title": "Monitor overlay settings",
+    "collection": "design",
+    "author": "Adobe Premiere Pro",
+    "pattern": "dialog",
+    "description": "Choose the metadata that appears over footage using a dialog laid out like the monitor it controls.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=premiere.overlay-settings",
+    "authoredStateIds": [
+      "positions",
+      "menu",
+      "playback",
+      "edit-point"
+    ]
+  },
+  {
+    "id": "after-effects.composition-mini-flowchart",
+    "title": "Composition Mini-Flowchart",
+    "collection": "design",
+    "author": "Adobe After Effects",
+    "pattern": "quickpick",
+    "description": "Navigate the compositions that feed or consume the current composition without leaving the editing workspace.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=after-effects.composition-mini-flowchart",
+    "authoredStateIds": [
+      "open",
+      "closed",
+      "candidate",
+      "reordered"
+    ]
+  },
+  {
+    "id": "after-effects.graph-editor",
+    "title": "Graph Editor options",
+    "collection": "design",
+    "author": "Adobe After Effects",
+    "pattern": "menu",
+    "description": "Choose both which animated properties to display and how to graph them in the Timeline.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=after-effects.graph-editor",
+    "authoredStateIds": [
+      "options",
+      "value",
+      "speed",
+      "reference"
+    ]
+  },
+  {
+    "id": "after-effects.properties",
+    "title": "Properties panel and Quick Set Anchor",
+    "collection": "design",
+    "author": "Adobe After Effects",
+    "pattern": "panel",
+    "description": "Inspect a selected layer’s transform and type-specific controls without expanding the timeline tree.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=after-effects.properties",
+    "authoredStateIds": [
+      "text",
+      "shape",
+      "menu",
+      "anchor"
+    ]
+  },
+  {
+    "id": "after-effects.preview",
+    "title": "Preview shortcut settings",
+    "collection": "design",
+    "author": "Adobe After Effects",
+    "pattern": "panel",
+    "description": "Use different playback behaviors for different shortcuts. The visible shortcut also configures the panel’s Play control.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=after-effects.preview",
+    "authoredStateIds": [
+      "spacebar",
+      "numpad",
+      "cache",
+      "playing"
+    ]
+  },
+  {
+    "id": "acrobat.selection-toolbar",
+    "title": "Text selection toolbar",
+    "collection": "design",
+    "author": "Adobe Acrobat",
+    "pattern": "toolbar",
+    "description": "A text selection exposes markup actions beside the passage. Add a comment carries the selected passage into a draft that can be posted.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=acrobat.selection-toolbar",
+    "authoredStateIds": [
+      "ready",
+      "floating",
+      "draft",
+      "posted"
+    ]
+  },
+  {
+    "id": "acrobat.comments-filter",
+    "title": "Comments filter",
+    "collection": "design",
+    "author": "Adobe Acrobat",
+    "pattern": "panel",
+    "description": "The Comments pane filters review threads by annotation type or read status. Clearing filters restores the wider discussion.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=acrobat.comments-filter",
+    "authoredStateIds": [
+      "all",
+      "filters",
+      "highlight",
+      "cleared"
+    ]
+  },
+  {
+    "id": "acrobat.customize-toolbar",
+    "title": "Customize Quick action toolbar",
+    "collection": "design",
+    "author": "Adobe Acrobat",
+    "pattern": "dialog",
+    "description": "A two-pane dialog stages changes to the Quick action toolbar. Available tools sit on the right and the ordered toolbar list sits on the left.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=acrobat.customize-toolbar",
+    "authoredStateIds": [
+      "browse",
+      "added",
+      "reordered",
+      "saved"
+    ]
+  },
+  {
+    "id": "spectrum.action-menu",
+    "title": "Action menu",
+    "collection": "design",
+    "author": "Adobe React Spectrum",
+    "pattern": "menu",
+    "description": "An ellipsis button opens commands for one asset.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=spectrum.action-menu",
+    "authoredStateIds": [
+      "closed",
+      "open",
+      "first",
+      "last"
+    ]
+  },
+  {
+    "id": "spectrum.submenu",
+    "title": "Cascading submenu",
+    "collection": "design",
+    "author": "Adobe React Spectrum",
+    "pattern": "menu",
+    "description": "A parent command opens a second menu while retaining its place in the first.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=spectrum.submenu",
+    "authoredStateIds": [
+      "parent",
+      "pending",
+      "open",
+      "keyboard"
+    ]
+  },
+  {
+    "id": "spectrum.popover",
+    "title": "Anchored popover",
+    "collection": "design",
+    "author": "Adobe React Spectrum",
+    "pattern": "panel",
+    "description": "A trigger-relative surface can move to the opposite side when space runs short.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=spectrum.popover",
+    "authoredStateIds": [
+      "closed",
+      "open",
+      "flipped"
+    ]
+  },
+  {
+    "id": "spectrum.modal",
+    "title": "Modal dialog and nested overlay",
+    "collection": "design",
+    "author": "Adobe React Spectrum",
+    "pattern": "dialog",
+    "description": "A contained dialog isolates background content and gives nested overlays their own dismissal level.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=spectrum.modal",
+    "authoredStateIds": [
+      "closed",
+      "open",
+      "child-open",
+      "returned"
+    ]
+  },
+  {
+    "id": "spectrum.tooltip",
+    "title": "Tooltip warm-up and focus",
+    "collection": "design",
+    "author": "Adobe React Spectrum",
+    "pattern": "notification",
+    "description": "A passive description opens after pointer dwell or directly on visible keyboard focus.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=spectrum.tooltip",
+    "authoredStateIds": [
+      "idle",
+      "pending",
+      "open",
+      "warm",
+      "focus"
+    ]
+  },
+  {
+    "id": "spectrum.action-bar",
+    "title": "Selection action bar",
+    "collection": "design",
+    "author": "Adobe React Spectrum",
+    "pattern": "toolbar",
+    "description": "A collection’s current selection exposes a count, a clear button and actions for the selected assets.",
+    "states": 5,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=spectrum.action-bar",
+    "authoredStateIds": [
+      "empty",
+      "single",
+      "multiple",
+      "all",
+      "exiting"
+    ]
+  },
+  {
+    "id": "rive.state-machine-graph",
+    "title": "State machine graph",
+    "collection": "design",
+    "author": "Rive",
+    "pattern": "canvas",
+    "description": "Rive opens the selected machine graph in place of the timeline. The Idle and Engaged dial states are an atlas reconstruction of a data-bound transition.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=rive.state-machine-graph",
+    "authoredStateIds": [
+      "graph",
+      "transition",
+      "playing"
+    ]
+  },
+  {
+    "id": "rive.layout-inspector",
+    "title": "Responsive layout inspector",
+    "collection": "design",
+    "author": "Rive",
+    "pattern": "panel",
+    "description": "Reconstruction of Rive parent direction and child sizing. Relative children follow the parent arrangement. A child with Fill takes available space, shared with any other Fill children.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=rive.layout-inspector",
+    "authoredStateIds": [
+      "row",
+      "column",
+      "fill"
+    ]
+  },
+  {
+    "id": "rive.selection-inspector",
+    "title": "Selection property inspector",
+    "collection": "design",
+    "author": "Rive",
+    "pattern": "panel",
+    "description": "The right Inspector follows selection. In this reconstructed dial, expanding Computed Transform reveals the resolved position after parent transforms and constraints.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=rive.selection-inspector",
+    "authoredStateIds": [
+      "stage",
+      "shape",
+      "computed"
+    ]
+  },
+  {
+    "id": "rive.timeline",
+    "title": "Animation timeline and work area",
+    "collection": "design",
+    "author": "Rive",
+    "pattern": "timeline",
+    "description": "The selected artboard owns its timelines. The atlas reconstructs one timeline with two keyed properties and a movable playback work area.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=rive.timeline",
+    "authoredStateIds": [
+      "keys",
+      "scrubbed",
+      "work-area",
+      "settings"
+    ]
+  },
+  {
+    "id": "framer.breakpoint-canvas",
+    "title": "Breakpoint canvas and overrides",
+    "collection": "design",
+    "author": "Framer",
+    "pattern": "canvas",
+    "description": "Framer keeps breakpoints connected to one page. This reconstruction overrides one tablet property and uses illustrative frame widths.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=framer.breakpoint-canvas",
+    "authoredStateIds": [
+      "primary",
+      "inherited",
+      "override"
+    ]
+  },
+  {
+    "id": "framer.stack-grid",
+    "title": "Stack and grid layout",
+    "collection": "design",
+    "author": "Framer",
+    "pattern": "panel",
+    "description": "Framer Stacks arrange content along an axis and Grids align content in tracks. The reconstructed edition tiles show how the same items reflow.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=framer.stack-grid",
+    "authoredStateIds": [
+      "row",
+      "column",
+      "grid"
+    ]
+  },
+  {
+    "id": "framer.responsive-preview",
+    "title": "Responsive preview viewport",
+    "collection": "design",
+    "author": "Framer",
+    "pattern": "canvas",
+    "description": "Selecting a breakpoint and clicking Preview opens its width. The atlas reconstructs an editorial page at three example widths.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=framer.responsive-preview",
+    "authoredStateIds": [
+      "desktop",
+      "tablet",
+      "phone"
+    ]
+  },
+  {
+    "id": "framer.layout-guides",
+    "title": "Breakpoint layout guides",
+    "collection": "design",
+    "author": "Framer",
+    "pattern": "canvas",
+    "description": "A selected breakpoint owns its layout-grid settings. This reconstruction shows columns or rows over the same page design.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=framer.layout-guides",
+    "authoredStateIds": [
+      "hidden",
+      "columns",
+      "rows"
+    ]
+  },
+  {
+    "id": "affine.document-mode",
+    "title": "Page and Edgeless workspace",
+    "collection": "design",
+    "author": "AFFiNE",
+    "pattern": "canvas",
+    "description": "One field guide appears as flowing text or as independently positioned notes. The right outline recovers reading order on a spatial canvas.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=affine.document-mode",
+    "authoredStateIds": [
+      "page",
+      "edgeless",
+      "outline"
+    ]
+  },
+  {
+    "id": "affine.note-visibility",
+    "title": "Note visibility across views",
+    "collection": "design",
+    "author": "AFFiNE",
+    "pattern": "panel",
+    "description": "The note model admits three visibility values. A paired Page and Edgeless specimen makes each value’s consequence visible.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=affine.note-visibility",
+    "authoredStateIds": [
+      "both",
+      "canvas-only",
+      "page-only"
+    ]
+  },
+  {
+    "id": "affine.frame-order",
+    "title": "Frame sequence and presenter",
+    "collection": "design",
+    "author": "AFFiNE",
+    "pattern": "panel",
+    "description": "The frame panel orders an Edgeless presentation independently of the positions of its frames. The presenter follows that order.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=affine.frame-order",
+    "authoredStateIds": [
+      "frames",
+      "reordered",
+      "presenting"
+    ]
+  },
+  {
+    "id": "craft.nested-card",
+    "title": "Nested page and card",
+    "collection": "design",
+    "author": "Craft",
+    "pattern": "editor",
+    "description": "A nested page can appear as a compact title or a visual card inside its parent. Opening it reveals its own editable blocks.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=craft.nested-card",
+    "authoredStateIds": [
+      "page-link",
+      "card",
+      "opened"
+    ]
+  },
+  {
+    "id": "craft.document-sidebar",
+    "title": "Folder and document sidebars",
+    "collection": "design",
+    "author": "Craft",
+    "pattern": "sidebar",
+    "description": "Web and Windows expose separate folder and document sidebars. One follows workspace hierarchy while the other provides context for the open document.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=craft.document-sidebar",
+    "authoredStateIds": [
+      "folders",
+      "document",
+      "nested"
+    ]
+  },
+  {
+    "id": "craft.window-tabs",
+    "title": "Windows document tab strip",
+    "collection": "design",
+    "author": "Craft",
+    "pattern": "tabs",
+    "description": "Document tabs in a Windows window can be reordered, accessed through overflow, and managed with a tab-specific context menu.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=craft.window-tabs",
+    "authoredStateIds": [
+      "two-tabs",
+      "reordered",
+      "overflow",
+      "context-menu"
+    ]
+  },
+  {
+    "id": "foxglove.panel-layout",
+    "title": "Split layout and panel settings",
+    "collection": "trace",
+    "author": "Foxglove",
+    "pattern": "panel",
+    "description": "Panel titles own local actions. A single settings sidebar follows the selected panel across a split workspace.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=foxglove.panel-layout",
+    "authoredStateIds": [
+      "split",
+      "settings",
+      "expanded",
+      "restored"
+    ]
+  },
+  {
+    "id": "foxglove.tab-panel",
+    "title": "Grouping panels into tabs",
+    "collection": "trace",
+    "author": "Foxglove",
+    "pattern": "tabs",
+    "description": "One grouping action keeps selected panels together on a tab. A second creates one tab for each panel.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=foxglove.tab-panel",
+    "authoredStateIds": [
+      "selected-panels",
+      "grouped",
+      "separate",
+      "switched"
+    ]
+  },
+  {
+    "id": "foxglove.playback",
+    "title": "Recording playback and range",
+    "collection": "trace",
+    "author": "Foxglove",
+    "pattern": "timeline",
+    "description": "A recording-wide transport advances or seeks the log-time cursor. A range editor stages new playback bounds.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=foxglove.playback",
+    "authoredStateIds": [
+      "paused",
+      "playing",
+      "seek",
+      "range"
+    ]
+  },
+  {
+    "id": "foxglove.linked-plots",
+    "title": "Synchronized plot windows",
+    "collection": "trace",
+    "author": "Foxglove",
+    "pattern": "timeline",
+    "description": "Timestamp-based plot panels can share an x-axis zoom window while each series retains its own y scale.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=foxglove.linked-plots",
+    "authoredStateIds": [
+      "full",
+      "synced",
+      "local",
+      "hover"
+    ]
+  },
+  {
+    "id": "rerun.blueprint-tree",
+    "title": "Blueprint hierarchy and visibility",
+    "collection": "trace",
+    "author": "Rerun",
+    "pattern": "tree",
+    "description": "The left tree describes the viewport, its containers, views and data results. An entity can have different visibility in different views.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=rerun.blueprint-tree",
+    "authoredStateIds": [
+      "expanded",
+      "hover",
+      "hidden",
+      "reset"
+    ]
+  },
+  {
+    "id": "rerun.viewport-container",
+    "title": "Blueprint viewport container",
+    "collection": "trace",
+    "author": "Rerun",
+    "pattern": "canvas",
+    "description": "A blueprint container arranges its children horizontally, vertically, in a grid, or behind tabs.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=rerun.viewport-container",
+    "authoredStateIds": [
+      "horizontal",
+      "vertical",
+      "grid",
+      "tabs"
+    ]
+  },
+  {
+    "id": "rerun.selection-inspector",
+    "title": "Selection inspector and history",
+    "collection": "trace",
+    "author": "Rerun",
+    "pattern": "sidebar",
+    "description": "The selection inspector shows the selected item in context. Logged data follows the current time, while blueprint settings belong to the item's view.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=rerun.selection-inspector",
+    "authoredStateIds": [
+      "entity",
+      "instance",
+      "multiple",
+      "history"
+    ]
+  },
+  {
+    "id": "rerun.time-panel",
+    "title": "Time panel and event streams",
+    "collection": "trace",
+    "author": "Rerun",
+    "pattern": "timeline",
+    "description": "An entity tree and event rows share a horizontal time axis. The current timeline can be a frame sequence or another logged time dimension.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=rerun.time-panel",
+    "authoredStateIds": [
+      "streams",
+      "expanded",
+      "scrub",
+      "loop"
+    ]
+  },
+  {
+    "id": "zed.pane-group",
+    "title": "Split editor panes",
+    "collection": "design",
+    "author": "Zed",
+    "pattern": "editor",
+    "description": "A pane owns its tab strip and editor. A split replaces one leaf with an axis whose children can share unequal space.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=zed.pane-group",
+    "authoredStateIds": [
+      "split",
+      "single",
+      "resized"
+    ]
+  },
+  {
+    "id": "zed.panel-dock",
+    "title": "Panel dock",
+    "collection": "design",
+    "author": "Zed",
+    "pattern": "panel",
+    "description": "This reconstruction follows Zed’s terminal panel in its default bottom dock. Users can also place the panel at either side or open a terminal as a regular center tab.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=zed.panel-dock",
+    "authoredStateIds": [
+      "open",
+      "closed",
+      "zoomed"
+    ]
+  },
+  {
+    "id": "zed.search-multibuffer",
+    "title": "Search result multibuffer",
+    "collection": "design",
+    "author": "Zed",
+    "pattern": "editor",
+    "description": "Project search collects excerpts from different files into a single editable surface. A divider or command opens an excerpt in its source file.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=zed.search-multibuffer",
+    "authoredStateIds": [
+      "matches",
+      "no-matches",
+      "source-file"
+    ]
+  },
+  {
+    "id": "open-design.artifact-viewer",
+    "title": "Live artifact viewer",
+    "collection": "design",
+    "author": "OpenDesign",
+    "pattern": "tabs",
+    "description": "This reconstruction depicts OpenDesign 0.27.3’s specialized LiveArtifactViewer. Live artifacts expose preview, code, data and refresh history. Ordinary HTML files use a separate Preview/Code workflow.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=open-design.artifact-viewer",
+    "authoredStateIds": [
+      "preview",
+      "code",
+      "data",
+      "history"
+    ]
+  },
+  {
+    "id": "open-design.manual-inspector",
+    "title": "Floating edit inspector",
+    "collection": "design",
+    "author": "OpenDesign",
+    "pattern": "panel",
+    "description": "Manual editing starts with a clear canvas. Pinning an element opens its floating inspector. Choosing the empty canvas can open a separate page-styles card.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=open-design.manual-inspector",
+    "authoredStateIds": [
+      "target",
+      "canvas",
+      "page",
+      "dirty"
+    ]
+  },
+  {
+    "id": "open-design.review-comments",
+    "title": "Review pins and comment list",
+    "collection": "design",
+    "author": "OpenDesign",
+    "pattern": "sidebar",
+    "description": "Numbered pins connect comments to the preview. The review list can change order while the pin numbers keep identifying the same comments.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=open-design.review-comments",
+    "authoredStateIds": [
+      "listed",
+      "active",
+      "reordered",
+      "collapsed"
+    ]
+  },
+  {
+    "id": "motiff.auto-layout",
+    "title": "Auto-layout sizing inspector",
+    "collection": "design",
+    "author": "Motiff (historical)",
+    "pattern": "panel",
+    "description": "The historical Motiff editor exposed different size policies for a parent and its children. Width and height could follow separate rules.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=motiff.auto-layout",
+    "authoredStateIds": [
+      "hug",
+      "fill",
+      "fixed"
+    ]
+  },
+  {
+    "id": "motiff.ai-layout",
+    "title": "AI Layout structure mode",
+    "collection": "design",
+    "author": "Motiff (historical)",
+    "pattern": "canvas",
+    "description": "Motiff’s historical AI Layout tool inferred temporary groups for mobile screens. Exiting could discard the temporary structure or keep it for subsequent edits.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=motiff.ai-layout",
+    "authoredStateIds": [
+      "freeform",
+      "temporary",
+      "saved"
+    ]
+  },
+  {
+    "id": "motiff.spacing-inspector",
+    "title": "Gap & padding inspector",
+    "collection": "design",
+    "author": "Motiff (historical)",
+    "pattern": "panel",
+    "description": "The historical auto-layout inspector paired numeric spacing fields with on-canvas handles. A disclosure let designers enter four padding edges independently.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=motiff.spacing-inspector",
+    "authoredStateIds": [
+      "numeric",
+      "hover",
+      "independent"
+    ]
+  },
+  {
+    "id": "penpot.flex-layout",
+    "title": "Flex board & child positioning",
+    "collection": "design",
+    "author": "Penpot",
+    "pattern": "canvas",
+    "description": "A Penpot board can arrange children in a line or wrap them across lines. An absolutely positioned child leaves that flow.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=penpot.flex-layout",
+    "authoredStateIds": [
+      "row",
+      "wrap",
+      "absolute"
+    ]
+  },
+  {
+    "id": "penpot.grid-layout",
+    "title": "Grid tracks & named areas",
+    "collection": "design",
+    "author": "Penpot",
+    "pattern": "canvas",
+    "description": "Grid editing separates track dimensions from cell placement. Selecting Area exposes a field for the name of the selected region.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=penpot.grid-layout",
+    "authoredStateIds": [
+      "tracks",
+      "manual",
+      "area"
+    ]
+  },
+  {
+    "id": "penpot.inspect-panel",
+    "title": "Inspect sidebar & measurements",
+    "collection": "design",
+    "author": "Penpot",
+    "pattern": "sidebar",
+    "description": "A selected layer anchors Penpot’s inspector. Hovering another layer reveals distance, while the Code tab exposes styles and markup for the selection.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=penpot.inspect-panel",
+    "authoredStateIds": [
+      "info",
+      "distance",
+      "code"
+    ]
+  },
+  {
+    "id": "tldraw.camera",
+    "title": "Camera & zoom menu",
+    "collection": "design",
+    "author": "tldraw",
+    "pattern": "canvas",
+    "description": "A viewport can frame all page content or only selected shapes. Compare the bounds each command uses.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=tldraw.camera",
+    "authoredStateIds": [
+      "menu",
+      "fit",
+      "selection"
+    ]
+  },
+  {
+    "id": "tldraw.shared-styles",
+    "title": "Shared styles inspector",
+    "collection": "design",
+    "author": "tldraw",
+    "pattern": "panel",
+    "description": "A style can have one shared value or mixed values across the selected shapes.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=tldraw.shared-styles",
+    "authoredStateIds": [
+      "single",
+      "mixed",
+      "shared"
+    ]
+  },
+  {
+    "id": "spline-hana.interaction",
+    "title": "Rotate a layer in Hana",
+    "collection": "design",
+    "author": "Spline / Hana",
+    "pattern": "panel",
+    "description": "Hana: add 3D Transform to a layer in Effects. Hover the layer to reveal three rotation rings at its pivot. Drag one ring to rotate on that axis. Toggle the eye on the effect row to disable the transform and retain its values.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=spline-hana.interaction",
+    "authoredStateIds": [
+      "effect-enabled",
+      "pivot-rings",
+      "tilted-card",
+      "effect-disabled"
+    ]
+  },
+  {
+    "id": "jitter.interaction",
+    "title": "Add a Move action",
+    "collection": "design",
+    "author": "Jitter",
+    "pattern": "panel",
+    "description": "Select a layer. In Animate, choose New animation, Custom, then Move. The editor adds a timeline action. Select the action to reopen Animate and edit its parameters.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=jitter.interaction",
+    "authoredStateIds": [
+      "layer-selected",
+      "custom-picker",
+      "move-action"
+    ]
+  },
+  {
+    "id": "graphite.interaction",
+    "title": "Insert a Rectangle node",
+    "collection": "design",
+    "author": "Graphite",
+    "pattern": "panel",
+    "description": "Right-click empty space in the editable node graph. Search for Rectangle in the node catalog. Select it. The menu clears and the graph receives a new node positioned at the original creation point.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=graphite.interaction",
+    "authoredStateIds": [
+      "graph-ready",
+      "node-catalog",
+      "rectangle-inserted"
+    ]
+  },
+  {
+    "id": "excalidraw.interaction",
+    "title": "Group two selected shapes",
+    "collection": "design",
+    "author": "Excalidraw",
+    "pattern": "panel",
+    "description": "Select two separate elements and right-click within the selection. Choose Group selection. The menu closes, focus returns to the editor container, and the action updates both elements to share the selected group ID.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=excalidraw.interaction",
+    "authoredStateIds": [
+      "multi-selection",
+      "selection-menu",
+      "group-selected"
+    ]
+  },
+  {
+    "id": "heptabase.interaction",
+    "title": "Open a card as a popup, then a tab",
+    "collection": "design",
+    "author": "Heptabase",
+    "pattern": "panel",
+    "description": "Select a whiteboard card → Ctrl/Cmd+Enter opens that card in a popup → repeat Ctrl/Cmd+Enter inside the popup to open the card in a tab.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=heptabase.interaction",
+    "authoredStateIds": [
+      "board-selection",
+      "card-popup",
+      "card-tab"
+    ]
+  },
+  {
+    "id": "obsidian.interaction",
+    "title": "Connect cards and label the edge",
+    "collection": "design",
+    "author": "Obsidian",
+    "pattern": "panel",
+    "description": "Hover a card edge → drag the revealed circular handle to a second card → double-click the new edge → type a label → Escape or click the canvas to finish labeling.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=obsidian.interaction",
+    "authoredStateIds": [
+      "edge-handle",
+      "connected-cards",
+      "editing-label",
+      "labeled-edge"
+    ]
+  },
+  {
+    "id": "linear.interaction",
+    "title": "Save an issue draft",
+    "collection": "design",
+    "author": "Linear",
+    "pattern": "panel",
+    "description": "Press C → type a title in the issue composer → press Escape → save the draft in the confirmation modal → open Drafts in the sidebar. Navigating elsewhere from the composer follows a different retention path.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=linear.interaction",
+    "authoredStateIds": [
+      "issue-composer",
+      "draft-prompt",
+      "saved-draft"
+    ]
+  },
+  {
+    "id": "blender.interaction",
+    "title": "Add an Animation workspace through Menu Search",
+    "collection": "design",
+    "author": "Blender",
+    "pattern": "panel",
+    "description": "F3 → type Add Workspace → Return → G for General → A for Animation. The upstream UI simulation asserts that the current workspace is Animation.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=blender.interaction",
+    "authoredStateIds": [
+      "menu-search",
+      "workspace-menu",
+      "general-menu",
+      "animation-workspace"
+    ]
+  },
+  {
+    "id": "plasticity.interaction",
+    "title": "Fillet a solid edge",
+    "collection": "design",
+    "author": "Plasticity",
+    "pattern": "panel",
+    "description": "Select a solid edge → Fillet starts (or press B) → drag the yellow distance handle → confirm with OK or right-click. Positive distance rounds the edge; negative distance chamfers it.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=plasticity.interaction",
+    "authoredStateIds": [
+      "edge",
+      "preview",
+      "committed"
+    ]
+  },
+  {
+    "id": "bitwig-studio.interaction",
+    "title": "File a browser result in Favorites",
+    "collection": "design",
+    "author": "Bitwig Studio",
+    "pattern": "panel",
+    "description": "Open Pop-up Browser with + → type in Search → Tab accepts a source/filter suggestion → Down focuses results → 0 toggles the selected result’s favorite status. The collection marker changes.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=bitwig-studio.interaction",
+    "authoredStateIds": [
+      "search",
+      "result",
+      "favorite"
+    ]
+  },
+  {
+    "id": "rive.interaction",
+    "title": "Keep a viewport preview tab",
+    "collection": "design",
+    "author": "Rive",
+    "pattern": "panel",
+    "description": "Open a preview tab (italic label) → click or drag the tab to retain it → open another item. An unpinned preview would be replaced. Right-click a tab to choose which neighboring tabs to close.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=rive.interaction",
+    "authoredStateIds": [
+      "preview",
+      "kept",
+      "menu"
+    ]
+  },
+  {
+    "id": "framer.interaction",
+    "title": "Edit breakpoint typography",
+    "collection": "design",
+    "author": "Framer",
+    "pattern": "panel",
+    "description": "Open a text style in Assets → Edit Style modal → Add Breakpoint → edit Tablet line height. Bound text uses the shared style’s breakpoint-specific typography.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=framer.interaction",
+    "authoredStateIds": [
+      "style",
+      "dialog",
+      "tablet"
+    ]
+  },
+  {
+    "id": "penpot.interaction",
+    "title": "Show or hide a layer",
+    "collection": "design",
+    "author": "Penpot",
+    "pattern": "panel",
+    "description": "Hover a layer row → click its eye control → the shape disappears from the canvas and remains available in Layers → click the eye again to show it.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=penpot.interaction",
+    "authoredStateIds": [
+      "layer-visible",
+      "row-hover",
+      "layer-hidden"
+    ]
+  },
+  {
+    "id": "motiff.interaction",
+    "title": "Export a design to Figma",
+    "collection": "design",
+    "author": "Motiff (historical)",
+    "pattern": "panel",
+    "description": "Open a design document → open the editor menu → enter File → choose Save as Figma file… → import the exported .fig in Figma.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=motiff.interaction",
+    "authoredStateIds": [
+      "document-open",
+      "file-submenu",
+      "fig-exported"
+    ]
+  },
+  {
+    "id": "tldraw.interaction",
+    "title": "Lock the selected shape",
+    "collection": "design",
+    "author": "tldraw",
+    "pattern": "panel",
+    "description": "Select an unlocked shape → right-click → Edit → Toggle locked (or Shift+L) → shape becomes locked and selection clears. Right-click the locked shape to reach the unlock action.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=tldraw.interaction",
+    "authoredStateIds": [
+      "shape-selected",
+      "context-edit",
+      "shape-locked"
+    ]
+  },
+  {
+    "id": "affine.interaction",
+    "title": "Insert a database from a paragraph",
+    "collection": "design",
+    "author": "AFFiNE",
+    "pattern": "panel",
+    "description": "Focus an empty paragraph → type / → choose Table View → the empty line becomes a database table with a Title column and three rows.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=affine.interaction",
+    "authoredStateIds": [
+      "paragraph",
+      "slash-menu",
+      "table-view"
+    ]
+  },
+  {
+    "id": "craft.interaction",
+    "title": "Group blocks into a subpage",
+    "collection": "design",
+    "author": "Craft",
+    "pattern": "panel",
+    "description": "Select related blocks → press ⌘G to group them into a page → open the page to see the grouped blocks. Card style changes how the entry appears in the parent.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=craft.interaction",
+    "authoredStateIds": [
+      "blocks",
+      "grouped-page",
+      "inside-page"
+    ]
+  },
+  {
+    "id": "foxglove.interaction",
+    "title": "Retarget panel settings",
+    "collection": "trace",
+    "author": "Foxglove",
+    "pattern": "panel",
+    "description": "Use a panel toolbar cog or comma → settings sidebar opens and the selected panel gains a purple border → click another panel → the sidebar shows that panel’s settings.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=foxglove.interaction",
+    "authoredStateIds": [
+      "panel-layout",
+      "settings-3d",
+      "settings-plot"
+    ]
+  },
+  {
+    "id": "rerun.interaction",
+    "title": "Toggle blueprint view visibility",
+    "collection": "trace",
+    "author": "Rerun",
+    "pattern": "panel",
+    "description": "Hover a view in the Blueprint tree → the eye control appears → click to hide the view → click the eye again to restore it.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=rerun.interaction",
+    "authoredStateIds": [
+      "view-visible",
+      "eye-control",
+      "view-hidden"
+    ]
+  },
+  {
+    "id": "zed.interaction",
+    "title": "Rename a file in the project tree",
+    "collection": "design",
+    "author": "Zed",
+    "pattern": "panel",
+    "description": "Select sketch.rs in the project tree → F2 or row context menu › Rename → replace selected stem → Enter → renamed tree entry. Escape cancels.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=zed.interaction",
+    "authoredStateIds": [
+      "selected",
+      "row-menu",
+      "inline-edit",
+      "renamed"
+    ]
+  },
+  {
+    "id": "open-design.interaction",
+    "title": "Attach feedback to an HTML element",
+    "collection": "design",
+    "author": "OpenDesign",
+    "pattern": "panel",
+    "description": "Open an HTML artifact in Preview → Comment → pick a heading → type feedback in the element-anchored composer → save → reopen the saved marker.",
+    "states": 4,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=open-design.interaction",
+    "authoredStateIds": [
+      "preview",
+      "pick",
+      "composer",
+      "saved"
+    ]
+  },
+  {
+    "id": "atlas-templates.signal-track-actions",
+    "title": "Signal track hover actions",
+    "collection": "templates",
+    "author": "GUI3 templates",
+    "pattern": "toolbar",
+    "description": "A waveform track reveals visibility and pin controls on hover or keyboard focus. Their reserved space keeps the waveform aligned.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=atlas-templates.signal-track-actions",
+    "authoredStateIds": [
+      "idle",
+      "hover",
+      "focused"
+    ]
+  },
+  {
+    "id": "atlas-templates.track-settings",
+    "title": "Anchored track settings",
+    "collection": "templates",
+    "author": "GUI3 templates",
+    "pattern": "panel",
+    "description": "A settings button opens a compact form attached to the selected track. Invalid entries keep the form open and explain the allowed range.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=atlas-templates.track-settings",
+    "authoredStateIds": [
+      "closed",
+      "open",
+      "invalid"
+    ]
+  },
+  {
+    "id": "atlas-templates.mixed-selection",
+    "title": "Mixed-selection inspector",
+    "collection": "templates",
+    "author": "GUI3 templates",
+    "pattern": "panel",
+    "description": "A properties inspector derives the stroke width from the selected signals. A batch edit changes only the selected tracks.",
+    "states": 3,
+    "live": false,
+    "route": "../gui3-atlas-framework.html#container=atlas-templates.mixed-selection",
+    "authoredStateIds": [
+      "single",
+      "mixed",
+      "applied"
+    ]
+  },
+  {
+    "id": "gui3.routing-matrix",
+    "title": "Routing matrix & row detail",
+    "collection": "engineering",
+    "author": "GUI3",
+    "pattern": "table",
+    "description": "Find an endpoint across producer, consumer and transport, then inspect its route.",
+    "states": 0,
+    "live": true,
+    "route": "../gui3-atlas-framework.html#container=gui3.routing-matrix",
+    "authoredStateIds": []
+  },
+  {
+    "id": "gui3.source-browser",
+    "title": "Source tree & code viewer",
+    "collection": "engineering",
+    "author": "GUI3",
+    "pattern": "tree",
+    "description": "Open a source file beside its directory tree and navigate to a specific line.",
+    "states": 0,
+    "live": true,
+    "route": "../gui3-atlas-framework.html#container=gui3.source-browser",
+    "authoredStateIds": []
+  },
+  {
+    "id": "gui3.decision-inspector",
+    "title": "Decision form & result inspector",
+    "collection": "engineering",
+    "author": "GUI3",
+    "pattern": "panel",
+    "description": "Choose a task lifetime and data volume to inspect a placement rule.",
+    "states": 0,
+    "live": true,
+    "route": "../gui3-atlas-framework.html#container=gui3.decision-inspector",
+    "authoredStateIds": []
+  },
+  {
+    "id": "gui3.problems-panel",
+    "title": "Problems panel & source location",
+    "collection": "engineering",
+    "author": "GUI3",
+    "pattern": "panel",
+    "description": "Filter diagnostics by severity and follow a problem to its source location.",
+    "states": 0,
+    "live": true,
+    "route": "../gui3-atlas-framework.html#container=gui3.problems-panel",
+    "authoredStateIds": []
+  }
+]

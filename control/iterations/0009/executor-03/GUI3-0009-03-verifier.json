@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "gui3-release-verification/v1",
+  "overallStatus": "missing_input",
+  "exitCode": 2,
+  "release": "2026-12-01-r5",
+  "inputsUntouched": true,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "inputs": {
+    "selection": {
+      "path": "../controls/GUI3-r5-selection.json",
+      "sha256": "70f03e36ed8216756d96598d191549f5116823fb28cfc7fbe22b1bb8c0695421"
+    },
+    "runtimeZip": {
+      "supplied": true,
+      "path": "../release/GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip",
+      "exists": false
+    },
+    "repoZip": {
+      "supplied": true,
+      "path": "../release/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip",
+      "exists": true,
+      "bytes": 7976065,
+      "sha256": "11fabd5405cc5c7a0132e56be96ac65192934007e1d2f3a442ba110776190c57"
+    },
+    "bundle": {
+      "supplied": true,
+      "path": "../release/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle",
+      "exists": false
+    },
+    "checksums": {
+      "supplied": true,
+      "path": "../release/GUI3-Latest-Standard-2026-12-01-r5.sha256",
+      "exists": true,
+      "bytes": 358,
+      "sha256": "b96ee0a8103e9c0e23028feccd541a0b08cdddbcdfbe7a21feb57b59998a7c0a"
+    },
+    "driveInventory": {
+      "supplied": true,
+      "path": "../controls/GUI3-r5-drive-inventory.json",
+      "exists": true,
+      "bytes": 41293,
+      "sha256": "a2f15fc7e4141d6f4401adc0379e92f9e46122e0197d8ce9b4f1045529aadd82"
+    }
+  },
+  "sections": {
+    "outer_receipt": {
+      "status": "partial_blocked",
+      "receiptSha256": "b96ee0a8103e9c0e23028feccd541a0b08cdddbcdfbe7a21feb57b59998a7c0a",
+      "entries": {
+        "runtime_zip": {
+          "receiptFilename": "GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip",
+          "expectedSha256": "72359fb765457c19493fa38a268a6df01273bda0d39bcc8f24e83d897274ea39",
+          "status": "missing_local_file"
+        },
+        "repo_zip": {
+          "receiptFilename": "GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip",
+          "expectedSha256": "11fabd5405cc5c7a0132e56be96ac65192934007e1d2f3a442ba110776190c57",
+          "localFilename": "GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip",
+          "observedSha256": "11fabd5405cc5c7a0132e56be96ac65192934007e1d2f3a442ba110776190c57",
+          "bytes": 7976065,
+          "status": "passed"
+        },
+        "bundle": {
+          "receiptFilename": "GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle",
+          "expectedSha256": "e7461b1b288b17b6f9ca171fa715b7a1de8dade3a0a621f80a0253f165b72d32",
+          "status": "missing_local_file"
+        }
+      }
+    },
+    "runtime_membership": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "runtime_hashes": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "packages": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "demos": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "compatibility": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "references": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "held_exclusions": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "git_parity": {
+      "tag": "release/repo-2026-12-01-r5",
+      "repoZipTrackedFiles": 2113,
+      "repoZipTree": "a388390d65d9bb4f3720c91554321b701d8497e8",
+      "repoZipComment": "6db2fa4720dd21761ae8a3631e52c732efa4282a",
+      "repoZipRootCheckExitCode": 0,
+      "bundleStatus": "blocked",
+      "status": "blocked"
+    },
+    "drive_snapshot": {
+      "status": "passed",
+      "observationMode": "offline_snapshot",
+      "capturedAt": "2026-11-30T19:00:06Z",
+      "observedItemCount": 112,
+      "liveDriveObservation": {
+        "status": "unverified",
+        "mode": "offline_no_credentials",
+        "detail": "Offline verifier performs zero live Google Drive API requests; Drive checks use the supplied dated snapshot."
+      }
+    },
+    "strict_consumer_replay": {
+      "status": "untested",
+      "detail": "Replay requires successful file and selection checks."
+    }
+  },
+  "findingCount": 2,
+  "findings": [
+    {
+      "layer": "inputs",
+      "severity": "error",
+      "code": "MISSING_REQUIRED_INPUT",
+      "target": "../release/GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip",
+      "expected": "existing file for --runtime-zip",
+      "observed": "missing",
+      "message": "Required input file '../release/GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip' (--runtime-zip) was not found."
+    },
+    {
+      "layer": "inputs",
+      "severity": "error",
+      "code": "MISSING_REQUIRED_INPUT",
+      "target": "../release/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle",
+      "expected": "existing file for --bundle",
+      "observed": "missing",
+      "message": "Required input file '../release/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle' (--bundle) was not found."
+    }
+  ]
+}

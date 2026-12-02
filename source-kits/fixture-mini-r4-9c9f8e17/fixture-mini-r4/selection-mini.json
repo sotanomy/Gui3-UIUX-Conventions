@@ -1,0 +1,354 @@
+{
+  "schemaVersion": "gui3.release-selection.v1",
+  "releaseId": "2026-11-30-mini-r4",
+  "frozenAtUtc": "2026-11-30T12:48:47Z",
+  "authority": {
+    "selfApprovalForbidden": true,
+    "rule": "Miniature fixture mirror of selection-r4.json schema gui3.release-selection.v1."
+  },
+  "releaseDownloads": {
+    "latestStandardRootFolderId": "mini-latest-root",
+    "releaseParentFolderId": "mini-releases-folder",
+    "expectedDirectChildCount": 4,
+    "externalReceiptListsExactly": [
+      "GUI3-Mini-Working-Release-2026-11-30-r4.zip",
+      "GUI3-Mini-Repository-2026-11-30-r4.zip",
+      "GUI3-Mini-Repository-2026-11-30-r4.bundle"
+    ],
+    "files": {
+      "runtimeZip": {
+        "filename": "GUI3-Mini-Working-Release-2026-11-30-r4.zip",
+        "driveId": "mini-rt-zip",
+        "parentId": "mini-releases-folder",
+        "bytes": 4412,
+        "sha256": "8c2a2674f61867c16e52b68e711d087793fc4acb73c8f3bc54d957248221a684"
+      },
+      "repositoryZip": {
+        "filename": "GUI3-Mini-Repository-2026-11-30-r4.zip",
+        "driveId": "mini-repo-zip",
+        "parentId": "mini-releases-folder",
+        "bytes": 2256,
+        "sha256": "2d258dd5d0b4d6be6c4a00b35dc2de825bb26264ba49f58a0de6ce6e28a5f61b"
+      },
+      "gitBundle": {
+        "filename": "GUI3-Mini-Repository-2026-11-30-r4.bundle",
+        "driveId": "mini-bundle",
+        "parentId": "mini-releases-folder",
+        "bytes": 1697,
+        "sha256": "7844387e2db1c60fa52491078eebab34fdeb5e1b24a0b33ace6cb62d30d3b8a1"
+      },
+      "checksumReceipt": {
+        "filename": "GUI3-Mini-2026-11-30-r4.sha256",
+        "driveId": "mini-sha256",
+        "parentId": "mini-releases-folder",
+        "bytes": 323,
+        "observedFileSha256": "009820d81967bc0e1483bf20c70b0503f79c37977b6a663b258cba714448e21d"
+      }
+    }
+  },
+  "gitDelivery": {
+    "defaultBranch": "main",
+    "releaseTag": "release/repo-2026-11-30-mini-r4",
+    "peeledTagRef": "refs/tags/release/repo-2026-11-30-mini-r4",
+    "previousTag": "release/repo-2026-11-30-mini-r3.1",
+    "previousCommitOid": "c1c684e769318764729e6b8eb46522a3209dbf24",
+    "commitOid": "a11fa93ab1203c607592a47c70a6ea21f0911b6f",
+    "treeOid": "685fe683948400a0717d352126baeb382b5a6a39",
+    "trackedPathCount": 5,
+    "requiredAdvertisedRefs": [
+      "HEAD",
+      "refs/heads/main",
+      "refs/tags/release/repo-2026-11-30-mini-r3.1",
+      "refs/tags/release/repo-2026-11-30-mini-r4"
+    ]
+  },
+  "counts": {
+    "selectedNpmPackages": 2,
+    "dedicatedOfflineDemos": 2,
+    "formalMaturityPins": 1,
+    "sharedHostCompatibilityTarballs": 1,
+    "lockedExternalPeerTarballs": 0,
+    "heldPackagesInDev": 1,
+    "releaseManifestEntries": 9,
+    "runtimeBookkeepingFiles": 2,
+    "runtimeZipTotalMembers": 11,
+    "internalSha256SumsEntries": 10
+  },
+  "formalPins": [
+    {
+      "packageKey": "gui3-charts",
+      "npmName": "@gui3/charts",
+      "pinnedVersion": "0.1.0",
+      "tarballSha256": "30cfb5b83185edf0fc1f878a5f0a54c84205d160ad9b6fc4927344b9a23056ba"
+    }
+  ],
+  "selectedPackages": [
+    {
+      "packageKey": "gui3-charts",
+      "npmName": "@gui3/charts",
+      "version": "0.1.0",
+      "isFormalPin": true,
+      "formalPin": "0.1.0",
+      "repoDirectory": "packages/gui3-charts",
+      "zipDirectory": "packages/gui3-charts",
+      "driveRegistration": {
+        "latestRegisteredFolderId": "mini-folder-charts",
+        "latestRegisteredParentId": "mini-latest-root",
+        "nestedUnderPackageKey": null
+      },
+      "tarball": {
+        "filename": "gui3-charts-0.1.0.tgz",
+        "zipMember": "packages/gui3-charts/gui3-charts-0.1.0.tgz",
+        "bytes": 271,
+        "sha256": "30cfb5b83185edf0fc1f878a5f0a54c84205d160ad9b6fc4927344b9a23056ba",
+        "latestDriveId": "mini-lat-charts-tgz"
+      },
+      "dedicatedDemo": {
+        "filename": "GUI3-Charts-Atlas-0.1.0.html",
+        "zipMember": "packages/gui3-charts/GUI3-Charts-Atlas-0.1.0.html",
+        "bytes": 91,
+        "sha256": "9fdbc238875f21239e9b93103f63ef3b24c1ccedd68c57416210ac9bd5da533f",
+        "latestDriveId": "mini-lat-charts-html"
+      }
+    },
+    {
+      "packageKey": "gui3-echarts-offline-bridge",
+      "npmName": "@gui3/echarts-offline-bridge",
+      "version": "5.6.1",
+      "isFormalPin": false,
+      "formalPin": null,
+      "repoDirectory": "packages/gui3-echarts-offline-bridge",
+      "zipDirectory": "packages/gui3-echarts-offline-bridge",
+      "driveRegistration": {
+        "latestRegisteredFolderId": "mini-folder-bridge",
+        "latestRegisteredParentId": "mini-folder-charts",
+        "nestedUnderPackageKey": "gui3-charts"
+      },
+      "tarball": {
+        "filename": "gui3-echarts-offline-bridge-5.6.1.tgz",
+        "zipMember": "packages/gui3-echarts-offline-bridge/gui3-echarts-offline-bridge-5.6.1.tgz",
+        "bytes": 247,
+        "sha256": "943319f9acf035eac02ad2f4bae6e888cbb270495032d8e23de3a60ad0ec77c4",
+        "latestDriveId": "mini-lat-bridge-tgz"
+      },
+      "dedicatedDemo": {
+        "filename": "GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+        "zipMember": "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+        "bytes": 91,
+        "sha256": "98be2ab6885a94b10b7c7ccf70e067db71e0dd4ffad96bf4319dc21ff0b49112",
+        "latestDriveId": "mini-lat-bridge-html"
+      }
+    }
+  ],
+  "chartsBridgeOwnershipRule": {
+    "owningPackageKey": "gui3-charts",
+    "owningLatestFolderId": "mini-folder-charts",
+    "bridgePackageKey": "gui3-echarts-offline-bridge",
+    "bridgeLatestFolderId": "mini-folder-bridge",
+    "requiredDriveParentId": "mini-folder-charts",
+    "forbiddenDriveParentIds": [
+      "mini-latest-root"
+    ],
+    "maxBridgeFoldersInLatestRoot": 1,
+    "bridgeZipDirectory": "packages/gui3-echarts-offline-bridge",
+    "bridgeRepoDirectory": "packages/gui3-echarts-offline-bridge",
+    "countAsDistinctSelectedNpmIdentity": true
+  },
+  "uiContainerReferenceRule": {
+    "folderId": "mini-folder-ui-container-atlas",
+    "parentFolderId": "mini-folder-containers",
+    "includedInteractiveHtml": {
+      "filename": "ui-container-atlas-v0.8.1.html",
+      "driveId": "mini-ui-html",
+      "zipMember": "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1.html",
+      "bytes": 95,
+      "sha256": "aca3540d4e42e5555f58fb5e6bbf28d056263adb034c8bc54b9ab02ee81f51fc",
+      "requiredInRuntimeZip": true
+    },
+    "includedEditableSource": {
+      "filename": "ui-container-atlas-v0.8.1-source.zip",
+      "driveId": "mini-ui-src",
+      "zipMember": "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1-source.zip",
+      "bytes": 161,
+      "sha256": "3d390395a6621602152bbd1b05a2602e982546cb2a0b3a54d62691caef4bb25d",
+      "requiredInRuntimeZip": true
+    },
+    "optionalExternalStaticExport": {
+      "filename": "ui-container-atlas-v0.8.1-html.zip",
+      "driveId": "mini-ui-ext-zip",
+      "bytes": 25962112,
+      "sha256": "33d45fd25df57116e26674dc7a45cf600ec2f0e25344c6c180de95dab198a834",
+      "requiredInRuntimeZip": false,
+      "mustBeExcludedFromConsumerRuntimeZip": true
+    }
+  },
+  "compatibilityInputs": {
+    "containersAlpha3": {
+      "npmName": "@gui3/containers",
+      "version": "0.1.0-alpha.3",
+      "zipMember": "compatibility/gui3-containers-0.1.0-alpha.3.tgz",
+      "bytes": 244,
+      "sha256": "36f2f78c7758efd46514db1af062592106f753dd552b36655ab83e0bd4c74cca",
+      "latestDriveId": "mini-lat-containers-a3"
+    }
+  },
+  "heldAndForbiddenInRelease": {
+    "heldPackages": [
+      {
+        "packageKey": "gui3-patterns",
+        "npmName": "@gui3/patterns",
+        "version": "0.1.0-alpha.1",
+        "disposition": "QA hold"
+      }
+    ],
+    "unlistedFilePolicy": "REJECT_ANY_UNLISTED_MEMBER"
+  },
+  "expectedRuntimeEntries": [
+    {
+      "entryId": "generated:START-HERE.html",
+      "role": "generated_release_start_page_html",
+      "verificationMode": "generated_instruction_listed_in_manifest_and_sha256sums",
+      "inReleaseManifest": true,
+      "inSha256Sums": true,
+      "zipMember": "START-HERE.html",
+      "allowedMemberPatterns": [
+        "START-HERE.html"
+      ],
+      "sha256": null
+    },
+    {
+      "entryId": "generated:README.md",
+      "role": "generated_release_readme",
+      "verificationMode": "generated_instruction_listed_in_manifest_and_sha256sums",
+      "inReleaseManifest": true,
+      "inSha256Sums": true,
+      "zipMember": "README.md",
+      "allowedMemberPatterns": [
+        "README.md"
+      ],
+      "sha256": null
+    },
+    {
+      "entryId": "drive:mini-lat-charts-tgz",
+      "role": "selected_package_tarball",
+      "verificationMode": "exact_sha256",
+      "inReleaseManifest": true,
+      "inSha256Sums": true,
+      "zipMember": "packages/gui3-charts/gui3-charts-0.1.0.tgz",
+      "allowedMemberPatterns": [
+        "packages/gui3-charts/gui3-charts-0.1.0.tgz"
+      ],
+      "bytes": 271,
+      "sha256": "30cfb5b83185edf0fc1f878a5f0a54c84205d160ad9b6fc4927344b9a23056ba",
+      "driveId": "mini-lat-charts-tgz"
+    },
+    {
+      "entryId": "drive:mini-lat-charts-html",
+      "role": "dedicated_package_demo_html",
+      "verificationMode": "exact_sha256",
+      "inReleaseManifest": true,
+      "inSha256Sums": true,
+      "zipMember": "packages/gui3-charts/GUI3-Charts-Atlas-0.1.0.html",
+      "allowedMemberPatterns": [
+        "packages/gui3-charts/GUI3-Charts-Atlas-0.1.0.html"
+      ],
+      "bytes": 91,
+      "sha256": "9fdbc238875f21239e9b93103f63ef3b24c1ccedd68c57416210ac9bd5da533f",
+      "driveId": "mini-lat-charts-html"
+    },
+    {
+      "entryId": "drive:mini-lat-bridge-tgz",
+      "role": "selected_package_tarball",
+      "verificationMode": "exact_sha256",
+      "inReleaseManifest": true,
+      "inSha256Sums": true,
+      "zipMember": "packages/gui3-echarts-offline-bridge/gui3-echarts-offline-bridge-5.6.1.tgz",
+      "allowedMemberPatterns": [
+        "packages/gui3-echarts-offline-bridge/gui3-echarts-offline-bridge-5.6.1.tgz"
+      ],
+      "bytes": 247,
+      "sha256": "943319f9acf035eac02ad2f4bae6e888cbb270495032d8e23de3a60ad0ec77c4",
+      "driveId": "mini-lat-bridge-tgz"
+    },
+    {
+      "entryId": "drive:mini-lat-bridge-html",
+      "role": "dedicated_package_demo_html",
+      "verificationMode": "exact_sha256",
+      "inReleaseManifest": true,
+      "inSha256Sums": true,
+      "zipMember": "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+      "allowedMemberPatterns": [
+        "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html"
+      ],
+      "bytes": 91,
+      "sha256": "98be2ab6885a94b10b7c7ccf70e067db71e0dd4ffad96bf4319dc21ff0b49112",
+      "driveId": "mini-lat-bridge-html"
+    },
+    {
+      "entryId": "drive:mini-lat-containers-a3",
+      "role": "shared_host_compatibility_tarball",
+      "verificationMode": "exact_sha256",
+      "inReleaseManifest": true,
+      "inSha256Sums": true,
+      "zipMember": "compatibility/gui3-containers-0.1.0-alpha.3.tgz",
+      "allowedMemberPatterns": [
+        "compatibility/gui3-containers-0.1.0-alpha.3.tgz"
+      ],
+      "bytes": 244,
+      "sha256": "36f2f78c7758efd46514db1af062592106f753dd552b36655ab83e0bd4c74cca",
+      "driveId": "mini-lat-containers-a3"
+    },
+    {
+      "entryId": "drive:mini-ui-html",
+      "role": "adopted_reference_interactive_html",
+      "verificationMode": "exact_sha256",
+      "inReleaseManifest": true,
+      "inSha256Sums": true,
+      "zipMember": "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1.html",
+      "allowedMemberPatterns": [
+        "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1.html"
+      ],
+      "bytes": 95,
+      "sha256": "aca3540d4e42e5555f58fb5e6bbf28d056263adb034c8bc54b9ab02ee81f51fc",
+      "driveId": "mini-ui-html"
+    },
+    {
+      "entryId": "drive:mini-ui-src",
+      "role": "adopted_reference_source_archive",
+      "verificationMode": "exact_sha256",
+      "inReleaseManifest": true,
+      "inSha256Sums": true,
+      "zipMember": "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1-source.zip",
+      "allowedMemberPatterns": [
+        "packages/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1-source.zip"
+      ],
+      "bytes": 161,
+      "sha256": "3d390395a6621602152bbd1b05a2602e982546cb2a0b3a54d62691caef4bb25d",
+      "driveId": "mini-ui-src"
+    },
+    {
+      "entryId": "bookkeeping:release-manifest.json",
+      "role": "runtime_release_manifest",
+      "verificationMode": "bookkeeping_manifest_checked_against_owner_selection",
+      "inReleaseManifest": false,
+      "inSha256Sums": true,
+      "zipMember": "release-manifest.json",
+      "allowedMemberPatterns": [
+        "release-manifest.json"
+      ],
+      "sha256": null
+    },
+    {
+      "entryId": "bookkeeping:SHA256SUMS.txt",
+      "role": "runtime_internal_checksum_list",
+      "verificationMode": "bookkeeping_checksum_list_verifying_99_siblings",
+      "inReleaseManifest": false,
+      "inSha256Sums": false,
+      "zipMember": "SHA256SUMS.txt",
+      "allowedMemberPatterns": [
+        "SHA256SUMS.txt"
+      ],
+      "sha256": null
+    }
+  ]
+}

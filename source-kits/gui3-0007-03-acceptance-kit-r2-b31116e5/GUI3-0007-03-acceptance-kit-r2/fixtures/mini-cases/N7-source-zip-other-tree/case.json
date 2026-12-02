@@ -1,0 +1,31 @@
+{
+  "expect": "fail",
+  "layer": "source tree (repo ZIP vs recorded tree / bundle)",
+  "blessed": true,
+  "log": [
+    "repository ZIP replaced by bytes of alt-tree-GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip",
+    "test-only outer receipt: GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip -> ed4056ebfae4a7083fa82ad7653fd43f35b6a00fac9fb100bba47ba297340ae5",
+    "test-only snapshot: releases/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip node(s) ['MINI-release-file-1'] digest/bytes set to the candidate file"
+  ],
+  "change": "repo ZIP from a different Git tree under the expected name, with a matching test receipt",
+  "mustMention": [
+    [
+      "GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip",
+      "tree"
+    ]
+  ],
+  "id": "N7-source-zip-other-tree",
+  "inputs": {
+    "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "18d7ff8e189c62c43d032525e2e7cf7adf90d64bbbf19c6aba5d3bdf7eaee8ff",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "ed4056ebfae4a7083fa82ad7653fd43f35b6a00fac9fb100bba47ba297340ae5",
+    "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "a40b43d55e3864c9c1c8dfe4a58f6f0a8c80f5ab55e538d3f10a98420bf4161e",
+    "drive-inventory.json": "4934704693e0b7991f5dd261447ee78b663a2ad53b80bfb4b2c887fba9407d77"
+  },
+  "delivery": {
+    "receipt": "GUI3-Mini-Fixture-2026-11-30-m1.sha256",
+    "runtime": "GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip",
+    "repo": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip",
+    "bundle": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle"
+  }
+}

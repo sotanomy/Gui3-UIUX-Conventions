@@ -1,0 +1,393 @@
+{
+  "environment": {
+    "date": "2026-11-30T16:40:42+00:00",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "node": "v24.22.3",
+    "git": "git version 2.56.1",
+    "offline": true
+  },
+  "checkerRev": "02 commit 365be2f949ab45eb64ed1dc10f52ca3a8e76a5e0; exact patch SHA-256 b96b7b6deb1894a61e550cb95317207131e677429d229eee3459564c4e179c04; detached diagnostic tree",
+  "checkerCmd": "python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir {release} --selection {selection} --drive-inventory {inventory} --json-out {report}",
+  "selection": {
+    "path": "/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json",
+    "sha256": "da1c4df5c91dccd8b4dc2d5d8b5bf6ef32bacccca8d045e1e776fc881b2db7a8",
+    "label": "01 selection-r4.json 1WfMSDSBz6jvEfsG_j6ArMkQv-HhwBw_a"
+  },
+  "passed": 0,
+  "total": 13,
+  "rows": [
+    {
+      "case": "N1-raw-bridge-qa-blessed",
+      "change": "added raw bridge QA capture packages/gui3-echarts-offline-bridge/before-5.6.0-f1-index4.svg and rebuilt the candidate manifest, SHA256SUMS and outer receipt",
+      "layer": "selection membership (independent selection)",
+      "expect": "fail",
+      "command": "unshare -rn python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N1-raw-bridge-qa-blessed/release --selection /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json --drive-inventory /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N1-raw-bridge-qa-blessed/drive-inventory.json --json-out /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/matrix-04-diagnostic/N1-raw-bridge-qa-blessed.report.json",
+      "exit": 2,
+      "seconds": 0.06,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "packages/gui3-echarts-offline-bridge/before-5.6.0-f1-index4.svg"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "0e0e3cf6176532f776343035c4adb7c451766108db31831a32e72aeed51d5d62",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip": "5845fdb87c44d0f9f2459196ebc6543f42f0a6405ca37b272e551ca7032e50af",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "41bbfa005c553f1db22c1982a92aa389e1179eaeee76ad1639a646f3af2bd73e"
+      },
+      "reportSha256": "437befcc90f32536e8d1a0da6dbbc642e442cfdb03462479a172a80738fdf937"
+    },
+    {
+      "case": "N2-ordinary-unapproved-blessed",
+      "change": "added innocuous packages/gui3-tree/notes.md and rebuilt manifest, sums, receipt",
+      "layer": "selection membership (no Dev filename pattern)",
+      "expect": "fail",
+      "command": "unshare -rn python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N2-ordinary-unapproved-blessed/release --selection /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json --drive-inventory /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N2-ordinary-unapproved-blessed/drive-inventory.json --json-out /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/matrix-04-diagnostic/N2-ordinary-unapproved-blessed.report.json",
+      "exit": 2,
+      "seconds": 0.06,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "packages/gui3-tree/notes.md"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "1ac1c1a41cd056cd86c6aa9dbb0853a9c407988fc9b663936ec79ad4a92c5d84",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip": "7eb8952f97a7d2dc8e756aec9b9efca3513cc58cafcc9d575b21e3b7f60fbfeb",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "66b43aa6116078dd5793a7d97d5fa7b4c92429c4b0c7582cf90d47770ce1c4f3"
+      },
+      "reportSha256": "437befcc90f32536e8d1a0da6dbbc642e442cfdb03462479a172a80738fdf937"
+    },
+    {
+      "case": "N3-missing-demo",
+      "change": "removed packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html; manifest, sums and receipt rebuilt",
+      "layer": "required dedicated demo (independent selection)",
+      "expect": "fail",
+      "command": "unshare -rn python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N3-missing-demo/release --selection /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json --drive-inventory /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N3-missing-demo/drive-inventory.json --json-out /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/matrix-04-diagnostic/N3-missing-demo.report.json",
+      "exit": 2,
+      "seconds": 0.06,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "@gui3/table"
+        ],
+        [
+          "packages/gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html",
+          "GUI3-N10-Table-Atlas-0.1.0-alpha.2.html"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "1a5f6cf9619ee007cb47a73bd761d3fa85a7cf1b0851ed53a7e291b81630f0d8",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip": "b46d441533e88acbab9a99a9d85b4ad62174d688c308d7292c44bc14acff0e4d",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "60d27907c32e6622a619e2ee64b4d2fd4b2c9f6ae5bff14ab46e9f04b71ddb09"
+      },
+      "reportSha256": "437befcc90f32536e8d1a0da6dbbc642e442cfdb03462479a172a80738fdf937"
+    },
+    {
+      "case": "N4-held-patterns-tarball",
+      "change": "added held @gui3/patterns 0.1.0-alpha.1 tarball (sha256 be066edb8017f9b4e30ef3a0377766bfbc17599401a0660cdbafd135f460aaab) and rebuilt manifest, sums, receipt",
+      "layer": "held package identity",
+      "expect": "fail",
+      "command": "unshare -rn python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N4-held-patterns-tarball/release --selection /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json --drive-inventory /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N4-held-patterns-tarball/drive-inventory.json --json-out /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/matrix-04-diagnostic/N4-held-patterns-tarball.report.json",
+      "exit": 2,
+      "seconds": 0.07,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "@gui3/patterns",
+          "gui3-patterns",
+          "packages/gui3-patterns/gui3-patterns-0.1.0-alpha.1.tgz"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "6cdf204403792980d97f073355492551abf29ae57f37754b83ffcab43ffd0698",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip": "da1945cf96944f11e9110affe362feefd6bb67aac982df0cd4791257772a7c70",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "98ace280bdd147f43ec4f3c03c1f184ba0358627533875a55de8bcf22d46eece"
+      },
+      "reportSha256": "437befcc90f32536e8d1a0da6dbbc642e442cfdb03462479a172a80738fdf937"
+    },
+    {
+      "case": "N5a-bridge-misplaced-parent",
+      "change": "bridge folder re-parented from Charts to the Latest root in the copied snapshot",
+      "layer": "Drive ownership (snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N5a-bridge-misplaced-parent/release --selection /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json --drive-inventory /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N5a-bridge-misplaced-parent/drive-inventory.json --json-out /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/matrix-04-diagnostic/N5a-bridge-misplaced-parent.report.json",
+      "exit": 2,
+      "seconds": 0.06,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "1SIFPI1EN5LiH7UMcvu9nIBUI0d-nkk9M"
+        ],
+        [
+          "1WPH7SUjZJJa1ENrkWTAaWk3R0JYpMDF7",
+          "1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK",
+          "parent"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip": "99eb908dfa9444c9e1f336f1b6db65533c786e5be4a00a813bfd37271e863f17",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "350ec1dc72b1cd3f29e89b943bb1847f77620f9b3b679c3f448709fcf0236198"
+      },
+      "reportSha256": "437befcc90f32536e8d1a0da6dbbc642e442cfdb03462479a172a80738fdf937"
+    },
+    {
+      "case": "N5b-bridge-duplicated",
+      "change": "second gui3-echarts-offline-bridge folder (with copied children) at the Latest root",
+      "layer": "Drive ownership (snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N5b-bridge-duplicated/release --selection /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json --drive-inventory /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N5b-bridge-duplicated/drive-inventory.json --json-out /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/matrix-04-diagnostic/N5b-bridge-duplicated.report.json",
+      "exit": 2,
+      "seconds": 0.11,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "FIXTURE03-duplicate-bridge-folder",
+          "duplicate",
+          "more than one"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip": "99eb908dfa9444c9e1f336f1b6db65533c786e5be4a00a813bfd37271e863f17",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "76e2ab64e451757e4e4ee8bd48e5408b9aa9d141d1f172273b40cd620c342eb3"
+      },
+      "reportSha256": "437befcc90f32536e8d1a0da6dbbc642e442cfdb03462479a172a80738fdf937"
+    },
+    {
+      "case": "N6-changed-tarball-blessed",
+      "change": "one byte changed inside packages/gui3-charts/gui3-charts-0.1.0.tgz (same name/version); all candidate digests, sums and receipt updated",
+      "layer": "package tarball identity (independent selection)",
+      "expect": "fail",
+      "command": "unshare -rn python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N6-changed-tarball-blessed/release --selection /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json --drive-inventory /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N6-changed-tarball-blessed/drive-inventory.json --json-out /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/matrix-04-diagnostic/N6-changed-tarball-blessed.report.json",
+      "exit": 2,
+      "seconds": 0.1,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "@gui3/charts",
+          "packages/gui3-charts/gui3-charts-0.1.0.tgz"
+        ],
+        [
+          "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "424ee5f762205117de132d9938135f0c71e5dffb4be8145595539c5ccc4221a3",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip": "18d6e5e6ded8dc73717bd281473def9669a16969f465a1b884c0afaaf17dd30f",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "4f16e8015e88ec2f78d0e2cb99c687901521ea72fa3a01390e7942510d22e182"
+      },
+      "reportSha256": "437befcc90f32536e8d1a0da6dbbc642e442cfdb03462479a172a80738fdf937"
+    },
+    {
+      "case": "N7-source-zip-other-tree",
+      "change": "repo ZIP from a different Git tree under the expected name, with a matching test receipt",
+      "layer": "source tree (repo ZIP vs recorded tree / bundle)",
+      "expect": "fail",
+      "command": "unshare -rn python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N7-source-zip-other-tree/release --selection /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json --drive-inventory /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N7-source-zip-other-tree/drive-inventory.json --json-out /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/matrix-04-diagnostic/N7-source-zip-other-tree.report.json",
+      "exit": 2,
+      "seconds": 0.06,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip",
+          "tree"
+        ],
+        [
+          "20d8a05f2785d3a21c32559a1b9d2b5430042c0b",
+          "2ce48023a311d4c1219e8e675325c08116480d73"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "cf133290d79a260811d505a2f2b413a65500285ad1f76366b614c133c2c5e682",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip": "99eb908dfa9444c9e1f336f1b6db65533c786e5be4a00a813bfd37271e863f17",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "f67cace93d99091efa9c6daf58b8dbfe2716c2cccde5f5f84ff6b2d5b0772b3a",
+        "drive-inventory.json": "76e2c70980091f4efc588923d0873916d05b51daa510b6da077de9aec6ac31b2"
+      },
+      "reportSha256": "437befcc90f32536e8d1a0da6dbbc642e442cfdb03462479a172a80738fdf937"
+    },
+    {
+      "case": "N8a-stale-release-file-local",
+      "change": "old release file present beside the four r4 files",
+      "layer": "four-file delivery (local folder)",
+      "expect": "fail",
+      "command": "unshare -rn python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N8a-stale-release-file-local/release --selection /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json --drive-inventory /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N8a-stale-release-file-local/drive-inventory.json --json-out /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/matrix-04-diagnostic/N8a-stale-release-file-local.report.json",
+      "exit": 2,
+      "seconds": 0.08,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip": "99eb908dfa9444c9e1f336f1b6db65533c786e5be4a00a813bfd37271e863f17",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256": "e791876648421c7c2f1658c92e582f0c3493f718377997ba86bcfa008cd61992",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "153ab5808917b14dd9b5fb6bd38f05935d848929c61e6d324dcf96dd9409bbaf"
+      },
+      "reportSha256": "437befcc90f32536e8d1a0da6dbbc642e442cfdb03462479a172a80738fdf937"
+    },
+    {
+      "case": "N8b-stale-release-file-snapshot",
+      "change": "old release file listed in the releases folder snapshot",
+      "layer": "four-file delivery (Drive snapshot)",
+      "expect": "fail",
+      "command": "unshare -rn python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N8b-stale-release-file-snapshot/release --selection /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json --drive-inventory /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N8b-stale-release-file-snapshot/drive-inventory.json --json-out /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/matrix-04-diagnostic/N8b-stale-release-file-snapshot.report.json",
+      "exit": 2,
+      "seconds": 0.09,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256",
+          "FIXTURE03-stale-release-file"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip": "99eb908dfa9444c9e1f336f1b6db65533c786e5be4a00a813bfd37271e863f17",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "62684102829c70fec7b7707ee9e930a58d74a82f2fe9a50bf136725d38a6eb23"
+      },
+      "reportSha256": "437befcc90f32536e8d1a0da6dbbc642e442cfdb03462479a172a80738fdf937"
+    },
+    {
+      "case": "N9a-swapped-outer-digests",
+      "change": "repository ZIP and bundle digests exchanged in the outer receipt",
+      "layer": "outer receipt",
+      "expect": "fail",
+      "command": "unshare -rn python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N9a-swapped-outer-digests/release --selection /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json --drive-inventory /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N9a-swapped-outer-digests/drive-inventory.json --json-out /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/matrix-04-diagnostic/N9a-swapped-outer-digests.report.json",
+      "exit": 2,
+      "seconds": 0.06,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip",
+          "GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "c019a02dbf0e3c304c7206daae5b0b301df2880337d48eafcf464130fcdc9d1c",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip": "99eb908dfa9444c9e1f336f1b6db65533c786e5be4a00a813bfd37271e863f17",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "153ab5808917b14dd9b5fb6bd38f05935d848929c61e6d324dcf96dd9409bbaf"
+      },
+      "reportSha256": "437befcc90f32536e8d1a0da6dbbc642e442cfdb03462479a172a80738fdf937"
+    },
+    {
+      "case": "N9b-wrong-runtime-digest",
+      "change": "incorrect outer digest for the runtime ZIP",
+      "layer": "outer receipt",
+      "expect": "fail",
+      "command": "unshare -rn python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N9b-wrong-runtime-digest/release --selection /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json --drive-inventory /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/N9b-wrong-runtime-digest/drive-inventory.json --json-out /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/matrix-04-diagnostic/N9b-wrong-runtime-digest.report.json",
+      "exit": 2,
+      "seconds": 0.07,
+      "verdict": "FAIL(diagnostic lacks expected path/identity/parent)",
+      "missingTokens": [
+        [
+          "GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip"
+        ]
+      ],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "8e746696bc1da21c2da6f8d5392306975bd745541f82361df46eefd53f3ecdd2",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip": "99eb908dfa9444c9e1f336f1b6db65533c786e5be4a00a813bfd37271e863f17",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "153ab5808917b14dd9b5fb6bd38f05935d848929c61e6d324dcf96dd9409bbaf"
+      },
+      "reportSha256": "437befcc90f32536e8d1a0da6dbbc642e442cfdb03462479a172a80738fdf937"
+    },
+    {
+      "case": "P0-pristine",
+      "change": "none: byte-identical copies of the delivery files and Drive snapshot",
+      "layer": "all",
+      "expect": "pass",
+      "command": "unshare -rn python3 -I /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/diagnostic/tools/repository/verify-release.py --release-dir /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/P0-pristine/release --selection /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json --drive-inventory /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/cases-r4-complete/P0-pristine/drive-inventory.json --json-out /workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/matrix-04-diagnostic/P0-pristine.report.json",
+      "exit": 2,
+      "seconds": 0.08,
+      "verdict": "FAIL(rejected known-good)",
+      "missingTokens": [],
+      "diagnostic": [
+        "GUI3 release verification [unknown]: MISSING_INPUT (exit 2)",
+        "[ERROR] INVALID_SELECTION_JSON | target=/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json | expected=\"valid GUI3 selection JSON\" | observed=\"'name'\" | Invalid selection JSON '/workspace/scratch/5df655f4acf4/gui3-0007-diagnostic.2UNEXr/selection-r4.json': 'name'"
+      ],
+      "inputs": {
+        "release/GUI3-Latest-Standard-2026-11-30-r4.sha256": "84e9296c6748fb3729909c55c0cc26e9787e55937f3d8d8216682ce6b93fa845",
+        "release/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip": "99eb908dfa9444c9e1f336f1b6db65533c786e5be4a00a813bfd37271e863f17",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle": "4095659ec93370ef0ca8c03b186e1cbc46807fb0ccbc010d869b9f1a592385f0",
+        "release/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip": "62d9feaef721ce55b288523bb1aa6ccf63a7475c70363684ded972dea068e1d2",
+        "drive-inventory.json": "153ab5808917b14dd9b5fb6bd38f05935d848929c61e6d324dcf96dd9409bbaf"
+      },
+      "reportSha256": "437befcc90f32536e8d1a0da6dbbc642e442cfdb03462479a172a80738fdf937"
+    }
+  ]
+}

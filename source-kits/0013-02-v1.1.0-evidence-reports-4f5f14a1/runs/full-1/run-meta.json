@@ -1,0 +1,119 @@
+{
+  "argv": [
+    "full",
+    "--out",
+    "/working_dir/c_99b2f463b37c8def/artifacts/file_generation/ttl=63d/intermediate/evidence-v1.1.0/runs/full-1"
+  ],
+  "completedAt": "2026-12-02T06:51:53.634Z",
+  "contractTimingsMs": {
+    "CONTRACT.ATLAS_FRAMEWORK.FAULT": 0.78,
+    "CONTRACT.ATLAS_FRAMEWORK.PASS": 12.4,
+    "CONTRACT.CHARTS.FAULT": 0.29,
+    "CONTRACT.CHARTS.PASS": 5.98,
+    "CONTRACT.CONTAINERS.FAULT": 0.56,
+    "CONTRACT.CONTAINERS.PASS": 9.49,
+    "CONTRACT.ECHARTS_BRIDGE.FAULT": 0.48,
+    "CONTRACT.ECHARTS_BRIDGE.PASS": 10.44,
+    "CONTRACT.FORMS.FAULT": 0.26,
+    "CONTRACT.FORMS.PASS": 4.94,
+    "CONTRACT.LINT.FAULT": 0.41,
+    "CONTRACT.LINT.PASS": 4.94,
+    "CONTRACT.PRIMITIVES.FAULT": 0.27,
+    "CONTRACT.PRIMITIVES.PASS": 5.48,
+    "CONTRACT.QA.FAULT": 40.25,
+    "CONTRACT.QA.PASS": 83.84,
+    "CONTRACT.STANDARDS.FAULT": 0.26,
+    "CONTRACT.STANDARDS.PASS": 6.02,
+    "CONTRACT.TABLE.FAULT": 0.73,
+    "CONTRACT.TABLE.PASS": 6.13,
+    "CONTRACT.TOKENS.FAULT": 1.27,
+    "CONTRACT.TOKENS.PASS": 8.94,
+    "CONTRACT.TREE.FAULT": 0.37,
+    "CONTRACT.TREE.PASS": 6.25,
+    "CONTRACT.UX_CORE.FAULT": 0.29,
+    "CONTRACT.UX_CORE.PASS": 10.3
+  },
+  "diagnostics": {
+    "screenshots": [
+      "/working_dir/c_99b2f463b37c8def/artifacts/file_generation/ttl=63d/intermediate/evidence-v1.1.0/runs/full-1/diagnostics/chromium/N11.BOUNDARY.SPARSE_ZERO_VS_NULL.png"
+    ],
+    "traces": []
+  },
+  "durationMs": 22701.27,
+  "environment": {
+    "arch": "x64",
+    "engines": {
+      "chromium": {
+        "available": true,
+        "status": "READY",
+        "timingsMs": {
+          "N06.COMBOBOX.KEYBOARD": 1299.24,
+          "N06.POPOVER.FOCUS_RETURN": 1153.73,
+          "N07.SASH.TOOLBAR_BREAKPOINTS": 1147.17,
+          "N07.WORKSPACE": 1421.85,
+          "N08.COLLAPSE.ZERO_SELECTION": 1460.19,
+          "N08.FILTER.EXPANSION_ORDER": 1392.54,
+          "N09.DRAFT.RESET_DISCARD": 1012.23,
+          "N09.VALIDATION.SUMMARY_REPAIR": 2279.75,
+          "N10.BULK.SELECTION_AND_CHART_RETURN": 2233.81,
+          "N10.QUERY.SORT_FILTER_ZERO": 2273.98,
+          "N11.BOUNDARY.SPARSE_ZERO_VS_NULL": 1345.51,
+          "N11.BRIDGE.HOST_ACCESSIBLE_TABLE_IDENTITY": 3059.17,
+          "STARTER.REGISTER": 606.78
+        },
+        "totalMs": 20858.56,
+        "version": "156.0.8078.73"
+      },
+      "firefox": {
+        "available": false,
+        "detail": "browserType.launch: Executable doesn't exist at /home/spark/.cache/ms-playwright/firefox-1509/firefox/firefox",
+        "findingId": "ENV.BROWSER_UNAVAILABLE",
+        "gateDisposition": "HOLD",
+        "recoveryCommand": "npm run browsers",
+        "replayCommand": "cd tools/gui3-conventions-coverage && npm run browsers && npm run coverage:full -- --browsers firefox --out test-results/replay-firefox",
+        "routedOwner": "02 (runner host provisioning) / 04 (integration & freeze replay)",
+        "status": "BLOCKED"
+      }
+    },
+    "node24Hold": {
+      "findingId": "ENV.NODE24_UNAVAILABLE_ON_HOST",
+      "gateDisposition": "HOLD",
+      "observedNode": "v18.20.4",
+      "owner": "02 (runner host provisioning) / 04 (Node 24 integration & freeze replay)",
+      "replayCommand": "cd tools/gui3-conventions-coverage && node runner/cli.mjs \"full\" \"--out\" \"/working_dir/c_99b2f463b37c8def/artifacts/file_generation/ttl=63d/intermediate/evidence-v1.1.0/runs/full-1\"",
+      "requiredNode": ">=24.0.0"
+    },
+    "node24Qualified": false,
+    "node24Required": true,
+    "nodeVersion": "v18.20.4",
+    "osRelease": "6.12.105+",
+    "platform": "linux",
+    "requestedEngines": [
+      "chromium",
+      "firefox"
+    ]
+  },
+  "normalizedReportSha256": "326db49f28d704471684a7ab3e0e92645150ed8b8b891815f05d87ec978251b3",
+  "outDir": "/working_dir/c_99b2f463b37c8def/artifacts/file_generation/ttl=63d/intermediate/evidence-v1.1.0/runs/full-1",
+  "startedAt": "2026-12-02T06:51:30.933Z",
+  "visualMeta": {
+    "browserVersion": "156.0.8078.73",
+    "dark-plus": {
+      "captureSha256": "e651068fd70bbb58641ef3cb09ddf784211ffb65695b7d6a3c78496e9a327861",
+      "mismatchRatio": 0
+    },
+    "durationMs": 1351.24,
+    "hc-dark": {
+      "captureSha256": "5b0e1149992ed4008bfa57161d40ef53cf0d20a330e0d9137a1e6f896c2f0507",
+      "mismatchRatio": 0
+    },
+    "hc-light": {
+      "captureSha256": "24cbd7318f1bfd2aaafe2e4d9f6683894567b8118181e2b5e1557bff9b470606",
+      "mismatchRatio": 0
+    },
+    "light-plus": {
+      "captureSha256": "3a880642966383c807daff8384e22a577357c4299d43a3821078cf9e785b246a",
+      "mismatchRatio": 0
+    }
+  }
+}

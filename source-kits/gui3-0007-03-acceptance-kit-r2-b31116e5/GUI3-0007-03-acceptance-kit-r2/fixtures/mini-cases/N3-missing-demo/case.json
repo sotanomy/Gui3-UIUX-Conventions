@@ -1,0 +1,38 @@
+{
+  "expect": "fail",
+  "layer": "required dedicated demo (independent selection)",
+  "blessed": true,
+  "log": [
+    "manifest: dropped file entry packages/gui3-table/GUI3-Table-Atlas-0.1.0-alpha.2.html",
+    "manifest: dropped record 'dedicatedDemoAtlas' referencing packages/gui3-table/GUI3-Table-Atlas-0.1.0-alpha.2.html",
+    "manifest: fileCount 11 -> 10",
+    "SHA256SUMS.txt: rebuilt 11 entries",
+    "test-only outer receipt: GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip -> 06bf04ecfe9e67396c5855a8c69a6c4d72ffd68cf96dc163e759819d28de1363",
+    "test-only snapshot: releases/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip node(s) ['MINI-release-file-0'] digest/bytes set to the candidate file"
+  ],
+  "change": "removed packages/gui3-table/GUI3-Table-Atlas-0.1.0-alpha.2.html; manifest, sums and receipt rebuilt",
+  "mustMention": [
+    [
+      "@gui3/table"
+    ],
+    [
+      "packages/gui3-table/GUI3-Table-Atlas-0.1.0-alpha.2.html",
+      "GUI3-Table-Atlas-0.1.0-alpha.2.html"
+    ]
+  ],
+  "note": "dedicated demo of @gui3/table removed; Table adopted design guide (gui3-table-atlas) must not satisfy it",
+  "id": "N3-missing-demo",
+  "inputs": {
+    "release/GUI3-Mini-Fixture-2026-11-30-m1.sha256": "72869692b5b36e1008f6e88d7687933002c94a688e18a3ae8a3cf869b0ce2422",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle": "1d4a8ec2105e928d2af3cd7a210002c437bf171c72bc04d6dec0ab4facc33f1a",
+    "release/GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip": "46e83a125fbb1f3181143c97e6a07a0e9c4eaad3a254f53693a7983aab435e58",
+    "release/GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip": "06bf04ecfe9e67396c5855a8c69a6c4d72ffd68cf96dc163e759819d28de1363",
+    "drive-inventory.json": "d68f4b7be34177bf4d738f6a4798fe9aa55db4525c1353facd45b2d639349aec"
+  },
+  "delivery": {
+    "receipt": "GUI3-Mini-Fixture-2026-11-30-m1.sha256",
+    "runtime": "GUI3-Mini-Fixture-Working-Release-2026-11-30-m1.zip",
+    "repo": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.zip",
+    "bundle": "GUI3-Mini-Fixture-Repository-2026-11-30-m1.bundle"
+  }
+}

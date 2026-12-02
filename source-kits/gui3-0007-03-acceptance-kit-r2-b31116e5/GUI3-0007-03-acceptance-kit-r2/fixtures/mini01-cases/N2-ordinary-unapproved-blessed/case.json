@@ -1,0 +1,31 @@
+{
+  "expect": "fail",
+  "layer": "selection membership (no Dev filename pattern)",
+  "blessed": true,
+  "log": [
+    "manifest: added entry packages/gui3-charts/notes.md",
+    "SHA256SUMS.txt: rebuilt 11 entries",
+    "test-only outer receipt: GUI3-Mini-Working-Release-2026-11-30-r4.zip -> 52403046e384453deed7b280b269705e2af387713d6d89b1aa7c69544db0465b",
+    "test-only snapshot: releases/GUI3-Mini-Working-Release-2026-11-30-r4.zip node(s) ['mini-rt-zip'] digest/bytes set to the candidate file"
+  ],
+  "change": "added innocuous packages/gui3-charts/notes.md and rebuilt manifest, sums, receipt",
+  "mustMention": [
+    [
+      "packages/gui3-charts/notes.md"
+    ]
+  ],
+  "id": "N2-ordinary-unapproved-blessed",
+  "inputs": {
+    "release/GUI3-Mini-2026-11-30-r4.sha256": "ca83900b2d8eec0d5ab0f2d26d9f62ef8792127a6d2f1056a546f46ca7039d57",
+    "release/GUI3-Mini-Repository-2026-11-30-r4.bundle": "7844387e2db1c60fa52491078eebab34fdeb5e1b24a0b33ace6cb62d30d3b8a1",
+    "release/GUI3-Mini-Repository-2026-11-30-r4.zip": "2d258dd5d0b4d6be6c4a00b35dc2de825bb26264ba49f58a0de6ce6e28a5f61b",
+    "release/GUI3-Mini-Working-Release-2026-11-30-r4.zip": "52403046e384453deed7b280b269705e2af387713d6d89b1aa7c69544db0465b",
+    "drive-inventory.json": "2cec396895f95c830e8f333c79235265f3c75cb9a6edb5ccbb02713e31445668"
+  },
+  "delivery": {
+    "receipt": "GUI3-Mini-2026-11-30-r4.sha256",
+    "runtime": "GUI3-Mini-Working-Release-2026-11-30-r4.zip",
+    "repo": "GUI3-Mini-Repository-2026-11-30-r4.zip",
+    "bundle": "GUI3-Mini-Repository-2026-11-30-r4.bundle"
+  }
+}

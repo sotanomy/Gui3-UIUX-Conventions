@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "gui3-release-verification/v1",
+  "overallStatus": "failed",
+  "exitCode": 1,
+  "release": "2026-11-30-r4-miniature",
+  "inputsUntouched": true,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "linux"
+  },
+  "inputs": {
+    "selection": {
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/work/mini02/selection-miniature.json",
+      "sha256": "8aa93be8b1eb429a2b8ff64a17e2919c7335aad63e83be96f0714cba7d9b192b"
+    },
+    "runtimeZip": {
+      "supplied": false,
+      "exists": false
+    },
+    "repoZip": {
+      "supplied": false,
+      "exists": false
+    },
+    "bundle": {
+      "supplied": false,
+      "exists": false
+    },
+    "checksums": {
+      "supplied": false,
+      "exists": false
+    },
+    "driveInventory": {
+      "supplied": true,
+      "path": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/drive-inventory.json",
+      "exists": true,
+      "bytes": 6816,
+      "sha256": "f363ac12bf3894b43019454a96c9f7a03b800aec86ff07efbf90714cd20f2c81"
+    }
+  },
+  "sections": {
+    "outer_receipt": {
+      "status": "blocked",
+      "reason": "External checksum receipt missing"
+    },
+    "runtime_membership": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "runtime_hashes": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "packages": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "demos": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "compatibility": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "references": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "held_exclusions": {
+      "status": "blocked",
+      "reason": "Runtime ZIP unavailable"
+    },
+    "git_parity": {
+      "tag": "release/repo-2026-11-30-r4",
+      "bundleStatus": "blocked",
+      "status": "blocked"
+    },
+    "drive_snapshot": {
+      "status": "passed",
+      "observationMode": "offline_snapshot",
+      "capturedAt": "2026-11-30T12:00:00Z",
+      "observedItemCount": 28,
+      "liveDriveObservation": {
+        "status": "unverified",
+        "mode": "offline_no_credentials",
+        "detail": "Offline verifier performs zero live Google Drive API requests; Drive checks use the supplied dated snapshot."
+      }
+    },
+    "strict_consumer_replay": {
+      "status": "untested",
+      "detail": "Pass --run-strict-consumer to execute offline strict shared-host npm replay."
+    }
+  },
+  "findingCount": 10,
+  "findings": [
+    {
+      "layer": "inputs",
+      "severity": "error",
+      "code": "AMBIGUOUS_RELEASE_INPUT",
+      "target": "/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release",
+      "expected": "1 external .sha256 checksum file (or pass --checksums)",
+      "observed": [
+        "GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256",
+        "GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256"
+      ],
+      "message": "Multiple .sha256 files found in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'; specify --checksums."
+    },
+    {
+      "layer": "outer_receipt",
+      "severity": "error",
+      "code": "EXTRA_RELEASE_DIR_ARTIFACT",
+      "target": "GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256",
+      "expected": "absent (only the 4 current release files belong in the release directory)",
+      "observed": "GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256",
+      "message": "Unexpected extra release file 'GUI3-Latest-Standard-2026-11-30-r4-miniature.sha256' in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'."
+    },
+    {
+      "layer": "outer_receipt",
+      "severity": "error",
+      "code": "EXTRA_RELEASE_DIR_ARTIFACT",
+      "target": "GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip",
+      "expected": "absent (only the 4 current release files belong in the release directory)",
+      "observed": "GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip",
+      "message": "Unexpected extra release file 'GUI3-Latest-Standard-Working-Release-2026-11-30-r4-miniature.zip' in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'."
+    },
+    {
+      "layer": "outer_receipt",
+      "severity": "error",
+      "code": "EXTRA_RELEASE_DIR_ARTIFACT",
+      "target": "GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256",
+      "expected": "absent (only the 4 current release files belong in the release directory)",
+      "observed": "GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256",
+      "message": "Unexpected extra release file 'GUI3-UIUX-Conventions-Repository-2026-11-30-r3.1.sha256' in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'."
+    },
+    {
+      "layer": "outer_receipt",
+      "severity": "error",
+      "code": "EXTRA_RELEASE_DIR_ARTIFACT",
+      "target": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle",
+      "expected": "absent (only the 4 current release files belong in the release directory)",
+      "observed": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle",
+      "message": "Unexpected extra release file 'GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.bundle' in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'."
+    },
+    {
+      "layer": "outer_receipt",
+      "severity": "error",
+      "code": "EXTRA_RELEASE_DIR_ARTIFACT",
+      "target": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip",
+      "expected": "absent (only the 4 current release files belong in the release directory)",
+      "observed": "GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip",
+      "message": "Unexpected extra release file 'GUI3-UIUX-Conventions-Repository-2026-11-30-r4-miniature.zip' in '/tmp/claude-0/-home-user/61e1bc28-d0d7-56ea-90ff-f5fcb434b943/scratchpad/fixtures/mini02-cases/N8a-stale-release-file-local/release'."
+    },
+    {
+      "layer": "inputs",
+      "severity": "error",
+      "code": "MISSING_REQUIRED_INPUT",
+      "target": "--runtime-zip",
+      "expected": "file path supplied explicitly or via --release-dir",
+      "observed": "omitted",
+      "message": "Required input --runtime-zip was not provided."
+    },
+    {
+      "layer": "inputs",
+      "severity": "error",
+      "code": "MISSING_REQUIRED_INPUT",
+      "target": "--repo-zip",
+      "expected": "file path supplied explicitly or via --release-dir",
+      "observed": "omitted",
+      "message": "Required input --repo-zip was not provided."
+    },
+    {
+      "layer": "inputs",
+      "severity": "error",
+      "code": "MISSING_REQUIRED_INPUT",
+      "target": "--bundle",
+      "expected": "file path supplied explicitly or via --release-dir",
+      "observed": "omitted",
+      "message": "Required input --bundle was not provided."
+    },
+    {
+      "layer": "inputs",
+      "severity": "error",
+      "code": "MISSING_REQUIRED_INPUT",
+      "target": "--checksums",
+      "expected": "file path supplied explicitly or via --release-dir",
+      "observed": "omitted",
+      "message": "Required input --checksums was not provided."
+    }
+  ]
+}

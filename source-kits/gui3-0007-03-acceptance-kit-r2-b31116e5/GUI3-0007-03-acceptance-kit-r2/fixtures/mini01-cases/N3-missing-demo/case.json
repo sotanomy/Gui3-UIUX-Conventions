@@ -1,0 +1,37 @@
+{
+  "expect": "fail",
+  "layer": "required dedicated demo (independent selection)",
+  "blessed": true,
+  "log": [
+    "manifest: dropped entry packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+    "manifest: dropped record 'dedicatedDemoAtlas' referencing packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+    "SHA256SUMS.txt: rebuilt 9 entries",
+    "test-only outer receipt: GUI3-Mini-Working-Release-2026-11-30-r4.zip -> e6b08b94d6496f7995ad823a727a2a590a66947e2c3eff181d46fe00d592c3cd",
+    "test-only snapshot: releases/GUI3-Mini-Working-Release-2026-11-30-r4.zip node(s) ['mini-rt-zip'] digest/bytes set to the candidate file"
+  ],
+  "change": "removed packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html; manifest, sums and receipt rebuilt",
+  "mustMention": [
+    [
+      "@gui3/echarts-offline-bridge"
+    ],
+    [
+      "packages/gui3-echarts-offline-bridge/GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html",
+      "GUI3-ECharts-Offline-Bridge-Atlas-5.6.1.html"
+    ]
+  ],
+  "note": "dedicated demo of @gui3/echarts-offline-bridge removed (fixture has no Table; scoped substitute)",
+  "id": "N3-missing-demo",
+  "inputs": {
+    "release/GUI3-Mini-2026-11-30-r4.sha256": "8afbc707edfe01149e7eae72c9d26dbf4049d96f8d9f3940ecf3b8e31620b971",
+    "release/GUI3-Mini-Repository-2026-11-30-r4.bundle": "7844387e2db1c60fa52491078eebab34fdeb5e1b24a0b33ace6cb62d30d3b8a1",
+    "release/GUI3-Mini-Repository-2026-11-30-r4.zip": "2d258dd5d0b4d6be6c4a00b35dc2de825bb26264ba49f58a0de6ce6e28a5f61b",
+    "release/GUI3-Mini-Working-Release-2026-11-30-r4.zip": "e6b08b94d6496f7995ad823a727a2a590a66947e2c3eff181d46fe00d592c3cd",
+    "drive-inventory.json": "1996310c77b2744869bd29936b6ba455f87c0618592a17f8a854c8e37a13458b"
+  },
+  "delivery": {
+    "receipt": "GUI3-Mini-2026-11-30-r4.sha256",
+    "runtime": "GUI3-Mini-Working-Release-2026-11-30-r4.zip",
+    "repo": "GUI3-Mini-Repository-2026-11-30-r4.zip",
+    "bundle": "GUI3-Mini-Repository-2026-11-30-r4.bundle"
+  }
+}

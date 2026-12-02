@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.1.0",
+  "caseId": "CONTRACT.UX_CORE.FAULT",
+  "variant": "fault",
+  "package": "@gui3/ux-core",
+  "version": "0.1.0",
+  "population": "formalPin",
+  "rules": [
+    "MECH-03",
+    "ARCH-02",
+    "GOV-COV-001"
+  ],
+  "contractSubject": {
+    "manifestExports": [
+      ".",
+      "./dom",
+      "./icons",
+      "./package.json"
+    ],
+    "gui3Peers": {
+      "@gui3/tokens": "^0.4.0"
+    },
+    "portalMountDocument": "window.document",
+    "commercialIconsContainInternalMarvell": true,
+    "diagonalSubmenuTransitAdmitted": false
+  },
+  "evaluatedFacts": {
+    "exportsMatchCatalog": false,
+    "usesTriggerOwnerDocument": false,
+    "commercialSubsetIsolated": false,
+    "diagonalCorridorGeometryValid": false
+  },
+  "expectedAssertion": {
+    "id": "ASSERT.UX_CORE.PORTAL_AND_COMMERCIAL_ICONS",
+    "requiredFacts": {
+      "exportsMatchCatalog": true,
+      "usesTriggerOwnerDocument": true,
+      "commercialSubsetIsolated": true,
+      "diagonalCorridorGeometryValid": true
+    }
+  },
+  "expectedOutcome": {
+    "status": "FAIL",
+    "findingId": "FINDING.N05.PORTAL_AND_EXPORT_CONTRACT_VIOLATION",
+    "summary": "Omits ./icons/commercial and ./registry/ux-core.registry.json exports, leaks internal-only glyphs into commercial icon set, and mounts Portal onto global window.document instead of trigger.ownerDocument."
+  }
+}

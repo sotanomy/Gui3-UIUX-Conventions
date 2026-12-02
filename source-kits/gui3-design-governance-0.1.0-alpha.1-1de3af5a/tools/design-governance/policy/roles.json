@@ -1,0 +1,87 @@
+[
+  {
+    "slot": "01",
+    "role": "Policy and coverage",
+    "contract": "Builder",
+    "writes": [
+      "policy/proposals/",
+      "cases/proposals/"
+    ],
+    "inputs": [
+      "r5 package catalog",
+      "published DTCG sources",
+      "0011 case register when frozen"
+    ],
+    "outputs": [
+      "policy change, stable case IDs, positive and negative fixtures, scoped Git patch"
+    ],
+    "next": [
+      "02",
+      "04"
+    ]
+  },
+  {
+    "slot": "02",
+    "role": "Adapters and CI",
+    "contract": "Builder",
+    "writes": [
+      "adapters/",
+      "config/",
+      "scripts/",
+      "tests/"
+    ],
+    "inputs": [
+      "01 case IDs",
+      "released engines and locks",
+      "0011 runner contract when frozen"
+    ],
+    "outputs": [
+      "adapter patch, dependency lock, two replay results, CI job name"
+    ],
+    "next": [
+      "04"
+    ]
+  },
+  {
+    "slot": "03",
+    "role": "Independent reviewer",
+    "contract": "Reviewer",
+    "writes": [
+      "review/"
+    ],
+    "inputs": [
+      "04 immutable kit, commit and SHA-256",
+      "independent expected cases"
+    ],
+    "outputs": [
+      "verdict.json",
+      "matrix.json",
+      "traces and visual-baseline decision"
+    ],
+    "next": [
+      "04"
+    ]
+  },
+  {
+    "slot": "04",
+    "role": "Integration and audit",
+    "contract": "Auditor",
+    "writes": [
+      "freezes/",
+      "decisions/"
+    ],
+    "inputs": [
+      "01 and 02 owner patches",
+      "03 verdict and matrix after the freeze",
+      "actual hosted run and log"
+    ],
+    "outputs": [
+      "freeze.json",
+      "decision.json",
+      "Dev integration receipt"
+    ],
+    "next": [
+      "planner"
+    ]
+  }
+]
