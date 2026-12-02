@@ -23,6 +23,8 @@ The root checks run offline without a dependency install. Open [the VS Code work
 
 ## Find the code
 
+Run `python3 scripts/rag_search.py "keyboard focus restoration"` to find source by meaning and exact terms. Add `--dir packages/gui3-containers` to search one package. [Credentials and initial indexing](docs/code-search.md)
+
 | To work on… | Start here |
 | --- | --- |
 | Tokens, interaction primitives, layout, tables, charts or QA | The [package directory](docs/package-directory.md) links each package to its source. The [machine-readable catalog](config/package-catalog.json) records versions and status. Run `npm run packages` for a quick list. |

@@ -1,0 +1,218 @@
+"""Offline regression checks for Git checkpoints and the two HTTP request contracts."""
+
+import argparse
+from contextlib import redirect_stdout
+from hashlib import sha256
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+from uuid import uuid4
+
+from scripts import rag_search as search
+from scripts import sync_zilliz as sync
+
+
+class MemoryCollection:
+    def __init__(self):
+        self.rows = {}
+        self.created = None
+
+    def has_collection(self, **kwargs):
+        return self.created is not None
+
+    def create_collection(self, **kwargs):
+        self.created = kwargs
+
+    def upsert(self, *, collection_name, data):
+        self.rows.update({r["id"]: dict(r) for r in data})
+
+    def delete(self, *, collection_name, ids):
+        for key in ids:
+            self.rows.pop(key, None)
+
+    def get(self, *, ids, **kwargs):
+        return [self.rows[k] for k in ids if k in self.rows]
+
+    def query_iterator(self, *, filter, **kwargs):
+        rows = (r for r in self.rows.values() if r["file_path"] != sync.META)
+        if filter.startswith("file_path == "):
+            path = json.loads(filter.split(" == ", 1)[1])
+            rows = (r for r in rows if r["file_path"] == path)
+        page = list(rows)
+        return Mock(next=Mock(side_effect=[page, []]), close=Mock())
+
+
+class SyncTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.enterContext(patch.object(sync, "ROOT", self.root))
+        self.enterContext(patch.dict(os.environ, {k: uuid4().hex for k in sync.SECRET_NAMES}))
+        self.git("init", "-q")
+        self.git("config", "user.name", "Fixture")
+        self.git("config", "user.email", "fixture@example.invalid")
+        self.db = MemoryCollection()
+        self.calls = []
+
+        def embed(*, contents, model, config):
+            self.assertEqual(model, "gemini-embedding-001")
+            self.assertEqual(config.task_type, "RETRIEVAL_DOCUMENT")
+            self.assertEqual(config.output_dimensionality, 768)
+            self.calls.append(list(contents))
+            return SimpleNamespace(embeddings=[SimpleNamespace(values=[1.0] * 768) for _ in contents])
+
+        self.embedding = Mock(side_effect=embed)
+        client = Mock()
+        client.models.embed_content = self.embedding
+        self.enterContext(patch.object(sync.genai, "Client", return_value=client))
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root, stderr=subprocess.PIPE)
+
+    def commit(self):
+        self.git("add", "-A")
+        self.git("commit", "-qm", "fixture")
+        return self.git("rev-parse", "HEAD").decode().strip()
+
+    def run_sync(self, full=False, init=False):
+        with redirect_stdout(io.StringIO()) as out:
+            sync.run(self.db, argparse.Namespace(full=full, init_only=init))
+        return out.getvalue()
+
+    def test_schema_and_ci_guard(self):
+        self.run_sync(init=True)
+        schema = self.db.created["schema"]
+        self.assertFalse(schema.enable_dynamic_field)
+        fields = {f.name: f for f in schema.fields}
+        self.assertTrue(fields["id"].is_primary)
+        self.assertTrue(fields["top_dir"].is_partition_key)
+        self.assertEqual(fields["embedding"].params["dim"], 768)
+        self.assertEqual(fields["text"].params["max_length"], 8192)
+        self.assertTrue(fields["text"].params["enable_analyzer"])
+        self.assertEqual(schema.functions[0].type, sync.FunctionType.BM25)
+        self.assertIn("--full once in Colab", self.run_sync())
+        self.assertEqual(self.db.rows, {})
+        self.assertFalse(self.calls)
+
+    def test_unicode_byte_limits_overlap_and_stable_ids(self):
+        rows = list(sync.chunks("pkg/子/é.py", "abc\n" * 155))
+        self.assertEqual([(r["start_line"], r["end_line"]) for r in rows], [(1, 80), (71, 150), (141, 155)])
+        sample = rows[0]
+        self.assertEqual(sample["top_dir"], "pkg/子")
+        self.assertEqual(sample["id"], sha256(("pkg/子/é.py\0" + sample["text"]).encode()).hexdigest()[:32])
+        line = "界🙂" * 5000
+        split = list(sync.chunks("a.ts", line))
+        self.assertTrue(all(len(r["text"].encode()) <= 8192 and r["start_line"] == r["end_line"] == 1
+                            for r in split))
+        self.assertEqual("".join(r["text"].split("\n", 1)[1] for r in split), line)
+        self.assertEqual(split[0]["top_dir"], ".")
+
+    def test_incremental_rename_removal_filter_and_batching(self):
+        package = self.root / "packages" / "one"
+        package.mkdir(parents=True)
+        for n in range(65):
+            (package / f"s{n}.py").write_text(f"return {n}\n")
+        (self.root / "link").symlink_to(self.root / "packages/one/s0.py")
+        for path in (".env.staging", "Cargo.lock", "a.nls.json", "a.min.js", "a.map"):
+            (self.root / path).write_text("ignored")
+        (self.root / "too_big.ts").write_bytes(b"x" * (sync.MAX_FILE + 1))
+        (self.root / "private.txt").write_text(os.environ["GEMINI_API_KEY"])
+        self.commit()
+        self.run_sync(full=True)
+        self.assertEqual([len(c) for c in self.calls], [64, 1])
+        self.assertEqual(len(self.db.rows), 66)
+        self.calls.clear()
+        (package / "s0.py").rename(package / 'renamed "1".py')
+        (package / "s1.py").unlink()
+        (package / "s2.py").write_bytes(b"\0binary")
+        (package / "s3.py").write_text("edited\n")
+        head = self.commit()
+        (package / "s3.py").write_text("uncommitted\n")
+        self.run_sync()
+        self.assertEqual([len(c) for c in self.calls], [2])
+        self.assertEqual(len(self.db.rows), 64)
+        self.assertEqual(self.db.rows[sync.META]["text"], head)
+        self.assertFalse(any("uncommitted" in r["text"] for r in self.db.rows.values()))
+        self.calls.clear()
+        self.run_sync()
+        self.db.rows["orphan"] = dict(id="orphan", file_path="retired.py")
+        self.run_sync(full=True)
+        self.assertNotIn("orphan", self.db.rows)
+        self.assertFalse(self.calls)
+
+    def test_retry_after_partial_sync_and_later_revert(self):
+        (self.root / "base.txt").write_text("retained\n")
+        original = self.commit()
+        self.run_sync(full=True)
+        for n in range(65):
+            (self.root / f"added{n}.ts").write_text(f"content {n}\n")
+        self.commit()
+        actual = self.embedding.side_effect
+
+        def fail_second(**kwargs):
+            if len(kwargs["contents"]) == 1:
+                raise RuntimeError("fixture interruption")
+            return actual(**kwargs)
+
+        self.embedding.side_effect = fail_second
+        with self.assertRaises(RuntimeError):
+            self.run_sync()
+        self.assertEqual(self.db.rows[sync.META]["text"], original)
+        self.assertIn(sync.PENDING, self.db.rows)
+        self.git("revert", "--no-edit", "HEAD")
+        self.embedding.side_effect = actual
+        self.calls.clear()
+        self.run_sync()
+        self.assertEqual([len(c) for c in self.calls], [1])
+        self.assertEqual({r["file_path"] for r in self.db.rows.values()}, {"base.txt", sync.META})
+
+
+class HttpTests(unittest.TestCase):
+    def test_hybrid_requests_and_formatted_output(self):
+        env = {k: uuid4().hex for k in sync.SECRET_NAMES}
+        env["ZILLIZ_URI"] = "https://" + uuid4().hex + ".invalid"
+        query, directory = "keyboard focus", 'packages/a"b'
+        hit = dict(file_path="a.py", start_line=1, end_line=1, text=env["ZILLIZ_TOKEN"])
+        calls = []
+
+        def urlopen(req, timeout):
+            body = json.loads(req.data)
+            calls.append(body)
+            if len(calls) == 1:
+                self.assertTrue(req.full_url.endswith("/v1beta/models/gemini-embedding-001:embedContent"))
+                self.assertTrue(req.get_header("X-goog-api-key") == env["GEMINI_API_KEY"])
+                payload = {"embedding": {"values": [0.5] * 768}}
+            else:
+                self.assertTrue(req.full_url.endswith("/v2/vectordb/entities/hybrid_search"))
+                self.assertTrue(req.get_header("Authorization") == "Bearer " + env["ZILLIZ_TOKEN"])
+                payload = {"code": 0, "data": [hit]}
+            response = io.BytesIO(json.dumps(payload).encode())
+            response.status = 200
+            return response
+
+        with patch.dict(os.environ, env), patch.object(search.urllib.request, "urlopen", urlopen), \
+                patch("sys.argv", ["rag_search.py", query, "--dir", directory]), redirect_stdout(io.StringIO()) as out:
+            search.main()
+        self.assertEqual(json.loads(out.getvalue())[0]["text"], "[redacted]")
+        self.assertEqual(calls[0]["taskType"], "RETRIEVAL_QUERY")
+        self.assertEqual(calls[0]["outputDimensionality"], 768)
+        body = calls[1]
+        self.assertEqual(body["limit"], 8)
+        self.assertEqual(body["rerank"], {"strategy": "rrf", "params": {"k": 60}})
+        dense, sparse = body["search"]
+        self.assertEqual((dense["annsField"], sparse["annsField"]), ("embedding", "sparse"))
+        self.assertEqual(len(dense["data"][0]), 768)
+        self.assertEqual(sparse["data"], [query])
+        self.assertEqual(dense["filter"], sparse["filter"])
+        self.assertEqual(sparse["filter"], 'file_path != "__meta__" and top_dir == ' + json.dumps(directory))
+
+
+if __name__ == "__main__":
+    unittest.main()
