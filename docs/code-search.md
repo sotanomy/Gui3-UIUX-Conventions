@@ -11,7 +11,7 @@ Each JSON hit identifies a file on `main`, its inclusive one-based line range an
 
 ## Access from Codex
 
-When the three service variables are absent, the CLI uses the authenticated GitHub CLI to dispatch **Search code index** on `main` in this private repository. GitHub uses the repository secrets to run the query. The command waits for its own run and downloads its JSON result from a private artifact with one-day retention. The GitHub identity needs permission to dispatch workflows and read their results. [Search workflow](../.github/workflows/search-rag.yml)
+When the three service variables are absent, the CLI uses the authenticated GitHub CLI to dispatch **Search code index** on `main` in this private repository. GitHub uses the repository secrets to run the query. The command waits for its own run, reads paths and chunk IDs from the private run log, then returns matching source from the indexed Git revision. It checks each chunk ID before showing the text. A shallow checkout can retrieve the referenced file through GitHub. The GitHub identity needs read access to repository contents and permission to dispatch workflows and read their logs. During the first build, the CLI reports that results cover only the chunks indexed so far. [Search workflow](../.github/workflows/search-rag.yml)
 
 A session with all three variables set calls Gemini and Zilliz directly using the Python standard library. A partially configured session reports the missing names.
 

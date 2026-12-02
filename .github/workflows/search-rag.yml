@@ -35,23 +35,4 @@ jobs:
           ZILLIZ_URI: ${{ secrets.ZILLIZ_URI }}
           ZILLIZ_TOKEN: ${{ secrets.ZILLIZ_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        shell: python
-        run: |
-          import json
-          import os
-          from pathlib import Path
-          import subprocess
-          import sys
-
-          inputs = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["inputs"]
-          cmd = [sys.executable, "scripts/rag_search.py", "-k", inputs.get("limit") or "8"]
-          if inputs.get("directory"):
-              cmd.append("--dir=" + inputs["directory"])
-          with (Path(os.environ["RUNNER_TEMP"]) / "hits.json").open("w") as output:
-              sys.exit(subprocess.run([*cmd, "--", inputs["query"]], stdout=output).returncode)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rag-results
-          path: ${{ runner.temp }}/hits.json
-          if-no-files-found: error
-          retention-days: 1
+        run: python3 scripts/rag_search_refs.py
