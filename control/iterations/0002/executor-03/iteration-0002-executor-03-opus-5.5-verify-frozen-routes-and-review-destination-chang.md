@@ -39,7 +39,7 @@ Slot 03 folder • [https\://drive.google.com/drive/folders/185b2O2pg\_Tj\_qmmg3
 QA r2 decision • [https\://drive.google.com/file/d/18EYQHrimfx3Jv5LmHx9mdnr\_gPDE5xQn/view](../../0001/executor-03/publish-hold-recommendation.md)  
 QA replay • [https\://drive.google.com/file/d/1FpeO9DNOgmd6ITpbVhqPsT9mW0UQrY8f/view](../../0001/executor-03/integration-replay.json)  
 Test matrix • [https\://drive.google.com/file/d/1QQxakBweX0H7bUG4HVuL25Lnszn8gmRK/view](../../0001/executor-03/test-matrix.md)  
-QA harness v2 • [https\://drive.google.com/file/d/178ZKCIe00e5rfiHeyaa6rwJ7SKO8DLAL/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/harness-source-v2.zip)  
+QA harness v2 • [https\://drive.google.com/file/d/178ZKCIe00e5rfiHeyaa6rwJ7SKO8DLAL/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/harness-source-v2.zip)  
 F-1 reproducer • [https\://drive.google.com/file/d/1qz94aAuMD6A1eOS1GLOf1BFcx6sDCEVP/view](../../0001/executor-03/F-1-lone-sample-repro.md)  
 Host HTML • [https\://drive.google.com/file/d/1JZDQA3FVQWvdrMH35Wq3I94Yxr8gJzPd/view](../../0001/executor-02/host-offline.html)  
 Stable chart demo • [https\://drive.google.com/file/d/1yfIm3rTp4MQlURIWw9Qe5p16XGZ3UX2C/view](../../../../latest-standard/gui3-charts/GUI3-Charts-Atlas-0.1.0.html)  

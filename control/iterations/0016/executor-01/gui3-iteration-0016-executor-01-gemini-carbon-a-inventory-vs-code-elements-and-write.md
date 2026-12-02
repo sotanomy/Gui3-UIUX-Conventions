@@ -4,7 +4,7 @@
 
 Execute Iteration 0016 as Gemini Carbon A. Define the VS Code element inventory and proposed GUI3 convention. Use microsoft/vscode 1.140.0 at 07f806f999227108933c2e30515b26eecc1fda74 and GUI3 r5 at 6db2fa4720dd21761ae8a3631e52c732efa4282a. Work independently of the new specimens and checker.
 
-[0016 start kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0016-Start-Kit.zip)    [Your output folder](.)    [Iteration workspace](..)    [Phase 0 plan](../../gui3-execution-plan-iteration-0016-vs-code-workbench-coverage-and-artcraft-canvas-con.md)    [Development router v7](../../../skills/01.-gui3-shared-prompt-context-v7-engineering-constitution-and-task-routing.md)
+[0016 start kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0016-Start-Kit.zip)    [Your output folder](.)    [Iteration workspace](..)    [Phase 0 plan](../../gui3-execution-plan-iteration-0016-vs-code-workbench-coverage-and-artcraft-canvas-con.md)    [Development router v7](../../../skills/01.-gui3-shared-prompt-context-v7-engineering-constitution-and-task-routing.md)
 
 # **Start now**
 
@@ -30,7 +30,7 @@ The planner owns shared Control amendments and the release owner selects Latest 
 
 [Executor 01 output](.)    [Executor 03 output](../executor-03)    [Executor 04 output](../executor-04)
 
-[Atlas Framework implementation and authoring plan](../../../../latest-standard/gui3-plans-specs/gui3-atlas-framework/gui3-atlas-framework-implementation-plan.md)    [Latest Standard release index](../../../../latest-standard/00.-gui3-latest-standard-release-index.md)    [Selected 13 package routes and dedicated Atlases](../../../../dev/repository-tooling-gui3-consistency/control-and-dev-handoff-verification-0.1.0-alpha.1-iteration-0014/package-routes.r5.json)    [Released reference tests](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Conventions-Coverage-r5-Reference-Tests.zip)    [Released source transport in four parts](../../0013/shared-input-r5-full-git-bundle-in-four-parts-for-independent-repl)
+[Atlas Framework implementation and authoring plan](../../../../latest-standard/gui3-plans-specs/gui3-atlas-framework/gui3-atlas-framework-implementation-plan.md)    [Latest Standard release index](../../../../latest-standard/00.-gui3-latest-standard-release-index.md)    [Selected 13 package routes and dedicated Atlases](../../../../dev/repository-tooling-gui3-consistency/control-and-dev-handoff-verification-0.1.0-alpha.1-iteration-0014/package-routes.r5.json)    [Released reference tests](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Conventions-Coverage-r5-Reference-Tests.zip)    [Released source transport in four parts](../../0013/shared-input-r5-full-git-bundle-in-four-parts-for-independent-repl)
 
 # **File the handoff**
 
@@ -42,4 +42,4 @@ Use the four fields Input revisions, Observed results, Open gates and Next actio
 
 Open the history register at kickoff and use the JSON to identify the latest dated source per rule, remaining gaps and real host qualifications. In 01-coverage-handoff.json include case/rule IDs, host, source SHA, script, UI and visual status, evidence links, next owner and action. Cross-reference each claimed element with the required behavior and its visible portion. Keep missing native replay or visual evidence as an explicit gap. Your upstream inventory and mapping can be filed immediately.
 
-[Iteration status register](../../gui3-iteration-handoffs-status-and-evidence.md)    [Machine-readable history](../../GUI3-Iteration-History.json)    [Search all filed outputs](../../GUI3-Iteration-History.html)    [Screenshot replay and evidence](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0016-Evidence-Kit.zip)
+[Iteration status register](../../gui3-iteration-handoffs-status-and-evidence.md)    [Machine-readable history](../../GUI3-Iteration-History.json)    [Search all filed outputs](../../GUI3-Iteration-History.html)    [Screenshot replay and evidence](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0016-Evidence-Kit.zip)

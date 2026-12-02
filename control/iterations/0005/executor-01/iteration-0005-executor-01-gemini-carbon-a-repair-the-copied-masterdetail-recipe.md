@@ -33,8 +33,8 @@ N11 Charts remains independently deliverable. An offline bridge is a distinct de
 Engine specification • [https\://docs.google.com/document/d/1FXUV4RRQkq8FYvwYqTQMssxsTK0oftLngSqEIi7hXdM/edit](../../../../latest-standard/gui3-plans-specs/02.-gui3-independent-data-engines-delivery-specs-n10n11.md)  
 N11 node • [https\://drive.google.com/file/d/1lcC3H9-X20AarHUZiNAP9\_PaZcFduTZC/view](../../../../latest-standard/gui3-plans-specs/gui3-charts/node.graph.json)  
 Released baseline: standards 0.4.1, tokens 0.4.0, lint 0.1.0, UX Core 0.1.0 and Charts 0.1.0. Dev inputs: Primitives 0.1.0-alpha.2, Containers 0.1.0-alpha.3, Tree and Forms 0.1.0-alpha.1, Table 0.1.0-alpha.2, and QA 0.1.0-alpha.1. Pin exact archives from the applicable lock. Preserve M6-Table, M6-Charts and M7 as separate open gates. The accepted offline r1 Atlas and live v11 are different destinations. No Site deployment, sharing change or release promotion is part of this assignment.  
-Charts 0.1.0 archive • [https\://drive.google.com/file/d/1fMefAlWIAe71\_C4e3B3Mjoa\_mpkSZwMC/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-charts-0.1.0.tgz)  
-Table alpha.2 archive • [https\://drive.google.com/file/d/1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-table-0.1.0-alpha.2.tgz)
+Charts 0.1.0 archive • [https\://drive.google.com/file/d/1fMefAlWIAe71\_C4e3B3Mjoa\_mpkSZwMC/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/gui3-charts-0.1.0.tgz)  
+Table alpha.2 archive • [https\://drive.google.com/file/d/1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/gui3-table-0.1.0-alpha.2.tgz)
 
 Executor 01 — Gemini Carbon A — Repair the copied MasterDetail recipe  
 READY on dispatch. Own only the new versioned @gui3/patterns MasterDetail Dev candidate. Recheck the original handoff and HOLD. Resume from the frozen alpha.1 source, not an untracked copy or a patch in place. If no higher version is reserved, use 0.1.0-alpha.2. Preserve alpha.1 and its decision.  
@@ -43,7 +43,7 @@ Iteration workspace • [https\://drive.google.com/drive/folders/1wsrmFuormK2VUm
 Write your files here • [https\://drive.google.com/drive/folders/1Nk9DF6pTMk-L0MTZEwStTosOgoIKwP24](.)  
 Iteration 0004 producing assignment • [https\://docs.google.com/document/d/1yd5Cbwgd\_Na7vkSYSWU0M0XsBf8RBeiCs5y4MAQYSkQ/edit](../../0004/executor-01/iteration-0004-executor-01-gemini-carbon-a-build-the-n12-masterdetail-dev-candidate.md)  
 Original frozen handoff • [https\://drive.google.com/file/d/1OfBBn9aKAzvZrsS9vmunRcPtTzO17\_Ax/view](../../0004/executor-01/executor-01-handoff.md)  
-Original developer kit • [https\://drive.google.com/file/d/1Vv8dPQFV95nq856r0tqIukzPtkG9qAv4/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-N12-Patterns-0.1.0-alpha.1-Developer-Kit.zip)  
+Original developer kit • [https\://drive.google.com/file/d/1Vv8dPQFV95nq856r0tqIukzPtkG9qAv4/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-N12-Patterns-0.1.0-alpha.1-Developer-Kit.zip)  
 Original registry • [https\://drive.google.com/file/d/1PIhCb-KGcvk8gSuIe6DjXTeNcMCFZljg/view](../../0004/executor-01/patterns.registry.json)  
 Independent HOLD • [https\://drive.google.com/file/d/1iJXHWsTTlXNTGuO0IDHEP-rxpdqbZP9T/view](../../0004/executor-03/masterdetail-decision.md)  
 Independent replay • [https\://drive.google.com/file/d/103NVLS6wLTyscF5hjEN54RYkP6ViP1kJ/view](../../0004/executor-03/masterdetail-replay.json)  

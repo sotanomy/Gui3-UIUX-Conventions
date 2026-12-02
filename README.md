@@ -9,7 +9,7 @@ Use the [Latest Standard release index](latest-standard/00.-gui3-latest-standard
 With access to this private repository, Git 2.31+, Python 3.9+, Node.js 22.13+ and npm on your PATH, clone to a short local path. These commands work in PowerShell and a POSIX shell.
 
 ```sh
-git clone https://github.com/duongtu-codex/Gui3-UIUX-Conventions.git gui3-uiux-conventions
+git clone --filter=blob:none --single-branch https://github.com/duongtu-codex/Gui3-UIUX-Conventions.git gui3-uiux-conventions
 cd gui3-uiux-conventions
 npm run packages
 npm run check

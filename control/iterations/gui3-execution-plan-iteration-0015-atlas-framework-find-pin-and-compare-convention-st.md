@@ -2,7 +2,7 @@
 
 Find a convention state, keep its expected result pinned, and review the executing React source.  
 Phase 0 · design review and parallel dispatch · 2 December 2026  
-[Open the offline design review kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0015-Atlas-Design-Review.zip)  
+[Open the offline design review kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0015-Atlas-Design-Review.zip)  
 [Copy all four executor prompts](0015/GUI3-Iteration-0015-Parallel-Prompts.md)  
 [Open the iteration workspace](0015)
 
@@ -28,7 +28,7 @@ D · Editor. Keep Live specimen and TSX source as views of the active fixture. P
 E · Inspector. Follow the active case/state by default. Pin captures its stable case/state key and shows its expected result, focus transition, registered fixture data and source path while another case runs. Release pin resumes following. A pin has different semantics from saving an edited field.  
 F · Status and compact behavior. Show action feedback and registry counts. At 320 px Find opens the explorer, Escape returns to its opener, and the inspector follows the editor in reading order. Verify keyboard access, visible focus, geometry and host colors in GitHub Light Default and One Dark Pro.  
 [UI Container Atlas 0.8.1 · workbench patterns](../../latest-standard/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1.html)  
-[N07 alpha.5 · seven runnable scenarios](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/00.-Container-Atlas---Download-for-review.zip)
+[N07 alpha.5 · seven runnable scenarios](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/00.-Container-Atlas---Download-for-review.zip)
 
 # Pinned inputs and review kit
 
@@ -37,16 +37,16 @@ Released r5 commit 6db2fa4720dd21761ae8a3631e52c732efa4282a, tree a388390d65d9bb
 Atlas alpha.1 installer · 128,165 bytes · SHA-256 586562476e5bc697260705d6d72266336146de9b8f0f2bba7ca4419ea925950c. Use the existing AtlasFrame, ConventionAtlas, AtlasCase/AtlasState, case registry and script-free casebook.  
 [Latest Standard and its selected packages](../../latest-standard)  
 [Atlas implementation plan](../../latest-standard/gui3-plans-specs/gui3-atlas-framework/gui3-atlas-framework-implementation-plan.md)  
-[Editable released Atlas examples](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Atlas-Framework-Developer-Kit.zip)  
+[Editable released Atlas examples](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Atlas-Framework-Developer-Kit.zip)  
 N07 standalone @gui3/containers@0.1.0-alpha.5 · SHA-256 634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926. Shell geometry uses @gui3/standards@0.4.1, @gui3/tokens@0.4.0, @gui3/ux-core@0.1.0 and primitives alpha.2. Existing Charts, Tree, Table and Forms shared hosts retain their qualified alpha.3 dependency.  
-[N07 package](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-containers-0.1.0-alpha.5.tgz)  
+[N07 package](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/gui3-containers-0.1.0-alpha.5.tgz)  
 [Host compatibility record](../../latest-standard/gui3-containers/n07-containers-shared-workbench-compatibility-guide-0.1.0-alpha.3.md)  
 User-supplied UI Container reference 0.8.1 HTML · SHA-256 3924612967574a283333b9fa8f2eb8d80def07be1791741cf8127ab4cfaf5288. Follow its Activity Bar, Primary Sidebar, Quick Pick, Editor Tabs and Secondary Sidebar entries.  
 [UI Container owner folder](../../latest-standard/gui3-containers)  
 GUI3 Icon Atlas 6.5.2. The editable source ZIP SHA-256 is ab82c6d293929e6c7fb98e09da33ed60c6c24c0d71b7993b62f4b05a1a4b8b63. The font ZIP SHA-256 is 841f83194c7e7db17c3b7955488a2161dd763babe4756763d5ac7bca65f61cc2. The WOFF2 matched between both downloads. Use the supplied Gui3Icon, ICON\_ID, local font, CSS and notices.  
 [Icon owner folder](../../latest-standard/gui3-icons)  
-[6.5.2 editable icon source](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-app-icon-atlas-v6.5.2-source.zip)  
-[6.5.2 font and notices](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-app-icon-atlas-v6.5.2-font.zip)  
+[6.5.2 editable icon source](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/gui3-app-icon-atlas-v6.5.2-source.zip)  
+[6.5.2 font and notices](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/gui3-app-icon-atlas-v6.5.2-font.zip)  
 Planner start kit · 6,697,448 bytes · SHA-256 8bd64e6225c5850161a7f655399bae2e21b5108792dcb85513d721d34e46c831. START-HERE.html · 1,121,315 bytes · SHA-256 403eaf77d6944891051d8496adf7e1e0ad3b7e47a3a3b92902eebd5a21f8536d. The kit includes the traceable 13-input manifest, build inputs, 41 verified members and the neutral source corpus. Open the HTML directly after extraction. Rebuild with node verify-members.mjs, npm ci \--offline \--ignore-scripts \--no-audit \--no-fund, then npm run build.
 
 # Four prompts that can start together

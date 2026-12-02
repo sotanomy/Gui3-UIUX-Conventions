@@ -49,7 +49,7 @@ The grader fails any case whose output contains only generic checksum wording wi
 
 ## Deliverables in this folder
 
-- **Acceptance kit:** [GUI3-0007-03-acceptance-kit-r1.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-0007-03-acceptance-kit-r1.zip). SHA-256 a75a618ff7be7d8f14767e24fca3fa674e34dac56b1042dfd1cdb8c524c087a7, 2,031,076 B; the readback matched. It contains:  
+- **Acceptance kit:** [GUI3-0007-03-acceptance-kit-r1.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-0007-03-acceptance-kit-r1.zip). SHA-256 a75a618ff7be7d8f14767e24fca3fa674e34dac56b1042dfd1cdb8c524c087a7, 2,031,076 B; the readback matched. It contains:  
   - the tools, the mini fixture and its 13 cases;  
   - mutation sources with their Drive IDs;  
   - the evidence logs, the live Drive observation and the README with commands.  

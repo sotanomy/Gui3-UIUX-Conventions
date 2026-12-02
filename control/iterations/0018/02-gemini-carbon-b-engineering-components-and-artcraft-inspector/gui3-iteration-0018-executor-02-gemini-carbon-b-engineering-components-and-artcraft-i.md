@@ -3,9 +3,9 @@
 ## Engineering controls and ArtCraft inspector
 
 Execute GUI3 Iteration 0018 as Executor 02, Gemini Carbon B. Work only in your assigned source scope and file outputs in your executor folder.  
-[Iteration workspace](..) · [0018 execution plan](../../gui3-execution-plan-iteration-0018-build-the-component-atlas-from-paired-latest-stand.md) · [Start kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0018-Component-Atlas-Start-Kit.zip) · [File 02 outputs here](.)  
+[Iteration workspace](..) · [0018 execution plan](../../gui3-execution-plan-iteration-0018-build-the-component-atlas-from-paired-latest-stand.md) · [Start kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0018-Component-Atlas-Start-Kit.zip) · [File 02 outputs here](.)  
 [Latest Standard](../../../../latest-standard) · [Dev](../../../../dev) · [Distribution and Demo Atlases](../../../00.-gui3-package-reconciliation-dev-and-latest-standard.xlsx) · [Root sync](../../../00.-gui3-package-reconciliation-dev-and-latest-standard.xlsx)  
-[Open the v12 Atlas app](https://gui3-ux-core-atlas.duongtu.chatgpt.site/gui3-atlas-framework.html) · [Download its offline preview and TSX source](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Atlas-Container-Catalog-Dev-Preview-2026-12-02.zip)  
+[Open the v12 Atlas app](https://gui3-ux-core-atlas.duongtu.chatgpt.site/gui3-atlas-framework.html) · [Download its offline preview and TSX source](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Atlas-Container-Catalog-Dev-Preview-2026-12-02.zip)  
 [Live handoff history](../../gui3-iteration-handoffs-status-and-evidence.md) · [Search prior outputs](../../GUI3-Iteration-History.html) · [History JSON](../../GUI3-Iteration-History.json)
 
 ## First independent deliverable

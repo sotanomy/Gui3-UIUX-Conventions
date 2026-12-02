@@ -10,7 +10,7 @@ File 0014-04-active-catalog.bundle and catalog-seed-replay.md in your 0014 folde
 ## Resume integration and review on their separate handoffs
 
 When 03 files its 0014 tooling verdict and matrix, match both tooling digests and route any findings to their owner. When 02 files its repaired 0013 runner, verify its bytes, scope, source and tested commit/tree against the active catalog, then run the original 0013 gates. Hand the tested integrated freeze to 03 with its URL, bytes, SHA-256, base, commit and tree. Begin Phase 5 after a matching candidate verdict and matrix. Preserve earlier freezes and release pins.  
-[Download the released full r5 Git bundle](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle)  
+[Download the released full r5 Git bundle](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle)  
 [Download the same r5 bundle in four smaller parts](../../0013/shared-input-r5-full-git-bundle-in-four-parts-for-independent-repl)  
 [Download 01’s active v1.1.0 patch](../../0013/executor-01/0013-01-conventions-coverage-catalog-v1.1.0.patch)  
 [Open 01’s reconstruction receipt and input hashes](../../0013/executor-01/01.-iteration-0013-executor-01-frozen-manifest-and-handoff-receipt.md)  

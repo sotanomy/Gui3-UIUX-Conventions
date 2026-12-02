@@ -1,12 +1,12 @@
 # GUI3 Design Governance \| Operator receipt
 
 Version 0.1.0-alpha.1 · Dev tooling candidate · 2 December 2026 · HOLD  
-[Download the executable review kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Design-Governance-0.1.0-alpha.1.zip) · [Machine-readable receipt](GUI3-Design-Governance-0.1.0-alpha.1.receipt.json) · [Four-agent qualification plan](../../../control/iterations/gui3-execution-plan-iteration-0012-design-system-governance-qualify-the-six-layer-pip.md)
+[Download the executable review kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Design-Governance-0.1.0-alpha.1.zip) · [Machine-readable receipt](GUI3-Design-Governance-0.1.0-alpha.1.receipt.json) · [Four-agent qualification plan](../../../control/iterations/gui3-execution-plan-iteration-0012-design-system-governance-qualify-the-six-layer-pip.md)
 
 ## What you can run
 
 The kit contains a Git-compatible source directory, incremental bundle, scoped adapters, the npm lockfile, policy and browser scenario JSON with JSON Schemas, DTCG token data, the 13-package coverage register, 37 locked release inputs, original scenario assets, independent-case templates, and actual logs and captures. Use the four work orders in runbooks/. Open evidence/visual-review.html to inspect each original, capture and pixel-difference mask side by side.  
-Extract the kit. From its root run node verify-kit.mjs. From tools/design-governance run npm ci \--strict-peer-deps \--no-audit \--no-fund, npm run browsers, npm test, npm run static and npm run verify \-- \--as-of 2026-12-02. For a single case use npm run case \-- UI.WORKBENCH.FIREFOX. For delegation use npm run plan \-- \--role 03\. The kit’s START-HERE.md includes PowerShell and clean Git checkout instructions. [Full r5 Git prerequisite](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle)
+Extract the kit. From its root run node verify-kit.mjs. From tools/design-governance run npm ci \--strict-peer-deps \--no-audit \--no-fund, npm run browsers, npm test, npm run static and npm run verify \-- \--as-of 2026-12-02. For a single case use npm run case \-- UI.WORKBENCH.FIREFOX. For delegation use npm run plan \-- \--role 03\. The kit’s START-HERE.md includes PowerShell and clean Git checkout instructions. [Full r5 Git prerequisite](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle)
 
 ## Verify the freeze
 

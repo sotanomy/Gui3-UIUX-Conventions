@@ -81,7 +81,7 @@ The re-blessed cases also raise `DRIVE_RELEASE_FILE_MISMATCH` against the select
 
 ## Files in this folder
 
-- **Acceptance kit:** [GUI3-0007-03-acceptance-kit-r2.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-0007-03-acceptance-kit-r2.zip). SHA-256 b31116e530979c42faaf9be74574a2d4e067ded0f67b65bd071cadbd13ada999, 2,927,243 B; the readback matched. It contains:  
+- **Acceptance kit:** [GUI3-0007-03-acceptance-kit-r2.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-0007-03-acceptance-kit-r2.zip). SHA-256 b31116e530979c42faaf9be74574a2d4e067ded0f67b65bd071cadbd13ada999, 2,927,243 B; the readback matched. It contains:  
   - the tools, the four case sets and the mutation sources;  
   - every stdout, stderr and matrix;  
   - the README with commands.  

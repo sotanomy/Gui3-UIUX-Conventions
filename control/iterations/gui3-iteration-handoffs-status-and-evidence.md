@@ -5,9 +5,9 @@
 ## Iteration 0018 · Component Atlas from paired Latest Standard and Dev packages
 
 All 18 numbered workspaces were checked for the 0018 planning handoff. The history covers 71 assigned executor slots. For 0018 the four assignments are ready, with 16 components and 50 planned states. The package preflight checked 52 selected package and demo files and opened all 13 dedicated demos offline in each browser. The new component fixtures and independent QA are pending.  
-[Search and open every filed output](GUI3-Iteration-History.html) · [Download machine-readable history](GUI3-Iteration-History.json) · [0018 plan](gui3-execution-plan-iteration-0018-build-the-component-atlas-from-paired-latest-stand.md) · [Four prompts](0018/GUI3-Iteration-0018-Four-Executor-Prompts.md) · [Offline start kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0018-Component-Atlas-Start-Kit.zip)  
+[Search and open every filed output](GUI3-Iteration-History.html) · [Download machine-readable history](GUI3-Iteration-History.json) · [0018 plan](gui3-execution-plan-iteration-0018-build-the-component-atlas-from-paired-latest-stand.md) · [Four prompts](0018/GUI3-Iteration-0018-Four-Executor-Prompts.md) · [Offline start kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0018-Component-Atlas-Start-Kit.zip)  
 0015 has a frozen alpha.2 candidate awaiting its independent decision. The 0016 and 0017 executor folders contained assignments at readback. The published v12 Site has its own Dev evidence. Reopen each owner’s folder when consuming a later filing.  
-[Open the live Atlas](https://gui3-ux-core-atlas.duongtu.chatgpt.site/gui3-atlas-framework.html) · [v12 source and screenshot evidence](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Atlas-Container-Catalog-Dev-Preview-2026-12-02.zip) · [Paired-root register](../00.-gui3-package-reconciliation-dev-and-latest-standard.xlsx)
+[Open the live Atlas](https://gui3-ux-core-atlas.duongtu.chatgpt.site/gui3-atlas-framework.html) · [v12 source and screenshot evidence](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Atlas-Container-Catalog-Dev-Preview-2026-12-02.zip) · [Paired-root register](../00.-gui3-package-reconciliation-dev-and-latest-standard.xlsx)
 
 ## Using this handoff
 
@@ -16,7 +16,7 @@ Script, UI and visual entries below summarize the cited records. Independent cov
 
 ## 0017  /  Title bar and status bar commands in the Atlas Framework
 
-[Execution plan](gui3-execution-plan-iteration-0017-atlas-framework-make-the-vs-code-title-bar-and-sta.md)    [Copy four prompts](0017/GUI3-Iteration-0017-Four-Executor-Prompts.md)    [Iteration workspace](0017)    [Verified start kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0017-Start-Kit.zip)    [Cropped comparison](0017/GUI3-0017-Title-and-Status-Bars.png)
+[Execution plan](gui3-execution-plan-iteration-0017-atlas-framework-make-the-vs-code-title-bar-and-sta.md)    [Copy four prompts](0017/GUI3-Iteration-0017-Four-Executor-Prompts.md)    [Iteration workspace](0017)    [Verified start kit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0017-Start-Kit.zip)    [Cropped comparison](0017/GUI3-0017-Title-and-Status-Bars.png)
 
 ### OUTPUT PENDING  \|  Four independent first filings
 
@@ -32,7 +32,7 @@ Script, UI and visual entries below summarize the cited records. Independent cov
 ### PASS SCOPED  \|  Planner baseline on two existing builds
 
 A clean start kit verified and a changed fixture failed. The distributed alpha.1 and alpha.2 bars were replayed offline in Chromium and Firefox at 320 and 1440 CSS px. All eight observations passed, with 22 region/context PNGs. Both footers had zero action targets on the tested entry route. The 0017 implementation and independent visual verdict are pending.  
-[Original reference captures](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0017-Start-Kit.zip)    [Title Bar design reference](https://ui-container-atlas.duongtu.chatgpt.site/#container=codeoss.title-bar&state=default&tab=preview)    [Status Bar design reference](https://ui-container-atlas.duongtu.chatgpt.site/#container=codeoss.status-bar&state=default&tab=preview)
+[Original reference captures](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0017-Start-Kit.zip)    [Title Bar design reference](https://ui-container-atlas.duongtu.chatgpt.site/#container=codeoss.title-bar&state=default&tab=preview)    [Status Bar design reference](https://ui-container-atlas.duongtu.chatgpt.site/#container=codeoss.status-bar&state=default&tab=preview)
 
 ## 0016  /  VS Code workbench coverage and ArtCraft canvas conventions in the Atlas
 
@@ -50,7 +50,7 @@ Next owner — 0016/01–04. Start from the released kit; file two test lanes wi
 Linux x64 reference run. Repeated captures compared 5 regions in 24 profiles. One hidden focus outline changed 212 pixels and failed. Missing PNG, manifest row or browser profile each returned incomplete evidence.  
 Scripts — 230 input hashes verified and 56/56 named Node tests passed. The three instrumented JavaScript modules covered 302/413 lines, 139/153 branches and 29/31 functions. UI — 14/14 Playwright journey runs, 4 axe scans with zero violations. Visual — 120/120 paired reference crops matched, deliberate focus fault detected.  
 Next owner — Planner for reference data, 03 for the independent 0016 verdict. Reuse the evidence format on the frozen edition. Establish approved references for new candidate regions.  
-[GUI3-Iteration-0016-Evidence-Kit.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0016-Evidence-Kit.zip)
+[GUI3-Iteration-0016-Evidence-Kit.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0016-Evidence-Kit.zip)
 
 ## 0015  /  Atlas Framework — Find, pin and compare convention states in the N07 workbench
 

@@ -2,8 +2,8 @@
 
 Use @gui3/containers 0.1.0-alpha.3 in a shared workbench with the selected Charts, Tree, Table or Forms builds. Their published peer ranges support alpha.3. For a standalone Containers workspace, use the selected alpha.5 build. The keyboard limitation of alpha.3 is documented below.
 
-> * [Installable npm tarball](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-containers-0.1.0-alpha.3.tgz)  
-> * [Source, lockfiles and consumer tests](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-N07-Containers-0.1.0-alpha.3.zip)  
+> * [Installable npm tarball](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/gui3-containers-0.1.0-alpha.3.tgz)  
+> * [Source, lockfiles and consumer tests](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-N07-Containers-0.1.0-alpha.3.zip)  
 > * [Live N07 workbench Atlas](https://gui3-ux-core-atlas.duongtu.chatgpt.site/n07-container-atlas.html)   \|   [Download the offline N07 workbench Atlas](../../dev/gui3-containers/GUI3-N07-Container-Atlas.html)
 
 ## **Choose N07 for a workspace surface**
@@ -21,6 +21,6 @@ N08 Tree and N09 Forms own their domain state. The combined selection and draft 
 ## **References**
 
 > * [Try the corrected keyboard preview](https://gui3-ux-core-atlas.duongtu.chatgpt.site/n07-keyboard-review.html#preview)  
-> * [Compatibility review and patches](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-N13-N07-alpha.3-compatibility-review.zip)  
+> * [Compatibility review and patches](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-N13-N07-alpha.3-compatibility-review.zip)  
 > * [N13 original execution report](../../dev/gui3-qa/gui3-n13-qa-0.1.0-alpha.1-verification.md.md)  
 > * [Latest Standard release index](../00.-gui3-latest-standard-release-index.md)

@@ -7,7 +7,7 @@ GUI3 · N13 QA Conformance Atlas
 ### **Snapshot scope, 28 November 2026**
 
 The displayed counts and visual drift belong to the recorded standalone fixture. Its published inputs were N06 alpha.2 and N07 alpha.2. The current Dev shell is N07 alpha.3. The later replay found a tablist error in this fixture and 2.2606% drift from its historical screenshot against the 0.1% limit. M4 and M5 remain open.  
-[Original execution report](gui3-n13-qa-0.1.0-alpha.1-verification.md.md)  \|  [Current compatibility review](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-N13-N07-alpha.3-compatibility-review.zip)  
+[Original execution report](gui3-n13-qa-0.1.0-alpha.1-verification.md.md)  \|  [Current compatibility review](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-N13-N07-alpha.3-compatibility-review.zip)  
 @gui3/qa 0.1.0-alpha.1 Wave 2 · Gate M4  
 Theme GitHub Light Default One Dark Pro High Contrast Light High Contrast Dark Density Compact (28/40px) Comfortable (32/44px) Touch (44/52px) Rail Regular (48px) Compact (36px) Tabs Regular (35px) Compact (22px) Host \--vscode-\* Override  
 1\. Live Harness & ui.inspect 2\. 48-Profile Token Matrix 3\. Contrast & ARIA Audit 4\. Offline WOFF2 Visual Diffs 5\. Honest Scope Report (QA-REQ-004)  

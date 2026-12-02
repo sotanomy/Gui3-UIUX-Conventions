@@ -6,7 +6,7 @@ Use this plan to dispatch four external sessions. Start with the two implementat
 
 # Four executor prompts
 
-[four prompts, Phase 0 blueprint and Rule ID map](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0010-Prompts.zip)  
+[four prompts, Phase 0 blueprint and Rule ID map](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0010-Prompts.zip)  
 [Executor 01 · Gemini Carbon A · Rule ownership and routing](0010/executor-01/gui3-iteration-0010-executor-01-gemini-carbon-a-rule-ownership-and-routing-prompt.md)  
 [Executor 02 · Gemini Carbon B · Consistency tooling and CI](0010/executor-02/gui3-iteration-0010-executor-02-gemini-carbon-b-consistency-tooling-and-ci-prompt.md)  
 [Executor 03 · Claude Opus 5.5 · Independent verification](0010/executor-03/gui3-iteration-0010-executor-03-claude-opus-5.5-independent-verification-prompt.md)  
@@ -39,9 +39,9 @@ Apply the six ranks in order: safety and security invariants, executable gates a
 
 # Input downloads and replay
 
-[seed Review Kit, 1.34 MB](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Consistency-0010-Review-Kit.zip) · 1,339,155 bytes · SHA-256 628277aa5591b6f4291b82a19215b5e87f880bcdd380449c9ac60e422871a0cf  
-[complete seed source, 7.99 MB](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Consistency-0010-Source.zip) · 7,990,030 bytes · SHA-256 211911eb4d5691983412896f820de32f3d7a58401bb2ce270daefc921a51a8d2  
-Extract the seed Review Kit and run node verify-candidate.mjs from its root. It hashes 272 included source files and tests 40 changed paths. Full-source mode checks all 2,139 tracked files. The kit also includes an incremental Git bundle for use with an existing r5 clone. Repository prerequisites are Node 22.13+, npm, Git 2.31+ and Python 3.9+. [offline N07 Container Atlas](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/00.-Container-Atlas---Download-for-review.zip) is an optional seed browser reference.
+[seed Review Kit, 1.34 MB](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Consistency-0010-Review-Kit.zip) · 1,339,155 bytes · SHA-256 628277aa5591b6f4291b82a19215b5e87f880bcdd380449c9ac60e422871a0cf  
+[complete seed source, 7.99 MB](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Consistency-0010-Source.zip) · 7,990,030 bytes · SHA-256 211911eb4d5691983412896f820de32f3d7a58401bb2ce270daefc921a51a8d2  
+Extract the seed Review Kit and run node verify-candidate.mjs from its root. It hashes 272 included source files and tests 40 changed paths. Full-source mode checks all 2,139 tracked files. The kit also includes an incremental Git bundle for use with an existing r5 clone. Repository prerequisites are Node 22.13+, npm, Git 2.31+ and Python 3.9+. [offline N07 Container Atlas](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/00.-Container-Atlas---Download-for-review.zip) is an optional seed browser reference.
 
 # Evidence and current status
 

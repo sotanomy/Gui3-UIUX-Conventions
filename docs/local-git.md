@@ -115,9 +115,9 @@ The Iteration 0007 rehearsal checked the original 30 November r4 delivery, befor
 
 | Original r4 input | Source |
 |---|---|
-| Runtime ZIP | [r4 consumer software and demos](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip) |
-| Source ZIP | [30 November r4 source snapshot](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip) |
-| Git bundle | [30 November r4 repository history](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle) |
+| Runtime ZIP | [r4 consumer software and demos](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Latest-Standard-Working-Release-2026-11-30-r4.zip) |
+| Source ZIP | [30 November r4 source snapshot](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.zip) |
+| Git bundle | [30 November r4 repository history](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-UIUX-Conventions-Repository-2026-11-30-r4.bundle) |
 | Three-file checksum receipt | [30 November r4 receipt](../dev/previous-dev-releases/gui3-previous-releases/GUI3-Latest-Standard-2026-11-30-r4.sha256) |
 | Independent selection and dated observation | Obtain `selection-r4-v2.json` and `drive-inventory-v2.json` from the inventory owner through the approved Control channel. The release archives exclude these internal records. |
 

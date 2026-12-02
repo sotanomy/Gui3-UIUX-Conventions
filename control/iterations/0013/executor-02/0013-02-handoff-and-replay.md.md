@@ -60,5 +60,5 @@
   - Tree: `a4639b7a4cc07c5eaa5884a8533c354db2e8e571`  
   - Parent Commit: `0631330d757de420f1b406b37d705339e4c2d2d3`  
   - Base Revision: `6db2fa4720dd21761ae8a3631e52c732efa4282a`  
-  - Patch SHA-256: `acd5229818f6b1624944cafc594cb3a4081628386808be50044bf1d368492e5e` ([0013-02-conventions-coverage-runner.patch.gz](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/0013-02-conventions-coverage-runner.patch.gz))  
+  - Patch SHA-256: `acd5229818f6b1624944cafc594cb3a4081628386808be50044bf1d368492e5e` ([0013-02-conventions-coverage-runner.patch.gz](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/0013-02-conventions-coverage-runner.patch.gz))  
   - Bundle SHA-256: `c758a740efdedefd869ecdc5e3ec8d636c2ad3ed65166004ef8e32fd894dc087` ([0013-02-conventions-coverage-runner.bundle](0013-02-conventions-coverage-runner.bundle))
