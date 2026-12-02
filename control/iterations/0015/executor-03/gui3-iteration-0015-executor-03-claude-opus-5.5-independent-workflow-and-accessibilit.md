@@ -30,9 +30,9 @@ Router  [https\://docs.google.com/document/d/1NVF5VtJ6WIXInSWaYUb7HXedQMyip4MaxQ
 
 Blueprint  [https\://docs.google.com/document/d/19jPej14a-Fi-eiM7rHxqrsn5gmlOQmbJsbvxqXKG4Rw/edit](../../gui3-execution-plan-iteration-0015-atlas-framework-find-pin-and-compare-convention-st.md)
 
-Start kit  [https\://drive.google.com/file/d/1frjewKgwhA3DvSb92BhqGq1cxImqVCp2/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0015-Atlas-Design-Review.zip)
+Start kit  [https\://drive.google.com/file/d/1frjewKgwhA3DvSb92BhqGq1cxImqVCp2/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0015-Atlas-Design-Review.zip)
 
-Released offline Atlas  [https\://drive.google.com/file/d/1quh8OmGpvzPXZmA9GZKaU3PRJwHgQJgZ/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Atlas-Framework-Offline.zip)
+Released offline Atlas  [https\://drive.google.com/file/d/1quh8OmGpvzPXZmA9GZKaU3PRJwHgQJgZ/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Atlas-Framework-Offline.zip)
 
 Microsoft editor  [https\://vscode.dev/](https://vscode.dev/)
 

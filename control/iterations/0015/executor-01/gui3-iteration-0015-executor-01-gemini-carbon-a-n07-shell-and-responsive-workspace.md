@@ -30,13 +30,13 @@ Router  [https\://docs.google.com/document/d/1NVF5VtJ6WIXInSWaYUb7HXedQMyip4MaxQ
 
 Blueprint  [https\://docs.google.com/document/d/19jPej14a-Fi-eiM7rHxqrsn5gmlOQmbJsbvxqXKG4Rw/edit](../../gui3-execution-plan-iteration-0015-atlas-framework-find-pin-and-compare-convention-st.md)
 
-Start kit  [https\://drive.google.com/file/d/1frjewKgwhA3DvSb92BhqGq1cxImqVCp2/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0015-Atlas-Design-Review.zip)
+Start kit  [https\://drive.google.com/file/d/1frjewKgwhA3DvSb92BhqGq1cxImqVCp2/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0015-Atlas-Design-Review.zip)
 
-N07 scenario Atlas  [https\://drive.google.com/file/d/1gw0AEqlG6mrgJ\_8cTwe\_S\_\_\_QmwfjYW0/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/00.-Container-Atlas---Download-for-review.zip)
+N07 scenario Atlas  [https\://drive.google.com/file/d/1gw0AEqlG6mrgJ\_8cTwe\_S\_\_\_QmwfjYW0/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/00.-Container-Atlas---Download-for-review.zip)
 
 UI Container reference  [https\://drive.google.com/file/d/1HmmbaVa-dN9b-NfckbrkApLr5VbgpWYk/view](../../../../latest-standard/gui3-containers/gui3-ui-container-atlas/ui-container-atlas-v0.8.1.html)
 
-N07 package  [https\://drive.google.com/file/d/1IbQZsjtkGsZ5HDi7Y96u7pXhsIwHcuqX/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-containers-0.1.0-alpha.5.tgz)
+N07 package  [https\://drive.google.com/file/d/1IbQZsjtkGsZ5HDi7Y96u7pXhsIwHcuqX/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/gui3-containers-0.1.0-alpha.5.tgz)
 
 Atlas plan  [https\://drive.google.com/file/d/1ox3QVi5HCEgje2gcuyU32CPhlO80lgnj/view](../../../../latest-standard/gui3-plans-specs/gui3-atlas-framework/gui3-atlas-framework-implementation-plan.md)
 

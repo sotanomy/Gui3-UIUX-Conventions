@@ -4,7 +4,7 @@ Iteration 0014 · 2 December 2026\. Candidate 0.1.0-alpha.1. The local handoff v
 
 ## Frozen tooling bytes
 
-[Download 04’s Node and Git handoff verifier ZIP](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/0014-04-gui3-coverage-intake.zip)  
+[Download 04’s Node and Git handoff verifier ZIP](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/0014-04-gui3-coverage-intake.zip)  
 14,176 bytes · SHA-256 e45a2718d2dffc579fc28e15e65edd0fb5d0e32a6579caf90cf153e64f5323ad. The six archive members include intake.mjs, the 14-case test file, README.md and dated evidence for the real handoff and simulated test cases. The archive closes a read-only tooling task; its identity is separate from 0013’s integrated freeze.  
 Git evidence base release/repo-2026-12-01-r5 · commit 6db2fa4720dd21761ae8a3631e52c732efa4282a · tree a388390d65d9bb4f3720c91554321b701d8497e8. The 0014 helper is delivered as a standalone ZIP with a content digest. It has no separate repository commit or tree.
 

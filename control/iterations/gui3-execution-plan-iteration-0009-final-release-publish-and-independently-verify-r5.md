@@ -4,7 +4,7 @@
 
 The r5 runtime, repository ZIP, offline Git bundle and checksum file are published. All 11 technical checks passed on the release coordinator’s host. Both Gemini Carbon reports are filed with scoped HOLD decisions. Claude Opus 5.5 owns the outstanding independent evidence review.  
 Current release • [https\://drive.google.com/drive/folders/1X7SitaAPeQdkI-m3qmJDsIJ3IW4vn0qM](../../latest-standard/releases)  
-Download the seven-scenario Container Atlas • [https\://drive.google.com/file/d/1ffl4xGcirfHiM\_VT92jx1BW-hu0cKErB/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/00.-Container-Atlas---Download-for-review.zip)
+Download the seven-scenario Container Atlas • [https\://drive.google.com/file/d/1ffl4xGcirfHiM\_VT92jx1BW-hu0cKErB/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/00.-Container-Atlas---Download-for-review.zip)
 
 # Release scope
 
@@ -27,7 +27,7 @@ The source ZIP and bundle resolve to release/repo-2026-12-01-r5, commit 6db2fa47
 
 # Assignments and dispatch
 
-Download all three full prompts as plain text • [https\://drive.google.com/file/d/1BIq3k07UsZMzEQ16hWwSZWQsoubE2Bbe/view?usp=drivesdk](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0009-Prompts.zip)  
+Download all three full prompts as plain text • [https\://drive.google.com/file/d/1BIq3k07UsZMzEQ16hWwSZWQsoubE2Bbe/view?usp=drivesdk](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0009-Prompts.zip)  
 01 · Gemini Carbon A filed a scoped HOLD. It verified the accessible runtime and container behavior in Chromium, recorded its transfer and Firefox limits, and reported six secondary links that require companion ZIP extraction.  
 Assignment • [https\://docs.google.com/document/d/13Qp5B6is2ILnKfSioMDRViuWF5wKy\_5b4jrFUaKDPOo/edit](0009/executor-01/gui3-iteration-0009-executor-01-gemini-carbon-a-audit-the-released-runtime-and-contai.md)  
 Read the filed runtime and Container Atlas report • [https\://docs.google.com/document/d/1e9\_nnMNG\_2UOGtmn6qVnaZspQGTEdAaLeKlGcv5Rmf0/edit](0009/executor-01/gui3-0009-01-runtime-atlas-verdict.md.md)  

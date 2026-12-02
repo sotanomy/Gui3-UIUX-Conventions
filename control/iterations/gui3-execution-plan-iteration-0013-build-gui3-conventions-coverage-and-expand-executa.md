@@ -7,13 +7,13 @@ Current dispatch after reviewer addendum 1, 2 December 2026\. 01 delivered catal
 [03 addendum 1 with the exact ancestry replay](0013/executor-03/prefreeze-addendum-1.md)  
 [Copy the four executor prompts](0013/GUI3-Iteration-0013-Four-Executor-Prompts.md)  
 [Latest Standard coverage folder and operator guide](../../latest-standard/gui3-conventions-coverage/00.-gui3-conventions-coverage-run-the-tests-and-develop-new-cases.md)  
-[Download the r5 reference tests](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Conventions-Coverage-r5-Reference-Tests.zip)  
+[Download the r5 reference tests](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Conventions-Coverage-r5-Reference-Tests.zip)  
 Reference kit SHA-256 2bb1f687b3495205bc041f20f4689f7b23026c52a2feed6b6ae70089555666ae • 3,563,152 bytes. A clean extraction passed 56 Node cases, seven distinct Container Atlas journeys in two engines, and four scoped axe scans. The separate 17-case incremental replay passed. The six-layer pilot still has a VISUAL.N13 HOLD.
 
 ## Planner reference evidence
 
 The four changed Latest Standard entries were mapped by stable identity. The complete mapping returned MAPPED, exit 0\. Omitting the new guide returned HOLD, exit 1\. Changing one byte in the extracted reference also failed the integrity check. Replay commands, JSON and scope are in the attached evidence.  
-[Download reference results and GOV-COV-001 delta](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0013-Reference-Replay-Evidence.zip)
+[Download reference results and GOV-COV-001 delta](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0013-Reference-Replay-Evidence.zip)
 
 ## Current owner and next handoff
 
@@ -30,7 +30,7 @@ If a handoff is absent, identify the owner and missing artifact and continue wor
 F-03-004 is closed for 03\. It verified all four r5 parts, the reassembled SHA-256 and the tag commit/tree. 04 must also make its eventual integrated 0013 kit retrievable in 03’s environment, using the whole-kit digest and appropriately sized parts if needed.  
 [Pre-freeze expected matrix filed by 03](0013/executor-03/expected-matrix.pre-freeze.md)  
 [r5 full Git bundle in four individually downloadable parts](0013/shared-input-r5-full-git-bundle-in-four-parts-for-independent-repl)  
-[r5 working release with packed package Atlases](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip)  
+[r5 working release with packed package Atlases](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip)  
 [0010 integration receipt for the developer gate provider](0010/executor-04/0010-04-integration-receipt.md)
 
 ## Minimum case inventory
@@ -68,11 +68,11 @@ During 04’s initial staging, compare required commands with the checked-out pa
 Use the assigned slot as an executor. The planner coordinates the four handoffs. Continue Iteration 0013 in its own Dev workspace. Preserve 0010 freezes and 0011/0012 ownership and evidence. Work against the r5 selected package catalog and the immutable inputs below. Where a prior Dev feature is needed, identify its exact digest and decision.  
 [Latest Standard coverage folder](../../latest-standard/gui3-conventions-coverage)  
 [GOV-COV-001 • incremental coverage rule](../../latest-standard/gui3-plans-specs/gui3-development-standard-rule-ownership-routed-checks-and-handoff.md)  
-[r5 repository full Git bundle](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle)  
+[r5 repository full Git bundle](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle)  
 Full bundle SHA-256 e7461b1b288b17b6f9ca171fa715b7a1de8dade3a0a621f80a0253f165b72d32. Tag release/repo-2026-12-01-r5. Commit 6db2fa4720dd21761ae8a3631e52c732efa4282a. Tree a388390d65d9bb4f3720c91554321b701d8497e8.  
-[Incremental coverage checker • 17 regression tests](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Incremental-Coverage-0.1.0-alpha.1.zip)  
+[Incremental coverage checker • 17 regression tests](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Incremental-Coverage-0.1.0-alpha.1.zip)  
 ZIP SHA-256 d3d18387931742563e846724951b50cd72ccfa4d9914f933d60ed4838e313da5. Run node replay.mjs at the extracted kit root.  
-[Six-layer governance pilot • existing schemas and adapters](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Design-Governance-0.1.0-alpha.1.zip)  
+[Six-layer governance pilot • existing schemas and adapters](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Design-Governance-0.1.0-alpha.1.zip)  
 ZIP SHA-256 1de3af5ae115a5df02eee869c42170e5e564d3e855e99d19034fdc2f619e406d. Inspect policy/scenarios.json, controls, profiles, package bindings and the Playwright adapter. The pilot has an open VISUAL.N13 finding.  
 [Iteration 0011 • conformance](gui3-execution-plan-iteration-0011-package-conformance-verify-all-r5-packages-and-off.md)  
 [Iteration 0012 • governance qualification](gui3-execution-plan-iteration-0012-design-system-governance-qualify-the-six-layer-pip.md)  

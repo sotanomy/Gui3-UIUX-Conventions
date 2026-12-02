@@ -36,7 +36,7 @@ Assignment locations and inputs
 Execution plan • [https\://docs.google.com/document/d/1dB\_ITG\_xDY-XGiG8wWjWqrHBloxAjIafibqV-LNS4kI/edit](../../gui3-execution-plan-iteration-0003-complete-the-atlas-source-check-update-latest-stan.md)  
 Iteration 0003 workspace • [https\://drive.google.com/drive/folders/1P-ODmVlBTEAHSe8REuVqolBo32TexptT](..)  
 Slot 02 folder • [https\://drive.google.com/drive/folders/1JAEhtstFy-fJoZYyhAkO5XT-XEvOM62g](.)  
-Perfetto r1 • [https\://drive.google.com/file/d/1nVOuCkcXv77EENdXz2YOm3O5wVVVR4Xs/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/perfetto-reference-bundle-r1.zip)  
+Perfetto r1 • [https\://drive.google.com/file/d/1nVOuCkcXv77EENdXz2YOm3O5wVVVR4Xs/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/perfetto-reference-bundle-r1.zip)  
 Perfetto readback • [https\://docs.google.com/document/d/1ULxKFKsEuKD5Uh-PE0hfdYbvBb2GL5pUSI6D79WgXAs/edit](../../0002/executor-02/reference-readback.md.md)  
 Iteration 0002 QA decision • [https\://drive.google.com/file/d/1hCiSnz0B8xbBTGfMZQtUjlZgJ0L9rReX/view](../../0002/executor-03/decision.md)  
 Reference apps • [https\://drive.google.com/drive/folders/1niaGI9fqRYDaPtK-mNX4TWACaE5YUqiH](../../../../ideas/refs/apps)  

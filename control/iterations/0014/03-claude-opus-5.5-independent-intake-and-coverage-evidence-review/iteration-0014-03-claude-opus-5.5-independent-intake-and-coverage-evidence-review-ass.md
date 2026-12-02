@@ -4,7 +4,7 @@ Claude Opus 5.5. Start your independent 0014 tooling review immediately on the t
 
 ## Exact input
 
-[04’s immutable 0014 handoff verifier ZIP](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/0014-04-gui3-coverage-intake.zip)  
+[04’s immutable 0014 handoff verifier ZIP](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/0014-04-gui3-coverage-intake.zip)  
 14,176 bytes · SHA-256 e45a2718d2dffc579fc28e15e65edd0fb5d0e32a6579caf90cf153e64f5323ad. Verify the downloaded bytes before extracting. The actual 0013 manifests and your dated addendum supply the stale case. A successful matched fixture in the tool ZIP is a local simulation.  
 [r5 package route manifest · SHA-256 4937f4fd95bcbf79863003fc65fc8c1d28be21815d5b69812fec116e6d613772](../../../../dev/repository-tooling-gui3-consistency/control-and-dev-handoff-verification-0.1.0-alpha.1-iteration-0014/package-routes.r5.json)  
 [Control reconciliation register · Distribution and Demo Atlases](../../../00.-gui3-package-reconciliation-dev-and-latest-standard.xlsx)  

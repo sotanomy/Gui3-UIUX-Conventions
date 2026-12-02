@@ -56,7 +56,7 @@ Package demo register • [https\://docs.google.com/spreadsheets/d/1fM5CPKj8jwRK
 Technical release receipt • [https\://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit\#gid=459030689\&range=A126:B148](../../../00.-gui3-package-reconciliation-dev-and-latest-standard.xlsx)  
 N07 layout, interaction and host contract • [https\://docs.google.com/document/d/1pPXaEMScwWCQZL\_5WI3IgtV4mzSo10JP3aqnBsIEYo0/edit](../../../../dev/gui3-containers/0.1.0-alpha.5/n07-two-level-activity-bar-layout-interaction-and-host-contract.md)  
 Package approval and scope rules • [https\://docs.google.com/document/d/1jKLv0QPhTd98tOTSSzNrgkThKq\_Q4AyAVITzSflqTwo/edit](../../../../latest-standard/gui3-plans-specs/05.-gui3-package-approval-quality-plan-working-builds-evidence-and-package-decisions.md)  
-Small downloadable Container Atlas • [https\://drive.google.com/file/d/1ffl4xGcirfHiM\_VT92jx1BW-hu0cKErB/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/00.-Container-Atlas---Download-for-review.zip)  
+Small downloadable Container Atlas • [https\://drive.google.com/file/d/1ffl4xGcirfHiM\_VT92jx1BW-hu0cKErB/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/00.-Container-Atlas---Download-for-review.zip)  
 Versioned N07 consumer files • [https\://drive.google.com/drive/folders/1v5g\_3gJim6n4Gx\_1g\_p5M2T66ueKiWWo](../../../../latest-standard/gui3-containers/0.1.0-alpha.5)  
 Named assignments, dependencies and closure criteria • [https\://docs.google.com/document/d/1nISmaucNMYp8UV3O-MYM\_Fi2c3h\_0rege8aiDtsmU1M/edit](../../gui3-execution-plan-iteration-0009-final-release-publish-and-independently-verify-r5.md)  
 Iteration workspace • [https\://drive.google.com/drive/folders/1Ho7X3XQJohsaRbj\_psPp3WMybNn1vsm-](..)
@@ -65,13 +65,13 @@ Iteration workspace • [https\://drive.google.com/drive/folders/1Ho7X3XQJohsaRb
 
 GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip · 93,302,884 bytes  
 SHA-256 72359fb765457c19493fa38a268a6df01273bda0d39bcc8f24e83d897274ea39  
-[https\://drive.google.com/file/d/1hLHr2B9NfN-hxf\_i\_Idy\_Cn2TouemEJG/view?usp=drivesdk](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip)  
+[https\://drive.google.com/file/d/1hLHr2B9NfN-hxf\_i\_Idy\_Cn2TouemEJG/view?usp=drivesdk](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip)  
 GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip · 7,976,065 bytes  
 SHA-256 11fabd5405cc5c7a0132e56be96ac65192934007e1d2f3a442ba110776190c57  
-[https\://drive.google.com/file/d/1NV3xLhzwAxmqHtVnmqwqviMVpLcRWZFj/view?usp=drivesdk](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip)  
+[https\://drive.google.com/file/d/1NV3xLhzwAxmqHtVnmqwqviMVpLcRWZFj/view?usp=drivesdk](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.zip)  
 GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle · 22,312,256 bytes  
 SHA-256 e7461b1b288b17b6f9ca171fa715b7a1de8dade3a0a621f80a0253f165b72d32  
-[https\://drive.google.com/file/d/1s5FyED4fxDISB662z1lupTVjZjY\_buLT/view?usp=drivesdk](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle)  
+[https\://drive.google.com/file/d/1s5FyED4fxDISB662z1lupTVjZjY\_buLT/view?usp=drivesdk](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-UIUX-Conventions-Repository-2026-12-01-r5.bundle)  
 GUI3-Latest-Standard-2026-12-01-r5.sha256 · 358 bytes  
 SHA-256 b96ee0a8103e9c0e23028feccd541a0b08cdddbcdfbe7a21feb57b59998a7c0a  
 [https\://drive.google.com/file/d/1g5fs9YLHHhPR5xUdg-7LJK5AzHqQiyxk/view?usp=drivesdk](../../../../latest-standard/releases/GUI3-Latest-Standard-2026-12-01-r5.sha256)  
@@ -93,6 +93,6 @@ npm run verify:release:test
 Confirm HEAD, main and the r5 tag resolve to the stated commit. Compare ZIP paths, Git modes and bytes with every blob in the r5 tree using the released verifier’s git\_parity stage. Count 2,113 paths. Extract the source ZIP separately, repeat the root tests there, and record exit codes. Check that the previous tag remains reachable; capture tool versions and exact commands.  
 Verify that the nested-activity implementation, tests and both offline Atlas build projects are editable in the checkout. Follow development/gui3-containers/README.md. Restore its pinned vendor inputs from the N07 source ZIP in the runtime package directory. Build the nested-activity-atlas and demo projects in a scratch copy with networking disabled. Compare the two built HTML files with the released versions before any distribution-only navigation edits. Document each compared path and SHA-256. For an existing repository, rehearse the documented review workflow in a disposable checkout.  
 Consumer Git guide • [https\://docs.google.com/document/d/14VgnJ6qz6Era5P2EBPcbXwOXuu6Wr4j5qKstsxoaQn0/edit](../../../00.-gui3-source-repository-downloads-and-local-git-update.md)  
-N07 source and offline dependencies • [https\://drive.google.com/file/d/1332EqqcnJXXCHECAG8dv8GiPFBa7vwI0/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-N07-Containers-0.1.0-alpha.5-Source.zip)  
+N07 source and offline dependencies • [https\://drive.google.com/file/d/1332EqqcnJXXCHECAG8dv8GiPFBa7vwI0/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-N07-Containers-0.1.0-alpha.5-Source.zip)  
 Deliver GUI3-0009-02-source-verdict.md, the tree comparison and test log in this slot. Include PASS or HOLD, source and bundle hashes, commit, tree, ancestor, tracked count, build parity and runtime details. For a mismatch record the exact path, mode or hash pair, expected action and repair owner. Return the report’s direct Drive link to Claude Opus 5.5, Executor 03 • [https\://drive.google.com/drive/folders/1qC9QmVoy6jpZ3h\_ydla4Y90Fv5BK76dN](../executor-03)  
 Windows-native Code-OSS mounting and shortcut registration, manual screen-reader use and human visual acceptance have separate owners. A standalone browser pass covers its recorded scenarios.

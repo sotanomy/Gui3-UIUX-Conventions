@@ -33,8 +33,8 @@ N11 Charts remains independently deliverable. An offline bridge is a distinct de
 Engine specification • [https\://docs.google.com/document/d/1FXUV4RRQkq8FYvwYqTQMssxsTK0oftLngSqEIi7hXdM/edit](../../../../latest-standard/gui3-plans-specs/02.-gui3-independent-data-engines-delivery-specs-n10n11.md)  
 N11 node • [https\://drive.google.com/file/d/1lcC3H9-X20AarHUZiNAP9\_PaZcFduTZC/view](../../../../latest-standard/gui3-plans-specs/gui3-charts/node.graph.json)  
 Released baseline: standards 0.4.1, tokens 0.4.0, lint 0.1.0, UX Core 0.1.0 and Charts 0.1.0. Dev inputs: Primitives 0.1.0-alpha.2, Containers 0.1.0-alpha.3, Tree and Forms 0.1.0-alpha.1, Table 0.1.0-alpha.2, and QA 0.1.0-alpha.1. Pin exact archives from the applicable lock. Preserve M6-Table, M6-Charts and M7 as separate open gates. The accepted offline r1 Atlas and live v11 are different destinations. No Site deployment, sharing change or release promotion is part of this assignment.  
-Charts 0.1.0 archive • [https\://drive.google.com/file/d/1fMefAlWIAe71\_C4e3B3Mjoa\_mpkSZwMC/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-charts-0.1.0.tgz)  
-Table alpha.2 archive • [https\://drive.google.com/file/d/1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-table-0.1.0-alpha.2.tgz)
+Charts 0.1.0 archive • [https\://drive.google.com/file/d/1fMefAlWIAe71\_C4e3B3Mjoa\_mpkSZwMC/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/gui3-charts-0.1.0.tgz)  
+Table alpha.2 archive • [https\://drive.google.com/file/d/1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/gui3-table-0.1.0-alpha.2.tgz)
 
 Executor 03 — Opus 5.5 — Independently replay both evidence lanes  
 WAITING for either lane’s frozen handoff. Read each producer’s actual output folder before carrying forward a wait. Resume as soon as one complete lane arrives. Do not require both lanes before giving a decision.  

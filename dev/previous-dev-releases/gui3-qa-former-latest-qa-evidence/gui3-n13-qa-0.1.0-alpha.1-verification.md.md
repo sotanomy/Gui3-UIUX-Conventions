@@ -3,7 +3,7 @@
 - ### Scope update, 29 November 2026
 
 - This execution record covers the original standalone fixture with N06 alpha.2 and N07 alpha.2. A later replay found an ARIA tablist error in that fixture and a source build error against packed N06 alpha.2. The review patches passed those checks. The screenshot still differed by 2.2606% against the 0.1% limit. N07 alpha.3 has separate browser evidence. M4 and M5 remain open for the outstanding visual and native-host checks.  
-- [Compatibility review, source patches and replay results](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-N13-N07-alpha.3-compatibility-review.zip)  \|  [Dev release index](../../00.-gui3-dev-package-and-atlas-index.md)  
+- [Compatibility review, source patches and replay results](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-N13-N07-alpha.3-compatibility-review.zip)  \|  [Dev release index](../../00.-gui3-dev-package-and-atlas-index.md)  
 - **Generated**: `2026-11-28T19:35:00Z`  
 - **Smoke Suite Duration**: `4.14s` / `30s` budget (`PASS` — QA-REQ-005)  
 - **Standalone M4 Harness Status**: `PASS`  
@@ -37,5 +37,5 @@
 ## Companion Deliverables & Upstream Provenance
 
 - **Offline Conformance Atlas**: `GUI3-N13-QA-Conformance-Atlas.html` (`6b7f4fd4f4e539b690a1d212173f18577e6b2faabd3baf4c95ab21f9b1aeec4d`)  
-- **Pinned N02 Font Source**: [gui3-app-icon-atlas-v6.5.1-font.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-app-icon-atlas-v6.5.1-font.zip) and [gui3-app-icon-atlas-v6.5.1-source.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-app-icon-atlas-v6.5.1-source.zip) in [Previous releases](../gui3-previous-releases)  
+- **Pinned N02 Font Source**: [gui3-app-icon-atlas-v6.5.1-font.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/gui3-app-icon-atlas-v6.5.1-font.zip) and [gui3-app-icon-atlas-v6.5.1-source.zip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/gui3-app-icon-atlas-v6.5.1-source.zip) in [Previous releases](../gui3-previous-releases)  
 - **Normative Specification**: [03\. GUI3 Tooling, Patterns, QA & Gallery Delivery Specs (N12–N14)](../../../latest-standard/gui3-plans-specs/gui3-wave-summary-rollups/03.-gui3-tooling-patterns-qa-gallery-delivery-specs-n12n14.md) and [next-packages.plan.json](../../../latest-standard/gui3-plans-specs/next-packages.plan.json)

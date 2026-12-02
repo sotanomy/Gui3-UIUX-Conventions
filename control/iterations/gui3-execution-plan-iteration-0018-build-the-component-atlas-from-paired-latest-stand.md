@@ -3,8 +3,8 @@
 ## Build a component Atlas from paired Latest Standard and Dev packages
 
 Deliver 16 individually addressable working components across 50 specified states within the existing Atlas. A reviewer can start at a VS Code workbench region or an ArtCraft engineering view, operate a real package export, inspect its TSX and open the matching package demo in either root.  
-[Open the v12 Atlas app](https://gui3-ux-core-atlas.duongtu.chatgpt.site/gui3-atlas-framework.html) · [Download its offline preview and TSX source](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Atlas-Container-Catalog-Dev-Preview-2026-12-02.zip)  
-[Start kit with all 13 selected package/demo pairs](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Iteration-0018-Component-Atlas-Start-Kit.zip) · [Iteration workspace](0018) · [All four prompts](0018/GUI3-Iteration-0018-Four-Executor-Prompts.md)
+[Open the v12 Atlas app](https://gui3-ux-core-atlas.duongtu.chatgpt.site/gui3-atlas-framework.html) · [Download its offline preview and TSX source](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Atlas-Container-Catalog-Dev-Preview-2026-12-02.zip)  
+[Start kit with all 13 selected package/demo pairs](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Iteration-0018-Component-Atlas-Start-Kit.zip) · [Iteration workspace](0018) · [All four prompts](0018/GUI3-Iteration-0018-Four-Executor-Prompts.md)
 
 ## Baseline and release boundaries
 
@@ -56,5 +56,5 @@ For each artifact file, record owner, output URL, byte count, SHA-256, parent so
 
 ## Open the sources
 
-[Latest specifications](../../latest-standard/gui3-plans-specs/00.-gui3-master-small-repo-delivery-index-foundation-specs-n00-n02-n04.md) · [Container reference](../../ideas/refs/chip-gw-bench-architecture--vscode-gui3-workbench-demo) · [v12 source with offline preview](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-Atlas-Container-Catalog-Dev-Preview-2026-12-02.zip) · [r5 Git recovery parts](0013/shared-input-r5-full-git-bundle-in-four-parts-for-independent-repl)  
+[Latest specifications](../../latest-standard/gui3-plans-specs/00.-gui3-master-small-repo-delivery-index-foundation-specs-n00-n02-n04.md) · [Container reference](../../ideas/refs/chip-gw-bench-architecture--vscode-gui3-workbench-demo) · [v12 source with offline preview](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-Atlas-Container-Catalog-Dev-Preview-2026-12-02.zip) · [r5 Git recovery parts](0013/shared-input-r5-full-git-bundle-in-four-parts-for-independent-repl)  
 Planning status — 4 assignments ready. The 16 new components, their browser results, the integrated freeze and the independent verdict are pending executor delivery.

@@ -28,7 +28,7 @@ All 13 npm tarballs were downloaded from their registered Dev file IDs. Embedded
 [Download package-routes.r5.json](../../dev/repository-tooling-gui3-consistency/control-and-dev-handoff-verification-0.1.0-alpha.1-iteration-0014/package-routes.r5.json)  
 [Download verify-package-routes.py](../../dev/repository-tooling-gui3-consistency/control-and-dev-handoff-verification-0.1.0-alpha.1-iteration-0014/verify-package-routes.py)  
 [Open the four route replay results](../../dev/repository-tooling-gui3-consistency/control-and-dev-handoff-verification-0.1.0-alpha.1-iteration-0014/package-route-replay.r5.json)  
-[Download 04’s Node and Git handoff verifier ZIP](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/0014-04-gui3-coverage-intake.zip)  
+[Download 04’s Node and Git handoff verifier ZIP](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/0014-04-gui3-coverage-intake.zip)  
 [01 · active 0013 catalog and replay receipt](0013/executor-01/01.-iteration-0013-executor-01-frozen-manifest-and-handoff-receipt.md)  
 [02 · original runner manifest](0013/executor-02/0013-02-frozen-manifest.json)  
 [03 · pre-freeze finding F-03-006 and exact Git replay](0013/executor-03/prefreeze-addendum-1.md)

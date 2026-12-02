@@ -35,8 +35,8 @@ N10 serves tabular data such as registers. N11 supplies chart views. Each engine
 Engine specification and M6-Table / M6-Charts contracts • [https\://docs.google.com/document/d/1FXUV4RRQkq8FYvwYqTQMssxsTK0oftLngSqEIi7hXdM/edit](../../../../latest-standard/gui3-plans-specs/02.-gui3-independent-data-engines-delivery-specs-n10n11.md)  
 N10 node.graph.json • [https\://drive.google.com/file/d/1Nm87FRa8SbLxKzLH\_y3dbHtHXWm\_83oS/view](../../../../latest-standard/gui3-plans-specs/gui3-table/node.graph.json)  
 N11 node.graph.json • [https\://drive.google.com/file/d/1lcC3H9-X20AarHUZiNAP9\_PaZcFduTZC/view](../../../../latest-standard/gui3-plans-specs/gui3-charts/node.graph.json)  
-N10 alpha.2 packed archive • [https\://drive.google.com/file/d/1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/gui3-table-0.1.0-alpha.2.tgz)  
-N10 developer kit and documented host contract • [https\://drive.google.com/file/d/1YnlFGXWQJYWcQRJohO6\_0wG2Ld\_RGXpF/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/drive-import-2026-12-02/GUI3-N10-Table-0.1.0-alpha.2-Developer-Kit.zip)  
+N10 alpha.2 packed archive • [https\://drive.google.com/file/d/1jGBlfRwlmFvRtEJwSdrNh7pdKDi02yxl/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/gui3-table-0.1.0-alpha.2.tgz)  
+N10 developer kit and documented host contract • [https\://drive.google.com/file/d/1YnlFGXWQJYWcQRJohO6\_0wG2Ld\_RGXpF/view](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55a4765c82d532320e2c4af08d26336fa4cbbff9/archives/GUI3-N10-Table-0.1.0-alpha.2-Developer-Kit.zip)  
 N10 alpha.2 verification record • [https\://drive.google.com/file/d/1OIQfFQQ-HrGmy7eCaDpVDJ0h3uyCgD2s/view](../../../../dev/gui3-table/0.1.0-alpha.2/N10-Table-Verification-0.1.0-alpha.2.html)  
 Use the Dev index to resolve deliveries, and the source and offline Atlas files to trace existing routes. Read the live index before editing because an entry may have advanced since planning.
 
