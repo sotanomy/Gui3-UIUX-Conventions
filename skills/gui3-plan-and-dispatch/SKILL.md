@@ -124,6 +124,12 @@ Replace each pending output with the tested revision, delivered paths or commit,
 
 The coordinator reviews each diff against its assignment, runs root and affected checks and merges the work PR or slot PRs in dependency order. Reopen the iteration on `main` at the resulting merge SHA and read the completed outputs. Link the work PRs, merged commits and relevant post-merge checks in the closeout. [Contribution checks](../../CONTRIBUTING.md)
 
+For semantic discovery after the main sync, scope the query to this iteration. The CLI reports the indexed commit. Use `--status pending` to find open assignments and `--status complete` for completed handoffs. During execution, `--local-delta` also locates literal matches in changed files in your checkout. [Search guide](../../docs/code-search.md)
+
+```sh
+python3 scripts/rag_search.py "what did this slot verify?" --dir "$iter_dir" --kind output --status complete
+```
+
 If a write scope, dependency or acceptance check changes during execution, the coordinator updates the plan and affected prompts through a planning amendment PR to `main`. Preserve completed evidence and mark any reopened output with its owner and next check. Verify the amended records at the new merge SHA, then give that revision to affected slots before dependent work resumes.
 
 The semantic index follows `main`. Use the pinned Git files while its next run is in progress. Both indexing and search use the Actions repository secrets `GEMINI_API_KEY`, `ZILLIZ_TOKEN` and `ZILLIZ_URI`. Keep credential values out of iteration files, PRs and logs. [Search settings and verification](../../docs/code-search.md)

@@ -1,7 +1,7 @@
 """Offline regression checks for Git checkpoints and the two HTTP request contracts."""
 
 import argparse
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from hashlib import sha256
 import io
 import json
@@ -228,13 +228,15 @@ class HttpTests(unittest.TestCase):
         log = (f"search\tQuery\t2026-01-01T00:10:53.123Z {refs.STATE_MARKER}"
                + json.dumps({"count": 1, "commits": ["a" * 40]}) + "\n"
                + refs.HIT_MARKER + json.dumps(["a.ts", row["id"]]))
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         with patch.dict(os.environ, {}, clear=True), patch("sys.argv", [
                 "rag_search.py", "-k", "2", "--dir", directory, "--", query]), \
-                patch.object(os, "execvp", side_effect=SystemExit(0)) as launch:
-            with self.assertRaises(SystemExit):
-                search.main()
-        cmd = launch.call_args.args[1]
-        self.assertEqual(cmd[2:], ["-k", "2", "--dir=" + directory, "--", query])
+                patch.object(hosted, "search_many_on_github", return_value=({"indexed_commit": head}, [hits])) as run, \
+                redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
+            search.main()
+        self.assertEqual(run.call_args.args, ([query], directory, 2))
+        self.assertEqual(json.loads(out.getvalue()), hits)
+        self.assertIn(head, err.getvalue())
 
         def fake_gh(args, **kwargs):
             if "--jq" in args:
@@ -266,8 +268,11 @@ class HttpTests(unittest.TestCase):
         current, pending = "a" * 40, "b" * 40
         env["GITHUB_SHA"] = current
         snapshots = [{"__meta__": current}, {"__sync_target__": pending}]
+        def blob(rev, unused_path):
+            return source.encode() if rev == current else b"newer source without the indexed match"
         with patch.dict(os.environ, env), patch.object(refs, "index_state", side_effect=snapshots), \
-                patch.object(search, "search", return_value=query_hits), redirect_stdout(io.StringIO()) as out:
+                patch.object(search, "search", return_value=query_hits), patch.object(hosted, "read_blob", side_effect=blob), \
+                redirect_stdout(io.StringIO()) as out:
             report = refs.emit_references({"query": "search input"})
         log = out.getvalue()
         self.assertNotIn("different tail", log)
@@ -278,8 +283,6 @@ class HttpTests(unittest.TestCase):
             {"path": path, "id": r["id"], "start_line": 1, "end_line": 1} for r in query_hits])
         self.assertIn(current, log)
         self.assertIn(pending, log)
-        def blob(rev, unused_path):
-            return source.encode() if rev == current else b"newer source without the indexed match"
         with patch.object(hosted, "read_blob", side_effect=blob), patch("sys.stderr", new_callable=io.StringIO) as err:
             result = hosted.resolve_results(log, "run")
         self.assertIn("first index build", err.getvalue())
@@ -291,7 +294,7 @@ class HttpTests(unittest.TestCase):
 
     def test_missing_runner_secrets_do_not_dispatch_another_workflow(self):
         with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}, clear=True), \
-                patch("sys.argv", ["rag_search.py", "test"]), patch.object(os, "execvp") as launch, \
+                patch("sys.argv", ["rag_search.py", "test"]), patch.object(hosted, "search_many_on_github") as launch, \
                 patch("sys.stderr", new_callable=io.StringIO) as err:
             with self.assertRaises(SystemExit):
                 search.main()
@@ -302,39 +305,49 @@ class HttpTests(unittest.TestCase):
         env = {k: uuid4().hex for k in sync.SECRET_NAMES}
         env["ZILLIZ_URI"] = "https://" + uuid4().hex + ".invalid"
         query, directory = "keyboard focus", 'packages/a"b'
-        hit = dict(file_path="a.py", start_line=1, end_line=1, text=env["ZILLIZ_TOKEN"])
+        hit = dict(file_path=directory + "/a.py", start_line=1, end_line=1, text=env["ZILLIZ_TOKEN"])
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         calls = []
 
         def urlopen(req, timeout):
             body = json.loads(req.data)
-            calls.append(body)
-            if len(calls) == 1:
-                self.assertTrue(req.full_url.endswith("/v1beta/models/gemini-embedding-001:embedContent"))
+            if req.full_url.endswith("/v2/vectordb/entities/get"):
+                self.assertEqual(body["id"], ["__meta__", "__sync_target__"])
+                self.assertEqual(req.get_header("Authorization"), "Bearer " + env["ZILLIZ_TOKEN"])
+                payload = {"code": 0, "data": [{"id": "__meta__", "text": head}]}
+                calls.append(("checkpoint", body))
+            elif req.full_url.endswith("/v1beta/models/gemini-embedding-001:embedContent"):
                 self.assertTrue(req.get_header("X-goog-api-key") == env["GEMINI_API_KEY"])
                 payload = {"embedding": {"values": [0.5] * 768}}
+                calls.append(("embed", body))
             else:
                 self.assertTrue(req.full_url.endswith("/v2/vectordb/entities/hybrid_search"))
                 self.assertTrue(req.get_header("Authorization") == "Bearer " + env["ZILLIZ_TOKEN"])
                 payload = {"code": 0, "data": [hit]}
+                calls.append(("search", body))
             response = io.BytesIO(json.dumps(payload).encode())
             response.status = 200
             return response
 
         with patch.dict(os.environ, env), patch.object(search.urllib.request, "urlopen", urlopen), \
-                patch("sys.argv", ["rag_search.py", query, "--dir", directory]), redirect_stdout(io.StringIO()) as out:
+                patch("sys.argv", ["rag_search.py", query, "--dir", directory]), \
+                redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
             search.main()
         self.assertEqual(json.loads(out.getvalue())[0]["text"], "[redacted]")
-        self.assertEqual(calls[0]["taskType"], "RETRIEVAL_QUERY")
-        self.assertEqual(calls[0]["outputDimensionality"], 768)
-        body = calls[1]
-        self.assertEqual(body["limit"], 8)
+        self.assertIn(head, err.getvalue())
+        self.assertEqual([name for name, _ in calls], ["checkpoint", "embed", "search", "checkpoint"])
+        self.assertEqual(calls[1][1]["taskType"], "RETRIEVAL_QUERY")
+        self.assertEqual(calls[1][1]["outputDimensionality"], 768)
+        body = calls[2][1]
+        self.assertGreater(body["limit"], 8)
         self.assertEqual(body["rerank"], {"strategy": "rrf", "params": {"k": 60}})
         dense, sparse = body["search"]
         self.assertEqual((dense["annsField"], sparse["annsField"]), ("embedding", "sparse"))
         self.assertEqual(len(dense["data"][0]), 768)
         self.assertEqual(sparse["data"], [query])
         self.assertEqual(dense["filter"], sparse["filter"])
-        self.assertEqual(sparse["filter"], 'file_path != "__meta__" and top_dir == ' + json.dumps(directory))
+        self.assertIn('file_path != "__meta__"', sparse["filter"])
+        self.assertIn('top_dir == ' + json.dumps(directory), sparse["filter"])
 
 
 if __name__ == "__main__":

@@ -95,7 +95,7 @@ class ReconciliationTests(unittest.TestCase):
 
     def run_sync(self, *, auto=True):
         with redirect_stdout(StringIO()):
-            sync.run(self.db, SimpleNamespace(full=False, init_only=False, auto_bootstrap=auto))
+            return sync.run(self.db, SimpleNamespace(full=False, init_only=False, auto_bootstrap=auto))
 
     def rows_for(self, path):
         return {key for key, row in self.db.rows.items() if row["file_path"] == path}
@@ -108,7 +108,7 @@ class ReconciliationTests(unittest.TestCase):
         self.db.rows[sync.META].pop("start_line")
         self.db.rows["obsolete"] = {"id": "obsolete", "file_path": "replay.json"}
         self.submitted.clear()
-        self.run_sync(auto=False)
+        self.assertEqual(self.run_sync(auto=False), (0, 1))
         self.assertNotIn("obsolete", self.db.rows)
         self.assertTrue(baseline_ids)
         self.assertEqual(self.rows_for("keep.ts"), baseline_ids)
@@ -116,7 +116,7 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(self.db.rows[sync.META]["text"], head)
         self.assertEqual(self.db.rows[sync.META]["start_line"], sync.CHUNK_FORMAT_VERSION)
         with patch.object(sync, "synchronize") as reconcile:
-            self.run_sync()
+            self.assertEqual(self.run_sync(), (0, 0))
         reconcile.assert_not_called()
 
     def test_changed_committed_rules_reconcile_unchanged_files_in_both_directions(self):

@@ -230,6 +230,7 @@ def synchronize(db, base, head, full):
     checkpoint(db, META, head)
     db.delete(collection_name=COLLECTION, ids=[PENDING])
     print(f"Indexed {head[:12]}: embedded {embedded} new chunks and removed {len(stale)} stale chunks.")
+    return embedded, len(stale)
 
 
 def available_commit(sha):
@@ -246,7 +247,7 @@ def run(db, args):
     ensure_collection(db)
     if args.init_only:
         print("Collection ready.")
-        return
+        return 0, 0
     state = {r["id"]: r for r in db.get(collection_name=COLLECTION, ids=[META, PENDING],
                                          output_fields=["id", "text", "start_line", "end_line"],
                                          consistency_level="Strong")}
@@ -254,7 +255,7 @@ def run(db, args):
     pending = state.get(PENDING)
     if not last and not args.full and not args.auto_bootstrap:
         print("Run scripts/sync_zilliz.py --full once in Colab to bootstrap the index.")
-        return
+        return 0, 0
     head = git("rev-parse", "--verify", "HEAD^{commit}").decode().strip()
     pending_sha = pending["text"] if pending else None
     pending_available = bool(pending and available_commit(pending_sha))
@@ -267,16 +268,18 @@ def run(db, args):
         full = True
     if full and not args.full:
         print("Reconciling the committed tree. Existing chunks will be reused.", flush=True)
+    resumed_embeddings = resumed_removals = 0
     if pending_available and pending_sha not in (last, head):
         # While partially stored rows from this revision are searchable, keep it
         # in PENDING, then in META, until the next revision can replace them.
-        synchronize(db, last, pending_sha, full)
+        resumed_embeddings, resumed_removals = synchronize(db, last, pending_sha, full)
         last = pending_sha
         full = args.full
     if head == last and not pending and not full:
         print(f"Already indexed {head[:12]}.")
-        return
-    synchronize(db, last, head, full)
+        return 0, 0
+    embeddings, removals = synchronize(db, last, head, full)
+    return resumed_embeddings + embeddings, resumed_removals + removals
 
 
 def main():
@@ -295,7 +298,10 @@ def main():
     try:
         db = MilvusClient(uri=os.environ["ZILLIZ_URI"], token=os.environ["ZILLIZ_TOKEN"])
         try:
-            run(db, args)
+            embeddings, removals = run(db, args)
+            if os.environ.get("GITHUB_OUTPUT"):
+                with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                    print(f"embeddings={embeddings}", f"removals={removals}", sep="\n", file=output)
         finally:
             db.close()
     except subprocess.CalledProcessError:
