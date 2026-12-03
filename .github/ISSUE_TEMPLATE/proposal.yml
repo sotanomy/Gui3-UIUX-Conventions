@@ -1,6 +1,7 @@
 name: GUI3 proposal
 description: Propose a workbench interaction or a change to a package or convention.
 title: "[Proposal] "
+labels: ["proposal"]
 body:
   - type: textarea
     id: use
@@ -14,3 +15,9 @@ body:
     attributes:
       label: Related material
       description: Link an Ideas reference, affected package or existing Dev candidate if available.
+  - type: input
+    id: tracking
+    attributes:
+      label: Owning area or iteration link
+      description: Optional package directory, Control decision or scheduled iteration milestone (#N).
+      placeholder: "packages/gui3-table or #12"
