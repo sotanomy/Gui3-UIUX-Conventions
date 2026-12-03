@@ -5,6 +5,8 @@ description: Use when selecting working Dev packages for the Latest Standard dis
 
 # Use and maintain GUI3 Latest Standard
 
+For a filing that changes the GitHub repository, find or publish its plan and confirm the single owner of each shared record. [Plan and dispatch](../gui3-plan-and-dispatch/SKILL.md)
+
 ## Establish the baseline for a consumer
 
 1. Open the [Latest Standard folder](https://drive.google.com/drive/folders/1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK) and its [release index](https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit). Read the selected consumer version, named use, host compatibility and formal maturity pin in [Distribution](https://docs.google.com/spreadsheets/d/1fM5CPKj8jwRKdtARl5l3klpbaRROQDuKHz3SMEyr95I/edit#gid=480263902). Follow the matching package directory to the current tarball, demo and usage instructions, and follow the register to the independent evidence in Dev. Refresh both version fields on every use.
