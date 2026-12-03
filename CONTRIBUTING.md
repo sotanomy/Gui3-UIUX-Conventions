@@ -4,7 +4,9 @@ Use [Ideas](ideas/) for proposals, [Dev](dev/) for candidate builds and evidence
 
 ## Start or join an agent change
 
-Open the tracking PR for your objective and read the linked plan at its commit SHA. For new work, publish a plan-only commit and open a draft PR before implementation. Use the same PR for the slot handoffs, verification and merge. A merge commit keeps the original plan and the slot commits in the history of `main`. The numbered plan remains in Control for the next contributor. [Repository agent instructions](AGENTS.md) · [Planning skill and template](skills/gui3-plan-and-dispatch/SKILL.md)
+Find the numbered folder for your objective on `main`. A new iteration starts with a plan-only commit, followed by one prompt and a pending output file for each active slot. Merge this planning PR before execution and give the executors links to their files at that merge SHA. [Iteration directory](control/iterations/) · [Planning skill and templates](skills/gui3-plan-and-dispatch/SKILL.md)
+
+In the work PR, include the completed `control/iterations/NNNN/outputs/SS.md` with the implementation it describes. Record what the executor delivered, how it was checked and what remains. An independent slot may merge its own output earlier. The resulting files are readable on `main` and searchable after its automatic sync. [Repository agent instructions](AGENTS.md)
 
 ## Choose the package
 
