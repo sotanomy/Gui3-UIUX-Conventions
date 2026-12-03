@@ -380,6 +380,53 @@ class TokensArtifactTests(unittest.TestCase):
         self.assertEqual(verifier.parse_run(f"https://github.com/{REPO}/actions/runs/47053671812/job/1"), 47053671812)
         self.assertIsNone(verifier.parse_run("main"))
 
+    def test_job_log_falls_back_to_the_same_authenticated_job(self):
+        record, artifact, _ = self.publish("push", 116)
+        original = self.github.logs[1160]
+        view = [f"{job}\tRecord the built revision and digest\t{line}"
+                for job in ("An unrelated job", verifier.BUILD_JOB) for line in original.splitlines()]
+        denied = subprocess.CompletedProcess([], 1, b"", b"gh: HTTP 403")
+        served = subprocess.CompletedProcess([], 0, "\n".join(view).encode(), b"")
+        with patch.object(subprocess, "run", side_effect=[denied, served]) as run:
+            log = verifier.GitHub(REPO).job_log(1160)
+        self.assertEqual(run.call_args.args[0], ["gh", "run", "view", "--repo", REPO, "--job", "1160", "--log"])
+        records, upload = verifier.parse_log(log)
+        self.assertEqual(records, [record])
+        self.assertEqual(upload["id"], artifact["id"])
+        self.assertEqual(upload["digest"], artifact["digest"])
+
+    def test_failed_github_downloads_keep_redirect_credentials_out_of_reports(self):
+        self.publish("push", 117)
+        github = verifier.GitHub(REPO)
+        marker = "fixture-private-download-signature"
+        for method in ("artifact_zip", "job_log"):
+            with self.subTest(method=method), patch.object(self.github, method, getattr(github, method)):
+                denied = subprocess.CompletedProcess([], 1, b"", ("Get https://example.invalid/?sig=" + marker).encode())
+                with patch.object(subprocess, "run", return_value=denied):
+                    report = self.verify(117, self.base)
+                self.assertFailed(report, "Inputs", "gh exited with status 1")
+                self.assertNotIn(marker, json.dumps(report.checks))
+                self.assertNotIn("?sig=", json.dumps(report.facts))
+
+    def test_rebuild_skips_code_from_a_mismatched_revision(self):
+        self.publish("push", 118)
+        report = self.verify(118, self.root, rebuild=lambda *_: self.fail("executed the wrong revision"))
+        self.assertFailed(report, "Expected revision")
+        self.assertEqual(self.results(report)["Rebuilt tarball"][0], "note")
+
+    def test_merge_tree_runtime_error_fails_verification(self):
+        self.publish("pull_request", 119)
+        git_run = verifier.Git.run
+
+        def fail_merge(git, *args, **kwargs):
+            if args[0] == "merge-tree":
+                return subprocess.CompletedProcess(args, 128, "", "fatal: could not read a tree")
+            return git_run(git, *args, **kwargs)
+
+        with patch.object(verifier.Git, "run", fail_merge):
+            report = self.verify(119, self.head)
+        self.assertFailed(report, "Test merge tree", "exit status 128")
+
 
 if __name__ == "__main__":
     unittest.main()

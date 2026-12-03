@@ -44,7 +44,7 @@ Give the verifier the run ID, or its URL, and the revision you expect it to have
 python3 tools/repository/verify-tokens-artifact.py <run-id> <expected commit>
 ```
 
-The verifier only reads. It sends GET requests through `gh api`, downloads the artifact ZIP, and fetches the commits it needs into a temporary bare repository, leaving your checkout unchanged. Each output line reports one check. The last line starts `VERIFIED` and names the main commit or PR test merge, or starts `NOT VERIFIED`. The exit status is `0` when every check passes, `1` when any check fails or an input is unavailable, and `2` for an invalid command line.
+The verifier uses read-only GitHub access and fetches commits into a temporary bare repository. If the job-log download fails, `gh run view --job <id> --log` reads the same job from GitHub’s run log archive. Each output line reports one check. The last line starts `VERIFIED` and names the main commit or PR test merge, or starts `NOT VERIFIED`. The exit status is `0` when every check passes, `1` when any check fails or an input is unavailable, and `2` for an invalid command line.
 
 - **Build record.** The run is a completed `check.yml` run with a successful build job. Its job log, which is outside the artifact, prints exactly one `gui3-tokens-build/v1` record for this run and attempt. The upload step logged the artifact ID, size and digest that the REST API reports.
 - **ZIP and tarball.** The ZIP hashes to GitHub’s artifact digest, and `build-info.json` equals the logged record. The tarball must match the SHA-256 in the job log, which detects a replaced tarball even when `SHA256SUMS` was rewritten to match. `SHA256SUMS` is reported separately, to distinguish accidental damage from replacement.
@@ -53,8 +53,8 @@ The verifier only reads. It sends GET requests through `gh api`, downloads the a
 
 Each failure says what to do next. An expired artifact, a deleted log or a run from before the build record was added is reported as unavailable, with a rerun or newer-run suggestion.
 
-- `--rebuild` builds and packs the recorded subtree in a temporary directory with the local Node and npm, then compares the tarball with the record. It runs `scripts/build.mjs` from the built commit. Use the Node and npm versions from the record, since a different npm can pack different bytes.
-- `--zip <file>` checks a ZIP that you saved earlier, including after the artifact expires, as long as the run’s log remains. Save one with `gh api repos/duongtu-codex/Gui3-UIUX-Conventions/actions/artifacts/<artifact-id>/zip > artifact.zip`.
+- `--rebuild` runs `scripts/build.mjs` from the built commit after the preceding checks pass. Use it on a revision whose code you trust. It packs the resulting subtree in a temporary directory, then compares the bytes with the recorded digest. The recorded Node and npm versions give the closest reproduction.
+- `--zip <file>` checks the original ZIP from the run’s artifact download against GitHub’s recorded digest. Use it if your CLI cannot follow the download redirect or if you saved the ZIP before expiry. The verifier still reads the job log and artifact metadata from GitHub. You can save a ZIP with `gh api repos/duongtu-codex/Gui3-UIUX-Conventions/actions/artifacts/<artifact-id>/zip > artifact.zip`.
 - `--json <file>` writes the checks and the identified revision, artifact and tarball as JSON.
 
 For example, `python3 tools/repository/verify-tokens-artifact.py 47053671812 2a292cba0da5f055967e01ee4af833a172a89c62` verifies the build for PR #22. It reports GitHub test merge `b229de2e…` of that head into base `b11a9c25…`, artifact ZIP `sha256:f3ccfefc…21c3`, and tarball `328e1393…4012d`.
