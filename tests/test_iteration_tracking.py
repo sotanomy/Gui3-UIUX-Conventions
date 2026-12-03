@@ -1,6 +1,7 @@
 """Offline tests for the GitHub iteration tracking command."""
 
 import base64
+from contextlib import redirect_stderr
 import importlib.util
 import io
 import json
@@ -9,6 +10,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("gui3_iteration_tracking",
@@ -433,6 +435,67 @@ class GitRecordsTests(unittest.TestCase):
                                     main_ref="HEAD")
             self.assertEqual(report["planning"], {"pr": 22, "sha": plan_sha})
             self.assertEqual([s["output"]["status"] for s in report["slots"]], ["Complete", "Pending"])
+
+
+class MilestonePlanningTests(unittest.TestCase):
+    def setUp(self):
+        self.calls = []
+        self.open_prerequisite = {"number": 1, "title": "External contract", "state": "open",
+                                  "html_url": "https://github.com/another/contracts/issues/1"}
+        self.issue = {"number": 1, "title": "Tool change", "state": "open", "html_url": WEB + "/issues/1"}
+        self.pages = {
+            "milestones/7": {"number": 7, "title": "Tooling", "state": "open", "html_url": WEB + "/milestone/7"},
+            "issues?milestone=7&state=all&per_page=2&page=1": [
+                {"number": 99, "pull_request": {}}, {**self.issue, "issue_dependencies_summary": {"blocked_by": 1}}],
+            "issues?milestone=7&state=all&per_page=2&page=2": [
+                {**self.issue, "number": 2, "state": "closed"}, {**self.issue, "number": 3}],
+            "issues?milestone=7&state=all&per_page=2&page=3": [],
+            "issues/1/dependencies/blocked_by?per_page=2&page=1": [
+                {**self.open_prerequisite, "number": 3, "state": "closed"},
+                {**self.open_prerequisite, "number": 4, "state": "closed"}],
+            "issues/1/dependencies/blocked_by?per_page=2&page=2": [self.open_prerequisite],
+            "issues/3/dependencies/blocked_by?per_page=2&page=1": [
+                {**self.open_prerequisite, "state": "closed"}],
+        }
+
+        def read(args, stdin=None):
+            self.assertIsNone(stdin)
+            self.assertEqual(len(args), 2)
+            self.assertEqual(args[0], "api")
+            self.assertTrue(args[1].startswith(f"repos/{REPO}/"))
+            endpoint = args[1].split(f"repos/{REPO}/", 1)[1]
+            self.calls.append(endpoint)
+            return json.dumps(self.pages[endpoint])
+
+        self.client = tracking.GhClient(REPO, runner=read, per_page=2)
+
+    def test_milestone_report_pages_dependencies_and_replays_only_reads(self):
+        with mock.patch.object(tracking, "GhClient", return_value=self.client):
+            out = io.StringIO()
+            self.assertEqual(tracking.main(["milestone", "7", "--repo", REPO, "--json", "-"], out=out), 0)
+            report = json.loads(out.getvalue())
+            seen = list(self.calls)
+            human = io.StringIO()
+            self.assertEqual(tracking.main(["milestone", "7", "--repo", REPO], out=human), 0)
+        self.assertEqual(self.calls, seen + seen)
+        self.assertEqual(report["counts"], {"unblocked": 1, "waiting": 1, "closed": 1})
+        self.assertEqual([r["number"] for r in report["issues"]], [1, 2, 3])
+        self.assertEqual(report["issues"][0]["open_prerequisites"][0]["url"], self.open_prerequisite["html_url"])
+        self.assertIn(self.open_prerequisite["html_url"], human.getvalue())
+
+    def test_partial_dependency_results_do_not_mark_a_task_unblocked(self):
+        self.pages["issues/1/dependencies/blocked_by?per_page=2&page=2"] = []
+        with mock.patch.object(tracking, "GhClient", return_value=self.client):
+            out, err = io.StringIO(), io.StringIO()
+            self.assertEqual(tracking.main(["milestone", "7", "--repo", REPO], out=out, err=err), 1)
+        self.assertEqual(out.getvalue(), "")
+        self.assertIn("more open prerequisites for Issue #1", err.getvalue())
+
+    def test_planning_mode_refuses_apply_and_invalid_milestone(self):
+        for args in (["milestone", "7", "--apply"], ["milestone", "0"]):
+            with self.subTest(args=args), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+                tracking.main(args)
+            self.assertEqual(error.exception.code, 2)
 
 
 class CommandTests(unittest.TestCase):

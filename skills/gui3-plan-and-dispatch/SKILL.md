@@ -1,11 +1,23 @@
 ---
 name: gui3-plan-and-dispatch
-description: Use when planning, starting or resuming a GUI3 repository change. File the plan, one to four executor prompts and their outputs on main, then verify the delivered commits.
+description: Use when planning from a GitHub Project view or executing a pinned GUI3 assignment. Read milestone dependencies, file executor prompts and outputs, and verify delivered commits.
 ---
 
 # Plan and dispatch a GUI3 repository change
 
 Each new iteration lives on `main` under `control/iterations/NNNN/`. A named follow-up owns its own `control/iterations/NNNN/<follow-up>/` inside that iteration. In either directory, `plan.md` links to one runnable `prompts/SS.md` and one `outputs/SS.md` for each assigned slot, numbered 01–04. The planning pull request (PR) publishes these files before execution. A separate work PR or set of slot PRs delivers the changes and completed outputs. [Repository search guide](../../docs/code-search.md)
+
+## Start from a Project board
+
+> Open `<Project view or assignment Issue URL>` and follow AGENTS.md. In planning mode, report unblocked tasks and their prerequisites. For a dispatched assignment, claim, deliver, submit, check reviews and repeat.
+
+A scoped Project view is enough to start planning. Read the repository and milestone from its cards. Each planning Issue supplies the allowed paths and verification command for the proposed work. Run the milestone report from the repository root. Supply the number in the milestone URL. The command reads repository Issues and their native GitHub prerequisites, and prints a link to each outstanding prerequisite, including links in other repositories visible to the caller. The `--json -` option prints machine-readable output. An incomplete dependency read returns an error.
+
+```sh
+python3 tools/repository/iteration-tracking.py milestone 7 --repo duongtu-codex/Gui3-UIUX-Conventions
+```
+
+The report counts open Issues with zero open prerequisites as **Unblocked**. Execution starts from an Issue naming a runnable queue, a worker assignment and a revision. Use that queue's claim and acceptance commands. If all remaining tasks are waiting, check incoming reviews, then retry while peers are active or report the external blocker. The tooling milestone is a planning example. [Workflow tooling view](https://github.com/users/duongtu-codex/projects/3/views/9) · [Control plan](../../control/project-plans/agent-workflow.md)
 
 ## Find or resume an iteration
 
