@@ -2,12 +2,12 @@
 
 Planning revision [8d6b75d1b6ccb05a8162de837a82351e99aae2ae](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/8d6b75d1b6ccb05a8162de837a82351e99aae2ae).
 
-Ready 10 · Blocked 2 · Doing 1 · Review 1 · Accepted 0 · Total 14
+Ready 10 · Blocked 2 · Doing 0 · Review 2 · Accepted 0 · Total 14
 
 | Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation | Peer reviewer | Released attempts | Prerequisites |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [code-oss/activity-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/76) | Review | 02 | 5ce983dc4d2e43cba7f182b05d18b083 | [#113](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/113) | - | 2 | 03 | - | - |
-| [lightcraft/photo-filmstrip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/77) | Doing | 02 | fdb3739a3b324e1596ad47bc99bc7080 | - | - | 1 | 03 | - | - |
+| [lightcraft/photo-filmstrip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/77) | Review | 02 | fdb3739a3b324e1596ad47bc99bc7080 | [#114](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/114) | - | 2 | 03 | - | - |
 | [bruno/request-response-split](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/78) | Ready | - | - | - | - | 0 | - | - | - |
 | [code-oss/status-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/79) | Ready | - | - | - | - | 0 | - | - | - |
 | [soundcraft/separate-mix-window](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/80) | Ready | - | - | - | - | 0 | - | - | - |
