@@ -1,5 +1,7 @@
 # Iteration 0021 · Improve Zilliz retrieval from main
 
+The retrieval work below shipped in [PR #11](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/11). For the four subsequent assignments covering setup, GitHub tracking, CI and agent skills, open the [repository operations plan](repository-operations/plan.md), its [prompts](repository-operations/prompts/) and [outputs](repository-operations/outputs/).
+
 **Objective.** Make source and verified iteration handoffs easier to retrieve, retain deterministic Git verification during an in-place index update, and identify results that differ from the local checkout.
 
 **Baseline.** [`main` at `d894011`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/tree/d8940116cdb56ea9b34d173b683190c7da78c247). Carbon's size-only scan counts 346 iteration files and 10,025,592 bytes before the indexer's other exclusions. The tree includes 494,369 bytes of replay JSON, a 492,731-byte patch and a 491,304-byte HTML blob present at three paths. The current query checks exact `top_dir`, uses a single query embedding and returns a single ungrouped result set. Hosted results are independently reconstructed from Git.
