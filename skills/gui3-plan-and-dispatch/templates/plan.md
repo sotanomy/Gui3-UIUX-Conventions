@@ -4,11 +4,13 @@
 
 **Baseline and inputs.** Link the starting commit on `main` and the exact files, versions or artifacts available at dispatch.
 
+**Dispatch revision.** After the planning PR merges, give each executor the merge SHA and links at that revision to this plan, their prompt and their initial output. Keep the entire assignment directory in every link, including a named follow-up if applicable.
+
 **Coordination.** Name the planner, planning branch and integration owner. Identify the work branch or slot PRs for delivery and the Git writer in a shared checkout. State whether the request covers planning alone or implementation and publication.
 
 ## Assignments
 
-Use one row per assigned slot (01–04). Reserve each write path for one owner. In the copied plan, turn each slot's prompt and output paths into relative Markdown links.
+Use one to four rows for slots 01–04. Reserve each literal file or directory for one writer and copy the exact write set into that slot's prompt. In the copied plan, turn each slot's prompt and output paths into relative Markdown links.
 
 | Slot and owner | Pinned input and first action | Owned paths and deliverable | Acceptance and recipient | Filed records |
 | --- | --- | --- | --- | --- |

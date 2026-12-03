@@ -1,3 +1,3 @@
 # Working on GUI3 with Copilot
 
-Read the [root repository instructions](../AGENTS.md) and the instructions in the package you change. Open your [iteration folder on main](../control/iterations/) for the plan, assigned prompt and output file. Follow the [planning skill](../skills/gui3-plan-and-dispatch/SKILL.md) to publish the slot files before dispatch and merge the completed output with the work.
+Read the root instructions and the instructions in the package you change. Use the planning skill to open the plan, slot prompt and output from your Issue or dispatch message and run the record check. Keep the named follow-up directory when the assignment supplies one. [Open a pinned assignment](../skills/gui3-plan-and-dispatch/SKILL.md#open-a-pinned-assignment) · [Repository instructions](../AGENTS.md)

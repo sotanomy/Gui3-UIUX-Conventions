@@ -5,4 +5,4 @@ description: Use when planning, starting or resuming GUI3 repository work from a
 
 # Plan and dispatch a GUI3 repository change
 
-Read and follow the [repository planning skill](../../../skills/gui3-plan-and-dispatch/SKILL.md). It contains the plan, prompt and output templates and the procedure for filing and verifying them on `main`.
+The repository planning skill provides the shared entry point for a numbered assignment or a named follow-up. Use its Issue example and verification command to open your plan, prompt and output at the planning merge SHA. [Open a pinned assignment](../../../skills/gui3-plan-and-dispatch/SKILL.md#open-a-pinned-assignment)

@@ -5,7 +5,7 @@ description: Use when planning, starting or resuming a GUI3 repository change. F
 
 # Plan and dispatch a GUI3 repository change
 
-Each new iteration lives on `main` under `control/iterations/NNNN/`. Its `plan.md` links to one runnable `prompts/SS.md` and one `outputs/SS.md` for each assigned slot, numbered 01–04. The planning pull request (PR) publishes these files before execution. A separate work PR or set of slot PRs delivers the changes and completed outputs. For a read-only question, start with the [repository search guide](../../docs/code-search.md).
+Each new iteration lives on `main` under `control/iterations/NNNN/`. A named follow-up owns its own `control/iterations/NNNN/<follow-up>/` inside that iteration. In either directory, `plan.md` links to one runnable `prompts/SS.md` and one `outputs/SS.md` for each assigned slot, numbered 01–04. The planning pull request (PR) publishes these files before execution. A separate work PR or set of slot PRs delivers the changes and completed outputs. [Repository search guide](../../docs/code-search.md)
 
 ## Find or resume an iteration
 
@@ -17,19 +17,32 @@ gh pr list --base main --state open --limit 1000 --json number,headRefName,title
 git ls-remote --heads origin 'plan/*' 'work/*'
 ```
 
-For a fresh session, set `iteration`, `slot` and `planning_pr` from the assignment. This reads the prompt at the planning merge and the latest output on `main` without switching a shared checkout.
+## Open a pinned assignment
+
+Use the iteration, optional follow-up, slot number and planning PR from your Issue or dispatch message. For example, Issue #16 assigns `0021/repository-operations/04`. The planning PR #12 merge fixes the plan, prompt and initial output at `7ad01cef3a646a46a375f71a39a185c1edeec706`. The current output on `main` shows the latest handoff. [Slot 02’s Issue handoff](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/16#issuecomment-7369490717) · [Pinned plan](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/7ad01cef3a646a46a375f71a39a185c1edeec706/control/iterations/0021/repository-operations/plan.md) · [Pinned prompt](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/7ad01cef3a646a46a375f71a39a185c1edeec706/control/iterations/0021/repository-operations/prompts/04.md) · [Pinned output](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/7ad01cef3a646a46a375f71a39a185c1edeec706/control/iterations/0021/repository-operations/outputs/04.md) · [Current output](../../control/iterations/0021/repository-operations/outputs/04.md)
+
+Run this example from the repository root. Substitute your Issue’s values for another assignment. Set `followup=''` for the original numbered layout.
 
 ```sh
-iter_dir="control/iterations/$iteration"
-dispatch_sha=$(gh pr view "$planning_pr" --json mergeCommit --jq .mergeCommit.oid)
-git fetch origin refs/heads/main
-git merge-base --is-ancestor "$dispatch_sha" FETCH_HEAD &&
+(
+  set -e
+  iteration=0021
+  followup=repository-operations
+  slot=04
+  planning_pr=12
+  iter_dir="control/iterations/$iteration${followup:+/$followup}"
+  dispatch_sha=$(gh pr view "$planning_pr" --json mergeCommit --jq .mergeCommit.oid)
+  git fetch origin refs/heads/main
+  git merge-base --is-ancestor "$dispatch_sha" FETCH_HEAD
+  git show "$dispatch_sha:$iter_dir/plan.md"
   git show "$dispatch_sha:$iter_dir/prompts/$slot.md"
-git show "FETCH_HEAD:$iter_dir/plan.md"
-git show "FETCH_HEAD:$iter_dir/outputs/$slot.md"
+  git show "$dispatch_sha:$iter_dir/outputs/$slot.md"
+  git show "FETCH_HEAD:$iter_dir/outputs/$slot.md"
+  python3 -m unittest discover -s tests -p test_iteration_records.py
+)
 ```
 
-Check for a newer merged assignment before resuming. The planner links any amendment from the work PR and gives affected executors its merge SHA.
+Compare any newer assignment on `main` with the pinned prompt before resuming. The planner links amendments from the work PR and gives affected executors their merge SHA. The record check verifies both directory layouts, pairs slots 01–04 and identifies repository paths claimed by two writers in one plan.
 
 ## File the plan, prompts and pending outputs
 
@@ -64,7 +77,7 @@ for slot in $slots; do
 done
 ```
 
-Fill in every [executor prompt](templates/prompt.md) so its first action can run from an available input. Name the executor and assignment in each [pending output](templates/output.md). In the [iteration index](../../control/iterations/README.md), add a row with the number, topic and a link to `NNNN/plan.md`. If another planner adds a row concurrently, retain both entries when reconciling the index. For package or Drive work, include the relevant source revisions, registered filing owner and release evidence. Commit these records and open the planning PR.
+Give every prompt a first action that runs independently from an available input. In its `**Owned paths.**` paragraph, list literal repository-relative paths in backticks, separated by commas. Include the slot output. A directory reserves all descendants, including files the slot will create. List any dependency by producer, recipient and expected evidence. Name the executor and assignment in each pending output. A new iteration gets a row linking `NNNN/plan.md` in the iteration index. For a named follow-up, use its own subdirectory for the plan, prompts and outputs, and link its plan from the numbered plan. If another planner adds a row concurrently, retain both entries when reconciling the index. For package or Drive work, include the relevant source revisions, registered filing owner and release evidence. Run the record check before opening the planning PR. [Executor prompt](templates/prompt.md) · [Pending output](templates/output.md) · [Iteration index](../../control/iterations/README.md)
 
 ```sh
 git add -- "$iter_dir/prompts" "$iter_dir/outputs" control/iterations/README.md
