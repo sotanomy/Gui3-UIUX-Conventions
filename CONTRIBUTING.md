@@ -2,6 +2,10 @@
 
 Use [Ideas](ideas/) for proposals, [Dev](dev/) for candidate builds and evidence, and [Control](control/) to record a selection. Consumers find selected versions in [Latest Standard](latest-standard/).
 
+## Start or join an agent change
+
+Open the tracking PR for your objective and read the linked plan at its commit SHA. For new work, publish a plan-only commit and open a draft PR before implementation. Use the same PR for the slot handoffs, verification and merge. A merge commit keeps the original plan and the slot commits in the history of `main`. The numbered plan remains in Control for the next contributor. [Repository agent instructions](AGENTS.md) · [Planning skill and template](skills/gui3-plan-and-dispatch/SKILL.md)
+
 ## Choose the package
 
 Run `npm run packages` and open the manifest under `packages/gui3-*/`. For the owning specification, look under `plans-specs/`. A separately versioned reference Atlas can define an interaction without being the implementation deployed by the package. Check the selected version in [the catalog](config/package-catalog.json).

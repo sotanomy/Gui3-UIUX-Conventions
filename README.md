@@ -8,6 +8,7 @@ GUI3 is a workbench component library and a set of UI/UX conventions. Use [Lates
 | Build or review a candidate | [Dev](dev/) holds candidates and test evidence. Download a build from its [Actions run](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/check.yml). |
 | Propose an interaction or study another application | [Ideas](ideas/) holds the reference catalog. [Open a proposal](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/new?template=proposal.yml) to discuss a change. |
 | Find who selected a version, why, and for which host | [Control](control/) holds decisions, reconciliation and iteration handoffs. |
+| Start or resume agent work | Read the [agent instructions](AGENTS.md), find your [open planning PR](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pulls?q=is%3Apr+is%3Aopen+head%3Aplan%2F) or publish a plan with the [planning skill](skills/gui3-plan-and-dispatch/SKILL.md). |
 
 The [Drive migration inventory](docs/drive-migration.md) traces the four collections back to all 853 original files. The [source kit index](source-kits/) makes additional packaged source searchable.
 
@@ -37,7 +38,7 @@ Run `python3 scripts/rag_search.py "keyboard focus restoration"` to find source 
 | Tokens, interaction primitives, layout, tables, charts or QA | The [package directory](docs/package-directory.md) links each package to its source. The [machine-readable catalog](config/package-catalog.json) records versions and status. Run `npm run packages` for a quick list. |
 | A package demo or cross-package integration | Open the package’s own Atlas or its [development kit](development/). The [shared decision Atlas](atlas/decision-r1/) contains the route chooser and its historical hosts. |
 | Icon artwork, workbench review or separately versioned design references | Open [references/](references/), the [Table Atlas](packages/gui3-table/gui3-table-atlas/) or the [UI Container Atlas](packages/gui3-containers/gui3-ui-container-atlas/). |
-| Specifications or project workflows | [plans-specs/](plans-specs/) contains node plans. Start a new agent assignment with [shared context v6](prompts/shared-context-v6.txt), the matching [planner or executor prompt](prompts/), and the [operating guides](skills/). The v4 and v5 files reproduce prior assignments. |
+| Specifications or project workflows | [plans-specs/](plans-specs/) contains package node plans. The [planner and executor prompts](prompts/) apply the repository planning rules. Package assignments also use [shared context v6](prompts/shared-context-v6.txt) and the [operating guides](skills/). |
 | Contribution and release | [Contributing](CONTRIBUTING.md) explains how to choose a package, verify changes, and check a release candidate offline with `npm run verify:release`. |
 
 ## Release and compatibility
