@@ -2,11 +2,11 @@
 
 Planning revision [8d6b75d1b6ccb05a8162de837a82351e99aae2ae](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/8d6b75d1b6ccb05a8162de837a82351e99aae2ae).
 
-Ready 12 · Blocked 2 · Doing 0 · Review 0 · Accepted 0 · Total 14
+Ready 11 · Blocked 2 · Doing 1 · Review 0 · Accepted 0 · Total 14
 
 | Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation | Peer reviewer | Released attempts | Prerequisites |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [code-oss/activity-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/76) | Ready | - | - | - | - | 0 | - | - | - |
+| [code-oss/activity-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/76) | Doing | 02 | 5ce983dc4d2e43cba7f182b05d18b083 | - | - | 1 | 03 | - | - |
 | [lightcraft/photo-filmstrip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/77) | Ready | - | - | - | - | 0 | - | - | - |
 | [bruno/request-response-split](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/78) | Ready | - | - | - | - | 0 | - | - | - |
 | [code-oss/status-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/79) | Ready | - | - | - | - | 0 | - | - | - |
