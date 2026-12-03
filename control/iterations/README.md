@@ -4,7 +4,7 @@ Open an iteration number to browse its files or choose its plan by topic. For a 
 
 | Iteration files | Execution plan |
 | --- | --- |
-| [0021](0021/) | [Improve Zilliz retrieval from main](0021/plan.md) |
+| [0021](0021/) | [Repository operations · four-agent follow-up](0021/repository-operations/plan.md) · [Improve Zilliz retrieval from main](0021/plan.md) |
 | [0020](0020/) | [File executor prompts and outputs on main](0020/plan.md) |
 | [0019](0019/) | [Publish agent plans on GitHub and document search credentials](0019/plan.md) |
 | [0018](0018/) | [Build the component Atlas from paired Latest Standard and Dev packages](gui3-execution-plan-iteration-0018-build-the-component-atlas-from-paired-latest-stand.md) |
