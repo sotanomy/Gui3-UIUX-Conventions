@@ -9,15 +9,25 @@ Each new iteration lives on `main` under `control/iterations/NNNN/`. A named fol
 
 ## Start from a Project board
 
-> Open `<Project view or assignment Issue URL>` and follow AGENTS.md. In planning mode, report unblocked tasks and their prerequisites. For a dispatched assignment, claim, deliver, submit, check reviews and repeat.
+> Work the GUI3 tooling board at https://github.com/users/duongtu-codex/projects/3/views/9. Follow AGENTS.md. Resume or claim one eligible tooling Issue, verify it, file its PR and pull again. Recover unfinished plans and reviews. Wait through active checks. Stop when the milestone is verified complete or only an external blocker remains.
 
-A scoped Project view is enough to start planning. Read the repository and milestone from its cards. Each planning Issue supplies the allowed paths and verification command for the proposed work. Run the milestone report from the repository root. Supply the number in the milestone URL. The command reads repository Issues and their native GitHub prerequisites, and prints a link to each outstanding prerequisite, including links in other repositories visible to the caller. The `--json -` option prints machine-readable output. An incomplete dependency read returns an error.
+Use the same prompt for any session, whenever it starts. The Project view selects the repository and milestone. Use the native repository milestone if the private view is unavailable. An explicitly planning-only request ends when its specified planning deliverable is published. For planning and execution, a plan on an agent branch still needs a planning PR, its merge revision and a pinned dispatch. An available coordinator can finish those steps in the same session under the repository’s review rules. [Tooling milestone](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/7) · [Control plan](../../control/project-plans/agent-workflow.md)
+
+From current main, inspect the tooling milestone. For a new session, generate a unique ID once and save it in that session’s notes. Restore that ID when returning to the same work. The worker reads the [dispatch manifest](../../control/iterations/0025/dispatch.json) from remote main. The report lists the action for each Issue, including open prerequisites and active PRs.
 
 ```sh
-python3 tools/repository/iteration-tracking.py milestone 7 --repo duongtu-codex/Gui3-UIUX-Conventions
+python3 tools/repository/board-next.py control/iterations/0025
+# New session only. Save this value for retries.
+session_id=$(python3 -c 'import uuid; print(uuid.uuid4().hex)')
+python3 tools/repository/board-next.py control/iterations/0025 --session "$session_id" --claim
 ```
 
-The report counts open Issues with zero open prerequisites as **Unblocked**. Execution starts from an Issue naming a runnable queue, a worker assignment and a revision. Use that queue's claim and acceptance commands. If all remaining tasks are waiting, check incoming reviews, then retry while peers are active or report the external blocker. The tooling milestone is a planning example. [Workflow tooling view](https://github.com/users/duongtu-codex/projects/3/views/9) · [Control plan](../../control/project-plans/agent-workflow.md)
+1. **Recover planning work.** If a plan exists only on a branch, open the Issue handoff, find the original commit and any PR for it, and publish or finish that PR. After the plan merges, record its SHA, prompt, output and work branch in the dispatch. Only the merged assignment authorizes edits.
+2. **Claim and execute.** An explicit claim creates one work branch for the Issue. Only the successful claimant uses it. A retry with the same ID can recover the branch. Acknowledge on the Issue with the branch and move its Project card to In Progress. Keep an isolated worktree for the branch and follow its pinned prompt, including acceptance checks and write scope. For an older working branch, check its Issue acknowledgment and preserve its owner’s changes.
+3. **Return, review and repair.** File the tested SHA and numbered output on the Issue and open the scoped PR. Rescan for eligible work, including independent reviews. For failed checks or a conflict, resume the existing PR. A new head needs fresh checks and peer review. A merged PR can still need a verified output and Issue closure. Move its Project card to Done after verifying both. If Project access is unavailable, record the outstanding board update on the Issue and continue eligible repository work.
+4. **Wait or finish.** If another session or CI is active, keep the session running and rescan after the next event. For a known PR, use `gh pr checks N --watch --interval 30` and fix or review the result. For active predecessors, wait 30–60 seconds and rerun the board command with your saved ID. A failed check is a repair action. If progress requires outside access or a decision, publish the Issue or PR, failed action, responsible party and event to resume. End a completed milestone after the verified outputs, merged PRs and completed Issues agree. Closing a session ends its polling.
+
+For other Project views, use the queue and revision named by that view’s assignment. To inspect native dependencies during planning, use `python3 tools/repository/iteration-tracking.py milestone NUMBER --repo OWNER/NAME`. [Research pool instructions](#work-from-a-shared-research-pool)
 
 ## Find or resume an iteration
 
@@ -170,6 +180,13 @@ If the designated reviewer is unavailable, another configured worker who did not
 
 ```sh
 python3 "$pool" "$iter_dir" accept "$key" --slot "$covering_reviewer" --cover-for "$designated_reviewer" --pr "$work_pr"
+```
+
+**Verify the head before merging.** Run the read-only gate on the current runnable tooling revision. A permit prints the merge command bound to that exact head. A hold names the reasons. Missing or changing evidence calls for a new read. A failed check, a requested change or a conflict can go back to a single repair owner on the same PR. Use a fresh repair session for the card. A takeover also supplies the generation from status. Submit the repaired PR for fresh checks and independent review, then accept its merged revision. [Merge gate](merge_gate.py) · [Operator rehearsal](../../docs/github-work-tracking.md)
+
+```sh
+python3 skills/gui3-plan-and-dispatch/merge_gate.py "$iter_dir" "$key" --pr "$work_pr"
+python3 "$pool" "$iter_dir" repair "$key" --slot "$slot" --session "$repair_session" --pr "$work_pr" --reason checks-failed
 ```
 
 **Recover a handoff.** An owner returning an unfinished Doing card runs `release "$key" --slot "$slot" --session "$session_id"` with the same tool and iteration arguments. If the machine comment or Project status update fails after the queue write, run `sync "$key"`. If acceptance succeeds but closing the Issue fails, repeat `accept` with the same reviewer slot and PR. A prolonged pause calls for contacting the owner and checking the card’s work PR before arranging a release.

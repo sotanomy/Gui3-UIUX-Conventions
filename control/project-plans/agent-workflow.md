@@ -1,28 +1,27 @@
 # Agent workflow tooling
 
-This is the coordinator's planning backlog for the shared GitHub Project. It covers the rules, tools and skills used to dispatch work, assess a PR and recover a failed review. Its baseline is [main at 8d6b75d](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/8d6b75d1b6ccb05a8162de837a82351e99aae2ae). The active research iteration assigns ownership of planning and shared tooling to the coordinator. [Coordinator scope](../iterations/0024/plan.md#board-workflow) · [GUI3 Work Tracking](https://github.com/users/duongtu-codex/projects/3)
+This is the coordinator's plan for operating the workflow tooling milestone in the shared GitHub Project. It covers the rules, tools and skills used to dispatch work, assess a PR and recover a failed review. Its baseline is [main at 8d6b75d](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/8d6b75d1b6ccb05a8162de837a82351e99aae2ae). The active research iteration assigns ownership of planning and shared tooling to the coordinator. [Coordinator scope](../iterations/0024/plan.md#board-workflow) · [GUI3 Work Tracking](https://github.com/users/duongtu-codex/projects/3)
 
 [Workflow tooling board](https://github.com/users/duongtu-codex/projects/3/views/9) · [Tooling milestone](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/7)
 
 ## What a session receives
 
-Send the scoped Project view URL for planning or the assignment Issue URL for execution. Identify the repository and milestone from that view or Issue. A planning assignment inspects the listed tasks, allowed paths, acceptance checks and prerequisite Issues. An execution assignment also links a published runnable queue and its revision. The executor claims through that queue, works on one branch per card, submits its PR, checks for reviews and pulls again. [Planning and dispatch skill](../../skills/gui3-plan-and-dispatch/SKILL.md)
-
-To inspect this milestone, run the following command from the repository root. It reports unblocked, waiting and closed Issues and keeps each open prerequisite's URL. The short prompt is in the [planning skill](../../skills/gui3-plan-and-dispatch/SKILL.md#start-from-a-project-board).
+Give every session the same [board worker prompt](../../skills/gui3-plan-and-dispatch/SKILL.md#start-from-a-project-board). Sessions may start at different times. The board selects the milestone and the manifest binds each Issue to a work branch and a merged planning PR. Native Issue dependencies control eligibility. Double-check an open PR or an unfiled output before closing an Issue. [Dispatch manifest](../iterations/0025/dispatch.json)
 
 ```sh
-python3 tools/repository/iteration-tracking.py milestone 7 --repo duongtu-codex/Gui3-UIUX-Conventions
+python3 tools/repository/board-next.py control/iterations/0025
 ```
 
-## Work proposed for the tooling milestone
+The coordinator recovered the original planning branch after the planners filed Issue comments and stopped. The planning PR retained the original commits and published the execution pins. The later amendment added the dependent rehearsal and the next-action command. [Original handoff](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/91#issuecomment-7378610738) · [Original planning PR](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/96) · [Planning amendment](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/98)
 
-| Task | Allowed paths for a future implementation | Prerequisites | Acceptance evidence |
-| --- | --- | --- | --- |
-| [Bind peer review to the exact PR head · #91](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/91) | `skills/gui3-plan-and-dispatch/merge_gate.py`, `tests/test_pool_merge_gate.py` | Independent | An offline fixture passes with the four required checks and an independent peer's receipt for the same SHA. A changed SHA, missing or failed check, self-review, or out-of-scope file produces a hold with a reason. |
-| [Return a failed PR to one repair owner · #92](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/92) | `skills/gui3-plan-and-dispatch/pool.py`, `tests/test_research_pool.py` | Independent | Two simulated workers request a repair. One wins, the other can pull unrelated work. Retries recover the same owner, Issue and PR. Its dependent tasks wait throughout repair. |
-| [Rehearse review, repair and acceptance · #93](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/93) | `tests/test_pool_merge_rehearsal.py`, `docs/github-work-tracking.md` | Both tasks above | Simulate a base update, fresh checks and peer review, then acceptance and the release of a dependent. A conflicting PR stays with one repair owner while an independent PR can progress. Publish the fixture command and results. |
+## Execution assignments
 
-These three Issues are planning records with no reserved worker slots. A future execution assignment can name the responsible worker and pin the inputs. The rehearsal uses synthetic Issues and PRs. Enabling repository-wide merge rules or authorizing an unattended merge is a separate maintainer decision.
+| Assignment | Prerequisites | Evidence |
+| --- | --- | --- |
+| [#91 · Reviewed-head merge gate](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/91) | Independent | [Gate checks and read-only live replay](../iterations/0025/outputs/01.md) |
+| [#92 · Single repair owner](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/92) | Independent | [Contention, retry and backwards compatibility](../iterations/0025/outputs/02.md) |
+| [#93 · Integrated rehearsal](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/93) | Verified #91 and #92 | [Repair, re-review and dependency release](../iterations/0025/outputs/03.md) |
+| [#97 · Continuous board dispatch](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/97) | Independent | [Staggered sessions and milestone completion](../iterations/0025/outputs/04.md) |
 
 ## Current merge contract
 
