@@ -29,10 +29,10 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - name: Compare all four assets with the frozen Control records
@@ -43,7 +43,7 @@ jobs:
         run: |
           python3 tools/repository/github-release.py "$OPERATION" "$EDITION" "$RUNNER_TEMP/delivery" \
             --report "$RUNNER_TEMP/release-report.json" --summary "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         id: report
         if: always()
         with:
@@ -63,7 +63,7 @@ jobs:
             echo "Verifier report: [release-verification]($REPORT_URL) · ID $REPORT_ID · ZIP sha256:${REPORT_DIGEST#sha256:} · overall status \`$status\`."
             echo "Workflow revision \`$GITHUB_SHA\`, run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT."
           } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: inputs.operation == 'stage-archive'
         with:
           name: verified-release-assets
@@ -80,10 +80,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: verified-release-assets
           path: ${{ runner.temp }}/delivery/
