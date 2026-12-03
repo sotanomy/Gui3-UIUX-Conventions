@@ -14,3 +14,17 @@
 | 04 · Hosted searches | Trace a single workflow dispatch through its private GitHub Check. Own the Actions inputs, grouped references and hosted Git reader. | One dispatch serves multiple queries with ordered, content-free references and local hash verification, including legacy reads. [Prompt](prompts/04.md) · [Output](outputs/04.md) |
 
 **Integration.** The coordinator owns Git writes in the shared checkout, the local worktree comparison, cross-module tests and the user guide. Publish this folder to `main` before dispatch. Merge the work through `work/0021-search-retrieval`. Verify the existing suite, legacy single-query JSON, batch grouping, local changes and the main-only sync. Record live query results, checkpoint and any external service limits in the work PR. Each slot writes its handoff in this folder.
+
+## Delivery record
+
+[Planning PR #10](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/10) published all four prompts and pending outputs at [`093489c`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/093489c97ace74feda8061948bb6e0ce2341ce0b) before dispatch. [Work PR #11](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/11) collects the source changes, completed outputs and post-merge service checks.
+
+| Handoff | Delivered commit |
+| --- | --- |
+| [01 · Ignore rules and recovery](outputs/01.md) | [`ba02d43`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/ba02d439fdbea57e8205c911ee923de9058010b7) |
+| [02 · Source context and Git verification](outputs/02.md) | [`6148e73`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/6148e73ccf511cc6d867d1e9e057f0a71e4e4cfe) |
+| [03 · Directory and metadata searches](outputs/03.md) | [`fa5c6fa`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/fa5c6fac8a45ff9f49425c8dbee385ba988eaa86) |
+| [04 · Hosted batches and historical clients](outputs/04.md) | [`7cac2cd`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/7cac2cd4abc46dced626c898f1cfd10b43d7edfe) |
+| Checkout comparison, sync reporting and agent guidance | [`a65bdae`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/a65bdaecb455a273c6289d36539abcebbb51d73d) |
+
+The four slots and integration passed 54 Python tests. The repository checks validated all 13 package identities, five source tests and twelve release-verifier fixtures. The 610 locally filed Drive records still match the recorded hashes. The [retrieval review](retrieval-review.md) records the original measurements. The [work PR](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/11) links the completed live sync and the queries run against it.

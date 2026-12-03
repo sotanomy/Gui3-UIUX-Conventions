@@ -60,6 +60,19 @@ class SearchReportTests(unittest.TestCase):
         self.run["run_attempt"] = 3
         self.assertIsNone(checks.read_report(17, 3))
 
+    def test_version_two_annotations_preserve_group_and_ranges_across_pages(self):
+        counts = [54, 0, 52]
+        state = {"version": 2, "commits": [self.commit], "count": sum(counts), "counts": counts,
+                 "indexed_commit": self.commit, "pending_commit": None, "initializing": False}
+        matches = [{"path": "source.md", "id": f"{n:032x}", "group": group, "start_line": n + 1, "end_line": n + 2}
+                   for group, count in enumerate(counts) for n in range(count)]
+        checks.publish_report({"state": state, "matches": matches}, "17", "2", self.commit)
+        actual_state, ordered = checks.read_report(17, 3 * max(counts))
+        self.assertEqual(actual_state, state)
+        self.assertEqual(ordered, [(m["path"], m["id"], m["group"], m["start_line"], m["end_line"])
+                                   for m in matches])
+        self.assertEqual(self.pages, [1, 2])
+
     def test_incomplete_or_duplicated_matches_are_rejected(self):
         self.publish(2)
         with self.assertRaisesRegex(ValueError, "count"):

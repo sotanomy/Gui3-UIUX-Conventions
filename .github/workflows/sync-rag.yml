@@ -26,12 +26,19 @@ jobs:
           filter: blob:none
       - uses: astral-sh/setup-uv@v5
       - name: Synchronize changed chunks
+        id: sync
         env:
           ZILLIZ_URI: ${{ secrets.ZILLIZ_URI }}
           ZILLIZ_TOKEN: ${{ secrets.ZILLIZ_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: uv run --with pymilvus --with google-genai python3 -u scripts/sync_zilliz.py --auto-bootstrap
+      - name: Verify checkpoint after ${{ steps.sync.outputs.embeddings }} embeddings and ${{ steps.sync.outputs.removals }} removals
+        env:
+          ZILLIZ_URI: ${{ secrets.ZILLIZ_URI }}
+          ZILLIZ_TOKEN: ${{ secrets.ZILLIZ_TOKEN }}
+          EMBEDDINGS: ${{ steps.sync.outputs.embeddings }}
+          REMOVALS: ${{ steps.sync.outputs.removals }}
         run: |
-          uv run --with pymilvus --with google-genai python3 -u scripts/sync_zilliz.py --auto-bootstrap
           python3 - <<'PY'
           import os
           import subprocess
@@ -43,4 +50,5 @@ jobs:
               raise SystemExit("Zilliz did not confirm the completed commit.")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
               print(f"Indexed main at `{commit}`.", file=summary)
+              print(f"New embeddings: {os.environ['EMBEDDINGS']}. Stale rows removed: {os.environ['REMOVALS']}.", file=summary)
           PY

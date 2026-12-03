@@ -8,7 +8,7 @@
 
 ## Find and verify source
 
-Start cross-repository code discovery with `python3 scripts/rag_search.py "<query>" [--dir <top_dir>]`. This combines semantic and BM25 search. Open the returned files at their reported line numbers before doing a broad directory scan. Omit the brackets when passing a directory, for example `--dir packages/gui3-containers`. Use `--dir control/iterations` for plans, prompts and outputs. Each merge to `main` triggers a sync. While it runs, open the files directly at the merge SHA.
+Start cross-repository code discovery with `python3 scripts/rag_search.py "<query>"`. Use `--dir` for a directory at any depth. To find verified slot handoffs, try `--kind output --status complete --min-iteration 19`. Several quoted queries share a single hosted run. Check the reported index revision before opening a line range. If a hit is marked stale, read it at its indexed commit or use `--local-delta` for matching lines in changed local files. Each merge to `main` triggers a sync.
 
 With authenticated `gh`, the CLI can use the private search workflow when local service credentials are absent. The index and search workflows both read `GEMINI_API_KEY`, `ZILLIZ_TOKEN` and `ZILLIZ_URI` from **Settings → Secrets and variables → Actions → Secrets**. Record credential names and verification results only. Use targeted local searches for unindexed changes or when the service is unavailable. [Repository Actions secrets](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/settings/secrets/actions) · [Search and credential setup](docs/code-search.md)
 

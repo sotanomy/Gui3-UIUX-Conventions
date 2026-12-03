@@ -16,9 +16,11 @@ from google.genai import errors, types
 from pymilvus import DataType, Function, FunctionType, MilvusClient
 
 if __package__:
-    from .rag_chunks import MAX_TEXT, ChunkError, chunks
+    from .rag_chunks import CHUNK_FORMAT_VERSION, MAX_TEXT, ChunkError, chunks
+    from .rag_policy import MAX_FILE, eligible_path, parse_ignore
 else:
-    from rag_chunks import MAX_TEXT, ChunkError, chunks
+    from rag_chunks import CHUNK_FORMAT_VERSION, MAX_TEXT, ChunkError, chunks
+    from rag_policy import MAX_FILE, eligible_path, parse_ignore
 
 ROOT = Path(__file__).resolve().parents[1]
 COLLECTION = "code_chunks"
@@ -27,19 +29,9 @@ PENDING = "__sync_target__"
 MODEL = "gemini-embedding-001"
 DIM = 768
 BATCH = 64
-MAX_FILE = 500 * 1024
 SECRET_NAMES = ("ZILLIZ_URI", "ZILLIZ_TOKEN", "GEMINI_API_KEY")
-SKIP_DIRS = {
-    ".git", "node_modules", "out", "dist", "build", ".build", ".next", "target",
-    "vendor", ".rag-index", "__pycache__", ".venv",
-}
-LOCKFILES = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "cargo.lock"}
-SKIP_SUFFIXES = (
-    ".min.js", ".nls.json", ".map", ".wasm", ".db", ".zip", ".tgz", ".gz",
-    ".bundle", ".pdf", ".xlsx", ".docx", ".pptx", ".png", ".jpg", ".jpeg",
-    ".gif", ".ico", ".woff", ".woff2", ".ttf", ".otf", ".so", ".dll", ".exe",
-    ".pyc", ".pem", ".key", ".p12",
-)
+POLICY_FILES = {".ragignore", "scripts/rag_policy.py", "scripts/rag_chunks.py", "scripts/sync_zilliz.py"}
+source_path = eligible_path  # Previous Python callers used this name for the built-in path policy.
 
 
 class SyncError(Exception):
@@ -99,20 +91,26 @@ def batches(values, size):
         yield values[start:start + size]
 
 
-def source_path(path):
-    parts = path.lower().split("/")
-    return (
-        not any(p in SKIP_DIRS or p.startswith("out-") for p in parts[:-1])
-        and not any(p == ".env" or p.startswith(".env.") for p in parts)
-        and parts[-1] not in LOCKFILES
-        and not parts[-1].endswith(SKIP_SUFFIXES)
-        and path != META
-    )
+def ignore_at(revision):
+    entry = git("ls-tree", "-z", revision, "--", ".ragignore")
+    if not entry:
+        return ()
+    mode, _, oid = entry.split(b"\t", 1)[0].decode("ascii").split()
+    if mode not in ("100644", "100755") or int(git("cat-file", "-s", oid)) > MAX_FILE:
+        raise SyncError("The committed .ragignore must be a regular UTF-8 file within the size limit.")
+    raw = git("cat-file", "blob", oid)
+    if b"\0" in raw:
+        raise SyncError("The committed .ragignore must contain UTF-8 text.")
+    try:
+        return parse_ignore(raw.decode("utf-8"))
+    except UnicodeDecodeError:
+        raise SyncError("The committed .ragignore must contain UTF-8 text.") from None
 
 
 def blobs_at(head, paths):
     # Only inspect changed paths in incremental mode. Use Git objects, so local
     # edits, symlinks, submodules and untracked credentials never enter the index.
+    rules = ignore_at(head)
     groups = [()] if paths is None else batches(sorted(paths), BATCH)
     blobs = {}
     for group in groups:
@@ -122,7 +120,7 @@ def blobs_at(head, paths):
             info, raw_path = entry.split(b"\t", 1)
             mode, _, oid = info.split()
             path = git_path(raw_path)
-            if path is not None and mode in (b"100644", b"100755") and source_path(path):
+            if path is not None and mode in (b"100644", b"100755") and eligible_path(path, rules):
                 blobs[path] = oid.decode("ascii")
     return blobs
 
@@ -153,13 +151,18 @@ def stored_chunks(db, expression):
 
 def checkpoint(db, key, sha, full=False):
     db.upsert(collection_name=COLLECTION, data=[{
-        "id": key, "top_dir": META, "file_path": META, "start_line": 0,
+        # Keep the commit in text and the pending/full flag in end_line for older readers.
+        "id": key, "top_dir": META, "file_path": META, "start_line": CHUNK_FORMAT_VERSION,
         "end_line": int(full), "text": sha, "embedding": [1.0] + [0.0] * (DIM - 1),
     }])
 
 
 def synchronize(db, base, head, full):
     paths = None if full else changed_paths(base, head)
+    if paths is not None and POLICY_FILES.intersection(paths):
+        full = True
+        paths = None
+        print("Index rules or chunking changed. Reconciling all paths and reusing matching IDs.", flush=True)
     blobs = blobs_at(head, paths)
     existing = defaultdict(set)
     if full:
@@ -227,6 +230,7 @@ def synchronize(db, base, head, full):
     checkpoint(db, META, head)
     db.delete(collection_name=COLLECTION, ids=[PENDING])
     print(f"Indexed {head[:12]}: embedded {embedded} new chunks and removed {len(stale)} stale chunks.")
+    return embedded, len(stale)
 
 
 def available_commit(sha):
@@ -243,37 +247,39 @@ def run(db, args):
     ensure_collection(db)
     if args.init_only:
         print("Collection ready.")
-        return
+        return 0, 0
     state = {r["id"]: r for r in db.get(collection_name=COLLECTION, ids=[META, PENDING],
-                                         output_fields=["id", "text", "end_line"],
+                                         output_fields=["id", "text", "start_line", "end_line"],
                                          consistency_level="Strong")}
     last = state.get(META, {}).get("text")
     pending = state.get(PENDING)
-    full = args.full
-    if not last and not full and not args.auto_bootstrap:
+    if not last and not args.full and not args.auto_bootstrap:
         print("Run scripts/sync_zilliz.py --full once in Colab to bootstrap the index.")
-        return
+        return 0, 0
     head = git("rev-parse", "--verify", "HEAD^{commit}").decode().strip()
-    if not full:
-        saved = [last] + ([pending["text"]] if pending else [])
-        resume_full = bool(pending and pending["end_line"])
-        if resume_full and not args.auto_bootstrap:
-            raise SyncError("An interrupted full sync needs --full in Colab.")
-        if resume_full or not all(available_commit(sha) for sha in saved):
-            if not args.auto_bootstrap:
-                raise SyncError("Unavailable checkpoint. Reconcile with --full.")
-            full = True
-            print("Reconciling the committed tree. Existing chunks will be reused.", flush=True)
-    if not full:
-        if pending and pending["text"] not in (last, head):
-            # Finish an interrupted incremental commit before moving the marker
-            # again, even if a later push reverted a partially indexed change.
-            synchronize(db, last, pending["text"], False)
-            last = pending["text"]
-        if head == last and not pending:
-            print(f"Already indexed {head[:12]}.")
-            return
-    synchronize(db, last, head, full)
+    pending_sha = pending["text"] if pending else None
+    pending_available = bool(pending and available_commit(pending_sha))
+    resume_full = bool(pending and pending["end_line"])
+    old_format = bool(last and state[META].get("start_line", 0) != CHUNK_FORMAT_VERSION)
+    full = args.full or resume_full or old_format
+    if not full and (not available_commit(last) or (pending and not pending_available)):
+        if not args.auto_bootstrap:
+            raise SyncError("Unavailable checkpoint. Reconcile with --full.")
+        full = True
+    if full and not args.full:
+        print("Reconciling the committed tree. Existing chunks will be reused.", flush=True)
+    resumed_embeddings = resumed_removals = 0
+    if pending_available and pending_sha not in (last, head):
+        # While partially stored rows from this revision are searchable, keep it
+        # in PENDING, then in META, until the next revision can replace them.
+        resumed_embeddings, resumed_removals = synchronize(db, last, pending_sha, full)
+        last = pending_sha
+        full = args.full
+    if head == last and not pending and not full:
+        print(f"Already indexed {head[:12]}.")
+        return 0, 0
+    embeddings, removals = synchronize(db, last, head, full)
+    return resumed_embeddings + embeddings, resumed_removals + removals
 
 
 def main():
@@ -292,7 +298,10 @@ def main():
     try:
         db = MilvusClient(uri=os.environ["ZILLIZ_URI"], token=os.environ["ZILLIZ_TOKEN"])
         try:
-            run(db, args)
+            embeddings, removals = run(db, args)
+            if os.environ.get("GITHUB_OUTPUT"):
+                with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                    print(f"embeddings={embeddings}", f"removals={removals}", sep="\n", file=output)
         finally:
             db.close()
     except subprocess.CalledProcessError:
