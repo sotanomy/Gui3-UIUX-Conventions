@@ -4,6 +4,7 @@ Open an iteration number to browse its files or choose its plan by topic. For a 
 
 | Iteration files | Execution plan |
 | --- | --- |
+| [0024](0024/) | [UI container census · Wave 2, four researchers and peer review](0024/plan.md) |
 | [0023](0023/) | [UI container census · three researchers and a curator](0023/plan.md) |
 | [0022](0022/) | [Repository tooling and Control · four executor assignments](0022/plan.md) |
 | [0021](0021/) | [Repository operations · four-agent follow-up](0021/repository-operations/plan.md) · [Improve Zilliz retrieval from main](0021/plan.md) |

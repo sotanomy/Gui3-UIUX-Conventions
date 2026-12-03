@@ -1,0 +1,130 @@
+{
+  "schema": 2,
+  "board_branch": "queue/0024-containers",
+  "workers": [
+    "01",
+    "02",
+    "03",
+    "04"
+  ],
+  "reviewers": {
+    "01": "02",
+    "02": "03",
+    "03": "04",
+    "04": "01"
+  },
+  "native_project": {
+    "owner": "duongtu-codex",
+    "number": 3
+  },
+  "cards": [
+    {
+      "key": "code-oss/activity-bar",
+      "app": "Code-OSS",
+      "surface": "Activity Bar",
+      "group": "Code-OSS",
+      "source": "https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/browser/parts/activitybar/activitybarPart.ts#L347-L376",
+      "boundary": "Trace how ActivitybarPart creates the view switcher on show, optionally focuses it and clears it on hide, leaving the selected view’s contents to the primary sidebar.",
+      "directory": "ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/activity-bar"
+    },
+    {
+      "key": "lightcraft/photo-filmstrip",
+      "app": "LightCraft",
+      "surface": "Photo filmstrip",
+      "group": "Storytold",
+      "source": "https://github.com/storytold/lightcraft/blob/10b363c536e9966c9cfe870a9922748d1e959f57/crates/ui-egui/src/panels/detail/filmstrip.rs#L53-L101",
+      "boundary": "Trace how filmstrip lays out the horizontal row of photos and centers an active thumbnail when it is partly outside the viewport. The renderer owns thumbnail decoding.",
+      "directory": "ideas/refs/apps/45-creative-canvas--lightcraft--scrolling-photo-filmstrip-screenshots/containers/photo-filmstrip"
+    },
+    {
+      "key": "bruno/request-response-split",
+      "app": "Bruno",
+      "surface": "Request and response split",
+      "group": "Catalog",
+      "source": "https://github.com/usebruno/bruno/blob/47894ec108c9c102670f611e5df847cddc3ce9eb/packages/bruno-app/src/components/RequestTabPanel/index.js#L698-L747",
+      "boundary": "Trace RequestTabPanel from its paired request and response sections through the shared drag bar and a collapsed pane’s expand indicator. Record the orientation and the state of the other pane. Keep protocol-specific editors outside the card.",
+      "directory": "ideas/refs/apps/06-workbench--bruno--git-native-api-request-tabs-bru-inspector-screenshots/containers/request-response-split"
+    },
+    {
+      "key": "code-oss/status-bar",
+      "app": "Code-OSS",
+      "surface": "Status Bar",
+      "group": "Code-OSS",
+      "source": "https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/browser/parts/statusbar/statusbarPart.ts#L438-L472",
+      "boundary": "Trace how StatusbarPart groups entries on the left and right and can restore focus to the last entry, leaving each contributed command to its entry.",
+      "directory": "ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/status-bar"
+    },
+    {
+      "key": "soundcraft/separate-mix-window",
+      "app": "SoundCraft",
+      "surface": "Separate Mix window",
+      "group": "Storytold",
+      "source": "https://github.com/storytold/soundcraft/blob/bf69b6aa25984460d6535f02c8ce14b3164f6040/crates/ui-egui/src/mix_window.rs#L33-L59",
+      "boundary": "Trace how show_separate hosts the Mix surface in a second viewport, handles a focus request and calls separate_closed to return Mix to the main window. The hosted mixer owns its channel strips.",
+      "directory": "ideas/refs/apps/46-audio-daw--soundcraft--detachable-mix-window-screenshots/containers/separate-mix-window"
+    },
+    {
+      "key": "blender/spreadsheet-editor",
+      "app": "Blender",
+      "surface": "Spreadsheet editor",
+      "group": "Catalog",
+      "source": "https://github.com/blender/blender/blob/8cb6b388974a817afedf1317ce26f0c75aa5f181/source/blender/editors/space_spreadsheet/space_spreadsheet.cc#L52-L100",
+      "boundary": "In Blender 4.5.0 follow spreadsheet_create as it attaches the left dataset region, initially hidden right properties region and main table to one editor. Distinguish those regions from the surrounding screen area and from the data each cell holds.",
+      "directory": "ideas/refs/apps/08-3d-cad--blender-4x--non-overlapping-subdivision-window-geometry-nodes-spreadsheet-screenshots/containers/spreadsheet-editor"
+    },
+    {
+      "key": "code-oss/title-bar",
+      "app": "Code-OSS",
+      "surface": "Title Bar",
+      "group": "Code-OSS",
+      "source": "https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/browser/parts/titlebar/titlebarPart.ts#L465-L501",
+      "boundary": "Trace how BrowserTitlebarPart arranges the title, drag region and optional menubar across its window header, leaving command execution and menu contents to their child controls.",
+      "directory": "ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/title-bar"
+    },
+    {
+      "key": "gridcraft/task-pane",
+      "app": "GridCraft",
+      "surface": "Worksheet task pane",
+      "group": "Storytold",
+      "source": "https://github.com/storytold/gridcraft/blob/a4d025e7789e636f4cbe2f21ae02f5d20751c9ae/crates/ui-egui/src/panes.rs#L11-L53",
+      "boundary": "Trace how panes::show chooses one worksheet task, sizes its resizable right-hand pane and handles Close across Comments, Watch Window, Selection and Format Chart. Each task owns the controls in its scroll area.",
+      "directory": "ideas/refs/apps/47-workbench--gridcraft--resizable-worksheet-task-pane-screenshots/containers/task-pane"
+    },
+    {
+      "key": "openreel-video/clip-inspector",
+      "app": "OpenReel Video",
+      "surface": "Clip selection inspector",
+      "group": "Catalog",
+      "source": "https://github.com/Augani/openreel-video/blob/b8f00fd2f1aa3b40baaf5730eb34ca7ca1cd396f/apps/web/src/components/editor/InspectorPanel.tsx#L1006-L1031",
+      "boundary": "Follow InspectorPanelBody when a single clip exposes its applicable inspector tabs and multiple selected clips switch to MultiClipInspector. Identify the selected state and hosted controls. Keep the timeline and the implementation of individual effects outside this card.",
+      "directory": "ideas/refs/apps/18-video-motion--openreel-video--webgpu-four-quadrant-timeline-isolated-clip-tabs-screenshots/containers/clip-inspector"
+    },
+    {
+      "key": "code-oss/banner",
+      "app": "Code-OSS",
+      "surface": "Workbench banner",
+      "group": "Code-OSS",
+      "source": "https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/browser/parts/banner/bannerPart.ts#L170-L203",
+      "boundary": "Trace how BannerPart chooses one visible message by priority and hides the region when its last item is removed, leaving toast notifications to their separate host.",
+      "directory": "ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/banner"
+    },
+    {
+      "key": "materialcraft/graph-editor-panel",
+      "app": "MaterialCraft",
+      "surface": "Graph editor panel",
+      "group": "Storytold",
+      "source": "https://github.com/storytold/materialcraft/blob/41cdc4edb311366d5baf7e554cdc92d983b1e1b4/crates/ui-egui/src/graph/canvas.rs#L15-L49",
+      "boundary": "Trace how graph::canvas::show keeps a shared toolbar and chooses the function editor, pattern editor or material graph canvas below it. The selected editor owns its nodes and gestures.",
+      "directory": "ideas/refs/apps/48-spatial-graph--materialcraft--graph-editor-panel-screenshots/containers/graph-editor-panel"
+    },
+    {
+      "key": "grafana/explore-query-inspector",
+      "app": "Grafana",
+      "surface": "Explore query inspector drawer",
+      "group": "Catalog",
+      "source": "https://github.com/grafana/grafana/blob/42b201d154475377494f37f5e4f4acad0cde5d69/public/app/features/explore/ExploreQueryInspector.tsx#L101-L119",
+      "boundary": "Trace ExploreQueryInspector’s Stats, Query, JSON and Data tabs inside ExploreDrawer, the extra Error tab when a response has errors, and the close callback. Scope the card to the inspector attached to one Explore pane.",
+      "directory": "ideas/refs/apps/27-telemetry-eda--grafana--high-density-explore-query-inspector-time-series-logs-screenshots/containers/explore-query-inspector"
+    }
+  ]
+}
