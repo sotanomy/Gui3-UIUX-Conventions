@@ -7,7 +7,7 @@ python3 scripts/rag_search.py "Where is keyboard focus restored?"
 python3 scripts/rag_search.py "Activity Bar" --dir packages/gui3-containers -k 4
 ```
 
-Each JSON hit identifies a file on `main`, its inclusive one-based line range and matching text. The search combines Gemini dense retrieval with Zilliz BM25 using reciprocal rank fusion. `--dir` matches the first two directory components, one for a shallower directory, or `.` for root files.
+Each JSON hit identifies a file at the indexed revision of `main`, its inclusive one-based line range and matching text. The search combines Gemini dense retrieval with Zilliz BM25 using reciprocal rank fusion. `--dir` matches the first two directory components, one for a shallower directory, or `.` for root files.
 
 ## Access from Codex
 
@@ -17,10 +17,18 @@ The GitHub identity needs access to read repository contents and checks, dispatc
 
 For direct search, bind your personal `ZILLIZ_URI`, `ZILLIZ_TOKEN` and `GEMINI_API_KEY` to the terminal or cloud task, then run the same command. The CLI reads the environment and calls both services using the Python standard library. A partially configured session reports the missing names. Personal task bindings and GitHub Actions secrets are configured separately.
 
+## GitHub Actions secrets
+
+In this repository, open **Settings → Secrets and variables → Actions → Secrets → New repository secret**. The indexing and search workflows both read `secrets.ZILLIZ_URI` (the HTTPS Zilliz Cloud endpoint), `secrets.ZILLIZ_TOKEN` and `secrets.GEMINI_API_KEY`. Enter the three names without the `secrets.` prefix. The **Variables** tab supplies GitHub's separate `vars.*` context. [Repository Actions secrets](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/settings/secrets/actions)
+
+From this checkout, a maintainer with access to list Actions secrets can check which names are configured with `gh secret list --app actions --json name`. An agent with workflow access can verify the integration by running the search above. Keep values out of plans, commits, PRs and logs. If a key or token was saved as a plain variable, rotate it with its provider, update the corresponding repository secret and remove the plain copy.
+
 ## Automatic indexing
 
-Set `ZILLIZ_URI`, `ZILLIZ_TOKEN` and `GEMINI_API_KEY` as repository Actions secrets. Use the HTTPS Zilliz Cloud endpoint, a dedicated `code_chunks` collection supporting full-text search, and a Gemini API project with access to `gemini-embedding-001`. Indexing sends eligible committed source to Gemini for embedding and stores the text and vectors in Zilliz. Queries go to both services. [Repository Actions secrets](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/settings/secrets/actions)
+Use a dedicated Zilliz `code_chunks` collection supporting full-text search and a Gemini API project with access to `gemini-embedding-001`. Indexing sends eligible committed source to Gemini for embedding and stores the text and vectors in Zilliz. Queries go to both services.
 
 **Sync code search** builds the first index automatically, then processes the Git diff from its saved commit on each push to `main`. A daily run at 08:37 UTC catches up after a service failure or quota reset. Use **Run workflow** on `main` for an immediate sync. An interrupted build reuses stored chunks. The run summary shows the exact commit confirmed by Zilliz. Pull requests run the index regression tests with local fixtures. [Sync runs](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/sync-rag.yml)
 
-For a direct connectivity check from a session with the service variables set, run `uv run --with pymilvus --with google-genai python3 scripts/sync_zilliz.py --init-only` followed by `python3 scripts/rag_search.py "test connectivity"`. The local sync command without flags retains its first-run guard. The workflow explicitly selects `--auto-bootstrap`.
+A plan pushed to a working branch is readable immediately at its GitHub commit permalink. Open that link while its PR is in progress. After merge and a successful sync, run a scoped query such as `python3 scripts/rag_search.py "executor slot assignments" --dir control/iterations -k 3` and open a returned line range at the indexed commit to verify retrieval.
+
+For direct setup from a session with the service variables set, `uv run --with pymilvus --with google-genai python3 scripts/sync_zilliz.py --init-only` creates or checks the collection. To query an existing index, run `python3 scripts/rag_search.py "test connectivity"`. The local sync command without flags retains its first-run guard. The workflow explicitly selects `--auto-bootstrap`.
