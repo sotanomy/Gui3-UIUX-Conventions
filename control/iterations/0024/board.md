@@ -2,7 +2,7 @@
 
 Planning revision [8d6b75d1b6ccb05a8162de837a82351e99aae2ae](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/8d6b75d1b6ccb05a8162de837a82351e99aae2ae).
 
-Ready 6 · Blocked 2 · Doing 2 · Review 3 · Accepted 1 · Total 14
+Ready 6 · Blocked 2 · Doing 1 · Review 4 · Accepted 1 · Total 14
 
 | Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation | Peer reviewer | Released attempts | Prerequisites |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ Ready 6 · Blocked 2 · Doing 2 · Review 3 · Accepted 1 · Total 14
 | [bruno/request-response-split](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/78) | Review | 02 | beb44f4d78eb47e683fd51ceca52bd48 | [#115](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/115) | - | 2 | 03 | - | - |
 | [code-oss/status-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/79) | Review | 02 | c14dde950395451694c99c01b7b7a501 | [#116](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/116) | - | 2 | 03 | - | - |
 | [soundcraft/separate-mix-window](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/80) | Doing | 03 | 86ff40206f0c44da80e6572865c04328 | - | - | 1 | 04 | - | - |
-| [blender/spreadsheet-editor](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/81) | Doing | 02 | 7edce1dbfa184fc7990fd401804bc24a | - | - | 1 | 03 | - | - |
+| [blender/spreadsheet-editor](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/81) | Review | 02 | 7edce1dbfa184fc7990fd401804bc24a | [#117](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/117) | - | 2 | 03 | - | - |
 | [code-oss/title-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/82) | Ready | - | - | - | - | 0 | - | - | - |
 | [gridcraft/task-pane](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/83) | Ready | - | - | - | - | 0 | - | - | - |
 | [openreel-video/clip-inspector](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/84) | Ready | - | - | - | - | 0 | - | - | - |
