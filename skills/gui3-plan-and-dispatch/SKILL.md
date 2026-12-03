@@ -1,11 +1,35 @@
 ---
 name: gui3-plan-and-dispatch
-description: Use when planning, starting or resuming a GUI3 repository change. File the plan, one to four executor prompts and their outputs on main, then verify the delivered commits.
+description: Use when planning from a GitHub Project view or executing a pinned GUI3 assignment. Read milestone dependencies, file executor prompts and outputs, and verify delivered commits.
 ---
 
 # Plan and dispatch a GUI3 repository change
 
 Each new iteration lives on `main` under `control/iterations/NNNN/`. A named follow-up owns its own `control/iterations/NNNN/<follow-up>/` inside that iteration. In either directory, `plan.md` links to one runnable `prompts/SS.md` and one `outputs/SS.md` for each assigned slot, numbered 01–04. The planning pull request (PR) publishes these files before execution. A separate work PR or set of slot PRs delivers the changes and completed outputs. [Repository search guide](../../docs/code-search.md)
+
+## Start from a Project board
+
+> Work the GUI3 tooling board at https://github.com/users/duongtu-codex/projects/3/views/9. Follow AGENTS.md on current main in duongtu-codex/Gui3-UIUX-Conventions. Resume or claim one eligible tooling Issue, verify it, file its PR and pull again. Recover unfinished plans and reviews. Wait through active checks. Stop when the milestone is verified complete or only an external blocker remains.
+
+Use the same prompt for any session, whenever it starts. The Project view follows the tooling label across milestones. Read the active iteration pointer on current main to identify the milestone and dispatch. If the private view is unavailable, use the native repository milestone linked in that iteration plan. An explicitly planning-only request ends when its specified planning deliverable is published. For planning and execution, a plan on an agent branch still needs a planning PR, its merge revision and a pinned dispatch. An available coordinator can finish those steps in the same session under the repository’s review rules. [Active iteration pointer](../../control/project-plans/agent-workflow.current) · [Control plan](../../control/project-plans/agent-workflow.md)
+
+From current main, inspect the tooling milestone. For a new session, generate a unique ID once and save it in that session’s notes. Restore that ID when returning to the same work. The worker reads the selected iteration’s dispatch manifest from remote main. The report lists the action for each Issue, including open prerequisites and active PRs. Run these commands in a current main checkout with Git, Python 3 and the GitHub CLI. If `gh auth status --hostname github.com` fails and this session has the configured `GITHUB_CLASSIC_TOKEN`, supply it to the CLI in the session with `export GH_TOKEN="$GITHUB_CLASSIC_TOKEN"`. Verify repository access with `gh api repos/duongtu-codex/Gui3-UIUX-Conventions --jq .full_name`. Keep the main checkout available to read subsequent dispatches from an assigned worktree.
+
+```sh
+git fetch origin main
+iter_dir=$(git show FETCH_HEAD:control/project-plans/agent-workflow.current)
+python3 tools/repository/board-next.py "$iter_dir"
+# New session only. Save this value for retries.
+session_id=$(python3 -c 'import uuid; print(uuid.uuid4().hex)')
+python3 tools/repository/board-next.py "$iter_dir" --session "$session_id" --claim
+```
+
+1. **Recover planning work.** If a plan exists only on a branch, open the Issue handoff, find the original commit and any PR for it, and publish or finish that PR. After the plan merges, record its SHA, prompt, output and work branch in the dispatch. Only the merged assignment authorizes edits.
+2. **Claim and execute.** An explicit claim creates one work branch for the Issue. Only the successful claimant uses it. A retry with the same ID can recover the branch. Acknowledge on the Issue with the branch and move its Project card to In Progress. Keep an isolated worktree for the branch and follow its pinned prompt, including acceptance checks and write scope. Use the branch returned by the successful claim. Fetch its remote tip with `git fetch origin "refs/heads/$branch"`, then create the isolated checkout with `git worktree add -b "$local_name" "$worktree" FETCH_HEAD`. After committing, publish with `git -C "$worktree" push origin "HEAD:refs/heads/$branch"`. An older working branch may have an owner’s acknowledgment on its Issue.
+3. **Return, review and repair.** File the tested SHA and numbered output on the Issue and open the scoped PR. Rescan for eligible work, including independent reviews. For failed checks or a conflict, resume the existing PR. A new head needs fresh checks and peer review. A merged PR can still need a verified output and Issue closure. Move its Project card to Done after verifying both. If Project access is unavailable, record the outstanding board update on the Issue and continue eligible repository work.
+4. **Wait or finish.** If another session or CI is active, keep the session running and rescan after the next event. For a known PR, use `gh pr checks N --watch --interval 30` and fix or review the result. For active predecessors, wait 30–60 seconds and rerun the board command with your saved ID. A failed check is a repair action. If progress requires outside access or a decision, publish the Issue or PR, failed action, responsible party and event to resume. After the verified outputs, merged PRs and completed Issues agree, fetch the pointer again. Follow the next published tooling iteration if the coordinator has promoted one. Closing a session ends its polling.
+
+For other Project views, use the queue and revision named by that view’s assignment. To inspect native dependencies during planning, use `python3 tools/repository/iteration-tracking.py milestone NUMBER --repo OWNER/NAME`. [Research pool instructions](#work-from-a-shared-research-pool)
 
 ## Find or resume an iteration
 
@@ -51,7 +75,7 @@ Compare any newer assignment on `main` with the pinned prompt before resuming. T
 
 ## File the plan, prompts and pending outputs
 
-Choose the next unused four-digit iteration across `main`, open plans and newly pushed branches. The coordinator owns the plan and integration and stays outside the executor count. Select **one to four executor slots** across active GUI3 iterations. A solo agent can plan and then execute one slot. Start independent slots together from pinned inputs. Give each write path one owner, including shared configuration and registers. Queue a dependent step until its predecessor has supplied the named commit or evidence.
+Choose the next unused four-digit iteration across `main`, open plans and newly pushed branches. The coordinator owns the plan and integration. Select **one to four numbered assignments** across active GUI3 iterations. Each gets a prompt and output. A pool manifest can also admit workers who take tasks and return evidence through their task Issues. A solo agent can plan and then execute one slot. Start independent work from pinned inputs. Give each write path one owner, including shared configuration and registers. Queue a dependent step until its predecessor has supplied the named commit or evidence.
 
 In a clean checkout at the repository root, choose the actual number, topic and assigned slots. These example values illustrate two independent assignments.
 
@@ -124,34 +148,71 @@ Send each executor the slot Issue, planning PR, merge SHA and three immutable li
 
 ## Work from a shared research pool
 
-For independently claimable observations, file a `pool.json` next to the plan. Give each card one stable `app/surface` key, source, boundary and canonical evidence directory. Reuse the registered app directory. Additional states, screenshots and aliases extend that observation. The manifest fixes the number of cards in the wave. The curator owns the shared comparison file. Each worker owns its numbered output and gains write access to one evidence directory while holding its card. Keep those directories outside every static write set. [Published 0023 example](../../control/iterations/0023/plan.md) · [Manifest](../../control/iterations/0023/pool.json)
+Pull the next eligible Issue, deliver it, check incoming reviews and repeat. Each task has a stable key, a source and an evidence directory. Wave 2 starts with twelve independent observations. Comparison #88 waits for #84 and #87. Comparison #89 waits for #80 and #83. A comparison becomes eligible when every listed prerequisite reaches Accepted. Workers can start or resume independently as eligible work appears. [Selection and query inspectors](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/88) · [Detached and docked tool hosts](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/89) · [Task manifest](../../control/iterations/0024/pool.json) · [Pool command](pool.py)
 
-The coordinator files or reuses one research Issue for each card key and one coordination Issue for each slot. Place the exact marker `<!-- gui3-container-card: APP/SURFACE -->` on its own line in each card Issue, using the manifest key. Initialize the dedicated queue branch with a local JSON object mapping each key to its research Issue number. From the repository root in a checkout containing the [pool command](pool.py), the 0023 example uses its published pin and the complete Issue map.
+Use the runnable tool revision linked on the Issues. Wave 2 accepts worker IDs `01`–`08` as sessions join. The four named sessions below own numbered prompts and outputs. Additional sessions use an unused ID `05`–`08`, read the plan and claimed task Issue, and return the merged evidence permalink on that Issue. Every worker owns its claimed evidence directory. The coordinator owns the shared family index. [Original four-slot dispatch](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/6c550f696d8da9a42130e00355877d0a01feb500/control/iterations/0024/plan.md)
 
-```sh
-iter_dir=control/iterations/0023
-pin=$(gh pr view 31 --json mergeCommit --jq .mergeCommit.oid)
-issue_map=./card-issues.json
-python3 skills/gui3-plan-and-dispatch/pool.py "$iter_dir" init --pin "$pin" --issues "$issue_map"
-python3 skills/gui3-plan-and-dispatch/pool.py "$iter_dir" status
-```
-
-The worker selects a Ready key from `status`, sets its assigned slot and generates a fresh session ID once per claim attempt. Save that ID for retries, including when several sessions share one GitHub login. Run the claim before editing. A successful receipt names the card, assigned directory and board commit. If another worker won the card, read the latest board and select another Ready key.
+**Pull a card.** From the repository root at the runnable revision, set `slot` to your worker ID. Generate and save a token once for this card. If the command is interrupted, rerun `pull` with the saved token. Generate a new token for the next card. The receipt names the key, Issue, directory, peer and queue revision.
 
 ```sh
-key=code-oss/primary-sidebar
-slot=02
-session_id=$(python3 -c 'import uuid; print(uuid.uuid4())')
-python3 skills/gui3-plan-and-dispatch/pool.py "$iter_dir" claim "$key" --slot "$slot" --session "$session_id"
+pool=skills/gui3-plan-and-dispatch/pool.py
+iter_dir=control/iterations/0024
+slot=01
+session_id=$(python3 -c 'import uuid; print(uuid.uuid4().hex)')
+python3 "$pool" "$iter_dir" pull --slot "$slot" --session "$session_id"
+python3 "$pool" "$iter_dir" status --slot "$slot"
 ```
 
-Deliver the claimed evidence in a scoped work PR against `main` and reference its card Issue. In a shared checkout, give the Git writer the files and obtain the pushed revision and PR number. Set `work_pr` to that number. Submit the card for review and post the resulting receipt to the slot Issue. The worker can pull another Ready card while the curator reviews this one.
+The claim is the successful GitHub Contents API update to `board.md` on the queue branch. It supplies the board file’s previous blob SHA. When two workers read the same revision, GitHub rejects a write against the superseded SHA. The next attempt reads the current board. Only the worker holding the receipt edits that card, and each slot holds at most one Doing card. A paused worker keeps its claim until it submits the work or explicitly releases it.
+
+**Deliver the task.** Write the card’s `README.md` in the assigned directory. An observation cites the upstream source and its evidence limits. A comparison opens the merged evidence for each prerequisite and links those exact revisions. Put progress, source questions and blockers in a comment on that card’s Issue. With independent worktrees, use a separate branch and PR for each card Issue. In a shared checkout, the coordinator owns branches, staging, commits and pushes. Give the coordinator the files, receive the PR number and use `Refs #<card-issue>` so acceptance can close the Issue after merge. Set `key` and `work_pr` from the receipt and the published PR.
 
 ```sh
-python3 skills/gui3-plan-and-dispatch/pool.py "$iter_dir" submit "$key" --slot "$slot" --session "$session_id" --pr "$work_pr"
+python3 "$pool" "$iter_dir" submit "$key" --slot "$slot" --session "$session_id" --pr "$work_pr"
+python3 "$pool" "$iter_dir" status --slot "$slot"
 ```
 
-To hand back an unfinished Doing card, run `release "$key" --slot "$slot" --session "$session_id"` with the same command and iteration directory. A retry of a transition uses the same key, session and PR. The command checks the current board revision before publishing. Each worker can hold one Doing card. The curator opens the evidence at the PR's merge SHA, checks the description and source, and records acceptance with `python3 skills/gui3-plan-and-dispatch/pool.py "$iter_dir" accept "$key" --pr "$work_pr"`. Acceptance closes the card Issue. Record accepted cards over the manifest total, with separate counts for apps and families. Link the final board commit and accepted evidence from the main closeout.
+**Review incoming work.** Check `status --slot` after each submission and whenever a pull finds no eligible task. If a comparison is waiting, report its outstanding prerequisite Issues and owners. Open an incoming PR at its current head. Check the assigned directory, evidence and source links. Comment on the PR with your reviewer slot, the head SHA and findings. If the author changes the evidence, review the new head. When sessions share a GitHub account, this comment records the peer review. GitHub prevents an author account from approving its own PR. The maintainer verifies the required checks and merges the reviewed head. In the peer’s own session, use the incoming key and merged PR number to accept it. Acceptance counts toward dependent tasks immediately.
+
+```sh
+python3 "$pool" "$iter_dir" accept "$key" --slot "$slot" --pr "$work_pr"
+```
+
+If the designated reviewer is unavailable, another configured worker who did not author the task can review the PR and accept it after merge. Record the covering reviewer and the reviewed head on the PR. If only the author is active, the coordinator provides an independent review using `--slot coordinator`. In both cases, identify the designated reviewer with `--cover-for`.
+
+```sh
+python3 "$pool" "$iter_dir" accept "$key" --slot "$covering_reviewer" --cover-for "$designated_reviewer" --pr "$work_pr"
+```
+
+**Verify the head before merging.** Run the read-only gate on the current runnable tooling revision. A permit prints the merge command bound to that exact head. A hold names the reasons. Missing or changing evidence calls for a new read. A failed check, a requested change or a conflict can go back to a single repair owner on the same PR. Use a fresh repair session for the card. A takeover also supplies the generation from status. Submit the repaired PR for fresh checks and independent review, then accept its merged revision. [Merge gate](merge_gate.py) · [Operator rehearsal](../../docs/github-work-tracking.md)
+
+```sh
+python3 skills/gui3-plan-and-dispatch/merge_gate.py "$iter_dir" "$key" --pr "$work_pr"
+python3 "$pool" "$iter_dir" repair "$key" --slot "$slot" --session "$repair_session" --pr "$work_pr" --reason checks-failed
+```
+
+**Recover a handoff.** An owner returning an unfinished Doing card runs `release "$key" --slot "$slot" --session "$session_id"` with the same tool and iteration arguments. If the machine comment or Project status update fails after the queue write, run `sync "$key"`. If acceptance succeeds but closing the Issue fails, repeat `accept` with the same reviewer slot and PR. A prolonged pause calls for contacting the owner and checking the card’s work PR before arranging a release.
+
+Return authored and reviewed tasks on the card Issues with the evidence permalink at the merge SHA and acceptance receipt. Workers 01–04 also file these results in their numbered outputs. At closeout, use this wave’s queue commit to report accepted observations out of twelve and comparisons out of two. Count unique applications and container families from the observations. [Wave 2 board](https://github.com/users/duongtu-codex/projects/3/views/6) · [All-wave board](https://github.com/users/duongtu-codex/projects/3/views/1)
+
+**Coordinator setup.** File one task Issue for each manifest key and one coordination Issue per numbered assignment. Put `<!-- gui3-container-card: APP/SURFACE -->` on its own line in the task Issue. Bind the manifest to the private Project. Initialize the dedicated queue branch with `init --pin <manifest-revision-on-main> --issues <issue-map.json>` using the complete JSON map of task keys to Issue numbers. Use a revision containing the runnable pool.json at its canonical path. Link the runnable revision, slot prompt, current output and board on each numbered assignment. [Native Project and reporting](../../docs/github-work-tracking.md#private-project-and-agent-reports)
+
+**Add work to an open wave.** File the new task Issues and append their manifest entries and prerequisite keys at a newer commit on `main`. Preserve the published cards, their order, dependency edges and pool settings. Set `pin` to the new full SHA and `issue_map` to the JSON map of the added keys and Issue numbers, or the complete old-plus-new map. `extend` checks supplied existing bindings and adds each new task once. A repeat preserves the queue, claims, reviews and accepted evidence. Add the new Issues to the same Project. Run `sync KEY` for each new task to reconcile its native prerequisite links, waiting label and status. The published manifest supplies the scheduling dependencies. Workers refresh the queue checkout to the new revision and reuse their token when resuming a claim.
+
+```sh
+python3 skills/gui3-plan-and-dispatch/pool.py control/iterations/0024 extend --pin "$pin" --issues "$issue_map"
+```
+
+**Named assignments in 0024.** The table includes incoming work from additional workers when those IDs are active. The receipt identifies the designated peer for each PR.
+
+| Slot and session | Send your PR to | Review PRs from | Slot Issue |
+| --- | --- | --- | --- |
+| 01 · Gemini Carbon A | 02 | 04, 05 | [#72](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/72) |
+| 02 · Claude Opus 5.5 | 03 | 01, 06 | [#73](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/73) |
+| 03 · Gemini Carbon B | 04 | 02, 07 | [#74](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/74) |
+| 04 · GPT Sol 6.2 | 01 | 03, 08 | [#75](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/75) |
+
+**Replay Wave 1.** Its schema 1 manifest assigns workers 02–04 and a curator in slot 01. Its tool uses `claim KEY --slot SS --session TOKEN` and curator `accept KEY --pr N`. The accepted queue receipt preserves the twelve historical observations. [Wave 1 manifest](../../control/iterations/0023/pool.json) · [Final queue](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/9309e7062d3e1efa77c64c93a252c1e0b67daf2a/control/iterations/0023/board.md) · [Archive view](https://github.com/users/duongtu-codex/projects/3/views/5)
 
 ## Deliver the implementation and completed outputs
 

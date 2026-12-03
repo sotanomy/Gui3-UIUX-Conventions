@@ -1,5 +1,9 @@
 # Working on GUI3
 
+## Starting from a Project board
+
+Open the named Project view or Issue and stay within its repository, milestone and authorized scope. For the workflow tooling board, use the planning skill’s identical worker prompt and next-action command. Keep one session ID, recover the existing plan or work branch, and rescan after each handoff. Wait for active CI or prerequisites when they are the next event. Finish on verified milestone completion or report the exact external blocker. A request limited to planning ends with its published planning deliverable. [Board worker prompt and commands](skills/gui3-plan-and-dispatch/SKILL.md#start-from-a-project-board)
+
 ## Before changing the repository
 
 1. Start from the directory named in your assignment. It is `control/iterations/NNNN/` for a numbered plan or `control/iterations/NNNN/<follow-up>/` for a named follow-up. Open its `plan.md`, `prompts/SS.md` and `outputs/SS.md` at the planning merge SHA, then read the latest output on `main`. The planning skill walks through a real Issue and the record verification command. [Open a pinned assignment](skills/gui3-plan-and-dispatch/SKILL.md#open-a-pinned-assignment) · [Iteration directory](control/iterations/)
