@@ -2,6 +2,8 @@
 
 GUI3 is a workbench component library and a set of UI/UX conventions. Editable component source lives in [packages/](packages/), versions and status live in [config/package-catalog.json](config/package-catalog.json), and four collections organize releases, candidates, proposals and decisions: **Latest Standard**, **Dev**, **Ideas** and **Control**.
 
+**Agent workspace** · [GUI3 Work Tracking board](https://github.com/users/duongtu-codex/projects/3/views/1) · [Milestones](https://github.com/users/duongtu-codex/projects/3/views/4) · [Agent assignments](https://github.com/users/duongtu-codex/projects/3/views/2)
+
 | Owning area | Where it belongs |
 | --- | --- |
 | **Latest Standard** · Install a selected package or open its offline Atlas | [latest-standard/](latest-standard/) records the version, supported use and downloads. [GitHub Releases](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases) hosts versioned deliveries. |
