@@ -5,7 +5,7 @@ description: Use when selecting working Dev packages for the Latest Standard dis
 
 # Use and maintain GUI3 Latest Standard
 
-For a filing that changes the GitHub repository, find or publish its plan and confirm the single owner of each shared record. [Plan and dispatch](../gui3-plan-and-dispatch/SKILL.md)
+For a filing that changes the GitHub repository, read the iteration plan and slot prompt on `main` and confirm the single owner of each shared record. [Plan and dispatch](../gui3-plan-and-dispatch/SKILL.md)
 
 ## Establish the baseline for a consumer
 

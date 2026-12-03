@@ -1,87 +1,129 @@
 ---
 name: gui3-plan-and-dispatch
-description: Use when planning, starting or resuming a GUI3 repository change. Publish a numbered plan on GitHub, coordinate one to four executor slots and verify their commits in the tracking pull request.
+description: Use when planning, starting or resuming a GUI3 repository change. File the plan, one to four executor prompts and their outputs on main, then verify the delivered commits.
 ---
 
 # Plan and dispatch a GUI3 repository change
 
-Use one numbered plan and one tracking pull request (PR) per objective. For a read-only question, use the [repository search guide](../../docs/code-search.md). For a request to prepare a plan only, finish when the plan is published and link the draft PR.
+Each new iteration lives on `main` under `control/iterations/NNNN/`. Its `plan.md` links to one runnable `prompts/SS.md` and one `outputs/SS.md` for each assigned slot, numbered 01–04. The planning pull request (PR) publishes these files before execution. A separate work PR or set of slot PRs delivers the changes and completed outputs. For a read-only question, start with the [repository search guide](../../docs/code-search.md).
 
-## Find the current plan
+## Find or resume an iteration
 
-From a checkout with authenticated GitHub CLI access, list open plan PRs, including drafts. Check the title and the owned paths in each relevant plan. Resume the same PR and slot when the objective already has an owner.
+Open the [iteration directory](../../control/iterations/) on `main`. Read the plan, your slot prompt and the latest output. Check open planning and work PRs for assignments or results still in review. Resume an existing objective in its numbered folder.
 
 ```sh
 gh pr list --base main --state open --limit 1000 --json number,headRefName,title,url \
-  --jq '.[] | select(.headRefName | startswith("plan/")) | [.number, .title, .url] | @tsv'
-git ls-remote --heads origin 'plan/*'
+  --jq '.[] | select(.headRefName | test("^(plan|work)/")) | [.number, .title, .url] | @tsv'
+git ls-remote --heads origin 'plan/*' 'work/*'
 ```
 
-For a new objective, choose the next unused four-digit number across [filed plans](../../control/iterations/), open plans and newly pushed plan branches. The coordinator owns the plan file and the PR. Record the starting commit and links to the exact inputs. If the change affects a Drive filing or release, include its registered owner, source revision and acceptance evidence from Control.
-
-## Commit the plan and publish it before implementation
-
-Start in a clean checkout at the repository root. Set `iteration` and `topic` to the chosen number and a short hyphenated name. The values below illustrate a new objective.
+For a fresh session, set `iteration`, `slot` and `planning_pr` from the assignment. This reads the prompt at the planning merge and the latest output on `main` without switching a shared checkout.
 
 ```sh
-iteration=0020
-topic=table-keyboard-navigation
-plan_branch="plan/$iteration-$topic"
-plan_path="control/iterations/gui3-execution-plan-iteration-$iteration-$topic.md"
+iter_dir="control/iterations/$iteration"
+dispatch_sha=$(gh pr view "$planning_pr" --json mergeCommit --jq .mergeCommit.oid)
 git fetch origin refs/heads/main
-git switch --no-track -c "$plan_branch" FETCH_HEAD
+git merge-base --is-ancestor "$dispatch_sha" FETCH_HEAD &&
+  git show "$dispatch_sha:$iter_dir/prompts/$slot.md"
+git show "FETCH_HEAD:$iter_dir/plan.md"
+git show "FETCH_HEAD:$iter_dir/outputs/$slot.md"
+```
+
+Check for a newer merged assignment before resuming. The planner links any amendment from the work PR and gives affected executors its merge SHA.
+
+## File the plan, prompts and pending outputs
+
+Choose the next unused four-digit iteration across `main`, open plans and newly pushed branches. The coordinator owns the plan and integration and stays outside the executor count. Select **one to four executor slots** across active GUI3 iterations. A solo agent can plan and then execute one slot. Start independent slots together from pinned inputs. Give each write path one owner, including shared configuration and registers. Queue a dependent step until its predecessor has supplied the named commit or evidence.
+
+In a clean checkout at the repository root, choose the actual number, topic and assigned slots. These example values illustrate two independent assignments.
+
+```sh
+iteration=0021
+topic=table-keyboard-navigation
+slots="01 02"
+iter_dir="control/iterations/$iteration"
+templates="skills/gui3-plan-and-dispatch/templates"
+plan_branch="plan/$iteration-$topic"
+git fetch origin refs/heads/main
+git switch --no-track -c "plan-$iteration-$topic" FETCH_HEAD
 git rev-parse HEAD
-cp skills/gui3-plan-and-dispatch/templates/plan.md "$plan_path"
+mkdir -p "$iter_dir"
+cp "$templates/plan.md" "$iter_dir/plan.md"
 ```
 
-Fill in the [plan template](templates/plan.md) with that baseline SHA, the assignments and their checks. The plan is the branch's first change. Commit that file alone and push it.
+Fill in the [plan template](templates/plan.md) with the baseline SHA, the assignment links, first action, distinct paths, output and check for each slot. Commit and push the plan **alone** as the first change.
 
 ```sh
-git add -- "$plan_path"
-git commit --only -m "Plan iteration $iteration for $topic" -- "$plan_path"
-plan_sha=$(git rev-parse HEAD)
-git push -u origin "$plan_branch"
+git add -- "$iter_dir/plan.md"
+git commit --only -m "Plan iteration $iteration for $topic" -- "$iter_dir/plan.md"
+git push origin "HEAD:refs/heads/$plan_branch"
+mkdir -p "$iter_dir/prompts" "$iter_dir/outputs"
+for slot in $slots; do
+  cp "$templates/prompt.md" "$iter_dir/prompts/$slot.md"
+  cp "$templates/output.md" "$iter_dir/outputs/$slot.md"
+done
 ```
 
-Open a draft PR with a permalink to the file at its full commit SHA. Read back both the draft's head and the plan from GitHub before dispatch. The two `test` commands must succeed.
+Fill in every [executor prompt](templates/prompt.md) so its first action can run from an available input. Name the executor and assignment in each [pending output](templates/output.md). In the [iteration index](../../control/iterations/README.md), add a row with the number, topic and a link to `NNNN/plan.md`. If another planner adds a row concurrently, retain both entries when reconciling the index. For package or Drive work, include the relevant source revisions, registered filing owner and release evidence. Commit these records and open the planning PR.
 
 ```sh
+git add -- "$iter_dir/prompts" "$iter_dir/outputs" control/iterations/README.md
+git commit --only -m "File iteration $iteration assignments and pending outputs" \
+  -- "$iter_dir/prompts" "$iter_dir/outputs" control/iterations/README.md
+git push origin "HEAD:refs/heads/$plan_branch"
 repo_url=$(gh repo view --json url --jq .url)
-plan_url="$repo_url/blob/$plan_sha/$plan_path"
+records_url="$repo_url/tree/$(git rev-parse HEAD)/$iter_dir"
 gh pr create --draft --base main --head "$plan_branch" \
   --title "[Plan $iteration] $topic" --body-file - <<EOF
-Published plan [$iteration]($plan_url). Slot handoffs and verification will be recorded here.
+[Iteration $iteration plan, prompts and pending outputs]($records_url)
 EOF
-test "$(gh pr view "$plan_branch" --json headRefOid --jq .headRefOid)" = "$plan_sha"
-test "$(gh api "repos/{owner}/{repo}/contents/$plan_path?ref=$plan_sha" --jq .html_url)" = "$plan_url"
+planning_pr=$(gh pr view "$plan_branch" --json number --jq .number)
 ```
 
-If publication fails, resume on this branch and check for an existing draft before retrying. Start implementation once the plan is readable on GitHub and the user has requested the work.
-
-## Assign one to four executors
-
-The coordinating planner stays outside the executor count. Check unfinished plans for active assignments. Use one slot for serial work and at most four active executor slots in total across GUI3 iterations. In a solo session, publish the plan as coordinator, then carry out its single slot. Queue additional work until a slot is released.
-
-Immediately before dispatch, recheck open PRs, plan branches, claimed slots and owned paths. If two planners claimed the same number, slot or path, the lower-numbered PR keeps the assignment. The later planner gives a duplicate iteration a new number, republishes its plan and waits for any claimed slot or path it still needs.
-
-Give each ready executor its slot number, the draft PR URL, the immutable plan URL and SHA, available input revision, first action, owned paths, expected deliverable and acceptance check. Each ready slot must be able to produce its first deliverable from the published inputs. Start independent slots together. Assign one writer per path, including shared configuration and registers. Schedule dependent work after the named predecessor has supplied a verified commit or artifact.
-
-In separate clones or worktrees, each executor starts its own branch at the assigned work SHA, commits only its files, pushes the branch and hands the commit SHA to the coordinator. In a shared checkout, executors edit their assigned paths and hand the paths and test results to one Git writer. That writer alone switches branches, stages, commits and pushes. Record which arrangement the plan uses.
-
-## Resume an assignment and record the handoff
-
-Open the draft PR and read its current plan permalink and latest slot handoff. In a fresh clone, set `pr_number`, `plan_sha` and `plan_path` from the PR. The following commands show the plan without switching a shared checkout.
+Before merging, recheck active iterations and open PRs for conflicting numbers, slots or paths. The lower-numbered planning PR keeps a disputed reservation. The later planner renumbers a duplicate iteration and waits for any occupied slot or path. Review the complete folder, mark the PR ready and merge under the repository's review rules. Obtain the **merged** revision and verify all assigned records there before sending any executor prompt.
 
 ```sh
-gh pr view "$pr_number" --json body,comments --jq '.body, (.comments[] | .body)'
-git fetch origin "refs/pull/$pr_number/head"
-git merge-base --is-ancestor "$plan_sha" FETCH_HEAD && git show "$plan_sha:$plan_path"
+gh pr ready "$planning_pr" &&
+  gh pr checks "$planning_pr" --watch &&
+  gh pr merge "$planning_pr" --merge --match-head-commit "$(git rev-parse HEAD)"
+dispatch_sha=$(gh pr view "$planning_pr" --json mergeCommit --jq .mergeCommit.oid)
+git fetch origin refs/heads/main
+(
+  set -e
+  git merge-base --is-ancestor "$dispatch_sha" FETCH_HEAD
+  gh api "repos/{owner}/{repo}/contents/$iter_dir/plan.md?ref=$dispatch_sha" --jq .html_url
+  for slot in $slots; do
+    for directory in prompts outputs; do
+      gh api "repos/{owner}/{repo}/contents/$iter_dir/$directory/$slot.md?ref=$dispatch_sha" --jq .html_url
+    done
+  done
+)
 ```
 
-Use the same slot on retry. If a path, dependency or acceptance criterion changes, the coordinator updates the plan in a new commit, pushes it, verifies the new permalink and supplies it to affected slots before they continue. Preserve prior permalinks in the PR.
+Send each executor the planning PR, the merge SHA and its three immutable links for plan, prompt and output. A planning-only request ends with these records on `main`.
 
-Track each slot as ready, running, waiting, blocked or done in the PR. For each handoff, record the slot and plan SHA, changed paths and pushed commit, verification command and observed result, and any remaining action with its owner. In a shared checkout, the Git writer supplies the pushed SHA.
+## Deliver the implementation and completed outputs
 
-The coordinator checks each diff against its ownership boundary, integrates the verified commits in dependency order and records the outcome in the plan. Push the integration to the tracking PR, run the root and affected checks, then mark the PR ready and merge according to the repository's review rules. Record the merge commit and applicable post-merge checks in that PR. [Contribution checks](../../CONTRIBUTING.md)
+In separate clones or worktrees, each executor starts a branch from the assigned work revision and sends its commits and output through a slot PR or to the coordinator's integration PR. In a shared checkout, each executor edits only its assigned paths and its own `outputs/SS.md`. One Git writer owns staging, commits, branches and pushes.
 
-Indexing and semantic search use the Actions repository secrets `GEMINI_API_KEY`, `ZILLIZ_TOKEN` and `ZILLIZ_URI`. Keep secret values out of plans, commits, PRs and logs. The semantic index follows `main`. For an open branch, use its pinned plan directly. [Search settings and verification](../../docs/code-search.md)
+For an integration PR, the coordinator can use a local branch named `execute-…` and push it to the `work/…` branch on GitHub. Start it from the verified planning merge.
+
+```sh
+work_branch="work/$iteration-$topic"
+git switch --no-track -c "execute-$iteration-$topic" "$dispatch_sha"
+# Make and verify the assigned changes, then commit them and the slot outputs.
+git push origin "HEAD:refs/heads/$work_branch"
+repo_url=$(gh repo view --json url --jq .url)
+gh pr create --base main --head "$work_branch" \
+  --title "[Work $iteration] $topic" --body-file - <<EOF
+Implements the [filed plan]($repo_url/blob/$dispatch_sha/$iter_dir/plan.md). The slot outputs in this PR record the checks and results.
+EOF
+```
+
+Replace each pending output with the tested revision, delivered paths or commit, actual commands and observed results, and remaining action with its owner. An executor can cite a preceding implementation commit in the output. The PR identifies the commit that files the output itself. In a shared checkout the Git writer records the published commits.
+
+The coordinator reviews each diff against its assignment, runs root and affected checks and merges the work PR or slot PRs in dependency order. Reopen the iteration on `main` at the resulting merge SHA and read the completed outputs. Link the work PRs, merged commits and relevant post-merge checks in the closeout. [Contribution checks](../../CONTRIBUTING.md)
+
+If a write scope, dependency or acceptance check changes during execution, the coordinator updates the plan and affected prompts through a planning amendment PR to `main`. Preserve completed evidence and mark any reopened output with its owner and next check. Verify the amended records at the new merge SHA, then give that revision to affected slots before dependent work resumes.
+
+The semantic index follows `main`. Use the pinned Git files while its next run is in progress. Both indexing and search use the Actions repository secrets `GEMINI_API_KEY`, `ZILLIZ_TOKEN` and `ZILLIZ_URI`. Keep credential values out of iteration files, PRs and logs. [Search settings and verification](../../docs/code-search.md)

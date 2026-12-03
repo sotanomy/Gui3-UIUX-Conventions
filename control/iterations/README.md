@@ -1,0 +1,28 @@
+# GUI3 iterations
+
+Open an iteration number to browse its files or choose its plan by topic. For a current assignment, start with `NNNN/plan.md`, open `prompts/SS.md` for your slot and file your result in `outputs/SS.md`. Here `SS` is the two-digit slot number, 01–04. [Planning skill](../../skills/gui3-plan-and-dispatch/SKILL.md)
+
+| Iteration files | Execution plan |
+| --- | --- |
+| [0020](0020/) | [File executor prompts and outputs on main](0020/plan.md) |
+| [0019](0019/) | [Publish agent plans on GitHub and document search credentials](0019/plan.md) |
+| [0018](0018/) | [Build the component Atlas from paired Latest Standard and Dev packages](gui3-execution-plan-iteration-0018-build-the-component-atlas-from-paired-latest-stand.md) |
+| [0017](0017/) | [Build the working VS Code title bar and status bar](gui3-execution-plan-iteration-0017-atlas-framework-make-the-vs-code-title-bar-and-sta.md) |
+| [0016](0016/) | [VS Code coverage and ArtCraft canvas conventions](gui3-execution-plan-iteration-0016-vs-code-workbench-coverage-and-artcraft-canvas-con.md) |
+| [0015](0015/) | [Find, pin and compare convention states in the Atlas](gui3-execution-plan-iteration-0015-atlas-framework-find-pin-and-compare-convention-st.md) |
+| [0014](0014/) | [Verify Control and Dev handoffs and package routes](gui3-execution-plan-iteration-0014-verify-control-and-dev-handoffs-and-package-routes.md) |
+| [0013](0013/) | [Build executable convention coverage](gui3-execution-plan-iteration-0013-build-gui3-conventions-coverage-and-expand-executa.md) |
+| [0012](0012/) | [Qualify design-system governance](gui3-execution-plan-iteration-0012-design-system-governance-qualify-the-six-layer-pip.md) |
+| [0011](0011/) | [Package conformance and offline workbench scenarios](gui3-execution-plan-iteration-0011-package-conformance-verify-all-r5-packages-and-off.md) |
+| [0010](0010/) | [Engineering constitution and consistency tooling](gui3-execution-plan-iteration-0010-engineering-constitution-and-consistency-tooling.md) |
+| [0009](0009/) | [Publish and verify release r5](gui3-execution-plan-iteration-0009-final-release-publish-and-independently-verify-r5.md) |
+| [0008](0008/) | [Add a two-level Activity Bar to Containers](gui3-execution-plan-iteration-0008-n07-containers-add-a-horizontal-activity-switcher.md) |
+| [0007](0007/) | [Verify Latest Standard contents before release](gui3-execution-plan-iteration-0007-release-verification-keep-dev-files-out-of-latest.md) |
+| [0006](0006/) | [Unify convention ownership and developer navigation](gui3-execution-plan-iteration-0006-convention-ownership-and-developer-navigation-unif.md) |
+| [0005](0005/) | [Repair the MasterDetail recipe and verify the Charts renderer](gui3-execution-plan-iteration-0005-n12-masterdetail-and-n11-charts-repair-the-recipe.md) |
+| [0004](0004/) | [MasterDetail and the Charts SVG bridge](gui3-execution-plan-iteration-0004-n12-masterdetail-and-n11-charts-stage-and-verify-t.md) |
+| [0003](0003/) | [Verify Atlas sources and update Latest Standard](gui3-execution-plan-iteration-0003-complete-the-atlas-source-check-update-latest-stan.md) |
+| [0002](0002/) | [Publish the shared Atlas and reconcile its workspaces](gui3-execution-plan-iteration-0002-publish-the-verified-atlas-and-align-dev-latest-st.md) |
+| [0001](0001/) | [Charts 0.1.0 in the shared Atlas](gui3-execution-plan-iteration-0001-n10-and-n11-verify-charts-0.1.0-in-the-shared-atla.md) |
+
+Iterations 0001–0018 retain their imported plan filenames and evidence directories. The [historical handoff register](gui3-iteration-handoffs-status-and-evidence.md) and [Drive inventory](../../docs/drive-inventory.tsv) identify the original records. Iteration 0019 links its reconstructed slot records to its published plan and PR.

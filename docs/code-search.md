@@ -29,6 +29,10 @@ Use a dedicated Zilliz `code_chunks` collection supporting full-text search and 
 
 **Sync code search** builds the first index automatically, then processes the Git diff from its saved commit on each push to `main`. A daily run at 08:37 UTC catches up after a service failure or quota reset. Use **Run workflow** on `main` for an immediate sync. An interrupted build reuses stored chunks. The run summary shows the exact commit confirmed by Zilliz. Pull requests run the index regression tests with local fixtures. [Sync runs](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/sync-rag.yml)
 
-A plan pushed to a working branch is readable immediately at its GitHub commit permalink. Open that link while its PR is in progress. After merge and a successful sync, run a scoped query such as `python3 scripts/rag_search.py "executor slot assignments" --dir control/iterations -k 3` and open a returned line range at the indexed commit to verify retrieval.
+For iteration work, the planning PR puts the numbered plan, each executor prompt and its pending output on `main` before dispatch. The work or slot PR later replaces the pending output with the verified handoff. Both merges trigger the same sync. The files are readable at their merge commits immediately. Search the full iteration directory after the sync and open a returned line range at its indexed revision. [Browse the iterations](../control/iterations/)
+
+```sh
+python3 scripts/rag_search.py "iteration 0020 recover the 0019 record slot 02" --dir control/iterations -k 5
+```
 
 For direct setup from a session with the service variables set, `uv run --with pymilvus --with google-genai python3 scripts/sync_zilliz.py --init-only` creates or checks the collection. To query an existing index, run `python3 scripts/rag_search.py "test connectivity"`. The local sync command without flags retains its first-run guard. The workflow explicitly selects `--auto-bootstrap`.

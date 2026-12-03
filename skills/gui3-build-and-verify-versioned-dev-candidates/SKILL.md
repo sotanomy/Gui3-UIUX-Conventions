@@ -5,7 +5,7 @@ description: Use when developing, packaging, verifying or publishing a GUI3 alph
 
 # Build and verify a versioned GUI3 Dev candidate
 
-For candidate work that changes the GitHub repository, find or publish its plan and claim an executor slot before editing. [Plan and dispatch](../gui3-plan-and-dispatch/SKILL.md)
+For candidate work that changes the GitHub repository, read the filed slot prompt on `main` and record the tested candidate in the corresponding output. [Plan and dispatch](../gui3-plan-and-dispatch/SKILL.md)
 
 ## Select the inputs
 

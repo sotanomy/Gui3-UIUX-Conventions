@@ -4,9 +4,9 @@
 
 ## Agent plan
 
-<!-- For agent work, link the numbered plan at the SHA of its pushed plan-only commit. Keep this PR as the tracking PR. Add the latest plan permalink if the assignments change. -->
+<!-- Planning PR: link the initial plan-only commit and numbered folder. Include prompts/SS.md and a pending outputs/SS.md for each assigned slot. Merge to main before dispatch. -->
 
-<!-- Use one line per assigned slot. Include its number, owner, paths and status at dispatch. Add its implementation commit, check result and any remaining dependency at handoff. -->
+<!-- Work or slot PR: link the plan and prompt(s) at the planning merge SHA. Include each completed output file, its verification and any remaining dependency. -->
 
 ## Verification
 

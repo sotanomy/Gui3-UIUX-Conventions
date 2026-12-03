@@ -2,8 +2,8 @@ GUI3 executor prompt template
 The planner supplies a ready-to-copy prompt for each assigned slot. Replace every bracketed field before dispatch.
 
 GitHub repository assignment
-Read AGENTS.md and skills/gui3-plan-and-dispatch/SKILL.md. Open [draft PR URL] and read the published plan at [immutable plan URL and full SHA]. Confirm the latest handoff for slot [number]. Your input is [file or artifact at a pinned revision]. Start by [first action]. Deliver [observable output] within [owned paths]. Begin dependent work when [predecessor commit or evidence] is available.
-Verify your output using [command and expected result]. With your own checkout, commit the owned files on [executor branch], push and send the commit SHA to [recipient]. In a shared checkout, hand those files and the observed result to [Git writer] for commit and push. Record the slot, plan revision, output commit, check result and remaining action in the tracking PR or send them to its designated writer. On retry, reopen the PR and resume that slot at the latest published assignment.
+Read AGENTS.md and skills/gui3-plan-and-dispatch/SKILL.md. Open [plan permalink], [slot prompt permalink] and [output permalink] at [planning merge SHA on main]. You own slot [number]. Your input is [file or artifact at a pinned revision]. Start by [first action]. Deliver [observable output] within [owned paths]. Begin dependent work when [predecessor commit or evidence] is available.
+Verify the work using [command and expected result]. Replace the pending record at control/iterations/NNNN/outputs/SS.md with the tested revision, changed paths, actual command, observed result and remaining action with its owner. With your own checkout, commit the owned files and output for [work or slot PR]. In a shared checkout, give them to [Git writer] for commit and push. On retry, read the current plan, prompt and output on main and the latest work PR. Resume a changed assignment only after its amendment has merged to main.
 
 For a package or Drive assignment, assemble the applicable shared context, package block and slot instructions below in order.
 

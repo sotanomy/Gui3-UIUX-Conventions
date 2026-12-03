@@ -16,3 +16,12 @@ The slots can begin together from the planning merge SHA. Each executor writes o
 ## Integration
 
 The planner updates the repository entry points, contribution and search guides, PR template and an automated layout check. Keep the original imported files and their hashes intact. Verify local links, the new slot records, the root checks and search tests. After merging the work PR, verify the GitHub build, Zilliz sync and ranked retrieval of a filed prompt and completed output at the merged revision.
+
+## Outcome
+
+The [planning PR](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/8) published all five files [on main at dispatch](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/tree/827a03d85f6361342b7ed5c3732643131c44e68c/control/iterations/0020). A [live search](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/runs/47037316182) returned the slot 02 prompt first and its pending output second.
+
+- [Slot 01 output](outputs/01.md) records the planning skill, reusable templates and updated role prompts. A fresh Git checkout recovered the filed assignment and a local rehearsal verified the two-PR workflow. [Implementation commit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/2c0b3318ebbcfd619e90eae4833dc4e4c30191c2)
+- [Slot 02 output](outputs/02.md) records the directory index for all 20 iterations and 0019's reconstructed assignments and verified handoffs. All 610 local Drive records retained their filed SHA-256 digests. [Implementation commit](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/c94df3ec4b1eba1091ce59242b1ecacb931c5141)
+
+The new [layout check](../../../tests/test_iteration_records.py) verifies the directory index, plan and paired slot files. The 13-package check, five root tests, 12 release tests and 17 Python tests passed locally. The [work PR](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/9) records the final merge and the post-merge indexing and retrieval evidence.

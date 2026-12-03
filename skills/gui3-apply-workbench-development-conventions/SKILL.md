@@ -5,7 +5,7 @@ description: Use when implementing or reviewing a GUI3 workbench feature, applyi
 
 # Apply GUI3 workbench development conventions
 
-For changes in the GitHub repository, find or publish the plan and confirm your assigned paths before editing. [Plan and dispatch](../gui3-plan-and-dispatch/SKILL.md)
+For changes in the GitHub repository, open your iteration and slot prompt on `main` and confirm your assigned paths before editing. [Plan and dispatch](../gui3-plan-and-dispatch/SKILL.md)
 
 ## Identify the contract
 

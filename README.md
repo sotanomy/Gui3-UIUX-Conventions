@@ -8,7 +8,7 @@ GUI3 is a workbench component library and a set of UI/UX conventions. Use [Lates
 | Build or review a candidate | [Dev](dev/) holds candidates and test evidence. Download a build from its [Actions run](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/check.yml). |
 | Propose an interaction or study another application | [Ideas](ideas/) holds the reference catalog. [Open a proposal](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/new?template=proposal.yml) to discuss a change. |
 | Find who selected a version, why, and for which host | [Control](control/) holds decisions, reconciliation and iteration handoffs. |
-| Start or resume agent work | Read the [agent instructions](AGENTS.md), find your [open planning PR](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pulls?q=is%3Apr+is%3Aopen+head%3Aplan%2F) or publish a plan with the [planning skill](skills/gui3-plan-and-dispatch/SKILL.md). |
+| Start or resume agent work | Open the [iteration directory](control/iterations/) on `main` for the plan, slot prompts and outputs. The [agent instructions](AGENTS.md) and [planning skill](skills/gui3-plan-and-dispatch/SKILL.md) explain how to publish and execute a new iteration. |
 
 The [Drive migration inventory](docs/drive-migration.md) traces the four collections back to all 853 original files. The [source kit index](source-kits/) makes additional packaged source searchable.
 
