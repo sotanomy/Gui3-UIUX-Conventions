@@ -2,7 +2,7 @@
 
 Planning revision [11e5d69e9e29e1910279fe8d536b9cf4cd21d8ca](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/11e5d69e9e29e1910279fe8d536b9cf4cd21d8ca).
 
-Ready 6 · Doing 3 · Review 1 · Accepted 2 · Total 12
+Ready 6 · Doing 3 · Review 0 · Accepted 3 · Total 12
 
 | Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,5 +16,5 @@ Ready 6 · Doing 3 · Review 1 · Accepted 2 · Total 12
 | [wordcraft/page-canvas](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/43) | Ready | - | - | - | - | 0 |
 | [zed/docks](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/44) | Doing | 04 | s04-zed-docks-858a26d3 | - | - | 1 |
 | [eclipse-theia/application-shell-dock](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/45) | Ready | - | - | - | - | 0 |
-| [perfetto-ui/selection-drawer](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/46) | Review | 04 | s04-perfetto-drawer-5ee533a8 | [#52](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/52) | - | 2 |
+| [perfetto-ui/selection-drawer](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/46) | Accepted | 04 | s04-perfetto-drawer-5ee533a8 | [#52](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/52) | [3c42988f86d6fa6e4ab164f14bc9fb08496c730c](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/3c42988f86d6fa6e4ab164f14bc9fb08496c730c/ideas/refs/apps/22-telemetry-eda--perfetto-ui--60fps-multi-gb-wasm-kernel-trace-wa/containers/selection-drawer/README.md) | 3 |
 | [bitwig-studio/device-panel](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/47) | Ready | - | - | - | - | 0 |
