@@ -9,13 +9,18 @@ Each new iteration lives on `main` under `control/iterations/NNNN/`. A named fol
 
 ## Find or resume an iteration
 
-Open the [iteration directory](../../control/iterations/) on `main`. Read the plan, your slot prompt and the latest output. Check open planning and work PRs for assignments or results still in review. Resume an existing objective in its numbered folder.
+Open the [iteration directory](../../control/iterations/) on `main`. Read the plan, your prompt and the latest output. Follow the slot Issue, its comments, and cross-referenced PRs. Executors may use agent-generated branch names. Search all heads and include merged and closed PRs when looking for a return.
 
 ```sh
-gh pr list --base main --state open --limit 1000 --json number,headRefName,title,url \
-  --jq '.[] | select(.headRefName | test("^(plan|work)/")) | [.number, .title, .url] | @tsv'
-git ls-remote --heads origin 'plan/*' 'work/*'
+issue=25
+gh issue view "$issue" --comments
+gh api --paginate "repos/{owner}/{repo}/issues/$issue/timeline" \
+  --jq '.[] | select(.event == "cross-referenced") | .source.issue | select(.pull_request) | .html_url'
+gh pr list --base main --state all --limit 1000 --json number,state,headRefName,headRefOid,title,url
+git ls-remote --heads origin
 ```
+
+When the executor supplied a revision, resolve the work PR with `gh api "repos/{owner}/{repo}/commits/$tested_sha/pulls" --jq '.[].html_url'`. Record the return found, or the Issue, original executor and requested next event if there is no visible return. Keep earlier work and its authorship intact when a new session resumes the slot.
 
 ## Open a pinned assignment
 
@@ -79,6 +84,8 @@ done
 
 Give every prompt a first action that runs independently from an available input. In its `**Owned paths.**` paragraph, list literal repository-relative paths in backticks, separated by commas. Include the slot output. A directory reserves all descendants, including files the slot will create. List any dependency by producer, recipient and expected evidence. Name the executor and assignment in each pending output. A new iteration gets a row linking `NNNN/plan.md` in the iteration index. For a named follow-up, use its own subdirectory for the plan, prompts and outputs, and link its plan from the numbered plan. If another planner adds a row concurrently, retain both entries when reconciling the index. For package or Drive work, include the relevant source revisions, registered filing owner and release evidence. Run the record check before opening the planning PR. [Executor prompt](templates/prompt.md) · [Pending output](templates/output.md) · [Iteration index](../../control/iterations/README.md)
 
+Give each required check an ID such as `A1`, a runnable procedure and an observable result. Include any verification that needs another slot’s build or a future main push. Copy the same IDs to the output's receipt table. Name the slot Issue as the return destination and identify the person who can resume each outstanding check.
+
 ```sh
 git add -- "$iter_dir/prompts" "$iter_dir/outputs" control/iterations/README.md
 git commit --only -m "File iteration $iteration assignments and pending outputs" \
@@ -113,7 +120,38 @@ git fetch origin refs/heads/main
 )
 ```
 
-Send each executor the planning PR, the merge SHA and its three immutable links for plan, prompt and output. A planning-only request ends with these records on `main`.
+Send each executor the slot Issue, planning PR, merge SHA and three immutable links for plan, prompt and output. If the command needed to start work landed later, link the runnable revision separately. An executor starting work acknowledges the assignment on the slot Issue with its working branch, draft PR or pool claim. A planning-only request ends with the filed assignments on `main`.
+
+## Work from a shared research pool
+
+For independently claimable observations, file a `pool.json` next to the plan. Give each card one stable `app/surface` key, source, boundary and canonical evidence directory. Reuse the registered app directory. Additional states, screenshots and aliases extend that observation. The manifest fixes the number of cards in the wave. The curator owns the shared comparison file. Each worker owns its numbered output and gains write access to one evidence directory while holding its card. Keep those directories outside every static write set. [Published 0023 example](../../control/iterations/0023/plan.md) · [Manifest](../../control/iterations/0023/pool.json)
+
+The coordinator files or reuses one research Issue for each card key and one coordination Issue for each slot. Place the exact marker `<!-- gui3-container-card: APP/SURFACE -->` on its own line in each card Issue, using the manifest key. Initialize the dedicated queue branch with a local JSON object mapping each key to its research Issue number. From the repository root in a checkout containing the [pool command](pool.py), the 0023 example uses its published pin and the complete Issue map.
+
+```sh
+iter_dir=control/iterations/0023
+pin=$(gh pr view 31 --json mergeCommit --jq .mergeCommit.oid)
+issue_map=./card-issues.json
+python3 skills/gui3-plan-and-dispatch/pool.py "$iter_dir" init --pin "$pin" --issues "$issue_map"
+python3 skills/gui3-plan-and-dispatch/pool.py "$iter_dir" status
+```
+
+The worker selects a Ready key from `status`, sets its assigned slot and generates a fresh session ID once per claim attempt. Save that ID for retries, including when several sessions share one GitHub login. Run the claim before editing. A successful receipt names the card, assigned directory and board commit. If another worker won the card, read the latest board and select another Ready key.
+
+```sh
+key=code-oss/primary-sidebar
+slot=02
+session_id=$(python3 -c 'import uuid; print(uuid.uuid4())')
+python3 skills/gui3-plan-and-dispatch/pool.py "$iter_dir" claim "$key" --slot "$slot" --session "$session_id"
+```
+
+Deliver the claimed evidence in a scoped work PR against `main` and reference its card Issue. In a shared checkout, give the Git writer the files and obtain the pushed revision and PR number. Set `work_pr` to that number. Submit the card for review and post the resulting receipt to the slot Issue. The worker can pull another Ready card while the curator reviews this one.
+
+```sh
+python3 skills/gui3-plan-and-dispatch/pool.py "$iter_dir" submit "$key" --slot "$slot" --session "$session_id" --pr "$work_pr"
+```
+
+To hand back an unfinished Doing card, run `release "$key" --slot "$slot" --session "$session_id"` with the same command and iteration directory. A retry of a transition uses the same key, session and PR. The command checks the current board revision before publishing. Each worker can hold one Doing card. The curator opens the evidence at the PR's merge SHA, checks the description and source, and records acceptance with `python3 skills/gui3-plan-and-dispatch/pool.py "$iter_dir" accept "$key" --pr "$work_pr"`. Acceptance closes the card Issue. Record accepted cards over the manifest total, with separate counts for apps and families. Link the final board commit and accepted evidence from the main closeout.
 
 ## Deliver the implementation and completed outputs
 
@@ -133,7 +171,9 @@ Implements the [filed plan]($repo_url/blob/$dispatch_sha/$iter_dir/plan.md). The
 EOF
 ```
 
-Replace each pending output with the tested revision, delivered paths or commit, actual commands and observed results, and remaining action with its owner. An executor can cite a preceding implementation commit in the output. The PR identifies the commit that files the output itself. In a shared checkout the Git writer records the published commits.
+File one exact `**Status:** Pending.`, `**Status:** Blocked.` or `**Status:** Complete.` line. Record each check's actual result and a published receipt. Use `Verified · <observed result>` for a verified row. Mark the output Complete when every required check is verified and the Delivery line links to the pushed implementation at a full Git SHA. An output may cite the preceding implementation commit. Once the output itself is pushed, return its immutable file link, the slot Issue, work PR and tested SHA to the coordinator through the slot Issue. The PR supplies the output-filing revision without requiring a file to predict its own commit.
+
+Pending work may have verified rows. A blocked or partial handoff keeps its Issue open, records the remaining check and names the next owner and resumption event. Use `Refs #N` on its PR. Supply `Closes #N` for a slot after its required receipts are present. The word “Complete” at the start of a qualified status has historically been indexed as complete. The record check now verifies exact status and receipt fields in pooled plans. The coordinator opens the evidence links and compares the observed results to the pinned prompt. [Record check](../../tests/test_iteration_records.py)
 
 The coordinator reviews each diff against its assignment, runs root and affected checks and merges the work PR or slot PRs in dependency order. Reopen the iteration on `main` at the resulting merge SHA and read the completed outputs. Link the work PRs, merged commits and relevant post-merge checks in the closeout. [Contribution checks](../../CONTRIBUTING.md)
 

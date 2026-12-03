@@ -6,10 +6,13 @@
 
 **Dispatch.** {planning PR, planning merge SHA and prompt permalink from the dispatch message}
 
-Complete the fields below after execution. For a blocked result, record what was observed, the owner and the next action.
+**Delivery.** Awaiting a published work revision. Replace this line with the work PR and a permalink to its implementation at a full Git SHA.
 
-**Delivered work.** {tested input SHA, changed paths and implementation commit or work PR}
+| Check | Result | Receipt |
+| --- | --- | --- |
+| A1 | Pending | — |
+| A2 | Pending | — |
 
-**Verification.** {actual command or procedure, observed result and evidence link}
+Copy the acceptance IDs from the prompt. Record `Verified · <observed result>` with a link to the command output, source or evidence for each completed check. Use an exact Status line ending in Pending., Blocked. or Complete. Once all required checks have receipts, return this file's immutable link and tested SHA on the slot Issue.
 
-**Handoff.** {recipient, dependency supplied or still pending, and next action with its owner}
+**Next owner and event.** {Executor or recipient, the outstanding check and the event that resumes it.}

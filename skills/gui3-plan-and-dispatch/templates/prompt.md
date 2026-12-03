@@ -8,8 +8,13 @@
 
 Replace the examples with exact repository-relative paths. Include the follow-up folder in the output path when applicable.
 
-**Handoff.** Name the producer, recipient and revision, URL or check result required for any dependent step.
+**Handoff.** Identify the slot Issue, Git writer, producer, recipient, and revision or run that releases each dependency. Acknowledge the start there with a working branch, draft PR or confirmed card claim.
 
-**Acceptance.** Give the command or procedure, the observable expected result and any stop condition. Identify the Git writer and handoff recipient.
+**Claimed paths (pool workers).** Link the manifest and live board, give the slot ID, and name the runnable checkout for the claim command. Choose any Ready card, save a fresh session ID and confirm its directory before editing. Submit a scoped remote PR before pulling another card. The curator reviews the merged evidence and accepts the card. Omit this paragraph for fixed assignments.
 
-**Delivery.** Record actual results in your numbered output. Deliver it with the implementation through the work PR or assigned slot PR.
+**Acceptance.**
+
+- A1 · {Independent procedure, available input and expected observable result.}
+- A2 · {Required final verification, including any later dependency, and expected result.}
+
+**Return.** Record each required result and proof in your numbered output. Return the slot Issue, work PR, full tested SHA and immutable output link on the Issue. A partial return uses Pending or Blocked, names the outstanding check, its next owner and resumption event, and keeps the Issue open.
