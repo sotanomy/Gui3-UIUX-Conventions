@@ -1,10 +1,15 @@
 """Offline GitHub scenarios for a resumable tooling milestone worker."""
 
+from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
+import io
 import json
 from pathlib import Path
 from runpy import run_path
+from threading import Barrier, Lock, local
 import unittest
+from unittest.mock import patch
+from urllib.parse import unquote
 
 
 TOOL = run_path(str(Path(__file__).resolve().parents[1] / "tools/repository/board-next.py"))
@@ -28,6 +33,8 @@ class MemoryGitHub(GitHub):
         self.pulls, self.issues, self.comments, self.deps, self.files = {}, {}, {}, {}, {}
         self.checks_by_head, self.run_status, self.check_reads, self.writes = {}, "completed", [], []
         self.before_create = self.before_issue = self.after_create = None
+        self.before_update = self.after_update = None
+        self.fail_branch_reads = 0
         self.prerequisite_reads = []
         self.visible_milestones = []
         self.add_commit(PIN, None, "Planning merge")
@@ -55,13 +62,17 @@ class MemoryGitHub(GitHub):
 
     def descend(self, head):
         while head:
+            if head not in self.git:
+                raise Error(f"404 Unknown commit {head}")
             yield head
             parents = self.git[head]["parents"]
             head = parents[0]["sha"] if parents else None
 
     def compare(self, base, head, page=1, limit=100):
         reachable = list(self.descend(head))
-        common = next(sha for sha in self.descend(base) if sha in reachable)
+        common = next((sha for sha in self.descend(base) if sha in reachable), None)
+        if common is None:
+            raise Error(f"404 No common ancestor for {base} and {head}")
         delta = list(reversed(reachable[:reachable.index(common)]))
         offset = (page - 1) * limit
         return {"merge_base_commit": {"sha": common}, "commits": [self.git[sha] for sha in delta[offset:offset + limit]]}
@@ -69,11 +80,17 @@ class MemoryGitHub(GitHub):
     def api(self, route, method="GET", body=None):
         if method == "GET":
             if route.startswith("git/ref/heads/"):
-                name = route.removeprefix("git/ref/heads/")
+                if self.fail_branch_reads > 0:
+                    self.fail_branch_reads -= 1
+                    raise Error("503 Branch read temporarily unavailable")
+                name = unquote(route.removeprefix("git/ref/heads/"))
                 if name in self.refs:
                     return {"object": {"type": "commit", "sha": self.refs[name]}}
             if route.startswith("git/commits/"):
-                return self.git[route.split("/")[-1]]["commit"]
+                sha = route.split("/")[-1]
+                if sha not in self.git:
+                    raise Error(f"404 {route}")
+                return self.git[sha]["commit"]
             if route.startswith("pulls/"):
                 item = self.pulls.get(int(route.split("/")[1]))
                 if item:
@@ -88,6 +105,27 @@ class MemoryGitHub(GitHub):
             if route.startswith("actions/runs/"):
                 return {"status": self.run_status}
             raise Error(f"404 {route}")
+        if method == "PATCH" and route.startswith("git/refs/heads/"):
+            self.writes.append((route, body))
+            branch = unquote(route.removeprefix("git/refs/heads/"))
+            if self.before_update:
+                call, self.before_update = self.before_update, None
+                call()
+            if branch not in self.refs:
+                raise Error(f"404 {route}")
+            if body.get("force") is not False:
+                raise AssertionError("Handoff ref updates must set force=False")
+            current, target = self.refs[branch], body["sha"]
+            if current not in list(self.descend(target)):
+                raise Error("422 Update is not a fast forward")
+            self.refs[branch] = target
+            for pull in self.pulls.values():
+                if pull.get("state") == "open" and (pull.get("head") or {}).get("ref") == branch:
+                    pull["head"]["sha"] = target
+            if self.after_update:
+                call, self.after_update = self.after_update, None
+                call()
+            return {"ref": f"refs/heads/{branch}", "object": {"type": "commit", "sha": target}}
         if method != "POST":
             raise AssertionError(f"Unexpected mutation {method} {route}")
         self.writes.append((route, body))
@@ -132,7 +170,11 @@ class MemoryGitHub(GitHub):
         if path.startswith("issues/") and path.endswith("/comments"):
             return self.comments.get(int(path.split("/")[1]), [])
         if path.startswith("pulls/") and path.endswith("/commits"):
-            return [self.pulls[int(path.split("/")[1])]["head"]]
+            head = self.pulls[int(path.split("/")[1])]["head"]
+            if head["sha"] in self.git:
+                base_history = set(self.descend(MAIN))
+                return [self.git[sha] for sha in reversed(list(self.descend(head["sha"]))) if sha not in base_history]
+            return [head]
         raise AssertionError(path)
 
     def work_prs(self, branch):
@@ -437,6 +479,256 @@ class BoardNextTests(unittest.TestCase):
         self.gh.before_issue = lambda: self.gh.deps.update({3: [2]})
         self.assertNotIn("selection", self.claim("other"))
         self.assertEqual(len(self.gh.refs), 2)
+
+    def handoff(self, issue, session, to_session, expect_head):
+        return self.board.handoff(issue, session, to_session, expect_head)
+
+    def stage_branch(self, issue, session, commits=("impl-1", "impl-2"), open_pr=True):
+        claimed = self.claim(session)["selection"]
+        self.assertEqual(claimed["issue"], issue)
+        branch = claimed["branch"]
+        lineage = [claimed["head"]]
+        head = claimed["head"]
+        for index, label in enumerate(commits, 1):
+            sha = f"{issue * 10 + index:02x}" * 20
+            tree = f"{issue * 20 + index:02x}" * 20
+            self.gh.add_commit(sha, head, f"Commit {label}", tree=tree)
+            head = sha
+            lineage.append(sha)
+        self.gh.refs[branch] = head
+        pr = self.gh.work_pr(issue, head=head) if open_pr else None
+        return branch, lineage, pr
+
+    def test_competing_handoffs_from_same_head_elect_one_owner_and_keep_history_and_pr(self):
+        branch, lineage, pr = self.stage_branch(1, "session-a", commits=("impl-1", "impl-2"), open_pr=True)
+        expect_head = lineage[-1]
+        expected_tree = self.gh.git[expect_head]["commit"]["tree"]["sha"]
+        competing = []
+
+        def rival():
+            competing.append(self.handoff(1, "session-a", "session-b", expect_head))
+
+        self.gh.before_update = rival
+        with self.assertRaisesRegex(Error, "fast-forward"):
+            self.handoff(1, "session-a", "session-c", expect_head)
+        won = competing[0]["handoff"]
+        self.assertEqual((won["issue"], won["from"], won["owner"], won["pr_number"]), (1, "session-a", "session-b", pr["number"]))
+        new_head = self.gh.refs[branch]
+        self.assertEqual(won["head"], new_head)
+        reachable = list(self.gh.descend(new_head))
+        for prior in lineage:
+            self.assertIn(prior, reachable)
+        self.assertEqual(self.gh.git[new_head]["commit"]["tree"]["sha"], expected_tree)
+        self.assertEqual(self.gh.pulls[pr["number"]]["number"], 101)
+        self.assertEqual(self.gh.pulls[pr["number"]]["head"]["sha"], new_head)
+        row = self.board.next("session-b")["tasks"][0]
+        self.assertEqual((row["owner"], row["pr"]), ("session-b", f"{WEB}/pull/101"))
+
+        # Exercise a threaded two-worker race arriving at PATCH together on Issue #2.
+        branch2, lineage2, pr2 = self.stage_branch(2, "owner-2", commits=("step-1",), open_pr=True)
+        head2 = lineage2[-1]
+        gate, lock, state = Barrier(2), Lock(), local()
+        raw_api = self.gh.api
+
+        def synced_api(route, method="GET", body=None):
+            if method == "PATCH" and route.startswith("git/refs/heads/") and not getattr(state, "synced", False):
+                state.synced = True
+                gate.wait(timeout=5)
+            with lock:
+                return raw_api(route, method, body)
+
+        def attempt(recipient):
+            with lock:
+                board = Board(TARGET, self.gh)
+            try:
+                return ("ok", recipient, board.handoff(2, "owner-2", recipient, head2)["handoff"])
+            except Error as err:
+                return ("err", recipient, str(err))
+
+        with patch.object(self.gh, "api", side_effect=synced_api):
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                outcomes = list(pool.map(attempt, ("next-b", "next-c")))
+        winners = [item for item in outcomes if item[0] == "ok"]
+        losers = [item for item in outcomes if item[0] == "err"]
+        self.assertEqual((len(winners), len(losers)), (1, 1))
+        winner = winners[0][1]
+        tip2 = self.gh.refs[branch2]
+        self.assertEqual(winners[0][2]["head"], tip2)
+        for prior in lineage2:
+            self.assertIn(prior, list(self.gh.descend(tip2)))
+        self.assertEqual(self.gh.pulls[pr2["number"]]["number"], 102)
+        self.assertEqual(self.board.next(winner)["tasks"][1]["owner"], winner)
+
+    def test_retry_after_lost_response_stale_owners_outdated_heads_and_elapsed_time(self):
+        branch, lineage, pr = self.stage_branch(1, "session-a", commits=("impl-1",), open_pr=True)
+        expect_head = lineage[-1]
+
+        # Immediate recovery when PATCH succeeded before a transient response drop.
+        self.gh.after_update = lambda: (_ for _ in ()).throw(Error("connection reset after ref update"))
+        recovered = self.handoff(1, "session-a", "session-b", expect_head)["handoff"]
+        first_handoff = self.gh.refs[branch]
+        self.assertEqual((recovered["owner"], recovered["head"]), ("session-b", first_handoff))
+        writes_after_first = len(self.gh.writes)
+
+        # Full caller retry when both PATCH response and recovery branch read failed, plus idempotent replay.
+        replay = self.handoff(1, "session-a", "session-b", expect_head)["handoff"]
+        self.assertEqual(replay, recovered)
+        self.assertEqual(len(self.gh.writes), writes_after_first)
+
+        def drop_and_blind():
+            self.gh.fail_branch_reads = 1
+            raise Error("connection lost during handoff")
+
+        self.gh.after_update = drop_and_blind
+        with self.assertRaises(Error):
+            self.handoff(1, "session-b", "session-c", first_handoff)
+        second_handoff = self.gh.refs[branch]
+        self.assertNotEqual(second_handoff, first_handoff)
+        writes_after_drop = len(self.gh.writes)
+        retried = self.handoff(1, "session-b", "session-c", first_handoff)["handoff"]
+        self.assertEqual((retried["owner"], retried["head"]), ("session-c", second_handoff))
+        self.assertEqual(len(self.gh.writes), writes_after_drop)
+
+        # Stale previous owners and outdated heads cannot transfer or reclaim the branch.
+        for bad_caller, target, bad_head in (("session-a", "session-d", expect_head),
+                                             ("session-a", "session-d", second_handoff),
+                                             ("session-b", "session-d", first_handoff),
+                                             ("session-b", "session-d", second_handoff),
+                                             ("session-c", "session-d", first_handoff),
+                                             ("session-c", "session-c", second_handoff)):
+            with self.subTest(caller=bad_caller, target=target, head=bad_head), self.assertRaises(Error):
+                self.handoff(1, bad_caller, target, bad_head)
+        self.assertEqual(len(self.gh.writes), writes_after_drop)
+
+        # Once the new owner pushes another commit, the earlier handoff parent is no longer retryable.
+        later_work = "cc" * 20
+        self.gh.add_commit(later_work, second_handoff, "Continue implementation", tree="dd" * 20)
+        self.gh.refs[branch] = later_work
+        self.gh.pulls[pr["number"]]["head"]["sha"] = later_work
+        with self.assertRaises(Error):
+            self.handoff(1, "session-b", "session-c", first_handoff)
+        with self.assertRaises(Error):
+            self.handoff(1, "session-c", "session-a", second_handoff)
+        self.assertEqual(len(self.gh.writes), writes_after_drop)
+
+        # Stale previous owner claiming again gets an unrelated Ready Issue rather than reclaiming #1.
+        reclaim = self.claim("session-a")
+        self.assertEqual(reclaim["selection"]["issue"], 2)
+        self.assertEqual(self.board.next("session-c")["tasks"][0]["owner"], "session-c")
+
+        # Elapsed time alone grants no transfer: stale timestamps never authorize another session.
+        self.gh.issues[1]["updated_at"] = "2020-01-01T00:00:00Z"
+        self.gh.pulls[pr["number"]]["updated_at"] = "2020-01-01T00:00:00Z"
+        self.gh.finish(3)
+        writes_before_idle = len(self.gh.writes)
+        idle_attempt = Board(TARGET, self.gh).next("stranger", claim=True)
+        self.assertNotIn("selection", idle_attempt)
+        with self.assertRaises(Error):
+            Board(TARGET, self.gh).handoff(1, "stranger", "stranger-2", later_work)
+        self.assertEqual(len(self.gh.writes), writes_before_idle)
+
+        # A later session instance recovers ownership by its persisted ID, including across >100 commits.
+        tip = later_work
+        for idx in range(105):
+            nxt = f"{idx + 500:040x}"
+            self.gh.add_commit(nxt, tip, f"Extra commit {idx}", tree=f"{idx + 900:040x}")
+            tip = nxt
+        self.gh.refs[branch] = tip
+        self.gh.pulls[pr["number"]]["head"]["sha"] = tip
+        self.gh.checks_by_head[tip] = {"run_id": 10, "holds": [{"code": "checks-failed", "detail": "Windows"}]}
+        resumed = Board(TARGET, self.gh).next("session-c", claim=True)
+        self.assertEqual((resumed["selection"]["issue"], resumed["selection"]["state"], resumed["selection"]["owner"]),
+                         (1, "fix_pr", "session-c"))
+
+        # Spoofed non-empty handoff commits are ignored and mismatched handoff chains fail closed.
+        spoof_msg = TOOL["handoff_marker"](TARGET, self.gh.tasks[0], PIN, tip, "session-c", "attacker")
+        spoof_sha = "ee" * 20
+        self.gh.add_commit(spoof_sha, tip, spoof_msg, tree="ff" * 20)
+        self.gh.refs[branch] = spoof_sha
+        self.assertEqual(Board(TARGET, self.gh).next("session-c")["tasks"][0]["owner"], "session-c")
+        broken_msg = TOOL["handoff_marker"](TARGET, self.gh.tasks[0], PIN, spoof_sha, "session-a", "attacker")
+        broken_sha = "ef" * 20
+        self.gh.add_commit(broken_sha, spoof_sha, broken_msg, tree="ff" * 20)
+        self.gh.refs[branch] = broken_sha
+        self.assertIsNone(Board(TARGET, self.gh).next("attacker")["tasks"][0]["owner"])
+
+    def test_submitted_work_branch_only_work_unrelated_ready_issue_and_cli_commands(self):
+        # Issue #1: submitted work (open PR failing checks -> fix_pr), handed off from session-a to session-b.
+        branch1, lineage1, pr1 = self.stage_branch(1, "session-a", commits=("pr-work",), open_pr=True)
+        head1 = lineage1[-1]
+        out1 = io.StringIO()
+        with patch.dict(TOOL["main"].__globals__, {"GitHub": lambda: self.gh}), patch("sys.stdout", out1):
+            code = TOOL["main"](["0025", "--session", "session-a", "--handoff", "1", "--to", "session-b", "--expect-head", head1])
+        self.assertEqual(code, 0)
+        self.assertIn("Transferred #1", out1.getvalue())
+        self.assertIn(f"{WEB}/pull/{pr1['number']}", out1.getvalue())
+        new_head1 = self.gh.refs[branch1]
+        self.gh.checks_by_head[new_head1] = {"run_id": 44, "run_url": f"{WEB}/actions/runs/44",
+                                             "holds": [{"code": "checks-failed", "detail": "Ubuntu"}]}
+
+        # Issue #2: branch-only work (no PR yet), handed off from session-c to session-d via --json CLI.
+        branch2, lineage2, _ = self.stage_branch(2, "session-c", commits=("local-work",), open_pr=False)
+        head2 = lineage2[-1]
+        out2 = io.StringIO()
+        with patch.dict(TOOL["main"].__globals__, {"GitHub": lambda: self.gh}), patch("sys.stdout", out2):
+            code2 = TOOL["main"](["0025", "--session", "session-c", "--handoff", "2", "--to", "session-d", "--expect-head", head2, "--json"])
+        self.assertEqual(code2, 0)
+        payload2 = json.loads(out2.getvalue())
+        self.assertEqual((payload2["handoff"]["issue"], payload2["handoff"]["owner"]), (2, "session-d"))
+        self.assertNotIn("pr", payload2["handoff"])
+        new_head2 = self.gh.refs[branch2]
+
+        # Resuming session-b selects #1 (fix_pr) with zero writes; resuming session-d selects #2 (resume) with zero writes.
+        writes_before = len(self.gh.writes)
+        sel_b = self.claim("session-b")["selection"]
+        sel_d = self.claim("session-d")["selection"]
+        self.assertEqual((sel_b["issue"], sel_b["state"], sel_b["owner"], sel_b["pr"]),
+                         (1, "fix_pr", "session-b", f"{WEB}/pull/101"))
+        self.assertEqual((sel_d["issue"], sel_d["state"], sel_d["owner"], sel_d["head"]),
+                         (2, "resume", "session-d", new_head2))
+        self.assertEqual(len(self.gh.writes), writes_before)
+
+        # Issue #3 remains an unrelated ready Issue that session-e can claim independently.
+        sel_e = self.claim("session-e")["selection"]
+        self.assertEqual((sel_e["issue"], sel_e["state"], sel_e["owner"]), (3, "resume", "session-e"))
+
+        # Once #1's checks pass (review_pr), its owner remains session-b and CLI rejects invalid flag combinations.
+        self.gh.checks_by_head.pop(new_head1)
+        self.assertEqual(self.board.next("session-b")["tasks"][0]["state"], "review_pr")
+        self.assertEqual(self.board.next("session-b")["tasks"][0]["owner"], "session-b")
+        for bad_args in (["0025", "--session", "session-b", "--claim", "--handoff", "1", "--to", "x", "--expect-head", new_head1],
+                         ["0025", "--session", "session-b", "--handoff", "1", "--to", "x"],
+                         ["0025", "--handoff", "1", "--to", "x", "--expect-head", new_head1],
+                         ["0025", "--to", "x"]):
+            err = io.StringIO()
+            with self.subTest(args=bad_args), patch.dict(TOOL["main"].__globals__, {"GitHub": lambda: self.gh}), patch("sys.stderr", err):
+                self.assertEqual(TOOL["main"](bad_args), 1)
+
+    def test_handoff_preconditions_reject_closed_merged_unclaimed_and_conflicting_prs(self):
+        with self.assertRaisesRegex(Error, "has not been claimed"):
+            self.handoff(1, "session-a", "session-b", MAIN)
+        branch, lineage, pr = self.stage_branch(1, "session-a", commits=("impl-1",), open_pr=True)
+        head = lineage[-1]
+        writes = len(self.gh.writes)
+        with self.assertRaisesRegex(Error, "not registered"):
+            self.handoff(99, "session-a", "session-b", head)
+        self.gh.issues[1]["state"] = "closed"
+        with self.assertRaisesRegex(Error, "must be open"):
+            self.handoff(1, "session-a", "session-b", head)
+        self.gh.issues[1]["state"] = "open"
+        self.gh.pulls[pr["number"]]["merged_at"] = "2026-01-03"
+        with self.assertRaisesRegex(Error, "Recover or reopen"):
+            self.handoff(1, "session-a", "session-b", head)
+        self.gh.pulls[pr["number"]]["merged_at"] = None
+        self.gh.pulls[999] = {**deepcopy(self.gh.pulls[pr["number"]]), "number": 999, "html_url": f"{WEB}/pull/999"}
+        with self.assertRaisesRegex(Error, "multiple open PRs"):
+            self.handoff(1, "session-a", "session-b", head)
+        self.gh.pulls.pop(999)
+        self.gh.pulls[pr["number"]]["body"] = "Refs #2"
+        with self.assertRaisesRegex(Error, "Reconcile open PR"):
+            self.handoff(1, "session-a", "session-b", head)
+        self.assertEqual(len(self.gh.writes), writes)
+        self.assertEqual(self.gh.refs[branch], head)
 
 
 if __name__ == "__main__":
