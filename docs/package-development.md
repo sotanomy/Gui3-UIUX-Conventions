@@ -1,17 +1,18 @@
 # Build and check a package
 
-Run these examples from the repository root. They were exercised with Node.js 24.22.3 and npm 11.19.1 on Linux. Table requires Node.js 22.13 or newer. The Python commands use `python`; use `py -3` on Windows or `python3` on macOS/Linux if needed.
+Run these examples from the repository root after checking prerequisites with `npm run doctor` (Node.js 22.13+, npm 10+, Git 2.31+ and Python 3.9+). Root commands discover Python automatically via `py -3`, `python` or `python3`; direct Python examples below use `python` (`py -3` on Windows or `python3` on macOS/Linux if needed).
 
 ## Tokens
 
-Edit the DTCG inputs in `packages/gui3-tokens/tokens/`, then regenerate the CSS, ESM, declarations and registry. This package builds without an install.
+Edit the DTCG inputs in `packages/gui3-tokens/tokens/`, then regenerate the CSS, ESM, declarations and registry, run the contract tests, and verify an offline tarball install in a temporary consumer. This package builds and packs without a dependency install.
 
 ```sh
 npm --prefix packages/gui3-tokens run build
 npm --prefix packages/gui3-tokens run check
+npm --prefix packages/gui3-tokens run check:pack
 ```
 
-The 0.4.0 build produced 100 tokens and four outputs. All 14 tests passed, including public name compatibility, host color fallbacks, theme contrast and density geometry.
+The 0.4.0 build produced 100 tokens and four outputs. All 14 tests and the offline packed-consumer check passed, including public name compatibility, export subpaths, host color fallbacks, theme contrast and density geometry. `npm pack ./packages/gui3-tokens` produces the identical tarball on npm 10–12, whereas `scripts/check-pack.mjs` expects the npm 10–11 array shape from `npm pack --json` (bundled with Node.js 22 LTS, GitHub Actions `setup-node`, and [`.devcontainer/devcontainer.json`](../.devcontainer/devcontainer.json)).
 
 ## Containers
 
