@@ -2,7 +2,7 @@
 
 Planning revision [11e5d69e9e29e1910279fe8d536b9cf4cd21d8ca](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/11e5d69e9e29e1910279fe8d536b9cf4cd21d8ca).
 
-Ready 2 · Doing 2 · Review 1 · Accepted 7 · Total 12
+Ready 1 · Doing 3 · Review 1 · Accepted 7 · Total 12
 
 | Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ Ready 2 · Doing 2 · Review 1 · Accepted 7 · Total 12
 | [code-oss/panel](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/37) | Accepted | 02 | s02-panel-8f4d91 | [#56](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/56) | [3360af979889f13edf087604d4332863f3064fae](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/3360af979889f13edf087604d4332863f3064fae/ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/panel/README.md) | 3 |
 | [code-oss/editor-groups](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/38) | Review | 02 | s02-editor-groups-c41e72 | [#58](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/58) | - | 2 |
 | [code-oss/secondary-sidebar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/39) | Accepted | 02 | s02-secondary-sidebar-27e618 | [#54](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/54) | [6ae0ba1336cdb0822c03cd0a4dfe1b3b58362a9e](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/6ae0ba1336cdb0822c03cd0a4dfe1b3b58362a9e/ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/secondary-sidebar/README.md) | 3 |
-| [artcraft-studio/layer-container](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/40) | Ready | - | - | - | - | 0 |
+| [artcraft-studio/layer-container](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/40) | Doing | 02 | s02-artcraft-layer-b92a14 | - | - | 1 |
 | [photocraft/layers-history-dock](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/41) | Accepted | 03 | s03-photocraft-layers-1df8412b | [#51](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/51) | [3a3a22bf63b4d86ac8813e63b3eb4c518490c10c](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/3a3a22bf63b4d86ac8813e63b3eb4c518490c10c/ideas/refs/apps/42-creative-canvas--photocraft--layers-history-dock-screenshots/containers/layers-history-dock/README.md) | 3 |
 | [filmcraft/timeline](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/42) | Accepted | 03 | s03-filmcraft-timeline-3e2f1c9f | [#57](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/57) | [55e3d125093f1f3cad963b713bee5ae7d9f521ba](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/55e3d125093f1f3cad963b713bee5ae7d9f521ba/ideas/refs/apps/43-motion--filmcraft--multi-track-timeline-screenshots/containers/timeline/README.md) | 3 |
 | [wordcraft/page-canvas](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/43) | Doing | 03 | s03-wordcraft-page-canvas-94a55d60 | - | - | 1 |
