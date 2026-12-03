@@ -2,19 +2,25 @@
 
 This is the coordinator's plan for operating the workflow tooling milestone in the shared GitHub Project. It covers the rules, tools and skills used to dispatch work, assess a PR and recover a failed review. Its baseline is [main at 8d6b75d](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/8d6b75d1b6ccb05a8162de837a82351e99aae2ae). The active research iteration assigns ownership of planning and shared tooling to the coordinator. [Coordinator scope](../iterations/0024/plan.md#board-workflow) · [GUI3 Work Tracking](https://github.com/users/duongtu-codex/projects/3)
 
-[Workflow tooling board](https://github.com/users/duongtu-codex/projects/3/views/9) · [Tooling milestone](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/7)
+[Workflow tooling board](https://github.com/users/duongtu-codex/projects/3/views/9) · [Current tooling milestone](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/8)
 
 ## What a session receives
 
-Give every session the same [board worker prompt](../../skills/gui3-plan-and-dispatch/SKILL.md#start-from-a-project-board). Sessions may start at different times. The board selects the milestone and the manifest binds each Issue to a work branch and a merged planning PR. Native Issue dependencies control eligibility. Double-check an open PR or an unfiled output before closing an Issue. [Dispatch manifest](../iterations/0025/dispatch.json)
+Give every session the same [board worker prompt](../../skills/gui3-plan-and-dispatch/SKILL.md#start-from-a-project-board). Sessions may start at different times. The board shows tooling Issues across milestones. The active iteration pointer selects the current manifest, which binds each Issue to a work branch and a merged planning PR. Native Issue dependencies control eligibility. Double-check an open PR or an unfiled output before closing an Issue. [Active iteration](agent-workflow.current) · [Current dispatch manifest](../iterations/0026/dispatch.json)
 
 ```sh
-python3 tools/repository/board-next.py control/iterations/0025
+git fetch origin main
+iter_dir=$(git show FETCH_HEAD:control/project-plans/agent-workflow.current)
+python3 tools/repository/board-next.py "$iter_dir"
 ```
 
 The coordinator recovered the original planning branch after the planners filed Issue comments and stopped. The planning PR retained the original commits and published the execution pins. The later amendment added the dependent rehearsal and the next-action command. [Original handoff](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/91#issuecomment-7378610738) · [Original planning PR](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/96) · [Planning amendment](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/98)
 
-## Execution assignments
+## Current assignments for staggered sessions
+
+Native [milestone 8](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/8) files the independent Project synchronizer, branch handoff and wait command, plus a rehearsal that depends on all three. Each worker claims a task when its session starts. The numbered outputs hold that task’s acceptance checks and eventual return. [Planning PR #106](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/106) · [Iteration 0026](../iterations/0026/plan.md)
+
+## Iteration 0025 returns
 
 | Assignment | Prerequisites | Evidence |
 | --- | --- | --- |
