@@ -2,7 +2,7 @@
 
 Planning revision [8d6b75d1b6ccb05a8162de837a82351e99aae2ae](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/8d6b75d1b6ccb05a8162de837a82351e99aae2ae).
 
-Ready 8 · Blocked 2 · Doing 1 · Review 3 · Accepted 0 · Total 14
+Ready 7 · Blocked 2 · Doing 2 · Review 3 · Accepted 0 · Total 14
 
 | Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation | Peer reviewer | Released attempts | Prerequisites |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ Ready 8 · Blocked 2 · Doing 1 · Review 3 · Accepted 0 · Total 14
 | [lightcraft/photo-filmstrip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/77) | Review | 02 | fdb3739a3b324e1596ad47bc99bc7080 | [#114](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/114) | - | 2 | 03 | - | - |
 | [bruno/request-response-split](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/78) | Review | 02 | beb44f4d78eb47e683fd51ceca52bd48 | [#115](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/115) | - | 2 | 03 | - | - |
 | [code-oss/status-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/79) | Doing | 02 | c14dde950395451694c99c01b7b7a501 | - | - | 1 | 03 | - | - |
-| [soundcraft/separate-mix-window](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/80) | Ready | - | - | - | - | 0 | - | - | - |
+| [soundcraft/separate-mix-window](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/80) | Doing | 03 | 86ff40206f0c44da80e6572865c04328 | - | - | 1 | 04 | - | - |
 | [blender/spreadsheet-editor](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/81) | Ready | - | - | - | - | 0 | - | - | - |
 | [code-oss/title-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/82) | Ready | - | - | - | - | 0 | - | - | - |
 | [gridcraft/task-pane](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/83) | Ready | - | - | - | - | 0 | - | - | - |
@@ -19,4 +19,4 @@ Ready 8 · Blocked 2 · Doing 1 · Review 3 · Accepted 0 · Total 14
 | [materialcraft/graph-editor-panel](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/86) | Ready | - | - | - | - | 0 | - | - | - |
 | [grafana/explore-query-inspector](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/87) | Ready | - | - | - | - | 0 | - | - | - |
 | [comparison/selection-inspectors](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/88) | Blocked | - | - | - | - | 0 | - | - | [openreel-video/clip-inspector](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/84) (Ready), [grafana/explore-query-inspector](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/87) (Ready) |
-| [comparison/docked-and-detached-tools](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/89) | Blocked | - | - | - | - | 0 | - | - | [soundcraft/separate-mix-window](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/80) (Ready), [gridcraft/task-pane](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/83) (Ready) |
+| [comparison/docked-and-detached-tools](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/89) | Blocked | - | - | - | - | 0 | - | - | [soundcraft/separate-mix-window](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/80) (Doing), [gridcraft/task-pane](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/83) (Ready) |
