@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   sync:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,4 +30,17 @@ jobs:
           ZILLIZ_URI: ${{ secrets.ZILLIZ_URI }}
           ZILLIZ_TOKEN: ${{ secrets.ZILLIZ_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: uv run --with pymilvus --with google-genai python3 -u scripts/sync_zilliz.py --auto-bootstrap
+        run: |
+          uv run --with pymilvus --with google-genai python3 -u scripts/sync_zilliz.py --auto-bootstrap
+          python3 - <<'PY'
+          import os
+          import subprocess
+          from scripts.rag_search_refs import index_state
+
+          commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          state = index_state()
+          if state.get("__meta__") != commit or "__sync_target__" in state:
+              raise SystemExit("Zilliz did not confirm the completed commit.")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"Indexed main at `{commit}`.", file=summary)
+          PY

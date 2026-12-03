@@ -2,6 +2,7 @@ name: Repository checks
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -24,3 +25,42 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: git diff --exit-code
+
+  build:
+    name: Build and pack Tokens
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm --prefix packages/gui3-tokens run build
+      - run: npm --prefix packages/gui3-tokens run check
+      - run: npm --prefix packages/gui3-tokens run check:pack
+      - name: Package the build
+        run: |
+          mkdir -p "$RUNNER_TEMP/tokens"
+          npm pack ./packages/gui3-tokens --offline --ignore-scripts --cache "$RUNNER_TEMP/npm-cache" --pack-destination "$RUNNER_TEMP/tokens"
+          cd "$RUNNER_TEMP/tokens"
+          sha256sum *.tgz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gui3-tokens-${{ github.sha }}
+          path: ${{ runner.temp }}/tokens/
+          if-no-files-found: error
+
+  tooling:
+    name: Release verifier and index tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run verify:release:test
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run --with pymilvus --with google-genai python3 -m unittest discover -s tests

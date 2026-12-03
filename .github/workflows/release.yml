@@ -1,0 +1,80 @@
+name: Verify GitHub release
+run-name: GUI3 release · ${{ inputs.edition }} · ${{ inputs.operation }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: Edition in config/github-releases.json
+        required: true
+        default: '2026-12-01-r5'
+        type: string
+      operation:
+        description: Verify GitHub downloads or restore an archived edition to its draft
+        required: true
+        type: choice
+        options:
+          - verify
+          - stage-archive
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gui3-release-${{ inputs.edition }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare all four assets with the frozen Control records
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EDITION: ${{ inputs.edition }}
+          OPERATION: ${{ inputs.operation }}
+        run: |
+          python3 tools/repository/github-release.py "$OPERATION" "$EDITION" "$RUNNER_TEMP/delivery" \
+            --report "$RUNNER_TEMP/release-report.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-verification
+          path: ${{ runner.temp }}/release-report.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: inputs.operation == 'stage-archive'
+        with:
+          name: verified-release-assets
+          path: ${{ runner.temp }}/delivery/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  attach:
+    name: Attach verified files to the draft
+    needs: verify
+    if: inputs.operation == 'stage-archive'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-release-assets
+          path: ${{ runner.temp }}/delivery/
+      - name: Upload missing files and check the downloaded bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EDITION: ${{ inputs.edition }}
+        run: python3 tools/repository/github-release.py upload-draft "$EDITION" "$RUNNER_TEMP/delivery"

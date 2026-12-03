@@ -1,8 +1,15 @@
 # GUI3 UI/UX Conventions
 
-This repository holds the components, interaction conventions and engineering Atlases for the GUI3 workbench. Package implementations live in [packages/](packages/). Use the root to find a package, check the repository and run a package’s own commands.
+GUI3 is a workbench component library and a set of UI/UX conventions. Use [Latest Standard](latest-standard/) to choose a supported version and [packages/](packages/) to edit its implementation.
 
-Use the [Latest Standard release index](latest-standard/00.-gui3-latest-standard-release-index.md) for selected versions and the [Dev index](dev/00.-gui3-dev-package-and-atlas-index.md) for candidates. [Ideas](ideas/) collects reference material. [Control](control/) holds the decisions, reconciliation workbook and iteration evidence. The [migration guide](docs/drive-migration.md) links the release downloads and the inventory of all 853 original files. [Searchable source from packaged kits](source-kits/) supplements the owning package implementations.
+| What do you need? | Where it belongs |
+| --- | --- |
+| Install a selected package or open its offline Atlas | [Latest Standard](latest-standard/) records the version, supported use and downloads. [GitHub Releases](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases) hosts versioned deliveries. |
+| Build or review a candidate | [Dev](dev/) holds candidates and test evidence. Download a build from its [Actions run](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/check.yml). |
+| Propose an interaction or study another application | [Ideas](ideas/) holds the reference catalog. [Open a proposal](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/new?template=proposal.yml) to discuss a change. |
+| Find who selected a version, why, and for which host | [Control](control/) holds decisions, reconciliation and iteration handoffs. |
+
+The [Drive migration inventory](docs/drive-migration.md) traces the four collections back to all 853 original files. The [source kit index](source-kits/) makes additional packaged source searchable.
 
 ## Get started
 
@@ -35,7 +42,7 @@ Run `python3 scripts/rag_search.py "keyboard focus restoration"` to find source 
 
 ## Release and compatibility
 
-Open `START-HERE.html` from the **r5 consumer runtime** to review the 13 selected packages. Its Container Atlas opens the standalone two-level Activity Bar and six container scenarios. The runtime filename is `GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip`. Repository edition r5 contains their editable source and the release checker introduced in r4.1. The source ZIP and Git bundle share the tagged tree at `release/repo-2026-12-01-r5`. Verify all three files against `GUI3-Latest-Standard-2026-12-01-r5.sha256`. [Current downloads](latest-standard/releases).
+Open `START-HERE.html` from the **r5 consumer runtime** to review the 13 selected packages. Its Container Atlas opens the standalone two-level Activity Bar and six container scenarios. The runtime filename is `GUI3-Latest-Standard-Working-Release-2026-12-01-r5.zip`. Repository edition r5 contains their editable source and the release checker introduced in r4.1. The source ZIP and Git bundle share the tagged tree at `release/repo-2026-12-01-r5`. Verify all three files against `GUI3-Latest-Standard-2026-12-01-r5.sha256`. [Download r5 from GitHub Releases](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/tag/release/repo-2026-12-01-r5) · [Original archive](latest-standard/releases/).
 
 The r4 selection carries the same thirteen package versions and npm tarball digests as r3. Five carry formal mature pins. The remaining selections have a named working scope, including the bridge’s SVG support. Inspect the exact replay and owner in the [package catalog](config/package-catalog.json). Patterns alpha.1 is still held in Dev.
 

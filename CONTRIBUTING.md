@@ -1,5 +1,7 @@
 # Contributing
 
+Use [Ideas](ideas/) for proposals, [Dev](dev/) for candidate builds and evidence, and [Control](control/) to record a selection. Consumers find selected versions in [Latest Standard](latest-standard/).
+
 ## Choose the package
 
 Run `npm run packages` and open the manifest under `packages/gui3-*/`. For the owning specification, look under `plans-specs/`. A separately versioned reference Atlas can define an interaction without being the implementation deployed by the package. Check the selected version in [the catalog](config/package-catalog.json).
@@ -13,6 +15,8 @@ Run `npm run check` and `npm test` from the root for the offline repository chec
 Run `git status --short` to review what the change produced. Check in code, manifests, fixtures, tests and build instructions together. Restore derived release files only when you need them for a comparison or replay. See the [release asset guide](docs/repository-layout.md).
 
 ## Release the repository
+
+Use the [GitHub Releases guide](docs/github-releases.md) to stage the four selected downloads, verify their contents in Actions and publish the edition. The [build runs](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/check.yml) carry the per-commit Tokens tarball used for review.
 
 Start from the commit to be distributed. Review the package catalog, commit the checks and reproducible fixtures for the changes, link the evidence in Dev, and create the next release tag on main. Preserve the previous repository commit in the release history so existing checkouts can fetch and compare tags.
 
