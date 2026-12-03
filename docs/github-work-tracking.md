@@ -9,9 +9,29 @@ Each GUI3 iteration links a published plan on `main` to GitHub Issues, one itera
 3. **Link the work PR to its Issue(s).** Open a scoped slot PR (`work/<NNNN>-<SS>-<topic>`) or coordinator integration PR (`work/<NNNN>-<topic>`) using the [PR template](../.github/pull_request_template.md). Include `Closes #N` for each slot Issue completed by that PR (or `Refs #N` when partial) and attach the iteration milestone.
 4. **Verify checks on the exact head commit and merge.** Confirm all required `Repository checks` jobs pass on the reviewed `headRefOid`, verify that each `outputs/SS.md` sets `**Status:** Complete.`, and merge with `gh pr merge --merge --match-head-commit <head-sha>`. Merging to `main` closes the `Closes #N` Issues automatically and triggers **Sync code search**.
 
-### Idempotent lookup and setup
+### Preview or apply tracking setup
 
-Always query `state=all` on `/milestones` and `/issues` (excluding pull requests with `select(has("pull_request") | not)`) before creating records. Re-running setup against an active or completed iteration returns the existing milestone and Issue numbers without creating duplicates:
+Run [`iteration-tracking.py`](../tools/repository/iteration-tracking.py) from a checkout with an authenticated `gh` after the planning PR merges. Give it the iteration directory or key. A named follow-up uses its own directory:
+
+```sh
+git fetch origin main
+python3 tools/repository/iteration-tracking.py control/iterations/0022            # preview (read-only)
+python3 tools/repository/iteration-tracking.py control/iterations/0022 --check    # exit 3 if anything would be created
+python3 tools/repository/iteration-tracking.py control/iterations/0022 --apply    # create what is missing
+python3 tools/repository/iteration-tracking.py 0021/repository-operations --json -
+```
+
+1. **Pinned slots.** The command finds the merged PR to `main` that added `plan.md` and reads the plan and `prompts/SS.md` at that PR's merge SHA (falling back to read-only GitHub commit and contents queries when a shallow checkout lacks the planning history). Use `--planning-pr N` when the plan was added outside its planning PR. Use `--planning-sha` for a revision without a PR. Slots come from the plan's `prompts/SS.md` links. Slot titles come from the `Slot SS · …` prompt headings.
+2. **Exact matching.** Milestones and Issues are read from every page with `state=all`, so closed records count. Pull requests are excluded. A milestone matches only when its description contains `gui3-iteration: control/iterations/<id>` followed by a non-path character. `control/iterations/0021` therefore never matches `control/iterations/0021/repository-operations`, and `…/repository-operations` never matches `…/repository-operations-review`. An Issue matches on its full assignment key. The key can appear in the bold metadata line ``**Assignment key:** `KEY` ``, in the native Issue-form answer under `### Assignment key`, or in the marker `<!-- gui3-slot: iteration=NNNN followup=<name-or-root> slot=SS -->`.
+3. **Stable IDs.** Existing records are reused. A second run, or a retry after an interrupted `--apply`, reports the same milestone and Issue numbers and creates nothing. `--apply` creates a missing milestone titled with the plan heading. It creates missing Issues with the `agent-task` label, the bold key, the marker and pinned links. It attaches the milestone to a matched Issue that has none.
+4. **Conflicts stop writes.** The following cases are listed with their URLs: two Issues with the same key, an Issue that declares two different keys, a matched Issue in another milestone, two marked milestones and an unmarked milestone with the planned title. The command then exits `2`, and `--apply` writes nothing. An Issue for a slot that the plan does not link is reported as a warning.
+5. **Handoff map.** Each slot lists its Issue and state. It also lists the PRs that close the Issue (`closes`) and other same-repository PRs that mention it (`refs`), each with its merge SHA, but not the planning PR. The slot output path and its `**Status:**` on `--main-ref` (default `origin/main`) complete the row.
+
+Exit status `0` means the records are consistent. `1` means an input or `gh` call failed. `2` means conflicts were found. `3` means `--check` found records to create or update. Preview sends only GET requests and GraphQL queries. Offline tests: `python3 -m unittest discover -s tests -p test_iteration_tracking.py`.
+
+#### Manual lookup fallback
+
+Without the command, query `state=all` on `/milestones` and `/issues` (excluding pull requests with `select(has("pull_request") | not)`) before creating records. These `contains` filters are prefix matches. Check the root iteration against its follow-ups by hand:
 
 ```sh
 iter_dir="control/iterations/0021/repository-operations"
@@ -34,6 +54,17 @@ Dispatched from [planning PR #12](https://github.com/duongtu-codex/Gui3-UIUX-Con
 | `0021/repository-operations/02` | [#14 · GitHub work tracking and review](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/14) | [`prompts/02.md`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/7ad01cef3a646a46a375f71a39a185c1edeec706/control/iterations/0021/repository-operations/prompts/02.md) | [`outputs/02.md`](../control/iterations/0021/repository-operations/outputs/02.md) |
 | `0021/repository-operations/03` | [#15 · CI, releases and dependency tooling](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/15) | [`prompts/03.md`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/7ad01cef3a646a46a375f71a39a185c1edeec706/control/iterations/0021/repository-operations/prompts/03.md) | [`outputs/03.md`](../control/iterations/0021/repository-operations/outputs/03.md) |
 | `0021/repository-operations/04` | [#16 · Agent rules, skills and searchable records](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/16) | [`prompts/04.md`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/7ad01cef3a646a46a375f71a39a185c1edeec706/control/iterations/0021/repository-operations/prompts/04.md) | [`outputs/04.md`](../control/iterations/0021/repository-operations/outputs/04.md) |
+
+### Iteration `0022` tracking records
+
+Dispatched from [planning PR #22](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/22) at [`b9fd613a9d0102972db259936d36ddd6f24179c2`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/b9fd613a9d0102972db259936d36ddd6f24179c2) under [Milestone #2 · `Iteration 0022 · Repository tooling and Control`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/2). The 0022 Issues carry the bold key and marker. `iteration-tracking.py 0022` reproduces this map:
+
+| Assignment key | Issue | Immutable prompt (`b9fd613`) | Handoff output (`main`) |
+| --- | --- | --- | --- |
+| `0022/01` | [#23 · Tokens packaging across npm versions](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/23) | [`prompts/01.md`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/b9fd613a9d0102972db259936d36ddd6f24179c2/control/iterations/0022/prompts/01.md) | [`outputs/01.md`](../control/iterations/0022/outputs/01.md) |
+| `0022/02` | [#24 · Repeatable GitHub iteration tracking](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/24) | [`prompts/02.md`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/b9fd613a9d0102972db259936d36ddd6f24179c2/control/iterations/0022/prompts/02.md) | [`outputs/02.md`](../control/iterations/0022/outputs/02.md) |
+| `0022/03` | [#25 · Independent verification of Tokens build artifacts](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/25) | [`prompts/03.md`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/b9fd613a9d0102972db259936d36ddd6f24179c2/control/iterations/0022/prompts/03.md) | [`outputs/03.md`](../control/iterations/0022/outputs/03.md) |
+| `0022/04` | [#26 · Zilliz indexing and hosted-search receipts](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/26) | [`prompts/04.md`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/b9fd613a9d0102972db259936d36ddd6f24179c2/control/iterations/0022/prompts/04.md) | [`outputs/04.md`](../control/iterations/0022/outputs/04.md) |
 
 ## Private Project and agent reports
 

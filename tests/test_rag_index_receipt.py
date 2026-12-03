@@ -169,6 +169,21 @@ class RevisionCheckTests(unittest.TestCase):
             self.assertIsNone(receipts.is_ancestor(PLAN, QUEUE))
         self.assertEqual(compare.call_count, 3)
 
+    def test_download_receipt_reads_artifact_through_gh(self):
+        expected = receipt(9, QUEUE, QUEUE)
+
+        def fake_run(cmd, *, stdout=None, **kwargs):
+            captured = stdout == subprocess.PIPE
+            if cmd[1] == "api":
+                body = json.dumps({"artifacts": [{"name": receipts.ARTIFACT, "expired": False}]})
+                return subprocess.CompletedProcess(cmd, 0, stdout=body if captured else None)
+            target = Path(cmd[cmd.index("--dir") + 1]) / receipts.FILENAME
+            target.write_text(json.dumps(expected), encoding="utf-8")
+            return subprocess.CompletedProcess(cmd, 0, stdout="" if captured else None)
+
+        with patch("scripts.rag_search_checks.subprocess.run", side_effect=fake_run):
+            self.assertEqual(receipts.download_receipt(run(9, QUEUE)), expected)
+
 
 OUTPUT = """# Slot 01 output · Tokens packaging
 
