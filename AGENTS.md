@@ -2,7 +2,7 @@
 
 ## Starting from a Project board
 
-For planning, open the named Project view or Issue, identify its repository and milestone, then report the outstanding prerequisites. For execution, use the queue and revision named in the assignment. [Board prompt and planning command](skills/gui3-plan-and-dispatch/SKILL.md#start-from-a-project-board)
+Open the named Project view or Issue and stay within its repository, milestone and authorized scope. For the workflow tooling board, use the planning skill’s identical worker prompt and next-action command. Keep one session ID, recover the existing plan or work branch, and rescan after each handoff. Wait for active CI or prerequisites when they are the next event. Finish on verified milestone completion or report the exact external blocker. A request limited to planning ends with its published planning deliverable. [Board worker prompt and commands](skills/gui3-plan-and-dispatch/SKILL.md#start-from-a-project-board)
 
 ## Before changing the repository
 

@@ -33,3 +33,14 @@ Use each slot Issue for acknowledgment and return. Verify the full tested SHA, t
 The coordinator maintains [dispatch.json](dispatch.json) on main. Each task binds its native Issue to a planning PR, numbered assignment and unique work branch. For slots 01 and 02, PR #96 is the planning pin. Slots 03 and 04 use the amendment PR. Keep the pin for the assignment even if the work base advances for a prerequisite. Only a merged planning PR authorizes its listed paths.
 
 The first available authorized session can publish a stranded plan branch, complete its checked PR and file the dispatch. Reuse the original branch and preserve authorship. An executor runs the scoped checks, opens or updates the slot PR, files the tested revision and output, and scans the same milestone again. An available session can review eligible work or reconcile a merged return. While CI or an active predecessor can make progress, wait and rescan. Report any genuinely external blocker with its Issue, the failed operation, who can resolve it and the event that resumes work. The milestone finishes when every Issue has verified delivery.
+
+## Work PRs and receipts
+
+| Slot | Work PR | Filed outcome |
+| --- | --- | --- |
+| 01 | [#101 · Reviewed-head merge gate](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/101) | [Gate tests, closed-PR replay and CI](outputs/01.md) |
+| 02 | [#99 · Single repair owner](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/99) | [Contention tests, historical queues and CI](outputs/02.md) |
+| 03 | [#108 · Integrated rehearsal](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/108) | [One synthetic queue from conflict through dependent release](outputs/03.md) |
+| 04 | [#107 · Continuous board dispatch](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/107) | [Ownership, dependency and completion evidence](outputs/04.md) |
+
+New sessions start from the [active tooling iteration](../../project-plans/agent-workflow.current). [Shared worker prompt](../../../skills/gui3-plan-and-dispatch/SKILL.md#start-from-a-project-board)
