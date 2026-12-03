@@ -8,6 +8,8 @@ Find the numbered folder for your objective on `main`. A new iteration starts wi
 
 In the work PR, include the completed `control/iterations/NNNN/outputs/SS.md` with the implementation it describes. Record what the executor delivered, how it was checked and what remains. An independent slot may merge its own output earlier. The resulting files are readable on `main` and searchable after its automatic sync. [Repository agent instructions](AGENTS.md)
 
+Run `python3 -m unittest discover -s tests -p test_iteration_records.py` to check the directory index and paired slot files before publishing. GitHub runs the same check in the repository test suite.
+
 ## Choose the package
 
 Run `npm run packages` and open the manifest under `packages/gui3-*/`. For the owning specification, look under `plans-specs/`. A separately versioned reference Atlas can define an interaction without being the implementation deployed by the package. Check the selected version in [the catalog](config/package-catalog.json).
