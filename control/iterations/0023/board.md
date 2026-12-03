@@ -2,7 +2,7 @@
 
 Planning revision [11e5d69e9e29e1910279fe8d536b9cf4cd21d8ca](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/11e5d69e9e29e1910279fe8d536b9cf4cd21d8ca).
 
-Ready 7 · Doing 2 · Review 2 · Accepted 1 · Total 12
+Ready 6 · Doing 3 · Review 2 · Accepted 1 · Total 12
 
 | Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ Ready 7 · Doing 2 · Review 2 · Accepted 1 · Total 12
 | [code-oss/secondary-sidebar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/39) | Doing | 02 | s02-secondary-sidebar-27e618 | - | - | 1 |
 | [artcraft-studio/layer-container](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/40) | Ready | - | - | - | - | 0 |
 | [photocraft/layers-history-dock](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/41) | Review | 03 | s03-photocraft-layers-1df8412b | [#51](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/51) | - | 2 |
-| [filmcraft/timeline](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/42) | Ready | - | - | - | - | 0 |
+| [filmcraft/timeline](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/42) | Doing | 03 | s03-filmcraft-timeline-3e2f1c9f | - | - | 1 |
 | [wordcraft/page-canvas](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/43) | Ready | - | - | - | - | 0 |
 | [zed/docks](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/44) | Doing | 04 | s04-zed-docks-858a26d3 | - | - | 1 |
 | [eclipse-theia/application-shell-dock](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/45) | Ready | - | - | - | - | 0 |
