@@ -2,11 +2,15 @@
 
 import base64
 from copy import deepcopy
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
+from threading import Barrier, Lock, local
 import unittest
+from unittest.mock import patch
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/gui3-plan-and-dispatch/pool.py"
@@ -42,8 +46,8 @@ class GitHub:
         self.head = None
         self.versions = {}
         self.before_put = None
-        self.issues = {n: dict(number=n, state="open", body=f"<!-- gui3-container-card: {key} -->\nDetails.")
-                       for key, n in ((PANEL, 11), (DRAWER, 12))}
+        self.issues = {n: dict(number=n, state="open", body=f"<!-- gui3-container-card: {card['key']} -->\nDetails.")
+                       for n, card in enumerate(config["cards"], 11)}
         self.close_fails = False
         self.main_base = PIN
         self.pull = dict(merged=True, base={"ref": "main", "repo": {"full_name": pool.REPO}}, merge_commit_sha=MERGE)
@@ -119,6 +123,16 @@ class ResearchPoolTests(unittest.TestCase):
 
     def rows(self):
         return pool.parse_board(self.pool.run("status"), self.config, self.pool.cards)[1]
+
+    def test_schema_one_board_retains_exact_published_markdown_and_skips_projection(self):
+        # Captured from the renderer at the 0024 planning merge for this fixture.
+        self.assertEqual(hashlib.sha256(self.pool.run("status").encode()).hexdigest(),
+                         "d890a6bc49ae68e3b4423d47e92d7479ccf380918dbf1dfe42953bca7aac9d5f")
+        self.pool.project_sync = lambda *_: self.fail("Schema 1 attempted a Project update")
+        self.pool.run("claim", PANEL, "02", "legacy")
+        self.pool.run("release", PANEL, "02", "legacy")
+        with self.assertRaisesRegex(ValueError, "schema 2"):
+            self.pool.run("pull", slot="02", session="schema-one")
 
     def test_initialization_replays_without_erasing_work(self):
         self.pool.run("claim", PANEL, "02", "first")
@@ -287,3 +301,255 @@ class ResearchPoolTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "canonical Markdown"):
             self.pool.run("claim", PANEL, "02", "test")
         self.assertEqual(self.github.head, head)
+
+
+def peer_manifest(keys=(PANEL, DRAWER, "studio/layers", "audio/dock"), workers=("01", "02", "03", "04")):
+    cards = []
+    for key in keys:
+        app, surface = key.split("/")
+        comparison = app == "comparison"
+        directory = f"ideas/refs/comparisons/{surface}" if comparison else f"ideas/refs/apps/41-{app}/containers/{surface}"
+        cards.append(dict(key=key, app=app, surface=surface, group="Comparison" if comparison else "Study",
+                          source="https://example.org", boundary="One scope", directory=directory))
+    rotation = dict(zip(workers, (*workers[1:], workers[0]))) if len(workers) > 1 else {workers[0]: "coordinator"}
+    return dict(schema=2, board_branch="queue/demo", workers=list(workers), reviewers=rotation, cards=cards)
+
+
+class PeerGitHub(GitHub):
+    def __init__(self, config):
+        super().__init__(config)
+        self.prs = {card["key"]: 101 + i for i, card in enumerate(config["cards"])}
+        self.paths = {self.prs[card["key"]]: card["directory"] + "/README.md" for card in config["cards"]}
+        self.changed = {pr: [[{"filename": path, "status": "added"}]] for pr, path in self.paths.items()}
+
+    def __call__(self, route, method="GET", payload=None):
+        if route.startswith("pulls/"):
+            number, _, files = route.removeprefix("pulls/").partition("/")
+            pr = int(number)
+            if pr not in self.changed:
+                raise pool.ApiError(404, route)
+            if files:
+                return self.changed[pr][int(files.rsplit("=", 1)[1]) - 1]
+            return {"merged": True, "base": {"ref": "main", "repo": {"full_name": pool.REPO}},
+                    "merge_commit_sha": f"{pr:040x}"}
+        if route.startswith("contents/") and "/README.md?ref=" in route:
+            path, sha = route.removeprefix("contents/").split("?ref=")
+            if self.paths.get(int(sha, 16)) != path:
+                raise pool.ApiError(404, route)
+            return {"type": "file"}
+        return super().__call__(route, method, payload)
+
+
+class PeerPoolTests(unittest.TestCase):
+    def open_pool(self, cfg=None, projection=None):
+        self.config = cfg or peer_manifest()
+        self.gh = PeerGitHub(self.config)
+        self.pool = pool.Pool(FOLDER, self.config, self.gh, project_sync=projection)
+        self.pool.initialize(PIN, {card["key"]: i for i, card in enumerate(self.config["cards"], 11)})
+
+    def submit(self, key, slot):
+        self.pool.run("claim", key, slot, f"attempt-{slot}")
+        self.pool.run("submit", key, slot, f"attempt-{slot}", self.gh.prs[key])
+
+    def accept(self, key, slot, **kwargs):
+        return self.pool.run("accept", key, slot, pr=self.gh.prs[key], **kwargs)
+
+    def test_four_contending_pulls_commit_four_distinct_leases(self):
+        self.open_pool()
+        start, lock, worker = Barrier(4), Lock(), local()
+
+        def concurrent_api(route, method="GET", payload=None):
+            if method == "PUT" and not getattr(worker, "arrived", False):
+                worker.arrived = True
+                start.wait(timeout=5)  # Each client has read the same initial head/blob.
+            with lock:
+                return self.gh(route, method, payload)
+
+        def pull(slot):
+            client = pool.Pool(FOLDER, self.config, concurrent_api)
+            return client.run("pull", slot=slot, session="token-" + slot)
+
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            receipts = list(executor.map(pull, self.config["workers"]))
+        keys = [receipt.split()[0] for receipt in receipts]
+        self.assertEqual(set(keys), set(self.pool.cards))
+        self.assertEqual(len(self.gh.versions), 5)  # The initial board and four winning updates.
+        for slot, key, receipt in zip(self.config["workers"], keys, receipts):
+            row = self.pool.read_state(key)[1]
+            self.assertEqual((row.slot, row.session, row.state), (slot, "token-" + slot, "Doing"))
+            self.assertIn(f"{pool.WEB}/issues/{row.issue}", receipt)
+            self.assertIn(f"reviewer {self.config['reviewers'][slot]}", receipt)
+            self.assertIn(f"{pool.WEB}/commit/", receipt)
+
+    def test_same_token_recovers_current_submitted_and_accepted_receipts_without_another_claim(self):
+        self.open_pool()
+        self.gh.before_put = lambda: self.pool.run("pull", slot="01", session="race")
+        self.pool.run("pull", slot="01", session="race")
+        head = self.gh.head
+        self.assertIn(head, self.pool.run("pull", slot="01", session="race"))
+        with self.assertRaisesRegex(ValueError, "Doing card"):
+            self.pool.run("pull", slot="01", session="competing")
+        with self.assertRaisesRegex(ValueError, "belongs to slot"):
+            self.pool.run("pull", slot="02", session="race")
+        self.assertEqual(self.gh.head, head)
+        self.pool.run("submit", PANEL, "01", "race", self.gh.prs[PANEL])
+        self.pool.run("pull", slot="01", session="new-token")
+        held = self.gh.head
+        self.assertIn(f"{PANEL} Review", self.pool.run("pull", slot="01", session="race"))
+        self.assertEqual(self.gh.head, held)
+        self.accept(PANEL, "02")
+        accepted = self.gh.head
+        self.assertIn(f"{PANEL} Accepted", self.pool.run("pull", slot="01", session="race"))
+        self.assertEqual(self.gh.head, accepted)
+        self.assertEqual(self.pool.read_state(DRAWER)[1].session, "new-token")
+
+    def test_released_tokens_stay_spent_after_another_worker_reclaims_the_task(self):
+        self.open_pool()
+        self.pool.run("pull", slot="01", session="old")
+        self.pool.run("release", PANEL, "01", "old")
+        self.pool.run("pull", slot="03", session="new")
+        head = self.gh.head
+        self.assertIn("was released", self.pool.run("pull", slot="01", session="old"))
+        with self.assertRaisesRegex(ValueError, "fresh session"):
+            self.pool.run("claim", DRAWER, "01", "old")
+        self.assertEqual(self.gh.head, head)
+        self.assertEqual(self.pool.read_state(PANEL)[1].session, "new")
+
+    def test_fan_in_fan_out_is_atomic_and_projection_can_repair_newly_ready_dependents(self):
+        both, single = "comparison/both", "comparison/single"
+        cfg = peer_manifest((PANEL, DRAWER, both, single))
+        cfg["dependencies"] = {both: [PANEL, DRAWER], single: [DRAWER]}
+        cfg["native_project"] = {"owner": "fixture", "number": 3}
+        projections = []
+        self.open_pool(cfg, lambda q, k: projections.append((k, q.read_state(k)[1].state)))
+        board = self.pool.run("status")
+        self.assertIn("Ready 2 · Blocked 2", board)
+        self.assertIn(f"[{PANEL}]({pool.WEB}/issues/11) (Ready)", board)
+        head = self.gh.head
+        with self.assertRaisesRegex(ValueError, "Blocked.*issues/11.*issues/12"):
+            self.pool.run("claim", both, "01", "premature")
+        self.assertEqual(self.gh.head, head)
+        self.submit(PANEL, "01")
+        self.submit(DRAWER, "02")
+        count = len(self.gh.versions)
+        no_work = self.pool.run("pull", slot="03", session="waiting")
+        self.assertIn("No Ready cards", no_work)
+        self.assertIn("status --slot 03", no_work)
+        self.assertEqual(len(self.gh.versions), count)
+        # Both reviews start from the same queue revision; the nested acceptance wins the first comparison.
+        self.gh.before_put = lambda: self.accept(PANEL, "02")
+        self.accept(DRAWER, "03")
+        self.assertEqual(len(self.gh.versions), count + 2)
+        self.assertEqual(self.pool.read_state(both)[1].state, "Ready")
+        self.assertEqual(self.pool.read_state(single)[1].state, "Ready")
+        self.assertEqual(self.pool.read_state(both)[1].generation, 1)
+        for key in (both, single):
+            self.assertIn((key, "Ready"), projections)
+        accepted_head = self.gh.head
+        projections.clear()
+        self.accept(DRAWER, "03")
+        self.assertEqual(self.gh.head, accepted_head)
+        self.assertEqual(set(projections), {(DRAWER, "Accepted"), (both, "Ready"), (single, "Ready")})
+        projections.clear()
+        self.pool.run("sync", DRAWER)
+        self.assertEqual(set(projections), {(DRAWER, "Accepted"), (both, "Ready"), (single, "Ready")})
+        self.assertIn(f"{both} Doing", self.pool.run("pull", slot="03", session="waiting"))
+
+    def test_projection_failure_preserves_claim_and_explicit_sync_never_claims(self):
+        cfg = peer_manifest()
+        cfg["native_project"] = {"owner": "fixture", "number": 3}
+
+        def fail_sync(_queue, _key):
+            raise RuntimeError("temporarily unavailable")
+        self.open_pool(cfg, fail_sync)
+        receipt = self.pool.run("pull", slot="01", session="durable")
+        self.assertIn(f"{PANEL} Doing", receipt)
+        self.assertIn(f"sync {PANEL}", receipt)
+        head = self.gh.head
+        with self.assertRaisesRegex(ValueError, "Project update pending"):
+            self.pool.run("sync", PANEL)
+        self.assertIn(f"{PANEL} Doing", self.pool.run("pull", slot="01", session="durable"))
+        self.pool.project_sync = lambda q, k: self.assertEqual(q.read_state(k)[1].session, "durable")
+        self.assertIn("Project synchronized", self.pool.run("sync", PANEL))
+        self.assertEqual(self.gh.head, head)
+
+    def test_inbox_review_fallback_and_actual_reviewer_remain_auditable(self):
+        self.open_pool()
+        self.submit(PANEL, "01")
+        self.pool.run("pull", slot="02", session="reviewer-own-work")
+        inbox = self.pool.run("status", slot="02")
+        self.assertIn(f"{DRAWER} Doing", inbox)
+        self.assertIn(f"Incoming Review\n{PANEL} Review", inbox)
+        self.assertIn(f"{pool.WEB}/pull/{self.gh.prs[PANEL]}", inbox)
+        self.assertIn(f"{pool.WEB}/issues/11", inbox)
+        head = self.gh.head
+        for slot, cover in (("01", "02"), ("03", None), ("coordinator", None), ("03", "04")):
+            with self.subTest(slot=slot, cover=cover), self.assertRaisesRegex(ValueError, "designated reviewer"):
+                self.accept(PANEL, slot, cover_for=cover)
+        self.assertEqual(self.gh.head, head)
+        receipt = self.accept(PANEL, "03", cover_for="02")
+        self.assertIn("reviewer 02", receipt)
+        self.assertIn("accepted by 03", receipt)
+        self.assertEqual(self.pool.read_state(PANEL)[1].accepted_by, "03")
+        self.assertNotIn(PANEL, self.pool.run("status", slot="02").split("Incoming Review\n", 1)[1])
+        with self.assertRaisesRegex(ValueError, "already accepted"):
+            self.accept(PANEL, "02")
+
+    def test_solo_and_unbalanced_eight_worker_rosters_support_explicit_human_review(self):
+        singleton = peer_manifest((PANEL,), ("08",))
+        self.open_pool(singleton)
+        self.submit(PANEL, "08")
+        self.assertIn("accepted by coordinator", self.accept(PANEL, "coordinator"))
+        cfg = peer_manifest((PANEL,), tuple(f"{n:02}" for n in range(1, 9)))
+        cfg.update(dispatch_slots=["01", "02", "03", "04"],
+                   reviewers={"01": "02", "02": "03", "03": "04", "04": "01",
+                              "05": "01", "06": "02", "07": "03", "08": "04"})
+        self.open_pool(cfg)
+        self.submit(PANEL, "08")
+        self.assertIn("accepted by coordinator", self.accept(PANEL, "coordinator", cover_for="04"))
+
+    def test_scoped_pr_checks_all_pages_and_both_sides_of_renames(self):
+        self.open_pool()
+        self.pool.run("claim", PANEL, "01", "scope")
+        pr = self.gh.prs[PANEL]
+        directory = self.pool.cards[PANEL]["directory"]
+        first_page = [{"filename": self.gh.paths[pr], "status": "added"}] + [
+            {"filename": f"{directory}/example-{n}.png", "status": "added"} for n in range(99)]
+        for item in ({"filename": "elsewhere/a.md", "status": "added"},
+                     {"filename": f"{directory}/figure.md", "previous_filename": "elsewhere/a.md", "status": "renamed"},
+                     {"filename": f"{FOLDER}/outputs/02.md", "status": "modified"}):
+            self.gh.changed[pr] = [first_page, [item]]
+            with self.subTest(item=item), self.assertRaisesRegex(ValueError, "outside the scope"):
+                self.pool.run("submit", PANEL, "01", "scope", pr)
+        self.gh.changed[pr] = [first_page, [{"filename": f"{FOLDER}/outputs/01.md", "status": "modified"}]]
+        self.pool.run("submit", PANEL, "01", "scope", pr)
+        self.gh.changed[pr][1].append({"filename": "README.md", "status": "modified"})
+        with self.assertRaisesRegex(ValueError, "outside the scope"):
+            self.accept(PANEL, "02")
+        cfg = peer_manifest((PANEL,), ("01", "05"))
+        cfg["dispatch_slots"] = ["01"]
+        self.open_pool(cfg)
+        self.pool.run("claim", PANEL, "05", "overflow")
+        self.gh.changed[self.gh.prs[PANEL]][0].append({"filename": f"{FOLDER}/outputs/05.md", "status": "modified"})
+        with self.assertRaisesRegex(ValueError, "outside the scope"):
+            self.pool.run("submit", PANEL, "05", "overflow", self.gh.prs[PANEL])
+
+    def test_manifest_rejects_invalid_dependency_edges_rosters_comparison_paths_and_projection(self):
+        for edges in ({PANEL: [PANEL]}, {PANEL: [DRAWER, DRAWER]}, {PANEL: ["unknown/surface"]},
+                      {"unknown/surface": [PANEL]}, {PANEL: [DRAWER], DRAWER: [PANEL]}, {PANEL: DRAWER}):
+            with self.subTest(edges=edges), self.assertRaises(ValueError):
+                pool.validate_manifest({**peer_manifest(), "dependencies": edges})
+        for changes in ({"dispatch_slots": []}, {"dispatch_slots": ["02", "02"]}, {"dispatch_slots": ["08"]},
+                        {"reviewers": {"01": "01", "02": "03", "03": "04", "04": "01"}},
+                        {"workers": ["09"]}, {"native_project": {"owner": "fixture", "number": 0}}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                pool.validate_manifest({**peer_manifest(), **changes})
+        cfg = peer_manifest(("comparison/test",))
+        cfg["cards"][0]["directory"] = "ideas/refs/apps/41-comparison/containers/test"
+        with self.assertRaisesRegex(ValueError, "evidence directory"):
+            pool.validate_manifest(cfg)
+
+    def test_rest_api_allows_successful_no_content_responses(self):
+        response = subprocess.CompletedProcess(["gh", "api"], 0, stdout="", stderr="")
+        with patch.object(pool.subprocess, "run", return_value=response):
+            self.assertIsNone(pool.api("issues/comments/1", "DELETE"))

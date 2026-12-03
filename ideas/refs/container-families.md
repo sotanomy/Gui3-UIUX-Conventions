@@ -1,6 +1,18 @@
 # UI container index
 
-Use this index to find how applications group content into regions such as sidebars, docks and editor groups. A research card covers one named container in one application. Extra screenshots, states and versions belong to the same card. The curator connects accepted observations that share a behavior across applications.
+Use this index to find how applications group content into regions such as sidebars, docks and editor groups. A research card covers one named container in one application. Extra screenshots, states and versions belong to the same card. The index connects accepted observations that share a behavior across applications.
+
+## Wave 2
+
+This wave opens twelve observations across nine applications. Each Issue names the source revision, container boundary and receiving evidence directory. The live queue counts accepted, pending and active cards. [Wave 2 board](https://github.com/users/duongtu-codex/projects/3/views/6) · [Research milestone](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/6) · [Live claim queue](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/queue/0024-containers/control/iterations/0024/board.md) · [Four session assignments](../../control/iterations/0024/plan.md#four-assignments)
+
+| Source | Card Issues |
+| --- | --- |
+| Code-OSS | [Activity Bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/76), [Status Bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/79), [Title Bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/82), [Workbench banner](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/85) |
+| Storytold | [LightCraft Photo filmstrip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/77), [SoundCraft Separate Mix window](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/80), [GridCraft Worksheet task pane](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/83), [MaterialCraft Graph editor panel](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/86) |
+| Catalog | [Bruno Request and response split](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/78), [Blender Spreadsheet editor](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/81), [OpenReel Video Clip selection inspector](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/84), [Grafana Explore query inspector drawer](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/87) |
+
+Two additional tasks compare the accepted records. Issue #88 waits for both inspector observations. Issue #89 waits for the two tool-host observations. [Inspector comparison](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/88) · [Tool-host comparison](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/89) · [Waiting on dependencies](https://github.com/users/duongtu-codex/projects/3/views/7)
 
 ## Wave 1
 
@@ -10,7 +22,7 @@ Use this index to find how applications group content into regions such as sideb
 | Storytold | Four containers across four creative applications | [ArtCraft Studio drawing layer](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/40), [PhotoCraft Layers and History dock](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/41), [FilmCraft timeline](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/42), [WordCraft page canvas](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/43) |
 | Master catalog | Four containers across four reference applications | [Zed workspace docks](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/44), [Eclipse Theia application shell dock](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/45), [Perfetto selection drawer](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/46), [Bitwig Device Panel](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/47) |
 
-The wave covers **12/12 accepted observations** across **9/9 sampled applications**, organized into **8 distinct container families** (**2 Supported** cross-app families and **6 Proposed** single-application families awaiting a second application in a later wave). The final Wave 1 board records `Ready 0 · Doing 0 · Review 0 · Accepted 12 · Total 12`, and all twelve card Issues (#36–#47) are closed as completed. [Final Wave 1 board (`9309e70`)](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/9309e7062d3e1efa77c64c93a252c1e0b67daf2a/control/iterations/0023/board.md) · [Live board](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/queue/0023-containers/control/iterations/0023/board.md) · [Wave 1 milestone](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/4)
+The wave covers **12/12 accepted observations** across **9/9 sampled applications**, organized into **8 distinct container families** (**2 Supported** cross-app families and **6 Proposed** single-application families awaiting a second application in a later wave). The final Wave 1 board records `Ready 0 · Doing 0 · Review 0 · Accepted 12 · Total 12`, and all twelve card Issues (#36–#47) are closed as completed. [Final Wave 1 board (`9309e70`)](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/9309e7062d3e1efa77c64c93a252c1e0b67daf2a/control/iterations/0023/board.md) · [Wave 1 Project archive](https://github.com/users/duongtu-codex/projects/3/views/5) · [Wave 1 milestone](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/4)
 
 ## Worked description · Code-OSS primary and secondary sidebars
 

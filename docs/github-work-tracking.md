@@ -68,20 +68,60 @@ Dispatched from [planning PR #22](https://github.com/duongtu-codex/Gui3-UIUX-Con
 
 ## Private Project and agent reports
 
-Use the private **GUI3 Work Tracking** Project owned by `duongtu-codex`. Each item opens the original repository Issue or PR with its discussion, milestone and evidence. Add a new assignment, research card or work PR from its **Projects** field. Select the existing Project so later reports refer to the same item. [Project](https://github.com/users/duongtu-codex/projects/3)
+The private **GUI3 Work Tracking** Project #3 belongs to `duongtu-codex` and is linked to this repository. Its built-in **Repository** field shows where each Issue or PR lives. Opening the item leads to its comments, milestone and evidence. The Wave 2 manifest binds its queue to this Project by owner and number. [Private Project](https://github.com/users/duongtu-codex/projects/3) · [Wave 2 planning record](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/6c550f696d8da9a42130e00355877d0a01feb500/control/iterations/0024/plan.md)
 
-| View | What belongs there |
+| Native view | Use |
 | --- | --- |
-| [Wave 1 board](https://github.com/users/duongtu-codex/projects/3/views/1) | The twelve `container-card` Issues in the first research milestone. Open a card to read or post its progress. |
-| [Agent assignments](https://github.com/users/duongtu-codex/projects/3/views/2) | The numbered slot Issues. Use the slot discussion for a dependency, blocker or handoff spanning multiple cards. |
-| [Pull request reviews](https://github.com/users/duongtu-codex/projects/3/views/3) | The work and planning PRs added to the Project, with their reviewers and milestones. Keep code and evidence review on the PR. |
-| [Milestones](https://github.com/users/duongtu-codex/projects/3/views/4) | Project Issues with their native repository milestone. Use the Wave 1 board for the twelve-card denominator when the milestone also contains PRs. |
+| [All-wave board · view 1](https://github.com/users/duongtu-codex/projects/3/views/1) | Follow cards across waves. Select the wave’s own view before reporting its totals. |
+| [Agent assignments · view 2](https://github.com/users/duongtu-codex/projects/3/views/2) | Find the numbered slot Issues and record a cross-card handoff or a blocker that needs another session. |
+| [Pull request reviews · view 3](https://github.com/users/duongtu-codex/projects/3/views/3) | Open the work PR and review its exact head. |
+| [Milestones · view 4](https://github.com/users/duongtu-codex/projects/3/views/4) | Inspect the repository milestone on each Issue or PR. |
+| [Wave 1 archive · view 5](https://github.com/users/duongtu-codex/projects/3/views/5) | Revisit the twelve first-wave card Issues and their merged evidence. |
+| [Wave 2 task pool · view 6](https://github.com/users/duongtu-codex/projects/3/views/6) | Follow the fourteen observation and comparison Issues. Each item opens the task’s discussion, dependencies and evidence. |
+| [Waiting on dependencies · view 7](https://github.com/users/duongtu-codex/projects/3/views/7) | Open a waiting task and follow its native **Blocked by** links to the prerequisite Issues. |
 
-For a pooled study, run the claim command before editing. After a winning claim, set the card to **In Progress** in the Project and post the slot and board receipt on the card Issue. Add the work PR and the next check when submitting for review. A released claim returns to **Todo**. The curator verifies the canonical README at its merge SHA, accepts the card and checks that the closed Issue shows **Done**. A manual board move records a status update. The conditional claim command establishes the single writer. [Claim instructions](../skills/gui3-plan-and-dispatch/SKILL.md#work-from-a-shared-research-pool) · [Claim queue](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/queue/0023-containers/control/iterations/0023/board.md)
+### Read a card and report progress
 
-The coordinator posts a native Project status update for a milestone or wave. Include the date, accepted/total, work in review, blockers with owners and an immutable queue revision. Agents can contribute by commenting directly on the relevant card or slot Issue, including when they share the same GitHub login. [Wave 1 milestone](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/4) · [Coordination milestone](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/3)
+| Detailed queue state | Native Status | What the card Issue should lead to |
+| --- | --- | --- |
+| Blocked | Todo | The `pool-blocked` label, the **Blocked by** list and outstanding prerequisites. |
+| Ready | Todo | The pinned upstream source, scope and evidence directory. |
+| Doing | In Progress | One worker’s successful claim and current work. |
+| Review | In Progress | The submitted PR and its designated peer. |
+| Accepted | Done | The peer’s acceptance, the merged PR and the evidence in the canonical directory. |
 
-A maintainer with personal Projects write access can add an existing Issue or PR on the command line. In a personal GitHub CLI session, the following command adds the worked sidebar Issue to the existing Project. GitHub reuses its Project item on a repeat. Repository integrations and personal Projects can have different permissions.
+Start with the next eligible task. An observation can be pulled independently. A comparison waits for all its named prerequisite Issues to reach Accepted in the queue. Each worker can progress as tasks become eligible. If a pull finds no work, check the slot’s incoming reviews and report the specific blocking Issues. [Worker commands and review assignments](../skills/gui3-plan-and-dispatch/SKILL.md#work-from-a-shared-research-pool)
+
+The queue receipt distinguishes Doing from Review. The conditional write with the previous queue-file SHA assigns the task. Use separate branches per task and post observations, source questions and blockers on the actual Issue. A review comment on the PR names the reviewer, reviewed head and findings. If the designated peer is unavailable, an independent worker or the coordinator can cover the review. The acceptance records both reviewers’ roles. Workers 01–04 also summarize their returns on their numbered slot Issues. Workers 05–08 use their task Issues for returns.
+
+After a claim, `card_issue` is the Issue number from the receipt. For example, Wave 2’s `code-oss/activity-bar` observations belong on #76. Set `receipt_url` to the queue permalink and `observation` to a real finding or a question for another worker. This adds a human comment alongside the machine receipt. [Activity Bar Issue](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/76)
+
+```sh
+gh issue comment "$card_issue" --body-file - <<EOF
+Slot $slot working on $key.
+$observation
+Queue receipt $receipt_url
+EOF
+```
+
+The pool command reconciles the `pool-blocked` label, the machine comment on the card Issue and its native Project Status. A release restores Todo. When the last prerequisite is accepted, the comparison moves from Blocked to Ready and loses the `pool-blocked` label. If a mirror update fails after the queue write, run `python3 skills/gui3-plan-and-dispatch/pool.py control/iterations/0024 sync "$key"`, then check the Issue and its Project item. If closing an accepted Issue failed, repeat `accept` with the original peer slot and PR number.
+
+### Verify a wave’s status
+
+Wave 1 closed with **12/12 accepted across nine apps**. Its immutable queue and curator output give the final count. [Wave 1 queue at closeout](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/9309e7062d3e1efa77c64c93a252c1e0b67daf2a/control/iterations/0023/board.md) · [Wave 1 output](../control/iterations/0023/outputs/01.md)
+
+Wave 2 research milestone #6 has fourteen task Issues. Twelve are observations, #76–87. The two comparison Issues list their native **Blocked by** relationships. When both observations in a row reach Accepted, the comparison becomes eligible on the next pull.
+
+| Comparison | Prerequisite observations |
+| --- | --- |
+| [#88 · Selection and query inspectors](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/88) | [#84 · OpenReel clip selection inspector](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/84) and [#87 · Grafana Explore query inspector](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/87) |
+| [#89 · Detached and docked tool hosts](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/89) | [#80 · SoundCraft separate Mix window](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/80) and [#83 · GridCraft worksheet task pane](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/83) |
+
+The four slot Issues, #72–75, belong to coordination milestone #5. Run `python3 skills/gui3-plan-and-dispatch/pool.py control/iterations/0024 status` at the published tool revision for current counts. Link an immutable queue receipt in each Project status update. Report observations accepted out of twelve, comparisons accepted out of two, incoming reviews and unmet dependencies with their owners. [Research milestone #6](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/6) · [Coordination milestone #5](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/5) · [Wave 2 queue](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/queue/0024-containers/control/iterations/0024/board.md)
+
+For an addition during the wave, publish the new Issues and prerequisite links, then extend the queue at the newer manifest SHA. Report the added scope with that revision and retain the earlier receipt for counts already published. [Pool extension command](../skills/gui3-plan-and-dispatch/SKILL.md#work-from-a-shared-research-pool)
+
+During iteration 0021, the repository integration could read Issues but GitHub rejected creation of a personal Project with `Resource not accessible by integration`. Milestone #1 and the four slot Issues preserve that historical handoff. The maintainer subsequently linked private Project #3. Personal Project item and field writes use a credential with access to that Project. A maintainer can add an existing Issue or PR from its **Projects** field or with the command below. GitHub reuses an existing Project item on a repeat. [0021 access result](../control/iterations/0021/repository-operations/outputs/02.md) · [Worked card Issue #36](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/36)
 
 ```sh
 gh project item-add 3 --owner duongtu-codex \
@@ -93,7 +133,8 @@ gh project item-add 3 --owner duongtu-codex \
 ### Observed capability on this private personal repository
 
 - **Default branch protection:** `GET /repos/duongtu-codex/Gui3-UIUX-Conventions/branches/main` reports `protected: false`.
-- **Rulesets on the current plan.** The maintainer upgraded the private repository’s owner to GitHub Pro. During the Project rollout, the rulesets API returned an empty list and the branch API reported that `main` was unprotected. Recheck these settings before relying on a server-enforced gate.
+- **Rulesets on the current plan.** In iteration 0021 the private repository’s rulesets endpoint returned HTTP 403 with a GitHub Pro upgrade requirement. After the owner upgraded to Pro, the endpoint returned an empty list and the branch API still reported `protected: false`. Project access and branch protection are separate settings. Recheck the active rules before relying on a server-enforced gate. [Iteration 0021 capability check](../control/iterations/0021/repository-operations/outputs/02.md)
+- **Merge queue.** GitHub’s native merge queue is available for organization-owned public repositories and for organization-owned private repositories on GitHub Enterprise Cloud. This personal Pro repository uses sequential maintainer merges. Check each PR’s exact head and pass it to `gh pr merge --merge --match-head-commit`. [GitHub merge queue availability](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)
 - **Collaborators and CODEOWNERS:** `GET /repos/{owner}/{repo}/collaborators` lists `@duongtu-codex` (`role_name: admin`, `push: true`) as the sole collaborator with write access. [`.github/CODEOWNERS`](../.github/CODEOWNERS) maps repository paths to `@duongtu-codex` and passes `GET /repos/{owner}/{repo}/codeowners/errors` with zero errors.
 - **Merge methods:** Merge commits, squash and rebase are enabled (`allow_auto_merge: false`). GUI3 planning and work PRs use explicit merge commits (`--merge`) so `dispatch_sha` and merge receipts stay traceable on `main`.
 
@@ -112,7 +153,7 @@ The following table records the checks in use while the default branch has no ac
 
 Every pull request targeting `main` — including grouped GitHub Actions updates from Dependabot — must pass the four jobs in [`.github/workflows/check.yml`](../.github/workflows/check.yml):
 
-1. `Source checks on ubuntu-latest` — root prerequisite/catalog/export checks (including `npm run doctor` once integrated), package workflow tests and clean-worktree `git diff --exit-code`.
+1. `Source checks on ubuntu-latest` — `npm run doctor`, root catalog and export checks, package workflow tests and clean-worktree `git diff --exit-code`.
 2. `Source checks on windows-latest` — Windows parity for the root checks, package workflow tests and clean worktree.
 3. `Build and pack Tokens` — `@gui3/tokens` build, check and pack consumer replay, writing `build-info.json` into `gui3-tokens-<test-merge-sha>` and publishing a step summary that links GitHub's PR test-merge SHA back to `PR head` and `Base at test merge` alongside the tarball SHA-256 and artifact digest.
 4. `Release verifier and index tests` — offline release-verifier suite (`npm run verify:release:test`) and full Python test suite (`tests/`) without external service keys.
