@@ -2,11 +2,11 @@
 
 Planning revision [11e5d69e9e29e1910279fe8d536b9cf4cd21d8ca](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/11e5d69e9e29e1910279fe8d536b9cf4cd21d8ca).
 
-Ready 9 · Doing 3 · Review 0 · Accepted 0 · Total 12
+Ready 9 · Doing 2 · Review 1 · Accepted 0 · Total 12
 
 | Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation |
 | --- | --- | --- | --- | --- | --- | --- |
-| [code-oss/primary-sidebar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/36) | Doing | 02 | s02-primary-sidebar-3a3a6a | - | - | 3 |
+| [code-oss/primary-sidebar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/36) | Review | 02 | s02-primary-sidebar-3a3a6a | [#49](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/49) | - | 4 |
 | [code-oss/panel](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/37) | Ready | - | - | - | - | 0 |
 | [code-oss/editor-groups](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/38) | Ready | - | - | - | - | 0 |
 | [code-oss/secondary-sidebar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/39) | Ready | - | - | - | - | 0 |
