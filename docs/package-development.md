@@ -12,7 +12,7 @@ npm --prefix packages/gui3-tokens run check
 npm --prefix packages/gui3-tokens run check:pack
 ```
 
-The 0.4.0 build produced 100 tokens and four outputs. All 14 tests and the offline packed-consumer check passed, including public name compatibility, export subpaths, host color fallbacks, theme contrast and density geometry. `npm pack ./packages/gui3-tokens` produces the identical tarball on npm 10–12, whereas `scripts/check-pack.mjs` expects the npm 10–11 array shape from `npm pack --json` (bundled with Node.js 22 LTS, GitHub Actions `setup-node`, and [`.devcontainer/devcontainer.json`](../.devcontainer/devcontainer.json)).
+The 0.4.0 build produced 100 tokens and four outputs. All 18 tests and the offline packed-consumer check passed, including public name compatibility, export subpaths, host color fallbacks, theme contrast, density geometry and `npm pack --json` report validation. `scripts/check-pack.mjs` accepts both the npm 10–11 single-element array and the npm 12+ package-keyed object (`{"@gui3/tokens": ...}`), rejects empty, ambiguous or mismatched reports, installs the expected `gui3-tokens-0.4.0.tgz` archive offline, and verifies all 100 roles and public subpaths. Across npm 10–12, `npm pack ./packages/gui3-tokens --offline --ignore-scripts` produces a byte-identical tarball from the same `packages/gui3-tokens` tree when checkout file permissions match (`0644` files under `umask 022`; restrictive checkouts such as `0600` under `umask 077` preserve identical member contents while recording different tar entry modes and archive SHA-256 digests).
 
 ## Containers
 

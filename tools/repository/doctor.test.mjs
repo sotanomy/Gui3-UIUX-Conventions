@@ -258,15 +258,29 @@ test('enforces version floors, supports archive checkouts without .git and probe
   assert.equal(oldGit.ok, false);
   assert.equal(oldGit.required.find(item => item.id === 'git').ok, false);
 
-  const npm12 = runDoctor({
+  const oldNpm = runDoctor({
     repoRoot: root,
     env: {},
     platform: 'linux',
     nodeVersion: '22.23.5',
-    spawn: mockHealthySpawn({ npmVersion: '12.2.2' })
+    spawn: mockHealthySpawn({ npmVersion: '9.9.4' })
   });
-  assert.equal(npm12.ok, true);
-  assert.match(npm12.required.find(item => item.id === 'npm').summary, /npm 10-11 pack --json array/);
+  assert.equal(oldNpm.ok, false);
+  assert.equal(oldNpm.required.find(item => item.id === 'npm').ok, false);
+
+  for (const npmVersion of ['10.9.11', '11.21.3', '12.2.2']) {
+    const npmReport = runDoctor({
+      repoRoot: root,
+      env: {},
+      platform: 'linux',
+      nodeVersion: '22.23.5',
+      spawn: mockHealthySpawn({ npmVersion })
+    });
+    assert.equal(npmReport.ok, true);
+    const npmSummary = npmReport.required.find(item => item.id === 'npm').summary;
+    assert.match(npmSummary, /offline scripts, npm pack and check:pack ready/);
+    assert.doesNotMatch(npmSummary, /npm 10-11/);
+  }
 
   // Archive extraction without .git still succeeds when the source tree and required tools exist.
   const archiveRoot = tempDir(t);
