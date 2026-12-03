@@ -248,9 +248,14 @@ class HttpTests(unittest.TestCase):
                 self.assertIn("--log", args)
                 return log
 
-        with patch.object(hosted, "gh", side_effect=fake_gh) as gh, patch.object(hosted, "read_blob", return_value=blob):
-            self.assertEqual(hosted.search_on_github(query, directory, 2), hits)
-            self.assertEqual(gh.call_count, 4)
+        report = ({"count": 1, "commits": ["a" * 40]}, [("a.ts", row["id"])])
+        for available, expected_calls in [(report, 3), (None, 4)]:
+            with self.subTest(checks=available is not None), patch.object(hosted, "gh", side_effect=fake_gh) as gh, \
+                    patch.object(hosted, "read_blob", return_value=blob), \
+                    patch.object(hosted, "read_report", return_value=available) as read:
+                self.assertEqual(hosted.search_on_github(query, directory, 2), hits)
+                read.assert_called_once_with(4321, 2)
+                self.assertEqual(gh.call_count, expected_calls)
 
     def test_private_references_preserve_rank_and_verify_oversized_unicode_lines(self):
         path = "packages/子/test.ts"
@@ -263,10 +268,14 @@ class HttpTests(unittest.TestCase):
         snapshots = [{"__meta__": current}, {"__sync_target__": pending}]
         with patch.dict(os.environ, env), patch.object(refs, "index_state", side_effect=snapshots), \
                 patch.object(search, "search", return_value=query_hits), redirect_stdout(io.StringIO()) as out:
-            refs.emit_references({"query": "search input"})
+            report = refs.emit_references({"query": "search input"})
         log = out.getvalue()
         self.assertNotIn("different tail", log)
         self.assertNotIn("search input", log)
+        self.assertNotIn("different tail", json.dumps(report))
+        self.assertNotIn("search input", json.dumps(report))
+        self.assertEqual(report["matches"], [
+            {"path": path, "id": r["id"], "start_line": 1, "end_line": 1} for r in query_hits])
         self.assertIn(current, log)
         self.assertIn(pending, log)
         def blob(rev, unused_path):
