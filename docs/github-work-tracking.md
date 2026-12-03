@@ -180,6 +180,48 @@ gh run view "$run_id" --json headSha,status,conclusion,jobs \
 gh pr merge "$pr" --merge --match-head-commit "$head_sha"
 ```
 
+### Rehearse and repair a held pool PR
+
+Run the offline rehearsal from the repository root. It uses the real merge decision and queue transitions against one in-memory GitHub service. It starts with a permitted PR, advances `main`, changes the PR head, and records a stale approval, a failed check and a conflict. Two workers contend for the same repair. The losing worker completes another PR while the first stays with the winning owner. Fresh checks and independent review permit the repaired head. Accepting it releases the comparison once, including when acceptance is retried. [Rehearsal fixture](../tests/test_pool_merge_rehearsal.py)
+
+```sh
+python3 -m unittest discover -s tests -p test_pool_merge_rehearsal.py -v
+```
+
+For a real pool PR, set `iter_dir`, `key` and `pr` from the task’s queue receipt. Run the gate from the published tooling revision. Exit `0` returns a merge command pinned to the reviewed head. Exit `3` lists the holds. If a read fails or the evidence changes during verification, repeat the gate after the inputs are available. [Merge gate](../skills/gui3-plan-and-dispatch/merge_gate.py)
+
+```sh
+tools_dir=skills/gui3-plan-and-dispatch
+python3 "$tools_dir/merge_gate.py" "$iter_dir" "$key" --pr "$pr" --json -
+```
+
+1. For `behind-base`, update the PR branch against current `main`. A changed head needs new checks and peer review. For `stale-review`, have the peer inspect that head and post a fresh receipt. For missing or pending checks, wait for the matching run or investigate why the workflow did not start.
+2. For `checks-failed`, `changes-requested` or `conflict`, the producer can take a repair lease on the original PR. Select the actual `reason` from the holds, set `slot` to the worker ID and save a fresh `session` token for retries. A replacement owner adds `--takeover --expect-generation "$generation"` using the generation they read from the current queue. A losing worker checks the returned owner and may pull an unrelated Ready task. [Queue command](../skills/gui3-plan-and-dispatch/pool.py)
+
+   ```sh
+   session=$(python3 -c 'import uuid; print(uuid.uuid4().hex)')
+   python3 "$tools_dir/pool.py" "$iter_dir" repair "$key" --slot "$slot" --session "$session" --pr "$pr" --reason "$reason"
+   ```
+
+3. Fix the branch, push the revised head to the same PR, and submit it using that lease. The peer checks the evidence, then posts a standalone receipt line in a top-level PR conversation comment, outside quotes and code fences. The marker records the card key, full head SHA, current producer, independent reviewer and verdict. A covering reviewer also supplies `cover-for`. The producer and earlier owners recorded on the card are authors. [Receipt format](../skills/gui3-plan-and-dispatch/merge_gate.py)
+
+   The rehearsal’s final approval uses this line. Substitute the real card key, SHA and slots when reviewing a work PR.
+
+   ```text
+   <!-- gui3-peer-review: key=code/panel head=3333333333333333333333333333333333333333 producer=03 reviewer=04 verdict=approve -->
+   ```
+
+   ```sh
+   python3 "$tools_dir/pool.py" "$iter_dir" submit "$key" --slot "$slot" --session "$session" --pr "$pr"
+   python3 "$tools_dir/merge_gate.py" "$iter_dir" "$key" --pr "$pr"
+   ```
+
+4. When all four required jobs and the independent approval match the current head and `main` is current, the maintainer runs the exact `gh pr merge … --match-head-commit …` command returned by the gate. Rerun the gate if `main` advances or the PR changes. After the merge, the peer accepts the original PR. The queue records its merged evidence and releases each dependent whose prerequisites are all Accepted.
+
+   ```sh
+   python3 "$tools_dir/pool.py" "$iter_dir" accept "$key" --slot "$reviewer" --pr "$pr"
+   ```
+
 ### Optional ruleset configuration on GitHub Pro
 
 A maintainer choosing to enable server-enforced checks can create a branch ruleset targeting `~DEFAULT_BRANCH` (`POST /repos/{owner}/{repo}/rulesets`) requiring linear/non-force history, CODEOWNERS review and the four `Repository checks` contexts from GitHub Actions (`integration_id: 15368`). Note that GitHub prevents a PR author from approving their own PR; while `@duongtu-codex` is the sole human collaborator, either grant repository-admin bypass for owner-authored PRs or add a second reviewer account before setting `required_approving_review_count: 1`:
