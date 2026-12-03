@@ -1,0 +1,44 @@
+name: GUI3 agent task
+description: Track one executor slot assignment from a published iteration plan on main.
+title: "[NNNN · Slot SS] "
+labels: ["agent-task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        File or reuse one Issue per active slot (`01`–`04`) after the planning PR merges to `main`. Automated setup matches the deterministic `Assignment key` across open and closed Issues so re-running setup reuses the same Issue IDs.
+  - type: input
+    id: assignment_key
+    attributes:
+      label: Assignment key
+      description: Deterministic key (`NNNN/SS` or `NNNN/<follow-up>/SS`) used for idempotent Issue lookup.
+      placeholder: "0021/repository-operations/02"
+    validations:
+      required: true
+  - type: input
+    id: slot_owner
+    attributes:
+      label: Slot owner
+      description: Assigned executor slot (`01`–`04`) and owned track.
+      placeholder: "Slot 02 · GitHub work tracking and review"
+    validations:
+      required: true
+  - type: textarea
+    id: dispatch_records
+    attributes:
+      label: Planning PR and immutable main records
+      description: Link the merged planning PR (`#N`), its merge SHA, and the immutable `plan.md`, `prompts/SS.md` and dispatch `outputs/SS.md` URLs at that SHA, plus the live `main` output path.
+    validations:
+      required: true
+  - type: textarea
+    id: owned_paths
+    attributes:
+      label: Owned paths and acceptance
+      description: List the disjoint repository paths owned by this slot and the observable acceptance check.
+    validations:
+      required: true
+  - type: textarea
+    id: coordination
+    attributes:
+      label: Dependency handoffs
+      description: Reference upstream or downstream slot Issues and PRs using natural `#N` references.
