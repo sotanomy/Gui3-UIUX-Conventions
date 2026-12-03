@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "board_branch": "queue/0023-containers",
+  "workers": [
+    "02",
+    "03",
+    "04"
+  ],
+  "curator": "01",
+  "cards": [
+    {
+      "key": "code-oss/primary-sidebar",
+      "app": "Code-OSS",
+      "surface": "Primary Side Bar",
+      "group": "Code-OSS",
+      "source": "https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/browser/parts/sidebar/sidebarPart.ts#L42-L69",
+      "boundary": "Trace how SidebarPart sizes the active view container, leaving the Activity Bar switcher and individual Explorer rows to their respective owners.",
+      "directory": "ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/primary-sidebar"
+    },
+    {
+      "key": "code-oss/panel",
+      "app": "Code-OSS",
+      "surface": "Panel",
+      "group": "Code-OSS",
+      "source": "https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/browser/parts/panel/panelPart.ts#L68-L98",
+      "boundary": "Trace the host for registered panel views and its active-panel and focus contexts, leaving terminal input and Problems rows inside their respective child views.",
+      "directory": "ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/panel"
+    },
+    {
+      "key": "code-oss/editor-groups",
+      "app": "Code-OSS",
+      "surface": "Editor groups",
+      "group": "Code-OSS",
+      "source": "https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/browser/parts/editor/editorPart.ts#L619-L658",
+      "boundary": "Trace a directional group split within one editor grid and the conditional return of focus to the source group, leaving tab contents and text editing to the editor.",
+      "directory": "ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/editor-groups"
+    },
+    {
+      "key": "code-oss/secondary-sidebar",
+      "app": "Code-OSS",
+      "surface": "Secondary Side Bar",
+      "group": "Code-OSS",
+      "source": "https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.ts#L100-L117",
+      "boundary": "Trace the auxiliary view-container location and its own active and focus contexts, leaving each hosted view and the primary sidebar outside this card.",
+      "directory": "ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/secondary-sidebar"
+    },
+    {
+      "key": "artcraft-studio/layer-container",
+      "app": "ArtCraft Studio",
+      "surface": "2D canvas drawing layer",
+      "group": "Storytold",
+      "source": "https://github.com/storytold/artcraft/blob/02f782f20aec5e375f199f0fc1030b95786d75a1/frontend/libs/components/pagedraw/src/lib/PaintSurface.tsx#L1762-L1775",
+      "boundary": "Trace the 2D drawing layer that clips ordered draw nodes to the canvas dimensions, leaving the mask overlay and the 3D Scene Outliner separate.",
+      "directory": "ideas/refs/apps/41-creative-canvas--artcraft-studio--2d-drawing-layer-container-screenshots/containers/layer-container"
+    },
+    {
+      "key": "photocraft/layers-history-dock",
+      "app": "PhotoCraft",
+      "surface": "Layers and History dock",
+      "group": "Storytold",
+      "source": "https://github.com/storytold/photocraft/blob/70065d791cb29a4a512195513898015e95d8a8ce/crates/ui-egui/src/panels/registry.rs#L340-L399",
+      "boundary": "Trace the end dock that hosts the Layers tab group in its expanded column and History in its icon column, leaving individual layer edits and history replay outside the dock.",
+      "directory": "ideas/refs/apps/42-creative-canvas--photocraft--layers-history-dock-screenshots/containers/layers-history-dock"
+    },
+    {
+      "key": "filmcraft/timeline",
+      "app": "FilmCraft",
+      "surface": "Timeline panel",
+      "group": "Storytold",
+      "source": "https://github.com/storytold/filmcraft/blob/8f6514c47114243a64eff5850ad9809413f6e850/crates/ui-egui/src/panels/timeline.rs#L319-L347",
+      "boundary": "Trace how the timeline positions video and audio track rows around its divider and tracks their scroll offsets, leaving playback monitoring and clip decoding elsewhere.",
+      "directory": "ideas/refs/apps/43-motion--filmcraft--multi-track-timeline-screenshots/containers/timeline"
+    },
+    {
+      "key": "wordcraft/page-canvas",
+      "app": "WordCraft",
+      "surface": "Document page canvas",
+      "group": "Storytold",
+      "source": "https://github.com/storytold/wordcraft/blob/c8c78e0fab4a7585e62e3f34911bdf60095e5ac2/crates/ui-egui/src/canvas.rs#L788-L802",
+      "boundary": "Trace the document viewport that selects paginated layout or reading columns for the available area, leaving ribbon controls and text-format commands outside the canvas.",
+      "directory": "ideas/refs/apps/44-workbench--wordcraft--paginated-document-canvas-screenshots/containers/page-canvas"
+    },
+    {
+      "key": "zed/docks",
+      "app": "Zed",
+      "surface": "Workspace docks",
+      "group": "Catalog",
+      "source": "https://github.com/zed-industries/zed/blob/2664a0aa1eae5dabf8f8273c03f88d53061ca7dc/crates/workspace/src/dock.rs#L568-L583",
+      "boundary": "Trace how opening or closing a dock updates its active panel, leaving file-tree operations and editor-pane splits to their own components.",
+      "directory": "ideas/refs/apps/01-workbench--zed--gpui-120fps-multibuffer-split-panes-screenshots/containers/docks"
+    },
+    {
+      "key": "eclipse-theia/application-shell-dock",
+      "app": "Eclipse Theia",
+      "surface": "Application shell dock",
+      "group": "Catalog",
+      "source": "https://github.com/eclipse-theia/theia/blob/cc6b386dc4eeab2348ce11da5b82007460eb5918/packages/core/src/browser/shell/application-shell.ts#L1013-L1043",
+      "boundary": "Trace widget insertion into the shell’s main dock using the resolved placement options, leaving bottom and side areas and each widget’s content outside this card.",
+      "directory": "ideas/refs/apps/02-workbench--eclipse-theia--modular-detachable-multi-monitor-shell-screenshots/containers/application-shell-dock"
+    },
+    {
+      "key": "perfetto-ui/selection-drawer",
+      "app": "Perfetto UI",
+      "surface": "Current Selection tab drawer",
+      "group": "Catalog",
+      "source": "https://github.com/google/perfetto/blob/1e9c61e9844affd7dccd3d42d9ea9f3a3d10cf6d/docs/visualization/perfetto-ui.md#L35-L47",
+      "boundary": "Trace the documented route from a selected trace event to its details in the tab drawer, leaving the SQL results view and navigation sidebar separate.",
+      "directory": "ideas/refs/apps/22-telemetry-eda--perfetto-ui--60fps-multi-gb-wasm-kernel-trace-wa/containers/selection-drawer"
+    },
+    {
+      "key": "bitwig-studio/device-panel",
+      "app": "Bitwig Studio",
+      "surface": "Device Panel",
+      "group": "Catalog",
+      "source": "https://www.bitwig.com/media/bitwig_userguide/pdf/Bitwig_Studio_User_Guide_English_XfuP7Nz.pdf#page=230",
+      "boundary": "Trace the left-to-right ordering of a track’s device chain in the Device Panel, leaving track mixing and each device’s own parameter editor to their separate contexts.",
+      "directory": "ideas/refs/apps/14-audio-daw--bitwig-studio--unified-modulation-animated-knob-rings-device-nesting-screenshots/containers/device-panel"
+    }
+  ]
+}
