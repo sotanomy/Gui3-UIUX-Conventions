@@ -14,12 +14,12 @@ The denominator is **12 cards across 9 applications**. The [proposed manifest](p
 
 ## Four assignments
 
-| Slot | First action | Sends own PR to | Reviews for | Records |
+| Slot and session | First action | Sends own PR to | Reviews for | Records |
 | --- | --- | --- | --- | --- |
-| 01 | Pull one available card | 02 | 04 | [Prompt](prompts/01.md) · [Output](outputs/01.md) |
-| 02 | Pull one available card | 03 | 01 | [Prompt](prompts/02.md) · [Output](outputs/02.md) |
-| 03 | Pull one available card | 04 | 02 | [Prompt](prompts/03.md) · [Output](outputs/03.md) |
-| 04 | Pull one available card | 01 | 03 | [Prompt](prompts/04.md) · [Output](outputs/04.md) |
+| 01 · Gemini Carbon A | Pull one available card | 02 | 04 | [Prompt](prompts/01.md) · [Output](outputs/01.md) |
+| 02 · Claude Opus 5.5 | Pull one available card | 03 | 01 | [Prompt](prompts/02.md) · [Output](outputs/02.md) |
+| 03 · Gemini Carbon B | Pull one available card | 04 | 02 | [Prompt](prompts/03.md) · [Output](outputs/03.md) |
+| 04 · GPT Sol 6.2 | Pull one available card | 01 | 03 | [Prompt](prompts/04.md) · [Output](outputs/04.md) |
 
 Give each slot a separate session. Keep a stable session token for retries of one pull, and choose a fresh token for the next card. A successful claim grants one worker the exact evidence directory on its Issue. Each slot owns only its numbered output plus the directory of its claimed card. Keep the shared family index with the coordinator. The GitHub account may be shared. Use separate worktrees for concurrent Git writers, or send changes to one coordinator who commits and pushes from the shared checkout.
 
