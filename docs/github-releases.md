@@ -2,15 +2,81 @@
 
 A GUI3 Release has four attachments: the working runtime ZIP, the editable repository ZIP, the cloneable Git bundle and their external SHA-256 receipt. Use the named attachments for offline delivery. GitHub’s automatic source archives contain the tagged source tree.
 
+Each published edition has a decision in [Control](../control/README.md) that links its release, frozen selection, dated inventory and verification run. Start there to trace a download back to the decision that selected it.
+
 ## Stage and verify a selected edition
 
 1. In [Control](../control/), identify the independently frozen selection and its dated Drive inventory. Register their paths under the release ID in [config/github-releases.json](../config/github-releases.json). The selection supplies the tag, commit, filenames, sizes and digests. The [Git release guide](local-git.md) describes building the source ZIP and bundle.
 2. Create a **draft** in [GitHub Releases](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/new) for the selection’s tag. An existing tag must resolve to the selected commit. For a pending tag, use the full selected commit SHA as the draft target. Attach the four files.
-3. Run [Verify GitHub release](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/release.yml) on `main`. Select the edition and the `verify` operation. It downloads the release, checks each file against Control, and runs the offline verifier, including a clean bundle clone and strict consumer replay. The run’s `release-verification` artifact contains the JSON report.
+3. Run [Verify GitHub release](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/release.yml) on `main`. Select the edition and the `verify` operation. It downloads the release, checks each file against Control, and runs the offline verifier, including a clean bundle clone and strict consumer replay. When GitHub reports an asset digest, the verifier also requires it to match Control. The run summary links the Control files at the workflow revision, the tag commit, each verified download and the `release-verification` report artifact with its overall status.
 4. Review the report and publish the draft. Link the release and verification run from the edition’s decision or handoff. The same `verify` operation also checks a published edition.
 
 For the imported r5 edition, start with a draft targeting `6db2fa4720dd21761ae8a3631e52c732efa4282a` and tag `release/repo-2026-12-01-r5`. Select `stage-archive` to retrieve the original three binaries from the registered archive commit and the original receipt from Latest Standard. After verification, the workflow attaches the missing files and checks all four by downloading them again. This operation can be rerun after an interrupted upload.
 
-## Dev builds
+Only the `verify` job reads the release, and it runs only from `main`. The `attach` job is the only step with `contents: write`, and it runs only after a successful `stage-archive` verification.
 
-The [build workflow](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/check.yml) checks the catalog and runs package tests. Its Tokens job builds the package, exercises the packed consumer, and uploads the tarball and `SHA256SUMS` as a commit-specific Actions artifact. Use the artifact for candidate review. Durable consumer downloads belong in the selected GitHub Release.
+## Generated release notes
+
+[`.github/release.yml`](../.github/release.yml) groups GitHub’s generated notes by PR label. In the release form, choose the previous edition’s tag and select **Generate release notes**. Put the generated list below the edition’s own text, which names its Control decision, selection and verification run. The list describes the merged PRs, and the Control decision records what was selected.
+
+GitHub reads the configuration from the release target. To preview the notes without creating a tag or release, call the generate-notes endpoint:
+
+```sh
+gh api -X POST repos/duongtu-codex/Gui3-UIUX-Conventions/releases/generate-notes \
+  -f tag_name=release/next-preview -f target_commitish=main \
+  -f previous_tag_name=release/repo-2026-12-01-r5 --jq .body
+```
+
+On 3 December 2026 the preview from r5 to the slot 03 branch listed PRs #1–#12 under **Other changes**, because none had a label. Dependabot labels its own PRs `dependencies` and `github_actions`. The other categories group PRs once they carry the labels named in the configuration.
+
+## Per-commit Tokens builds
+
+Every run of the [build workflow](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/check.yml) builds, checks and packs Tokens. It uploads `gui3-tokens-<built commit>` with the tarball, `SHA256SUMS` and `build-info.json`. The run summary repeats the record outside the artifact: built commit, parents, tree, `packages/gui3-tokens` subtree, package, tarball SHA-256, artifact ID and GitHub’s ZIP digest.
+
+- **Push to `main`.** The built commit is the merged commit.
+- **Pull request.** GitHub tests a merge of the PR head into its base, so the built commit is that test merge, not the head. The job stops unless the test merge’s second parent is the PR head. It records the base it merged and warns if the event reported a different base. When the branch is current with its base, the test-merge tree equals the head tree.
+
+To check a download, take the digest from the run summary or job log, not from the artifact:
+
+```sh
+gh run download <run-id> --repo duongtu-codex/Gui3-UIUX-Conventions --name gui3-tokens-<built commit> --dir tokens
+cd tokens && sha256sum -c SHA256SUMS
+echo '<tarball sha256 from the summary>  gui3-tokens-<version>.tgz' | sha256sum -c -
+```
+
+`SHA256SUMS` travels with the tarball, so it only detects accidental damage. The digest in the summary also detects a replaced tarball whose `SHA256SUMS` was rewritten to match. The REST artifact `digest` must equal the summary’s ZIP digest. The pack is reproducible. A checkout whose `git rev-parse HEAD:packages/gui3-tokens` matches the recorded subtree produces the same bytes with `npm --prefix packages/gui3-tokens run build` and `npm pack ./packages/gui3-tokens --offline --ignore-scripts`, using the recorded Node and npm versions.
+
+Use the artifact for candidate review. Durable consumer downloads belong in the selected GitHub Release.
+
+## GitHub Actions updates
+
+[`.github/dependabot.yml`](../.github/dependabot.yml) checks the Actions used by all four workflows every Monday and proposes them as one grouped PR with the commit prefix `ci`. That PR runs the same four **Repository checks** as any other PR. Dependabot runs receive no Actions secrets, and those checks need none. The Zilliz sync, hosted search and release verification run only on `main` and are not exercised by the PR.
+
+Before merging an update, confirm in the PR run that:
+
+- all four checks pass and the build summary still shows the artifact ID and ZIP digest from `actions/upload-artifact`
+- caches remain off. The tooling job sets `enable-cache: false` for `astral-sh/setup-uv` because no lockfile pins its packages. A new `actions/setup-node` major must not start a dependency cache, because the root has no lockfile
+- the Node 20 deprecation warnings that the December 2026 runs show for `checkout`, `setup-node`, `upload-artifact` and `setup-uv` are gone or reduced
+
+After merging, run `verify` for the current edition from `main` to check the updated `release.yml` actions.
+
+## Private repository capabilities
+
+Observed on 3 December 2026 for this user-owned private repository. The Actions answers came from a one-time probe job in [PR #17](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/17) ([job log](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/runs/47047016892/job/144049188938)).
+
+| Capability | Observed answer | Use here |
+| --- | --- | --- |
+| Dependency review | `actions/dependency-review-action`: “Dependency review is not supported on this repository. Please ensure that Dependency graph is enabled along with GitHub Advanced Security.” The dependency-graph SBOM endpoint returned 404. | Not available. CI installs no npm packages, because the root and Tokens declare none. The index tests add unpinned `pymilvus` and `google-genai` through uv. Package lockfiles under `packages/` change with their package’s release decision. Dependabot covers only GitHub Actions. |
+| Code scanning | REST alerts and default setup: HTTP 403 “Code scanning is not enabled for this repository.” | Not available without GitHub Advanced Security for a private repository. |
+| Secret scanning | The Actions token received “Resource not accessible by integration.” This is a token permission limit, so the plan answer is not observed. | An administrator can check the [security settings](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/settings/security_analysis). Credentials stay in Actions secrets and out of tracked files. |
+| Artifact attestations | `actions/attest-build-provenance`: “Feature not available for user-owned private repositories. To enable this feature, please make this repository public.” | Not available. The run summary and reproducible pack supply the build-to-revision link. |
+| Environments | The environments API is readable from Actions. The plan’s baseline listed zero environments. | None needed now. See the next section. |
+| GitHub Packages | Not probed. Publishing is not proposed. | See the next section. |
+
+## Release environments, attestations and GitHub Packages
+
+The consumer path is the verified Release download: the runtime ZIP with its offline demos, or the repository ZIP and bundle for source. No current consumer installs a GUI3 package from an npm registry. Repository consumers build from `packages/`, and Tokens candidates are reviewed from the per-commit artifact.
+
+- **GitHub Packages.** Not adopted. Its npm registry requires a package scope that matches the owner, so `@gui3/tokens` would have to be renamed `@duongtu-codex/tokens`, which changes the exported name. Installation from a private registry would also need a token with `read:packages` on every consumer. Reconsider for a named consumer outside this repository that installs from a lockfile and cannot use the Release download.
+- **Release environments.** Not adopted. The only privileged step attaches Control-verified bytes to a draft, and a maintainer reviews the report before publishing. An environment with required reviewers becomes worthwhile when a step publishes outside GitHub or uses a deployment secret, or when someone other than the person who started the run must approve.
+- **Attestations.** These would sign the Tokens tarball and Release assets against the workflow and commit that produced them, for verification with `gh attestation verify`. They need a public repository, or a plan that offers them for private repositories. Until then, the frozen Control selection, the original receipt and the verification report remain the evidence.

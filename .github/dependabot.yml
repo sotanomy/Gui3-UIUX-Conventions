@@ -1,0 +1,19 @@
+# Dependabot proposes GitHub Actions updates as one grouped PR. That PR runs the same
+# read-only "Repository checks" as any other PR and receives no Actions secrets.
+# Review guidance: docs/github-releases.md#github-actions-updates
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '05:17'
+      timezone: Etc/UTC
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+    commit-message:
+      prefix: ci
+    open-pull-requests-limit: 2

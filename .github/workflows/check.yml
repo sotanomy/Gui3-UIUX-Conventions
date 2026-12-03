@@ -19,9 +19,12 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm run doctor
       - run: npm run check
       - run: npm test
       - run: git diff --exit-code
@@ -45,11 +48,108 @@ jobs:
           npm pack ./packages/gui3-tokens --offline --ignore-scripts --cache "$RUNNER_TEMP/npm-cache" --pack-destination "$RUNNER_TEMP/tokens"
           cd "$RUNNER_TEMP/tokens"
           sha256sum *.tgz > SHA256SUMS
+      # A pull_request run builds GitHub's test merge (github.sha), not the PR head.
+      # Record both parents so the artifact names the exact tree that was built.
+      - name: Record the built revision and digest
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, tarfile
+          from pathlib import Path
+
+          env = os.environ
+          git = lambda *args: subprocess.check_output(["git", *args], text=True).strip()
+          built = git("rev-parse", "HEAD")
+          if built != env["GITHUB_SHA"]:
+              raise SystemExit(f"::error::The checkout is {built}, but the event names {env['GITHUB_SHA']}.")
+          # Shallow clones hide parents from rev-parse; the raw commit still lists them.
+          header = git("cat-file", "commit", "HEAD").split("\n\n", 1)[0]
+          parents = [line.split()[1] for line in header.splitlines() if line.startswith("parent ")]
+          record = {
+              "schema": "gui3-tokens-build/v1",
+              "repository": env["GITHUB_REPOSITORY"],
+              "event": env["GITHUB_EVENT_NAME"],
+              "ref": env["GITHUB_REF"],
+              "run": {"id": int(env["GITHUB_RUN_ID"]), "attempt": int(env["GITHUB_RUN_ATTEMPT"])},
+              "builtCommit": built,
+              "parents": parents,
+              "builtTree": git("rev-parse", "HEAD^{tree}"),
+              "packageTree": git("rev-parse", "HEAD:packages/gui3-tokens"),
+          }
+          if env["GITHUB_EVENT_NAME"] == "pull_request":
+              head, base = env["PR_HEAD"], env["PR_BASE"]
+              if len(parents) != 2 or parents[1] != head:
+                  raise SystemExit(f"::error::Test merge {built} has parents {parents}, not the PR head {head}.")
+              if parents[0] != base:
+                  print(f"::warning::The test merge used base {parents[0]}; the event reported {base}.")
+              record["pullRequest"] = {"number": int(env["PR_NUMBER"]), "head": head,
+                                       "baseAtTestMerge": parents[0], "baseAtEvent": base}
+          out = Path(env["RUNNER_TEMP"], "tokens")
+          (tarball,) = out.glob("*.tgz")
+          data = tarball.read_bytes()
+          with tarfile.open(tarball) as tar:
+              manifest = json.load(tar.extractfile("package/package.json"))
+          record["package"] = {"name": manifest["name"], "version": manifest["version"], "file": tarball.name,
+                               "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+          version = lambda tool: subprocess.check_output([tool, "--version"], text=True).strip()
+          record["toolchain"] = {"node": version("node"), "npm": version("npm")}
+          (out / "build-info.json").write_text(json.dumps(record, indent=2) + "\n")
+          print(json.dumps(record, indent=2))
+          PY
       - uses: actions/upload-artifact@v4
+        id: upload
         with:
           name: gui3-tokens-${{ github.sha }}
           path: ${{ runner.temp }}/tokens/
           if-no-files-found: error
+      - name: Publish the build summary
+        env:
+          ARTIFACT_NAME: gui3-tokens-${{ github.sha }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          env = os.environ
+          record = json.loads(Path(env["RUNNER_TEMP"], "tokens", "build-info.json").read_text())
+          repo, run, pkg = env["GITHUB_REPOSITORY"], env["GITHUB_RUN_ID"], record["package"]
+          site = f"{env['GITHUB_SERVER_URL']}/{repo}"
+          commit = lambda sha: f"[`{sha}`]({site}/commit/{sha})"
+          name, digest = env["ARTIFACT_NAME"], env["ARTIFACT_DIGEST"]
+          pr = record.get("pullRequest")
+          rows = [("Built commit", commit(record["builtCommit"]) + (" · GitHub test merge" if pr else ""))]
+          if pr:
+              rows += [("PR head", commit(pr["head"])), ("Base at test merge", commit(pr["baseAtTestMerge"]))]
+          rows += [
+              ("Built tree", f"`{record['builtTree']}`"),
+              ("`packages/gui3-tokens` tree", f"`{record['packageTree']}`"),
+              ("Package", f"`{pkg['name']}@{pkg['version']}` · `{pkg['file']}` · {pkg['bytes']} bytes"),
+              ("Tarball SHA-256", f"`{pkg['sha256']}`"),
+              ("Artifact", f"[`{name}`]({env['ARTIFACT_URL']}) · ID {env['ARTIFACT_ID']}"),
+              ("Artifact ZIP digest", f"`{digest if digest.startswith('sha256:') else 'sha256:' + digest}`"),
+              ("Toolchain", f"Node {record['toolchain']['node']} · npm {record['toolchain']['npm']}"),
+          ]
+          title = f"pull request #{pr['number']}" if pr else f"`{record['ref']}`"
+          lines = [f"### Tokens build for {title}", "", "| Record | Value |", "| --- | --- |"]
+          lines += [f"| {key} | {value} |" for key, value in rows]
+          lines += [
+              "", "Check the download against the digest on this page, which is outside the artifact:", "", "```sh",
+              f"gh run download {run} --repo {repo} --name {name} --dir {name}",
+              f"cd {name} && sha256sum -c SHA256SUMS",
+              f"echo '{pkg['sha256']}  {pkg['file']}' | sha256sum -c -", "```", "",
+              "The tarball depends only on `packages/gui3-tokens`. A checkout whose package tree matches the value above "
+              "reproduces it with `npm --prefix packages/gui3-tokens run build` and "
+              "`npm pack ./packages/gui3-tokens --offline --ignore-scripts` on the same Node and npm versions.",
+          ]
+          with open(env["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print("\n".join(lines), file=summary)
+          PY
 
   tooling:
     name: Release verifier and index tests
@@ -62,5 +162,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm run verify:release:test
+      # No lockfile pins these packages, so a restored cache has no input to key on.
       - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: false
       - run: uv run --with pymilvus --with google-genai python3 -m unittest discover -s tests
