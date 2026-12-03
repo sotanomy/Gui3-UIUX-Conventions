@@ -1,0 +1,25 @@
+# Categories for GitHub's generated release notes. The notes list the PRs merged between
+# two release tags and go below the edition's own text, which names its Control selection
+# and verification run. Guide: docs/github-releases.md#generated-release-notes
+changelog:
+  exclude:
+    labels:
+      - duplicate
+      - invalid
+      - wontfix
+  categories:
+    - title: Packages and fixes
+      labels:
+        - enhancement
+        - bug
+        - accessibility
+    - title: Documentation and Control records
+      labels:
+        - documentation
+    - title: GitHub Actions and dependencies
+      labels:
+        - dependencies
+        - github_actions
+    - title: Other changes
+      labels:
+        - '*'

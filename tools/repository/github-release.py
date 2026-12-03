@@ -74,6 +74,43 @@ def check_files(directory, files):
             raise ValueError(f"SHA-256 mismatch for {path.name}")
 
 
+def check_served_digests(release, files):
+    """Compare the SHA-256 that GitHub recorded for each asset, when reported, with Control."""
+    reported = {asset["name"]: asset.get("digest") for asset in release.get("assets", [])}
+    for entry in files.values():
+        digest = reported.get(entry["filename"])
+        if digest and digest != "sha256:" + entry["sha256"]:
+            raise ValueError(f"GitHub reports {digest} for {entry['filename']}, not the Control digest.")
+    return reported
+
+
+def write_summary(path, operation, edition, record, tag, commit, files, reported=None):
+    """Append a Markdown record that ties the verified downloads to Control and the tested revision."""
+    site = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{REPO}"
+    revision = os.environ.get("GITHUB_SHA")
+    control = lambda p: f"[`{p}`]({site}/blob/{revision}/{p})" if revision else f"`{p}`"
+    if operation == "verify":
+        source = (f"Downloads from GitHub Release [`{tag}`]({site}/releases/tag/{tag}). "
+                  f"The tag resolves to [`{commit}`]({site}/commit/{commit}).")
+    else:
+        source = (f"Downloads restored from archive commit `{record['archiveCommit']}` "
+                  f"for tag `{tag}` at [`{commit}`]({site}/commit/{commit}).")
+    lines = [f"### {edition} · {operation} passed", "", source,
+             f"Compared with the Control selection {control(record['selection'])} and Drive inventory "
+             f"{control(record['driveInventory'])}" + (f" at `{revision}`." if revision else "."), ""]
+    columns = ["Download", "Bytes", "SHA-256"] + (["GitHub digest"] if reported is not None else [])
+    lines += ["| " + " | ".join(columns) + " |", "| --- | ---: | --- |" + (" --- |" if reported is not None else "")]
+    for entry in files.values():
+        row = [f"`{entry['filename']}`", str(entry["bytes"]), f"`{entry['sha256']}`"]
+        if reported is not None:
+            row.append("matches" if reported.get(entry["filename"]) else "not reported")
+        lines.append("| " + " | ".join(row) + " |")
+    lines += ["", "Each file matched Control. The offline verifier passed, including a clean bundle clone "
+              "and the strict consumer replay."]
+    with path.open("a", encoding="utf-8") as out:
+        print("\n".join(lines), file=out)
+
+
 def upload_draft(tag, commit, directory, files):
     check_files(directory, files)
     release = release_at(tag, commit)
@@ -99,6 +136,7 @@ def main():
     parser.add_argument("edition", help="Edition registered in config/github-releases.json")
     parser.add_argument("directory", type=Path, help="Empty download directory, or verified assets for upload-draft")
     parser.add_argument("--report", type=Path, help="Offline verifier JSON output outside the asset directory")
+    parser.add_argument("--summary", type=Path, help="Append a Markdown record, such as $GITHUB_STEP_SUMMARY")
     args = parser.parse_args()
     records = json.loads((ROOT / "config/github-releases.json").read_text())
     if args.edition not in records:
@@ -121,10 +159,11 @@ def main():
     directory.mkdir(parents=True, exist_ok=True)
     if any(directory.iterdir()):
         raise ValueError("Use an empty directory for the four selected downloads.")
+    reported = None
     if args.operation == "stage-archive":
         restore_archive(record, files, directory)
     else:
-        release_at(tag, commit)
+        reported = check_served_digests(release_at(tag, commit), files)
         download(tag, directory)
     check_files(directory, files)
     command = [sys.executable, ROOT / "tools/repository/verify-release.py", "--release-dir", directory,
@@ -135,6 +174,8 @@ def main():
     for key in ("GH_TOKEN", "GITHUB_TOKEN"):
         verifier_env.pop(key, None)
     subprocess.run(command, check=True, env=verifier_env)
+    if args.summary:
+        write_summary(args.summary, args.operation, args.edition, record, tag, commit, files, reported)
 
 
 if __name__ == "__main__":

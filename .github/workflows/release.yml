@@ -42,13 +42,27 @@ jobs:
           OPERATION: ${{ inputs.operation }}
         run: |
           python3 tools/repository/github-release.py "$OPERATION" "$EDITION" "$RUNNER_TEMP/delivery" \
-            --report "$RUNNER_TEMP/release-report.json"
+            --report "$RUNNER_TEMP/release-report.json" --summary "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        id: report
         if: always()
         with:
           name: release-verification
           path: ${{ runner.temp }}/release-report.json
           if-no-files-found: ignore
+      - name: Link the verification report
+        if: always() && steps.report.outputs.artifact-id != ''
+        env:
+          REPORT_URL: ${{ steps.report.outputs.artifact-url }}
+          REPORT_ID: ${{ steps.report.outputs.artifact-id }}
+          REPORT_DIGEST: ${{ steps.report.outputs.artifact-digest }}
+        run: |
+          status=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["overallStatus"])' "$RUNNER_TEMP/release-report.json")
+          {
+            echo
+            echo "Verifier report: [release-verification]($REPORT_URL) · ID $REPORT_ID · ZIP sha256:${REPORT_DIGEST#sha256:} · overall status \`$status\`."
+            echo "Workflow revision \`$GITHUB_SHA\`, run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT."
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: inputs.operation == 'stage-archive'
         with:
