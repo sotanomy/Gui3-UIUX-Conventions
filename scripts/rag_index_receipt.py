@@ -171,7 +171,7 @@ def download_receipt(run):
         return None  # Runs before the receipt existed, or an expired artifact.
     with tempfile.TemporaryDirectory() as directory:
         if gh(["run", "download", str(run["id"]), "--repo", f"github.com/{REPOSITORY}", "--name", ARTIFACT,
-               "--dir", directory], failure=None) is None:
+               "--dir", directory], capture=True, failure=None) is None:
             return None
         try:
             data = json.loads((Path(directory) / FILENAME).read_text(encoding="utf-8"))
