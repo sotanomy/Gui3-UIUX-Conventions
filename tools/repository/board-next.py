@@ -20,6 +20,7 @@ WEB = f"https://github.com/{REPO}"
 SHA = re.compile(r"[0-9a-f]{40}")
 SESSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
 MARKER = "GUI3 workflow branch claim v1\n"
+HANDOFF_MARKER = "GUI3 workflow branch handoff v1\n"
 ACTIONABLE = {"ready", "resume", "review_pr", "fix_pr", "reconcile", "publish_plan", "recover_plan"}
 
 
@@ -116,6 +117,12 @@ def marker(target, task, pin, base, session):
     return MARKER + json.dumps(data, sort_keys=True, separators=(",", ":"))
 
 
+def handoff_marker(target, task, pin, head, previous, session):
+    data = {"scope": target.scope, "issue": task["issue"], "slot": task["slot"], "branch": task["branch"],
+            "plan": pin, "head": head, "from": previous, "session": session}
+    return HANDOFF_MARKER + json.dumps(data, sort_keys=True, separators=(",", ":"))
+
+
 class GitHub(TRACK["GhClient"]):
     def __init__(self):
         super().__init__(REPO)
@@ -164,29 +171,50 @@ class GitHub(TRACK["GhClient"]):
                 and (pr["head"].get("repo") or {}).get("full_name") == REPO]
 
     def owner(self, target, task, pin, main, head):
-        """Recognize the original empty, single-parent claim even after later work commits."""
-        owners, page = set(), 1
+        """Recognize the original empty, single-parent claim and any verified fast-forward handoff chain."""
+        claims, handoffs, page = [], [], 1
         while True:
             chunk = self.compare(pin, head, page)
             if chunk["merge_base_commit"]["sha"] != pin:
                 return None
             for commit in chunk["commits"]:
+                if len(commit.get("parents", ())) != 1:
+                    continue
                 meta = commit["commit"]
                 message = meta.get("message", "")
-                if not message.startswith(MARKER) or len(commit.get("parents", ())) != 1:
-                    continue
-                try:
-                    session = json.loads(message[len(MARKER):])["session"]
-                except (KeyError, ValueError, TypeError):
-                    continue
-                base = commit["parents"][0]["sha"]
-                if (isinstance(session, str) and SESSION.fullmatch(session) and message == marker(target, task, pin, base, session)
-                        and self.ancestor(pin, base) and self.ancestor(base, main)
-                        and self.git_commit(base)["tree"]["sha"] == meta["tree"]["sha"]):
-                    owners.add(session)
+                parent = commit["parents"][0]["sha"]
+                if message.startswith(MARKER):
+                    try:
+                        session = json.loads(message[len(MARKER):])["session"]
+                    except (KeyError, ValueError, TypeError):
+                        continue
+                    if (isinstance(session, str) and SESSION.fullmatch(session)
+                            and message == marker(target, task, pin, parent, session)
+                            and self.ancestor(pin, parent) and self.ancestor(parent, main)
+                            and self.git_commit(parent)["tree"]["sha"] == meta["tree"]["sha"]):
+                        claims.append((commit["sha"], session))
+                elif message.startswith(HANDOFF_MARKER):
+                    try:
+                        payload = json.loads(message[len(HANDOFF_MARKER):])
+                        previous, session = payload["from"], payload["session"]
+                    except (KeyError, ValueError, TypeError):
+                        continue
+                    if (isinstance(previous, str) and isinstance(session, str) and previous != session
+                            and SESSION.fullmatch(previous) and SESSION.fullmatch(session)
+                            and message == handoff_marker(target, task, pin, parent, previous, session)
+                            and self.git_commit(parent)["tree"]["sha"] == meta["tree"]["sha"]):
+                        handoffs.append((commit["sha"], parent, previous, session))
             if len(chunk["commits"]) < 100:
-                return next(iter(owners)) if len(owners) == 1 else None
+                break
             page += 1
+        if len(claims) != 1:
+            return None
+        anchor, current = claims[0]
+        for sha, parent, previous, session in handoffs:
+            if previous != current or not self.ancestor(anchor, parent):
+                return None
+            anchor, current = sha, session
+        return current
 
     def claim(self, target, task, pin, main, session):
         commit = self.api("git/commits", "POST", {"message": marker(target, task, pin, main, session),
@@ -200,6 +228,39 @@ class GitHub(TRACK["GhClient"]):
                 raise
             return self.owner(target, task, pin, main, head) == session
         return True
+
+    def completed_handoff(self, target, task, pin, main, head, expect_head, previous, session):
+        """Confirm that head is the direct fast-forward handoff commit from expect_head to session."""
+        if head == expect_head or self.owner(target, task, pin, main, head) != session:
+            return False
+        try:
+            chunk = self.compare(expect_head, head, limit=2)
+        except (TrackingError, KeyError):
+            return False
+        if chunk.get("merge_base_commit", {}).get("sha") != expect_head or len(chunk.get("commits", ())) != 1:
+            return False
+        commit = chunk["commits"][0]
+        meta = commit["commit"]
+        return (commit.get("sha") == head and len(commit.get("parents", ())) == 1
+                and commit["parents"][0]["sha"] == expect_head
+                and meta.get("message") == handoff_marker(target, task, pin, expect_head, previous, session)
+                and self.git_commit(expect_head)["tree"]["sha"] == meta["tree"]["sha"])
+
+    def transfer(self, target, task, pin, main, expect_head, previous, session):
+        commit = self.api("git/commits", "POST", {
+            "message": handoff_marker(target, task, pin, expect_head, previous, session),
+            "parents": [expect_head],
+            "tree": self.git_commit(expect_head)["tree"]["sha"],
+        })
+        try:
+            self.api("git/refs/heads/" + quote(task["branch"], safe="/"), "PATCH",
+                     {"sha": commit["sha"], "force": False})
+        except TrackingError:
+            head = self.branch(task["branch"])
+            if head and self.completed_handoff(target, task, pin, main, head, expect_head, previous, session):
+                return head
+            raise TrackingError(f"Could not fast-forward {task['branch']} from {expect_head}; rescan its current head and owner.")
+        return commit["sha"]
 
     def checks(self, head, branch):
         path = ROOT / "skills/gui3-plan-and-dispatch/merge_gate.py"
@@ -313,6 +374,10 @@ class Board:
                 return {**info, **outcome("reconcile", "Rescan the changed work PR and verify its canonical branch.", pr=pull["html_url"])}
             if not declares_issue(pull.get("body"), number):
                 return {**info, **outcome("reconcile", "Link the open work PR to its canonical Issue.", pr=pull["html_url"])}
+            branch_head = gh.branch(task["branch"])
+            if branch_head:
+                info.update(owner=gh.owner(self.target, task, pin, main, branch_head),
+                            branch_url=f"{WEB}/tree/{branch_head}")
             return {**info, **self.pr_action(pull, task["branch"])}
         if merged:
             pr = max(merged, key=lambda p: p["merged_at"])
@@ -487,7 +552,9 @@ class Board:
         if not claim:
             return report
         for _ in range(len(report["tasks"]) + 2):
-            mine = next((r for r in report["tasks"] if r["state"] == "resume"), None)
+            mine = next((r for r in report["tasks"]
+                         if r["state"] == "resume" or (r["state"] == "fix_pr" and r.get("owner") == session)),
+                        None)
             if mine:
                 report["selection"] = mine
                 return report
@@ -525,6 +592,69 @@ class Board:
                 report = self.scan(session)
         raise TrackingError("The milestone changed during claim. Rescan with the same session ID.")
 
+    def handoff(self, number, session, to_session, expect_head):
+        if (type(number) is not int or number < 1
+                or not isinstance(session, str) or not SESSION.fullmatch(session)
+                or not isinstance(to_session, str) or not SESSION.fullmatch(to_session)
+                or session == to_session
+                or not isinstance(expect_head, str) or not SHA.fullmatch(expect_head)):
+            raise TrackingError("Supply a positive Issue number, distinct valid --session and --to IDs, and a 40-hex --expect-head SHA.")
+        gh = self.github
+        main = gh.branch("main")
+        if not main:
+            raise TrackingError("The authoritative main branch is unavailable.")
+        raw = gh.file_at(main, self.target.path("dispatch.json"))
+        if raw is None:
+            raise TrackingError("Publish the iteration dispatch manifest on main before transferring a branch.")
+        manifest = validate_manifest(json.loads(raw))
+        task = next((t for t in manifest["tasks"] if t["issue"] == number), None)
+        if task is None:
+            raise TrackingError(f"Issue #{number} is not registered in {self.target.path('dispatch.json')}.")
+        issue = gh.optional(f"issues/{number}")
+        if (issue is None or issue.get("state") != "open" or issue.get("state_reason") == "not_planned"
+                or (issue.get("milestone") or {}).get("number") != manifest["milestone"]):
+            raise TrackingError(f"Issue #{number} must be open in milestone #{manifest['milestone']} to transfer its branch.")
+        pin, _ = self.assignment(task, issue, main, {})
+        if not pin:
+            raise TrackingError(f"Issue #{number} does not have a verified execution dispatch on main.")
+        if exact_status(gh.file_at(main, self.target.path("outputs", task["slot"] + ".md"))) != "pending":
+            raise TrackingError(f"Slot {task['slot']} output is not Pending on main.")
+        pulls = gh.work_prs(task["branch"])
+        opened = [p for p in pulls if p["state"] == "open"]
+        if any(p.get("merged_at") for p in pulls) or (pulls and not opened):
+            raise TrackingError(f"Recover or reopen the work PR on {task['branch']} before transferring ownership.")
+        if len(opened) > 1:
+            raise TrackingError(f"Resolve the multiple open PRs on {task['branch']} before transferring ownership.")
+        pr_url, pr_number = None, None
+        if opened:
+            pull = gh.pull(opened[0]["number"])
+            if (pull["state"] != "open" or not same_repo_main(pull) or pull["head"]["ref"] != task["branch"]
+                    or (pull["head"].get("repo") or {}).get("full_name") != REPO
+                    or not declares_issue(pull.get("body"), number)):
+                raise TrackingError(f"Reconcile open PR #{pull['number']} with Issue #{number} and {task['branch']} before handoff.")
+            pr_url, pr_number = pull["html_url"], pull["number"]
+        current_head = gh.branch(task["branch"])
+        if not current_head:
+            raise TrackingError(f"Work branch {task['branch']} has not been claimed.")
+        if current_head != expect_head:
+            if gh.completed_handoff(self.target, task, pin, main, current_head, expect_head, session, to_session):
+                new_head = current_head
+            else:
+                raise TrackingError(f"Branch {task['branch']} is at {current_head}, expected {expect_head}.")
+        else:
+            current_owner = gh.owner(self.target, task, pin, main, current_head)
+            if current_owner != session:
+                raise TrackingError(f"Session {session} does not own {task['branch']} at {expect_head}.")
+            new_head = gh.transfer(self.target, task, pin, main, expect_head, session, to_session)
+        report = self.scan(session)
+        receipt = {"issue": number, "slot": task["slot"], "branch": task["branch"], "url": f"{WEB}/issues/{number}",
+                   "from": session, "owner": to_session, "previous_head": expect_head, "head": new_head,
+                   "branch_url": f"{WEB}/tree/{new_head}"}
+        if pr_url:
+            receipt.update(pr=pr_url, pr_number=pr_number)
+        report["handoff"] = receipt
+        return report
+
 
 def render(report):
     lines = [f"{report['directory']} on main {report['main']} · {report['state']}"]
@@ -546,6 +676,10 @@ def render(report):
                 lines.append(f"  Upstream #{upstream['issue']} {upstream['state']} · {upstream['action']} {links}")
         if row.get("error"):
             lines.append("  " + row["error"])
+    if handoff := report.get("handoff"):
+        details = [handoff["branch_url"], *([handoff["pr"]] if handoff.get("pr") else [])]
+        lines.append(f"Transferred #{handoff['issue']} ({handoff['branch']}) from {handoff['from']} to {handoff['owner']} "
+                     f"at {handoff['head']} · " + " · ".join(details))
     if receipt := report.get("claim_receipt"):
         lines.append(f"Branch {receipt['branch']} was reserved for #{receipt['issue']}. {receipt['action']} {receipt['url']}")
     if report.get("selection"):
@@ -559,10 +693,21 @@ def main(argv=None):
     parser.add_argument("iteration")
     parser.add_argument("--session", default=os.environ.get("GUI3_BOARD_SESSION"))
     parser.add_argument("--claim", action="store_true", help="Create or resume one canonical work branch")
+    parser.add_argument("--handoff", type=int, metavar="ISSUE", help="Transfer this Issue's work branch to --to at --expect-head")
+    parser.add_argument("--to", metavar="SESSION", help="Recipient session ID for --handoff")
+    parser.add_argument("--expect-head", metavar="SHA", help="Expected 40-hex branch tip SHA for --handoff")
     parser.add_argument("--json", action="store_true", help="Print the full report as JSON")
     args = parser.parse_args(argv)
     try:
-        report = Board(TRACK["Target"].parse(args.iteration), GitHub()).next(args.session, args.claim)
+        handoff_flags = (args.handoff is not None, args.to is not None, args.expect_head is not None)
+        if any(handoff_flags):
+            if args.claim or not all(handoff_flags) or not args.session:
+                raise TrackingError("Use --session, --handoff ISSUE, --to SESSION and --expect-head SHA together without --claim.")
+            report = Board(TRACK["Target"].parse(args.iteration), GitHub()).handoff(
+                args.handoff, args.session, args.to, args.expect_head
+            )
+        else:
+            report = Board(TRACK["Target"].parse(args.iteration), GitHub()).next(args.session, args.claim)
     except (TrackingError, OSError, KeyError, TypeError, ValueError) as error:
         print(f"Could not verify this board: {error}", file=sys.stderr)
         return 1
