@@ -5,13 +5,27 @@
     "01",
     "02",
     "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08"
+  ],
+  "dispatch_slots": [
+    "01",
+    "02",
+    "03",
     "04"
   ],
   "reviewers": {
     "01": "02",
     "02": "03",
     "03": "04",
-    "04": "01"
+    "04": "01",
+    "05": "01",
+    "06": "02",
+    "07": "03",
+    "08": "04"
   },
   "native_project": {
     "owner": "duongtu-codex",
@@ -125,6 +139,34 @@
       "source": "https://github.com/grafana/grafana/blob/42b201d154475377494f37f5e4f4acad0cde5d69/public/app/features/explore/ExploreQueryInspector.tsx#L101-L119",
       "boundary": "Trace ExploreQueryInspector’s Stats, Query, JSON and Data tabs inside ExploreDrawer, the extra Error tab when a response has errors, and the close callback. Scope the card to the inspector attached to one Explore pane.",
       "directory": "ideas/refs/apps/27-telemetry-eda--grafana--high-density-explore-query-inspector-time-series-logs-screenshots/containers/explore-query-inspector"
+    },
+    {
+      "key": "comparison/selection-inspectors",
+      "app": "OpenReel Video and Grafana",
+      "surface": "Selection and query inspectors",
+      "group": "Comparison",
+      "source": "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/84",
+      "boundary": "Compare how OpenReel’s clip selection and Grafana’s query response determine the visible inspector tabs, host and dismissal behavior. Cite both accepted evidence READMEs at their merge SHAs; record any behavior the sources leave open.",
+      "directory": "ideas/refs/comparisons/selection-inspectors"
+    },
+    {
+      "key": "comparison/docked-and-detached-tools",
+      "app": "SoundCraft and GridCraft",
+      "surface": "Detached and docked tool hosts",
+      "group": "Comparison",
+      "source": "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/80",
+      "boundary": "Compare the SoundCraft Mix window with the GridCraft worksheet task pane. Identify the owner of each tool, its relationship to the primary document and any verified focus, visibility or lifetime changes. Cite the two merged observation records.",
+      "directory": "ideas/refs/comparisons/docked-and-detached-tools"
     }
-  ]
+  ],
+  "dependencies": {
+    "comparison/selection-inspectors": [
+      "openreel-video/clip-inspector",
+      "grafana/explore-query-inspector"
+    ],
+    "comparison/docked-and-detached-tools": [
+      "soundcraft/separate-mix-window",
+      "gridcraft/task-pane"
+    ]
+  }
 }
