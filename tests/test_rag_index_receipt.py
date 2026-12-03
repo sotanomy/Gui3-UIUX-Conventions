@@ -160,6 +160,15 @@ class RevisionCheckTests(unittest.TestCase):
                 self.assertIs(receipts.is_ancestor(second, first), False)
                 self.assertEqual(receipts.resolve_revision("HEAD"), second)
 
+    def test_shallow_checkout_falls_back_to_github_compare(self):
+        missing = subprocess.CompletedProcess([], 128, stdout=b"")
+        with patch.object(receipts, "git", return_value=missing), \
+                patch.object(receipts, "gh", side_effect=["ahead\n", "behind\n", None]) as compare:
+            self.assertIs(receipts.is_ancestor(PLAN, SLOT03), True)
+            self.assertIs(receipts.is_ancestor(SLOT03, PLAN), False)
+            self.assertIsNone(receipts.is_ancestor(PLAN, QUEUE))
+        self.assertEqual(compare.call_count, 3)
+
 
 OUTPUT = """# Slot 01 output · Tokens packaging
 
@@ -227,10 +236,12 @@ class HandoffTests(unittest.TestCase):
             return self.state, [self.hit()], self.blob("complete")
         with patch.object(receipts, "search_handoff", side_effect=search), \
                 patch.object(receipts, "resolve_revision", return_value=PLAN), \
+                patch.object(receipts, "is_ancestor", side_effect=ancestor), \
+                patch("scripts.rag_search_github.read_blob", return_value=OUTPUT.format(status="complete").encode()), \
                 patch("builtins.print"):
-            code = receipts.main(["handoff", PATH, "--query", "Tokens packaging", "--at", PLAN, "--hosted"])
+            code = receipts.main(["handoff", PATH, "--at", PLAN, "--hosted"])
         self.assertEqual(code, 0)
-        self.assertEqual(calls, [(PATH, "complete", "Tokens packaging", 5, True)])
+        self.assertEqual(calls, [(PATH, "complete", "Slot 01 output · Tokens packaging", 5, True)])
         with self.assertRaises(SystemExit):
             receipts.main(["handoff", "control/iterations/0022/plan.md", "--query", "x"])
         with self.assertRaises(SystemExit):

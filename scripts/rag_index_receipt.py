@@ -243,9 +243,13 @@ def check_revision(name, limit):
 # Handoff verification (read-only) -------------------------------------------------------------
 
 def default_query(path, revision):
-    blob = git("cat-file", "blob", f"{revision}:{path}")
-    if blob is not None and blob.returncode == 0:
-        for line in blob.stdout.decode("utf-8", "replace").splitlines():
+    if __package__:
+        from .rag_search_github import read_blob
+    else:
+        from rag_search_github import read_blob
+    raw = read_blob(revision, path)
+    if raw is not None:
+        for line in raw.decode("utf-8", "replace").splitlines():
             if line.startswith("# "):
                 return line[2:].strip()
     raise SystemExit(f"Could not read a title from {path} at {revision}. Supply --query.")
