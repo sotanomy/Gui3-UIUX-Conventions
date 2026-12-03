@@ -2,7 +2,7 @@
 
 Planning revision [8d6b75d1b6ccb05a8162de837a82351e99aae2ae](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/8d6b75d1b6ccb05a8162de837a82351e99aae2ae).
 
-Ready 0 · Blocked 2 · Doing 1 · Review 2 · Accepted 9 · Total 14
+Ready 0 · Blocked 2 · Doing 0 · Review 3 · Accepted 9 · Total 14
 
 | Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation | Peer reviewer | Released attempts | Prerequisites |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Ready 0 · Blocked 2 · Doing 1 · Review 2 · Accepted 9 · Total 14
 | [gridcraft/task-pane](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/83) | Accepted | 02 | aa777599625442bd87294177102da8f9 | [#119](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/119) | [ed87c4250645b1dc7a949b205141fec55fe11251](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/ed87c4250645b1dc7a949b205141fec55fe11251/ideas/refs/apps/47-workbench--gridcraft--resizable-worksheet-task-pane-screenshots/containers/task-pane/README.md) | 3 | 03 | - | - |
 | [openreel-video/clip-inspector](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/84) | Accepted | 02 | 22763bf3dc5d4606bc56126e27c9dd13 | [#120](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/120) | [fc6726328d46db45c357fc5f4d1413548cffe6fe](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/fc6726328d46db45c357fc5f4d1413548cffe6fe/ideas/refs/apps/18-video-motion--openreel-video--webgpu-four-quadrant-timeline-isolated-clip-tabs-screenshots/containers/clip-inspector/README.md) | 3 | 03 | - | - |
 | [code-oss/banner](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/85) | Accepted | 02 | 5aa2f3dec971417bb60f75ad11152a4f | [#122](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/122) | [e8637d1d5f543c253c38e81b5a99ff58e35ccc48](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/e8637d1d5f543c253c38e81b5a99ff58e35ccc48/ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/banner/README.md) | 3 | 03 | - | - |
-| [materialcraft/graph-editor-panel](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/86) | Doing | 03 | c6bc591033544bbe931d93702fd17737 | - | - | 1 | 04 | - | - |
+| [materialcraft/graph-editor-panel](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/86) | Review | 03 | c6bc591033544bbe931d93702fd17737 | [#124](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/124) | - | 2 | 04 | - | - |
 | [grafana/explore-query-inspector](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/87) | Review | 02 | 8e41ec339ebb4d8ab854c9447814ecfb | [#123](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/123) | - | 2 | 03 | - | - |
 | [comparison/selection-inspectors](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/88) | Blocked | - | - | - | - | 0 | - | - | [openreel-video/clip-inspector](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/84) (Accepted), [grafana/explore-query-inspector](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/87) (Review) |
 | [comparison/docked-and-detached-tools](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/89) | Blocked | - | - | - | - | 0 | - | - | [soundcraft/separate-mix-window](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/80) (Review), [gridcraft/task-pane](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/83) (Accepted) |
