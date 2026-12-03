@@ -1,6 +1,6 @@
 # Iteration 0021 · Improve Zilliz retrieval from main
 
-The retrieval work below shipped in [PR #11](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/11). For the four subsequent assignments covering setup, GitHub tracking, CI and agent skills, open the [repository operations plan](repository-operations/plan.md), its [prompts](repository-operations/prompts/) and [outputs](repository-operations/outputs/).
+The retrieval work below shipped in [PR #11](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/11). The subsequent repository-operations work is complete. Its four slot PRs, final main build, r5 verification and hosted Zilliz results are linked in the [delivery record](repository-operations/plan.md#delivery-record) and [slot outputs](repository-operations/outputs/).
 
 **Objective.** Make source and verified iteration handoffs easier to retrieve, retain deterministic Git verification during an in-place index update, and identify results that differ from the local checkout.
 

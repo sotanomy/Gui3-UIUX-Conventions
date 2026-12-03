@@ -2,7 +2,7 @@
 
 Give a new contributor one verified way from checkout to first build, and give four agents a traceable route from an assignment on `main` through a reviewed PR to a tested handoff. Keep the four Drive collections discoverable as Latest Standard, Dev, Ideas and Control. [Repository map](../../../../README.md) · [Drive inventory](../../../../docs/drive-migration.md)
 
-**Status.** Planned for four executors. This planning amendment covers the repository operations follow-up requested for iteration 0021. The first four slots completed the retrieval project at `1f64ba7`. Their plan, prompts, outputs and verification are available at their original paths. The coordinator publishes the follow-up records now. Implementation and changes to GitHub settings belong to the subsequent work PRs. [Retrieval delivery](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/11) · [Starting tree](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/tree/1f64ba7c9a6aceac2eb76b481ca03792f44500c9)
+**Status.** Complete. The four repository-operations handoffs and their verification are filed below. Planning PR #12 published this follow-up after the original retrieval work shipped at `1f64ba7`. [Delivery record](#delivery-record) · [Planning PR](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/12) · [Earlier retrieval delivery](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/11)
 
 ## GitHub capabilities at the starting revision
 
@@ -32,9 +32,19 @@ Give a new contributor one verified way from checkout to first build, and give f
 3. Slot 01 hands the tested setup command to slot 03 for CI. Slot 02 can inspect existing checks immediately and uses slot 03's final check names before publishing merge guidance. Slot 04 can test with filed records and adds the tracking example after slot 02 supplies an Issue URL. Each executor replaces its own pending output with verified results, commit or PR, and any remaining owner.
 4. The coordinator runs the root package, release and Python suites, reviews all four diffs and closes the tracked work against the outputs merged to `main`. Verify the main-only Zilliz checkpoint, one hosted query for the follow-up and the published r5 digests. Link the build, search and release receipts in the work PR. The existing workflows read `ZILLIZ_URI`, `ZILLIZ_TOKEN` and `GEMINI_API_KEY` from repository Actions secrets.
 
-To find these assignments as soon as the planning merge is indexed, search the follow-up directory. Its four pending files can be retrieved with the currently supported options below. Slot 04 owns the narrower status filter.
+## Delivery record
+
+| Slot | Issue and work PR | Main merge | Verified delivery |
+| --- | --- | --- | --- |
+| [01 · Contributor setup](outputs/01.md) | [Issue #13](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/13) · [PR #19](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/19) | [`6d677da`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/6d677da4aba5da390cfbde0bdca45b8a2156861b) | Doctor, editor and dev container. Both hosted source jobs passed. |
+| [02 · GitHub tracking](outputs/02.md) | [Issue #14](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/14) · [PR #18](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/18) | [`61c07ae`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/61c07ae7d13350b1ebcaf779f05b42b2dcb6b4fd) | Replaying setup found the same four Issue IDs. The personal Project write returned a permission error. [Milestone #1](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/1) |
+| [03 · Build and release](outputs/03.md) | [Issue #15](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/15) · [PR #17](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/17) | [`08f04b3`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/08f04b3fc26223afca7938bc298576737465717e) | The integrated doctor passed on Linux and Windows. A separately downloaded Tokens artifact matched Git and the independent digest. [Main build](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/runs/47052316246) |
+| [04 · Agent rules and search](outputs/04.md) | [Issue #16](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/16) · [PR #20](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/20) | [`ea98d2f`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/ea98d2ff0679406ef5d685e7efca7f405feb99a3) | The validator exercises both layouts. Hosted searches returned the expected pending, completed and historical files. [Push sync](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/runs/47052939868) |
+
+The combined checkout passed the doctor, all 13 package identity checks, 10 root tests, 12 release fixtures and 60 Python tests. Tokens built 100 roles, passed 14 package tests and the offline consumer's export checks. GitHub passed its four repository checks on the integrated main commit. The r5 verify run checked all four published downloads and passed all 11 sections with zero findings. [Integrated checks](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/runs/47052939831) · [Tokens build artifact](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/runs/47052316246/artifacts/15693052650) · [r5 report](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/runs/47052399343/artifacts/15693731653)
+
+The hosted queries in slot 04's output record how this follow-up looked while its own verification was pending. After the closeout sync, the completed handoffs can be retrieved together.
 
 ```sh
-python3 scripts/rag_search.py "repository operations executor assignment" \
-  --dir control/iterations/0021/repository-operations/outputs --kind output --status all -k 4
+python3 scripts/rag_search.py "verified repository operations handoffs" --dir control/iterations/0021/repository-operations/outputs --kind output --status complete -k 40
 ```
