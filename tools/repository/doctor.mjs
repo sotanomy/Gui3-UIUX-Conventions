@@ -237,8 +237,6 @@ function checkNpm({
   const present = Boolean(version);
   const capable = Boolean(version && compareVersions(version, SUPPORTED_VERSIONS.npm) >= 0);
 
-  const npm12Plus = Boolean(version && compareVersions(version, '12.0.0') >= 0);
-
   return {
     id: 'npm',
     label: 'npm',
@@ -250,9 +248,7 @@ function checkNpm({
     status: present && capable ? 'ok' : 'fail',
     version,
     summary: present && capable
-      ? (npm12Plus
-        ? `${version} (meets >=${SUPPORTED_VERSIONS.npm} for root checks and npm pack; note: gui3-tokens check:pack expects npm 10-11 pack --json array)`
-        : `${version} (meets >=${SUPPORTED_VERSIONS.npm}; offline scripts, npm pack and check:pack ready)`)
+      ? `${version} (meets >=${SUPPORTED_VERSIONS.npm}; offline scripts, npm pack and check:pack ready)`
       : present
         ? `found ${version}; requires npm >=${SUPPORTED_VERSIONS.npm}`
         : `unable to run npm --version (requires npm >=${SUPPORTED_VERSIONS.npm})`,
