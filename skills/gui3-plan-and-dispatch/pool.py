@@ -21,6 +21,7 @@ SHA = r"[0-9a-f]{40}"
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 SESSION = r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}"
 STATES = ("Ready", "Doing", "Review", "Accepted")
+REPAIR_REASONS = ("checks-failed", "changes-requested", "conflict")
 SLOTS = tuple(f"{number:02}" for number in range(1, 9))
 
 
@@ -130,6 +131,10 @@ class Card(NamedTuple):
     released: tuple = ()
     accepted_by: str = ""
 
+    @property
+    def authors(self):
+        return {self.slot, *(attempt.split("/", 1)[0] for attempt in self.released)}
+
 
 def prerequisite_links(rows, parents):
     return ", ".join(f"[{parent}]({WEB}/issues/{rows[parent].issue}) ({rows[parent].state})" for parent in parents)
@@ -207,7 +212,8 @@ def parse_board(text, manifest, cards):
             if (ready and (slot, session) != ("-", "-")
                     or not ready and (slot not in manifest["workers"] or not re.fullmatch(SESSION, session))
                     or (reviewers and state == "Accepted" and (peer == slot or peer not in (*reviewers, "coordinator")))
-                    or (state in ("Review", "Accepted")) != bool(pr_link)
+                    or (state in ("Review", "Accepted") and not pr_link)
+                    or (pr_link and (ready or (state == "Doing" and not reviewers)))
                     or (not evidence_link if state == "Accepted" else merge != "-")):
                 raise ValueError(f"Inconsistent ownership or evidence for {issue_link[1]}.")
             rows[issue_link[1]] = Card(int(issue_link[2]), state, "" if ready else slot, "" if ready else session,
@@ -253,6 +259,40 @@ def pull_target(rows, slot, session, workers):
     return next((key for key, row in rows.items() if row.state == "Ready"), None), "claim"
 
 
+def check_new_lease(rows, key, slot, session):
+    if any(name != key and row.state == "Doing" and row.slot == slot for name, row in rows.items()):
+        raise ValueError(f"Slot {slot} already holds a Doing card.")
+    if any(row.session == session or any(lease.endswith("/" + session) for lease in row.released) for row in rows.values()):
+        raise ValueError("Use a fresh session ID for this card.")
+
+
+def repair_lease(rows, key, slot, session, pr, reason, takeover, expect_generation, workers):
+    row = rows[key]
+    check_session(slot, session, workers)
+    if reason not in REPAIR_REASONS:
+        raise ValueError("Choose a repair reason from " + ", ".join(REPAIR_REASONS) + ".")
+    if row.state not in ("Review", "Doing") or not row.pr:
+        raise ValueError(f"{key} is {row.state}. Repair needs a submitted Review card or an existing repair lease.")
+    if type(pr) is not int or pr != row.pr:
+        raise ValueError(f"Repair {key} with its original PR #{row.pr}.")
+    if takeover != (expect_generation is not None):
+        raise ValueError("Supply --takeover and --expect-generation together.")
+    if expect_generation is not None and (type(expect_generation) is not int or expect_generation < 0):
+        raise ValueError("--expect-generation must be a nonnegative integer.")
+    owner = f"{key} is {row.state} for slot {row.slot} at generation {row.generation}"
+    if row.state == "Doing" and (row.slot, row.session) == (slot, session):
+        # The successful write advanced the generation named in the original request.
+        if takeover and expect_generation not in (row.generation - 1, row.generation):
+            raise ValueError(f"{owner}. Expected generation {expect_generation} is stale.")
+        return row
+    if (row.slot != slot or row.state == "Doing") and not takeover:
+        raise ValueError(f"{owner}. To take over, supply --takeover --expect-generation {row.generation}.")
+    if takeover and expect_generation != row.generation:
+        raise ValueError(f"{owner}. Expected generation {expect_generation} is stale.")
+    check_new_lease(rows, key, slot, session)
+    return row._replace(state="Doing", slot=slot, session=session, released=(*row.released, f"{row.slot}/{row.session}"))
+
+
 def transition(rows, key, action, slot, session, pr, workers, reviewers=None, cover_for=None):
     row = rows[key]
     if action == "accept":
@@ -260,6 +300,8 @@ def transition(rows, key, action, slot, session, pr, workers, reviewers=None, co
             raise ValueError(f"{key} must be submitted for this PR before acceptance.")
         if reviewers:
             preferred = reviewers[row.slot]
+            if slot in row.authors:
+                raise ValueError(f"An author cannot accept {key}. Use an independent designated reviewer or cover for {preferred}.")
             covering = cover_for == preferred and slot in (*workers, "coordinator") and slot != row.slot
             if (slot != preferred or cover_for is not None) and not covering:
                 raise ValueError(f"Use designated reviewer {preferred} or an independent reviewer with --cover-for {preferred}.")
@@ -274,10 +316,7 @@ def transition(rows, key, action, slot, session, pr, workers, reviewers=None, co
             return row
         if row.state != "Ready":
             raise ValueError(f"{key} is {row.state} for slot {row.slot}. Read status and choose a Ready card.")
-        if any(r.state == "Doing" and r.slot == slot for r in rows.values()):
-            raise ValueError(f"Slot {slot} already holds a Doing card.")
-        if any(r.session == session or any(lease.endswith("/" + session) for lease in r.released) for r in rows.values()):
-            raise ValueError("Use a fresh session ID for this card.")
+        check_new_lease(rows, key, slot, session)
         return row._replace(state="Doing", slot=slot, session=session)
     if action == "release" and row.state == "Ready":
         if reviewers and f"{slot}/{session}" not in row.released:
@@ -288,9 +327,13 @@ def transition(rows, key, action, slot, session, pr, workers, reviewers=None, co
     if not mine or row.state != "Doing":
         raise ValueError(f"This slot and session do not own {key} in Doing.")
     if action == "release":
+        if row.pr:
+            raise ValueError(f"Repair lease for PR #{row.pr} must be resubmitted or taken over.")
         released = (*row.released, f"{slot}/{session}") if reviewers else ()
         return Card(row.issue, generation=row.generation, released=released)
     if action == "submit" and type(pr) is int and pr > 0:
+        if row.pr and pr != row.pr:
+            raise ValueError(f"Resubmit {key} with its original PR #{row.pr}.")
         return row._replace(state="Review", pr=pr)
     raise ValueError("Supply a positive work PR number for submission.")
 
@@ -417,12 +460,16 @@ class Pool:
         extend_pool = run_path(str(Path(__file__).with_name("pool_extension.py")))["extend_pool"]
         return extend_pool(self, pin, issues)
 
-    def evidence(self, key, pr, require_merge, producer=None):
+    def main_pull(self, pr):
         pull = self.api(f"pulls/{pr}")
-        merge = pull.get("merge_commit_sha") or ""
         base = pull["base"]
         if base["ref"] != "main" or base["repo"]["full_name"] != REPO:
             raise ValueError(f"PR #{pr} must target {REPO} main.")
+        return pull
+
+    def evidence(self, key, pr, require_merge, producer=None, *, authors=()):
+        pull = self.main_pull(pr)
+        merge = pull.get("merge_commit_sha") or ""
         if require_merge and (not pull.get("merged") or not re.fullmatch(SHA, merge)):
             raise ValueError(f"PR #{pr} must be merged into {REPO} main.")
         if not pull.get("merged") and pull.get("state") != "open":
@@ -430,7 +477,7 @@ class Pool:
         prefix = self.cards[key]["directory"] + "/"
         path = prefix + "README.md"
         dispatch = self.manifest.get("dispatch_slots", self.manifest["workers"])
-        output = f"{self.folder}/outputs/{producer}.md" if producer in dispatch else None
+        outputs = {f"{self.folder}/outputs/{slot}.md" for slot in dispatch if slot == producer or slot in authors}
         delivered = False
         page = 1
         while True:
@@ -439,7 +486,7 @@ class Pool:
                 if self.reviewers:
                     names = [item["filename"]] + ([item["previous_filename"]] if "previous_filename" in item else [])
                     for name in names:
-                        if not name.startswith(prefix) and name != output:
+                        if not name.startswith(prefix) and name not in outputs:
                             raise ValueError(f"PR #{pr} changes {name} outside the scope of {key}.")
                 if item["filename"] == path and item["status"] != "removed":
                     delivered = True
@@ -508,7 +555,8 @@ class Pool:
             return f"{receipt}\n{repair}"
         return f"Project synchronized for {key}.\n{receipt}" if explicit else receipt
 
-    def run(self, action, key=None, slot=None, session=None, pr=None, cover_for=None):
+    def run(self, action, key=None, slot=None, session=None, pr=None, cover_for=None, *,
+            reason=None, takeover=False, expect_generation=None):
         first_generation = verified_merge = checked_pin = None
         # Leave room for every other worker to win one write in the same burst.
         for _ in range(max(6, len(self.manifest["workers"]) + 1)):
@@ -540,7 +588,15 @@ class Pool:
             if operation == "claim" and row.state == "Blocked":
                 parents = [p for p in self.dependencies[key] if rows[p].state != "Accepted"]
                 raise ValueError(f"{key} is Blocked. Waiting for {prerequisite_links(rows, parents)}.")
-            updated = transition(rows, key, operation, slot, session, pr, self.manifest["workers"], self.reviewers, cover_for)
+            if operation == "repair":
+                if not self.reviewers:
+                    raise ValueError("Repair requires a schema 2 pool with recorded released attempts.")
+                updated = repair_lease(rows, key, slot, session, pr, reason, takeover, expect_generation, self.manifest["workers"])
+                pull = self.main_pull(pr)
+                if pull.get("merged") is not False or pull.get("state") != "open":
+                    raise ValueError(f"Repair requires PR #{pr} to be open and unmerged.")
+            else:
+                updated = transition(rows, key, operation, slot, session, pr, self.manifest["workers"], self.reviewers, cover_for)
             if updated != row:
                 # A keyed operation fences the original generation. A pull chooses again on each conflict.
                 if action != "pull" and first_generation is not None and row.generation != first_generation:
@@ -549,7 +605,7 @@ class Pool:
                 if action == "accept":
                     self.card_issue(key, row.issue)
                 if action in ("submit", "accept") and verified_merge is None:
-                    verified_merge = self.evidence(key, pr, require_merge=action == "accept", producer=row.slot)
+                    verified_merge = self.evidence(key, pr, require_merge=action == "accept", authors=row.authors)
                 if action == "accept":
                     updated = updated._replace(merge=verified_merge)
                 rows[key] = updated._replace(generation=row.generation + 1)
@@ -559,12 +615,19 @@ class Pool:
                         if child_row.state == "Blocked" and all(rows[p].state == "Accepted" for p in self.dependencies[child]):
                             rows[child] = child_row._replace(state="Ready", generation=child_row.generation + 1)
                 try:
-                    head = self.put(pin, rows, f"{action.capitalize()} research card {key}", blob)
+                    message = f"{action.capitalize()} research card {key}"
+                    if action == "repair":
+                        message += f" ({reason})"
+                    head = self.put(pin, rows, message, blob)
                 except ApiError as error:
                     if error.status not in (409, 422):
                         raise
                     continue
             receipt = self.receipt(key, rows[key], head)
+            if action == "repair":
+                receipt += f" · repair reason {reason}"
+                if updated == row:
+                    return receipt
             if action == "release" and self.reviewers:
                 receipt += f" · released by slot {slot} · session {session}"
             if action == "accept":
@@ -588,17 +651,21 @@ def main():
         command.add_argument("--issues", type=Path, required=True)
     commands.add_parser("status").add_argument("--slot", help="Show this peer's Doing card and incoming reviews")
     commands.add_parser("sync").add_argument("key")
-    for action in ("pull", "claim", "release", "submit", "accept"):
+    for action in ("pull", "claim", "release", "submit", "accept", "repair"):
         command = commands.add_parser(action)
         if action != "pull":
             command.add_argument("key")
         command.add_argument("--slot", required=action != "accept")
         if action != "accept":
             command.add_argument("--session", required=True)
-        if action in ("submit", "accept"):
+        if action in ("submit", "accept", "repair"):
             command.add_argument("--pr", type=int, required=True)
         if action == "accept":
             command.add_argument("--cover-for", metavar="DESIGNATED", help="Record an independent substitute for this reviewer")
+        if action == "repair":
+            command.add_argument("--reason", choices=REPAIR_REASONS, required=True)
+            command.add_argument("--takeover", action="store_true")
+            command.add_argument("--expect-generation", type=int)
     args = vars(parser.parse_args())
     folder = PurePosixPath(args.pop("iteration"))
     if folder.is_absolute() or ".." in folder.parts:

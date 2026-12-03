@@ -45,6 +45,7 @@ class GitHub:
         self.config = deepcopy(config)
         self.head = None
         self.versions = {}
+        self.commit_messages = []
         self.before_put = None
         self.issues = {n: dict(number=n, state="open", body=f"<!-- gui3-container-card: {card['key']} -->\nDetails.")
                        for n, card in enumerate(config["cards"], 11)}
@@ -90,6 +91,7 @@ class GitHub:
                 raise pool.ApiError(409, route)
             self.head = f"{len(self.versions) + 1:040x}"
             self.versions[self.head] = base64.b64decode(payload["content"]).decode()
+            self.commit_messages.append(payload["message"])
             return {"commit": {"sha": self.head}}
         if route == "pulls/24":
             return self.pull
@@ -133,6 +135,10 @@ class ResearchPoolTests(unittest.TestCase):
         self.pool.run("release", PANEL, "02", "legacy")
         with self.assertRaisesRegex(ValueError, "schema 2"):
             self.pool.run("pull", slot="02", session="schema-one")
+        head = self.github.head
+        with self.assertRaisesRegex(ValueError, "schema 2"):
+            self.pool.run("repair", PANEL, "02", "legacy-repair", 24, reason="checks-failed")
+        self.assertEqual(self.github.head, head)
 
     def test_initialization_replays_without_erasing_work(self):
         self.pool.run("claim", PANEL, "02", "first")
@@ -321,6 +327,9 @@ class PeerGitHub(GitHub):
         self.prs = {card["key"]: 101 + i for i, card in enumerate(config["cards"])}
         self.paths = {self.prs[card["key"]]: card["directory"] + "/README.md" for card in config["cards"]}
         self.changed = {pr: [[{"filename": path, "status": "added"}]] for pr, path in self.paths.items()}
+        self.pulls = {pr: {"state": "closed", "merged": True,
+                           "base": {"ref": "main", "repo": {"full_name": pool.REPO}},
+                           "merge_commit_sha": f"{pr:040x}"} for pr in self.paths}
 
     def __call__(self, route, method="GET", payload=None):
         if route.startswith("pulls/"):
@@ -330,8 +339,7 @@ class PeerGitHub(GitHub):
                 raise pool.ApiError(404, route)
             if files:
                 return self.changed[pr][int(files.rsplit("=", 1)[1]) - 1]
-            return {"merged": True, "base": {"ref": "main", "repo": {"full_name": pool.REPO}},
-                    "merge_commit_sha": f"{pr:040x}"}
+            return self.pulls[pr]
         if route.startswith("contents/") and "/README.md?ref=" in route:
             path, sha = route.removeprefix("contents/").split("?ref=")
             if self.paths.get(int(sha, 16)) != path:
@@ -353,6 +361,167 @@ class PeerPoolTests(unittest.TestCase):
 
     def accept(self, key, slot, **kwargs):
         return self.pool.run("accept", key, slot, pr=self.gh.prs[key], **kwargs)
+
+    def review_for_repair(self, cfg, projection=None):
+        self.open_pool(cfg, projection)
+        pr = self.gh.prs[PANEL]
+        self.gh.pulls[pr].update(merged=False, state="open")
+        self.submit(PANEL, "01")
+        return pr
+
+    def test_two_repairs_race_for_one_pr_and_the_loser_can_pull_independent_work(self):
+        dependent = "comparison/panel"
+        cfg = peer_manifest((PANEL, DRAWER, dependent))
+        cfg["dependencies"] = {dependent: [PANEL]}
+        pr = self.review_for_repair(cfg)
+        generation = self.pool.read_state(PANEL)[1].generation
+        writes = len(self.gh.versions)
+        barrier, lock, worker = Barrier(2), Lock(), local()
+
+        def concurrent_api(route, method="GET", payload=None):
+            if method == "PUT" and not getattr(worker, "arrived", False):
+                worker.arrived = True
+                barrier.wait(timeout=5)
+            with lock:
+                return self.gh(route, method, payload)
+
+        def compete(slot):
+            client = pool.Pool(FOLDER, self.config, concurrent_api)
+            try:
+                return client.run("repair", PANEL, slot, f"repair-{slot}", pr, reason="conflict",
+                                  takeover=True, expect_generation=generation), ""
+            except ValueError as error:
+                return "", str(error)
+
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            results = dict(zip(("02", "03"), executor.map(compete, ("02", "03"))))
+        repaired = self.pool.read_state(PANEL)[1]
+        self.assertEqual((repaired.state, repaired.pr, repaired.generation), ("Doing", pr, generation + 1))
+        self.assertEqual(len(self.gh.versions), writes + 1)
+        self.assertIn("conflict", self.gh.commit_messages[-1])
+        winner = repaired.slot
+        loser, = set(results) - {winner}
+        self.assertIn("conflict", results[winner][0])
+        self.assertIn(f"slot {winner}", results[loser][1])
+        self.assertEqual(self.pool.read_state(dependent)[1].state, "Blocked")
+        self.assertIn(f"{DRAWER} Doing", self.pool.run("pull", slot=loser, session=f"other-{loser}"))
+        self.assertEqual(self.pool.read_state(dependent)[1].state, "Blocked")
+
+    def test_repair_rejects_bad_state_pr_reason_or_session_without_a_write(self):
+        self.open_pool()
+        pr = self.gh.prs[PANEL]
+        self.gh.pulls[pr].update(state="open", merged=False)
+
+        def reject(message, **overrides):
+            args = dict(slot="01", session="new-repair", pr=pr, reason="checks-failed")
+            head = self.gh.head
+            with self.assertRaisesRegex(ValueError, message):
+                self.pool.run("repair", PANEL, **{**args, **overrides})
+            self.assertEqual(self.gh.head, head)
+
+        reject("Ready")
+        self.pool.run("claim", PANEL, "01", "original")
+        reject("Doing")
+        self.pool.run("submit", PANEL, "01", "original", pr)
+        reject("repair reason", reason="unknown")
+        reject("original PR", pr=pr + 1)
+        reject("fresh session", session="original")
+        reject("takeover", slot="02")
+        reject("expect-generation", slot="02", takeover=True)
+        reject("expect-generation", slot="02", expect_generation=2)
+        self.pool.run("claim", DRAWER, "01", "another-card")
+        reject("already holds")
+        self.pool.run("release", DRAWER, "01", "another-card")
+        reject("fresh session", session="another-card")
+        pull = self.gh.pulls[pr]
+        for state, merged in (("closed", False), ("closed", True)):
+            pull.update(state=state, merged=merged)
+            reject("open and unmerged")
+        pull.update(state="open", merged=False)
+        for repo, ref in ((pool.REPO, "dev"), ("another/repo", "main")):
+            pull["base"] = {"ref": ref, "repo": {"full_name": repo}}
+            reject("must target")
+        pull.update(state="closed", merged=True, base={"ref": "main", "repo": {"full_name": pool.REPO}})
+        self.accept(PANEL, "02")
+        reject("Accepted")
+
+    def test_repair_retry_and_takeover_fence_every_displaced_attempt(self):
+        pr = self.review_for_repair(peer_manifest())
+        original = self.pool.read_state(PANEL)[1]
+        own = self.pool.run("repair", PANEL, "01", "own", pr, reason="checks-failed")
+        repaired = self.pool.read_state(PANEL)[1]
+        self.assertEqual(repaired.released, ("01/attempt-01",))
+        self.assertEqual(repaired.generation, original.generation + 1)
+        self.assertIn(f"{pool.WEB}/issues/{original.issue}", own)
+        self.assertIn(f"{pool.WEB}/pull/{pr}", own)
+        head = self.gh.head
+        self.assertEqual(own, self.pool.run("repair", PANEL, "01", "own", pr, reason="checks-failed"))
+        with self.assertRaisesRegex(ValueError, "takeover"):
+            self.pool.run("repair", PANEL, "01", "different-session", pr, reason="conflict")
+        takeover = dict(slot="02", session="replacement", pr=pr, reason="changes-requested", takeover=True)
+        with self.assertRaisesRegex(ValueError, "stale"):
+            self.pool.run("repair", PANEL, **takeover, expect_generation=original.generation)
+        self.assertEqual(self.gh.head, head)
+        won = self.pool.run("repair", PANEL, **takeover, expect_generation=repaired.generation)
+        head = self.gh.head
+        row = self.pool.read_state(PANEL)[1]
+        self.assertEqual((row.issue, row.pr, row.slot, row.session), (original.issue, pr, "02", "replacement"))
+        self.assertEqual(row.released, ("01/attempt-01", "01/own"))
+        self.assertEqual(row.generation, repaired.generation + 1)
+        self.assertEqual(won, self.pool.run("repair", PANEL, **takeover, expect_generation=repaired.generation))
+        with self.assertRaisesRegex(ValueError, "stale"):
+            self.pool.run("repair", PANEL, **takeover, expect_generation=original.generation)
+        for old in ("attempt-01", "own"):
+            for action in ("submit", "release"):
+                with self.subTest(old=old, action=action), self.assertRaisesRegex(ValueError, "do not own"):
+                    self.pool.run(action, PANEL, "01", old, pr)
+            with self.assertRaisesRegex(ValueError, "fresh session"):
+                self.pool.run("repair", PANEL, "01", old, pr, reason="conflict", takeover=True, expect_generation=row.generation)
+            self.assertIn("was released", self.pool.run("pull", slot="01", session=old))
+        self.assertEqual(self.gh.head, head)
+
+    def test_repair_resubmits_same_pr_admits_author_outputs_and_unblocks_only_after_independent_acceptance(self):
+        dependent = "comparison/panel"
+        cfg = peer_manifest((PANEL, dependent))
+        cfg.update(dependencies={dependent: [PANEL]}, dispatch_slots=["01", "04"], native_project={"owner": "test", "number": 3})
+        projected = []
+        pr = self.review_for_repair(cfg, lambda q, k: projected.append((k, q.read_state(k)[1].state)))
+        projected.clear()
+        for slot in ("02", "04"):
+            generation = self.pool.read_state(PANEL)[1].generation
+            self.pool.run("repair", PANEL, slot, f"fix-{slot}", pr, reason="conflict", takeover=True,
+                          expect_generation=generation)
+        self.assertEqual(projected, [(PANEL, "Doing"), (PANEL, "Doing")])
+        self.pool.run("repair", PANEL, "04", "fix-04", pr, reason="conflict")
+        self.assertEqual(len(projected), 2)
+        head = self.gh.head
+        with self.assertRaisesRegex(ValueError, "resubmitted or taken over"):
+            self.pool.run("release", PANEL, "04", "fix-04")
+        with self.assertRaisesRegex(ValueError, "original PR"):
+            self.pool.run("submit", PANEL, "04", "fix-04", pr + 1)
+        files = self.gh.changed[pr][0]
+        for author in ("01", "04"):
+            files.append({"filename": f"{FOLDER}/outputs/{author}.md", "status": "modified"})
+        for excluded in ("02", "03"):
+            files.append({"filename": f"{FOLDER}/outputs/{excluded}.md", "status": "modified"})
+            with self.assertRaisesRegex(ValueError, "outside the scope"):
+                self.pool.run("submit", PANEL, "04", "fix-04", pr)
+            files.pop()
+        self.assertEqual(self.gh.head, head)
+        self.pool.run("submit", PANEL, "04", "fix-04", pr)
+        self.assertEqual((self.pool.read_state(PANEL)[1].state, self.pool.read_state(dependent)[1].state), ("Review", "Blocked"))
+        head = self.gh.head
+        self.gh.pulls[pr].update(state="closed", merged=True)
+        for author in ("01", "02", "04"):
+            with self.subTest(author=author), self.assertRaisesRegex(ValueError, "author"):
+                self.accept(PANEL, author, cover_for=None if author == "01" else "01")
+        self.assertEqual(self.gh.head, head)
+        self.accept(PANEL, "03", cover_for="01")
+        accepted = self.gh.head
+        self.assertEqual(self.pool.read_state(dependent)[1], pool.Card(12, "Ready", generation=1))
+        self.accept(PANEL, "03", cover_for="01")
+        self.assertEqual(self.gh.head, accepted)
+        self.assertEqual(self.pool.read_state(PANEL)[1].accepted_by, "03")
 
     def test_contending_pulls_commit_one_distinct_lease_per_worker(self):
         for count in (4, 8):
