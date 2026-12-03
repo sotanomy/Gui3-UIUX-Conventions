@@ -2,11 +2,11 @@
 
 Planning revision [8d6b75d1b6ccb05a8162de837a82351e99aae2ae](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/8d6b75d1b6ccb05a8162de837a82351e99aae2ae).
 
-Ready 6 · Blocked 2 · Doing 2 · Review 4 · Accepted 0 · Total 14
+Ready 6 · Blocked 2 · Doing 2 · Review 3 · Accepted 1 · Total 14
 
 | Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation | Peer reviewer | Released attempts | Prerequisites |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [code-oss/activity-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/76) | Review | 02 | 5ce983dc4d2e43cba7f182b05d18b083 | [#113](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/113) | - | 2 | 03 | - | - |
+| [code-oss/activity-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/76) | Accepted | 02 | 5ce983dc4d2e43cba7f182b05d18b083 | [#113](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/113) | [dac3dea473896f9c9d2a2c7335928ca9610e8a90](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/dac3dea473896f9c9d2a2c7335928ca9610e8a90/ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/activity-bar/README.md) | 3 | 03 | - | - |
 | [lightcraft/photo-filmstrip](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/77) | Review | 02 | fdb3739a3b324e1596ad47bc99bc7080 | [#114](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/114) | - | 2 | 03 | - | - |
 | [bruno/request-response-split](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/78) | Review | 02 | beb44f4d78eb47e683fd51ceca52bd48 | [#115](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/115) | - | 2 | 03 | - | - |
 | [code-oss/status-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/79) | Review | 02 | c14dde950395451694c99c01b7b7a501 | [#116](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/116) | - | 2 | 03 | - | - |
