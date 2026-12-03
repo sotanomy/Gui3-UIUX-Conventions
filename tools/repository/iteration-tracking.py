@@ -20,6 +20,10 @@ unmarked milestone with the planned title are reported with their URLs; `--apply
 then refuses to write anything. For each Issue the report lists the PRs that close it,
 their merge SHAs and the slot output path with its status on main.
 
+For a read-only planning snapshot of a native GitHub milestone, use
+`milestone NUMBER [--repo OWNER/NAME] [--json FILE]`. It reports open Issues with
+visible outstanding prerequisites, open Issues that have none, and closed Issues.
+
 Preview is the default and sends GET requests and GraphQL queries only. `--apply`
 creates the missing milestone, creates missing Issues with the `agent-task` label and
 attaches the milestone to matched Issues that have none.
@@ -252,6 +256,15 @@ class GhClient:
 
     def issues(self):
         return [item for item in self._pages("issues?state=all") if "pull_request" not in item]
+
+    def milestone(self, number):
+        return self._json(["api", f"repos/{self.repo}/milestones/{number}"])
+
+    def milestone_issues(self, number):
+        return [item for item in self._pages(f"issues?milestone={number}&state=all") if "pull_request" not in item]
+
+    def prerequisites(self, issue):
+        return self._pages(f"issues/{issue}/dependencies/blocked_by")
 
     def linked_prs(self, numbers):
         """PRs that close each Issue, then other same-repository PRs that mention it."""
@@ -649,7 +662,8 @@ def default_repo():
 
 
 def parse_args(argv):
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
+                                     epilog="Read a native milestone with: iteration-tracking.py milestone NUMBER")
     parser.add_argument("target", help="control/iterations/NNNN[/<follow-up>] or NNNN[/<follow-up>]")
     parser.add_argument("--apply", action="store_true", help="create missing records (default: preview)")
     parser.add_argument("--check", action="store_true", help="exit 3 when a preview would create or update records")
@@ -667,8 +681,78 @@ def parse_args(argv):
     return args
 
 
+def output_report(report, json_file, out, formatter):
+    if json_file == "-":
+        json.dump(report, out, indent=2)
+        out.write("\n")
+    else:
+        print(formatter(report), file=out)
+        if json_file:
+            Path(json_file).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+
+def milestone_overview(github, number):
+    milestone = short_milestone(github.milestone(number))
+    counts = {"unblocked": 0, "waiting": 0, "closed": 0}
+    rows = []
+    for issue in sorted(github.milestone_issues(number), key=lambda item: item["number"]):
+        status = issue["state"]
+        if status not in ("open", "closed"):
+            raise TrackingError(f"Unexpected state for Issue #{issue['number']}: {status}")
+        outstanding = []
+        if status == "open":
+            for parent in github.prerequisites(issue["number"]):
+                if parent.get("state") not in ("open", "closed"):
+                    raise TrackingError(f"Could not determine a prerequisite state for Issue #{issue['number']}")
+                if parent["state"] == "open":
+                    outstanding.append(short_issue(parent))
+            summary = issue.get("issue_dependencies_summary") or {}
+            if summary.get("blocked_by", 0) > len(outstanding):
+                raise TrackingError(f"GitHub reports more open prerequisites for Issue #{issue['number']} "
+                                    "than this account can currently read. Check access and retry.")
+            status = "waiting" if outstanding else "unblocked"
+        counts[status] += 1
+        rows.append({**short_issue(issue), "planning_status": status, "open_prerequisites": outstanding})
+    return {"repo": github.repo, "milestone": milestone, "counts": counts, "issues": rows}
+
+
+def render_milestone(report):
+    milestone = report["milestone"]
+    totals = " · ".join(f"{name.capitalize()} {count}" for name, count in report["counts"].items())
+    lines = [f"Milestone #{milestone['number']} · {milestone['title']} · {milestone['url']}", totals]
+    for issue in report["issues"]:
+        lines.append(f"{issue['planning_status'].capitalize()} · #{issue['number']} {issue['title']} · {issue['url']}")
+        for parent in issue["open_prerequisites"]:
+            lines.append(f"  Waiting for {parent['title']} · {parent['url']}")
+    return "\n".join(lines)
+
+
+def milestone_command(argv, out, err):
+    parser = argparse.ArgumentParser(prog="iteration-tracking.py milestone",
+                                     description="Read one milestone and its native Issue prerequisites.")
+    parser.add_argument("number", type=int, help="Repository milestone number")
+    parser.add_argument("--repo", help="OWNER/NAME (default: the checkout's GitHub repository)")
+    parser.add_argument("--json", metavar="FILE", help="write the JSON report to FILE ('-' for stdout)")
+    args = parser.parse_args(argv)
+    if args.number < 1:
+        parser.error("Choose a positive milestone number")
+    try:
+        repo = args.repo or default_repo()
+        if not re.fullmatch(r"[a-zA-Z0-9-]+/[a-zA-Z0-9._-]+", repo) or repo.split("/")[1] in (".", ".."):
+            raise TrackingError("Use OWNER/NAME for the repository")
+        report = milestone_overview(GhClient(repo), args.number)
+        output_report(report, args.json, out, render_milestone)
+    except (TrackingError, OSError, ValueError) as error:
+        print(f"iteration-tracking: {error}", file=err)
+        return 1
+    return 0
+
+
 def main(argv=None, out=sys.stdout, err=sys.stderr):
-    args = parse_args(sys.argv[1:] if argv is None else argv)
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["milestone"]:
+        return milestone_command(argv[1:], out, err)
+    args = parse_args(argv)
     try:
         target = Target.parse(args.target)
         if args.fixture:
@@ -682,13 +766,7 @@ def main(argv=None, out=sys.stdout, err=sys.stderr):
     except (TrackingError, OSError, ValueError) as error:
         print(f"iteration-tracking: {error}", file=err)
         return 1
-    if args.json == "-":
-        json.dump(report, out, indent=2)
-        out.write("\n")
-    else:
-        print(render(report), file=out)
-        if args.json:
-            Path(args.json).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    output_report(report, args.json, out, render)
     if report["conflicts"]:
         return 2
     if args.check and report["pending_changes"]:

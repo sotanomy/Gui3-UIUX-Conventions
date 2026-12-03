@@ -6,9 +6,13 @@ This is the coordinator's planning backlog for the shared GitHub Project. It cov
 
 ## What a session receives
 
-Send the assignment Issue URL. It identifies the repository, Project view, milestone and mode. A planning assignment inspects the listed tasks, allowed paths, acceptance checks and prerequisite Issues. An execution assignment also links a published runnable queue and its revision. The executor claims through that queue, works on one branch per card, submits its PR, checks for reviews and pulls again. [Planning and dispatch skill](../../skills/gui3-plan-and-dispatch/SKILL.md)
+Send the scoped Project view URL for planning or the assignment Issue URL for execution. Identify the repository and milestone from that view or Issue. A planning assignment inspects the listed tasks, allowed paths, acceptance checks and prerequisite Issues. An execution assignment also links a published runnable queue and its revision. The executor claims through that queue, works on one branch per card, submits its PR, checks for reviews and pulls again. [Planning and dispatch skill](../../skills/gui3-plan-and-dispatch/SKILL.md)
 
-The coordinator will publish a reusable short prompt and a read-only milestone command. The command will list the prerequisite Issues behind each waiting item. Its output will distinguish open Issues with no open prerequisites from waiting and closed Issues. Checking the plan requires a repository, a milestone number and read access. Running the report twice must leave the milestone, cards and Project untouched.
+To inspect this milestone, run the following command from the repository root. It reports unblocked, waiting and closed Issues and keeps each open prerequisite's URL. The short prompt is in the [planning skill](../../skills/gui3-plan-and-dispatch/SKILL.md#start-from-a-project-board).
+
+```sh
+python3 tools/repository/iteration-tracking.py milestone 7 --repo duongtu-codex/Gui3-UIUX-Conventions
+```
 
 ## Work proposed for the tooling milestone
 

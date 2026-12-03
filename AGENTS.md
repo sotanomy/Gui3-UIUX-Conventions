@@ -1,5 +1,9 @@
 # Working on GUI3
 
+## Starting from a Project board
+
+For planning, open the named Project view or Issue, identify its repository and milestone, then report the outstanding prerequisites. For execution, use the queue and revision named in the assignment. [Board prompt and planning command](skills/gui3-plan-and-dispatch/SKILL.md#start-from-a-project-board)
+
 ## Before changing the repository
 
 1. Start from the directory named in your assignment. It is `control/iterations/NNNN/` for a numbered plan or `control/iterations/NNNN/<follow-up>/` for a named follow-up. Open its `plan.md`, `prompts/SS.md` and `outputs/SS.md` at the planning merge SHA, then read the latest output on `main`. The planning skill walks through a real Issue and the record verification command. [Open a pinned assignment](skills/gui3-plan-and-dispatch/SKILL.md#open-a-pinned-assignment) · [Iteration directory](control/iterations/)
