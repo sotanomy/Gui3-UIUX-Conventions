@@ -54,11 +54,14 @@ def publish_report(report, run_id, attempt, commit):
     for offset in range(0, max(1, len(matches)), BATCH):
         annotations = []
         for rank, match in enumerate(matches[offset:offset + BATCH], start=offset + 1):
+            details = {"rank": rank, "id": match["id"]}
+            if "group" in match:
+                details["group"] = match["group"]
             annotations.append({
                 "path": match["path"], "start_line": match["start_line"], "end_line": match["end_line"],
                 "annotation_level": "notice", "title": f"Search match {rank}",
                 "message": f"Indexed source chunk {match['id']}",
-                "raw_details": json.dumps({"rank": rank, "id": match["id"]}),
+                "raw_details": json.dumps(details),
             })
         output = {"title": "Semantic search results", "summary": f"{len(matches)} matching source passages.",
                   "text": json.dumps(report["state"]), "annotations": annotations}
@@ -108,7 +111,10 @@ def read_report(run_id, limit):
             rank = details["rank"]
             if type(rank) is not int or not 1 <= rank <= count or ordered[rank - 1] is not None:
                 raise ValueError("Invalid search result rank")
-            ordered[rank - 1] = (row["path"], details["id"])
+            ref = (row["path"], details["id"])
+            if state.get("version") == 2:
+                ref += (details["group"], row["start_line"], row["end_line"])
+            ordered[rank - 1] = ref
     if None in ordered:
         raise ValueError("Search report missing a ranked reference")
     return state, ordered

@@ -4,11 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       query:
-        description: Search text
-        required: true
+        description: Single query for a legacy client or manual run
+        required: false
+        type: string
+      batch:
+        description: Versioned JSON request from the repository search CLI
+        required: false
         type: string
       directory:
-        description: Exact top_dir (optional)
+        description: Repository-relative directory (optional)
         required: false
         type: string
       limit:
@@ -33,6 +37,7 @@ jobs:
           persist-credentials: false
       - name: Query the private index
         env:
+          GH_TOKEN: ${{ github.token }}
           GUI3_SEARCH_REPORT: ${{ runner.temp }}/gui3-search-refs.json
           ZILLIZ_URI: ${{ secrets.ZILLIZ_URI }}
           ZILLIZ_TOKEN: ${{ secrets.ZILLIZ_TOKEN }}
