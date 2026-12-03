@@ -5,6 +5,8 @@ description: Use when implementing or reviewing a GUI3 workbench feature, applyi
 
 # Apply GUI3 workbench development conventions
 
+For changes in the GitHub repository, find or publish the plan and confirm your assigned paths before editing. [Plan and dispatch](../gui3-plan-and-dispatch/SKILL.md)
+
 ## Identify the contract
 
 Start with the requested user action and the surface that owns it. For a register inspector, the tree owns navigation, the inspector owns the draft and the container owns pane layout. Carry the register ID across views, including ID 0. Open the node specification and read its declared dependencies, acceptance gate and current release pins before choosing controls. Use the decision Atlas to find an existing scenario. [Release index](https://docs.google.com/document/d/1xKIX2t1yx3wgr34WbGnBsCcKK0NG9AHIbiagnwojRg4/edit) · [Node specifications](https://drive.google.com/drive/folders/1MBuoJuhYVL7c-zF_8RDiF15J5jlFuBpi) · [Decision Atlas](https://gui3-ux-core-atlas.duongtu.chatgpt.site/package-decision-atlas.html#decisions)

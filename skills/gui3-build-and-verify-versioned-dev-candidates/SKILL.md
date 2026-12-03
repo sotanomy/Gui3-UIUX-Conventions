@@ -5,6 +5,8 @@ description: Use when developing, packaging, verifying or publishing a GUI3 alph
 
 # Build and verify a versioned GUI3 Dev candidate
 
+For candidate work that changes the GitHub repository, find or publish its plan and claim an executor slot before editing. [Plan and dispatch](../gui3-plan-and-dispatch/SKILL.md)
+
 ## Select the inputs
 
 Open the [Dev folder](https://drive.google.com/drive/folders/1V2QR-DZICpkcZUn6XgkXxY4Qk_OlccWq) and its [package index](https://docs.google.com/document/d/18cgn64caboUb2zu8BYadJYjww93FGFXfhaoQtLCZZSU/edit). Select the node and package folder. Follow the index to its current version, then cross-check the file listing and package manifest. Use [Latest Standard](https://drive.google.com/drive/folders/1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK) for released foundations and the [master plan](https://docs.google.com/document/d/1VWcmmd-CEQRXLwbeWdtt2qLfy_UHgTQbOfjpDrWNN0w/edit) for the node's dependencies and gate. Record each input version. Resolve disagreements using the archive for installed bytes, the exact demo for demonstrated behavior and the release decision for status.
