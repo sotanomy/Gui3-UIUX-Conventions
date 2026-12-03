@@ -62,9 +62,10 @@ class GitHub:
         except FileNotFoundError:
             raise Unavailable("The GitHub CLI is not installed. Install gh and run `gh auth login`, or set GH_TOKEN.")
         if result.returncode:
-            message = result.stderr.decode(errors="replace").strip()
-            status = re.search(r"HTTP (\d{3})", message)
-            raise ApiError(path, int(status.group(1)) if status else None, message)
+            # gh can include a signed redirect URL in stderr. Only report the status.
+            status = re.search(rb"\bHTTP (\d{3})\b", result.stderr)
+            code = int(status.group(1)) if status else None
+            raise ApiError(path, code, f"HTTP {code}" if code else f"gh exited with status {result.returncode}")
         return result.stdout if binary else result.stdout.decode("utf-8-sig", errors="replace")
 
     def json(self, path):
@@ -80,7 +81,19 @@ class GitHub:
         return self.json(f"actions/runs/{run_id}/artifacts?per_page=100")["artifacts"]
 
     def job_log(self, job_id):
-        return self.get(f"repos/{self.repo}/actions/jobs/{job_id}/logs")
+        try:
+            return self.get(f"repos/{self.repo}/actions/jobs/{job_id}/logs")
+        except ApiError:
+            # gh can read the same job from the run log archive when the job redirect fails.
+            result = subprocess.run(["gh", "run", "view", "--repo", self.repo, "--job", str(job_id), "--log"],
+                                    capture_output=True)
+            if result.returncode:
+                raise
+            rows = (line.split("\t", 2) for line in result.stdout.decode("utf-8-sig", errors="replace").splitlines())
+            log = [row[2] for row in rows if len(row) == 3 and row[0] == BUILD_JOB]
+            if not log:
+                raise
+            return "\n".join(log)
 
     def artifact_zip(self, artifact_id):
         return self.get(f"repos/{self.repo}/actions/artifacts/{artifact_id}/zip", binary=True)
@@ -125,7 +138,7 @@ class Git:
             return
         result = self.run("fetch", "--quiet", "--no-tags", "--depth=1", "--filter=blob:none", "origin", *missing, check=False)
         if result.returncode:
-            raise Unavailable(f"Git could not fetch {', '.join(missing)} from {self.url}: {result.stderr.strip()} "
+            raise Unavailable(f"Git could not fetch {', '.join(missing)} (exit {result.returncode}). "
                               "Check that gh is authenticated for this repository and that the commit still exists.")
 
     def commit(self, sha):
@@ -145,7 +158,9 @@ class Git:
             return result.stdout.split()[0], None
         if result.returncode == 1:
             return None, "the merge has conflicts"
-        return None, f"git merge-tree needs Git 2.40 or later ({result.stderr.strip().splitlines()[0] if result.stderr.strip() else 'unsupported'})"
+        if result.returncode == 129 and "unknown option" in result.stderr and "merge-base" in result.stderr:
+            return None, "git merge-tree needs Git 2.40 or later"
+        return None, f"git merge-tree failed with exit status {result.returncode}"
 
     def archive(self, sha, path):
         return self.run("archive", "--format=tar", f"{sha}:{path}", text=False).stdout
@@ -518,9 +533,12 @@ def check_rebuild(report, git, record, workdir, rebuild):
     try:
         local = toolchain()
         data = rebuild(git, record["builtCommit"], workdir)
-    except (OSError, subprocess.CalledProcessError, ValueError) as error:
-        detail = getattr(error, "stderr", b"") or b""
-        report.add("Rebuilt tarball", False, "", f"The rebuild failed: {error} {detail.decode(errors='replace')[-400:]}")
+    except subprocess.CalledProcessError as error:
+        report.add("Rebuilt tarball", False, "", f"{Path(error.cmd[0]).name} exited with status {error.returncode}. "
+                   f"Check the build using Node {recorded['node']} and npm {recorded['npm']}.")
+        return
+    except (OSError, ValueError) as error:
+        report.add("Rebuilt tarball", False, "", f"The rebuild failed: {error}")
         return
     digest = sha256(data)
     same = local == recorded
@@ -554,7 +572,9 @@ def verify(run_id, expected, github, open_git, zip_path=None, rebuild=None):
                 data = github.artifact_zip(artifact["id"])
             except ApiError as error:
                 raise Unavailable(f"GitHub did not serve artifact {artifact['id']} ({error.status or error}). "
-                                  + ("It has expired. " if error.status == 410 else "")
+                                  + ("It has expired. " if error.status == 410 else
+                                     f"Download the ZIP from {run['html_url']}/artifacts/{artifact['id']} and retry "
+                                     "with --zip <file>. ")
                                   + f"Re-run the build job (`gh run rerun {run_id} --job {job['id']}`) or verify a "
                                   "newer run of the same revision.")
             source = f"artifact {artifact['id']} download"
@@ -562,16 +582,19 @@ def verify(run_id, expected, github, open_git, zip_path=None, rebuild=None):
         with tempfile.TemporaryDirectory(prefix="gui3-tokens-verify-") as temporary:
             git = open_git(Path(temporary, "repository.git"))
             check_git(report, github, git, run, record, sha)
-            if rebuild:
+            if rebuild and report.failures:
+                report.note("Rebuilt tarball", "Skipped because verification of the artifact or revision failed.")
+            elif rebuild:
                 workdir = Path(temporary, "rebuild")
                 workdir.mkdir()
                 check_rebuild(report, git, record, workdir, rebuild)
     except Unavailable as error:
         report.add("Inputs", False, "", str(error))
-    except (ApiError, OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError) as error:
-        detail = getattr(error, "stderr", None)
-        report.add("Inputs", False, "", f"Verification stopped: {type(error).__name__}: {error}"
-                   + (f" {detail}" if detail else ""))
+    except subprocess.CalledProcessError as error:
+        report.add("Inputs", False, "", f"{Path(error.cmd[0]).name} exited with status {error.returncode}. "
+                   "Check local tool versions and read access to the repository.")
+    except (ApiError, OSError, KeyError, TypeError, ValueError) as error:
+        report.add("Inputs", False, "", f"Verification stopped: {type(error).__name__}: {error}")
     return report
 
 

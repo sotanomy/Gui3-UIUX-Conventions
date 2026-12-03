@@ -16,3 +16,14 @@ A maintainer should be able to answer four questions from a checkout. Can this n
 **Handoffs.** Slot 02 gives the coordinator the Issue map for each work PR. Slot 03 can verify historical artifacts immediately and consumes slot 01's new build run for its final live example. Slot 04 uses existing records for fixtures and waits for the coordinator's main merge for the hosted receipt. Slot 01 owns contributor guidance for the packed-consumer check, slot 03 owns artifact guidance, and slot 04 owns the index workflow.
 
 **Integration.** Use scoped `work/0022-SS-…` PRs with the matching Issue and output. Run `npm run doctor`, `npm run check`, `npm test`, `npm run verify:release:test` and the full Python suite with the index dependencies. Review each PR at its tested head. The coordinator verifies the four outputs on main, the automated push sync, the actual Zilliz checkpoint and a scoped search. File the build, tracking and search links in the closeout. [Contributor workflow](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/b11a9c2551b69494ccf6e44b27f4fe4099040dfe/CONTRIBUTING.md)
+
+## Returned assignments
+
+| Slot | State on main | Evidence or next receipt |
+| --- | --- | --- |
+| 01 · Tokens packaging | Merged | [PR #27](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/27) verified the offline consumer on npm 10, 11 and 12. [Output](outputs/01.md) |
+| 02 · Iteration tracking | Pending original return | The coordinator is collecting the original PR, full published revision or patch through [Issue #24](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/24). [Output](outputs/02.md) |
+| 03 · Artifact verification | Implementation merged, live checks verified | [PR #28](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/28) delivered the verifier. The coordinator verified the slot 01 build, the verifier PR and its main push, including independent local rebuilds. [Output and digests](outputs/03.md) |
+| 04 · Zilliz receipts | Pending original return | The coordinator is collecting the original PR, full published revision or patch through [Issue #26](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/26). [Output](outputs/04.md) |
+
+Milestone 0022 remains open for slots 02 and 04. Their existing assignments retain their original keys. [Milestone](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/2)
