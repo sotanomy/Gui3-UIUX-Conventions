@@ -16,10 +16,12 @@ Use one to four rows for slots 01–04. Reserve each literal file or directory f
 | --- | --- | --- | --- | --- |
 | 01 · {owner} | {source or revision} · {action} | {paths} · {output} | {command and expected result} · {recipient} | `prompts/01.md` · `outputs/01.md` |
 
-**Dependencies.** Name any later step, its prerequisite commit or evidence and who resumes it. Identify the current owner of each shared file.
+**Dependencies.** Name each producer, recipient, expected revision or evidence and resumption event. Give each required check an ID in the prompt and its matching output row. Identify the owner of each shared file.
+
+**Research pool, when used.** Link the manifest, queue branch and card Issues. Name the curator and workers, the card key, counting unit, canonical filing convention and evidence needed for acceptance. Reserve the shared comparison file for the curator and a separate static write set for each worker. A winning claim adds that card’s evidence directory to the worker’s scope until submission or release.
 
 ## Integration and closeout
 
 List the integration order, root and affected checks, and the owner of each failed check. Merge the plan, runnable prompts and pending outputs to `main` before dispatch. Give each executor the three GitHub permalinks at the planning merge SHA.
 
-After execution, merge the implementation and completed slot outputs to `main` through the work PR or slot PRs. Link the implementation commits, checks, observed results and remaining owners in those records.
+Use each slot Issue for acknowledgment and return. Locate a return by Issue, PR, commit or any remote branch name. Verify the full tested SHA, the immutable output and every required receipt before closing the slot. Keep partial results and the next owner visible on the open Issue. For a pool, link the final board commit, accepted evidence and totals from the closeout on `main`.
