@@ -2,12 +2,12 @@
 
 Planning revision [11e5d69e9e29e1910279fe8d536b9cf4cd21d8ca](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/11e5d69e9e29e1910279fe8d536b9cf4cd21d8ca).
 
-Ready 5 · Doing 2 · Review 1 · Accepted 4 · Total 12
+Ready 5 · Doing 1 · Review 2 · Accepted 4 · Total 12
 
 | Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation |
 | --- | --- | --- | --- | --- | --- | --- |
 | [code-oss/primary-sidebar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/36) | Accepted | 02 | s02-primary-sidebar-3a3a6a | [#49](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/49) | [0e6c8c9cd6b87f2d4b3b1f0ebda62c508502c6cb](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/0e6c8c9cd6b87f2d4b3b1f0ebda62c508502c6cb/ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/primary-sidebar/README.md) | 5 |
-| [code-oss/panel](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/37) | Doing | 02 | s02-panel-8f4d91 | - | - | 1 |
+| [code-oss/panel](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/37) | Review | 02 | s02-panel-8f4d91 | [#56](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/56) | - | 2 |
 | [code-oss/editor-groups](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/38) | Ready | - | - | - | - | 0 |
 | [code-oss/secondary-sidebar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/39) | Accepted | 02 | s02-secondary-sidebar-27e618 | [#54](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/54) | [6ae0ba1336cdb0822c03cd0a4dfe1b3b58362a9e](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/6ae0ba1336cdb0822c03cd0a4dfe1b3b58362a9e/ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/secondary-sidebar/README.md) | 3 |
 | [artcraft-studio/layer-container](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/40) | Ready | - | - | - | - | 0 |
