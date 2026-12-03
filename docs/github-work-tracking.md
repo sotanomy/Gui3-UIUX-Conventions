@@ -66,30 +66,40 @@ Dispatched from [planning PR #22](https://github.com/duongtu-codex/Gui3-UIUX-Con
 | `0022/03` | [#25 · Independent verification of Tokens build artifacts](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/25) | [`prompts/03.md`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/b9fd613a9d0102972db259936d36ddd6f24179c2/control/iterations/0022/prompts/03.md) | [`outputs/03.md`](../control/iterations/0022/outputs/03.md) |
 | `0022/04` | [#26 · Zilliz indexing and hosted-search receipts](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/26) | [`prompts/04.md`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/b9fd613a9d0102972db259936d36ddd6f24179c2/control/iterations/0022/prompts/04.md) | [`outputs/04.md`](../control/iterations/0022/outputs/04.md) |
 
-## Private Projects v2 and milestone fallback
+## Private Project and agent reports
 
-`duongtu-codex/Gui3-UIUX-Conventions` belongs to the personal account `duongtu-codex` (`User` node `U_kgDOFLghig`, repository node `R_kgDOWElThg`) with `has_projects: true`. GraphQL reads of `repository.projectsV2` and `user.projectsV2` succeed under repository-scoped GitHub App tokens (`totalCount: 0`), whereas `createProjectV2` under a personal account requires a user token with `project` write scope (`gh auth refresh -s project`); repository-scoped GitHub App installation tokens receive `Resource not accessible by integration`.
+Use the private **GUI3 Work Tracking** Project owned by `duongtu-codex`. Each item opens the original repository Issue or PR with its discussion, milestone and evidence. Add a new assignment, research card or work PR from its **Projects** field. Select the existing Project so later reports refer to the same item. [Project](https://github.com/users/duongtu-codex/projects/3)
 
-When `project` write access is available on the maintainer's personal session, create one **private** (`public: false`) Projects v2 board (`GUI3 Work Tracking`), link it to `R_kgDOWElThg` with `linkProjectV2ToRepository`, and add each `agent-task` Issue with `addProjectV2ItemById` (which reuses existing item IDs on replay). When Project writes are unavailable, the milestone and Issue/PR links expose the exact same three states:
+| View | What belongs there |
+| --- | --- |
+| [Wave 1 board](https://github.com/users/duongtu-codex/projects/3/views/1) | The twelve `container-card` Issues in the first research milestone. Open a card to read or post its progress. |
+| [Agent assignments](https://github.com/users/duongtu-codex/projects/3/views/2) | The numbered slot Issues. Use the slot discussion for a dependency, blocker or handoff spanning multiple cards. |
+| [Pull request reviews](https://github.com/users/duongtu-codex/projects/3/views/3) | The work and planning PRs added to the Project, with their reviewers and milestones. Keep code and evidence review on the PR. |
+| [Milestones](https://github.com/users/duongtu-codex/projects/3/views/4) | Project Issues with their native repository milestone. Use the Wave 1 board for the twelve-card denominator when the milestone also contains PRs. |
 
-| Board status | Private Projects v2 (`Status` field) | Equivalent Milestone + Issue/PR state |
-| --- | --- | --- |
-| **Todo** | Item added with `Status = Todo` | Open `agent-task` Issue in the iteration milestone; no open work PR; `outputs/SS.md` is `Pending` on `main`. |
-| **In progress** | Item updated to `Status = In progress` | Open `agent-task` Issue cross-referenced (`Closes #N` or `Refs #N`) from an active draft or open work PR. |
-| **Done** | Item updated to `Status = Done` | Work PR merged to `main`, automatically closing `#N` and publishing `**Status:** Complete.` in `outputs/SS.md`. |
+For a pooled study, run the claim command before editing. After a winning claim, set the card to **In Progress** in the Project and post the slot and board receipt on the card Issue. Add the work PR and the next check when submitting for review. A released claim returns to **Todo**. The curator verifies the canonical README at its merge SHA, accepts the card and checks that the closed Issue shows **Done**. A manual board move records a status update. The conditional claim command establishes the single writer. [Claim instructions](../skills/gui3-plan-and-dispatch/SKILL.md#work-from-a-shared-research-pool) · [Claim queue](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/queue/0023-containers/control/iterations/0023/board.md)
+
+The coordinator posts a native Project status update for a milestone or wave. Include the date, accepted/total, work in review, blockers with owners and an immutable queue revision. Agents can contribute by commenting directly on the relevant card or slot Issue, including when they share the same GitHub login. [Wave 1 milestone](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/4) · [Coordination milestone](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/3)
+
+A maintainer with personal Projects write access can add an existing Issue or PR on the command line. In a personal GitHub CLI session, the following command adds the worked sidebar Issue to the existing Project. GitHub reuses its Project item on a repeat. Repository integrations and personal Projects can have different permissions.
+
+```sh
+gh project item-add 3 --owner duongtu-codex \
+  --url https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/36
+```
 
 ## PR checks, reviewed-head merges and plan restrictions
 
 ### Observed capability on this private personal repository
 
 - **Default branch protection:** `GET /repos/duongtu-codex/Gui3-UIUX-Conventions/branches/main` reports `protected: false`.
-- **Plan restriction on branch protection and rulesets:** Both `GET /repos/{owner}/{repo}/branches/main/protection` and `GET /repos/{owner}/{repo}/rulesets` return **HTTP 403**: `Upgrade to GitHub Pro or make this repository public to enable this feature.`
+- **Rulesets on the current plan.** The maintainer upgraded the private repository’s owner to GitHub Pro. During the Project rollout, the rulesets API returned an empty list and the branch API reported that `main` was unprotected. Recheck these settings before relying on a server-enforced gate.
 - **Collaborators and CODEOWNERS:** `GET /repos/{owner}/{repo}/collaborators` lists `@duongtu-codex` (`role_name: admin`, `push: true`) as the sole collaborator with write access. [`.github/CODEOWNERS`](../.github/CODEOWNERS) maps repository paths to `@duongtu-codex` and passes `GET /repos/{owner}/{repo}/codeowners/errors` with zero errors.
 - **Merge methods:** Merge commits, squash and rebase are enabled (`allow_auto_merge: false`). GUI3 planning and work PRs use explicit merge commits (`--merge`) so `dispatch_sha` and merge receipts stay traceable on `main`.
 
 ### Server-enforced vs reviewed-head procedure
 
-Because GitHub Free does not enforce branch rulesets or required status checks on a private personal-account repository, distinguish what GitHub enforces from what the reviewer checks before merging:
+The following table records the checks in use while the default branch has no active ruleset.
 
 | Control | Enforced where | Mechanism |
 | --- | --- | --- |
@@ -129,9 +139,9 @@ gh run view "$run_id" --json headSha,status,conclusion,jobs \
 gh pr merge "$pr" --merge --match-head-commit "$head_sha"
 ```
 
-### Eligible ruleset configuration (if upgraded to GitHub Pro)
+### Optional ruleset configuration on GitHub Pro
 
-If `duongtu-codex` enables GitHub Pro while keeping the repository **private**, create a branch ruleset targeting `~DEFAULT_BRANCH` (`POST /repos/{owner}/{repo}/rulesets`) requiring linear/non-force history, CODEOWNERS review and the four `Repository checks` contexts from GitHub Actions (`integration_id: 15368`). Note that GitHub prevents a PR author from approving their own PR; while `@duongtu-codex` is the sole human collaborator, either grant repository-admin bypass for owner-authored PRs or add a second reviewer account before setting `required_approving_review_count: 1`:
+A maintainer choosing to enable server-enforced checks can create a branch ruleset targeting `~DEFAULT_BRANCH` (`POST /repos/{owner}/{repo}/rulesets`) requiring linear/non-force history, CODEOWNERS review and the four `Repository checks` contexts from GitHub Actions (`integration_id: 15368`). Note that GitHub prevents a PR author from approving their own PR; while `@duongtu-codex` is the sole human collaborator, either grant repository-admin bypass for owner-authored PRs or add a second reviewer account before setting `required_approving_review_count: 1`:
 
 ```json
 {
@@ -178,5 +188,5 @@ Keep `duongtu-codex/Gui3-UIUX-Conventions` **private** on its current billing pl
 | GitHub surface | Current state & plan constraint | Existing GUI3 owner and surface | Decision, audience and private-access requirement |
 | --- | --- | --- | --- |
 | **Discussions** | `has_discussions: false`. Available to private collaborators if enabled by admin, but `@duongtu-codex` is currently the sole collaborator. | [Ideas](../ideas/) curates external workbench studies; [`proposal.yml`](../.github/ISSUE_TEMPLATE/proposal.yml) (`proposal` label) tracks actionable proposals linked to milestones and PRs. | **Keep disabled.** Actionable proposals belong in `ideas/` + Issues so `#N` references link directly to iterations and Control decisions. Only enable if multiple private repository collaborators need open-ended Q&A separate from Issues, owned by `@duongtu-codex`. |
-| **Wiki** | `has_wiki: false`. Unavailable on private repositories under GitHub Free (`Upgrade to GitHub Pro or make this repository public`). | Versioned Markdown in [`README.md`](../README.md), [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`docs/`](./) and [`plans-specs/`](../plans-specs/), owned by repository maintainers via reviewed PRs. | **Keep disabled.** Wiki pages live in an unreviewed side Git repository excluded from `Repository checks`, release archives and Zilliz semantic indexing. Contributors and agents read versioned guides in the main tree. |
-| **Pages** | `has_pages: false` (`GET /pages` → HTTP 404). Unavailable on private GitHub Free repos; even on GitHub Pro/Team, Pages sites published from private repos are **publicly reachable** unless hosted on GitHub Enterprise Cloud with private Pages access control. | Self-contained offline Atlases (`START-HERE.html` in the r5 runtime ZIP, [`atlas/decision-r1/`](../atlas/decision-r1/), package Atlases under `packages/gui3-*/`), owned by Latest Standard and each package. | **Keep disabled.** Publishing internal GUI3 Atlases to a public Pages URL would violate private access, and Enterprise Cloud is outside the current personal plan. Reviewers and consumers open the offline Atlases directly from a checkout or verified Release archive. |
+| **Wiki** | `has_wiki: false`. The repository uses reviewed Markdown for its maintained guides. | Versioned Markdown in [`README.md`](../README.md), [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`docs/`](./) and [`plans-specs/`](../plans-specs/), owned by repository maintainers via reviewed PRs. | **Keep disabled.** Wiki pages live in an unreviewed side Git repository excluded from `Repository checks`, release archives and Zilliz semantic indexing. Contributors and agents read versioned guides in the main tree. |
+| **Pages** | `has_pages: false` (`GET /pages` → HTTP 404). On GitHub Pro/Team, Pages sites published from private repos are **publicly reachable** unless hosted on GitHub Enterprise Cloud with private Pages access control. | Self-contained offline Atlases (`START-HERE.html` in the r5 runtime ZIP, [`atlas/decision-r1/`](../atlas/decision-r1/), package Atlases under `packages/gui3-*/`), owned by Latest Standard and each package. | **Keep disabled.** Publishing internal GUI3 Atlases to a public Pages URL would violate private access, and Enterprise Cloud is outside the current personal plan. Reviewers and consumers open the offline Atlases directly from a checkout or verified Release archive. |
