@@ -36,9 +36,11 @@ git clone $bundle gui3-uiux-conventions
 cd gui3-uiux-conventions
 git branch --show-current
 git log --oneline --decorate -2
+npm run doctor
+npm test
 ```
 
-A plain clone checks out `main`. Its initial `origin` points to the downloaded bundle. Future release imports can name their bundle path directly.
+A plain clone checks out `main`. Its initial `origin` points to the downloaded bundle. `npm run doctor` confirms Node.js 22.13+, npm 10+, Git 2.31+ and Python 3.9+ before you run offline checks or release tools. Future release imports can name their bundle path directly.
 
 ## Update an existing checkout
 
@@ -107,7 +109,7 @@ The exporter runs `git archive` on the tagged commit, checks every ZIP member ag
 
 ## Verify a release candidate offline
 
-The release checker evaluates the specific delivery identified by an independently approved selection and a dated Drive inventory. To test the checker itself from the released checkout, run `npm run verify:release:test`. This regression suite builds its own fixtures and runs offline. The original acceptance and repository commands were exercised on Linux. Native Windows execution remains unverified.
+The release checker evaluates the specific delivery identified by an independently approved selection and a dated Drive inventory. To test the checker itself from the released checkout, run `npm run verify:release:test`. This regression suite builds its own fixtures and runs offline via `tools/repository/run-python.mjs` (`py -3`, `python` or `python3`). `npm run doctor`, `npm run check` and `npm test` run on both Linux and Windows; the original Iteration 0007 release acceptance was exercised on Linux.
 
 ### Repeat the accepted Iteration 0007 check
 

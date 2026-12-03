@@ -1,33 +1,36 @@
 # GUI3 UI/UX Conventions
 
-GUI3 is a workbench component library and a set of UI/UX conventions. Use [Latest Standard](latest-standard/) to choose a supported version and [packages/](packages/) to edit its implementation.
+GUI3 is a workbench component library and a set of UI/UX conventions. Editable component source lives in [packages/](packages/), versions and status live in [config/package-catalog.json](config/package-catalog.json), and four collections organize releases, candidates, proposals and decisions: **Latest Standard**, **Dev**, **Ideas** and **Control**.
 
-| What do you need? | Where it belongs |
+| Owning area | Where it belongs |
 | --- | --- |
-| Install a selected package or open its offline Atlas | [Latest Standard](latest-standard/) records the version, supported use and downloads. [GitHub Releases](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases) hosts versioned deliveries. |
-| Build or review a candidate | [Dev](dev/) holds candidates and test evidence. Download a build from its [Actions run](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/check.yml). |
-| Propose an interaction or study another application | [Ideas](ideas/) holds the reference catalog. [Open a proposal](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/new?template=proposal.yml) to discuss a change. |
-| Find who selected a version, why, and for which host | [Control](control/) holds decisions, reconciliation and iteration handoffs. |
-| Start or resume agent work | Open the [iteration directory](control/iterations/) on `main` for the plan, slot prompts and outputs. The [agent instructions](AGENTS.md) and [planning skill](skills/gui3-plan-and-dispatch/SKILL.md) explain how to publish and execute a new iteration. |
+| **Latest Standard** · Install a selected package or open its offline Atlas | [latest-standard/](latest-standard/) records the version, supported use and downloads. [GitHub Releases](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases) hosts versioned deliveries. |
+| **Dev** · Build or review a candidate | [dev/](dev/) holds candidates and test evidence. Download a build from its [Actions run](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/check.yml). |
+| **Ideas** · Propose an interaction or study another application | [ideas/](ideas/) holds the reference catalog. [Open a proposal](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/new?template=proposal.yml) to discuss a change. |
+| **Control** · Find who selected a version, why, and for which host | [control/](control/) holds decisions, reconciliation and iteration handoffs. |
+| **Iterations** · Start or resume agent work | Open the [iteration directory](control/iterations/) on `main` for the plan, slot prompts and outputs. The [agent instructions](AGENTS.md) and [planning skill](skills/gui3-plan-and-dispatch/SKILL.md) explain how to publish and execute a new iteration. |
 
 The [Drive migration inventory](docs/drive-migration.md) traces the four collections back to all 853 original files. The [source kit index](source-kits/) makes additional packaged source searchable.
 
 ## Get started
 
-With access to this private repository, Git 2.31+, Python 3.9+, Node.js 22.13+ and npm on your PATH, clone to a short local path. These commands work in PowerShell and a POSIX shell.
+Clone to a short local path on Linux, Windows (PowerShell) or macOS, then run `npm run doctor` to verify Node.js 22.13+, npm 10+, Git 2.31+ and Python 3.9+ (`py -3`, `python` or `python3`), inspect the package catalog, run the offline checks, and build and pack `@gui3/tokens`:
 
 ```sh
 git clone --filter=blob:none --single-branch https://github.com/duongtu-codex/Gui3-UIUX-Conventions.git gui3-uiux-conventions
 cd gui3-uiux-conventions
+npm run doctor
 npm run packages
 npm run check
 npm test
 npm run verify:release:test
+npm --prefix packages/gui3-tokens run build
+npm --prefix packages/gui3-tokens run check:pack
 ```
 
-The repository ZIP opens directly at this same source tree. From an extracted ZIP you can run the npm commands above without initializing Git. If you **already have a local repository**, use the [existing-checkout instructions](docs/local-git.md) to preview and integrate changes on a review branch.
+`npm run doctor` exits `0` when the base offline toolchain is ready and reports optional tools separately (`uv` or `pymilvus`/`google-genai` for index tests, authenticated `gh` or redacted `GEMINI_API_KEY`/`ZILLIZ_TOKEN`/`ZILLIZ_URI` bindings for semantic search, and `gh` for GitHub Releases) without blocking offline work. Open [the VS Code workspace](gui3-uiux-conventions.code-workspace) to run **GUI3: Check prerequisites** and the check/test tasks from the Tasks menu, or open the repository in [GitHub Codespaces or a local dev container](.devcontainer/devcontainer.json), which runs `npm run doctor` automatically on creation.
 
-The root checks run offline without a dependency install. Open [the VS Code workspace](gui3-uiux-conventions.code-workspace) for the same commands in the Tasks menu. Each component keeps its own package.json, lockfile where supplied, and consumer tests. Use the [package development guide](docs/package-development.md) when you need to build a particular package or reproduce a released consumer.
+The repository ZIP opens directly at this same source tree; `npm run doctor`, `npm run packages`, `npm run check`, `npm test` and the Tokens build work without `.git` metadata (`npm run verify:release:test` still uses `git` on `PATH` to build bundle fixtures). If you **already have a local repository**, use the [existing-checkout instructions](docs/local-git.md) to preview and integrate changes on a review branch. Each component keeps its own `package.json`, lockfile where supplied, and consumer tests; see the [package development guide](docs/package-development.md) to build other packages or reproduce a released consumer.
 
 ## Find the code
 
