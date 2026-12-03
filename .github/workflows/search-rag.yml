@@ -19,12 +19,13 @@ on:
 
 permissions:
   contents: read
+  checks: write
 
 jobs:
   search:
     if: github.ref == 'refs/heads/main' && github.event.repository.private
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,7 +33,12 @@ jobs:
           persist-credentials: false
       - name: Query the private index
         env:
+          GUI3_SEARCH_REPORT: ${{ runner.temp }}/gui3-search-refs.json
           ZILLIZ_URI: ${{ secrets.ZILLIZ_URI }}
           ZILLIZ_TOKEN: ${{ secrets.ZILLIZ_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/rag_search_refs.py
+      - name: Publish ranked file references to GitHub Checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/rag_search_checks.py "$RUNNER_TEMP/gui3-search-refs.json"

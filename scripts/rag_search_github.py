@@ -12,30 +12,15 @@ from urllib.parse import quote
 
 if __package__:
     from .rag_chunks import chunks
+    from .rag_search_checks import REPOSITORY, gh, read_report
     from .rag_search_refs import COMMIT_PATTERN, HIT_MARKER, STATE_MARKER
 else:
     from rag_chunks import chunks
+    from rag_search_checks import REPOSITORY, gh, read_report
     from rag_search_refs import COMMIT_PATTERN, HIT_MARKER, STATE_MARKER
 
-REPOSITORY = "duongtu-codex/Gui3-UIUX-Conventions"
 WORKFLOW = "search-rag.yml"
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def gh(args, *, failure, payload=None, capture=False):
-    try:
-        result = subprocess.run(
-            ["gh", *args], input=json.dumps(payload) if payload is not None else None,
-            stdout=subprocess.PIPE if capture else subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL, text=True,
-        )
-    except FileNotFoundError:
-        raise SystemExit("GitHub-backed search requires the authenticated GitHub CLI (gh).") from None
-    if result.returncode:
-        if failure is None:
-            return None
-        raise SystemExit(failure)
-    return result.stdout
 
 
 def read_blob(commit, path):
@@ -66,6 +51,10 @@ def resolve_results(log, url):
             state = json.loads(message[len(STATE_MARKER):])
         elif message.startswith(HIT_MARKER):
             refs.append(json.loads(message[len(HIT_MARKER):]))
+    return resolve_references(state, refs, url)
+
+
+def resolve_references(state, refs, url):
     commits = state.get("commits")
     if (not isinstance(commits, list) or not commits or state.get("count") != len(refs)
             or not all(isinstance(c, str) and re.fullmatch(COMMIT_PATTERN, c) for c in commits)):
@@ -120,9 +109,13 @@ def search_on_github(query, directory, k):
     url = f"https://github.com/{REPOSITORY}/actions/runs/{run_id}"
     gh(["run", "watch", str(run_id), "--repo", f"github.com/{REPOSITORY}", "--interval", "3", "--exit-status"],
        failure=f"GitHub search did not complete successfully. See {url}")
-    log = gh(["run", "view", str(run_id), "--repo", f"github.com/{REPOSITORY}", "--log"], capture=True,
-             failure=f"Could not read the private search references from {url}")
     try:
+        report = read_report(run_id, k)
+        if report is not None:
+            state, references = report
+            return resolve_references(state, references, url)
+        log = gh(["run", "view", str(run_id), "--repo", f"github.com/{REPOSITORY}", "--log"], capture=True,
+                 failure=f"Could not read the private search report or logs. Check Actions and Checks read access. See {url}")
         return resolve_results(log, url)
     except (KeyError, TypeError, ValueError):
         raise SystemExit(f"Could not validate the private search references from {url}") from None

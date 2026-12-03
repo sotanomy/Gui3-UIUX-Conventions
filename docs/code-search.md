@@ -11,7 +11,9 @@ Each JSON hit identifies a file on `main`, its inclusive one-based line range an
 
 ## Access from Codex
 
-When the three service variables are absent, the CLI uses the authenticated GitHub CLI to dispatch **Search code index** on `main` in this private repository. GitHub uses the repository secrets to run the query. The command waits for its own run, reads paths and chunk IDs from the private run log, then returns matching source from the indexed Git revision. It checks each chunk ID before showing the text. A shallow checkout can retrieve the referenced file through GitHub. The GitHub identity needs read access to repository contents and permission to dispatch workflows and read their logs. During the first build, the CLI reports that results cover only the chunks indexed so far. [Search workflow](../.github/workflows/search-rag.yml)
+When the three service variables are absent, the CLI dispatches **Search code index** on `main` using authenticated `gh`. The workflow uses the repository’s Gemini and Zilliz credentials. Each run publishes its ranked file references as annotations in a private GitHub Check. The CLI reads that run’s report through the GitHub API and verifies every chunk ID against the indexed Git revision before returning source text. A shallow checkout can retrieve the referenced file through GitHub. [Search workflow](../.github/workflows/search-rag.yml)
+
+The GitHub identity needs access to read repository contents and checks, dispatch workflows and track their runs. Older workflows and identities with log-only result access can still use the private run log. The check report contains revision identifiers, file locations, ranks and chunk IDs. During an initial index build, the CLI indicates that results cover the chunks stored so far.
 
 For direct search, bind your personal `ZILLIZ_URI`, `ZILLIZ_TOKEN` and `GEMINI_API_KEY` to the terminal or cloud task, then run the same command. The CLI reads the environment and calls both services using the Python standard library. A partially configured session reports the missing names. Personal task bindings and GitHub Actions secrets are configured separately.
 

@@ -40,16 +40,22 @@ def emit_references(inputs):
     hits = rag_search.redact_hits(rag_search.search(args.query, args.directory, args.k))
     after = index_state()
     commits = list(dict.fromkeys([*after.values(), *before.values(), os.environ["GITHUB_SHA"]]))
-    print(STATE_MARKER + json.dumps({"commits": commits, "count": len(hits),
-                                     "initializing": "__meta__" not in after}))
+    state = {"commits": commits, "count": len(hits), "initializing": "__meta__" not in after}
+    print(STATE_MARKER + json.dumps(state))
+    matches = []
     for hit in hits:
         path = hit["file_path"]
-        print(HIT_MARKER + json.dumps([path, chunk_id(path, hit["text"])]))
+        key = chunk_id(path, hit["text"])
+        print(HIT_MARKER + json.dumps([path, key]))
+        matches.append({"path": path, "id": key, "start_line": hit["start_line"], "end_line": hit["end_line"]})
+    return {"state": state, "matches": matches}
 
 
 if __name__ == "__main__":
     try:
         event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
-        emit_references(event["inputs"])
+        report = emit_references(event["inputs"])
+        if "GUI3_SEARCH_REPORT" in os.environ:
+            Path(os.environ["GUI3_SEARCH_REPORT"]).write_text(json.dumps(report), encoding="utf-8")
     except Exception:
         raise SystemExit("Could not prepare the private search references.") from None
