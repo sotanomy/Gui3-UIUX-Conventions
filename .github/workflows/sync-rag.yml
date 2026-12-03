@@ -32,23 +32,19 @@ jobs:
           ZILLIZ_TOKEN: ${{ secrets.ZILLIZ_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: uv run --with pymilvus --with google-genai python3 -u scripts/sync_zilliz.py --auto-bootstrap
+      # The receipt holds the run, event and checked-out revisions, the verified
+      # checkpoint and the counts. It never contains source text or credentials.
       - name: Verify checkpoint after ${{ steps.sync.outputs.embeddings }} embeddings and ${{ steps.sync.outputs.removals }} removals
         env:
           ZILLIZ_URI: ${{ secrets.ZILLIZ_URI }}
           ZILLIZ_TOKEN: ${{ secrets.ZILLIZ_TOKEN }}
           EMBEDDINGS: ${{ steps.sync.outputs.embeddings }}
           REMOVALS: ${{ steps.sync.outputs.removals }}
-        run: |
-          python3 - <<'PY'
-          import os
-          import subprocess
-          from scripts.rag_search_refs import index_state
-
-          commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-          state = index_state()
-          if state.get("__meta__") != commit or "__sync_target__" in state:
-              raise SystemExit("Zilliz did not confirm the completed commit.")
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-              print(f"Indexed main at `{commit}`.", file=summary)
-              print(f"New embeddings: {os.environ['EMBEDDINGS']}. Stale rows removed: {os.environ['REMOVALS']}.", file=summary)
-          PY
+        run: python3 scripts/rag_index_receipt.py write --output "$RUNNER_TEMP/rag-index-receipt.json"
+      - name: Publish the index receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: rag-index-receipt
+          path: ${{ runner.temp }}/rag-index-receipt.json
+          if-no-files-found: error
+          retention-days: 90

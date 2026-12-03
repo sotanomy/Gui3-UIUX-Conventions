@@ -50,6 +50,28 @@ The tracked ignore file excludes selected generated rollups, replay dumps, patch
 
 **Sync code search** builds the first index automatically, then processes the Git diff from its saved commit on each push to `main`. A daily run at 08:37 UTC catches up after a service failure or quota reset. Use **Run workflow** on `main` for an immediate sync. An interrupted build reuses stored chunks. The run summary shows the exact commit confirmed by Zilliz and counts of new embeddings and stale rows removed during the run. Pull requests run the index regression tests with local fixtures. [Sync runs](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/actions/workflows/sync-rag.yml)
 
+### Index receipts
+
+Each successful sync uploads a `rag-index-receipt` artifact containing `rag-index-receipt.json`, retained for 90 days. The receipt records the run ID, attempt and URL, the triggering event and its SHA, the checked-out SHA, the checkpoint Zilliz confirmed and the counts of new embeddings and removed rows. It never contains source text or credentials. The job writes it only after Zilliz reports the checked-out commit with no sync in progress. Runs share one concurrency group and check out the current `main`, so a run triggered by one push can index a later commit. `event_covered` records whether the event SHA is an ancestor of the checked-out SHA. [Receipt script](../scripts/rag_index_receipt.py)
+
+Check a `main` revision from a checkout with authenticated `gh`. The command reads Actions runs and artifacts and changes nothing.
+
+```sh
+python3 scripts/rag_index_receipt.py check                 # origin/main
+python3 scripts/rag_index_receipt.py check 0471a3b --runs 50
+```
+
+It prints JSON with the requested SHA, a status, the matching receipt and its run. Exit status 0 means `exact` (a receipt's checkpoint equals the revision) or `covered` (the oldest receipt whose checkpoint descends from it under Git ancestry, as when a later push superseded the run). Exit status 2 means `pending` (a sync is queued or running). Exit status 1 covers `failed` (the push run failed or was cancelled and no later receipt covers it), `missing`, `unknown` (ancestry unavailable; run `git fetch origin main`) and `no-receipt` (a run that predates receipts or whose artifact expired). A shallow checkout compares commits through the GitHub API.
+
+To verify a filed handoff or a pending assignment, run a bounded search in its outputs directory. The command searches slot outputs with the expected status and examines at most eight hits. It then reads the file at the hit's indexed revision, compares the hit with those lines and checks the filed status. `--at` requires the indexed revision to include a given commit, such as the merge that filed the output. The default query is the output's title. Without the three service variables, or with `--hosted`, it uses the hosted search workflow.
+
+```sh
+python3 scripts/rag_index_receipt.py handoff control/iterations/0022/outputs/01.md --at <merge-sha>
+python3 scripts/rag_index_receipt.py handoff control/iterations/0022/outputs/04.md --status pending --hosted
+```
+
+The result reports `verified` with the path, revision, line range and filed status, or `empty`, `not-found`, `wrong-status`, `mismatch`, `stale`, `unreadable` or `pending` (exit status 2 while the first build runs).
+
 For iteration work, the planning PR puts the numbered plan, each executor prompt and its pending output on `main` before dispatch. The work or slot PR later replaces the pending output with the verified handoff. Both merges trigger the same sync. The files are readable at their merge commits immediately. Search the full iteration directory after the sync and open a returned line range at its indexed revision. [Browse the iterations](../control/iterations/)
 
 The original 0021 retrieval handoffs and the later repository operations handoffs reuse slots 01–04. Pass the exact output directory to select the assignment. Compare the CLI's indexed commit with the sync summary, then open each result at that revision. A pending query returns an empty list once every output in its scope is complete.
