@@ -2,7 +2,7 @@
 
 Planning revision [8d6b75d1b6ccb05a8162de837a82351e99aae2ae](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/8d6b75d1b6ccb05a8162de837a82351e99aae2ae).
 
-Ready 3 · Blocked 2 · Doing 2 · Review 3 · Accepted 4 · Total 14
+Ready 3 · Blocked 2 · Doing 2 · Review 2 · Accepted 5 · Total 14
 
 | Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation | Peer reviewer | Released attempts | Prerequisites |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ Ready 3 · Blocked 2 · Doing 2 · Review 3 · Accepted 4 · Total 14
 | [bruno/request-response-split](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/78) | Accepted | 02 | beb44f4d78eb47e683fd51ceca52bd48 | [#115](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/115) | [fb27a49effdb27da7cdfe4f9acf8c6b8bce1eb71](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/fb27a49effdb27da7cdfe4f9acf8c6b8bce1eb71/ideas/refs/apps/06-workbench--bruno--git-native-api-request-tabs-bru-inspector-screenshots/containers/request-response-split/README.md) | 3 | 03 | - | - |
 | [code-oss/status-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/79) | Accepted | 02 | c14dde950395451694c99c01b7b7a501 | [#116](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/116) | [188f466c52da2e5a66260abe6a65bd8240f6a5c3](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/188f466c52da2e5a66260abe6a65bd8240f6a5c3/ideas/refs/apps/40-workbench--code-oss--view-containers-editor-groups-screenshots/containers/status-bar/README.md) | 3 | 03 | - | - |
 | [soundcraft/separate-mix-window](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/80) | Doing | 03 | 86ff40206f0c44da80e6572865c04328 | - | - | 1 | 04 | - | - |
-| [blender/spreadsheet-editor](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/81) | Review | 02 | 7edce1dbfa184fc7990fd401804bc24a | [#117](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/117) | - | 2 | 03 | - | - |
+| [blender/spreadsheet-editor](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/81) | Accepted | 02 | 7edce1dbfa184fc7990fd401804bc24a | [#117](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/117) | [8ef96b50d2851312f6e022f23f570a6ec8fe1e7b](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/8ef96b50d2851312f6e022f23f570a6ec8fe1e7b/ideas/refs/apps/08-3d-cad--blender-4x--non-overlapping-subdivision-window-geometry-nodes-spreadsheet-screenshots/containers/spreadsheet-editor/README.md) | 3 | 03 | - | - |
 | [code-oss/title-bar](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/82) | Review | 02 | 6fe932e37a70426ba1fd873281d1592f | [#118](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/118) | - | 2 | 03 | - | - |
 | [gridcraft/task-pane](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/83) | Review | 02 | aa777599625442bd87294177102da8f9 | [#119](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/119) | - | 2 | 03 | - | - |
 | [openreel-video/clip-inspector](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/84) | Doing | 02 | 22763bf3dc5d4606bc56126e27c9dd13 | - | - | 1 | 03 | - | - |
