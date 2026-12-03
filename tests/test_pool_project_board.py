@@ -29,26 +29,49 @@ class Queue:
         self.branch = "queue/0024-containers"
         self.folder = "control/iterations/0024"
         self.row = Row()
+        self.parents = {}
+        self.blockers = set()
+        self.on_link = None
         self.comments = {}
         self.labels = set()
         self.writes = []
         self.after_post = None
 
+    def snapshot(self):
+        rows = {name: row for name, (row, _) in self.parents.items()}
+        return None, None, None, "a" * 40, {KEY: self.row, **rows}
+
     def read_state(self, key):
-        assert key == KEY
-        return "a" * 40, self.row
+        _, _, _, pin, rows = self.snapshot()
+        return pin, rows[key]
 
     def card_issue(self, key, number):
+        if key in self.parents:
+            row, issue = self.parents[key]
+            assert number == row.issue == issue["number"]
+            return issue
         assert (key, number) == (KEY, 17)
         return dict(ISSUE, labels=[{"name": label} for label in sorted(self.labels)])
+
+    def add_parent(self, key, number, issue_id, state):
+        self.manifest.setdefault("dependencies", {}).setdefault(KEY, []).append(key)
+        self.parents[key] = (Row(issue=number, state=state), {"number": number, "id": issue_id})
 
     def api(self, route, method="GET", payload=None):
         if method == "GET":
             base, page = route.split("&page=")
-            assert base == "issues/17/comments?per_page=100"
             start = (int(page) - 1) * 100
+            if base == "issues/17/dependencies/blocked_by?per_page=100":
+                return [{"id": n} for n in sorted(self.blockers)[start:start + 100]]
+            assert base == "issues/17/comments?per_page=100"
             return [{"id": i, "body": self.comments[i]} for i in sorted(self.comments)[start:start + 100]]
         self.writes.append((route, method))
+        if route == "issues/17/dependencies/blocked_by" and method == "POST":
+            assert set(payload) == {"issue_id"}
+            if self.on_link:
+                self.on_link(payload["issue_id"])
+            self.blockers.add(payload["issue_id"])
+            return
         if route == "issues/17/labels" and method == "POST":
             assert payload == {"labels": ["pool-blocked"]}
             self.labels.add("pool-blocked")
@@ -100,7 +123,7 @@ class ProjectionTests(unittest.TestCase):
         board.sync_card(self.queue, KEY)
 
     def test_historical_or_unconfigured_pools_make_no_remote_calls(self):
-        self.queue.read_state = Mock(side_effect=AssertionError("unexpected board read"))
+        self.queue.snapshot = Mock(side_effect=AssertionError("unexpected board read"))
         self.queue.manifest["schema"] = 1
         self.sync()
         self.queue.manifest = {"schema": 2}
@@ -132,6 +155,58 @@ class ProjectionTests(unittest.TestCase):
         self.assertIn("Ready · generation 1", self.queue.comments[1])
         self.assertNotIn("reviewer", self.queue.comments[1])
         self.assertEqual(self.project.state, "Todo")
+
+    def test_sync_adds_only_missing_open_prerequisites_and_preserves_other_edges(self):
+        self.queue.row = Row(state="Blocked")
+        self.queue.add_parent("a/work", 22, 80022, "Ready")
+        self.queue.add_parent("b/work", 23, 80023, "Review")
+        self.queue.add_parent("c/work", 24, 80024, "Accepted")
+        initial = set(range(1, 106)) | {80023}
+        self.queue.blockers = initial.copy()
+        self.sync()
+        writes = self.queue.writes.copy()
+        self.sync()
+        self.assertEqual(self.queue.blockers, initial | {80022})
+        self.assertEqual(writes.count(("issues/17/dependencies/blocked_by", "POST")), 1)
+        self.assertEqual(writes, self.queue.writes)
+
+    def test_concurrent_dependency_creation_requires_a_confirmed_readback(self):
+        self.queue.row = Row(state="Blocked")
+        self.queue.add_parent("a/work", 22, 80022, "Doing")
+        error = RuntimeError("already linked or conflicting relationship")
+        error.status = 422
+
+        def conflicting_add(issue_id):
+            raise error
+
+        def other_writer_added(issue_id):
+            self.queue.blockers.add(issue_id)
+            raise error
+
+        self.queue.on_link = conflicting_add
+        with self.assertRaisesRegex(ValueError, "did not confirm prerequisite #22"):
+            self.sync()
+        self.queue.on_link = other_writer_added
+        self.sync()
+        self.assertEqual(self.queue.blockers, {80022})
+
+    def test_parent_accepted_during_sync_is_not_added_as_a_missing_link(self):
+        self.queue.row = Row(state="Blocked")
+        self.queue.add_parent("a/work", 22, 80022, "Review")
+        original = self.queue.card_issue
+
+        def mark_accepted(key, number):
+            issue = original(key, number)
+            if key == "a/work":
+                row, known = self.queue.parents[key]
+                self.queue.parents[key] = (row._replace(state="Accepted"), known)
+                self.queue.row = Row(generation=1)
+            return issue
+
+        with patch.object(self.queue, "card_issue", side_effect=mark_accepted):
+            self.sync()
+        self.assertEqual(self.queue.blockers, set())
+        self.assertNotIn(("issues/17/dependencies/blocked_by", "POST"), self.queue.writes)
 
     def test_lifecycle_repairs_the_same_comment_and_preserves_human_observations(self):
         human = {i: f"Observed behavior {i}" for i in range(1, 102)}

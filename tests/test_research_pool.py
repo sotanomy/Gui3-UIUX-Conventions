@@ -354,9 +354,16 @@ class PeerPoolTests(unittest.TestCase):
     def accept(self, key, slot, **kwargs):
         return self.pool.run("accept", key, slot, pr=self.gh.prs[key], **kwargs)
 
-    def test_four_contending_pulls_commit_four_distinct_leases(self):
-        self.open_pool()
-        start, lock, worker = Barrier(4), Lock(), local()
+    def test_contending_pulls_commit_one_distinct_lease_per_worker(self):
+        for count in (4, 8):
+            with self.subTest(workers=count):
+                self.check_contending_pulls(count)
+
+    def check_contending_pulls(self, count):
+        workers = [f"{i:02}" for i in range(1, count + 1)]
+        keys = [f"studio/surface-{i}" for i in range(1, count + 1)]
+        self.open_pool(peer_manifest(keys, workers))
+        start, lock, worker = Barrier(count), Lock(), local()
 
         def concurrent_api(route, method="GET", payload=None):
             if method == "PUT" and not getattr(worker, "arrived", False):
@@ -369,11 +376,11 @@ class PeerPoolTests(unittest.TestCase):
             client = pool.Pool(FOLDER, self.config, concurrent_api)
             return client.run("pull", slot=slot, session="token-" + slot)
 
-        with ThreadPoolExecutor(max_workers=4) as executor:
+        with ThreadPoolExecutor(max_workers=count) as executor:
             receipts = list(executor.map(pull, self.config["workers"]))
         keys = [receipt.split()[0] for receipt in receipts]
         self.assertEqual(set(keys), set(self.pool.cards))
-        self.assertEqual(len(self.gh.versions), 5)  # The initial board and four winning updates.
+        self.assertEqual(len(self.gh.versions), count + 1)  # One board creation plus one update per worker.
         for slot, key, receipt in zip(self.config["workers"], keys, receipts):
             row = self.pool.read_state(key)[1]
             self.assertEqual((row.slot, row.session, row.state), (slot, "token-" + slot, "Doing"))

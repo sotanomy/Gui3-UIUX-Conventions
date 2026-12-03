@@ -135,11 +135,15 @@ def prerequisite_links(rows, parents):
     return ", ".join(f"[{parent}]({WEB}/issues/{rows[parent].issue}) ({rows[parent].state})" for parent in parents)
 
 
-def render(pin, rows, cards, reviewers=None, dependencies=None):
+def totals(rows, dependencies):
     counts = Counter(row.state for row in rows.values())
     states = ("Ready", "Blocked", "Doing", "Review", "Accepted") if dependencies else STATES
+    return " · ".join(f"{state} {counts[state]}" for state in states) + f" · Total {len(rows)}"
+
+
+def render(pin, rows, cards, reviewers=None, dependencies=None):
     lines = ["# Research pool", "", f"Planning revision [{pin}]({WEB}/commit/{pin}).", "",
-             " · ".join(f"{state} {counts[state]}" for state in states) + f" · Total {len(rows)}", "",
+             totals(rows, dependencies), "",
              "| Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation |",
              "| --- | --- | --- | --- | --- | --- | --- |"]
     if reviewers:
@@ -506,7 +510,8 @@ class Pool:
 
     def run(self, action, key=None, slot=None, session=None, pr=None, cover_for=None):
         first_generation = verified_merge = checked_pin = None
-        for _ in range(6):
+        # Leave room for every other worker to win one write in the same burst.
+        for _ in range(max(6, len(self.manifest["workers"]) + 1)):
             head, blob, text, pin, rows = self.snapshot()
             if checked_pin is None:
                 checked_pin = pin
@@ -521,7 +526,8 @@ class Pool:
                     raise ValueError("Use pull with a schema 2 peer pool.")
                 key, operation = pull_target(rows, slot, session, self.manifest["workers"])
                 if key is None:
-                    return f"No Ready cards. Run status --slot {slot} to check incoming reviews. {WEB}/commit/{head}"
+                    return (f"No Ready cards. {totals(rows, self.dependencies)}. "
+                            f"Run status --slot {slot} to check incoming reviews. {WEB}/commit/{head}")
             if key not in rows:
                 raise ValueError(f"Unknown card {key!r}.")
             row = rows[key]
@@ -559,6 +565,8 @@ class Pool:
                         raise
                     continue
             receipt = self.receipt(key, rows[key], head)
+            if action == "release" and self.reviewers:
+                receipt += f" · released by slot {slot} · session {session}"
             if action == "accept":
                 issue = f"issues/{row.issue}"
                 try:

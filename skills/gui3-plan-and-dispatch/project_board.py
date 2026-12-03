@@ -231,6 +231,45 @@ def reconcile_blocked_label(pool, issue, blocked):
     return False
 
 
+def blocker_ids(pool, route):
+    ids = set()
+    page = 1
+    while True:
+        blockers = pool.api(f"{route}?per_page=100&page={page}")
+        ids.update(blocker["id"] for blocker in blockers)
+        if len(blockers) < 100:
+            return ids
+        page += 1
+
+
+def reconcile_blockers(pool, key, issue, rows):
+    parents = [parent for parent in pool.manifest.get("dependencies", {}).get(key, ())
+               if rows[parent].state != "Accepted"]
+    if not parents:
+        return True
+    route = f"issues/{issue['number']}/dependencies/blocked_by"
+    linked = blocker_ids(pool, route)
+    unchanged = True
+    for parent in parents:
+        number = rows[parent].issue
+        issue_id = pool.card_issue(parent, number).get("id")
+        if type(issue_id) is not int or issue_id < 1:
+            raise ValueError(f"Missing GitHub database ID for prerequisite Issue #{number}.")
+        if issue_id in linked or pool.read_state(parent)[1].state == "Accepted":
+            continue
+        try:
+            pool.api(route, "POST", {"issue_id": issue_id})
+        except RuntimeError as error:
+            if getattr(error, "status", None) not in (409, 422):
+                raise
+            if issue_id in blocker_ids(pool, route) or pool.read_state(parent)[1].state == "Accepted":
+                continue
+            raise ValueError(f"GitHub did not confirm prerequisite #{number} on Issue #{issue['number']}. "
+                             "Check the dependency and retry sync.") from error
+        unchanged = False
+    return unchanged
+
+
 def reconcile_receipt(pool, key, number, expected):
     """Retain the oldest intact machine receipt and leave contributor comments untouched."""
     route = f"issues/{number}/comments"
@@ -271,8 +310,12 @@ def sync_card(pool, key):
         return
     project = None
     for _ in range(6):
-        pin, row = pool.read_state(key)
+        _, _, _, pin, rows = pool.snapshot()
+        if key not in rows:
+            raise ValueError(f"Unknown card {key!r}.")
+        row = rows[key]
         issue = pool.card_issue(key, row.issue)
+        links_match = reconcile_blockers(pool, key, issue, rows)
         label_matches = reconcile_blocked_label(pool, issue, row.state == "Blocked")
         comment_matches = reconcile_receipt(pool, key, row.issue, receipt(key, row, pool, issue))
         try:
@@ -283,6 +326,6 @@ def sync_card(pool, key):
             raise RuntimeError("GitHub returned an incomplete Project response. Check access and retry the sync.") from None
         except (OSError, subprocess.TimeoutExpired):
             raise RuntimeError("Could not reach GitHub. Retry the Project sync.") from None
-        if label_matches and comment_matches and status_matches and pool.read_state(key) == (pin, row):
+        if links_match and label_matches and comment_matches and status_matches and pool.read_state(key) == (pin, row):
             return
     raise RuntimeError(f"The projections for {key} are still changing. Retry sync for this card.")
