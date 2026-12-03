@@ -6,9 +6,9 @@ import json
 import re
 
 if __package__:
-    from .rag_chunks import ChunkError, output_status, top_dir
+    from .rag_chunks import OUTPUT_PATH, ChunkError, output_status, top_dir
 else:
-    from rag_chunks import ChunkError, output_status, top_dir
+    from rag_chunks import OUTPUT_PATH, ChunkError, output_status, top_dir
 
 
 ARCHIVE = ("source-kits/*", "dev/previous-dev-releases/*", "dev/release-mirrors/*",
@@ -45,7 +45,6 @@ STATUSES = ("pending", "complete", "blocked", "all")
 ITERATIONS = "control/iterations/"
 FLAT_PLANS = ITERATIONS + "gui3-execution-plan-iteration-"
 ITERATION_NUMBER = re.compile(r"control/iterations/(?:([0-9]{4})/|gui3-execution-plan-iteration-([0-9]{4})-)")
-OUTPUT_PATH = re.compile(r"control/iterations/[0-9]{4}/outputs/0[1-4]\.md$")
 
 
 def normalize_directory(directory):

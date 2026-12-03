@@ -7,7 +7,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from scripts import rag_query as query
+from scripts import rag_chunks, rag_query as query
 from scripts import rag_search as search
 from scripts import rag_search_github as github
 from scripts import rag_search_refs as refs
@@ -77,6 +77,24 @@ class FilterTests(unittest.TestCase):
             self.assertTrue(query.matches_hit(path, "", iteration="20", min_iteration=19))
             self.assertFalse(query.matches_hit(path, "", min_iteration="0021"))
         self.assertFalse(query.matches_hit("packages/source.ts", "", min_iteration=1))
+
+    def test_named_followup_status_filters_each_passage_and_leaves_non_slots_visible(self):
+        directory = "control/iterations/0021/repository-operations/outputs"
+        for name, state in (("01.md", "pending"), ("02.md", "complete"), ("03.md", "blocked"),
+                            ("01-notes.md", None), ("05.md", None)):
+            path = f"{directory}/{name}"
+            source = "# Handoff\n\n**Status:** " + (state or "pending") + ".\n\n## Evidence\nResult\n"
+            for row in rag_chunks.chunks(path, source):
+                with self.subTest(name=name, line=row["start_line"]):
+                    scope = dict(directory=directory, kinds=["output"], iteration="0021")
+                    self.assertEqual(query.matches_hit(path, row["text"], **scope), state != "pending")
+                    self.assertTrue(query.matches_hit(path, row["text"], **scope, status="all"))
+                    for requested in ("pending", "complete", "blocked"):
+                        self.assertEqual(query.matches_hit(path, row["text"], **scope, status=requested),
+                                         state == requested)
+        for folder in ("prompts/outputs", "repository-operations/deeper/outputs"):
+            path = f"control/iterations/0021/{folder}/01.md"
+            self.assertIsNone(query.passage_status(path, "**Status:** Pending."))
 
     def test_mirrors_keep_first_rank_and_repetitions_within_one_file(self):
         source = "packages/main/view.ts"

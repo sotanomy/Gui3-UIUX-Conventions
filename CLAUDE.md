@@ -2,7 +2,7 @@
 
 @./AGENTS.md
 
-For implementation work, open your [iteration folder on main](control/iterations/), read your slot prompt at the planning merge SHA and file your verified output in the same folder. The [repository instructions](AGENTS.md) and [planning skill](skills/gui3-plan-and-dispatch/SKILL.md) cover publication, parallel work and handoff.
+Use the planning skill to open the plan, slot prompt and output from your Issue or dispatch message and run the record check. Keep the named follow-up directory when the assignment supplies one. [Open a pinned assignment](skills/gui3-plan-and-dispatch/SKILL.md#open-a-pinned-assignment) · [Repository instructions](AGENTS.md)
 
 Use `python3 scripts/rag_search.py "<query>"` as the primary search before scanning directories. It combines Gemini semantic retrieval with BM25 and returns paths, line ranges and source text. Use `--dir` at any depth or pass several quoted queries in one call.
 

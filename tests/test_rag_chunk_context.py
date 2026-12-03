@@ -68,6 +68,20 @@ class ChunkContextTests(unittest.TestCase):
         self.assertIsNone(output_status("control/iterations/0021/prompts/02.md", "**Status:** Complete."))
         self.assertIsNone(output_status("docs/outputs/02.md", "**Status:** Complete."))
 
+    def test_followup_status_and_preexisting_reference_ids(self):
+        path = "control/iterations/0021/repository-operations/outputs/04.md"
+        source = "# Handoff\n\n**Status:** Complete.\n\n## Evidence\n" + "verified line\n" * 90
+        rows = list(chunks(path, source))
+        self.assert_source_ranges(path, source, rows)
+        self.assertTrue(all(r["text"].splitlines()[0].endswith(" | Status: complete") for r in rows))
+        recoverable = {r["id"] for r in verification_chunks(path, source)}
+        # v2 section headers and v1 lines produced at the 0021 dispatch commit.
+        self.assertEqual(recoverable, {r["id"] for r in rows} | {
+            "3f05c768a9e1f57699a1d0945dd1da36", "337dadb60b1fad214b5aa08c583f2e5e",
+            "eb2de45011baadfd9c592fe5fdcba15d", "1b1f68329f9403035d92a15a2c8a24e5",
+            "b6b447524c63cc4c1c06b0ad448a0f49",
+        })
+
     def test_long_markdown_prefers_paragraph_breaks_and_keeps_literal_git_paths(self):
         path = "docs/long.md"
         source = "# Manual\n" + ("step\n" * 12 + "\n") * 15

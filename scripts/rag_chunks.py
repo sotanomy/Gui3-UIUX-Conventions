@@ -6,7 +6,7 @@ import re
 import tokenize
 
 MAX_TEXT = 8192
-CHUNK_FORMAT_VERSION = 2
+CHUNK_FORMAT_VERSION = 3
 MAX_LINES = 80
 MIN_SYMBOL_LINES = 20
 SYMBOL_LABEL_BYTES = 96
@@ -80,7 +80,9 @@ def legacy_chunks(path, source):
 
 _FENCE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})(.*)$")
 _HEADING = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*)|$)")
-_OUTPUT = re.compile(r"control/iterations/[0-9]{4}/outputs/0[1-4]\.md")
+OUTPUT_PATH = re.compile(
+    r"control/iterations/[0-9]{4}/(?:(?!(?:prompts|outputs)/)(?P<followup>[^/]+)/)?outputs/0[1-4]\.md"
+)
 _STATUS = re.compile(r"^ {0,3}(?:\*\*Status:\*\*|\*\*Status\*\*:|Status:)\s*([a-z]+)\b", re.I)
 _STATES = {"pending": "pending", "complete": "complete", "completed": "complete",
            "verified": "complete", "blocked": "blocked"}
@@ -104,7 +106,7 @@ def _outside_fences(lines):
 
 def output_status(path, source):
     """Return the explicitly filed status for a numbered executor output."""
-    if _OUTPUT.fullmatch(path):
+    if OUTPUT_PATH.fullmatch(path):
         for _, line in _outside_fences(source.splitlines()):
             match = _STATUS.match(line)
             if match:
@@ -226,8 +228,7 @@ def _code_sections(lines, symbols, heading_path):
     yield first, len(lines), context
 
 
-def chunks(path, source):
-    """Generate current index rows using only the stored path and Git blob."""
+def _contextual_chunks(path, source, status):
     directory = top_dir(path)
     lines = source.splitlines(keepends=True)
     encoded = [line.encode() for line in lines]
@@ -245,18 +246,27 @@ def chunks(path, source):
         sections = _code_sections(encoded, list(_js_symbols(lines)), heading_path)
     else:
         sections = [(0, len(lines), "")]
-    status = output_status(path, source)
     status_tag = " | Status: " + status if status else ""
     for first, stop, context in sections:
         yield from _windows(path, directory, encoded, first, stop, context + status_tag,
                             heading_path=heading_path, breaks=breaks)
 
 
+def chunks(path, source):
+    """Generate current index rows using only the stored path and Git blob."""
+    yield from _contextual_chunks(path, source, output_status(path, source))
+
+
 def verification_chunks(path, source):
     """Resolve references made before, during or after in-place migration."""
     seen = set()
-    for generate in (chunks, legacy_chunks):
-        for row in generate(path, source):
+    formats = [chunks(path, source), legacy_chunks(path, source)]
+    match = OUTPUT_PATH.fullmatch(path)
+    if match and match["followup"]:
+        # v2 gave these Markdown passages section headers without a status.
+        formats.append(_contextual_chunks(path, source, None))
+    for rows in formats:
+        for row in rows:
             if row["id"] not in seen:
                 seen.add(row["id"])
                 yield row
