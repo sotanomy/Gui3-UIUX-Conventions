@@ -1,0 +1,18 @@
+# GUI3 execution plan · Iteration 0026 · Tooling board operations
+
+**Outcome.** An agent that starts later can take over a released tooling branch, see its state on the native Project and wait for a useful event. Use synthetic fixtures for ownership and mutation tests. A coordinator publishes the pool; participating sessions claim individual Issues when they start.
+
+**Inputs.** Build on [0025](../0025/plan.md) and the merged [board worker issue](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/97). The assignment pin is the planning PR merge published on each Issue. Take the current integrated main as the work base. The [workflow board](https://github.com/users/duongtu-codex/projects/3/views/9) spans multiple milestones. Its current iteration is named in the [control plan](../../project-plans/agent-workflow.md). [Native milestone](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/8)
+
+**Coordination.** The repository coordinator owns this plan, manifest and active iteration pointer. A successful remote branch claim assigns a slot to one session. Submit one PR per Issue, cite the reviewed head and return all receipts on the Issue. Sessions that share credentials have distinct session IDs. A later session can start independently when its native prerequisites are complete.
+
+| Slot and Issue | Start and prerequisite | Owned implementation | Acceptance and recipient | Records |
+| --- | --- | --- | --- | --- |
+| 01 · [#102 · Reconcile tooling cards with their native Project status](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/102) | Merged board worker #97 | `tools/repository/board-project.py`, `tests/test_board_project.py` | Run `test_board_project.py` and return the tested revision on #102 | [Prompt](prompts/01.md) · [Output](outputs/01.md) |
+| 02 · [#103 · Transfer an interrupted tooling branch to one named session](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/103) | Merged board worker #97 | `tools/repository/board-next.py`, `tests/test_board_next.py` | Run `test_board_next.py` and return the tested revision on #103 | [Prompt](prompts/02.md) · [Output](outputs/02.md) |
+| 03 · [#104 · Wait for a useful board event across staggered sessions](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/104) | Merged board worker #97 | `tools/repository/board-watch.py`, `tests/test_board_watch.py` | Run `test_board_watch.py` and return the tested revision on #104 | [Prompt](prompts/03.md) · [Output](outputs/03.md) |
+| 04 · [#105 · Rehearse a paused worker, a Project outage and a later session](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/105) | All three predecessor Issues merged and complete | `tests/test_tooling_session_handoffs.py`, `docs/tooling-board-operations.md` | Run `test_tooling_session_handoffs.py` and return the tested revision on #105 | [Prompt](prompts/04.md) · [Output](outputs/04.md) |
+
+**Shared contract.** Slot 02 owns the existing board reader and its tests. Slots 01 and 03 call its public read-only report with the manifest directory and preserve the meaning of `complete`, `state`, `issue`, `slot`, `branch` and `pr`. Each slot owns its numbered output. Use native Issue dependencies as the release signal for slot 04.
+
+**Completion.** Review the implementation and the four exact-head repository checks. Verify the filed output at a full implementation SHA, confirm the PR merged and close its Issue as completed. The worker checks the same milestone again for eligible tasks or reviews. The coordinator verifies main CI and its Zilliz checkpoint at integration.
