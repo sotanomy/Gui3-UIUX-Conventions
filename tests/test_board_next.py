@@ -28,6 +28,8 @@ class MemoryGitHub(GitHub):
         self.pulls, self.issues, self.comments, self.deps, self.files = {}, {}, {}, {}, {}
         self.checks_by_head, self.run_status, self.check_reads, self.writes = {}, "completed", [], []
         self.before_create = self.before_issue = self.after_create = None
+        self.prerequisite_reads = []
+        self.visible_milestones = []
         self.add_commit(PIN, None, "Planning merge")
         self.add_commit(MAIN, PIN, "An intervening dependency has landed")
         self.tasks = [{"issue": n, "slot": f"{n:02d}", "branch": f"work/0025-{n:02d}-task", "plan_pr": 70} for n in numbers]
@@ -107,6 +109,9 @@ class MemoryGitHub(GitHub):
             call()
         return {"ref": body["ref"]}
 
+    def milestones(self):
+        return self.visible_milestones
+
     def milestone(self, number):
         return {"number": number, "html_url": f"{WEB}/milestone/{number}"}
 
@@ -114,6 +119,7 @@ class MemoryGitHub(GitHub):
         return [deepcopy(i) for i in self.issues.values() if (i.get("milestone") or {}).get("number") == number]
 
     def prerequisites(self, number):
+        self.prerequisite_reads.append(number)
         deps = self.deps.get(number, [])
         if isinstance(deps, Error):
             raise deps
@@ -205,8 +211,9 @@ class BoardNextTests(unittest.TestCase):
             self.gh.work_pr(1, head=self.gh.refs[self.gh.tasks[0]["branch"]])
             raise Error("network failure after ref creation")
         self.gh.after_create = publish_then_lose_response
-        selection = self.claim("session")["selection"]
-        self.assertEqual((selection["issue"], selection["state"]), (1, "review_pr"))
+        report = self.claim("session")
+        self.assertNotIn("selection", report)
+        self.assertEqual((report["claim_receipt"]["issue"], report["claim_receipt"]["state"]), (1, "review_pr"))
         self.assertEqual(len(self.gh.refs), 2)
         self.assertEqual(self.claim("session")["selection"]["issue"], 2)
 
@@ -274,6 +281,19 @@ class BoardNextTests(unittest.TestCase):
         self.assertEqual(report["tasks"][-2]["branch_url"], f"{WEB}/tree/{draft}")
         self.assertEqual(self.gh.writes, [])
 
+    def test_original_planning_branch_is_discoverable_before_the_first_dispatch_manifest(self):
+        self.gh.files.pop((MAIN, TARGET.path("dispatch.json")))
+        self.gh.visible_milestones = [{**self.gh.milestone(7), "description": TARGET.marker}]
+        head = "d" * 40
+        self.gh.add_commit(head, MAIN, "File this plan")
+        self.gh.refs["plan/0025-work"] = head
+        self.gh.files[head, TARGET.path("plan.md")] = "Original plan for #1"
+        self.gh.comments[1] = [{"body": "The planning branch is `plan/0025-work`."}]
+        report = self.claim("planning-worker")
+        self.assertEqual(report["tasks"][0]["state"], "recover_plan")
+        self.assertEqual(report["tasks"][0]["branch_url"], f"{WEB}/tree/{head}")
+        self.assertEqual(self.gh.writes, [])
+
     def test_open_pr_for_unpublished_plan_points_to_original_pr(self):
         number = 4
         draft = "d" * 40
@@ -332,6 +352,55 @@ class BoardNextTests(unittest.TestCase):
         self.assertEqual([(d["issue"], d["url"], d["external"]) for d in blockers],
                          [(2, f"{WEB}/issues/2", False), (18, "https://github.com/other/repo/issues/18", True)])
 
+    def test_other_milestone_returns_share_the_same_main_and_dependency_graph(self):
+        gh = self.gh
+        other = TOOL["TRACK"]["Target"].parse("0024")
+        earlier = "e" * 40
+        gh.add_commit(earlier, None, "Other planning merge")
+        gh.add_commit(PIN, earlier, "Plan this milestone")
+        gh.tasks[2].update(plan_pr=73, branch="work/0024-03-predecessor")
+        gh.pulls[73] = {**gh.pulls[70], "number": 73, "merge_commit_sha": earlier}
+        for target, tasks, milestone in ((TARGET, gh.tasks[:2], 7), (other, gh.tasks[2:], 6)):
+            gh.files[MAIN, target.path("dispatch.json")] = json.dumps({"repository": REPO, "milestone": milestone, "tasks": tasks})
+        for parts in (("plan.md",), ("prompts", "03.md"), ("outputs", "03.md")):
+            gh.files[earlier, other.path(*parts)] = gh.files[PIN, TARGET.path(*parts)]
+        gh.issues[3]["body"] = gh.issues[3]["body"].replace("0025", "0024").replace(PIN, earlier)
+        gh.issues[3]["milestone"]["number"] = 6
+        gh.finish(3)
+        output = (MAIN, other.path("outputs", "03.md"))
+        gh.files[output] = COMPLETE
+        gh.deps.update({1: [3], 2: [3]})
+        self.assertEqual(self.states(), {1: "ready", 2: "ready"})
+        self.assertEqual(gh.prerequisite_reads.count(3), 1)
+        gh.issues[3].update(state="open", state_reason=None)
+        pull = gh.work_pr(3)
+        run_url = f"{WEB}/actions/runs/321"
+        gh.checks_by_head[pull["head"]["sha"]] = {"run_id": 321, "run_url": run_url, "holds": [{"code": "checks-pending"}]}
+        report = self.board.next()
+        self.assertEqual(report["state"], "waiting")
+        upstream = report["tasks"][0]["blockers"][0]["upstream"]
+        self.assertEqual((upstream["issue"], upstream["state"], upstream["pr"], upstream["check_run"]),
+                         (3, "wait_ci", pull["html_url"], run_url))
+        self.assertIn(run_url, TOOL["render"](report))
+        gh.finish(3)
+        gh.files[output] = COMPLETE.replace("Verified", "Pending")
+        self.assertEqual(self.states(), {1: "blocked", 2: "blocked"})
+        gh.files[output] = COMPLETE
+        gh.finish(1)
+        gh.deps[3] = [1]  # A cycle can span two milestones.
+        self.assertEqual(self.states(), {1: "blocked", 2: "blocked"})
+        del gh.deps[3]
+        gh.issues[3]["milestone"]["number"] = 10
+        self.assertEqual(self.states(), {1: "blocked", 2: "blocked"})
+
+    def test_green_pr_preserves_links_until_its_reopened_prerequisite_is_verified(self):
+        pull = self.gh.work_pr(2)
+        self.gh.deps[2] = [1]
+        row = self.board.next()["tasks"][1]
+        self.assertEqual((row["state"], row["pr"], row["check_run"]), ("blocked", pull["html_url"], f"{WEB}/actions/runs/321"))
+        self.gh.finish(1)
+        self.assertEqual(self.states()[2], "review_pr")
+
     def test_unreadable_state_is_actionable_elsewhere_but_never_a_claim(self):
         for n in self.gh.issues:
             self.gh.deps[n] = Error("403 Missing access to dependencies")
@@ -343,6 +412,24 @@ class BoardNextTests(unittest.TestCase):
         self.gh.refs.pop("main")
         with self.assertRaises(Error):
             self.claim("worker")
+
+    def test_preflight_refetches_transitive_dependencies_before_the_first_write(self):
+        self.gh.finish(2)
+        self.gh.finish(3)
+        self.gh.deps.update({1: [2], 2: [3]})
+        self.gh.before_issue = lambda: self.gh.issues[3].update(state="open", state_reason="reopened")
+        report = self.claim("worker")
+        self.assertEqual(report["tasks"][0]["state"], "blocked")
+        self.assertNotIn("selection", report)
+        self.assertEqual((self.gh.writes, set(self.gh.refs)), ([], {"main"}))
+
+    def test_post_create_block_preserves_branch_without_a_grant_or_second_assignment(self):
+        self.gh.after_create = lambda: self.gh.deps.update({1: [2]})
+        report = self.claim("worker")
+        self.assertEqual(report["claim_receipt"]["state"], "blocked")
+        self.assertNotIn("selection", report)
+        self.assertNotIn("Your assignment", TOOL["render"](report))
+        self.assertEqual(set(self.gh.refs), {"main", self.gh.tasks[0]["branch"]})
 
     def test_recheck_before_create_catches_cancellation_and_new_dependency(self):
         self.gh.before_issue = lambda: self.gh.issues[1].update(state="closed", state_reason="not_planned")

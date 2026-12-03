@@ -335,6 +335,94 @@ class Board:
                                       owner=owner, head=head, branch_url=f"{WEB}/tree/{head}")}
         return {**info, **outcome("ready", "Claim the scoped work branch and execute its pinned prompt.")}
 
+    def proven_dependencies(self, main, rows, dependencies, plans, manifest):
+        """Verify local predecessor returns at the same main, including tasks in other milestones."""
+        graph, facts = dict(dependencies), {n: dict(row) for n, row in rows.items()}
+        candidates = {n for n, row in rows.items() if row["state"] == "complete"}
+        seen, scopes, errors = set(rows), {self.target.scope: manifest}, {}
+        pending = [d for deps in graph.values() for d in deps]
+        while pending:
+            edge = pending.pop()
+            number = edge["number"]
+            if not repo_issue(edge) or number in seen or edge.get("state_reason") == "not_planned":
+                continue
+            seen.add(number)
+            try:
+                issue = self.github.optional(f"issues/{number}")
+                keys = TRACK["issue_keys"]((issue or {}).get("body") or "")
+                if len(keys) != 1 or issue["state"] != edge.get("state") or "pull_request" in issue:
+                    continue
+                scope, slot = keys[0].rsplit("/", 1)
+                other = Board(TRACK["Target"].parse(scope), self.github)
+                if scope not in scopes:
+                    raw = self.github.file_at(main, other.target.path("dispatch.json"))
+                    scopes[scope] = validate_manifest(json.loads(raw)) if raw else None
+                dispatch = scopes[scope]
+                if not dispatch or dispatch["milestone"] != (issue.get("milestone") or {}).get("number"):
+                    continue
+                task = next((t for t in dispatch["tasks"] if (t["issue"], t["slot"]) == (number, slot)), None)
+                if task:
+                    fact = other.inspect(task, issue, main, None, plans)
+                    graph[number] = self.github.prerequisites(number)
+                    facts[number] = {**fact, "issue": number, "url": issue["html_url"]}
+                    if fact["state"] == "complete":
+                        candidates.add(number)
+                    pending.extend(graph[number])
+            except (TrackingError, OSError, ValueError, KeyError, TypeError) as error:
+                errors[number] = str(error)
+
+        # Accept verified leaves first. No cycle, cancelled Issue or unknown local return can release work.
+        verified = set()
+        def released(d):
+            return (d.get("html_url") and d.get("state") == "closed" and d.get("state_reason") == "completed"
+                    and (not repo_issue(d) or d["number"] in verified))
+        while new := {n for n in candidates - verified if all(released(d) for d in graph.get(n, []))}:
+            verified.update(new)
+        waiting = outcome("blocked", "Wait for verified completion of the listed prerequisite Issues, then rescan.")
+        held_states = {"ready", "resume", "complete", "review_pr"}
+        for n, fact in facts.items():
+            if fact["state"] in held_states and any(not released(d) for d in graph.get(n, [])):
+                fact.update(waiting)
+
+        # Connect a waiting card to an actual work/CI event, also through nested predecessors.
+        in_flight = {"wait_ci", "wait_pr", "active"}
+        can_start = {"ready", "resume", "fix_pr", "review_pr"}
+        activity = {n: n for n, row in facts.items() if row["state"] in in_flight
+                    or row["state"] in can_start and all(released(d) for d in graph.get(n, []))}
+        while True:
+            reached = {n: activity[d["number"]] for n, deps in graph.items() if n not in activity
+                       for d in deps if repo_issue(d) and not released(d) and d["number"] in activity}
+            if not reached:
+                break
+            activity.update(reached)
+
+        for number, deps in dependencies.items():
+            if not deps:
+                continue
+            row = rows[number]
+            def describe(d):
+                result = dict(issue=d["number"], state=d.get("state"), reason=d.get("state_reason"),
+                              url=d.get("html_url"), external=not repo_issue(d))
+                if repo_issue(d) and d["number"] in errors:
+                    result["error"] = errors[d["number"]]
+                return result
+            row["prerequisites"] = [describe(d) for d in deps]
+            blockers = []
+            for d in deps:
+                if released(d):
+                    continue
+                blocker = describe(d)
+                if repo_issue(d) and d["number"] in facts:
+                    origin = activity.get(d["number"], d["number"])
+                    upstream = facts[origin]
+                    blocker["upstream"] = {k: upstream[k] for k in ("issue", "state", "action", "url", "pr", "branch_url", "check_run") if upstream.get(k)}
+                    blocker["work_in_progress"] = d["number"] in activity
+                blockers.append(blocker)
+            if blockers:
+                row["blockers"] = blockers
+                if row["state"] in held_states:
+                    row.update(waiting)
+
     def scan(self, session=None):
         gh, directory = self.github, self.target.directory
         main = gh.branch("main")
@@ -342,10 +430,18 @@ class Board:
             raise TrackingError("The authoritative main branch is unavailable.")
         data = gh.file_at(main, self.target.path("dispatch.json"))
         if data is None:
-            return {"directory": directory, "main": main, "milestone": None, "state": "publish_plan", "complete": False,
-                    "tasks": [], "next": "Recover or publish a planning PR and its dispatch manifest on main before claiming work."}
-        manifest = validate_manifest(json.loads(data))
-        milestone = gh.milestone(manifest["milestone"])
+            # A known milestone can already carry original planning branches before dispatch exists.
+            plan_link = f"{WEB}/blob/main/{self.target.path('plan.md')}"
+            matched = [m for m in gh.milestones() if TRACK["milestone_matches"](m, self.target)
+                       or plan_link in (m.get("description") or "")]
+            if len(matched) != 1:
+                return {"directory": directory, "main": main, "milestone": None, "state": "publish_plan", "complete": False,
+                        "tasks": [], "next": "Recover or publish a planning PR and its dispatch manifest on main before claiming work."}
+            milestone = matched[0]
+            manifest = {"milestone": milestone["number"], "tasks": []}
+        else:
+            manifest = validate_manifest(json.loads(data))
+            milestone = gh.milestone(manifest["milestone"])
         issues = {i["number"]: i for i in gh.milestone_issues(milestone["number"])}
         tasks = {t["issue"]: t for t in manifest["tasks"]}
         rows, plans, dependencies = {}, {}, {}
@@ -369,31 +465,14 @@ class Board:
                 result = outcome("external", f"Restore the authoritative GitHub read for Issue #{number} and rescan.", error=str(error))
             row.update(result)
             rows[number] = row
-        # Promote only from already verified leaves. Cycles and invalid transitive returns stay blocked.
-        verified = set()
-        def blockers(number):
-            return [dict(issue=d["number"], state=d.get("state"), url=d.get("html_url"), external=not repo_issue(d))
-                    for d in dependencies.get(number, []) if d.get("state") != "closed" or d.get("state_reason") != "completed"
-                    or repo_issue(d) and d["number"] not in verified or not d.get("html_url")]
-        candidates = {n for n, row in rows.items() if row["state"] == "complete"}
-        while new := {n for n in candidates - verified if not blockers(n)}:
-            verified.update(new)
-        for number, deps in dependencies.items():
-            row = rows[number]
-            if deps:
-                row["prerequisites"] = [dict(issue=d["number"], state=d.get("state"), reason=d.get("state_reason"),
-                                             url=d.get("html_url"), external=not repo_issue(d)) for d in deps]
-            if held := blockers(number):
-                row["blockers"] = held
-                if row["state"] in ("ready", "resume", "complete"):
-                    row.update(outcome("blocked", "Wait for verified completion of the listed prerequisite Issues, then rescan."))
+        self.proven_dependencies(main, rows, dependencies, plans, manifest)
         states = {r["state"] for r in rows.values()}
         complete = states == {"complete"}
         if complete:
             state = "complete"
         elif states & ACTIONABLE:
             state = "actionable"
-        elif states & {"wait_pr", "wait_ci", "active"}:
+        elif states & {"wait_pr", "wait_ci", "active"} or any(b.get("work_in_progress") for row in rows.values() for b in row.get("blockers", [])):
             state = "waiting"
         else:
             state = "attention"
@@ -420,19 +499,27 @@ class Board:
             task = {k: ready[k] for k in ("issue", "slot", "branch")}
             issue = gh.optional(f"issues/{number}")
             deps = gh.prerequisites(number)
-            def identity(d):
-                return (d.get("url"), d.get("state"), d.get("reason"))
+            previous = {(d["url"], d["state"], d["reason"]) for d in ready.get("prerequisites", [])}
             fresh = {(d.get("html_url"), d.get("state"), d.get("state_reason")) for d in deps}
+            confirmed = dict(ready)
+            if deps and previous == fresh:
+                dispatch = validate_manifest(json.loads(gh.file_at(report["main"], self.target.path("dispatch.json"))))
+                self.proven_dependencies(report["main"], {number: confirmed}, {number: deps}, {}, dispatch)
             if (issue and issue.get("state") == "open" and (issue.get("milestone") or {}).get("number") == report["milestone"]
                     and self.assignment(task | {"plan_pr": ready["plan_number"]}, issue, report["main"], {})[0] == ready["pin"]
-                    and fresh == {identity(d) for d in ready.get("prerequisites", [])}
+                    and fresh == previous and confirmed["state"] == "ready"
                     and gh.branch("main") == report["main"] and gh.branch(ready["branch"]) is None):
                 created = gh.claim(self.target, task, ready["pin"], report["main"], session)
                 report = self.scan(session)
                 observed = next((r for r in report["tasks"] if r["issue"] == number), None)
                 if created or observed and observed.get("owner") == session:
-                    if observed:
+                    # Only the reference create is atomic. A later block preserves the branch without granting execution.
+                    if observed and observed["state"] == "resume" and observed.get("owner") == session:
                         report["selection"] = observed
+                    else:
+                        report["claim_receipt"] = {"issue": number, "branch": task["branch"], "url": ready["url"],
+                                                   "state": observed["state"] if observed else "missing",
+                                                   "action": observed["action"] if observed else "Reconcile the missing Issue before execution."}
                     return report
             else:
                 report = self.scan(session)
@@ -446,11 +533,21 @@ def render(report):
     if report.get("next"):
         lines.append(report["next"])
     for row in report["tasks"]:
-        details = [row.get(k) for k in ("pr", "check_run", "branch_url") if row.get(k)]
+        details = [row[k] for k in ("pr", "check_run", "branch_url") if row.get(k)]
+        if row["state"] in ("ready", "resume") and row.get("prompt"):
+            details.append(row["prompt"])
+        if row["state"] in ("recover_plan", "await_dispatch") and row.get("plan_pr"):
+            details.append(row["plan_pr"])
         details.extend(d.get("url") for d in row.get("blockers", []) if d.get("url"))
         lines.append(f"#{row['issue']} {row['state']} · {row['action']} {row['url']}" + (" · " + " · ".join(details) if details else ""))
+        for blocker in row.get("blockers", []):
+            if upstream := blocker.get("upstream"):
+                links = " · ".join(upstream[k] for k in ("url", "pr", "check_run", "branch_url") if upstream.get(k))
+                lines.append(f"  Upstream #{upstream['issue']} {upstream['state']} · {upstream['action']} {links}")
         if row.get("error"):
             lines.append("  " + row["error"])
+    if receipt := report.get("claim_receipt"):
+        lines.append(f"Branch {receipt['branch']} was reserved for #{receipt['issue']}. {receipt['action']} {receipt['url']}")
     if report.get("selection"):
         row = report["selection"]
         lines.append(f"Your assignment: #{row['issue']} · {row.get('branch', 'verify branch')} · {row.get('prompt', row['url'])}")
