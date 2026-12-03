@@ -2,7 +2,7 @@
 
 Planning revision [11e5d69e9e29e1910279fe8d536b9cf4cd21d8ca](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/11e5d69e9e29e1910279fe8d536b9cf4cd21d8ca).
 
-Ready 10 · Doing 2 · Review 0 · Accepted 0 · Total 12
+Ready 9 · Doing 3 · Review 0 · Accepted 0 · Total 12
 
 | Card and Issue | State | Slot | Session | Work PR | Merged evidence | Generation |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,5 +16,5 @@ Ready 10 · Doing 2 · Review 0 · Accepted 0 · Total 12
 | [wordcraft/page-canvas](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/43) | Ready | - | - | - | - | 0 |
 | [zed/docks](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/44) | Ready | - | - | - | - | 0 |
 | [eclipse-theia/application-shell-dock](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/45) | Ready | - | - | - | - | 0 |
-| [perfetto-ui/selection-drawer](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/46) | Ready | - | - | - | - | 0 |
+| [perfetto-ui/selection-drawer](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/46) | Doing | 04 | s04-perfetto-drawer-5ee533a8 | - | - | 1 |
 | [bitwig-studio/device-panel](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/47) | Ready | - | - | - | - | 0 |
