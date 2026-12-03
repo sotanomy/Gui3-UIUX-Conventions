@@ -1,0 +1,37 @@
+# Case-sensitive path globs. A bare name matches anywhere, a slash anchors to the
+# repository root, ** spans directories and a trailing / matches a subtree.
+# Later ! rules can restore source paths within these rules. Built-in exclusions
+# for credentials, binaries, dependencies and build directories always apply.
+
+# Generated history and diffs. The numbered plans and handoffs carry the decisions.
+/control/iterations/GUI3-Iteration-History.html
+/control/iterations/GUI3-Iteration-History.json
+/source-kits/**/inputs/prior-iteration-history.json
+*.patch
+
+# Recorded replay output. Retain the replay programs and their authored inputs.
+replay.json
+*-replay.json
+*-replay.r*.json
+/development/gui3-echarts-offline-bridge-independent-replay/raw-evidence/
+
+# Bundled HTML releases and their copies inside QA and source kits.
+host-offline*.html
+N11-SVG-Bridge-F1-Fixture-*-Offline.html
+GUI3-Atlas-Iteration-*-Offline.html
+/dev/**/GUI3-*-Atlas*.html
+/latest-standard/**/GUI3-*-Atlas*.html
+/development/gui3-qa/atlas/GUI3-*-Atlas*.html
+/dev/**/N09-Forms-Focus-*.html
+/dev/**/Charts-Atlas-*.html
+/dev/gui3-ux-core/previous-versions/GUI3-UX-Core-Reviewer-*.html
+/source-kits/exec03-svg-bridge-replay-kit-*/host-probes/*.html
+/source-kits/gui3-dev-package-decision-atlas-*/atlas/embedded/*.html
+/source-kits/00.-container-atlas---download-for-review-*/atlas/GUI3-*-Atlas*.html
+
+# Generated icon maps and stylesheets with embedded font payloads.
+/dev/gui3-icons/app/custom-icons*.css
+/packages/gui3-qa/fonts/custom-icons.css
+/references/gui3-icons/public/fonts/custom-icons.css
+/references/gui3-icons/generator/standalone/artwork.css
+/references/workbench-reviewer/tokens-page.css
