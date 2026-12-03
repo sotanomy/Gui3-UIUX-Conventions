@@ -1,0 +1,477 @@
+#!/usr/bin/env python3
+"""Find executable work, handoffs and waiting events in a published tooling milestone."""
+
+import argparse
+from functools import cache
+import json
+import os
+from pathlib import Path
+import re
+from runpy import run_path
+import sys
+from urllib.parse import quote, unquote, urlencode
+
+
+ROOT = Path(__file__).resolve().parents[2]
+TRACK = run_path(str(Path(__file__).with_name("iteration-tracking.py")))
+TrackingError = TRACK["TrackingError"]
+REPO = "duongtu-codex/Gui3-UIUX-Conventions"
+WEB = f"https://github.com/{REPO}"
+SHA = re.compile(r"[0-9a-f]{40}")
+SESSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
+MARKER = "GUI3 workflow branch claim v1\n"
+ACTIONABLE = {"ready", "resume", "review_pr", "fix_pr", "reconcile", "publish_plan", "recover_plan"}
+
+
+def missing(error):
+    return re.search(r"\b404\b|\bNot Found\b", str(error), re.I) is not None
+
+
+def outcome(state, action, **fields):
+    return {"state": state, "action": action, **fields}
+
+
+def same_repo_main(pull):
+    base = pull.get("base") or {}
+    return base.get("ref") == "main" and (base.get("repo") or {}).get("full_name") == REPO
+
+
+def ref_name(name):
+    return (isinstance(name, str) and re.fullmatch(r"[a-zA-Z0-9_/-][a-zA-Z0-9._/-]*", name)
+            and ".." not in name and all(p and not p.startswith(".") and not p.endswith((".", ".lock")) for p in name.split("/")))
+
+
+def declares_issue(text, number):
+    return bool(re.search(rf"{re.escape(WEB)}/issues/{number}(?![0-9])|(?<![A-Za-z0-9_/])#{number}\b",
+                          TRACK["strip_fences"](text or "")))
+
+
+def exact_status(output):
+    lines = TRACK["strip_fences"](output).splitlines()
+    statuses = [line for line in lines if re.match(r"^ {0,3}(?:\*\*)?Status[:*]", line, re.I)]
+    if len(statuses) == 1:
+        match = re.fullmatch(r"\*\*Status:\*\* (Pending|Blocked|Complete)\.", statuses[0])
+        if match:
+            return match[1].lower()
+    return "invalid" if output else "missing"
+
+
+def filed_delivery(prompt, output, pull, github, pin):
+    """Match the pinned acceptance IDs to verified returns and the immutable delivery."""
+    content = TRACK["strip_fences"](output)
+    deliveries = [line for line in content.splitlines() if line.startswith("**Delivery.** ")]
+    immutable = re.escape(WEB) + r"/(?:(?:commit|tree|blob)/|pull/[1-9]\d*/commits/)([0-9a-f]{40})(?=[/#?\s)>]|$)"
+    if len(deliveries) != 1:
+        return False
+    revisions = set(re.findall(immutable, deliveries[0])) - {pin}
+    links = set(re.findall(re.escape(WEB) + r"/pull/([1-9]\d*)\b", deliveries[0]))
+    if not revisions or (links and str(pull["number"]) not in links):
+        return False
+    section = TRACK["strip_fences"](prompt).partition("**Acceptance.**")[2]
+    section = re.split(r"^(?:\*\*|#)", section, flags=re.M)[0]
+    required = re.findall(r"^- (A[1-9]\d*) · \S", section, re.M)
+    table = re.split(r"^\|\s*Check\s*\|\s*Result\s*\|\s*Receipt\s*\|[ \t]*$", content, flags=re.M)
+    if len(table) != 2:
+        return False
+    rows = []
+    for line in table[1].strip().splitlines()[1:]:
+        if not line.startswith("|"):
+            break
+        cells = [cell.strip() for cell in re.split(r"(?<!\\)\|", line.strip()[1:-1])]
+        if len(cells) != 3:
+            return False
+        rows.append(cells)
+    if (not required or len(set(required)) != len(required) or sorted(required) != sorted(r[0] for r in rows)
+            or any(result.strip().partition(" · ")[0] != "Verified" or not re.search(r"https://[\w.-]+/[^\s<>()\[\]]+", receipt)
+                   for _, result, receipt in rows)):
+        return False
+    if pull["merge_commit_sha"] in revisions:
+        return True
+    return any(commit["sha"] in revisions for commit in github._pages(f"pulls/{pull['number']}/commits"))
+
+
+def validate_manifest(data):
+    if (not isinstance(data, dict) or data.get("repository") != REPO or type(data.get("milestone")) is not int
+            or data["milestone"] < 1 or not isinstance(data.get("tasks"), list)):
+        raise TrackingError("The main dispatch manifest needs this repository, a positive milestone and a task list.")
+    seen_issues, seen_slots, seen_branches = set(), set(), set()
+    for task in data["tasks"]:
+        if not isinstance(task, dict):
+            raise TrackingError("Invalid dispatch task.")
+        number, slot, branch, plan = (task.get(k) for k in ("issue", "slot", "branch", "plan_pr"))
+        if (type(number) is not int or number < 1 or type(plan) is not int or plan < 1
+                or not isinstance(slot, str) or not re.fullmatch(r"0[1-9]|[1-9][0-9]", slot)
+                or not ref_name(branch) or not branch.startswith("work/")
+                or number in seen_issues or slot in seen_slots or branch in seen_branches):
+            raise TrackingError("Every dispatch task needs a distinct Issue, numbered slot, work/ branch and planning PR.")
+        seen_issues.add(number)
+        seen_slots.add(slot)
+        seen_branches.add(branch)
+    return data
+
+
+def marker(target, task, pin, base, session):
+    data = {"scope": target.scope, "issue": task["issue"], "slot": task["slot"], "branch": task["branch"],
+            "plan": pin, "main": base, "session": session}
+    return MARKER + json.dumps(data, sort_keys=True, separators=(",", ":"))
+
+
+class GitHub(TRACK["GhClient"]):
+    def __init__(self):
+        super().__init__(REPO)
+
+    def api(self, route, method="GET", body=None):
+        args = ["api", "--method", method, f"repos/{self.repo}/{route}"]
+        if body is None:
+            return self._json(args)
+        return self._json([*args, "--input", "-"], json.dumps(body))
+
+    def optional(self, route):
+        try:
+            return self.api(route)
+        except TrackingError as error:
+            if missing(error):
+                return None
+            raise
+
+    def branch(self, name):
+        result = self.optional("git/ref/heads/" + quote(name, safe="/"))
+        if result is None:
+            return None
+        obj = result["object"]
+        if obj.get("type") != "commit" or not SHA.fullmatch(obj.get("sha") or ""):
+            raise TrackingError(f"Invalid commit reference for {name}.")
+        return obj["sha"]
+
+    @cache
+    def file_at(self, sha, path):
+        return super().read_file(sha, path)
+
+    @cache
+    def git_commit(self, sha):
+        return self.api(f"git/commits/{sha}")
+
+    def compare(self, base, head, page=1, limit=100):
+        return self.api(f"compare/{base}...{head}?per_page={limit}&page={page}")
+
+    @cache
+    def ancestor(self, base, head):
+        return base == head or self.compare(base, head, limit=1)["merge_base_commit"]["sha"] == base
+
+    def work_prs(self, branch):
+        query = urlencode({"state": "all", "base": "main", "head": self.repo.split("/")[0] + ":" + branch})
+        return [pr for pr in self._pages("pulls?" + query) if same_repo_main(pr) and pr["head"]["ref"] == branch
+                and (pr["head"].get("repo") or {}).get("full_name") == REPO]
+
+    def owner(self, target, task, pin, main, head):
+        """Recognize the original empty, single-parent claim even after later work commits."""
+        owners, page = set(), 1
+        while True:
+            chunk = self.compare(pin, head, page)
+            if chunk["merge_base_commit"]["sha"] != pin:
+                return None
+            for commit in chunk["commits"]:
+                meta = commit["commit"]
+                message = meta.get("message", "")
+                if not message.startswith(MARKER) or len(commit.get("parents", ())) != 1:
+                    continue
+                try:
+                    session = json.loads(message[len(MARKER):])["session"]
+                except (KeyError, ValueError, TypeError):
+                    continue
+                base = commit["parents"][0]["sha"]
+                if (isinstance(session, str) and SESSION.fullmatch(session) and message == marker(target, task, pin, base, session)
+                        and self.ancestor(pin, base) and self.ancestor(base, main)
+                        and self.git_commit(base)["tree"]["sha"] == meta["tree"]["sha"]):
+                    owners.add(session)
+            if len(chunk["commits"]) < 100:
+                return next(iter(owners)) if len(owners) == 1 else None
+            page += 1
+
+    def claim(self, target, task, pin, main, session):
+        commit = self.api("git/commits", "POST", {"message": marker(target, task, pin, main, session),
+                                                 "parents": [main], "tree": self.git_commit(main)["tree"]["sha"]})
+        try:
+            self.api("git/refs", "POST", {"ref": "refs/heads/" + task["branch"], "sha": commit["sha"]})
+        except TrackingError:
+            # Also recover a lost success response. An existing ref is always preserved.
+            head = self.branch(task["branch"])
+            if not head:
+                raise
+            return self.owner(target, task, pin, main, head) == session
+        return True
+
+    def checks(self, head, branch):
+        path = ROOT / "skills/gui3-plan-and-dispatch/merge_gate.py"
+        if not path.is_file():
+            raise TrackingError("Update this checkout to the tooling revision with the exact-head Repository checks reader.")
+        return run_path(str(path))["repository_checks"](self.api, head, branch)
+
+    def planning_handoff(self, target, issue, main):
+        """Look for a planning branch or PR actually tied to this unregistered card."""
+        number = issue["number"]
+        text = "\n".join([issue.get("body") or "", *(c.get("body") or "" for c in self._pages(f"issues/{number}/comments"))])
+        main_plan = self.file_at(main, target.path("plan.md"))
+        for n in dict.fromkeys(re.findall(re.escape(WEB) + r"/pull/([1-9]\d*)", text)):
+            pr = self.optional(f"pulls/{n}")
+            if pr and same_repo_main(pr) and pr.get("state") == "open":
+                plan = self.file_at(pr["head"]["sha"], target.path("plan.md"))
+                if plan != main_plan and declares_issue(plan, number):
+                    return outcome("recover_plan", f"Review and publish planning PR #{n}, then file its dispatch on main.", pr=pr["html_url"])
+        sources = re.findall(re.escape(WEB) + r"/tree/([^\s)>#]+)|\x60((?:plan/|ccr-)[^\x60\s]+)\x60", text)
+        for candidate in dict.fromkeys(unquote(url or name) for url, name in sources):
+            if ref_name(candidate):
+                sha = self.branch(candidate)
+                draft = self.file_at(sha, target.path("plan.md")) if sha else None
+                if draft != main_plan and declares_issue(draft, number) and not self.ancestor(sha, main):
+                    return outcome("recover_plan", f"Open or recover the planning PR from {candidate} and publish its dispatch.",
+                                   branch=candidate, branch_url=f"{WEB}/tree/{sha}")
+        return outcome("publish_plan", "Publish this Issue's plan, pinned prompt, initial output and dispatch entry on main.")
+
+
+def repo_issue(dependency):
+    return dependency.get("repository_url") == f"https://api.github.com/repos/{REPO}" or (
+        (dependency.get("html_url") or "").startswith(WEB + "/issues/"))
+
+
+class Board:
+    def __init__(self, target, github):
+        self.target, self.github = target, github
+
+    def assignment(self, task, issue, main, plans):
+        number, slot, plan_pr = task["issue"], task["slot"], task["plan_pr"]
+        if plan_pr not in plans:
+            plans[plan_pr] = self.github.optional(f"pulls/{plan_pr}")
+        pull = plans[plan_pr]
+        pr_url = f"{WEB}/pull/{plan_pr}"
+        if not pull or not same_repo_main(pull) or not pull.get("merged_at"):
+            return None, outcome("recover_plan", f"Publish the planning PR to this repository's main before execution.", plan_pr=pr_url)
+        pin = pull.get("merge_commit_sha") or ""
+        if not SHA.fullmatch(pin) or not self.github.ancestor(pin, main):
+            return None, outcome("recover_plan", "Reconcile the planning merge with the current main history.", plan_pr=pr_url)
+        files = [self.target.path("plan.md"), self.target.path("prompts", slot + ".md"), self.target.path("outputs", slot + ".md")]
+        plan, prompt, initial = (self.github.file_at(pin, path) for path in files)
+        body = TRACK["strip_fences"](issue.get("body") or "")
+        key = self.target.key(slot)
+        if TRACK["issue_keys"](body) != [key]:
+            return None, outcome("recover_plan", f"File the canonical assignment key {key} on this Issue.", plan_pr=pr_url)
+        linked = [re.compile(rf"\]\((?:\./)?{role}/{slot}\.md(?:#[^)]*)?\)") for role in ("prompts", "outputs")]
+        plan = TRACK["strip_fences"](plan)
+        slot_cells = [line.split("|")[1] for line in plan.splitlines() if line.startswith("|") and all(link.search(line) for link in linked)]
+        assignments = [cell for cell in slot_cells if re.search(r"#\d+|/issues/\d+", cell)]
+        assigned = (any(declares_issue(cell, number) for cell in assignments) if assignments else
+                    any(declares_issue(line, number) for line in TRACK["strip_fences"](prompt).splitlines()
+                        if line.startswith(("**Assignment.", "**Dispatch."))))
+        if not (prompt and assigned and exact_status(initial) in ("pending", "complete") and all(link.search(plan) for link in linked)):
+            return None, outcome("recover_plan", "Recover the linked plan, slot prompt and initial status at the planning merge.", plan_pr=pr_url)
+        links = [f"{WEB}/blob/{pin}/{path}" for path in files]
+        if not all(link in body for link in links):
+            return None, outcome("recover_plan", "File the three immutable assignment links on the Issue.", plan_pr=pr_url)
+        # A planning record alone grants no write. Closed historical returns can still be verified.
+        if issue.get("state") == "open" and f"<!-- gui3-execution-dispatch: {key} -->" not in body.splitlines():
+            return None, outcome("await_dispatch", "Obtain the execution dispatch from the coordinator.", plan_pr=pr_url)
+        return pin, {"plan_pr": pr_url, "plan_number": plan_pr, "pin": pin, "prompt": links[1], "output": f"{WEB}/blob/{main}/{files[2]}"}
+
+    def pr_action(self, pull, branch):
+        pr, head = pull["number"], pull["head"]["sha"]
+        check = self.github.checks(head, branch)
+        fields = dict(pr=pull["html_url"], head=head, check_run=check.get("run_url"), checks=check.get("holds", []))
+        codes = {h["code"] for h in check["holds"]}
+        if pull.get("mergeable") is False or "checks-failed" in codes:
+            return outcome("fix_pr", f"Repair the conflict or failed Repository checks on PR #{pr}, then recheck its new head.", **fields)
+        if codes:
+            if ("checks-missing" in codes and check.get("run_id") and "checks-pending" not in codes
+                    and self.github.api(f"actions/runs/{check['run_id']}")["status"] == "completed"):
+                return outcome("fix_pr", f"Inspect missing required jobs and rerun the check workflow for PR #{pr}.", **fields)
+            return outcome("wait_ci", f"Wait for the exact-head Repository checks on PR #{pr}, then rescan.", **fields)
+        if pull.get("draft"):
+            return outcome("fix_pr", f"Finish the draft return on PR #{pr} and request review.", **fields)
+        if pull.get("mergeable") is None:
+            return outcome("wait_pr", f"Wait for GitHub to calculate mergeability for PR #{pr}, then rescan.", **fields)
+        return outcome("review_pr", f"Review the verified head of PR #{pr} and integrate through the assigned reviewer.", **fields)
+
+    def inspect(self, task, issue, main, session, plans):
+        gh, number = self.github, issue["number"]
+        if issue.get("state_reason") == "not_planned":
+            return outcome("cancelled", "Resolve or explicitly record this cancelled scope with the coordinator.")
+        pin, info = self.assignment(task, issue, main, plans)
+        if not pin:
+            return info
+        output = gh.file_at(main, self.target.path("outputs", task["slot"] + ".md"))
+        status = exact_status(output)
+        info.update(output_status=status, branch=task["branch"])
+        pulls = gh.work_prs(task["branch"])
+        opened = [p for p in pulls if p["state"] == "open"]
+        merged = [p for p in pulls if p.get("merged_at") and declares_issue(p.get("body"), number)
+                  and SHA.fullmatch(p.get("merge_commit_sha") or "") and gh.ancestor(p["merge_commit_sha"], main)]
+        if len(opened) > 1:
+            return {**info, **outcome("reconcile", "Resolve the multiple open PRs on this assignment branch.")}
+        if opened:
+            pull = gh.pull(opened[0]["number"])
+            if (pull["state"] != "open" or not same_repo_main(pull) or pull["head"]["ref"] != task["branch"]
+                    or (pull["head"].get("repo") or {}).get("full_name") != REPO):
+                return {**info, **outcome("reconcile", "Rescan the changed work PR and verify its canonical branch.", pr=pull["html_url"])}
+            if not declares_issue(pull.get("body"), number):
+                return {**info, **outcome("reconcile", "Link the open work PR to its canonical Issue.", pr=pull["html_url"])}
+            return {**info, **self.pr_action(pull, task["branch"])}
+        if merged:
+            pr = max(merged, key=lambda p: p["merged_at"])
+            info.update(pr=pr["html_url"], merge=pr["merge_commit_sha"])
+            if issue["state"] == "closed" and issue.get("state_reason") == "completed" and status == "complete" and filed_delivery(
+                    gh.file_at(pin, self.target.path("prompts", task["slot"] + ".md")), output, pr, gh, pin):
+                return {**info, **outcome("complete", "Verified merged work, completed closure and the filed handoff on main.")}
+            return {**info, **outcome("reconcile", "Verify the merged return, file its Complete output on main and reconcile Issue closure.")}
+        if issue["state"] != "open" or status == "complete" or pulls:
+            return {**info, **outcome("reconcile", "Recover the Issue-linked merged work PR or reopen the scoped return.")}
+        if status != "pending":
+            return {**info, **outcome("blocked" if status == "blocked" else "missing",
+                                      "Recover the current slot output or resolve its filed blocker before execution.")}
+        head = gh.branch(task["branch"])
+        if head:
+            owner = gh.owner(self.target, task, pin, main, head)
+            mine = session is not None and owner == session
+            return {**info, **outcome("resume" if mine else "active",
+                                      "Resume your claimed work and open its PR." if mine else "Follow the existing work branch to its PR or owner handoff.",
+                                      owner=owner, head=head, branch_url=f"{WEB}/tree/{head}")}
+        return {**info, **outcome("ready", "Claim the scoped work branch and execute its pinned prompt.")}
+
+    def scan(self, session=None):
+        gh, directory = self.github, self.target.directory
+        main = gh.branch("main")
+        if not main:
+            raise TrackingError("The authoritative main branch is unavailable.")
+        data = gh.file_at(main, self.target.path("dispatch.json"))
+        if data is None:
+            return {"directory": directory, "main": main, "milestone": None, "state": "publish_plan", "complete": False,
+                    "tasks": [], "next": "Recover or publish a planning PR and its dispatch manifest on main before claiming work."}
+        manifest = validate_manifest(json.loads(data))
+        milestone = gh.milestone(manifest["milestone"])
+        issues = {i["number"]: i for i in gh.milestone_issues(milestone["number"])}
+        tasks = {t["issue"]: t for t in manifest["tasks"]}
+        rows, plans, dependencies = {}, {}, {}
+        for number in sorted(set(issues) | set(tasks)):
+            issue, task = issues.get(number), tasks.get(number)
+            row = {"issue": number, "url": f"{WEB}/issues/{number}"}
+            if task:
+                row["slot"] = task["slot"]
+            try:
+                if issue is None or (issue.get("milestone") or {}).get("number") != manifest["milestone"]:
+                    result = outcome("missing", "Reconcile the manifest Issue with its canonical milestone.")
+                elif not task:
+                    result = (outcome("cancelled", "Record this cancellation with the coordinator.")
+                              if issue.get("state_reason") == "not_planned" else gh.planning_handoff(self.target, issue, main))
+                else:
+                    result = self.inspect(task, issue, main, session, plans)
+                    dependencies[number] = gh.prerequisites(number)
+                if issue:
+                    row["title"] = issue.get("title", "")
+            except (TrackingError, OSError, KeyError, TypeError, ValueError) as error:
+                result = outcome("external", f"Restore the authoritative GitHub read for Issue #{number} and rescan.", error=str(error))
+            row.update(result)
+            rows[number] = row
+        # Promote only from already verified leaves. Cycles and invalid transitive returns stay blocked.
+        verified = set()
+        def blockers(number):
+            return [dict(issue=d["number"], state=d.get("state"), url=d.get("html_url"), external=not repo_issue(d))
+                    for d in dependencies.get(number, []) if d.get("state") != "closed" or d.get("state_reason") != "completed"
+                    or repo_issue(d) and d["number"] not in verified or not d.get("html_url")]
+        candidates = {n for n, row in rows.items() if row["state"] == "complete"}
+        while new := {n for n in candidates - verified if not blockers(n)}:
+            verified.update(new)
+        for number, deps in dependencies.items():
+            row = rows[number]
+            if deps:
+                row["prerequisites"] = [dict(issue=d["number"], state=d.get("state"), reason=d.get("state_reason"),
+                                             url=d.get("html_url"), external=not repo_issue(d)) for d in deps]
+            if held := blockers(number):
+                row["blockers"] = held
+                if row["state"] in ("ready", "resume", "complete"):
+                    row.update(outcome("blocked", "Wait for verified completion of the listed prerequisite Issues, then rescan."))
+        states = {r["state"] for r in rows.values()}
+        complete = states == {"complete"}
+        if complete:
+            state = "complete"
+        elif states & ACTIONABLE:
+            state = "actionable"
+        elif states & {"wait_pr", "wait_ci", "active"}:
+            state = "waiting"
+        else:
+            state = "attention"
+        return {"directory": directory, "main": main, "milestone": milestone["number"], "url": milestone["html_url"],
+                "state": state, "complete": complete, "tasks": list(rows.values())}
+
+    def next(self, session=None, claim=False):
+        if (session is not None and not SESSION.fullmatch(session)) or (claim and not session):
+            raise TrackingError("Use a stable 1–128 character --session ID (or GUI3_BOARD_SESSION) for a claim.")
+        # At most one successful branch per call. A losing worker may choose another Ready Issue.
+        report = self.scan(session)
+        if not claim:
+            return report
+        for _ in range(len(report["tasks"]) + 2):
+            mine = next((r for r in report["tasks"] if r["state"] == "resume"), None)
+            if mine:
+                report["selection"] = mine
+                return report
+            ready = next((r for r in report["tasks"] if r["state"] == "ready"), None)
+            if ready is None:
+                return report
+            # Confirm that the open assignment and its verified dependencies still match the observation.
+            gh, number = self.github, ready["issue"]
+            task = {k: ready[k] for k in ("issue", "slot", "branch")}
+            issue = gh.optional(f"issues/{number}")
+            deps = gh.prerequisites(number)
+            def identity(d):
+                return (d.get("url"), d.get("state"), d.get("reason"))
+            fresh = {(d.get("html_url"), d.get("state"), d.get("state_reason")) for d in deps}
+            if (issue and issue.get("state") == "open" and (issue.get("milestone") or {}).get("number") == report["milestone"]
+                    and self.assignment(task | {"plan_pr": ready["plan_number"]}, issue, report["main"], {})[0] == ready["pin"]
+                    and fresh == {identity(d) for d in ready.get("prerequisites", [])}
+                    and gh.branch("main") == report["main"] and gh.branch(ready["branch"]) is None):
+                created = gh.claim(self.target, task, ready["pin"], report["main"], session)
+                report = self.scan(session)
+                observed = next((r for r in report["tasks"] if r["issue"] == number), None)
+                if created or observed and observed.get("owner") == session:
+                    if observed:
+                        report["selection"] = observed
+                    return report
+            else:
+                report = self.scan(session)
+        raise TrackingError("The milestone changed during claim. Rescan with the same session ID.")
+
+
+def render(report):
+    lines = [f"{report['directory']} on main {report['main']} · {report['state']}"]
+    if report.get("url"):
+        lines.append(report["url"])
+    if report.get("next"):
+        lines.append(report["next"])
+    for row in report["tasks"]:
+        details = [row.get(k) for k in ("pr", "check_run", "branch_url") if row.get(k)]
+        details.extend(d.get("url") for d in row.get("blockers", []) if d.get("url"))
+        lines.append(f"#{row['issue']} {row['state']} · {row['action']} {row['url']}" + (" · " + " · ".join(details) if details else ""))
+        if row.get("error"):
+            lines.append("  " + row["error"])
+    if report.get("selection"):
+        row = report["selection"]
+        lines.append(f"Your assignment: #{row['issue']} · {row.get('branch', 'verify branch')} · {row.get('prompt', row['url'])}")
+    return "\n".join(lines)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("iteration")
+    parser.add_argument("--session", default=os.environ.get("GUI3_BOARD_SESSION"))
+    parser.add_argument("--claim", action="store_true", help="Create or resume one canonical work branch")
+    parser.add_argument("--json", action="store_true", help="Print the full report as JSON")
+    args = parser.parse_args(argv)
+    try:
+        report = Board(TRACK["Target"].parse(args.iteration), GitHub()).next(args.session, args.claim)
+    except (TrackingError, OSError, KeyError, TypeError, ValueError) as error:
+        print(f"Could not verify this board: {error}", file=sys.stderr)
+        return 1
+    print(json.dumps(report, indent=2) if args.json else render(report))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
