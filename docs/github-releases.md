@@ -36,7 +36,30 @@ Every run of the [build workflow](https://github.com/duongtu-codex/Gui3-UIUX-Con
 - **Push to `main`.** The built commit is the merged commit.
 - **Pull request.** GitHub tests a merge of the PR head into its base, so the built commit is that test merge, not the head. The job stops unless the test merge’s second parent is the PR head. It records the base it merged and warns if the event reported a different base. When the branch is current with its base, the test-merge tree equals the head tree.
 
-To check a download, take the digest from the run summary or job log, not from the artifact:
+### Verify a build artifact
+
+Give the verifier the run ID, or its URL, and the revision you expect it to have built. For a push, that is the commit on `main`. For a pull request, use the PR head or GitHub’s test-merge commit. It needs the GitHub CLI authenticated with read access to this repository, Python 3.12 or later, and Git 2.40 or later to recompute a test merge.
+
+```sh
+python3 tools/repository/verify-tokens-artifact.py <run-id> <expected commit>
+```
+
+The verifier only reads. It sends GET requests through `gh api`, downloads the artifact ZIP, and fetches the commits it needs into a temporary bare repository, leaving your checkout unchanged. Each output line reports one check. The last line starts `VERIFIED` and names the main commit or PR test merge, or starts `NOT VERIFIED`. The exit status is `0` when every check passes, `1` when any check fails or an input is unavailable, and `2` for an invalid command line.
+
+- **Build record.** The run is a completed `check.yml` run with a successful build job. Its job log, which is outside the artifact, prints exactly one `gui3-tokens-build/v1` record for this run and attempt. The upload step logged the artifact ID, size and digest that the REST API reports.
+- **ZIP and tarball.** The ZIP hashes to GitHub’s artifact digest, and `build-info.json` equals the logged record. The tarball must match the SHA-256 in the job log, which detects a replaced tarball even when `SHA256SUMS` was rewritten to match. `SHA256SUMS` is reported separately, to distinguish accidental damage from replacement.
+- **Git.** The built commit’s tree, parents and `packages/gui3-tokens` subtree equal the record. A push build must be in the history of its branch. A PR build must be a two-parent test merge whose second parent is the head that GitHub ran and whose first parent is on the PR’s base branch. Its tree must equal `git merge-tree` of those parents. The PR must still list that head.
+- **Expected revision.** The revision you name must be the built commit, or the head of a PR build. If it is not, the verifier reports whether the run is older or newer and lists the runs of `check.yml` for that revision.
+
+Each failure says what to do next. An expired artifact, a deleted log or a run from before the build record was added is reported as unavailable, with a rerun or newer-run suggestion.
+
+- `--rebuild` builds and packs the recorded subtree in a temporary directory with the local Node and npm, then compares the tarball with the record. It runs `scripts/build.mjs` from the built commit. Use the Node and npm versions from the record, since a different npm can pack different bytes.
+- `--zip <file>` checks a ZIP that you saved earlier, including after the artifact expires, as long as the run’s log remains. Save one with `gh api repos/duongtu-codex/Gui3-UIUX-Conventions/actions/artifacts/<artifact-id>/zip > artifact.zip`.
+- `--json <file>` writes the checks and the identified revision, artifact and tarball as JSON.
+
+For example, `python3 tools/repository/verify-tokens-artifact.py 47053671812 2a292cba0da5f055967e01ee4af833a172a89c62` verifies the build for PR #22. It reports GitHub test merge `b229de2e…` of that head into base `b11a9c25…`, artifact ZIP `sha256:f3ccfefc…21c3`, and tarball `328e1393…4012d`.
+
+Without the verifier, check by hand. Take the digest from the run summary or job log, not from the artifact:
 
 ```sh
 gh run download <run-id> --repo duongtu-codex/Gui3-UIUX-Conventions --name gui3-tokens-<built commit> --dir tokens
@@ -44,7 +67,7 @@ cd tokens && sha256sum -c SHA256SUMS
 echo '<tarball sha256 from the summary>  gui3-tokens-<version>.tgz' | sha256sum -c -
 ```
 
-`SHA256SUMS` travels with the tarball, so it only detects accidental damage. The digest in the summary also detects a replaced tarball whose `SHA256SUMS` was rewritten to match. The REST artifact `digest` must equal the summary’s ZIP digest. The pack is reproducible. A checkout whose `git rev-parse HEAD:packages/gui3-tokens` matches the recorded subtree produces the same bytes with `npm --prefix packages/gui3-tokens run build` and `npm pack ./packages/gui3-tokens --offline --ignore-scripts`, using the recorded Node and npm versions.
+`SHA256SUMS` travels with the tarball, so it only detects accidental damage. The digest in the summary also detects a replaced tarball whose `SHA256SUMS` was rewritten to match. `gh run download` extracts the ZIP, so this route cannot compare the REST artifact `digest` with the ZIP. The pack is reproducible. A checkout whose `git rev-parse HEAD:packages/gui3-tokens` matches the recorded subtree produces the same bytes with `npm --prefix packages/gui3-tokens run build` and `npm pack ./packages/gui3-tokens --offline --ignore-scripts`, using the recorded Node and npm versions.
 
 Use the artifact for candidate review. Durable consumer downloads belong in the selected GitHub Release.
 
@@ -55,6 +78,7 @@ Use the artifact for candidate review. Durable consumer downloads belong in the 
 Before merging an update, confirm in the PR run that:
 
 - all four checks pass and the build summary still shows the artifact ID and ZIP digest from `actions/upload-artifact`
+- `verify-tokens-artifact.py` passes for the PR run with its head as the expected commit. It reads the upload step’s digest and artifact ID lines from the job log, so a new `upload-artifact` major that changes them fails the **Upload record in the job log** check
 - caches remain off. The tooling job sets `enable-cache: false` for `astral-sh/setup-uv` because no lockfile pins its packages. A new `actions/setup-node` major must not start a dependency cache, because the root has no lockfile
 - the Node 20 deprecation warnings that the December 2026 runs show for `checkout`, `setup-node`, `upload-artifact` and `setup-uv` are gone or reduced
 
