@@ -22,3 +22,7 @@ Slots 01, 02 and 03 can start together. Their prompts reserve disjoint paths. Sl
 Publish the planning PR from `plan/0028-containers-0.1.0`. Dispatch `container-release-0028` from its merge SHA and link each Issue to its plan, prompt and initial output there. Use the `ep` skill and bundled CLI from the specified plugin. [Skill source](https://github.com/duongtu-codex/github-multiagent-plugin/blob/2aaa86c681cf067678ccf5cb2b06edf9673f15d1/plugins/github-multiagent/skills/ep/SKILL.md)
 
 Once the four Issues and their reviewed PRs are accepted, the release-capable worker continues through `/ep` to `publish-release`. Build the eight named files from the checked default-branch commit containing the four merges and pass every file to the publisher. Download all eight back from the published Release, check the digests, install the downloaded package and open the downloaded offline interfaces. Post the GitHub Release URL, full tag commit, receipt and replay result on the release Issue and milestone. This final receipt is the completion condition for the product release.
+
+## Follow-up
+
+After publication, a named follow-up runs the release tooling suite in Repository checks and makes its fixtures work with npm 12. [Release tooling in CI](release-tooling-ci/plan.md)
