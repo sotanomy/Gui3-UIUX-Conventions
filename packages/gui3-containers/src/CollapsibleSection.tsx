@@ -47,7 +47,9 @@ export function CollapsibleSection({title, open, defaultOpen = true, onOpenChang
     <div className="g3-section-content" ref={content} id={id} hidden={!expanded}
       onFocusCapture={() => { hadContentFocus.current = true; }}
       onBlurCapture={event => {
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) hadContentFocus.current = false;
+        if (!event.currentTarget.hidden && !event.currentTarget.contains(event.relatedTarget)) {
+          hadContentFocus.current = false;
+        }
       }}>{children}</div>
   </section>;
 }

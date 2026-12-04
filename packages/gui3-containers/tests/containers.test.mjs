@@ -41,3 +41,24 @@ test('packed workbench semantics render on the server without a window', () => {
   for (const attribute of ['aria-label="Register actions"','aria-label="Find register"',
     'role="separator"','aria-orientation="vertical"','aria-controls=','>0</span>','aria-describedby=', 'Properties']) assert.ok(html.includes(attribute), attribute);
 });
+test('collapsible sections mount hidden bodies, isolate header actions and scope repeated IDs', () => {
+  const html = renderToStaticMarkup(createElement('div', null,
+    createElement(api.CollapsibleSection, {
+      title: 'Capture metadata',
+      defaultOpen: false,
+      actions: createElement('button', {type: 'button'}, 'Clear filter')
+    }, createElement('input', {defaultValue: 'draft-a'})),
+    createElement(api.CollapsibleSection, {
+      title: 'Capture metadata',
+      open: true
+    }, createElement('input', {defaultValue: 'draft-b'}))
+  ));
+  const controls = [...html.matchAll(/aria-controls="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(controls.length, 2);
+  assert.notEqual(controls[0], controls[1]);
+  assert.ok(html.includes(`id="${controls[0]}" hidden=""`), 'collapsed section keeps mounted hidden panel');
+  assert.ok(html.includes('value="draft-a"'), 'collapsed section retains mounted child markup');
+  assert.ok(html.includes(`id="${controls[1]}"`), 'controlled open section links its panel');
+  assert.ok(!html.includes(`id="${controls[1]}" hidden`), 'controlled open section exposes panel');
+  assert.ok(html.includes('</h3><button type="button">Clear filter</button></header>'), 'header action sits beside heading');
+});
