@@ -1,0 +1,83 @@
+{
+  "schema": "gui3-container-release-contract/v1",
+  "release": "containers-0.1.0",
+  "title": "GUI3 Containers 0.1.0 with UI Container Atlas 0.9.0",
+  "repository": "duongtu-codex/Gui3-UIUX-Conventions",
+  "tag": "release/containers-v0.1.0",
+  "bundle_branch": "main",
+  "package": {
+    "name": "@gui3/containers",
+    "version": "0.1.0",
+    "source": "packages/gui3-containers",
+    "registry_member": "package/registry/containers.registry.json",
+    "required_members": [
+      "package/package.json",
+      "package/README.md",
+      "package/dist/index.js",
+      "package/dist/index.d.ts",
+      "package/src/styles.css",
+      "package/registry/containers.registry.json"
+    ]
+  },
+  "atlas": {
+    "name": "ui-container-atlas",
+    "version": "0.9.0",
+    "source": "packages/gui3-containers/gui3-ui-container-atlas"
+  },
+  "assets": [
+    {"role": "package", "name": "gui3-containers-0.1.0.tgz"},
+    {"role": "runtime", "name": "GUI3-Containers-0.1.0-runtime.zip"},
+    {"role": "source-kit", "name": "GUI3-Containers-0.1.0-source.zip"},
+    {"role": "bundle", "name": "GUI3-Containers-0.1.0.bundle"},
+    {"role": "atlas-html", "name": "ui-container-atlas-v0.9.0.html"},
+    {"role": "atlas-html-zip", "name": "ui-container-atlas-v0.9.0-html.zip"},
+    {"role": "atlas-source", "name": "ui-container-atlas-v0.9.0-source.zip"},
+    {"role": "checksums", "name": "GUI3-Containers-0.1.0.sha256"}
+  ],
+  "runtime": {
+    "pages": [
+      {
+        "id": "capture-workbench",
+        "member": "workbench/GUI3-Containers-0.1.0-capture-workbench.html",
+        "label": "Capture explorer and inspector",
+        "description": "The standalone React workbench: pinned preview, panes, tabs, commands, overlays, windows and the expandable capture results with their inspector.",
+        "embeds_package_sha256": false
+      },
+      {
+        "id": "activity-bar",
+        "member": "workbench/GUI3-Containers-0.1.0-activity-bar.html",
+        "label": "Nested Activity Bar",
+        "description": "The two-level Activity Bar recipe with its example groups and host adapter, built against the packed release tarball.",
+        "embeds_package_sha256": true
+      }
+    ],
+    "notices_element_id": "third-party-notices",
+    "atlas_member": "atlas/ui-container-atlas-v0.9.0.html",
+    "package_member": "vendor/gui3-containers-0.1.0.tgz",
+    "files": [
+      {"member": "NOTICE.md", "from": "NOTICE.md"},
+      {"member": "notices/ui-container-atlas-THIRD-PARTY-NOTICES.md", "from": "packages/gui3-containers/gui3-ui-container-atlas/THIRD-PARTY-NOTICES.md"}
+    ]
+  },
+  "source_kit": {
+    "trees": [
+      {"from": "packages/gui3-containers", "to": "source/gui3-containers", "exclude": ["gui3-ui-container-atlas"]},
+      {"from": "development/gui3-containers", "to": "", "exclude": ["README.md", "START-HERE.html", "atlas"]}
+    ],
+    "files": [
+      {"member": "NOTICE.md", "from": "NOTICE.md"}
+    ],
+    "package_member": "vendor/gui3-containers-0.1.0.tgz",
+    "required_consumers": [".", "demo", "nested-activity-atlas"],
+    "optional_consumers": ["qa", "lint-toolchain"],
+    "package_consumers": ["demo", "nested-activity-atlas"],
+    "rebuild": {
+      "install": [".", "demo", "nested-activity-atlas"],
+      "package": {"directory": "source/gui3-containers", "scripts": ["build"]},
+      "pages": [
+        {"consumer": "demo", "scripts": ["typecheck", "build"], "page": "capture-workbench"},
+        {"consumer": "nested-activity-atlas", "scripts": ["typecheck", "build"], "page": "activity-bar"}
+      ]
+    }
+  }
+}

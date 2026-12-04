@@ -15,6 +15,39 @@ For the imported r5 edition, start with a draft targeting `6db2fa4720dd21761ae8a
 
 Only the `verify` job reads the release, and it runs only from `main`. The `attach` job is the only step with `contents: write`, and it runs only after a successful `stage-archive` verification.
 
+## Assemble a component release
+
+A component release publishes one package with its workbenches and Atlas under its own tag, separate from the repository editions above. The edition route and its four attachments are unchanged. **GUI3 Containers 0.1.0 with UI Container Atlas 0.9.0** uses tag `release/containers-v0.1.0` and eight attachments, which [`container-release.py`](../tools/repository/container-release/README.md) assembles and verifies from one tested commit. Its [release contract](../tools/repository/container-release/containers-0.1.0.json) fixes the filenames and archive layouts. [Release specification](../plans/container-consistency/release-0.1.0.md)
+
+1. **Bind to a tested main SHA.** Choose a `main` commit whose **Repository checks** passed and that contains the accepted package, consumer and Atlas changes. Confirm that it is on `main`, then check it out in a complete clone. The assembler rejects a shallow clone and an abbreviated SHA.
+
+   ```sh
+   tested_sha=$(git rev-parse --verify "<commit>^{commit}")
+   git fetch origin main && git merge-base --is-ancestor "$tested_sha" FETCH_HEAD
+   git switch --detach "$tested_sha" && git status --porcelain
+   ```
+
+2. **Build the inputs at that commit.** Build and pack `packages/gui3-containers`, build the `demo` and `nested-activity-atlas` consumers, and build the Atlas downloads. Take the peer tarballs that the consumer lockfiles require from the `vendor/` and `lint-toolchain/vendor/` folders of `GUI3-N07-Containers-0.1.0-alpha.5-Source.zip`. That kit is `packages/gui3-containers/` in the r5 working release ZIP. The [tool README](../tools/repository/container-release/README.md#inputs) names the producer of each input.
+3. **Assemble before the tag exists.** Run `assemble` with `--revision "$tested_sha"`. The Git bundle gets `refs/heads/main` from a temporary repository, so no remote tag is needed. If `release/containers-v0.1.0` already exists, it must resolve to `$tested_sha`. The command writes `$release_dir/assets/` and `$release_dir/receipt.json`, or it reports each rejected input and writes nothing. Rerun the same command after an interruption.
+4. **Verify the staged files.** Run `verify` with `--receipt "$release_dir/receipt.json" --rebuild`. Keep the output with the release evidence.
+5. **Hand off for publication.** After the milestone’s work is accepted, the release worker publishes the eight files from `$release_dir/assets` with the plugin command in the [release specification](../plans/container-consistency/release-0.1.0.md#publication-receipt), using `--ref "$tested_sha"`. The plugin creates the tag at that commit. To resume an interrupted upload, rerun it with the same commit and files.
+
+## Check fresh GitHub downloads
+
+After publication, check the files as a reader receives them. Download into an empty directory and save GitHub’s release record and the commit that the tag resolves to:
+
+```sh
+tag=release/containers-v0.1.0
+gh release download "$tag" --repo duongtu-codex/Gui3-UIUX-Conventions --dir fresh
+gh api "repos/duongtu-codex/Gui3-UIUX-Conventions/releases/tags/$tag" > release.json
+tag_sha=$(gh api "repos/duongtu-codex/Gui3-UIUX-Conventions/commits/$tag" --jq .sha)
+python3 tools/repository/container-release/container-release.py verify \
+  --assets fresh --revision "$tested_sha" --receipt "$release_dir/receipt.json" \
+  --github-release release.json --tag-commit "$tag_sha" --rebuild
+```
+
+`github-release` requires a published release with `draft` and `prerelease` both `false`, exactly the eight attachments in the `uploaded` state, and the local size and SHA-256 for each attachment that GitHub reports a digest for. `tag` requires the tag to resolve to `$tested_sha`. The other checks treat the downloads like staged files. They clone the downloaded bundle at the advertised revision and compare the source kit, notices and Atlas source with that clone. Without the original `receipt.json`, omit `--receipt` and compare the digests with the `.sha256` attachment and the published release notes.
+
 ## Generated release notes
 
 [`.github/release.yml`](../.github/release.yml) groups GitHub’s generated notes by PR label. In the release form, choose the previous edition’s tag and select **Generate release notes**. Put the generated list below the edition’s own text, which names its Control decision, selection and verification run. The list describes the merged PRs, and the Control decision records what was selected.
