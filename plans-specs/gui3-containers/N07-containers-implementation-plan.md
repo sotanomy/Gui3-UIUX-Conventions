@@ -17,6 +17,9 @@ N03 supplies the appearance tokens. N05 supplies focus, overlay and keyboard mec
 | Test the toolbar at 736/735 and 531/530 CSS px of available pane width | The identity shortens at 735 px and labels collapse to icons at 530 px. Accessible names, badge values and activation persist. Compact fits a single 40 px row at 320 px. Touch uses the 52 px toolbar. |
 | Pin a preview of A, select B in the editor, expand the preview, then close it | The preview continues showing A. Scroll and focus survive promotion. Closing returns focus to the live trigger or documented fallback and preserves the editor selection B. |
 | Open a palette over a drawer in a secondary window | Escape closes one layer at a time. Keyboard focus, theme, density and dismissal belong to that window. The main workbench stays usable. |
+| Fold the explorer results and the inspector metadata, then let the parent close one while its body holds focus | Each section keeps its own open state. Filter, selection and draft survive. Focus moves to that section's trigger only when the body held it. A declined controlled request changes nothing. |
+
+A section embedded in a sidebar or inspector follows the [expandable sections convention](expandable-sections.md). It assigns each value an owner, gives the state table and lists the checks for the capture workbench and the UI Container Atlas.
 
 N08 Tree and N09 Forms can develop against this contract together. For their integrated M5 evidence, test the actual packed N05–N07 versions in the N13 harness. Record frame timings and React commit counts for a representative resize trace alongside the viewport, dataset and runtime.
 
