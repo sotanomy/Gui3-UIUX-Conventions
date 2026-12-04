@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "id": "container-consistency-0027",
+  "goal": {
+    "id": "container-consistency",
+    "outcome": "Make expandable sections behave consistently in the GUI3 capture workbench and UI Container Atlas, and let authors add another container through the existing registry.",
+    "success": [
+      "A linked N07 convention assigns ownership and gives observable keyboard, focus, state, appearance and layout rules for expandable sections.",
+      "The public N07 runtime preserves filter, selected capture and draft across independent explorer and inspector disclosure, including narrow and controlled operation.",
+      "The Atlas delivers a working Capture Properties template and a reproducible second registration through template:new.",
+      "An independent offline replay verifies both artifacts at normal and 320 px allocations with recorded inputs, direction, themes and browser results."
+    ]
+  },
+  "projects": [
+    3
+  ],
+  "milestone": "Iteration 0027 · Consistent, expandable UI containers",
+  "strategy": "critical-path",
+  "planning_schemes": [
+    "top-down",
+    "bottom-up"
+  ],
+  "board_types": [
+    "delivery",
+    "decisions",
+    "implementation",
+    "integration"
+  ],
+  "tasks": [
+    {
+      "key": "section-contract",
+      "title": "Define the N07 interaction contract for expandable sections",
+      "stage": "design",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "claude-sonnet-5-5",
+        "gemini-4-hydrogen"
+      ],
+      "paths": [
+        "plans-specs/gui3-containers/N07-containers-implementation-plan.md",
+        "plans-specs/gui3-containers/expandable-sections.md",
+        "control/iterations/0027/outputs/01.md"
+      ],
+      "depends_on": [],
+      "instructions": "Use the pinned plan, slot 01 prompt and output linked on this Issue. Add a short, linked N07 convention for a section embedded in a sidebar or inspector. Use a state table with the initiating action, owner, visible state, focus destination and retained feature data. Separate existing evidence from the new checks the two build slots must deliver.",
+      "acceptance": "Publish a linked N07 state table for the capture list and inspector. Map open state, stable selection and draft, focus on externally driven close, heading actions, repeated IDs, logical direction, themes and narrow geometry to explicit consumer and Atlas checks."
+    },
+    {
+      "key": "capture-workbench",
+      "title": "Apply expandable sections to the capture explorer and inspector",
+      "stage": "build",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "browser"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "development/gui3-containers/demo/src/CaptureExplorer.tsx",
+        "development/gui3-containers/demo/src/review.css",
+        "packages/gui3-containers/src/CollapsibleSection.tsx",
+        "packages/gui3-containers/src/structural.css",
+        "packages/gui3-containers/src/styles.css",
+        "packages/gui3-containers/tests/containers.test.mjs",
+        "development/gui3-containers/qa/fixture.tsx",
+        "development/gui3-containers/qa/checks.mjs",
+        "control/iterations/0027/outputs/02.md"
+      ],
+      "depends_on": [
+        "section-contract"
+      ],
+      "instructions": "Use the pinned plan, slot 02 prompt and output linked on this Issue. Compose the current public CollapsibleSection with the explorer’s filtered Results list. Start expanded. The filter stays usable while results are folded. Use the adjacent Capture metadata as the existing inspector example. Add a focused controlled-section case to the packed fixture and correct any demonstrated mismatch in the owning component or token-scoped styles. Regenerate the shipped stylesheet through the package build when its source changes.",
+      "acceptance": "Deliver a collapsible Results group using the public N07 section. Verify independent explorer and inspector state, retained filter/selection/draft, controlled rejection, focus, scoped IDs, heading actions and a usable 320 px allocation in the packed consumer."
+    },
+    {
+      "key": "atlas-authoring",
+      "title": "Add an expandable Capture Properties template to the UI Container Atlas",
+      "stage": "build",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "browser"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "packages/gui3-containers/gui3-ui-container-atlas/src/templates/capture-properties/",
+        "packages/gui3-containers/gui3-ui-container-atlas/src/templates/registry.ts",
+        "packages/gui3-containers/gui3-ui-container-atlas/scripts/new-template/",
+        "packages/gui3-containers/gui3-ui-container-atlas/docs/AUTHORING-TEMPLATES.md",
+        "control/iterations/0027/outputs/03.md"
+      ],
+      "depends_on": [
+        "section-contract"
+      ],
+      "instructions": "Use the pinned plan, slot 03 prompt and output linked on this Issue. Turn the generated specimen into a capture inspector with independently expandable source properties and review notes. Provide an editable local note in Try controls. Describe named states, parts, triggers and outcomes for the fixed frames. Align the starter’s direction and appearance with the convention where needed and document the smallest edit to add another section. Keep the shell, generator discovery mechanism and sibling templates as consumers of the existing registry.",
+      "acceptance": "Register the Capture Properties template with two independent disclosures and a retained review note. Verify live controls, inspectable parts, static frames and a second generated template using only its local files and the registry."
+    },
+    {
+      "key": "offline-replay",
+      "title": "Verify expandable sections in the packed workbench and offline Atlas",
+      "stage": "integrate",
+      "task_type": "verification",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "browser"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "development/gui3-containers/qa/verify-disclosure.mjs",
+        "dev/gui3-containers/expandable-sections-replay.md",
+        "control/iterations/0027/outputs/04.md"
+      ],
+      "depends_on": [
+        "capture-workbench",
+        "atlas-authoring"
+      ],
+      "instructions": "Use the pinned plan, slot 04 prompt and output linked on this Issue. Add a focused replay to the existing Playwright setup. Accept the locally built consumer and Atlas artifact paths as inputs. Run their normal entry points with network disabled. The Dev report should let another reviewer reproduce an observation from the tested revision, package digest and browser command.",
+      "acceptance": "Independently rebuild and replay the accepted packed demo and single-file Atlas offline. Publish reproducible evidence for keyboard, focus, state retention, logical direction, themes and 320 px width, including the exact package hash and browser result."
+    }
+  ]
+}
