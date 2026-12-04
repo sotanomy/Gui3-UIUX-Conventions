@@ -2,6 +2,11 @@ import type { ColorTheme } from "../theme/color-theme";
 import { version } from "../../package.json";
 
 export const atlasVersion = version;
+export const releaseTag = "release/containers-v0.1.0";
+export const githubReleaseUrl =
+  "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/tag/release/containers-v0.1.0";
+const githubReleaseDownloads =
+  "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/release/containers-v0.1.0";
 const publishedSite = "https://ui-container-atlas.duongtu.chatgpt.site";
 
 function distribution() {
@@ -12,10 +17,16 @@ export function isStandalone() {
   return distribution() === "standalone";
 }
 
-export function releaseFile(kind: "source" | "html" | "standalone") {
-  const base = distribution() ? publishedSite : ".";
+export function releaseFilename(kind: "source" | "html" | "standalone") {
   const suffix = kind === "standalone" ? ".html" : `-${kind}.zip`;
-  return `${base}/downloads/ui-container-atlas-v${atlasVersion}${suffix}`;
+  return `ui-container-atlas-v${atlasVersion}${suffix}`;
+}
+
+export function releaseFile(kind: "source" | "html" | "standalone") {
+  const filename = releaseFilename(kind);
+  const mode = distribution();
+  if (mode === "sibling") return `./${filename}`;
+  return mode ? `${githubReleaseDownloads}/${filename}` : `./downloads/${filename}`;
 }
 
 export function staticCatalogRoot(theme: ColorTheme) {

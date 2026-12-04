@@ -19,7 +19,11 @@ BENCHMARK_INDEX = "benchmark-index.html"
 THEME_ROOTS = {"light":"html/", **{theme: f"html/{theme}/" for theme in ("dark","hc-dark","hc-light")}}
 SAMPLES = (
     "affine.note-visibility", "affine.frame-order", "craft.window-tabs", "tldraw.camera",
-    "atlas-templates.signal-track-actions", "atlas-templates.track-settings", "atlas-templates.mixed-selection",
+    "atlas-templates.signal-track-actions", "atlas-templates.track-settings",
+    "atlas-templates.mixed-selection", "atlas-templates.capture-properties",
+)
+GITHUB_RELEASE_DOWNLOADS = (
+    "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/download/release/containers-v0.1.0"
 )
 CSS_URL = re.compile(r"""url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*?))\s*\)""", re.I)
 CSS_IMPORT = re.compile(r"""@import\s+["']([^"']+)["']""", re.I)
@@ -380,6 +384,83 @@ def compare_output(archive, files):
         require(path.is_file() and archive.read(member) == path.read_bytes(), f"Missing or stale HTML output: {name}")
 
 
+def check_release_links(version):
+    probe = """
+        const code = require('esbuild').buildSync({
+          stdin: { contents: `
+            import { atlasVersion, releaseFile, releaseFilename } from './src/lib/release-files';
+            const kinds = ['standalone', 'source', 'html'];
+            const read = (mode) => {
+              globalThis.document = {
+                querySelector: () => (mode ? { content: mode } : null),
+              };
+              return Object.fromEntries(kinds.map(k => [k, releaseFile(k)]));
+            };
+            console.log(JSON.stringify({
+              atlasVersion,
+              filenames: Object.fromEntries(kinds.map(k => [k, releaseFilename(k)])),
+              local: read(undefined),
+              standalone: read('standalone'),
+              offlineHtml: read('offline-html'),
+              sibling: read('sibling'),
+            }));
+          `, resolveDir: process.cwd() },
+          platform: 'node', format: 'cjs', bundle: true, write: false
+        }).outputFiles[0].text;
+        new Function('require', code)(require);
+    """
+    result = subprocess.run(["node", "-e", probe], cwd=ROOT, capture_output=True, text=True)
+    require(result.returncode == 0, f"Could not evaluate release-files.ts:\n{result.stderr}")
+    resolved = json.loads(result.stdout)
+    require(resolved["atlasVersion"] == version, f"atlasVersion {resolved['atlasVersion']} != {version}")
+    expected_names = {
+        "standalone": f"ui-container-atlas-v{version}.html",
+        "source": f"ui-container-atlas-v{version}-source.zip",
+        "html": f"ui-container-atlas-v{version}-html.zip",
+    }
+    require(resolved["filenames"] == expected_names, f"Unexpected release filenames: {resolved['filenames']}")
+    require(resolved["local"] == {k: f"./downloads/{v}" for k, v in expected_names.items()},
+            f"Unexpected local download links: {resolved['local']}")
+    expected_github = {k: f"{GITHUB_RELEASE_DOWNLOADS}/{v}" for k, v in expected_names.items()}
+    require(resolved["standalone"] == expected_github and resolved["offlineHtml"] == expected_github,
+            "Packaged download links do not resolve to the GitHub Release")
+    require(resolved["sibling"] == {k: f"./{v}" for k, v in expected_names.items()},
+            f"Unexpected sibling download links: {resolved['sibling']}")
+
+
+def check_versions_and_standalone(version, prefix, source, html, html_files):
+    check_release_links(version)
+    manifest = json.loads(source.read(members(source, "package.json")["package.json"]).decode("utf-8"))
+    lock = json.loads(source.read(members(source, "package.json")["package-lock.json"]).decode("utf-8"))
+    source_version = source.read(members(source, "package.json")["VERSION"]).decode("utf-8").strip()
+    require(source_version == version and manifest.get("version") == version
+            and lock.get("version") == version and lock.get("packages", {}).get("", {}).get("version") == version,
+            f"Source archive version metadata does not match v{version}")
+    standalone_path = Path(f"{prefix}.html")
+    require(standalone_path.is_file(), f"Missing standalone HTML: {standalone_path}")
+    standalone_text = standalone_path.read_text(encoding="utf-8")
+    require('<meta name="atlas-distribution" content="standalone">' in standalone_text,
+            "Standalone HTML is missing its atlas-distribution marker")
+    require(GITHUB_RELEASE_DOWNLOADS in standalone_text and f'"{version}"' in standalone_text
+            and "ui-container-atlas-v" in standalone_text,
+            "Standalone HTML is missing versioned GitHub Release download resolution")
+    require("chatgpt.site/downloads/" not in standalone_text,
+            "Standalone HTML still points versioned downloads at the legacy hosted site")
+    offline_entry = html.read(html_files["index.html"]).decode("utf-8")
+    require('<meta name="atlas-distribution" content="offline-html">' in offline_entry,
+            "Offline HTML entry is missing its atlas-distribution marker")
+    bundle_js = "\n".join(
+        html.read(member).decode("utf-8")
+        for name, member in html_files.items()
+        if name.startswith("assets/") and name.endswith(".js")
+    )
+    require(GITHUB_RELEASE_DOWNLOADS in bundle_js and f'"{version}"' in bundle_js
+            and "ui-container-atlas-v" in bundle_js,
+            "Offline HTML workbench bundle is missing versioned GitHub Release download resolution")
+    require("chatgpt.site/downloads/" not in bundle_js,
+            "Offline HTML workbench bundle still points versioned downloads at the legacy hosted site")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", default=(ROOT / "VERSION").read_text().strip())
@@ -391,6 +472,7 @@ def main():
         source_count = check_source(source, states)
         files = members(html, STATIC_INDEX)
         require(html.testzip() is None, "HTML archive checksum failure")
+        check_versions_and_standalone(args.version, prefix, source, html, files)
         state_count, page_count, local_counts = verify_static(html, files, states, data["references"])
         compare_output(html, files)
         print(f"Verified v{args.version}: {source_count} editable files, {len(states)} containers, "
