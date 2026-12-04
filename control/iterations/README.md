@@ -4,6 +4,7 @@ Open an iteration number to browse its files or choose its plan by topic. For a 
 
 | Iteration files | Execution plan |
 | --- | --- |
+| [0028](0028/) | [Publish GUI3 Containers 0.1.0 with UI Container Atlas 0.9.0](0028/plan.md) |
 | [0027](0027/) | [Consistent, expandable sections in the capture workbench and UI Container Atlas](0027/plan.md) |
 | [0026](0026/) | [Tooling board operations for staggered sessions](0026/plan.md) |
 | [0025](0025/) | [Merge gate and repair ownership for pool PRs](0025/plan.md) |
