@@ -2,6 +2,8 @@
 
 **Outcome.** Every pull request and push to `main` runs the Containers release tooling suite in **Repository checks**. The suite's fixtures build with both npm 10 and npm 12. A reviewer can see the release tooling tests pass in the log of the `Release verifier and index tests` job. [Slot 03 remaining work](../outputs/03.md) · [Release tooling](../../../../tools/repository/container-release/README.md)
 
+**Status.** Complete. [Work PR #151](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/151) delivered slot 01 from tested commit [`16fdb507`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/16fdb507b1c52690966559b534cd89c0272bba1d) and closes [#150](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/150). [Slot 01 output](outputs/01.md)
+
 **Baseline and inputs.** The starting revision is `main` at [`e19a28ade806596841e6095c69fdc1be948c08d5`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/e19a28ade806596841e6095c69fdc1be948c08d5). It is the commit published as [`release/containers-v0.1.0`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/tag/release/containers-v0.1.0). Two gaps remain at that revision:
 - `.github/workflows/check.yml` runs only `tests/`, so `tools/repository/container-release/test_container_release.py` never runs in CI.
 - Slot 04 noted that `npm pack --json` changed shape. npm 10.9.9 prints an array of packed manifests. npm 12.2.3 prints an object keyed by package name. With npm 12 on `PATH`, `fixtures.npm_pack` raises `KeyError: 0` while the fixtures build, so none of the 19 tests runs.
