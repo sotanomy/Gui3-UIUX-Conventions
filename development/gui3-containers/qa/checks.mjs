@@ -150,5 +150,125 @@ export const cases = {
       await button(page,'Open modal').click();await dialog(page,'Options').waitFor();await page.keyboard.press('Escape');
       await dialog(page,'Options').waitFor({state:'hidden'});assert.equal(await dialog(page,'Preferences').isVisible(),true);
     }finally{await aux.close();}
+  },
+  'Controlled and repeated sections isolate IDs, actions, tab stops and external-close focus':async(page)=>{
+    const triggers=page.getByRole('button',{name:'Capture metadata',exact:true});
+    assert.equal(await triggers.count(),2);
+    const controlled=triggers.nth(0),duplicate=triggers.nth(1);
+    const idCheck=await page.evaluate(()=>{
+      const all=[...document.querySelectorAll('[id]')].map(el=>el.id);
+      const controls=[...document.querySelectorAll('.g3-disclosure[aria-controls]')].map(el=>el.getAttribute('aria-controls'));
+      return {
+        uniqueIds:new Set(all).size===all.length,
+        distinctControls:new Set(controls).size===controls.length,
+        resolved:controls.every(id=>document.querySelectorAll('[id="'+CSS.escape(id)+'"]').length===1)
+      };
+    });
+    assert.deepEqual(idCheck,{uniqueIds:true,distinctControls:true,resolved:true});
+    const note=page.getByRole('textbox',{name:'Controlled note'});
+    const reset=button(page,'Reset metadata');
+    await reset.click();
+    await expect(()=>page.getByTestId('header-calls').textContent(),'Header calls 1');
+    assert.equal(await controlled.getAttribute('aria-expanded'),'true');
+    await controlled.click();
+    assert.equal(await controlled.getAttribute('aria-expanded'),'false');
+    assert.equal(await duplicate.getAttribute('aria-expanded'),'true');
+    assert.equal(await note.isVisible(),false);
+    await controlled.focus();await page.keyboard.press('Tab');
+    await focus(reset);
+    await controlled.focus();await controlled.press('Space');
+    assert.equal(await controlled.getAttribute('aria-expanded'),'true');
+    await controlled.press('Enter');
+    assert.equal(await controlled.getAttribute('aria-expanded'),'false');
+    await controlled.press('Enter');
+    assert.equal(await controlled.getAttribute('aria-expanded'),'true');
+    await button(page,'Reject toggle').click();
+    await expect(()=>page.getByTestId('open-requests').textContent(),'Open requests false,true,false,true');
+    await controlled.click();
+    await expect(()=>page.getByTestId('open-requests').textContent(),'Open requests false,true,false,true,false');
+    assert.equal(await controlled.getAttribute('aria-expanded'),'true');
+    assert.equal(await note.isVisible(),true);
+    await focus(controlled);
+    await button(page,'Reject toggle').click();
+    await note.fill('retained after parent close');
+    await note.focus();
+    await button(page,'Parent close metadata').click();
+    assert.equal(await controlled.getAttribute('aria-expanded'),'false');
+    await focus(controlled);
+    await button(page,'Parent open metadata').click();
+    assert.equal(await note.inputValue(),'retained after parent close');
+    const outside=page.getByRole('textbox',{name:'Local note'});
+    await note.focus();await outside.focus();
+    await button(page,'Parent close metadata').click();
+    assert.equal(await controlled.getAttribute('aria-expanded'),'false');
+    await focus(outside);
+    await button(page,'Parent open metadata').click();
+    await note.focus();
+    await page.getByTestId('outside-static').click();
+    await expect(()=>page.evaluate(()=>document.activeElement===document.body),true,'pointer press on static text leaves focus on body');
+    await button(page,'Parent close metadata').click();
+    assert.equal(await controlled.getAttribute('aria-expanded'),'false');
+    assert.equal(await page.evaluate(()=>document.activeElement===document.body),true,'external close after pointer blur keeps focus on body');
+  },
+  'Constrained 320px section wraps long headings, mirrors chevrons in RTL and shows focus across themes':async(page)=>{
+    const longTitle='Capture timing diagnostics and extended recovery interval summary header';
+    const trigger=button(page,longTitle),action=button(page,'Clear filter');
+    await page.setViewportSize({width:320,height:760});
+    const geom=await trigger.evaluate((btn)=>{
+      const header=btn.closest('.g3-section-header');
+      const act=header.querySelector(':scope > button');
+      const hb=header.getBoundingClientRect(),ab=act.getBoundingClientRect(),bb=btn.getBoundingClientRect();
+      return {
+        scrollWidth:header.scrollWidth,
+        clientWidth:header.clientWidth,
+        actionInside:ab.left>=hb.left-0.5&&ab.right<=hb.right+0.5&&ab.top>=hb.top-0.5&&ab.bottom<=hb.bottom+0.5,
+        wrappedHeight:bb.height
+      };
+    });
+    assert.ok(geom.scrollWidth<=geom.clientWidth,`320px header overflowed: ${geom.scrollWidth} > ${geom.clientWidth}`);
+    assert.equal(geom.actionInside,true);
+    assert.ok(geom.wrappedHeight>32,'long 320px title wraps to multiple lines');
+    assert.equal((await trigger.textContent()).trim(),longTitle);
+    const readChevron=()=>trigger.evaluate(btn=>{
+      const cs=getComputedStyle(btn.querySelector('.g3-disclosure-mark'));
+      return {
+        transform:cs.transform,
+        rightBorder:parseFloat(cs.borderRightWidth)>0,
+        leftBorder:parseFloat(cs.borderLeftWidth)>0,
+        bottomBorder:parseFloat(cs.borderBottomWidth)>0
+      };
+    });
+    const ltrExpanded=await readChevron();
+    assert.equal(ltrExpanded.rightBorder&&ltrExpanded.bottomBorder&&!ltrExpanded.leftBorder,true);
+    await trigger.click();
+    const ltrCollapsed=await readChevron();
+    assert.notEqual(ltrCollapsed.transform,ltrExpanded.transform);
+    const lMat=ltrCollapsed.transform.match(/-?\d+(\.\d+)?/g).map(Number);
+    assert.ok(lMat[1]<0,'LTR collapsed rotates -45deg toward right inline-end');
+    await page.evaluate(()=>{document.documentElement.dir='rtl';});
+    const rtlCollapsed=await readChevron();
+    assert.equal(rtlCollapsed.leftBorder&&rtlCollapsed.bottomBorder&&!rtlCollapsed.rightBorder,true);
+    const rColMat=rtlCollapsed.transform.match(/-?\d+(\.\d+)?/g).map(Number);
+    assert.ok(rColMat[1]>0,'RTL collapsed rotates +45deg toward left inline-end');
+    await trigger.click();
+    const rtlExpanded=await readChevron();
+    const rExpMat=rtlExpanded.transform.match(/-?\d+(\.\d+)?/g).map(Number);
+    assert.ok(rExpMat[1]<0,'RTL expanded rotates -45deg downward');
+    await page.evaluate(()=>{document.documentElement.dir='ltr';});
+    for(const profile of ['light','dark','hc-light','hc-dark']){
+      await page.getByLabel('Profile').selectOption(profile);
+      for(const target of [trigger,action]){
+        await target.focus();
+        await target.press('Tab');await page.keyboard.press('Shift+Tab');
+        const ring=await target.evaluate(el=>{
+          const cs=getComputedStyle(el),rect=el.getBoundingClientRect();
+          const width=parseFloat(cs.outlineWidth),offset=parseFloat(cs.outlineOffset);
+          return {style:cs.outlineStyle,width,offset,left:rect.left,right:rect.right};
+        });
+        assert.equal(ring.style,'solid',`missing focus outline in ${profile}`);
+        assert.ok(ring.width>=2,`thin focus outline in ${profile}: ${ring.width}`);
+        assert.ok(ring.offset<=0&&ring.left>=0&&ring.right<=320.5,`focus ring clipped in ${profile}`);
+      }
+    }
   }
 };

@@ -44,7 +44,10 @@
 .gui3-root .explorer-filter {margin:0 .65rem .5rem;position:relative}
 .gui3-root .explorer-filter>svg {pointer-events:none;position:absolute;inset-inline-start:.44rem;top:50%;transform:translateY(-50%);color:var(--gui3-muted-fg)}
 .gui3-root.review-root .explorer-filter input {width:100%;padding-inline-start:1.8rem}
-.gui3-root .capture-list {padding:0 .35rem .6rem}
+.gui3-root .results-section .g3-section-header {padding-inline-end:.4rem}
+.gui3-root.review-root .section-action {padding-inline:.5rem;font-size:.76rem;color:inherit;background:transparent;border-color:transparent}
+.gui3-root.review-root .g3-section-header :focus-visible {outline-offset:calc(-1 * var(--gui3-focus-width))}
+.gui3-root .capture-list {padding:.25rem .35rem .6rem}
 .gui3-root.review-root .capture-list .record-row {width:100%;justify-content:flex-start;min-height:2.95rem;gap:.55rem;border-color:transparent;background:transparent;border-radius:var(--gui3-radius-control);box-shadow:none;text-align:start;padding:.32rem .55rem}
 .gui3-root.review-root .record-row[aria-pressed="true"] {background:var(--gui3-selection-bg);box-shadow:inset .19rem 0 var(--gui3-link-fg)}
 .gui3-root .record-icon {line-height:0;color:var(--gui3-muted-fg)}
@@ -52,6 +55,7 @@
 .gui3-root .record-text {display:grid;min-width:0;gap:.12rem}
 .gui3-root .record-text strong {font-weight:580;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .gui3-root .record-text>span {font-size:.72rem;color:var(--gui3-muted-fg);white-space:nowrap}
+.gui3-root .record-row[aria-pressed="true"] .record-text>span {color:inherit}
 .gui3-root .empty-note {padding:var(--gui3-space-4)}
 .gui3-root .inspector {padding:.95rem clamp(.8rem,2.7cqw,2rem) 1rem;min-width:0}
 .gui3-root .inspector-heading {align-items:center;justify-content:space-between;gap:var(--gui3-space-4);margin-block-end:.7rem}
@@ -94,7 +98,7 @@
 @container (max-width:35rem) {
   .gui3-root .work-panes {height:auto}
   .gui3-root .work-panes .g3-split {display:flex;flex-direction:column;block-size:auto}
-  .gui3-root .work-panes .g3-split-primary {height:10.3rem;border-block-end:var(--gui3-border-width) solid var(--gui3-border)}
+  .gui3-root .work-panes .g3-split-primary {height:12rem;border-block-end:var(--gui3-border-width) solid var(--gui3-border)}
   .gui3-root .work-panes .g3-sash {display:none}
   .gui3-root .metadata-body {grid-template-columns:1fr}
   .gui3-root .record-text {display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .5rem}

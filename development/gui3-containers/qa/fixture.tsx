@@ -1,6 +1,7 @@
 import { Profiler, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
+import { Button } from '@gui3/primitives';
 import { ActionBar, Card, CollapsibleSection, CommandPalette, Drawer, Modal, PreviewModal, ScrollArea, SidebarViewFrame, SplitPane, Tabs } from '@gui3/containers';
 import '@gui3/tokens/tokens.css';
 import '@gui3/primitives/styles.css';
@@ -25,6 +26,10 @@ function SubjectShell() {
   const [palette, setPalette] = useState(false);
   const [extra, setExtra] = useState(false);
   const [rowVisible, setRowVisible] = useState(true);
+  const [controlledOpen, setControlledOpen] = useState(true);
+  const [rejectToggle, setRejectToggle] = useState(false);
+  const [openRequests, setOpenRequests] = useState<boolean[]>([]);
+  const [headerCalls, setHeaderCalls] = useState(0);
   const fallback = useRef<HTMLButtonElement>(null);
   const previewRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLButtonElement>(null);
@@ -64,6 +69,28 @@ function SubjectShell() {
     ]}/>
     <p data-testid="tab">Current {tab}</p>
     <CollapsibleSection title="Labels" defaultOpen><label>Draft label <input data-harness-control="" defaultValue="candidate"/></label></CollapsibleSection>
+    <div data-testid="controlled-section-harness">
+      <button data-harness-control="" type="button" aria-pressed={rejectToggle} onClick={()=>setRejectToggle(value=>!value)}>Reject toggle</button>
+      <button data-harness-control="" type="button" onMouseDown={event=>event.preventDefault()} onClick={()=>setControlledOpen(false)}>Parent close metadata</button>
+      <button data-harness-control="" type="button" onClick={()=>setControlledOpen(true)}>Parent open metadata</button>
+      <p data-testid="open-requests">Open requests {openRequests.map(String).join(',') || 'none'}</p>
+      <p data-testid="header-calls">Header calls {headerCalls}</p>
+      <p data-testid="outside-static">Non-focusable status text</p>
+      <CollapsibleSection title="Capture metadata" open={controlledOpen}
+        onOpenChange={next=>{ setOpenRequests(list=>[...list,next]); if(!rejectToggle) setControlledOpen(next); }}
+        actions={<Button onCommand={()=>setHeaderCalls(count=>count+1)}>Reset metadata</Button>}>
+        <label>Controlled note <input data-harness-control="" defaultValue="timing confirmed"/></label>
+      </CollapsibleSection>
+      <CollapsibleSection title="Capture metadata" defaultOpen>
+        <label>Duplicate metadata note <input data-harness-control="" defaultValue="secondary"/></label>
+      </CollapsibleSection>
+      <div data-testid="narrow-section-box" style={{width:'min(100%, 320px)'}}>
+        <CollapsibleSection title="Capture timing diagnostics and extended recovery interval summary header" defaultOpen
+          actions={<Button onCommand={()=>setHeaderCalls(count=>count+1)}>Clear filter</Button>}>
+          <p>Constrained section body</p>
+        </CollapsibleSection>
+      </div>
+    </div>
     <Card title="Controls" actions={<button data-harness-control="" onClick={()=>setExtra(!extra)}>Expand notes</button>}>
       <ScrollArea label="Scrollable notes" style={{height:80}}>{Array.from({length:extra?50:20},(_,i)=><p key={i}>Entry {i}</p>)}</ScrollArea>
     </Card>
