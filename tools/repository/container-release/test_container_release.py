@@ -381,5 +381,15 @@ class ContainerReleaseTest(unittest.TestCase):
         self.assertFails(result, "rebuild", "demo/dist/capture-workbench.html differs from runtime")
 
 
+class FixtureHelperTest(unittest.TestCase):
+    def test_pack_reads_the_npm_10_and_npm_12_json_formats(self):
+        manifest = {"id": "@gui3/fixture-peer@1.0.0", "name": "@gui3/fixture-peer", "filename": "gui3-fixture-peer-1.0.0.tgz"}
+        self.assertEqual(fixtures.packed_filename([manifest]), "gui3-fixture-peer-1.0.0.tgz")
+        self.assertEqual(fixtures.packed_filename({"@gui3/fixture-peer": manifest}), "gui3-fixture-peer-1.0.0.tgz")
+        for reply in ([], [manifest, manifest], {"error": {"code": "ENOENT", "summary": "no such file"}}, "gui3.tgz"):
+            with self.subTest(reply=reply), self.assertRaisesRegex(RuntimeError, "not one packed package"):
+                fixtures.packed_filename(reply)
+
+
 if __name__ == "__main__":
     unittest.main()

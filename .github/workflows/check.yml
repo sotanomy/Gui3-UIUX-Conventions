@@ -181,6 +181,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm run verify:release:test
+      # Containers release assembly and verification, with offline npm fixtures.
+      - run: python3 -m unittest discover -s tools/repository/container-release -p 'test_*.py'
       # No lockfile pins these packages, so a restored cache has no input to key on.
       - uses: astral-sh/setup-uv@v7
         with:
