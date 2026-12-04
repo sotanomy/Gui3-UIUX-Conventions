@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { inspectPackage } from './package-workflow.mjs';
+import { checkRepository, formatCatalogList, inspectPackage, readCatalog } from './package-workflow.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const packageRoot = name => join(root, 'packages', 'gui3-' + name);
@@ -42,6 +42,63 @@ test('rejects an unexpected package version and a missing public export', t => {
   assert.throws(() => inspectPackage(folder, entry), /missing or invalid export target/);
   writeFileSync(join(directory, 'index.js'), 'export const ready = true;\n');
   assert.equal(inspectPackage(folder, entry).version, '1.0.0');
+});
+
+test('distinguishes checked-out sourceVersion from the historical r5 selection and rejects mismatched source or registry versions', t => {
+  const folder = temporaryFolder(t);
+  const directory = join(folder, 'packages', 'gui3-containers');
+  mkdirSync(join(directory, 'registry'), {recursive:true});
+  writeFileSync(join(directory, 'index.js'), 'export const ready = true;\n');
+  const entry = {
+    name: '@gui3/containers',
+    version: '0.1.0-alpha.5',
+    sourceVersion: '0.1.0',
+    packageSha256: '634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926',
+    directory: 'packages/gui3-containers',
+    approvedPin: null,
+    status: 'Selected working alpha',
+    publicExports: ['.', './registry'],
+    gui3Peers: {}
+  };
+  const saveManifest = version => writeFileSync(
+    join(directory, 'package.json'),
+    JSON.stringify({name: entry.name, version, exports: {'.': './index.js', './registry': './registry/containers.registry.json'}})
+  );
+  const saveRegistry = version => writeFileSync(
+    join(directory, 'registry', 'containers.registry.json'),
+    JSON.stringify({package: entry.name, version, entries: []})
+  );
+
+  saveManifest('0.1.0-alpha.5');
+  saveRegistry('0.1.0-alpha.5');
+  assert.throws(() => inspectPackage(folder, entry), /expected @gui3\/containers@0\.1\.0, found @gui3\/containers@0\.1\.0-alpha\.5/);
+
+  saveManifest('0.1.1');
+  saveRegistry('0.1.1');
+  assert.throws(() => inspectPackage(folder, entry), /expected @gui3\/containers@0\.1\.0, found @gui3\/containers@0\.1\.1/);
+
+  saveManifest('0.1.0');
+  saveRegistry('0.1.0-alpha.5');
+  assert.throws(() => inspectPackage(folder, entry), /registry identity differs/);
+
+  saveRegistry('0.1.0');
+  assert.equal(inspectPackage(folder, entry).version, '0.1.0');
+});
+
+test('catalog listing and validation identify active @gui3/containers@0.1.0 while preserving r5 alpha.5 and shared alpha.3 records', () => {
+  const catalog = readCatalog(root);
+  checkRepository(root, catalog);
+  const containers = catalog.packages.find(p => p.name === '@gui3/containers');
+  assert.equal(containers.sourceVersion, '0.1.0');
+  assert.equal(containers.version, '0.1.0-alpha.5');
+  assert.equal(containers.packageSha256, '634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926');
+  const compat = catalog.compatibility.find(c => c.name === '@gui3/containers');
+  assert.equal(compat.version, '0.1.0-alpha.3');
+  assert.equal(compat.sha256, 'fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e');
+
+  const listing = formatCatalogList(catalog);
+  assert.match(listing, /@gui3\/containers\s+0\.1\.0\s+Active source \(2026-12-01-r5: 0\.1\.0-alpha\.5, Selected working alpha\)\s+packages\/gui3-containers/);
+  assert.match(listing, /Compatibility: @gui3\/containers@0\.1\.0-alpha\.3 for @gui3\/charts, @gui3\/tree, @gui3\/table, @gui3\/forms/);
 });
 
 test('Standards workbench contract, checklist and geometry agree with the shipped Tokens definitions', () => {

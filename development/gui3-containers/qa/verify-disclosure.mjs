@@ -13,7 +13,7 @@ const require = createRequire(import.meta.url);
 function parseArgs(argv) {
   const positional = [];
   let outPath = null;
-  let tarballPath = process.env.N07_TARBALL || join(qaDir, '..', 'vendor', 'gui3-containers-0.1.0-alpha.5.tgz');
+  let tarballPath = process.env.N07_TARBALL || join(qaDir, '..', 'vendor', 'gui3-containers-0.1.0.tgz');
   let fixturePath = join(qaDir, 'dist', 'fixture.html');
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];

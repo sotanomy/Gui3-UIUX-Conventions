@@ -11,8 +11,21 @@ const require=createRequire(import.meta.url);
 const fileUrl=pathToFileURL(resolve('dist/fixture.html')).href;
 const manifest=JSON.parse(await readFile(require.resolve('@gui3/containers/package.json')));
 const registry=JSON.parse(await readFile(require.resolve('@gui3/containers/registry')));
-assert.equal(manifest.version,'0.1.0-alpha.5');
+const registryFile=JSON.parse(await readFile(require.resolve('@gui3/containers/registry/containers.registry.json')));
+const stylesCss=await readFile(require.resolve('@gui3/containers/styles.css'),'utf8');
+assert.equal(manifest.name,'@gui3/containers');
+assert.equal(manifest.version,'0.1.0');
 assert.equal(registry.version,manifest.version);
+assert.deepEqual(registryFile,registry);
+assert.ok(stylesCss.includes('.g3-section-header'), 'styles.css includes container rules');
+assert.equal(manifest.types,'./dist/index.d.ts');
+assert.deepEqual(manifest.peerDependencies,{
+  '@gui3/primitives':'0.1.0-alpha.1 || 0.1.0-alpha.2',
+  '@gui3/tokens':'^0.4.0',
+  '@gui3/ux-core':'^0.1.0',
+  'react':'^18.2.0 || ^19.0.0',
+  'react-dom':'^18.2.0 || ^19.0.0'
+});
 for(const name of ['SidebarViewFrame','SplitPane','Toolbar','ActionBar','CollapsibleSection','Tabs','Card','ScrollArea','Modal','Drawer','PreviewModal','CommandPalette','NestedActivityBar']){
   assert.ok(containers[name], 'public export '+name);
   assert.ok(registry.entries.some(entry=>entry.name===name),'registry entry '+name);
@@ -21,7 +34,7 @@ const peers={};
 for(const name of ['@gui3/primitives','@gui3/tokens','@gui3/ux-core','react','react-dom']){
   peers[name]=JSON.parse(await readFile(require.resolve(name+'/package.json'))).version;
 }
-const artifact=await readFile('../vendor/gui3-containers-0.1.0-alpha.5.tgz');
+const artifact=await readFile('../vendor/gui3-containers-0.1.0.tgz');
 const record={package:manifest.name,version:manifest.version,sha256:createHash('sha256').update(artifact).digest('hex'),peers,
   scope:'Real browser consumer of npm tarballs. Secondary document is a browser popup mounted with a React portal. M5 native Code-OSS, assistive technology, visual signoff and N08/N09 integration remain open.',
   browsers:{}};
