@@ -37,7 +37,16 @@ For example, add a `missing-source` state to the recording panel. Define its eve
 
 The host passes the selected state ID as `state`. Starting a different state or switching between inspection and live interaction remounts the specimen. Initialize local interaction state from that selected state. In inspection mode, `part(id)` supplies hover, keyboard focus and pin handlers. Give the live button its own handlers in the live branch. Compact previews receive empty bindings. Use React-generated IDs such as `useId()` when linking labels to controls so several previews can share a page.
 
-The included `src/templates/signal-track-actions/`, `track-settings/` and `mixed-selection/` folders show how to organize hover actions, modal editing and mixed selection.
+### Add another expandable section
+
+To add a second independent disclosure in the smallest edit, follow the `src/templates/capture-properties/` specimen (`#container=atlas-templates.capture-properties&state=expanded`):
+
+1. **Generate distinct IDs and state.** In `Specimen.tsx`, add a second `useId()` pair (`notesHeadingId`, `notesPanelId`) and its own `useState(...)` boolean initialized from `state` (for example, `state === "expanded" || state === "notes-open"`).
+2. **Mount a sibling header and `hidden` body.** Add a second `<header className="disclosure-header"><h3><button ...>` and `<section hidden={!notesExpanded} id={notesPanelId} aria-labelledby={notesHeadingId}>`. Place any heading action beside `<h3>` inside `.disclosure-header`—never nested inside the trigger button. Keep editable fields mounted inside the `hidden` `<section>` so drafts survive folding and reopening in **Try controls**, and spread `part(...)` on body elements only while that section is expanded.
+3. **Declare states and parts.** Add the new trigger and body entries in `parts.ts` with `stateIds` matching the states where each element is visible, and add any partial state (such as `notes-open`) in `states.ts`.
+4. **Preserve logical direction and theme roles.** Keep logical CSS properties (`text-align: start`, `padding-inline`, `min-inline-size: 0`), mirror the collapsed chevron under `:dir(rtl)` (`transform: scaleX(-1)`), and resolve colors and inset focus indicators (`outline-offset: -2px`) through mapped Code-OSS roles (`--vscode-sideBar-background`, `--vscode-editor-background`, `--vscode-list-hoverBackground`, `--vscode-focusBorder`, `--vscode-input-background`).
+
+The included `src/templates/capture-properties/`, `signal-track-actions/`, `track-settings/` and `mixed-selection/` folders show complete examples of independent disclosures with a retained note, hover actions, modal editing and mixed selection.
 
 ## Check and export
 

@@ -20,12 +20,12 @@ export const node = {
   }],
   contract: {
     placement: "Inside the panel selected for the current recording.",
-    sizing: "Let the button fill its parent and the details size to their contents.",
-    overflow: "Allow property text to wrap in narrow panels.",
-    keyboard: "Keep focus on the trigger when changing the expanded state.",
-    accessibility: "Expose a named button, expanded state and controlled region.",
-    implementation: "Use a stable selected fixture state during inspection and local state in Try controls.",
+    sizing: "Let the heading button fill its available inline size and the details size to their contents.",
+    overflow: "Wrap long headings and property text in narrow 320 CSS px panels without horizontal overflow.",
+    keyboard: "Enter and Space toggle the expanded state and keep focus on the trigger; hidden content leaves the tab sequence.",
+    accessibility: "Expose a named button inside h3, expanded state, generated aria-controls target and :dir(rtl) inline-end chevron.",
+    implementation: "Use a stable selected fixture state during inspection and mounted hidden regions in Try controls.",
   },
-  tokens: ["sideBar.background", "focusBorder"],
+  tokens: ["sideBar.background", "editor.background", "list.hoverBackground", "focusBorder"],
   code: "src/templates/__SLUG__/Specimen.tsx",
 } satisfies ContainerNode;

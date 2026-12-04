@@ -1,0 +1,167 @@
+.g3-starter-capture-properties {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  padding-block: clamp(6px, 2.5%, 14px);
+  padding-inline: clamp(6px, 2.5%, 14px);
+  text-align: start;
+  color: var(--vscode-editor-foreground);
+  background: var(--vscode-sideBar-background, var(--vscode-editor-background));
+}
+.g3-starter-capture-properties .inspector-card {
+  inline-size: min(100%, 480px);
+  min-inline-size: 0;
+  margin-inline: auto;
+  background: var(--vscode-editor-background);
+  border: 1px solid var(--vscode-contrastBorder, var(--vscode-panel-border, var(--vscode-widget-border, transparent)));
+  border-radius: 4px;
+}
+.g3-starter-capture-properties .capture-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-inline-size: 0;
+  padding-block: 7px;
+  padding-inline: 10px;
+  background: var(--vscode-sideBar-background, var(--vscode-editor-background));
+}
+.g3-starter-capture-properties .capture-identity {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-inline-size: 0;
+}
+.g3-starter-capture-properties .capture-id,
+.g3-starter-capture-properties .capture-status,
+.g3-starter-capture-properties .property-list dd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.g3-starter-capture-properties .capture-id {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vscode-textLink-foreground, var(--vscode-focusBorder));
+}
+.g3-starter-capture-properties .capture-status {
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground, var(--vscode-editor-foreground));
+  white-space: nowrap;
+}
+.g3-starter-capture-properties .disclosure-section {
+  min-inline-size: 0;
+  border-block-start: 1px solid var(--vscode-contrastBorder, var(--vscode-panel-border, var(--vscode-widget-border, transparent)));
+}
+.g3-starter-capture-properties .disclosure-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+}
+.g3-starter-capture-properties .disclosure-header > h3 {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+.g3-starter-capture-properties .disclosure-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding-block: 7px;
+  padding-inline: 8px;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  text-align: start;
+}
+.g3-starter-capture-properties .disclosure-trigger > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.g3-starter-capture-properties .disclosure-chevron {
+  flex: none;
+  display: inline-block;
+}
+.g3-starter-capture-properties .disclosure-trigger[aria-expanded="false"]:dir(rtl) .disclosure-chevron {
+  transform: scaleX(-1);
+}
+.g3-starter-capture-properties .disclosure-action {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-end: 6px;
+  padding-block: 4px;
+  padding-inline: 6px;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 11px;
+  color: var(--vscode-button-secondaryForeground, var(--vscode-editor-foreground));
+  background: var(--vscode-button-secondaryBackground, transparent);
+  border: 1px solid var(--vscode-contrastBorder, var(--vscode-button-border, var(--vscode-panel-border, transparent)));
+  border-radius: 3px;
+}
+.g3-starter-capture-properties button:hover {
+  background: var(--vscode-list-hoverBackground);
+  color: var(--vscode-list-hoverForeground, var(--vscode-editor-foreground));
+}
+.g3-starter-capture-properties .disclosure-action:hover {
+  background: var(--vscode-button-secondaryHoverBackground, var(--vscode-list-hoverBackground));
+}
+.g3-starter-capture-properties :is(button, input, textarea, [data-inspect]):focus-visible {
+  outline: 2px solid var(--vscode-focusBorder);
+  outline-offset: -2px;
+}
+.g3-starter-capture-properties .disclosure-panel {
+  border-block-start: 1px solid var(--vscode-contrastBorder, var(--vscode-panel-border, var(--vscode-widget-border, transparent)));
+}
+.g3-starter-capture-properties .property-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 12px;
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 12px;
+  overflow-wrap: anywhere;
+}
+.g3-starter-capture-properties .property-list dt,
+.g3-starter-capture-properties .note-label {
+  color: var(--vscode-descriptionForeground, var(--vscode-editor-foreground));
+}
+.g3-starter-capture-properties .property-list dd {
+  margin: 0;
+}
+.g3-starter-capture-properties .notes-panel {
+  display: grid;
+  gap: 5px;
+  padding-block: 8px;
+  padding-inline: 12px;
+}
+.g3-starter-capture-properties .note-label {
+  font-size: 11px;
+  font-weight: 500;
+}
+.g3-starter-capture-properties .note-field {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding-block: 5px;
+  padding-inline: 7px;
+  resize: vertical;
+  font: inherit;
+  color: var(--vscode-input-foreground, var(--vscode-editor-foreground));
+  background: var(--vscode-input-background, var(--vscode-editor-background));
+  border: 1px solid var(--vscode-contrastBorder, var(--vscode-input-border, var(--vscode-panel-border, currentColor)));
+  border-radius: 3px;
+}
+.g3-starter-capture-properties [hidden] {
+  display: none;
+}

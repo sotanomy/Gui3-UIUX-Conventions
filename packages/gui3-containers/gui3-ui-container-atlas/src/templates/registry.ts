@@ -3,12 +3,14 @@ import type { AtlasTemplate } from "./types";
 import { template as signalTrackActions } from "./signal-track-actions/index";
 import { template as trackSettings } from "./track-settings/index";
 import { template as mixedSelection } from "./mixed-selection/index";
+import { template as template_capture_properties } from "./capture-properties/index";
 // End template imports
 
 export const templates: readonly AtlasTemplate[] = [
   signalTrackActions,
   trackSettings,
   mixedSelection,
+  template_capture_properties,
   // End template entries
 ];
 
