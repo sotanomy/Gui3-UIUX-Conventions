@@ -49,8 +49,11 @@ def write(root: Path, files: dict):
 
 def npm_pack(source: Path, dest: Path, env) -> Path:
     dest.mkdir(parents=True, exist_ok=True)
-    name = json.loads(run(["npm", "pack", str(source), "--json", "--pack-destination", str(dest), *NPM_FLAGS], source, env))[0]["filename"]
-    return dest / name
+    output = run(["npm", "pack", str(source), "--json", "--pack-destination", str(dest), *NPM_FLAGS], source, env)
+    packages = json.loads(output)
+    # npm 12 keys results by package name. Earlier versions return a list.
+    package, = packages.values() if isinstance(packages, dict) else packages
+    return dest / package["filename"]
 
 
 def package_files(version: str) -> dict:
