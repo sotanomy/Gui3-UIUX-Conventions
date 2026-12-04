@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="gui3-release" content="{{release}}">
+<meta name="gui3-revision" content="{{revision}}">
+<title>{{title}}</title>
+<style>
+:root{color-scheme:light dark;--fg:#1f2328;--muted:#59636e;--bg:#ffffff;--panel:#f6f8fa;--line:#d1d9e0;--link:#0969da}
+@media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--panel:#151b23;--line:#3d444d;--link:#4493f8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:52rem;margin:0 auto;padding:2rem 1rem 3rem}
+h1{font-size:1.6rem;margin:0 0 .25rem}
+h2{font-size:1.05rem;margin:2rem 0 .5rem}
+p{margin:.25rem 0 .75rem}
+a{color:var(--link)}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+ul.routes{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+ul.routes li{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:.75rem 1rem}
+ul.routes a{font-weight:600}
+ul.routes span{display:block;color:var(--muted);font-size:.9rem}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;margin:0}
+dt{color:var(--muted)}
+dd{margin:0;min-width:0}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>{{title}}</h1>
+<p>Everything on this page opens from the extracted folder. No page loads anything from the network.</p>
+<h2>Workbenches</h2>
+<ul class="routes">
+{{page_links}}
+<li><a href="{{atlas_href}}">UI Container Atlas {{atlas_version}}</a><span>The full design catalog as one offline HTML file. Find Capture Properties under the templates.</span></li>
+</ul>
+<h2>Package</h2>
+<ul class="routes">
+<li><a href="{{package_href}}">{{package_archive}}</a><span>Install <code>{{package_name}}@{{package_version}}</code> with its recorded peers. The editable source kit carries the peer tarballs for an offline install.</span></li>
+</ul>
+<h2>Provenance</h2>
+<dl>
+<dt>Release tag</dt><dd><code>{{tag}}</code></dd>
+<dt>Git revision</dt><dd><code>{{revision}}</code></dd>
+<dt>Package SHA-256</dt><dd><code>{{package_sha256}}</code></dd>
+<dt>Contents</dt><dd><a href="RELEASE.json">RELEASE.json</a> · <a href="SHA256SUMS.txt">SHA256SUMS.txt</a></dd>
+<dt>Notices</dt><dd>{{notice_links}}</dd>
+</dl>
+</main>
+</body>
+</html>
