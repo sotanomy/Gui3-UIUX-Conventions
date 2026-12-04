@@ -35,15 +35,27 @@ function hasExportSource(directory, target, entry, manifest) {
   return candidates.some(file => isFile(join(directory, 'src', file)));
 }
 
+export function expectedSourceVersion(entry) {
+  if (entry.sourceVersion === undefined || entry.sourceVersion === null) return entry.version;
+  if (typeof entry.sourceVersion !== 'string' || !entry.sourceVersion.trim()) {
+    throw new Error('invalid sourceVersion for ' + entry.name);
+  }
+  return entry.sourceVersion;
+}
+
 export function inspectPackage(root, entry) {
   const expectedPath = 'packages/gui3-' + entry.name.replace(/^@gui3\//, '');
   if (!/^@gui3\/[a-z0-9-]+$/.test(entry.name) || entry.directory !== expectedPath) {
     throw new Error('invalid package directory: ' + entry.directory);
   }
+  const sourceVersion = expectedSourceVersion(entry);
   const directory = join(root, entry.directory);
   const manifest = json(join(directory, 'package.json'));
-  if (manifest.name !== entry.name || manifest.version !== entry.version) {
-    throw new Error('expected ' + entry.name + '@' + entry.version + ', found ' + manifest.name + '@' + manifest.version);
+  if (manifest.name !== entry.name || manifest.version !== sourceVersion) {
+    throw new Error('expected ' + entry.name + '@' + sourceVersion + ', found ' + manifest.name + '@' + manifest.version);
+  }
+  if (entry.packageSha256 !== undefined && !/^[0-9a-f]{64}$/.test(entry.packageSha256)) {
+    throw new Error('invalid packageSha256 for ' + entry.name);
   }
   if (entry.approvedPin !== null && entry.approvedPin !== entry.version) throw new Error('approved pin differs from selected version');
   if ((entry.status === 'Mature pin') !== Boolean(entry.approvedPin)) throw new Error('approval status and pin disagree');
@@ -63,6 +75,12 @@ export function inspectPackage(root, entry) {
     for (const file of exportTargets(target)) {
       if (!file.startsWith('./') || !isSafePath(file.slice(2)) || !hasExportSource(directory, file, entry, manifest)) {
         throw new Error('missing or invalid export target ' + alias + ' -> ' + file);
+      }
+      if (alias.startsWith('./registry') && !alias.endsWith('.schema.json') && file.endsWith('.json') && isFile(join(directory, file.slice(2)))) {
+        const registry = json(join(directory, file.slice(2)));
+        if (registry.package !== manifest.name || registry.version !== manifest.version) {
+          throw new Error('registry identity differs in ' + file + ': expected ' + manifest.name + '@' + manifest.version);
+        }
       }
     }
   }
@@ -99,6 +117,9 @@ export function checkRepository(root, catalog) {
   }
   for (const companion of catalog.compatibility) {
     const expected = 'compatibility/gui3-' + companion.name.replace(/^@gui3\//, '') + '-' + companion.version;
+    if (companion.sha256 !== undefined && !/^[0-9a-f]{64}$/.test(companion.sha256)) {
+      problems.push('invalid compatibility sha256: ' + companion.name);
+    }
     if (companion.directory !== expected || !isSafePath(companion.directory)) {
       problems.push('invalid compatibility source directory: ' + companion.directory);
     } else {
@@ -112,6 +133,24 @@ export function checkRepository(root, catalog) {
     }
   }
   if (problems.length) throw new Error(problems.join('\n'));
+}
+
+export function formatCatalogList(catalog) {
+  const lines = ['GUI3 package catalog · ' + catalog.baseline, ''];
+  for (const p of catalog.packages) {
+    const sourceVersion = expectedSourceVersion(p);
+    const status = sourceVersion === p.version
+      ? p.status.padEnd(24)
+      : ('Active source (' + catalog.baseline + ': ' + p.version + ', ' + p.status + ')  ');
+    lines.push(p.name.padEnd(30) + sourceVersion.padEnd(16) + status + p.directory);
+  }
+  for (const p of catalog.compatibility) {
+    lines.push('', 'Compatibility: ' + p.name + '@' + p.version + ' for ' + p.usedBy.join(', '));
+  }
+  for (const p of catalog.held) {
+    lines.push('Held: ' + p.node + ' ' + p.name + '@' + p.version + ' · ' + p.reason);
+  }
+  return lines.join('\n');
 }
 
 function describeSetup(root, entry, manifest) {
@@ -173,10 +212,7 @@ function main(args) {
     return;
   }
   if (action === 'list' && args.length === 1) {
-    console.log('GUI3 package catalog · ' + catalog.baseline + '\n');
-    for (const p of catalog.packages) console.log(p.name.padEnd(30) + p.version.padEnd(16) + p.status.padEnd(24) + p.directory);
-    for (const p of catalog.compatibility) console.log('\nCompatibility: ' + p.name + '@' + p.version + ' for ' + p.usedBy.join(', '));
-    for (const p of catalog.held) console.log('Held: ' + p.node + ' ' + p.name + '@' + p.version + ' · ' + p.reason);
+    console.log(formatCatalogList(catalog));
     return;
   }
   if (action !== 'package' || !name || !commands.includes(command) || args.length > 3) {

@@ -1,15 +1,15 @@
-# GUI3 Containers 0.1.0-alpha.5
+# GUI3 Containers 0.1.0
 
 N07 supplies the frame, pane layout, grouped content and overlay surfaces inside a GUI3 workbench. The consuming feature owns the selected subject, its data and its commands. The host supplies the available space, theme and density.
 
-Alpha.3 adds eight containers to the three available in alpha.2. Existing sidebar, sash and toolbar consumers can keep their imports and callbacks.
+Version 0.1.0 ships the standalone React workbench package, including independent `CollapsibleSection` disclosures and `NestedActivityBar`. Alpha.3 added eight containers to the three available in alpha.2; shared workbenches combining Charts, Tree, Table or Forms continue to use `0.1.0-alpha.3`. Existing sidebar, sash and toolbar consumers can keep their imports and callbacks.
 
 ## Install and use
 
 Download the four tarballs first. Install them together in a React application so npm can resolve the private package graph.
 
 ```sh
-npm install ./gui3-tokens-0.4.0.tgz ./gui3-ux-core-0.1.0.tgz ./gui3-primitives-0.1.0-alpha.2.tgz ./gui3-containers-0.1.0-alpha.5.tgz react@19 react-dom@19
+npm install ./gui3-tokens-0.4.0.tgz ./gui3-ux-core-0.1.0.tgz ./gui3-primitives-0.1.0-alpha.2.tgz ./gui3-containers-0.1.0.tgz react@19 react-dom@19
 ```
 
 ```tsx
