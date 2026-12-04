@@ -47,10 +47,21 @@ def write(root: Path, files: dict):
         path.write_text(content if isinstance(content, str) else json.dumps(content, indent=2) + "\n", "utf-8")
 
 
+def packed_filename(reply) -> str:
+    """Return the tarball name that `npm pack --json` reports for one package.
+
+    npm 10 prints an array of packed manifests. npm 12 prints an object keyed by package name.
+    """
+    entries = reply if isinstance(reply, list) else list(reply.values()) if isinstance(reply, dict) else []
+    if len(entries) != 1 or not isinstance(entries[0], dict) or not isinstance(entries[0].get("filename"), str):
+        raise RuntimeError(f"npm pack --json reported {json.dumps(reply)[:400]}, not one packed package")
+    return entries[0]["filename"]
+
+
 def npm_pack(source: Path, dest: Path, env) -> Path:
     dest.mkdir(parents=True, exist_ok=True)
-    name = json.loads(run(["npm", "pack", str(source), "--json", "--pack-destination", str(dest), *NPM_FLAGS], source, env))[0]["filename"]
-    return dest / name
+    reply = json.loads(run(["npm", "pack", str(source), "--json", "--pack-destination", str(dest), *NPM_FLAGS], source, env))
+    return dest / packed_filename(reply)
 
 
 def package_files(version: str) -> dict:
