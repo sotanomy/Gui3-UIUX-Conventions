@@ -1,18 +1,18 @@
 # UI Container Atlas
 
-A Code OSS-style reference workbench for finding UI containers, comparing authored states and copying enough context into a design request. Version 0.8.1 uses GUI3 0.4.0 semantic tokens. Open **Appearance** in the title bar to choose a theme or density. The workbench remembers both choices in this browser. Pin an inspected element to keep its state and owner visible while browsing. The atlas includes reusable GUI3 templates and reference collections covering Code-OSS, communication and engineering tools, Adobe desktop products and React Spectrum. The canvas and workspace collection adds 11 applications. Each collection documents selected surfaces.
+A Code OSS-style reference workbench for finding UI containers, comparing authored states and copying enough context into a design request. Version 0.9.0 uses GUI3 0.4.0 semantic tokens and adds the expandable Capture Properties template (`atlas-templates.capture-properties`). Open **Appearance** in the title bar to choose a theme or density. The workbench remembers both choices in this browser. Pin an inspected element to keep its state and owner visible while browsing. The atlas includes reusable GUI3 templates and reference collections covering Code-OSS, communication and engineering tools, Adobe desktop products and React Spectrum. The canvas and workspace collection adds 11 applications. Each collection documents selected surfaces.
 
 ## Build or review
 
 | You want to | Open or run |
 | --- | --- |
-| Open the full interactive atlas offline | Download the single `.html` workbench and open it with a browser. The built file embeds the catalog, interactions, CSS and fonts. |
-| Review generated states offline | Extract the HTML ZIP, then open `html/index.html`. Use the theme links to open the same state in GitHub Light Default, One Dark Pro, High Contrast Light or High Contrast Dark. All four profiles share local CSS and icons. |
+| Open the full interactive atlas offline | Download `ui-container-atlas-v0.9.0.html` and open it with a browser. The built file embeds the catalog, interactions, CSS and fonts. |
+| Review generated states offline | Extract `ui-container-atlas-v0.9.0-html.zip`, then open `html/index.html`. Use the theme links to open the same state in GitHub Light Default, One Dark Pro, High Contrast Light or High Contrast Dark. All four profiles share local CSS and icons. |
 | Use the interactive workbench from the HTML ZIP | Serve the extracted directory containing `index.html` with a static HTTP server and open its printed URL. With Python installed, `python -m http.server 8000` serves it at `http://localhost:8000`. |
-| Extend a template | Extract the **source ZIP**, open its project directory and run the commands below. |
-| Download either package from the site | Open **Templates & downloads** in the sidebar, or `#view=templates`. |
+| Extend a template | Extract `ui-container-atlas-v0.9.0-source.zip`, open its project directory and run the commands below. |
+| Download any of the three distributions | Open **Templates & downloads** (`#view=templates`), which resolves to `./downloads/` in a local build and to GitHub Release [`release/containers-v0.1.0`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases/tag/release/containers-v0.1.0) in the packaged single-file and offline-HTML distributions. |
 
-Use Node.js 22.12+ and npm. These commands work in PowerShell, Command Prompt and a POSIX shell.
+Use Node.js 22.12+ and npm. These commands work in PowerShell, Command Prompt and a POSIX shell. (If `npm ci` skips postinstall scripts in a restricted environment, run `node node_modules/esbuild/install.js` once before building.)
 
 ```sh
 npm ci
@@ -20,11 +20,11 @@ npm run build
 npm run dev
 ```
 
-The first build produces the interactive workbench at `dist/index.html`, the offline catalog at `dist/html/index.html`, and the single-file workbench and two independent archives in `dist/downloads/`. The source ZIP includes the generator and editable inputs. The HTML ZIP contains the compiled workbench, state pages and local assets. Both ZIPs omit nested archives. Open the URL printed by Vite for live source changes. Run the build again to refresh the static pages and both ZIPs. To preview the production workbench locally, run `npm run preview`.
+The first build produces the interactive workbench at `dist/index.html`, the offline catalog at `dist/html/index.html`, and the single-file workbench (`ui-container-atlas-v0.9.0.html`) and two independent archives (`ui-container-atlas-v0.9.0-html.zip` and `ui-container-atlas-v0.9.0-source.zip`) in `dist/downloads/`. The source ZIP includes the generator and editable inputs. The HTML ZIP contains the compiled workbench, state pages and local assets. Both ZIPs omit nested archives. Open the URL printed by Vite for live source changes. Run the build again to refresh the static pages and all three downloads. To preview the production workbench locally, run `npm run preview`.
 
 ### Verify the GUI3 shell
 
-After the build, run `npm run verify:release` and `python scripts/verify-release.py`. For browser checks, install Playwright and a local Chromium or Firefox, then run `node scripts/check-gui3-appearance.mjs`. `ATLAS_BROWSER` selects the engine, `ATLAS_BROWSER_PATH` selects an existing browser binary, and `PLAYWRIGHT_MODULE` can point at a separate installation. The suite exercises the shipped file with the browser offline.
+After the build, run `npm run verify:release` and `python3 scripts/verify-release.py`. For browser checks, install Playwright and a local Chromium or Firefox, then run `node scripts/check-gui3-appearance.mjs`. `ATLAS_BROWSER` selects the engine, `ATLAS_BROWSER_PATH` selects an existing browser binary, and `PLAYWRIGHT_MODULE` can point at a separate installation. The suite exercises the shipped file with the browser offline.
 
 ### Write and review a design spec
 
@@ -93,7 +93,7 @@ Start with [adding a container](docs/ADDING-CONTAINER.md), [source ownership](do
 
 Visual conventions follow the supplied React UI Spec Kit v0.13.0: stable identities, parent-owned layout, state-by-state presentation, host tokens and Codicons. Workbench controls use local `@vscode/codicons` assets. Product names identify references and do not imply affiliation.
 
-The Templates & downloads page links the two release archives. `qa/responsive.html` provides phone and constrained-desktop allocation frames during development.
+The Templates & downloads page links all three release downloads (`ui-container-atlas-v0.9.0.html`, `ui-container-atlas-v0.9.0-html.zip` and `ui-container-atlas-v0.9.0-source.zip`). `qa/responsive.html` provides phone and constrained-desktop allocation frames during development.
 
 ## Source-traced transient UI · v0.2.0
 
@@ -134,4 +134,4 @@ The lab and specimens use local artwork, data and authored dimensions. Sixteen w
 2. Edit its specimen under `src/components/specimens/workspaces/<group>/`. Draw each state and attach `bind(index)` to the visible element corresponding to that index in the record’s `elements` array. A part that appears only in an open inspector or menu belongs on that surface.
 3. For a new page, export the record in the group’s catalog index and register the renderer in the matching specimen group. For a new app, also register its family in `src/catalog/workspaces/applications.ts` and its renderer in `src/components/specimens/workspaces/index.tsx`. Add a new catalog group to `src/catalog/workspaces/index.ts` if needed. Comparison presets live in `src/pages/workspace-collection/studies.ts`.
 4. Run `npm run check`, `npm run validate`, `npm run validate:deep` and `npm run verify:specimens`. Open the new state in the full inspector and the compact comparison. Check its source, selected element and copied brief.
-5. Run `npm run build` and `npm run verify:release`. The Templates & downloads page links the generated HTML catalog and both archives.
+5. Run `npm run build` and `npm run verify:release`. The Templates & downloads page links the generated HTML catalog and all three release downloads.

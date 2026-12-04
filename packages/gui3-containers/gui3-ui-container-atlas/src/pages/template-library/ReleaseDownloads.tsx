@@ -1,5 +1,5 @@
 import { Icon } from "../../components/Icon";
-import { atlasVersion, releaseFile } from "../../lib/release-files";
+import { atlasVersion, releaseFile, releaseFilename } from "../../lib/release-files";
 
 const packages = [
   {
@@ -38,7 +38,7 @@ export function ReleaseDownloads() {
             <small>v{atlasVersion}</small>
           </div>
           <p>{bundle.description}</p>
-          <a href={releaseFile(bundle.id)} download>
+          <a href={releaseFile(bundle.id)} download={releaseFilename(bundle.id)}>
             <Icon name="cloud-download" />
             {bundle.action}
           </a>
