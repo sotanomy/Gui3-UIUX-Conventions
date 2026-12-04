@@ -1,0 +1,33 @@
+{
+  "id": "container-release-0028",
+  "phase": "setup",
+  "planner": "gui3-0028-release-planner",
+  "revision": "699babae293988d9da574316552045522f5fc72b",
+  "manifest": "plans/container-consistency/release-0.1.0.json",
+  "project": 3,
+  "projects": [
+    3
+  ],
+  "tasks": {},
+  "schema_version": 2,
+  "goal": {
+    "id": "container-consistency",
+    "outcome": "Publish GUI3 Containers 0.1.0 and UI Container Atlas 0.9.0 as a complete downloadable GitHub Release with verified install, offline workbenches and editable sources.",
+    "success": [
+      "A non-draft, non-prerelease release/containers-v0.1.0 is visible on the repository Releases page and resolves to the tested default-branch SHA containing the reviewed work.",
+      "The release carries all eight specified downloads. The external SHA-256 receipt verifies the seven payloads. The downloaded source Git bundle clones to the release commit.",
+      "A clean offline consumer installs @gui3/containers@0.1.0 with the supplied peers. The capture demo and Activity Bar work from disk. UI Container Atlas 0.9.0 ships as single-file HTML, offline HTML collection and editable source.",
+      "An independent two-browser replay, a scoped Control decision, release notes and post-publication download receipts identify the supported standalone scope and historical shared-host selection."
+    ]
+  },
+  "strategy": "critical-path",
+  "worker_scope": "project",
+  "delivery": {
+    "merge": "after-review",
+    "release_tag": "release/containers-v0.1.0"
+  },
+  "planning_schemes": [
+    "top-down",
+    "bottom-up"
+  ]
+}
