@@ -1,6 +1,6 @@
 {
   "id": "container-release-0028",
-  "phase": "setup",
+  "phase": "ready",
   "planner": "gui3-0028-release-planner",
   "revision": "699babae293988d9da574316552045522f5fc72b",
   "manifest": "plans/container-consistency/release-0.1.0.json",
@@ -8,7 +8,161 @@
   "projects": [
     3
   ],
-  "tasks": {},
+  "tasks": {
+    "runtime-010": {
+      "issue": 139,
+      "issue_id": 6785905090,
+      "depends_on": [],
+      "state": "ready",
+      "owner": null,
+      "authors": [],
+      "pr": null,
+      "head": null,
+      "title": "Version and pack @gui3/containers 0.1.0 with its offline consumers",
+      "stage": "build",
+      "complexity": "L",
+      "acceptance": "Install gui3-containers-0.1.0.tgz in a clean strict-peer consumer. Typecheck, build and replay the capture and Activity Bar demos. Verify public exports, registry, pack digest and the separate r5 and shared alpha.3 records.",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "browser"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "packages/gui3-containers/package.json",
+        "packages/gui3-containers/registry/",
+        "packages/gui3-containers/README.md",
+        "packages/gui3-containers/tests/",
+        "development/gui3-containers/",
+        "config/package-catalog.json",
+        "tools/repository/package-workflow.mjs",
+        "tools/repository/package-workflow.test.mjs",
+        "control/iterations/0028/outputs/01.md"
+      ],
+      "blockers": []
+    },
+    "atlas-090": {
+      "issue": 140,
+      "issue_id": 6785905409,
+      "depends_on": [],
+      "state": "ready",
+      "owner": null,
+      "authors": [],
+      "pr": null,
+      "head": null,
+      "title": "Build UI Container Atlas 0.9.0 in all three download formats",
+      "stage": "build",
+      "complexity": "M",
+      "acceptance": "Build and verify the 0.9.0 single-file Atlas, offline HTML ZIP and editable source ZIP. Exercise Capture Properties, the static state pages, new-template registration and all versioned download links.",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "browser"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "packages/gui3-containers/gui3-ui-container-atlas/",
+        "control/iterations/0028/outputs/02.md"
+      ],
+      "blockers": []
+    },
+    "distribution-tooling": {
+      "issue": 141,
+      "issue_id": 6785905690,
+      "depends_on": [],
+      "state": "ready",
+      "owner": null,
+      "authors": [],
+      "pr": null,
+      "head": null,
+      "title": "Assemble and verify a complete Containers component release",
+      "stage": "integrate",
+      "complexity": "L",
+      "acceptance": "Prove all eight named release files can be assembled, hashed and verified. The runtime opens from disk, the source kit is rebuildable, the bundle clones at the supplied SHA, and missing or mismatched inputs are rejected. Run the r5 verifier\u2019s regression suite.",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "tools/repository/container-release/",
+        "docs/github-releases.md",
+        "control/iterations/0028/outputs/03.md"
+      ],
+      "task_type": "verification",
+      "blockers": []
+    },
+    "verify-release": {
+      "issue": 142,
+      "issue_id": 6785906001,
+      "depends_on": [
+        "runtime-010",
+        "atlas-090",
+        "distribution-tooling"
+      ],
+      "state": "blocked",
+      "owner": null,
+      "authors": [],
+      "pr": null,
+      "head": null,
+      "title": "Qualify the full Containers 0.1.0 release and hand it to the publisher",
+      "stage": "release",
+      "complexity": "L",
+      "acceptance": "Qualify the complete eight-file distribution at a tested main revision and file the scoped Control decision and independent offline replay. Once accepted, the release-capable worker publishes release/containers-v0.1.0 using all eight named assets and records the actual GitHub URL, tag SHA and fresh-download verification.",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "browser"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "dev/gui3-containers/0.1.0/",
+        "control/releases/containers-0.1.0/",
+        "latest-standard/gui3-containers/DOWNLOADS.md",
+        "latest-standard/gui3-containers/gui3-ui-container-atlas/DOWNLOADS.md",
+        "README.md",
+        "control/iterations/0028/outputs/04.md"
+      ],
+      "task_type": "readiness",
+      "blockers": [
+        {
+          "repository": "duongtu-codex/gui3-uiux-conventions",
+          "issue": 139,
+          "url": "https://github.com/duongtu-codex/gui3-uiux-conventions/issues/139"
+        },
+        {
+          "repository": "duongtu-codex/gui3-uiux-conventions",
+          "issue": 140,
+          "url": "https://github.com/duongtu-codex/gui3-uiux-conventions/issues/140"
+        },
+        {
+          "repository": "duongtu-codex/gui3-uiux-conventions",
+          "issue": 141,
+          "url": "https://github.com/duongtu-codex/gui3-uiux-conventions/issues/141"
+        }
+      ]
+    }
+  },
   "schema_version": 2,
   "goal": {
     "id": "container-consistency",
@@ -29,5 +183,89 @@
   "planning_schemes": [
     "top-down",
     "bottom-up"
+  ],
+  "milestone": 10,
+  "boards": [
+    {
+      "type": "delivery",
+      "project": 3,
+      "view": 10,
+      "name": "All goal work \u00b7 gui3-uiux-conventions/container-consistency",
+      "layout": "board",
+      "filter": "repo:duongtu-codex/gui3-uiux-conventions is:issue label:goal-container-consistency",
+      "url": "https://github.com/users/duongtu-codex/projects/3/views/10"
+    },
+    {
+      "type": "decisions",
+      "project": 3,
+      "view": 11,
+      "name": "Decisions \u00b7 gui3-uiux-conventions/container-consistency",
+      "layout": "table",
+      "filter": "repo:duongtu-codex/gui3-uiux-conventions is:issue label:goal-container-consistency label:stage-design",
+      "url": "https://github.com/users/duongtu-codex/projects/3/views/11"
+    },
+    {
+      "type": "implementation",
+      "project": 3,
+      "view": 12,
+      "name": "Implementation \u00b7 gui3-uiux-conventions/container-consistency",
+      "layout": "board",
+      "filter": "repo:duongtu-codex/gui3-uiux-conventions is:issue label:goal-container-consistency label:stage-build",
+      "url": "https://github.com/users/duongtu-codex/projects/3/views/12"
+    },
+    {
+      "type": "integration",
+      "project": 3,
+      "view": 13,
+      "name": "Integration \u00b7 gui3-uiux-conventions/container-consistency",
+      "layout": "board",
+      "filter": "repo:duongtu-codex/gui3-uiux-conventions is:issue label:goal-container-consistency label:stage-integrate",
+      "url": "https://github.com/users/duongtu-codex/projects/3/views/13"
+    },
+    {
+      "type": "ready",
+      "project": 3,
+      "view": 14,
+      "name": "Ready to pull \u00b7 gui3-uiux-conventions/container-consistency",
+      "layout": "board",
+      "filter": "repo:duongtu-codex/gui3-uiux-conventions is:issue label:goal-container-consistency is:open status:Todo -label:agent-blocked -label:agent-manual",
+      "url": "https://github.com/users/duongtu-codex/projects/3/views/14"
+    },
+    {
+      "type": "blocked",
+      "project": 3,
+      "view": 15,
+      "name": "Waiting on dependencies \u00b7 gui3-uiux-conventions/container-consistency",
+      "layout": "board",
+      "filter": "repo:duongtu-codex/gui3-uiux-conventions is:issue label:goal-container-consistency label:agent-blocked",
+      "url": "https://github.com/users/duongtu-codex/projects/3/views/15"
+    },
+    {
+      "type": "peer-review",
+      "project": 3,
+      "view": 16,
+      "name": "Peer review \u00b7 gui3-uiux-conventions/container-consistency",
+      "layout": "board",
+      "filter": "repo:duongtu-codex/gui3-uiux-conventions is:issue label:goal-container-consistency label:agent-review",
+      "url": "https://github.com/users/duongtu-codex/projects/3/views/16"
+    },
+    {
+      "type": "human-gates",
+      "project": 3,
+      "view": 17,
+      "name": "Human decisions \u00b7 gui3-uiux-conventions/container-consistency",
+      "layout": "table",
+      "filter": "repo:duongtu-codex/gui3-uiux-conventions is:issue label:goal-container-consistency label:agent-manual",
+      "url": "https://github.com/users/duongtu-codex/projects/3/views/17"
+    },
+    {
+      "type": "release-roadmap",
+      "project": 3,
+      "view": 18,
+      "name": "Release roadmap \u00b7 gui3-uiux-conventions/container-consistency",
+      "layout": "roadmap",
+      "filter": "repo:duongtu-codex/gui3-uiux-conventions is:issue label:goal-container-consistency label:stage-release",
+      "url": "https://github.com/users/duongtu-codex/projects/3/views/18"
+    }
   ]
 }
