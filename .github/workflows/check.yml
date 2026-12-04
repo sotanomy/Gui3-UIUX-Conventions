@@ -151,6 +151,25 @@ jobs:
               print("\n".join(lines), file=summary)
           PY
 
+  containers-release:
+    name: Containers release tooling (npm ${{ matrix.npm }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        npm: ['11.19.1', '12.2.3']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm install --global npm@${{ matrix.npm }} --no-audit --no-fund
+      - run: npm --version
+      - name: Rehearse, assemble, verify and rebuild the Containers release
+        run: python3 -m unittest discover -s tools/repository/container-release -p 'test_*.py' -v
+
   tooling:
     name: Release verifier and index tests
     runs-on: ubuntu-latest
