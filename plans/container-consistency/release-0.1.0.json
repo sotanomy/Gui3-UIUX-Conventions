@@ -1,0 +1,154 @@
+{
+  "schema_version": 2,
+  "id": "container-release-0028",
+  "goal": {
+    "id": "container-consistency",
+    "outcome": "Publish GUI3 Containers 0.1.0 and UI Container Atlas 0.9.0 as a complete downloadable GitHub Release with verified install, offline workbenches and editable sources.",
+    "success": [
+      "A non-draft, non-prerelease release/containers-v0.1.0 is visible on the repository Releases page and resolves to the tested default-branch SHA containing the reviewed work.",
+      "The release carries all eight specified downloads. The external SHA-256 receipt verifies the seven payloads. The downloaded source Git bundle clones to the release commit.",
+      "A clean offline consumer installs @gui3/containers@0.1.0 with the supplied peers. The capture demo and Activity Bar work from disk. UI Container Atlas 0.9.0 ships as single-file HTML, offline HTML collection and editable source.",
+      "An independent two-browser replay, a scoped Control decision, release notes and post-publication download receipts identify the supported standalone scope and historical shared-host selection."
+    ]
+  },
+  "projects": [
+    3
+  ],
+  "milestone": "Iteration 0028 · GUI3 Containers 0.1.0 and UI Container Atlas 0.9.0",
+  "strategy": "critical-path",
+  "planning_schemes": [
+    "top-down",
+    "bottom-up"
+  ],
+  "board_types": [
+    "delivery",
+    "decisions",
+    "implementation",
+    "integration",
+    "ready",
+    "blocked",
+    "peer-review",
+    "human-gates",
+    "release-roadmap"
+  ],
+  "worker_scope": "project",
+  "delivery": {
+    "merge": "after-review",
+    "release_tag": "release/containers-v0.1.0"
+  },
+  "tasks": [
+    {
+      "key": "runtime-010",
+      "title": "Version and pack @gui3/containers 0.1.0 with its offline consumers",
+      "stage": "build",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "browser"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "packages/gui3-containers/package.json",
+        "packages/gui3-containers/registry/",
+        "packages/gui3-containers/README.md",
+        "packages/gui3-containers/tests/",
+        "development/gui3-containers/",
+        "config/package-catalog.json",
+        "tools/repository/package-workflow.mjs",
+        "tools/repository/package-workflow.test.mjs",
+        "control/iterations/0028/outputs/01.md"
+      ],
+      "depends_on": [],
+      "instructions": "Use the plan and numbered slot 01 prompt and output linked in this Issue’s dispatch receipt. Version the N07 package, registry and active standalone consumers together. Make the root package checks distinguish the checked-out component version from the historical r5 selection. Supply the new tarball, rebuilt consumer pages and exact offline installation inputs to integration.",
+      "acceptance": "Install gui3-containers-0.1.0.tgz in a clean strict-peer consumer. Typecheck, build and replay the capture and Activity Bar demos. Verify public exports, registry, pack digest and the separate r5 and shared alpha.3 records."
+    },
+    {
+      "key": "atlas-090",
+      "title": "Build UI Container Atlas 0.9.0 in all three download formats",
+      "stage": "build",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "browser"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "packages/gui3-containers/gui3-ui-container-atlas/",
+        "control/iterations/0028/outputs/02.md"
+      ],
+      "depends_on": [],
+      "instructions": "Use the plan and numbered slot 02 prompt and output linked in this Issue’s dispatch receipt. Ship the accepted Capture Properties work at Atlas 0.9.0. Align version metadata, download resolution, release instructions and evidence for the single-file, static and editable distributions. Use the package’s current catalog, export and template mechanisms.",
+      "acceptance": "Build and verify the 0.9.0 single-file Atlas, offline HTML ZIP and editable source ZIP. Exercise Capture Properties, the static state pages, new-template registration and all versioned download links."
+    },
+    {
+      "key": "distribution-tooling",
+      "title": "Assemble and verify a complete Containers component release",
+      "stage": "integrate",
+      "task_type": "verification",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "tools/repository/container-release/",
+        "docs/github-releases.md",
+        "control/iterations/0028/outputs/03.md"
+      ],
+      "depends_on": [],
+      "instructions": "Use the plan and numbered slot 03 prompt and output linked in this Issue’s dispatch receipt. Add a repeatable component assembly and readback command. Reuse the existing npm, Atlas and Git producers. Give the command explicit input paths, output directory and full tested revision. Document a reproducible local build/verify invocation and the publication handoff.",
+      "acceptance": "Prove all eight named release files can be assembled, hashed and verified. The runtime opens from disk, the source kit is rebuildable, the bundle clones at the supplied SHA, and missing or mismatched inputs are rejected. Run the r5 verifier’s regression suite."
+    },
+    {
+      "key": "verify-release",
+      "title": "Qualify the full Containers 0.1.0 release and hand it to the publisher",
+      "stage": "release",
+      "task_type": "readiness",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "browser"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "dev/gui3-containers/0.1.0/",
+        "control/releases/containers-0.1.0/",
+        "latest-standard/gui3-containers/DOWNLOADS.md",
+        "latest-standard/gui3-containers/gui3-ui-container-atlas/DOWNLOADS.md",
+        "README.md",
+        "control/iterations/0028/outputs/04.md"
+      ],
+      "depends_on": [
+        "runtime-010",
+        "atlas-090",
+        "distribution-tooling"
+      ],
+      "instructions": "Use the plan and numbered slot 04 prompt and output linked in this Issue’s dispatch receipt. Independently assemble, install and replay the complete distribution. File a scoped Control decision, Dev evidence, release notes and consumer-facing download guidance. Supply a publication recipe that rebuilds at the final checked main SHA after this Issue is accepted. Required publication assets: gui3-containers-0.1.0.tgz, GUI3-Containers-0.1.0-runtime.zip, GUI3-Containers-0.1.0-source.zip, GUI3-Containers-0.1.0.bundle, ui-container-atlas-v0.9.0.html, ui-container-atlas-v0.9.0-html.zip, ui-container-atlas-v0.9.0-source.zip, GUI3-Containers-0.1.0.sha256.",
+      "acceptance": "Qualify the complete eight-file distribution at a tested main revision and file the scoped Control decision and independent offline replay. Once accepted, the release-capable worker publishes release/containers-v0.1.0 using all eight named assets and records the actual GitHub URL, tag SHA and fresh-download verification."
+    }
+  ]
+}
