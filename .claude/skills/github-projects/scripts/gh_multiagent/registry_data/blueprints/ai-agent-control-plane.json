@@ -1,0 +1,42 @@
+{
+  "id": "ai-agent-control-plane",
+  "extends": "base-software",
+  "title": "AI Agent Control Plane Scheme",
+  "domain": "ai-agent-control-plane",
+  "roles": [
+    "breaker-saboteur"
+  ],
+  "artifacts": [
+    "eval-report",
+    "guardrail-receipt"
+  ],
+  "strategies": [
+    "characterization-golden",
+    "adversarial-redteam"
+  ],
+  "accepted_test_runners": [
+    "pytest",
+    "unittest",
+    "promptfoo"
+  ],
+  "min_tier": "L3",
+  "commit_conventions": {
+    "subject_regex": "^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\\([\\w./-]+\\))?!?: \\S.*",
+    "require_dco": false
+  },
+  "required_artifacts": [
+    {
+      "label": "artifact-eval-report",
+      "gate": "gate-eval-suite",
+      "path": "receipts/eval*.json"
+    },
+    {
+      "label": "artifact-guardrail-receipt",
+      "gate": "gate-guardrails",
+      "path": "receipts/guardrail*.json"
+    }
+  ],
+  "domain_invariants": [
+    "Agent actions fail closed under guardrail violation."
+  ]
+}

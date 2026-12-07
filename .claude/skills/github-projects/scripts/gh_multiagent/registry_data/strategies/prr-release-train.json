@@ -1,0 +1,14 @@
+{
+  "id": "prr-release-train",
+  "origin": "Google SRE Production Readiness Review + 2x Bit-Identical Reproducible Release",
+  "default_tier": "L3",
+  "default_size": "M",
+  "gates": [
+    "gate-release-prr"
+  ],
+  "steps": [
+    "1. Run 4-clause PRR & Ponytail check (`location: what_it_does -> what_goes_wrong -> how_to_fix -> cost_of_inaction`) + 2-line `Skipped/Unchecked` footer.",
+    "2. Align all version manifests, verify full test suite + `--self-check` + `0` host/action drift.",
+    "3. Push `[release: vX.Y.Z]` so `claude-cloud-autoland-release.yml` publishes 2x SHA-256 verified zip, closes Project #4 items, and syncs Drive/SharePoint."
+  ]
+}

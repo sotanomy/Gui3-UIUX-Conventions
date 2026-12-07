@@ -1,0 +1,56 @@
+# x-gh-multiagent-workflow-types: ["polyglot-sidecar"]
+# x-gh-multiagent-contract-schema: schemas/github-feature-contract.json
+# x-gh-multiagent-repo-profile: gui3-uiux-monorepo
+# x-gh-multiagent-action-pack: polyglot-zero-block-sidecar
+name: "03 · Continuous Polyglot Sync (debounced main push)"
+
+on:
+  push:
+    branches:
+      - 'main'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: polyglot-sync-${{ github.repository }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: "AST graph, CROSS_LANG_MAP.md, HARDWARE_SPECS/ and lockfile-only STACK_DOCS/"
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: "Debounce (a newer push cancels this run)"
+        if: github.event_name == 'push'
+        run: sleep 30
+
+      - name: "Build the $0 polyglot knowledge tree"
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ai-context-out"
+          python3 .github/scripts/gh_multiagent_polyglot.py sync --root . --out "$RUNNER_TEMP/ai-context-out"
+
+      - name: "Publish to orphan origin/ai-context (lease-protected overlay, never main)"
+        env:
+          MESSAGE: 'chore(ai-context): continuous polyglot sync [skip ci]'
+        run: |
+          set -euo pipefail
+          if [ -z "$(find "$RUNNER_TEMP/ai-context-out" -type f 2>/dev/null | head -n 1)" ]; then
+            echo "Nothing to publish."
+            exit 0
+          fi
+          python3 .github/scripts/gh_multiagent_polyglot.py publish --workspace . --src "$RUNNER_TEMP/ai-context-out" --message "$MESSAGE"

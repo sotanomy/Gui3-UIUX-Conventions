@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/duongtu-codex/github-multiagent-plugin/registry/_schemas/strategies.schema.json",
+  "title": "github-multiagent registry/strategies primitive",
+  "description": "One JSON file per primitive in registry/strategies/; the file stem must equal `id`.",
+  "type": "object",
+  "required": [
+    "id",
+    "origin",
+    "default_tier",
+    "default_size",
+    "gates",
+    "steps"
+  ],
+  "properties": {
+    "default_size": {
+      "enum": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "default_tier": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ]
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(gate-[a-z0-9][a-z0-9-]{0,38}|needs-human)$"
+      }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,38}$"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

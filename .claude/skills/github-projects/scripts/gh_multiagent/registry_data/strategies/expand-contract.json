@@ -1,0 +1,15 @@
+{
+  "id": "expand-contract",
+  "origin": "Parallel Change (Expand -> Migrate -> Contract) Zero-Downtime Evolution",
+  "default_tier": "L3",
+  "default_size": "M",
+  "gates": [
+    "gate-contract-tests",
+    "gate-idempotency"
+  ],
+  "steps": [
+    "1. EXPAND: Add new schema field/API backwards-compatibly alongside old one (all existing tests pass untouched).",
+    "2. MIGRATE: Update readers/writers across repos in parallel file-disjoint cones.",
+    "3. CONTRACT: Remove deprecated field only after zero callers remain."
+  ]
+}

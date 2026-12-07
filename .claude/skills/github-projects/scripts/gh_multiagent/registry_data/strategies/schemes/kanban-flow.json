@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "id": "kanban-flow",
+  "goal": {
+    "id": "kanban-flow",
+    "outcome": "Deliver a pull-based flow of small independently reviewed changes",
+    "success": [
+      "Visible cards distinguish available, blocked and in-review work.",
+      "The dependent validation runs after the prerequisite changes are accepted."
+    ]
+  },
+  "projects": [
+    4,
+    5
+  ],
+  "milestone": "Deliver a pull-based flow of small independently reviewed changes",
+  "strategy": "small-first",
+  "planning_schemes": [
+    "kanban-flow"
+  ],
+  "board_types": [
+    "delivery",
+    "ready",
+    "blocked",
+    "peer-review"
+  ],
+  "tasks": [
+    {
+      "key": "example",
+      "title": "Add a failing-case fixture for user feedback",
+      "stage": "research",
+      "task_type": "verification",
+      "complexity": "S",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "tests/fixtures/feedback/"
+      ],
+      "depends_on": [],
+      "acceptance": "Commit a repeatable fixture and record the observed response for the product behavior."
+    },
+    {
+      "key": "change",
+      "title": "Deliver an independently reviewable change",
+      "stage": "build",
+      "task_type": "verification",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "src/feedback/",
+        "tests/feedback/"
+      ],
+      "depends_on": [],
+      "acceptance": "Keep the change inside its published paths and link the tests demonstrating the behavior."
+    },
+    {
+      "key": "confirm",
+      "title": "Verify the integrated behavior against the fixture",
+      "stage": "integrate",
+      "task_type": "verification",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "tests/acceptance/feedback/"
+      ],
+      "depends_on": [
+        "example",
+        "change"
+      ],
+      "acceptance": "Run the accepted fixture through the integrated behavior and attach a reproducible receipt."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+---
+name: cr
+description: Run /cr or /check+release to check repository issues, pull requests and task queues and publish the release authorized by a pinned plan.
+---
+
+In Kimi Code, `/skill:cr` loads this workflow. Use `python3 "${KIMI_SKILL_DIR}/../github-projects/scripts/gh-multiagent.py"` for the bundled command in the target checkout.
+
+Use the CLI at `../github-projects/scripts/gh-multiagent.py`, relative to this skill. Accept the repository root URL or `--repo OWNER/REPO`. The current checkout is the default. Use `--plan PLAN` when the operator selects a release wave.
+
+1. Run `gh-multiagent cr --preview` against the target. The opening check in `/solo` ends here. Carry the returned issue numbers, PR numbers and unfinished queue work into `/cp`. An explicit preview ends here as well.
+2. For a standalone or final check, follow `resolve-work` through the plan and its generated `/ep` command. Resolve each issue against its acceptance criteria and independently review, test and merge the PRs authorized by the operator or the pinned delivery policy. Recheck GitHub after the work lands. If the active plan lacks an item, use `/cp` to plan the remaining work. For a requested next release with `plan-release`, use the repository's version convention and pass the intended tag to `/cp --release-tag TAG`. With multiple active tags, use the plan matching the operator's goal.
+3. For `verify-release`, check out the returned default-branch SHA, run the repository's tests and build every artifact specified in the plan from that revision. Run `gh-multiagent cr --repo OWNER/REPO --plan PLAN --ref FULL_TESTED_SHA` with one `--asset PATH` per planned artifact. If the branch advances during an upload, test and build again. Each tested revision stages its own private draft. GitHub creates the final tag when the verified draft is published. For `finish-release`, retry with the recorded release SHA to finish milestone closure.
+4. Check the returned tag, revision, asset digests and closed milestone on GitHub. Report the release link. For a check-only goal, report completed checks and the remaining work. Release publication requires a tag authorized by a dispatched plan.
+
+**Cloud fast-path.** When `.github/workflows/claude-cloud-autoland-release.yml` exists in the target repository, do not stage a draft or ask the owner to publish. Follow `.claude/skills/cloud-ship/SKILL.md`: run the tests, bump the manifests, commit with `[release: vX.Y.Z]`, run `git push -u origin HEAD`, then poll `git ls-remote --tags origin refs/tags/vX.Y.Z` every 10 seconds for at most 18 attempts and report the release URL. No second-session `--review` is forced. The workflow refuses `*.spec.lean` changes without `[human-approved-l5]`. Repositories without that workflow keep steps 3 and 4 above.
+
+**Wave ledger.** After each check, run `gh-multiagent ledger PLAN --repo OWNER/REPO` for every active plan. It prints one Markdown entry of at most 4 KB with the milestone and parent links, the current wave, owned paths, blocking edges and execution counts. Add `--post-status` to post the same entry to each destination Project as an ON_TRACK, AT_RISK or COMPLETE status update. When the operator keeps a wave ledger in Google Drive and this agent has a Drive or Docs connector, open that user-owned document and replace the plan's previous entry in place, or add the entry under the ledger heading if the plan has none. Never create, copy or upload a ledger file: a service account has no Drive storage quota, so its uploads fail or leave empty files that it owns instead of the operator. If the connector cannot edit the document, return the entry for the operator to paste.
+
+Check previously open PRs in the closeout inventory for L5 and actual formal specification changes. For work PRs use the guarded review command. A formal PR requires the independent human lead to approve its current head and personally merge it before closure or publication.

@@ -1,0 +1,72 @@
+# x-gh-multiagent-workflow-types: ["polyglot-sidecar"]
+# x-gh-multiagent-contract-schema: schemas/github-feature-contract.json
+# x-gh-multiagent-repo-profile: gui3-uiux-monorepo
+# x-gh-multiagent-action-pack: polyglot-zero-block-sidecar
+name: "05 · Release Checkpoint (prev_tag vs new_tag on one VM)"
+
+on:
+  release:
+    types: [published]
+  push:
+    tags:
+      - 'v*'
+      - 'wave-*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to checkpoint'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: polyglot-checkpoint-${{ github.repository }}-${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  checkpoint:
+    name: "PERF_REPORT, SECURITY_MIGRATION and REFACTOR_TARGETS"
+    runs-on: ubuntu-latest
+    env:
+      NEW_TAG: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: "Mount prev_tag and new_tag side by side"
+        run: |
+          set -euo pipefail
+          git fetch --tags --force --quiet
+          PREV_TAG=$(git describe --tags --abbrev=0 "${NEW_TAG}^" 2>/dev/null || true)
+          echo "PREV_TAG=$PREV_TAG" >> "$GITHUB_ENV"
+          git worktree add --detach "$RUNNER_TEMP/new" "$NEW_TAG"
+          if [ -n "$PREV_TAG" ]; then git worktree add --detach "$RUNNER_TEMP/prev" "$PREV_TAG"; fi
+
+      - name: "Emit releases/<tag>/ reports"
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ai-context-out"
+          PREV_ARGS=""
+          if [ -n "$PREV_TAG" ]; then PREV_ARGS="--prev $RUNNER_TEMP/prev --prev-tag $PREV_TAG"; fi
+          python3 .github/scripts/gh_multiagent_polyglot.py checkpoint --new "$RUNNER_TEMP/new" --tag "$NEW_TAG" $PREV_ARGS --out "$RUNNER_TEMP/ai-context-out"
+
+      - name: "Publish to orphan origin/ai-context (lease-protected overlay, never main)"
+        env:
+          MESSAGE: 'chore(ai-context): release checkpoint'
+        run: |
+          set -euo pipefail
+          if [ -z "$(find "$RUNNER_TEMP/ai-context-out" -type f 2>/dev/null | head -n 1)" ]; then
+            echo "Nothing to publish."
+            exit 0
+          fi
+          python3 .github/scripts/gh_multiagent_polyglot.py publish --workspace . --src "$RUNNER_TEMP/ai-context-out" --message "$MESSAGE"

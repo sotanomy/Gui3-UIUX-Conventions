@@ -1,0 +1,14 @@
+{
+  "id": "ab-same-vm-bench",
+  "origin": "Same-VM Interleaved A/B Microbenchmark & Complexity Proof",
+  "default_tier": "L3",
+  "default_size": "M",
+  "gates": [
+    "gate-benchmark"
+  ],
+  "steps": [
+    "1. Benchmark baseline (`origin/main`) and candidate (`HEAD`) interleaved on the same VM to cancel noisy-neighbor CPU jitter.",
+    "2. Measure wall p50/p95, peak RSS memory, and asymptotic call/query counts (e.g. GraphQL batching O(N/25)).",
+    "3. Keep optimization only if improvement exceeds threshold without hurting readability or safety."
+  ]
+}

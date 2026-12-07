@@ -1,0 +1,58 @@
+{
+  "id": "polyglot-zero-block-sidecar",
+  "title": "Zero-Block Polyglot Sidecar Pack (SystemVerilog + Python + TypeScript)",
+  "description": "Six $0-by-default workflows that never trigger on pull_request or issues: mission scout, parallel cone workers, continuous polyglot sync, CI failure forensics, release checkpoint and month-end batch fuzzer, all publishing to the orphan origin/ai-context branch.",
+  "aliases": [
+    "polyglot-sidecar"
+  ],
+  "workflows": [
+    {
+      "path": ".github/workflows/01-epic-mission-scout.yml",
+      "workflow_type": "polyglot-sidecar",
+      "summary": "$0 .sv/.py/.ts AST graph + POOL_ORDER mission brief -> missions/<slug>/MISSION_CTX.md (<= 8 KB) and cones.json on origin/ai-context."
+    },
+    {
+      "path": ".github/workflows/02-parallel-cone-workers.yml",
+      "workflow_type": "cone-worker",
+      "summary": "Isolated worker/<cone>-<run> branch, allowed_paths glob fence, $0 verilator/py_compile/unittest/pytest/tsc pre-PR gate, green-only auto-merge PR."
+    },
+    {
+      "path": ".github/workflows/03-continuous-polyglot-sync.yml",
+      "workflow_type": "polyglot-sidecar",
+      "summary": "Debounced main push -> AST graph, CROSS_LANG_MAP.md, HARDWARE_SPECS/ and lockfile-only STACK_DOCS/ on origin/ai-context."
+    },
+    {
+      "path": ".github/workflows/04-ci-failure-forensics.yml",
+      "workflow_type": "polyglot-sidecar",
+      "summary": "workflow_run failure -> tail -n 150 of the failed log sliced into a 5-line LAST_CI_FAILURE.md; $0 when green."
+    },
+    {
+      "path": ".github/workflows/05-release-checkpoint-polyglot.yml",
+      "workflow_type": "polyglot-sidecar",
+      "summary": "Release / v* / wave-* tags -> prev_tag and new_tag side by side -> releases/<tag>/{PERF_REPORT,SECURITY_MIGRATION,REFACTOR_TARGETS}.md."
+    },
+    {
+      "path": ".github/workflows/06-month-end-batch-fuzzer.yml",
+      "workflow_type": "polyglot-sidecar",
+      "summary": "Days 24-30 at 02:00 UTC + dispatch -> cocotb and JSON-Schema boundary stimulus pack in fuzz-fixtures/."
+    }
+  ],
+  "support_files": [
+    ".github/scripts/gh_multiagent_polyglot.py"
+  ],
+  "claude_md_bridge": true,
+  "required_secrets": [],
+  "optional_secrets": [
+    "GEMINI_API_KEY",
+    "OPENAI_API_KEY",
+    "ANTHROPIC_API_KEY",
+    "GH_TOKEN"
+  ],
+  "default_pool_order": [
+    "gemini",
+    "openai",
+    "claude",
+    "copilot"
+  ],
+  "cost": "$0 by default; a model pool is used only when its key is configured."
+}

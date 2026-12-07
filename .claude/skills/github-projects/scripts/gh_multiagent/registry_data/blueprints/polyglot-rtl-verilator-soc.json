@@ -1,0 +1,39 @@
+{
+  "id": "polyglot-rtl-verilator-soc",
+  "extends": "embedded-firmware-rtos",
+  "title": "Polyglot RTL SoC: SystemVerilog (Verilator), cocotb, Python & TypeScript Scheme",
+  "domain": "polyglot-rtl-verilator-soc",
+  "description": "SystemVerilog RTL linted with Verilator, verified with cocotb and pytest, with Python and TypeScript tooling, run by the Zero-Block polyglot sidecar.",
+  "accepted_test_runners": [
+    "verilator --lint-only -Wall",
+    "cocotb",
+    "pytest",
+    "tsc --noEmit"
+  ],
+  "domain_invariants": [
+    "Every .sv/.svh change passes `verilator --lint-only -Wall` with include directories discovered from .svh files.",
+    "cocotb testbenches and pytest suites stay green before a cone worker opens its PR.",
+    "TypeScript tooling compiles with `tsc --noEmit`; cone workers only write inside their allowed_paths fence."
+  ],
+  "recommended_action_packs": [
+    "control-plane-autoland",
+    "polyglot-zero-block-sidecar"
+  ],
+  "domain_views": [
+    {
+      "id": "V6",
+      "name": "06 · RTL Cones, Lint & cocotb Coverage",
+      "layout": "table",
+      "filter": "is:open label:type-hal-driver,type-rom-ram-budget",
+      "fields": [
+        "Title",
+        "Status",
+        "Tier",
+        "Size",
+        "Labels",
+        "Milestone"
+      ],
+      "purpose": "RTL cone work, Verilator lint and cocotb coverage across SystemVerilog, Python and TypeScript."
+    }
+  ]
+}

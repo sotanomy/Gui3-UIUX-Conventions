@@ -1,0 +1,67 @@
+{
+  "id": "standard-kanban",
+  "title": "Standard 5-State Multi-Agent Kanban",
+  "initial_state": "Todo",
+  "states": [
+    {
+      "name": "Backlog",
+      "slug": "backlog",
+      "category": "backlog",
+      "color": "6E7781"
+    },
+    {
+      "name": "Todo",
+      "slug": "todo",
+      "category": "todo",
+      "color": "1D76DB"
+    },
+    {
+      "name": "In Progress",
+      "slug": "in-progress",
+      "category": "in_progress",
+      "color": "0E8A16"
+    },
+    {
+      "name": "In review",
+      "slug": "in-review",
+      "category": "review",
+      "color": "8250DF"
+    },
+    {
+      "name": "Done",
+      "slug": "done",
+      "category": "done",
+      "color": "246BCE"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "Backlog",
+      "to": "Todo",
+      "trigger": "plan-dispatched",
+      "gates": []
+    },
+    {
+      "from": "Todo",
+      "to": "In Progress",
+      "trigger": "agent-claim",
+      "gates": []
+    },
+    {
+      "from": "In Progress",
+      "to": "In review",
+      "trigger": "pr-opened",
+      "gates": [
+        "gate-unit"
+      ]
+    },
+    {
+      "from": "In review",
+      "to": "Done",
+      "trigger": "pr-merged",
+      "gates": [
+        "gate-unit"
+      ]
+    }
+  ]
+}

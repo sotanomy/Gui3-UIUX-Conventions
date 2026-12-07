@@ -1,0 +1,51 @@
+{
+  "id": "embedded-firmware-rtos",
+  "extends": "base-software",
+  "title": "Embedded Firmware, RTOS & Bare-Metal BSP Scheme",
+  "domain": "embedded-firmware-rtos",
+  "roles": [
+    "hal-bsp-builder",
+    "hil-renode-verifier"
+  ],
+  "types": [
+    "hal-driver",
+    "isr-stack-fault",
+    "rom-ram-budget"
+  ],
+  "artifacts": [
+    "linker-size-report",
+    "renode-hil-trace"
+  ],
+  "strategies": [
+    "contract-first",
+    "ddmin-scientific",
+    "parallel-cones"
+  ],
+  "accepted_test_runners": [
+    "west twister",
+    "ctest --output-on-failure",
+    "renode-test",
+    "pytest tests/hil"
+  ],
+  "domain_invariants": [
+    "Zero dynamic heap allocation in ISR or safety-critical control loops.",
+    "Every PR reports Flash/SRAM delta and stays within linker ceilings."
+  ],
+  "domain_views": [
+    {
+      "id": "V5",
+      "name": "05 · HAL Drivers, Faults & ROM/RAM Budget",
+      "layout": "table",
+      "filter": "is:open label:type-hal-driver,type-isr-stack-fault,type-rom-ram-budget",
+      "fields": [
+        "Title",
+        "Status",
+        "Tier",
+        "Size",
+        "Labels",
+        "Milestone"
+      ],
+      "purpose": "Embedded HAL drivers, fault bugs and Flash/SRAM budget tracking."
+    }
+  ]
+}

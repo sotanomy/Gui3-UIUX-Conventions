@@ -1,0 +1,49 @@
+{
+  "id": "data-ml-eval",
+  "extends": "base-software",
+  "title": "Data Engineering, ML Pipelines & Eval Harness Scheme",
+  "domain": "data-and-ml-systems",
+  "roles": [
+    "pipeline-schema-builder",
+    "eval-harness-auditor"
+  ],
+  "types": [
+    "dataset-contract",
+    "eval-regression",
+    "feature-transform"
+  ],
+  "artifacts": [
+    "croissant-data-card",
+    "eval-slice-scorecard"
+  ],
+  "strategies": [
+    "contract-first",
+    "testing-pyramid",
+    "ddmin-scientific"
+  ],
+  "accepted_test_runners": [
+    "pytest",
+    "python3 -m unittest"
+  ],
+  "domain_invariants": [
+    "Train/validation/test splits are hash-verified disjoint.",
+    "Every transform is deterministic under a fixed seed and schema-checked."
+  ],
+  "domain_views": [
+    {
+      "id": "V5",
+      "name": "05 · Datasets, Features & Eval Regressions",
+      "layout": "table",
+      "filter": "is:open label:type-dataset-contract,type-eval-regression,type-feature-transform",
+      "fields": [
+        "Title",
+        "Status",
+        "Tier",
+        "Size",
+        "Labels",
+        "Milestone"
+      ],
+      "purpose": "Dataset contracts, feature transforms and eval regressions."
+    }
+  ]
+}

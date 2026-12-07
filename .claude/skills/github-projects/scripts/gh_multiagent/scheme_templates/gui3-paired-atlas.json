@@ -1,0 +1,50 @@
+{
+  "id": "gui3-paired-atlas",
+  "milestone": "GUI3 Paired Atlas",
+  "tasks": [
+    {
+      "key": "workbench",
+      "title": "Slot 01: build Workbench component specimens",
+      "paths": [
+        "packages/",
+        "workbench/"
+      ],
+      "instructions": "Build the assigned component/state cones inside .gui3-root and pass npm run check and node --test.",
+      "depends_on": []
+    },
+    {
+      "key": "engineering-gov-cov-001",
+      "title": "Slot 02: Engineering and GOV-COV-001 convention coverage",
+      "paths": [
+        "control/",
+        "scripts/"
+      ],
+      "instructions": "Implement engineering changes and run the GOV-COV-001 coverage gate with a passing run and a deliberate-fault run.",
+      "depends_on": []
+    },
+    {
+      "key": "visual-qa",
+      "title": "Slot 03: Chromium and Firefox visual QA (verify-only)",
+      "paths": [
+        "control/iterations/"
+      ],
+      "instructions": "A different-vendor agent runs npx playwright test in Chromium and Firefox and records a visual-qa-verdict. Write only the verdict output.",
+      "depends_on": [
+        "workbench",
+        "engineering-gov-cov-001"
+      ]
+    },
+    {
+      "key": "freeze-and-paired-root-sync",
+      "title": "Slot 04: offline freeze and paired-root sync",
+      "paths": [
+        "dist/",
+        "latest-standard/"
+      ],
+      "instructions": "Freeze the offline bundle and sync paired roots; pass npm run verify:all.",
+      "depends_on": [
+        "visual-qa"
+      ]
+    }
+  ]
+}

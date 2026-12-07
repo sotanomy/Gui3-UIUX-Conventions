@@ -1,0 +1,100 @@
+# x-gh-multiagent-workflow-types: ["cone-worker"]
+# x-gh-multiagent-contract-schema: schemas/github-feature-contract.json
+# x-gh-multiagent-repo-profile: gui3-uiux-monorepo
+# x-gh-multiagent-action-pack: polyglot-zero-block-sidecar
+name: "02 · Parallel Cone Workers (fenced, gated, green-only auto-merge)"
+
+# Each dispatch is one isolated worker/<cone>-<run> branch. Changes outside allowed_paths fail the run before any PR,
+# and only a green $0 gate (verilator lint, py_compile + unittest/pytest, tsc --noEmit) opens an auto-merge PR.
+on:
+  workflow_dispatch:
+    inputs:
+      cone:
+        description: 'Cone slug from missions/<slug>/cones.json'
+        required: true
+        type: string
+      allowed_paths:
+        description: 'Comma-separated glob fence, e.g. rtl/uart/**,tests/uart/**'
+        required: true
+        type: string
+      task:
+        description: 'What the worker must change inside the fence'
+        required: false
+        type: string
+      command:
+        description: 'Optional deterministic command to run instead of the model pool'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: polyglot-cone-${{ github.repository }}-${{ inputs.cone }}
+  cancel-in-progress: false
+
+jobs:
+  cone:
+    name: "Fenced cone worker"
+    runs-on: ubuntu-latest
+    env:
+      POOL_ORDER: 'gemini,openai,claude,copilot'
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      COPILOT_TOKEN: ${{ secrets.GH_TOKEN }}
+      CONE: ${{ inputs.cone }}
+      ALLOWED_PATHS: ${{ inputs.allowed_paths }}
+      TASK: ${{ inputs.task }}
+      WORKER_COMMAND: ${{ inputs.command }}
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: "Isolated worker/<cone>-<run> branch"
+        run: |
+          set -euo pipefail
+          SLUG=$(printf '%s' "$CONE" | tr -c 'A-Za-z0-9-' '-' | cut -c1-40)
+          echo "WORKER_BRANCH=worker/${SLUG}-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
+          echo "BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          git switch -c "worker/${SLUG}-${GITHUB_RUN_ID}"
+
+      - name: "Apply the cone task (command or POOL_ORDER model diff)"
+        run: python3 .github/scripts/gh_multiagent_polyglot.py worker --root . --task "$TASK" --allowed "$ALLOWED_PATHS" --command "$WORKER_COMMAND"
+
+      - name: "Hard allowed_paths fence"
+        run: python3 .github/scripts/gh_multiagent_polyglot.py fence --root . --base "$BASE_SHA" --allowed "$ALLOWED_PATHS"
+
+      - name: "Install $0 gate tools only for languages present"
+        run: |
+          set -uo pipefail
+          if [ -n "$(git ls-files '*.sv' '*.v' | head -n 1)" ]; then sudo apt-get update -qq && sudo apt-get install -y -qq verilator; fi
+          if [ -f tsconfig.json ]; then npm install --no-save --silent typescript && echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"; fi
+          if [ -f pytest.ini ] || [ -f conftest.py ] || grep -q 'tool.pytest' pyproject.toml 2>/dev/null; then python3 -m pip install -q pytest cocotb; fi
+
+      - name: "Pre-PR gate: verilator --lint-only -Wall (-I from .svh), py_compile + unittest/pytest, tsc --noEmit"
+        run: python3 .github/scripts/gh_multiagent_polyglot.py gate --root .
+
+      - name: "Green-only PR with squash auto-merge"
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No change inside the fence; no PR."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "feat(cone/$CONE): $TASK"
+          git push -u origin "$WORKER_BRANCH"
+          BASE_BRANCH="${GITHUB_REF_NAME}"
+          URL=$(gh pr create --base "$BASE_BRANCH" --head "$WORKER_BRANCH" --title "cone/$CONE: ${TASK:-worker change}" --body "Fenced cone worker run $GITHUB_RUN_ID; allowed_paths: $ALLOWED_PATHS; gate green.")
+          gh pr merge "$URL" --auto --squash || echo "Auto-merge is not enabled for this repository; PR left open: $URL"

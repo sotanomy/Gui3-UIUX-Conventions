@@ -1,0 +1,350 @@
+{
+  "schema": "gui3/component-atlas-contract/v1",
+  "cone": "gui3-02-engineering-artcraft-and-gov-cov-001-leaf",
+  "release": "v0.6.0",
+  "iteration": "0018",
+  "tier": "L3",
+  "task_type": "feature",
+  "owned_paths": [
+    "packages/gui3-atlas-framework/src/specimens/engineering/",
+    "packages/gui3-atlas-framework/contracts/02-engineering-contract.json",
+    "packages/gui3-atlas-framework/tests/gov-cov-001-engineering.test.mjs"
+  ],
+  "shared_host": {
+    "name": "@gui3/containers",
+    "version": "0.1.0-alpha.3"
+  },
+  "gate": {
+    "id": "GOV-COV-001",
+    "command": "node packages/gui3-atlas-framework/src/specimens/engineering/gov-cov-001.mjs",
+    "pass_exit": 0,
+    "fault": "packages/gui3-atlas-framework/src/specimens/engineering/faults/invalid-draft-dropped.mjs",
+    "fault_exit": 1
+  },
+  "invariants": {
+    "entityIdZero": "Layer ID 0 is a real selection: ids compare with ===.",
+    "invalidDraft": "An invalid draft stays visible with its error and never commits.",
+    "roundTrip": "Layer ID 0 -> validated property edit -> workbench return keeps the selection and focus.",
+    "sharedHost": "Charts, Tree, Table and Forms compose on @gui3/containers 0.1.0-alpha.3."
+  },
+  "components": [
+    {
+      "id": "tree",
+      "export": "Tree",
+      "package": "@gui3/tree",
+      "version": "0.1.0-alpha.1",
+      "source": "packages/gui3-tree/src/Tree.tsx",
+      "region": "artcraft.layer-stack",
+      "host": "@gui3/containers@0.1.0-alpha.3",
+      "codicons": [
+        "layers",
+        "chevron-right",
+        "chevron-down"
+      ],
+      "tokens": [
+        "--vscode-list-activeSelectionBackground",
+        "--vscode-list-inactiveSelectionBackground",
+        "--vscode-tree-indentGuidesStroke",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "collapsed",
+          "action": "Tab into the Layer stack tree. Return path from child-selected: press ArrowLeft twice.",
+          "focusBefore": "body",
+          "focusAfter": "[role=\"tree\"][aria-label=\"Layer stack\"][aria-activedescendant$=\"-node-10\"]"
+        },
+        {
+          "id": "expanded",
+          "action": "Press ArrowRight on Characters.",
+          "focusBefore": "[role=\"tree\"][aria-label=\"Layer stack\"][aria-activedescendant$=\"-node-10\"]",
+          "focusAfter": "[role=\"tree\"][aria-label=\"Layer stack\"][aria-activedescendant$=\"-node-10\"]"
+        },
+        {
+          "id": "child-selected",
+          "action": "Press ArrowDown, then Enter.",
+          "focusBefore": "[role=\"tree\"][aria-label=\"Layer stack\"][aria-activedescendant$=\"-node-10\"]",
+          "focusAfter": "[role=\"tree\"][aria-label=\"Layer stack\"][aria-activedescendant$=\"-node-0\"]"
+        }
+      ]
+    },
+    {
+      "id": "numeric-field",
+      "export": "NumericField",
+      "package": "@gui3/forms",
+      "version": "0.1.0-alpha.2",
+      "source": "packages/gui3-forms/src/NumericField.tsx",
+      "region": "gui3.decision-inspector",
+      "host": "@gui3/containers@0.1.0-alpha.3",
+      "codicons": [
+        "symbol-numeric",
+        "error"
+      ],
+      "tokens": [
+        "--vscode-input-background",
+        "--vscode-input-border",
+        "--vscode-inputValidation-errorBorder",
+        "--vscode-errorForeground",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "valid",
+          "action": "Tab to Confidence threshold.",
+          "focusBefore": "body",
+          "focusAfter": "#decision-threshold"
+        },
+        {
+          "id": "invalid-draft",
+          "action": "Replace the value with 150 and press Enter.",
+          "focusBefore": "#decision-threshold",
+          "focusAfter": "#decision-threshold"
+        },
+        {
+          "id": "corrected",
+          "action": "Replace the value with 87.5 and press Enter.",
+          "focusBefore": "#decision-threshold",
+          "focusAfter": "#decision-threshold"
+        }
+      ]
+    },
+    {
+      "id": "hex-address-field",
+      "export": "HexAddressField",
+      "package": "@gui3/forms",
+      "version": "0.1.0-alpha.2",
+      "source": "packages/gui3-forms/src/HexAddressField.tsx",
+      "region": "gui3.source-browser",
+      "host": "@gui3/containers@0.1.0-alpha.3",
+      "codicons": [
+        "symbol-number",
+        "error"
+      ],
+      "tokens": [
+        "--vscode-input-background",
+        "--vscode-input-border",
+        "--vscode-inputValidation-errorBorder",
+        "--vscode-editor-font-family",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "initial",
+          "action": "Tab to Base address.",
+          "focusBefore": "body",
+          "focusAfter": "#source-base-address"
+        },
+        {
+          "id": "invalid-draft",
+          "action": "Replace the value with 0x4000_00G0 and press Enter.",
+          "focusBefore": "#source-base-address",
+          "focusAfter": "#source-base-address"
+        },
+        {
+          "id": "committed",
+          "action": "Replace the value with 0x4000_1000 and press Enter.",
+          "focusBefore": "#source-base-address",
+          "focusAfter": "#source-base-address"
+        }
+      ]
+    },
+    {
+      "id": "array-field",
+      "export": "ArrayField",
+      "package": "@gui3/forms",
+      "version": "0.1.0-alpha.2",
+      "source": "packages/gui3-forms/src/ArrayField.tsx",
+      "region": "artcraft.layer-stack",
+      "host": "@gui3/containers@0.1.0-alpha.3",
+      "codicons": [
+        "add",
+        "trash"
+      ],
+      "tokens": [
+        "--vscode-button-secondaryBackground",
+        "--vscode-button-secondaryForeground",
+        "--vscode-list-hoverBackground",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "initial",
+          "action": "Tab to Add mask.",
+          "focusBefore": "body",
+          "focusAfter": "button[aria-label=\"Add mask to Layer masks\"]"
+        },
+        {
+          "id": "added",
+          "action": "Press Enter on Add mask.",
+          "focusBefore": "button[aria-label=\"Add mask to Layer masks\"]",
+          "focusAfter": "button[aria-label=\"Add mask to Layer masks\"]"
+        },
+        {
+          "id": "removed",
+          "action": "Tab to Remove Mask 2 and press Enter.",
+          "focusBefore": "button[aria-label=\"Remove Mask 2\"]",
+          "focusAfter": "input[id$=\"-masks-m-2\"]"
+        }
+      ]
+    },
+    {
+      "id": "property-inspector",
+      "export": "PropertyInspector",
+      "package": "@gui3/forms",
+      "version": "0.1.0-alpha.2",
+      "source": "packages/gui3-forms/src/PropertyInspector.tsx",
+      "region": "artcraft.shot-framer",
+      "host": "@gui3/containers@0.1.0-alpha.3",
+      "codicons": [
+        "settings",
+        "error"
+      ],
+      "tokens": [
+        "--vscode-sideBar-background",
+        "--vscode-sideBarSectionHeader-background",
+        "--vscode-errorForeground",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "clean",
+          "action": "Tab to Focal length.",
+          "focusBefore": "body",
+          "focusAfter": "#shot-focal-length"
+        },
+        {
+          "id": "invalid",
+          "action": "Type 4 in Focal length and press Enter. Shift+Tab to the summary link \"Focal length: Use 8–1200 mm.\" and press Enter. Then narrow the pane so the inspector moves below the editor.",
+          "focusBefore": "#shot-focal-length",
+          "focusAfter": "#shot-focal-length"
+        },
+        {
+          "id": "corrected",
+          "action": "Replace the draft with 50 and press Enter.",
+          "focusBefore": "#shot-focal-length",
+          "focusAfter": "#shot-focal-length"
+        }
+      ]
+    },
+    {
+      "id": "data-grid",
+      "export": "DataGrid",
+      "package": "@gui3/table",
+      "version": "0.1.0-alpha.2",
+      "source": "packages/gui3-table/src/DataGrid.tsx",
+      "region": "gui3.routing-matrix",
+      "host": "@gui3/containers@0.1.0-alpha.3",
+      "codicons": [
+        "table",
+        "arrow-up",
+        "arrow-down"
+      ],
+      "tokens": [
+        "--vscode-editor-background",
+        "--vscode-list-activeSelectionBackground",
+        "--vscode-tree-tableColumnsBorder",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "initial",
+          "action": "Tab into the Signal routes grid.",
+          "focusBefore": "body",
+          "focusAfter": "table[role=\"grid\"][aria-label=\"Signal routes\"] tr[data-row-id=\"0\"] td[data-column-id=\"name\"]"
+        },
+        {
+          "id": "multiselected",
+          "action": "Press Space on row 0, ArrowDown twice, then Space on row 2.",
+          "focusBefore": "table[role=\"grid\"][aria-label=\"Signal routes\"] tr[data-row-id=\"0\"] td[data-column-id=\"name\"]",
+          "focusAfter": "table[role=\"grid\"][aria-label=\"Signal routes\"] tr[data-row-id=\"2\"] td[data-column-id=\"name\"]"
+        },
+        {
+          "id": "sorted",
+          "action": "Move focus to the Signal column header button and press Enter.",
+          "focusBefore": "table[role=\"grid\"][aria-label=\"Signal routes\"] th[data-column-id=\"name\"] button.g3-table-sort",
+          "focusAfter": "table[role=\"grid\"][aria-label=\"Signal routes\"] th[data-column-id=\"name\"] button.g3-table-sort"
+        }
+      ]
+    },
+    {
+      "id": "line-chart",
+      "export": "LineChart",
+      "package": "@gui3/charts",
+      "version": "0.1.0",
+      "source": "packages/gui3-charts/src/LineChart.tsx",
+      "region": "gui3.sequence-lanes",
+      "host": "@gui3/containers@0.1.0-alpha.3",
+      "codicons": [
+        "graph-line"
+      ],
+      "tokens": [
+        "--vscode-charts-blue",
+        "--vscode-charts-lines",
+        "--vscode-charts-foreground",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "populated",
+          "action": "Tab to the Lane A voltage plot area.",
+          "focusBefore": "body",
+          "focusAfter": "[role=\"group\"][aria-label=\"Lane A voltage plot area\"]"
+        },
+        {
+          "id": "inspected",
+          "action": "Press ArrowRight twice.",
+          "focusBefore": "[role=\"group\"][aria-label=\"Lane A voltage plot area\"]",
+          "focusAfter": "[role=\"group\"][aria-label=\"Lane A voltage plot area\"]"
+        },
+        {
+          "id": "empty",
+          "action": "Load the no-data trace (route state=empty).",
+          "focusBefore": "[role=\"group\"][aria-label=\"Lane A voltage plot area\"]",
+          "focusAfter": "body"
+        }
+      ]
+    },
+    {
+      "id": "heatmap",
+      "export": "Heatmap",
+      "package": "@gui3/charts",
+      "version": "0.1.0",
+      "source": "packages/gui3-charts/src/Heatmap.tsx",
+      "region": "gui3.topology-canvas",
+      "host": "@gui3/containers@0.1.0-alpha.3",
+      "codicons": [
+        "symbol-color"
+      ],
+      "tokens": [
+        "--vscode-charts-red",
+        "--vscode-charts-yellow",
+        "--vscode-charts-foreground",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "populated",
+          "action": "Tab to the Link latency matrix area and press ArrowRight.",
+          "focusBefore": "body",
+          "focusAfter": "[role=\"group\"][aria-label=\"Link latency matrix area\"]"
+        },
+        {
+          "id": "sparse",
+          "action": "With the matrix focused, load the sparse fixture and press ArrowRight.",
+          "focusBefore": "[role=\"group\"][aria-label=\"Link latency matrix area\"]",
+          "focusAfter": "[role=\"group\"][aria-label=\"Link latency matrix area\"]"
+        },
+        {
+          "id": "restored",
+          "action": "Load the populated fixture again and press ArrowLeft.",
+          "focusBefore": "[role=\"group\"][aria-label=\"Link latency matrix area\"]",
+          "focusAfter": "[role=\"group\"][aria-label=\"Link latency matrix area\"]"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "components": 8,
+    "states": 24
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "id": "bug-triage",
+  "goal": {
+    "id": "bug-triage",
+    "outcome": "Resolve and verify a reported product defect",
+    "success": [
+      "A minimal fixture reproduces the reported failure under documented conditions.",
+      "The original report and a neighboring supported case pass on the integrated change."
+    ]
+  },
+  "projects": [
+    4,
+    5
+  ],
+  "milestone": "Resolve and verify a reported product defect",
+  "strategy": "critical-path",
+  "planning_schemes": [
+    "bug-triage"
+  ],
+  "board_types": [
+    "delivery",
+    "defects",
+    "verification"
+  ],
+  "tasks": [
+    {
+      "key": "triage",
+      "title": "Establish impact and reproduce the reported behavior",
+      "stage": "research",
+      "task_type": "defect",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "tests/fixtures/defect/",
+        "docs/triage/defect.md"
+      ],
+      "depends_on": [],
+      "acceptance": "Record affected versions, impact, expected behavior and a fixture that reproduces the symptom."
+    },
+    {
+      "key": "repair",
+      "title": "Fix the cause and add a regression check",
+      "stage": "build",
+      "task_type": "defect",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "src/",
+        "tests/regression/"
+      ],
+      "depends_on": [
+        "triage"
+      ],
+      "acceptance": "Show the regression failing against the parent and passing against the change, with neighboring coverage."
+    },
+    {
+      "key": "verify-report",
+      "title": "Replay the report through the public interface",
+      "stage": "review",
+      "task_type": "verification",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "tests/acceptance/defect/"
+      ],
+      "depends_on": [
+        "repair"
+      ],
+      "acceptance": "Replay the original fixture and an unaffected case through the supported entry point. Link both results."
+    }
+  ]
+}

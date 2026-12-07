@@ -11,7 +11,21 @@
     "./styles.css": "./src/styles.css",
     "./registry": "./registry/atlas-framework.registry.json",
     "./package.json": "./package.json",
-    "./casebook": "./casebook/registry.json"
+    "./casebook": "./casebook/registry.json",
+    "./component-atlas": {
+      "types": "./src/router/index.d.mts",
+      "import": "./src/router/index.mjs"
+    },
+    "./specimens/workbench": {
+      "types": "./src/specimens/workbench/index.d.mts",
+      "import": "./src/specimens/workbench/index.mjs"
+    },
+    "./specimens/engineering": {
+      "types": "./src/specimens/engineering/index.d.mts",
+      "import": "./src/specimens/engineering/index.mjs"
+    },
+    "./contracts/01-workbench-contract.json": "./contracts/01-workbench-contract.json",
+    "./contracts/02-engineering-contract.json": "./contracts/02-engineering-contract.json"
   },
   "files": [
     "dist",
@@ -21,7 +35,19 @@
     "casebook/registry.json",
     "casebook/AUTHORING.md",
     "casebook/index.html",
-    "casebook/pages"
+    "casebook/pages",
+    "contracts",
+    "component-atlas/shell/router.mjs",
+    "component-atlas/shell/registry.mjs",
+    "component-atlas/workbench/records.mjs",
+    "component-atlas/workbench/models.mjs",
+    "component-atlas/workbench/models-more.mjs",
+    "component-atlas/workbench/commands.mjs",
+    "component-atlas/engineering/records.mjs",
+    "component-atlas/engineering/fixtures.mjs",
+    "component-atlas/engineering/check.mjs",
+    "component-atlas/engineering/cases.mjs",
+    "component-atlas/engineering/coverage.json"
   ],
   "sideEffects": [
     "**/*.css"
@@ -45,6 +71,7 @@
     "build": "tsc -p tsconfig.json",
     "demo": "node demo/build.mjs",
     "test": "node test/demo.mjs",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "test:atlas": "node --test tests/workbench-specimens.test.mjs tests/gov-cov-001-engineering.test.mjs tests/two-engine-preflight.test.mjs tests/atlas-router.test.mjs"
   }
 }

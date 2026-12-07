@@ -1,0 +1,154 @@
+{
+  "schema_version": 2,
+  "id": "tiered-routing",
+  "goal": {
+    "id": "tiered-routing",
+    "outcome": "Ship a checked implementation and formal refinement",
+    "success": [
+      "Scoped code passes its tests.",
+      "The named human lead approves and merges formal changes after Lean checks."
+    ]
+  },
+  "projects": [
+    4,
+    5
+  ],
+  "milestone": "Verify a change across reasoning tiers",
+  "strategy": "critical-path",
+  "planning_schemes": [
+    "tiered-routing"
+  ],
+  "board_types": [
+    "delivery",
+    "ready",
+    "implementation",
+    "peer-review",
+    "human-gates"
+  ],
+  "tasks": [
+    {
+      "key": "inventory",
+      "tier": "L1",
+      "title": "Inventory existing CI checks",
+      "stage": "research",
+      "complexity": "S",
+      "requires": [
+        "github-write",
+        "git",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6-luna",
+        "gemini-4-hydrogen",
+        "claude-haiku-5-5",
+        "kimi-k2.7-code"
+      ],
+      "paths": [
+        "docs/checks.md"
+      ],
+      "depends_on": [],
+      "acceptance": "Link the CI jobs and reproduce their documented commands."
+    },
+    {
+      "key": "interface",
+      "tier": "L3",
+      "title": "Settle the interface and worker boundaries",
+      "stage": "design",
+      "complexity": "M",
+      "requires": [
+        "github-write",
+        "git",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-carbon",
+        "kimi-k3.1-pro",
+        "claude-opus-5-5"
+      ],
+      "paths": [
+        "docs/interface.md"
+      ],
+      "depends_on": [],
+      "acceptance": "Publish the interface and independent acceptance examples for each implementation change."
+    },
+    {
+      "key": "implement",
+      "tier": "L2",
+      "title": "Implement the scoped interface",
+      "stage": "build",
+      "complexity": "M",
+      "requires": [
+        "github-write",
+        "git",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.1-sol",
+        "claude-sonnet-5-5",
+        "gemini-4-argon",
+        "kimi-k3"
+      ],
+      "paths": [
+        "src"
+      ],
+      "depends_on": [
+        "interface"
+      ],
+      "acceptance": "Pass the interface examples with the scoped module."
+    },
+    {
+      "key": "invariant",
+      "tier": "L4",
+      "title": "Verify the distributed invariant",
+      "stage": "research",
+      "complexity": "L",
+      "requires": [
+        "github-write",
+        "git",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-astra",
+        "claude-fable-5-2",
+        "gemini-4-carbon",
+        "kimi-k3.1-pro"
+      ],
+      "paths": [
+        "docs/invariant.md"
+      ],
+      "depends_on": [
+        "interface"
+      ],
+      "acceptance": "Derive the invariant and record counterexample checks."
+    },
+    {
+      "key": "refinement",
+      "tier": "L5",
+      "title": "Prove the global refinement in Lean",
+      "stage": "integrate",
+      "complexity": "L",
+      "requires": [
+        "github-write",
+        "git",
+        "test",
+        "lean4"
+      ],
+      "recommended_models": [
+        "gpt-6.2-astra",
+        "claude-fable-5-2",
+        "gemini-4-carbon",
+        "kimi-k3.1-pro"
+      ],
+      "paths": [
+        "proofs/Protocol.spec.lean"
+      ],
+      "depends_on": [
+        "implement",
+        "invariant"
+      ],
+      "acceptance": "Run the Lean project checks without new proof gaps and obtain the named lead’s approval and merge on the same head.",
+      "human_lead": "example-maintainer"
+    }
+  ]
+}

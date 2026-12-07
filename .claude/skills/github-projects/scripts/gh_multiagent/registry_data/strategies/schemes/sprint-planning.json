@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "id": "sprint-planning",
+  "goal": {
+    "id": "sprint-planning",
+    "outcome": "Deliver a capacity-sized slice within one sprint milestone",
+    "success": [
+      "The agreed sprint goal, capacity, work boundaries and exit criteria are recorded.",
+      "The retrospective accounts for delivered and outstanding work with links to the accepted changes."
+    ]
+  },
+  "projects": [
+    4,
+    5
+  ],
+  "milestone": "Deliver a capacity-sized slice within one sprint milestone",
+  "strategy": "plan-order",
+  "planning_schemes": [
+    "sprint-planning"
+  ],
+  "board_types": [
+    "delivery",
+    "sprint-scope",
+    "implementation",
+    "retrospective"
+  ],
+  "tasks": [
+    {
+      "key": "scope",
+      "title": "Choose a sprint goal and size the slice",
+      "stage": "design",
+      "task_type": "sprint",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "research"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "plans/sprint/scope.md"
+      ],
+      "depends_on": [],
+      "acceptance": "Record the timeframe, available capacity, candidate issues and the rationale for selecting the committed slice."
+    },
+    {
+      "key": "slice",
+      "title": "Deliver the committed vertical slice",
+      "stage": "build",
+      "task_type": "sprint",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "src/",
+        "tests/sprint/"
+      ],
+      "depends_on": [
+        "scope"
+      ],
+      "acceptance": "Demonstrate an end-to-end outcome and attach the test results and current scope adjustments."
+    },
+    {
+      "key": "retro",
+      "title": "Compare the outcome with the sprint goal",
+      "stage": "replan",
+      "task_type": "sprint",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "research"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "plans/sprint/retrospective.md"
+      ],
+      "depends_on": [
+        "slice"
+      ],
+      "acceptance": "Account for completed and deferred issues, cite accepted PRs and propose a concrete change for the next planning cycle."
+    }
+  ]
+}

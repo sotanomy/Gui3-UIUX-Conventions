@@ -1,0 +1,659 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "kind": "GitHubProjectSettingsSchema",
+  "schema_version": "1.1.0",
+  "plugin_version": "0.15.0",
+  "blueprint_id": "frontend-uiux",
+  "title": "Frontend UI/UX (GUI3) Scheme",
+  "domain": "frontend-uiux",
+  "extends": "base-software",
+  "target_project_number": 7,
+  "state_workflow_id": "frontend-qa-lifecycle",
+  "state_machine": {
+    "id": "frontend-qa-lifecycle",
+    "title": "Frontend UI/UX Visual-QA Lifecycle",
+    "initial_state": "Todo",
+    "states": [
+      {
+        "name": "Backlog",
+        "slug": "backlog",
+        "category": "backlog",
+        "color": "6E7781"
+      },
+      {
+        "name": "Todo",
+        "slug": "todo",
+        "category": "todo",
+        "color": "1D76DB"
+      },
+      {
+        "name": "In Progress",
+        "slug": "in-progress",
+        "category": "in_progress",
+        "color": "0E8A16"
+      },
+      {
+        "name": "Visual QA",
+        "slug": "visual-qa",
+        "category": "review",
+        "color": "8250DF"
+      },
+      {
+        "name": "Needs Human",
+        "slug": "needs-human",
+        "category": "blocked",
+        "color": "A36B28"
+      },
+      {
+        "name": "Done",
+        "slug": "done",
+        "category": "done",
+        "color": "246BCE"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "Backlog",
+        "to": "Todo",
+        "trigger": "plan-dispatched",
+        "gates": []
+      },
+      {
+        "from": "Todo",
+        "to": "In Progress",
+        "trigger": "agent-claim",
+        "gates": []
+      },
+      {
+        "from": "In Progress",
+        "to": "Visual QA",
+        "trigger": "pr-opened",
+        "gates": [
+          "gate-unit",
+          "gate-token-contrast"
+        ]
+      },
+      {
+        "from": "Visual QA",
+        "to": "Done",
+        "trigger": "pr-merged",
+        "gates": [
+          "gate-two-engine-playwright"
+        ]
+      },
+      {
+        "from": "Visual QA",
+        "to": "Needs Human",
+        "trigger": "qa-escalated",
+        "gates": [
+          "needs-human"
+        ]
+      },
+      {
+        "from": "Needs Human",
+        "to": "In Progress",
+        "trigger": "human-resolved",
+        "gates": []
+      }
+    ]
+  },
+  "project_board_settings": {
+    "fields": [
+      {
+        "name": "Status",
+        "type": "single_select",
+        "options": [
+          "Backlog",
+          "Todo",
+          "In Progress",
+          "Visual QA",
+          "Needs Human",
+          "Done"
+        ],
+        "categories": {
+          "Backlog": "backlog",
+          "Todo": "todo",
+          "In Progress": "in_progress",
+          "Visual QA": "review",
+          "Needs Human": "blocked",
+          "Done": "done"
+        }
+      },
+      {
+        "name": "Tier",
+        "type": "single_select",
+        "options": [
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      {
+        "name": "Size",
+        "type": "single_select",
+        "options": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL"
+        ]
+      },
+      {
+        "name": "Role",
+        "type": "single_select",
+        "options": [
+          "cone-builder",
+          "dag-architect",
+          "gui3-visual-browser-qa",
+          "gui3-workbench-builder",
+          "ponytail-auditor",
+          "release-captain"
+        ]
+      }
+    ],
+    "managed_views": [
+      {
+        "id": "V1",
+        "name": "01 · Active Milestone & Wave Flow",
+        "layout": "board",
+        "filter": "is:open"
+      },
+      {
+        "id": "V2",
+        "name": "02 · Parallel Ready Queue",
+        "layout": "table",
+        "filter": "is:issue is:open status:Todo -label:agent-blocked -label:agent-manual"
+      },
+      {
+        "id": "V3",
+        "name": "03 · Upcoming Milestones & Roadmap",
+        "layout": "roadmap",
+        "filter": "is:issue"
+      },
+      {
+        "id": "V4",
+        "name": "04 · Ideas, Backlog & Human Vault",
+        "layout": "table",
+        "filter": "is:open"
+      }
+    ]
+  },
+  "item_types": {
+    "idea": {
+      "id": "idea",
+      "native_github_type": "Probe",
+      "default_tier": "L3",
+      "default_size": "S",
+      "color": "39735D",
+      "description": "Idea, wish, or hypothesis spike."
+    },
+    "epic": {
+      "id": "epic",
+      "native_github_type": "Epic",
+      "default_tier": "L3",
+      "default_size": "L",
+      "color": "1D76DB",
+      "description": "Multi-wave parent Epic."
+    },
+    "feature": {
+      "id": "feature",
+      "native_github_type": "Task",
+      "default_tier": "L2",
+      "default_size": "M",
+      "color": "0E8A16",
+      "description": "Scoped feature leaf cone."
+    },
+    "defect": {
+      "id": "defect",
+      "native_github_type": "Bug",
+      "default_tier": "L2",
+      "default_size": "S",
+      "color": "D93F0B",
+      "description": "Reproducible functional defect."
+    }
+  },
+  "roles": {
+    "dag-architect": {
+      "id": "dag-architect",
+      "title": "Wave & Disjoint-Cone Architect",
+      "min_tier": "L3",
+      "read_only": false,
+      "duty": "Slice goals into zero-overlap parallel worktree cones.",
+      "isolation": "worktree"
+    },
+    "cone-builder": {
+      "id": "cone-builder",
+      "title": "Scoped Worktree Builder",
+      "min_tier": "L2",
+      "read_only": false,
+      "duty": "Implement assigned leaf cone via TDD & Ponytail simplicity.",
+      "isolation": "worktree"
+    },
+    "ponytail-auditor": {
+      "id": "ponytail-auditor",
+      "title": "Ponytail & PRR Reviewer",
+      "min_tier": "L3",
+      "read_only": true,
+      "duty": "Audit diffs for P0/P1 bugs, bloat (R0..R6), and 4-clause findings.",
+      "isolation": "none"
+    },
+    "release-captain": {
+      "id": "release-captain",
+      "title": "Reproducible Release Steward",
+      "min_tier": "L2",
+      "read_only": false,
+      "duty": "Build 2x SHA-256 release packages and reconcile Project views.",
+      "isolation": "worktree"
+    },
+    "gui3-workbench-builder": {
+      "id": "gui3-workbench-builder",
+      "title": "GUI3 Workbench Builder",
+      "min_tier": "L2",
+      "read_only": false,
+      "duty": "Implement UI/UX components with theme tokens, keyboard and focus behavior.",
+      "isolation": "worktree"
+    },
+    "gui3-visual-browser-qa": {
+      "id": "gui3-visual-browser-qa",
+      "title": "GUI3 Visual Browser QA",
+      "min_tier": "L3",
+      "read_only": true,
+      "duty": "Verify rendered states and narrow layouts in two browser engines.",
+      "isolation": "none"
+    }
+  },
+  "artifacts": {
+    "adr-rfc": {
+      "id": "adr-rfc",
+      "storage": "gdrive-or-sharepoint",
+      "required_sections": [
+        "Context",
+        "Options",
+        "Flip Threshold"
+      ],
+      "description": "Off-board ADR/RFC linked via <2 KB thin pointer."
+    },
+    "json-schema": {
+      "id": "json-schema",
+      "storage": "repo",
+      "required_sections": [
+        "$schema",
+        "properties"
+      ],
+      "description": "Machine-checked JSON Schema contract."
+    },
+    "token-contrast-receipt": {
+      "id": "token-contrast-receipt",
+      "storage": "repo",
+      "required_sections": [
+        "token_pairs",
+        "min_ratio"
+      ],
+      "description": "Theme token contrast receipt."
+    },
+    "playwright-verdict": {
+      "id": "playwright-verdict",
+      "storage": "repo",
+      "required_sections": [
+        "chromium",
+        "webkit",
+        "states"
+      ],
+      "description": "Two-engine Playwright verdict."
+    }
+  },
+  "strategies": {
+    "tdd-red-green": {
+      "id": "tdd-red-green",
+      "origin": "Kent Beck TDD",
+      "default_tier": "L2",
+      "default_size": "M",
+      "gates": [
+        "gate-unit"
+      ],
+      "steps": [
+        "Write failing test",
+        "Minimal green code",
+        "Refactor"
+      ]
+    },
+    "ponytail-simplify": {
+      "id": "ponytail-simplify",
+      "origin": "DietrichGebert Ponytail R0..R6",
+      "default_tier": "L3",
+      "default_size": "M",
+      "gates": [
+        "gate-unit"
+      ],
+      "steps": [
+        "Trace callers",
+        "Cut YAGNI wrappers",
+        "Keep 100% safety/tests"
+      ]
+    },
+    "testing-pyramid": {
+      "id": "testing-pyramid",
+      "origin": "Mike Cohn / Martin Fowler 70-20-10 Testing Pyramid",
+      "default_tier": "L2",
+      "default_size": "M",
+      "gates": [
+        "gate-unit"
+      ],
+      "steps": [
+        "1. Base (70% `pyr-unit`): Cover branches, edge cases (`0`, empty, malformed), and parsers in `<100ms` isolated unit tests.",
+        "2. Middle (20% `pyr-contract` / `pyr-integration`): Verify real module/CLI/schema wire boundaries without mocking away the contract.",
+        "3. Peak (10% `pyr-e2e-smoke`): Add at most 1 thin critical-path smoke test (ban slow, flaky duplicate E2E suites)."
+      ]
+    }
+  },
+  "domain_invariants": [
+    "Every visual change is exercised in its affected state and narrow layout.",
+    "Keyboard and focus behavior and theme tokens are preserved."
+  ],
+  "accepted_test_runners": [
+    "python3 -m unittest",
+    "pytest",
+    "npm test",
+    "playwright",
+    "vitest"
+  ],
+  "complexity_to_model_routing": {
+    "L1": {
+      "name": "Routine",
+      "effort": "low",
+      "color": "9BD6AE",
+      "models": [
+        "claude-haiku-5-5",
+        "gpt-6-luna",
+        "gemini-3.8-flash"
+      ]
+    },
+    "L2": {
+      "name": "Builder",
+      "effort": "medium",
+      "color": "64B5CD",
+      "models": [
+        "claude-sonnet-5-5",
+        "gpt-6.1-sol",
+        "gemini-4-argon"
+      ]
+    },
+    "L3": {
+      "name": "Architect",
+      "effort": "high",
+      "color": "5A83D1",
+      "models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ]
+    },
+    "L4": {
+      "name": "Deep-Verify",
+      "effort": "xhigh",
+      "color": "9A77C9",
+      "models": [
+        "claude-fable-5-2",
+        "gpt-6.2-astra",
+        "gemini-4-neon"
+      ]
+    },
+    "L5": {
+      "name": "Formal-Core",
+      "effort": "xhigh",
+      "color": "CA6B69",
+      "requires_human_merge": true,
+      "models": [
+        "claude-fable-5-2",
+        "gpt-6.2-astra"
+      ]
+    }
+  },
+  "labels": {
+    "state-backlog": {
+      "color": "6E7781",
+      "family": "state",
+      "description": "Workflow state: Backlog (backlog)."
+    },
+    "state-todo": {
+      "color": "1D76DB",
+      "family": "state",
+      "description": "Workflow state: Todo (todo)."
+    },
+    "state-in-progress": {
+      "color": "0E8A16",
+      "family": "state",
+      "description": "Workflow state: In Progress (in_progress)."
+    },
+    "state-visual-qa": {
+      "color": "8250DF",
+      "family": "state",
+      "description": "Workflow state: Visual QA (review)."
+    },
+    "state-needs-human": {
+      "color": "A36B28",
+      "family": "state",
+      "description": "Workflow state: Needs Human (blocked)."
+    },
+    "state-done": {
+      "color": "246BCE",
+      "family": "state",
+      "description": "Workflow state: Done (done)."
+    },
+    "type-idea": {
+      "color": "39735D",
+      "family": "type",
+      "description": "Idea, wish, or hypothesis spike."
+    },
+    "type-epic": {
+      "color": "1D76DB",
+      "family": "type",
+      "description": "Multi-wave parent Epic."
+    },
+    "type-feature": {
+      "color": "0E8A16",
+      "family": "type",
+      "description": "Scoped feature leaf cone."
+    },
+    "type-defect": {
+      "color": "D93F0B",
+      "family": "type",
+      "description": "Reproducible functional defect."
+    },
+    "role-dag-architect": {
+      "color": "006B75",
+      "family": "role",
+      "description": "Wave & Disjoint-Cone Architect"
+    },
+    "role-cone-builder": {
+      "color": "006B75",
+      "family": "role",
+      "description": "Scoped Worktree Builder"
+    },
+    "role-ponytail-auditor": {
+      "color": "006B75",
+      "family": "role",
+      "description": "Ponytail & PRR Reviewer"
+    },
+    "role-release-captain": {
+      "color": "006B75",
+      "family": "role",
+      "description": "Reproducible Release Steward"
+    },
+    "role-gui3-workbench-builder": {
+      "color": "006B75",
+      "family": "role",
+      "description": "GUI3 Workbench Builder"
+    },
+    "role-gui3-visual-browser-qa": {
+      "color": "006B75",
+      "family": "role",
+      "description": "GUI3 Visual Browser QA"
+    },
+    "artifact-adr-rfc": {
+      "color": "0052CC",
+      "family": "artifact",
+      "description": "Off-board ADR/RFC linked via <2 KB thin pointer."
+    },
+    "artifact-json-schema": {
+      "color": "0052CC",
+      "family": "artifact",
+      "description": "Machine-checked JSON Schema contract."
+    },
+    "artifact-token-contrast-receipt": {
+      "color": "0052CC",
+      "family": "artifact",
+      "description": "Theme token contrast receipt."
+    },
+    "artifact-playwright-verdict": {
+      "color": "0052CC",
+      "family": "artifact",
+      "description": "Two-engine Playwright verdict."
+    },
+    "strategy-tdd-red-green": {
+      "color": "0E8A16",
+      "family": "strategy",
+      "description": "Kent Beck TDD"
+    },
+    "strategy-ponytail-simplify": {
+      "color": "0E8A16",
+      "family": "strategy",
+      "description": "DietrichGebert Ponytail R0..R6"
+    },
+    "strategy-testing-pyramid": {
+      "color": "0E8A16",
+      "family": "strategy",
+      "description": "Mike Cohn / Martin Fowler 70-20-10 Testing Pyramid"
+    },
+    "gate-token-contrast": {
+      "color": "B60205",
+      "family": "gate",
+      "description": "Transition gate gate-token-contrast."
+    },
+    "gate-two-engine-playwright": {
+      "color": "B60205",
+      "family": "gate",
+      "description": "Transition gate gate-two-engine-playwright."
+    },
+    "gate-unit": {
+      "color": "B60205",
+      "family": "gate",
+      "description": "Transition gate gate-unit."
+    },
+    "tier-l1": {
+      "color": "9BD6AE",
+      "family": "tier",
+      "description": "Routine"
+    },
+    "tier-l2": {
+      "color": "64B5CD",
+      "family": "tier",
+      "description": "Builder"
+    },
+    "tier-l3": {
+      "color": "5A83D1",
+      "family": "tier",
+      "description": "Architect"
+    },
+    "tier-l4": {
+      "color": "9A77C9",
+      "family": "tier",
+      "description": "Deep-Verify"
+    },
+    "tier-l5": {
+      "color": "CA6B69",
+      "family": "tier",
+      "description": "Formal-Core"
+    },
+    "complexity-xs": {
+      "color": "8B673B",
+      "family": "complexity",
+      "description": "Size XS."
+    },
+    "complexity-s": {
+      "color": "8B673B",
+      "family": "complexity",
+      "description": "Size S."
+    },
+    "complexity-m": {
+      "color": "8B673B",
+      "family": "complexity",
+      "description": "Size M."
+    },
+    "complexity-l": {
+      "color": "8B673B",
+      "family": "complexity",
+      "description": "Size L."
+    },
+    "complexity-xl": {
+      "color": "8B673B",
+      "family": "complexity",
+      "description": "Size XL."
+    }
+  },
+  "default_blueprint": "frontend-uiux",
+  "blueprints": {
+    "frontend-uiux": {
+      "id": "frontend-uiux",
+      "default_item_type": "type-idea",
+      "default_strategy": "strategy-tdd-red-green",
+      "min_tier": "L2",
+      "labels": {
+        "type": [
+          "type-idea",
+          "type-epic",
+          "type-feature",
+          "type-defect"
+        ],
+        "role": [
+          "role-dag-architect",
+          "role-cone-builder",
+          "role-ponytail-auditor",
+          "role-release-captain",
+          "role-gui3-workbench-builder",
+          "role-gui3-visual-browser-qa"
+        ],
+        "artifact": [
+          "artifact-adr-rfc",
+          "artifact-json-schema",
+          "artifact-token-contrast-receipt",
+          "artifact-playwright-verdict"
+        ],
+        "gate": [
+          "gate-token-contrast",
+          "gate-two-engine-playwright",
+          "gate-unit"
+        ]
+      },
+      "required_artifacts": [
+        {
+          "label": "artifact-token-contrast-receipt",
+          "gate": "gate-token-contrast",
+          "path": "receipts/token-contrast*.json"
+        },
+        {
+          "label": "artifact-playwright-verdict",
+          "gate": "gate-two-engine-playwright",
+          "path": "receipts/playwright-two-engine*.json"
+        }
+      ],
+      "accepted_test_runners": [
+        "python3 -m unittest",
+        "pytest",
+        "npm test",
+        "playwright",
+        "vitest"
+      ],
+      "drive_url": "",
+      "sharepoint_url": "",
+      "commit_conventions": {
+        "subject_regex": "^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\\([\\w./-]+\\))?!?: \\S.*",
+        "require_dco": false
+      }
+    }
+  },
+  "compiled_schema_sha256_16": "9a04da946be1bfc1"
+}

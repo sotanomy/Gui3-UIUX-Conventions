@@ -1,0 +1,43 @@
+{
+  "id": "frontend-uiux",
+  "extends": "base-software",
+  "title": "Frontend UI/UX (GUI3) Scheme",
+  "domain": "frontend-uiux",
+  "state_workflow": "frontend-qa-lifecycle",
+  "roles": [
+    "gui3-workbench-builder",
+    "gui3-visual-browser-qa"
+  ],
+  "artifacts": [
+    "token-contrast-receipt",
+    "playwright-verdict"
+  ],
+  "strategies": [
+    "testing-pyramid"
+  ],
+  "accepted_test_runners": [
+    "playwright",
+    "vitest"
+  ],
+  "min_tier": "L2",
+  "commit_conventions": {
+    "subject_regex": "^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\\([\\w./-]+\\))?!?: \\S.*",
+    "require_dco": false
+  },
+  "required_artifacts": [
+    {
+      "label": "artifact-token-contrast-receipt",
+      "gate": "gate-token-contrast",
+      "path": "receipts/token-contrast*.json"
+    },
+    {
+      "label": "artifact-playwright-verdict",
+      "gate": "gate-two-engine-playwright",
+      "path": "receipts/playwright-two-engine*.json"
+    }
+  ],
+  "domain_invariants": [
+    "Every visual change is exercised in its affected state and narrow layout.",
+    "Keyboard and focus behavior and theme tokens are preserved."
+  ]
+}

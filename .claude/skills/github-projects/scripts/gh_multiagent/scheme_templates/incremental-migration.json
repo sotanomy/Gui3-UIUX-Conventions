@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "id": "incremental-migration",
+  "goal": {
+    "id": "incremental-migration",
+    "outcome": "Migrate one compatible slice with a tested rollback",
+    "success": [
+      "The old and new paths return equivalent results on representative fixtures.",
+      "The rollout and rollback both pass with the same starting data."
+    ]
+  },
+  "projects": [
+    4,
+    5
+  ],
+  "milestone": "Migrate one compatible slice with a tested rollback",
+  "strategy": "critical-path",
+  "planning_schemes": [
+    "incremental-migration"
+  ],
+  "board_types": [
+    "delivery",
+    "migration",
+    "verification",
+    "release-roadmap"
+  ],
+  "tasks": [
+    {
+      "key": "inventory",
+      "title": "Inventory callers, data and compatibility constraints",
+      "stage": "design",
+      "task_type": "migration",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "research"
+      ],
+      "recommended_models": [
+        "gpt-6.2-astra",
+        "gemini-4-neon",
+        "claude-opus-5-5"
+      ],
+      "paths": [
+        "docs/migration/inventory.md"
+      ],
+      "depends_on": [],
+      "acceptance": "List affected callers, representative fixtures, the rollout order and an observable rollback trigger."
+    },
+    {
+      "key": "slice",
+      "title": "Migrate one reversible slice",
+      "stage": "build",
+      "task_type": "migration",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-astra",
+        "gemini-4-neon",
+        "claude-opus-5-5"
+      ],
+      "paths": [
+        "src/migration/",
+        "tests/migration/"
+      ],
+      "depends_on": [
+        "inventory"
+      ],
+      "acceptance": "Expose a reversible switch and exercise the old and new paths on the same fixtures."
+    },
+    {
+      "key": "parity",
+      "title": "Check mixed versions and rollback",
+      "stage": "integrate",
+      "task_type": "verification",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "tests/compatibility/"
+      ],
+      "depends_on": [
+        "slice"
+      ],
+      "acceptance": "Exercise old and new readers, rehearse rollback and compare the resulting records."
+    },
+    {
+      "key": "cutover",
+      "title": "Record the cutover and rollback procedure",
+      "stage": "release",
+      "task_type": "migration",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "docs/migration/cutover.md"
+      ],
+      "depends_on": [
+        "parity"
+      ],
+      "acceptance": "Publish the tested cutover sequence, stop criteria, owner and rollback evidence for the selected slice."
+    }
+  ]
+}

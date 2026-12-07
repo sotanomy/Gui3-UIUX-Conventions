@@ -1,0 +1,14 @@
+{
+  "id": "mikado-graph",
+  "origin": "Ola Ellnestam & Daniel Brolund Mikado Method for Tangled Refactors",
+  "default_tier": "L3",
+  "default_size": "L",
+  "gates": [
+    "gate-unit"
+  ],
+  "steps": [
+    "1. Attempt target change naively in scratch worktree; record exact compiler/test breakages as child prerequisite leaves.",
+    "2. Revert scratch breakage immediately so `main` never breaks; execute leaf prerequisites bottom-up in parallel worktrees.",
+    "3. Land root goal cleanly once all leaf prerequisites merge."
+  ]
+}

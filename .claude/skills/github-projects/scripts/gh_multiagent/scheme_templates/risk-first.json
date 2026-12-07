@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "id": "risk-first",
+  "goal": {
+    "id": "retire-uncertainty",
+    "outcome": "Choose a source provider with evidence before committing to integration.",
+    "success": [
+      "Two independent reports measure the same representative workload.",
+      "The selected adapter passes the agreed retrieval criteria."
+    ]
+  },
+  "projects": [
+    4,
+    5
+  ],
+  "milestone": "Choose a source provider with evidence before committing to integration",
+  "strategy": "plan-order",
+  "planning_schemes": [
+    "risk-first"
+  ],
+  "board_types": [
+    "delivery",
+    "research",
+    "decisions"
+  ],
+  "tasks": [
+    {
+      "key": "criteria",
+      "title": "Set the comparison fixtures and stop conditions",
+      "stage": "design",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "research"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "docs/provider-criteria.md",
+        "tests/fixtures/questions.json"
+      ],
+      "depends_on": [],
+      "acceptance": "Record questions, citation accuracy threshold and acceptable cost per query."
+    },
+    {
+      "key": "local",
+      "title": "Measure the local baseline",
+      "stage": "research",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "evidence/local.md"
+      ],
+      "depends_on": [
+        "criteria"
+      ],
+      "acceptance": "Record model, revision, latency and citation accuracy on the shared fixtures."
+    },
+    {
+      "key": "gateway",
+      "title": "Measure the hosted alternative",
+      "stage": "research",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "provider-access"
+      ],
+      "recommended_models": [
+        "gpt-6.2-astra",
+        "gemini-4-neon",
+        "claude-opus-5-5"
+      ],
+      "paths": [
+        "evidence/gateway.md"
+      ],
+      "depends_on": [
+        "criteria"
+      ],
+      "acceptance": "Record the same measurements and identify credential and cost boundaries."
+    },
+    {
+      "key": "decision",
+      "title": "Record the decision and implement its adapter",
+      "stage": "integrate",
+      "complexity": "XL",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-astra",
+        "gemini-4-carbon",
+        "claude-opus-5-5"
+      ],
+      "paths": [
+        "docs/decisions/provider.md",
+        "src/adapter/"
+      ],
+      "depends_on": [
+        "local",
+        "gateway"
+      ],
+      "acceptance": "Link both reports, document the decision and demonstrate retrieval with source citations."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "id": "architecture",
+  "goal": {
+    "id": "import-architecture",
+    "outcome": "Decide where document parsing belongs in the import service and document the chosen architecture.",
+    "success": [
+      "The context map names the callers, external systems and data that cross the service boundary.",
+      "An architecture decision record compares two viable designs using the constraints observed in the repository.",
+      "The component diagram traces a successful import and a failed import through the chosen interfaces."
+    ]
+  },
+  "projects": [4, 5],
+  "milestone": "Decide the document import architecture",
+  "strategy": "critical-path",
+  "planning_schemes": ["architecture"],
+  "board_types": ["delivery", "architecture", "decisions"],
+  "tasks": [
+    {
+      "key": "context",
+      "title": "Map the import service and its callers",
+      "stage": "research",
+      "task_type": "architecture",
+      "complexity": "M",
+      "requires": ["git", "github-write", "research"],
+      "recommended_models": ["gpt-6.2-sol", "gemini-4-hydrogen", "claude-sonnet-5-5"],
+      "paths": ["docs/architecture/import-context.md"],
+      "depends_on": [],
+      "acceptance": "Trace an import from its entry point to storage. Identify the caller, external dependencies, data exchanged and a constraint that affects the parsing boundary. Link each observation to the examined revision."
+    },
+    {
+      "key": "decision",
+      "title": "Record the decision about the parsing boundary",
+      "stage": "design",
+      "task_type": "architecture",
+      "complexity": "L",
+      "requires": ["git", "github-write", "research"],
+      "recommended_models": ["gpt-6.2-astra", "gemini-4-neon", "claude-opus-5-5"],
+      "paths": ["docs/decisions/import-parsing.md"],
+      "depends_on": ["context"],
+      "acceptance": "Write an architecture decision record that links the context map, compares at least two options against the observed constraints, and states the choice, consequences and a condition for revisiting it."
+    },
+    {
+      "key": "components",
+      "title": "Diagram the chosen components and interfaces",
+      "stage": "design",
+      "task_type": "architecture",
+      "complexity": "M",
+      "requires": ["git", "github-write"],
+      "recommended_models": ["gpt-6.2-sol", "gemini-4-hydrogen", "claude-sonnet-5-5"],
+      "paths": ["docs/architecture/import-components.md"],
+      "depends_on": ["decision"],
+      "acceptance": "Commit a component diagram that renders on GitHub. Label the interfaces, trace one successful import and one failure, and link the decision record. Distinguish existing components from proposed ones."
+    }
+  ]
+}

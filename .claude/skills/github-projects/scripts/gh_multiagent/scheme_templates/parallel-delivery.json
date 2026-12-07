@@ -1,0 +1,39 @@
+{
+  "id": "parallel-delivery",
+  "milestone": "Parallel Delivery",
+  "tasks": [
+    {
+      "key": "parser",
+      "title": "Ship the parser",
+      "paths": [
+        "src/parser/",
+        "tests/parser/"
+      ],
+      "instructions": "Return the public parser contract and an executable example.",
+      "depends_on": []
+    },
+    {
+      "key": "renderer",
+      "title": "Ship the renderer",
+      "paths": [
+        "src/renderer/",
+        "tests/renderer/"
+      ],
+      "instructions": "Use the agreed fixture contract. Include an output example.",
+      "depends_on": []
+    },
+    {
+      "key": "integration",
+      "title": "Integrate parser and renderer",
+      "paths": [
+        "src/integration/",
+        "tests/integration/"
+      ],
+      "instructions": "Consume both merged inputs and run the end-to-end check.",
+      "depends_on": [
+        "parser",
+        "renderer"
+      ]
+    }
+  ]
+}

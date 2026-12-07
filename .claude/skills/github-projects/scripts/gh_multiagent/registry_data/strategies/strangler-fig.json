@@ -1,0 +1,14 @@
+{
+  "id": "strangler-fig",
+  "origin": "Martin Fowler Strangler Fig Incremental Replacement",
+  "default_tier": "L3",
+  "default_size": "L",
+  "gates": [
+    "gate-unit"
+  ],
+  "steps": [
+    "1. Introduce thin routing seam in front of legacy module with parity verification tests.",
+    "2. Migrate one bounded slice behind the seam while legacy callers stay green.",
+    "3. Flip default route and delete dead legacy code once 100% traffic/tests pass."
+  ]
+}

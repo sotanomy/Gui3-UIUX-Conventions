@@ -1,0 +1,35 @@
+{
+  "id": "control-plane-autoland",
+  "title": "Control-Plane Cloud Auto-Land, Release & Pit-Crew Pack",
+  "description": "Zero-human claude/* branch autoland and 2x reproducible GitHub Release, the origin/ai-context pit-crew, report-only board GC and the cloud-ship skill.",
+  "aliases": [
+    "control-plane"
+  ],
+  "workflows": [
+    {
+      "path": ".github/workflows/claude-cloud-autoland-release.yml",
+      "workflow_type": "release-publish",
+      "summary": "claude/* push -> rebase -> tests -> squash-merge -> tag -> release matrix -> audited release sync."
+    },
+    {
+      "path": ".github/workflows/ai-context-pitcrew.yml",
+      "workflow_type": "pit-crew",
+      "summary": "Debounced origin/ai-context knowledge snapshot and release A/B profile."
+    },
+    {
+      "path": ".github/workflows/board-gc-and-federation.yml",
+      "workflow_type": "pit-crew",
+      "summary": "Report-only Project view GC and shard rollover check."
+    }
+  ],
+  "support_files": [
+    ".claude/skills/cloud-ship/SKILL.md"
+  ],
+  "claude_md_bridge": false,
+  "required_secrets": [],
+  "optional_secrets": [
+    "GH_TOKEN",
+    "JUDGE_PAT",
+    "GDRIVE_SA_JSON"
+  ]
+}

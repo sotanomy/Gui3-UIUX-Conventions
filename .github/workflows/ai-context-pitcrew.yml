@@ -1,0 +1,100 @@
+# x-gh-multiagent-workflow-types: ["pit-crew"]
+# x-gh-multiagent-contract-schema: schemas/github-feature-contract.json
+# x-gh-multiagent-repo-profile: gui3-uiux-monorepo
+name: "AI Context Pit-Crew (Layer A knowledge + Layer B release A/B profile)"
+
+# Zero pull_request / issues triggers: the pit-crew never blocks or comments on PRs.
+on:
+  push:
+    branches:
+      - 'main'
+  release:
+    types: [published]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-context-pitcrew-${{ github.repository }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  snapshot:
+    name: "Refresh origin/ai-context knowledge (Project #7)"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: "Debounce (a newer run cancels this one)"
+        if: github.event_name != 'release'
+        run: sleep 20
+
+      - name: "Layer A: board snapshot, AST code graph, GRAPH_REPORT.md and STACK_DOCS/"
+        env:
+          GH_TOKEN: ${{ secrets.JUDGE_PAT || github.token }}
+          PROJECT_NUMBER: '7'
+        run: |
+          set -uo pipefail
+          SCRIPTS="plugins/github-multiagent/skills/github-projects/scripts"
+          if [ -d "$SCRIPTS" ]; then export PYTHONPATH="$SCRIPTS${PYTHONPATH:+:$PYTHONPATH}"; fi
+          OUT="$RUNNER_TEMP/ai-context-tree"
+          mkdir -p "$OUT"
+          git fetch origin ai-context:refs/remotes/origin/ai-context 2>/dev/null || true
+          if git rev-parse -q --verify refs/remotes/origin/ai-context >/dev/null; then
+            # Keep Layer B history and the v0.15.0 polyglot sidecar outputs that this snapshot does not rebuild.
+            for keep in releases telemetry missions fuzz-fixtures HARDWARE_SPECS STACK_DOCS/lockfiles CROSS_LANG_MAP.md LAST_CI_FAILURE.md CODE_GRAPH.json; do
+              git archive refs/remotes/origin/ai-context "$keep" 2>/dev/null | tar -x -C "$OUT" 2>/dev/null || true
+            done
+          fi
+          PLAN_ARGS=""
+          for plan in plans/*.plan.json; do
+            if [ -f "$plan" ]; then PLAN_ARGS="$PLAN_ARGS --plan $plan"; fi
+          done
+          python3 -m gh_multiagent pitcrew build --root . --out "$OUT" $PLAN_ARGS --generated-from "$GITHUB_SHA" || echo "skip: pitcrew unavailable"
+          if [ ! -s "$OUT/board-snapshot.json" ]; then
+            python3 -m gh_multiagent federate --mode snapshot $PLAN_ARGS --generated-from "$GITHUB_SHA" --out "$OUT/board-snapshot.json" || echo "skip: federate unavailable"
+          fi
+          if [ -s "$OUT/board-snapshot.json" ]; then
+            echo "SNAPSHOT_READY=true" >> "$GITHUB_ENV"
+          else
+            echo "No snapshot produced; leaving ai-context untouched."
+          fi
+
+      - name: "Layer B: interleaved same-VM prev_tag vs new_tag A/B profile"
+        if: github.event_name == 'release' && env.SNAPSHOT_READY == 'true'
+        env:
+          NEW_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -uo pipefail
+          SCRIPTS="plugins/github-multiagent/skills/github-projects/scripts"
+          if [ -d "$SCRIPTS" ]; then export PYTHONPATH="$SCRIPTS${PYTHONPATH:+:$PYTHONPATH}"; fi
+          PREV_TAG=$(git describe --tags --abbrev=0 "${NEW_TAG}^" 2>/dev/null || true)
+          if [ -z "$PREV_TAG" ]; then echo "skip: no previous tag"; exit 0; fi
+          git worktree add --detach "$RUNNER_TEMP/prev" "$PREV_TAG"
+          git worktree add --detach "$RUNNER_TEMP/new" "$NEW_TAG"
+          BENCH="python3 -m compileall -q -f ."
+          python3 -m gh_multiagent pitcrew build --root . --out "$RUNNER_TEMP/ai-context-tree" \
+            --tag "$NEW_TAG" --prev-tag "$PREV_TAG" --rounds 5 \
+            --prev-cmd "cd $RUNNER_TEMP/prev && $BENCH" --new-cmd "cd $RUNNER_TEMP/new && $BENCH" || echo "skip: A/B profile unavailable"
+
+      - name: "Publish orphan origin/ai-context with --force-with-lease (never main)"
+        if: env.SNAPSHOT_READY == 'true'
+        run: |
+          set -uo pipefail
+          SCRIPTS="plugins/github-multiagent/skills/github-projects/scripts"
+          if [ -d "$SCRIPTS" ]; then export PYTHONPATH="$SCRIPTS${PYTHONPATH:+:$PYTHONPATH}"; fi
+          export GIT_AUTHOR_NAME="github-actions[bot]" GIT_COMMITTER_NAME="github-actions[bot]"
+          export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" GIT_COMMITTER_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -m gh_multiagent pitcrew publish --workspace . --tree "$RUNNER_TEMP/ai-context-tree" --push \
+            || echo "skip: lease lost to a newer snapshot"

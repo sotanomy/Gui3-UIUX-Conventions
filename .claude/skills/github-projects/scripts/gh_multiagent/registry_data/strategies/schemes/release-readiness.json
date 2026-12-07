@@ -1,0 +1,87 @@
+{
+  "schema_version": 2,
+  "id": "release-readiness",
+  "goal": {
+    "id": "release-readiness",
+    "outcome": "Qualify a release candidate and verify the published artifact",
+    "success": [
+      "The release decision references candidate checks, known issues and rollback evidence.",
+      "The published artifact matches the approved revision and passes an installation check."
+    ]
+  },
+  "projects": [
+    4,
+    5
+  ],
+  "milestone": "Qualify a release candidate and verify the published artifact",
+  "strategy": "plan-order",
+  "planning_schemes": [
+    "release-readiness"
+  ],
+  "board_types": [
+    "delivery",
+    "readiness",
+    "human-gates",
+    "release-roadmap"
+  ],
+  "tasks": [
+    {
+      "key": "candidate",
+      "title": "Verify release tooling and candidate artifacts",
+      "stage": "review",
+      "task_type": "readiness",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "release/candidate/"
+      ],
+      "depends_on": [],
+      "acceptance": "Identify the release-tool test suites and the CI jobs that run them. Track missing coverage and affected toolchain versions as blocking issues. Record the passing CI run for the candidate revision, the clean artifact installation, open blockers and the tested rollback procedure."
+    },
+    {
+      "key": "go-no-go",
+      "title": "Record the release owner\u2019s go or no-go decision",
+      "stage": "release",
+      "task_type": "readiness",
+      "complexity": "S",
+      "execution": "manual",
+      "depends_on": [
+        "candidate"
+      ],
+      "acceptance": "Record the decision and candidate SHA. Close as completed only on approval. On a hold, record the reason and keep the gate open."
+    },
+    {
+      "key": "artifact",
+      "title": "Verify the approved artifact and publish the receipt",
+      "stage": "release",
+      "task_type": "readiness",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "release/receipts/"
+      ],
+      "depends_on": [
+        "go-no-go"
+      ],
+      "acceptance": "Match the artifact digest and revision to the approved candidate and record a clean installation or rollback receipt."
+    }
+  ]
+}
