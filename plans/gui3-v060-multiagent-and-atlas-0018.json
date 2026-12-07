@@ -1,6 +1,6 @@
 {
   "id": "gui3-v060-multiagent-and-atlas-0018",
-  "phase": "setup",
+  "phase": "ready",
   "planner": "session_01GeM3kq1UnEEYj2CKc2iErU",
   "revision": "f2b4432e651268ed9ec303e86185357fa22cff1b",
   "manifest": "plans/v0.6.0-gui3-multiagent-and-component-atlas.plan.json",
@@ -8,7 +8,213 @@
   "projects": [
     7
   ],
-  "tasks": {},
+  "tasks": {
+    "gui3-multiagent-v0150-project-actions-and-drive-bridge-leaf": {
+      "issue": 161,
+      "issue_id": 6854874299,
+      "depends_on": [],
+      "state": "ready",
+      "owner": null,
+      "authors": [],
+      "pr": null,
+      "head": null,
+      "tier": "L3",
+      "title": "[role:board-steward] Adopt github-multiagent v0.15.0 actions, dedicated Project #7 and the GUI3 Drive bridge",
+      "stage": "build",
+      "complexity": "L",
+      "acceptance": "`python3 -m unittest discover -s tests/multiagent -v` and `gh-multiagent.py plan plans/v0.6.0-gui3-multiagent-and-component-atlas.plan.json --repo duongtu-codex/Gui3-UIUX-Conventions` pass; workflow_run lists include \"Repository checks\"; every Drive slot ID comes from the GUI3 URLs in .github/gdrive-sync.json; 0 POST /files.",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        ".claude/skills/",
+        ".github/project-settings.schema.json",
+        ".github/gdrive-sync.json",
+        ".github/scripts/",
+        ".github/workflows/01-epic-mission-scout.yml",
+        ".github/workflows/02-parallel-cone-workers.yml",
+        ".github/workflows/03-continuous-polyglot-sync.yml",
+        ".github/workflows/04-ci-failure-forensics.yml",
+        ".github/workflows/05-release-checkpoint-polyglot.yml",
+        ".github/workflows/06-month-end-batch-fuzzer.yml",
+        ".github/workflows/ai-context-pitcrew.yml",
+        ".github/workflows/board-gc-and-federation.yml",
+        ".github/workflows/claude-cloud-autoland-release.yml",
+        ".github/agents/multiagent-orchestrator.agent.md",
+        "CLAUDE.md",
+        ".gitignore",
+        "package.json",
+        "tools/ops/",
+        "tools/build/",
+        "tests/multiagent/"
+      ],
+      "task_type": "architecture",
+      "blockers": []
+    },
+    "gui3-01-workbench-specimens-and-contract-leaf": {
+      "issue": 162,
+      "issue_id": 6854874753,
+      "depends_on": [],
+      "state": "ready",
+      "owner": null,
+      "authors": [],
+      "pr": null,
+      "head": null,
+      "tier": "L2",
+      "title": "[role:gui3-workbench-builder] 8 VS Code Workbench specimens and contract",
+      "stage": "build",
+      "complexity": "M",
+      "acceptance": "`node --test packages/gui3-atlas-framework/tests/workbench-specimens.test.mjs && npm run check` pass: IconButton, ToggleButton, SplitButton, Combobox, Tooltip, Popover, Tabs and CommandPalette with copyable TSX, Code-OSS geometry, Codicons, --vscode-* tokens, ID 0 safety and Escape focus return (26 states).",
+      "requires": [
+        "git",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-atlas-framework/src/specimens/workbench/",
+        "packages/gui3-atlas-framework/contracts/01-workbench-contract.json",
+        "packages/gui3-atlas-framework/tests/workbench-specimens.test.mjs"
+      ],
+      "task_type": "feature",
+      "blockers": []
+    },
+    "gui3-02-engineering-artcraft-and-gov-cov-001-leaf": {
+      "issue": 163,
+      "issue_id": 6854875321,
+      "depends_on": [],
+      "state": "ready",
+      "owner": null,
+      "authors": [],
+      "pr": null,
+      "head": null,
+      "tier": "L3",
+      "title": "[role:gov-cov-001-steward] 8 Engineering/ArtCraft specimens on Containers alpha.3 and GOV-COV-001",
+      "stage": "build",
+      "complexity": "M",
+      "acceptance": "`node --test packages/gui3-atlas-framework/tests/gov-cov-001-engineering.test.mjs` passes: Tree, NumericField, HexAddressField, ArrayField, PropertyInspector, DataGrid, LineChart and Heatmap (24 states); GOV-COV-001 exits 0 on the passing specimens and non-zero on the deliberate-fault fixture; invalid drafts are preserved; layer ID 0 -> validated edit -> workbench return.",
+      "requires": [
+        "git",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-atlas-framework/src/specimens/engineering/",
+        "packages/gui3-atlas-framework/contracts/02-engineering-contract.json",
+        "packages/gui3-atlas-framework/tests/gov-cov-001-engineering.test.mjs"
+      ],
+      "task_type": "feature",
+      "blockers": []
+    },
+    "gui3-03-two-engine-offline-preflight-harness-leaf": {
+      "issue": 164,
+      "issue_id": 6854876044,
+      "depends_on": [],
+      "state": "ready",
+      "owner": null,
+      "authors": [],
+      "pr": null,
+      "head": null,
+      "tier": "L2",
+      "title": "[role:gui3-visual-browser-qa] Offline two-engine preflight harness and receipts",
+      "stage": "build",
+      "complexity": "S",
+      "acceptance": "`node --test packages/gui3-atlas-framework/tests/two-engine-preflight.test.mjs` passes with 0 external HTTP requests across Chromium and Firefox (availability recorded), 4 themes and 320/960/1440 CSS px; receipts/token-contrast-v0.6.0.json and receipts/playwright-two-engine-v0.6.0.json are committed.",
+      "requires": [
+        "git",
+        "test",
+        "browser"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-atlas-framework/qa/03-preflight-harness.mjs",
+        "packages/gui3-atlas-framework/tests/two-engine-preflight.test.mjs",
+        "receipts/"
+      ],
+      "task_type": "verification",
+      "blockers": []
+    },
+    "gui3-04-atlas-router-freeze-and-ship-v0-6-0": {
+      "issue": 165,
+      "issue_id": 6854876450,
+      "depends_on": [
+        "gui3-multiagent-v0150-project-actions-and-drive-bridge-leaf",
+        "gui3-01-workbench-specimens-and-contract-leaf",
+        "gui3-02-engineering-artcraft-and-gov-cov-001-leaf",
+        "gui3-03-two-engine-offline-preflight-harness-leaf"
+      ],
+      "state": "blocked",
+      "owner": null,
+      "authors": [],
+      "pr": null,
+      "head": null,
+      "tier": "L3",
+      "title": "[role:release-captain] Atlas router, full verification and ship GUI3 v0.6.0",
+      "stage": "release",
+      "complexity": "M",
+      "acceptance": "Stable #component=<id>&state=<id> routing over 16 components and 50 states (reload, Back, Forward) with #container= routes intact; `python3 -m unittest discover -s tests/multiagent -v`, `npm run check`, `npm test`, `npm run verify:release:test` and `npm run verify:all` pass; v0.6.0 is released with 2x bit-identical Gui3-UIUX-Conventions-v0.6.0.zip, RELEASE-INFO.txt, package-catalog-index-v0.6.0.json, SHA256SUMS-v0.6.0.txt, action-pack-polyglot-zero-block-sidecar-v0.6.0.zip and release-sync-audit-v0.6.0.json.",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-atlas-framework/src/router/",
+        "packages/gui3-atlas-framework/src/index.ts",
+        "packages/gui3-atlas-framework/package.json",
+        "packages/gui3-atlas-framework/tests/atlas-router.test.mjs",
+        "config/package-catalog.json",
+        "plans/v0.6.0-gui3-multiagent-and-component-atlas.plan.json",
+        "CHANGELOG.md"
+      ],
+      "task_type": "readiness",
+      "blockers": [
+        {
+          "repository": "duongtu-codex/gui3-uiux-conventions",
+          "issue": 161,
+          "url": "https://github.com/duongtu-codex/gui3-uiux-conventions/issues/161"
+        },
+        {
+          "repository": "duongtu-codex/gui3-uiux-conventions",
+          "issue": 162,
+          "url": "https://github.com/duongtu-codex/gui3-uiux-conventions/issues/162"
+        },
+        {
+          "repository": "duongtu-codex/gui3-uiux-conventions",
+          "issue": 163,
+          "url": "https://github.com/duongtu-codex/gui3-uiux-conventions/issues/163"
+        },
+        {
+          "repository": "duongtu-codex/gui3-uiux-conventions",
+          "issue": 164,
+          "url": "https://github.com/duongtu-codex/gui3-uiux-conventions/issues/164"
+        }
+      ]
+    }
+  },
   "schema_version": 2,
   "goal": {
     "id": "gui3-v060-multiagent-and-component-atlas-0018",
@@ -36,5 +242,7 @@
     "test-driven",
     "contract-first",
     "rolling-release"
-  ]
+  ],
+  "tier_metadata": true,
+  "milestone": 11
 }
