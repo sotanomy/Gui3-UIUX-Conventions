@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/duongtu-codex/github-multiagent-plugin/registry/_schemas/artifacts.schema.json",
+  "title": "github-multiagent registry/artifacts primitive",
+  "description": "One JSON file per primitive in registry/artifacts/; the file stem must equal `id`.",
+  "type": "object",
+  "required": [
+    "id",
+    "storage",
+    "required_sections",
+    "description"
+  ],
+  "properties": {
+    "description": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,38}$"
+    }
+  },
+  "additionalProperties": true
+}

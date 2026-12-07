@@ -1,0 +1,59 @@
+# x-gh-multiagent-workflow-types: ["polyglot-sidecar"]
+# x-gh-multiagent-contract-schema: schemas/github-feature-contract.json
+# x-gh-multiagent-repo-profile: gui3-uiux-monorepo
+# x-gh-multiagent-action-pack: polyglot-zero-block-sidecar
+name: "04 · CI Failure Forensics ($0 when green)"
+
+on:
+  workflow_run:
+    workflows: ["Repository checks", "CI", "Tests", "Verify", "Verify plugin", "Plugin checks"]
+    types: [completed]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: polyglot-forensics-${{ github.repository }}
+  cancel-in-progress: true
+
+jobs:
+  forensics:
+    name: "Slice the failed log into a 5-line LAST_CI_FAILURE.md"
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: "tail -n 150 of the failed jobs' log"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          WF_NAME: ${{ github.event.workflow_run.name }}
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/ai-context-out"
+          gh run view "$RUN_ID" --repo "$GITHUB_REPOSITORY" --log-failed 2>/dev/null | tail -n 150 > "$RUNNER_TEMP/failed.log" || true
+          python3 .github/scripts/gh_multiagent_polyglot.py forensics --log "$RUNNER_TEMP/failed.log" --out "$RUNNER_TEMP/ai-context-out" \
+            --workflow "$WF_NAME" --run-url "$RUN_URL" --head-sha "$HEAD_SHA"
+
+      - name: "Publish to orphan origin/ai-context (lease-protected overlay, never main)"
+        env:
+          MESSAGE: 'chore(ai-context): last CI failure'
+        run: |
+          set -euo pipefail
+          if [ -z "$(find "$RUNNER_TEMP/ai-context-out" -type f 2>/dev/null | head -n 1)" ]; then
+            echo "Nothing to publish."
+            exit 0
+          fi
+          python3 .github/scripts/gh_multiagent_polyglot.py publish --workspace . --src "$RUNNER_TEMP/ai-context-out" --message "$MESSAGE"

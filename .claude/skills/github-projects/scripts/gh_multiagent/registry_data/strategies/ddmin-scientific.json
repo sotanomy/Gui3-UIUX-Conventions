@@ -1,0 +1,14 @@
+{
+  "id": "ddmin-scientific",
+  "origin": "Andreas Zeller Automated Delta Debugging (`ddmin`) + Scientific Debugging",
+  "default_tier": "L4",
+  "default_size": "M",
+  "gates": [
+    "gate-unit"
+  ],
+  "steps": [
+    "1. Shrink failing input / commit range via binary `ddmin` / `git bisect` to a `<= 12 KB` minimal deterministic reproduction.",
+    "2. State falsifiable root-cause hypothesis (`[REFUTES #N]` if prior assumption broke) and lock minimal repro as a Red unit test.",
+    "3. Apply surgical fix and verify minimal repro + full regression suite turn Green."
+  ]
+}

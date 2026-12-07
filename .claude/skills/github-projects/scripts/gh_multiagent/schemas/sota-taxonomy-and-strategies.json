@@ -1,0 +1,974 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_id": "gh-multiagent-unified-sota-taxonomy",
+  "contract_version": "0.15.0",
+  "schema_revision": "2.6.0-unified-sota-strategies-and-lean-board",
+  "design_principles": [
+    "Single Source of Truth: `github-feature-contract.json` + `sota-taxonomy-and-strategies.json` drive `contract.py`, `project_schema.py`, GitHub Labels, Project #4 Views, and `.github/ISSUE_TEMPLATE/*.yml` with zero duplicate dictionaries.",
+    "Ponytail Simplicity (Do Not Overdo / Do Not Reinvent): Stop at the lowest viable complexity rung (R0..R6) and lowest qualified model tier (L1..L5). Reuse native GitHub Labels, Issue Types, Milestones, and Git worktrees instead of custom databases or 20+ board views.",
+    "4 Permanent Extendable Views (`views/1..4`): Update `/views/1` in place, retire legacy 17-view `standard` and per-goal copies automatically, and preserve 100% of user-created custom views (leaving 46/50 view slots free).",
+    "Thin Board, Deep Cloud Context: Keep GitHub cards `< 2 KB` with schema tags + verification command + Drive/SharePoint thin pointers."
+  ],
+  "core_labels": {
+    "agent-task": {
+      "color": "246BCE",
+      "description": "Task issue dispatched from a github-multiagent plan.",
+      "provisioned": true
+    },
+    "agent-plan": {
+      "color": "1D76DB",
+      "description": "Plan parent issue that contains the plan's task issues.",
+      "provisioned": true
+    },
+    "agent-blocked": {
+      "color": "A36B28",
+      "description": "Waits for prerequisites that are not accepted yet.",
+      "provisioned": true
+    },
+    "agent-review": {
+      "color": "8250DF",
+      "description": "Submitted. Waits for an independent reviewer.",
+      "provisioned": true
+    },
+    "agent-manual": {
+      "color": "BD7044",
+      "description": "Human task. Its owner records the result and closes it.",
+      "provisioned": true
+    },
+    "human-setup": {
+      "color": "F5C451",
+      "description": "Owner action in repository settings.",
+      "provisioned": true
+    },
+    "intent-active": {
+      "color": "0052CC",
+      "description": "Live multi-agent-group Intent Broadcast & optimistic TTL lease",
+      "provisioned": false
+    },
+    "needs-human": {
+      "color": "D93F0B",
+      "description": "Protected control-plane/L5 path or 3-round retry cap reached",
+      "provisioned": false
+    },
+    "ai-fix": {
+      "color": "FBCA04",
+      "description": "Autonomous self-fix round requested by Quorum Gate",
+      "provisioned": false
+    },
+    "quorum-approved": {
+      "color": "0E8A16",
+      "description": "Unanimous multi-vendor Quorum Gate passed",
+      "provisioned": false
+    }
+  },
+  "lean_extendable_board_profile": {
+    "profile_id": "lean-extendable",
+    "max_managed_views": 4,
+    "auto_retire_legacy_plugin_views": true,
+    "preserve_user_custom_views": true,
+    "views": [
+      {
+        "id": "V1",
+        "name": "01 · Active Milestone & Wave Flow",
+        "layout": "board",
+        "filter": "is:open -status:Backlog",
+        "replaces": [
+          "Delivery board",
+          "All goal work",
+          "Implementation",
+          "Integration"
+        ],
+        "purpose": "Updates `/views/1` in-place. Daily multi-agent execution cockpit grouped by Status and sliced by Milestone.",
+        "kind": "delivery"
+      },
+      {
+        "id": "V2",
+        "name": "02 · Parallel Ready Queue",
+        "layout": "table",
+        "filter": "is:issue is:open status:Todo -label:agent-blocked -label:agent-manual",
+        "fields": [
+          "Title",
+          "Status",
+          "Tier",
+          "Size",
+          "Milestone",
+          "Labels",
+          "Repository"
+        ],
+        "replaces": [
+          "03 · Parallel Ready Cones",
+          "Ready to pull",
+          "Ready to claim",
+          "Complexity and models",
+          "Agent assignments"
+        ],
+        "purpose": "Lock-free pull table showing Tier, Size, Strategy, and Role tags so parallel sessions claim model-matched leaf tasks with 0ms wait.",
+        "kind": "delivery"
+      },
+      {
+        "id": "V3",
+        "name": "03 · Upcoming Milestones & Roadmap",
+        "layout": "roadmap",
+        "filter": "is:issue label:agent-plan",
+        "replaces": [
+          "02 · Upcoming Milestones & Wave Roadmap",
+          "Goal roadmap",
+          "Goals and plans",
+          "Release roadmap"
+        ],
+        "purpose": "Clean milestone horizon across repositories with thin-pointer links to Google Drive and SharePoint specs.",
+        "kind": "planning"
+      },
+      {
+        "id": "V4",
+        "name": "04 · Ideas, Backlog & Human Vault",
+        "layout": "table",
+        "filter": "is:open label:type-idea,type-discovery,agent-manual,human-setup,needs-human",
+        "fields": [
+          "Title",
+          "Status",
+          "Labels",
+          "Milestone",
+          "Repository"
+        ],
+        "replaces": [
+          "01 · Ideas & Wishing Funnel",
+          "04 · Human Vault & Escalations",
+          "Human decisions",
+          "Manual handoffs",
+          "Product discovery",
+          "Orphan triage",
+          "Quorum escalations"
+        ],
+        "purpose": "Single home for raw ideas/wishes, discovery spikes, tokens/keys setup, and <=12 KB ddmin escalations.",
+        "kind": "planning"
+      }
+    ],
+    "retirable_legacy_plugin_views": [
+      "Delivery board",
+      "All goal work",
+      "Architecture",
+      "Decisions",
+      "Implementation",
+      "Integration",
+      "Product discovery",
+      "Defect triage",
+      "Verification",
+      "Migration batches",
+      "Performance benchmarks",
+      "Sprint scope",
+      "Retrospective",
+      "Quorum escalations",
+      "Ready to pull",
+      "Ready to claim",
+      "Waiting on dependencies",
+      "Peer review",
+      "Pull request reviews",
+      "Human decisions",
+      "Manual handoffs",
+      "Plan hierarchy",
+      "Orphan triage",
+      "Agent assignments",
+      "Milestones",
+      "Release readiness",
+      "Goals and plans",
+      "Goal and design",
+      "Design decisions",
+      "Research evidence",
+      "Goal roadmap",
+      "Next-wave planning",
+      "Complexity and models",
+      "Owner setup",
+      "Release roadmap",
+      "Integration and merge",
+      "Wave 2 work",
+      "Wave 2 evidence",
+      "00a · Pre-Flight Conflict Sweep & Intent Beacons",
+      "02b · Ponytail Audit, Shortcut Debt & Cuts"
+    ],
+    "update_view_number_in_place": 1
+  },
+  "tag_families": {
+    "type-": {
+      "color": "39735D",
+      "description_template": "Task type {value}.",
+      "values": [
+        "idea",
+        "epic",
+        "feature",
+        "architecture",
+        "discovery",
+        "defect",
+        "verification",
+        "migration",
+        "benchmark",
+        "security",
+        "refactor",
+        "simplify",
+        "debt",
+        "stub",
+        "sweep",
+        "readiness",
+        "sprint",
+        "board-dev",
+        "prr"
+      ]
+    },
+    "strategy-": {
+      "color": "0E8A16",
+      "description_template": "SOTA execution strategy preset: {value}.",
+      "values": [
+        "tdd-red-green",
+        "testing-pyramid",
+        "property-fuzz",
+        "characterization-golden",
+        "mutation-gate",
+        "spec-by-example",
+        "contract-first",
+        "adr-rfc",
+        "design-by-contract",
+        "formal-lean4",
+        "ponytail-simplify",
+        "strangler-fig",
+        "expand-contract",
+        "mikado-graph",
+        "ddmin-scientific",
+        "adversarial-redteam",
+        "ab-same-vm-bench",
+        "parallel-cones",
+        "walking-skeleton",
+        "prr-release-train"
+      ]
+    },
+    "pyr-": {
+      "color": "1D76DB",
+      "description_template": "Testing Pyramid layer required: {value}.",
+      "values": [
+        "unit",
+        "integration",
+        "contract",
+        "property",
+        "visual-a11y",
+        "e2e-smoke",
+        "formal"
+      ]
+    },
+    "spec-": {
+      "color": "0052CC",
+      "description_template": "Specification artifact contract: {value}.",
+      "values": [
+        "json-schema",
+        "adr",
+        "rfc",
+        "bdd-gherkin",
+        "api-openapi",
+        "state-machine",
+        "ui-atlas",
+        "lean4"
+      ]
+    },
+    "tier-": {
+      "colors": {
+        "l1": "9BD6AE",
+        "l2": "64B5CD",
+        "l3": "5A83D1",
+        "l4": "9A77C9",
+        "l5": "CA6B69"
+      },
+      "description_template": "Reasoning tier {VALUE}.",
+      "values": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ]
+    },
+    "complexity-": {
+      "color": "8B673B",
+      "description_template": "Size estimate {VALUE}.",
+      "values": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ]
+    },
+    "role-": {
+      "color": "006B75",
+      "description_template": "Specialist subagent role: {value}.",
+      "values": [
+        "squad-marshal",
+        "conflict-sweeper",
+        "ponytail-auditor",
+        "debt-harvester",
+        "contract-mocker",
+        "telemetry-calibrator",
+        "triage-router",
+        "research-prober",
+        "dag-architect",
+        "board-steward",
+        "spec-author",
+        "cone-builder",
+        "integrator",
+        "prr-reviewer",
+        "breaker-saboteur",
+        "ddmin-bisector",
+        "formal-prover",
+        "release-captain",
+        "gui3-workbench-builder",
+        "gov-cov-001-steward",
+        "gui3-atlas-integrator",
+        "gui3-visual-browser-qa"
+      ]
+    },
+    "diff-": {
+      "color": "5319E7",
+      "description_template": "Primary engineering difficulty driver: {value}.",
+      "values": [
+        "mechanical",
+        "merge-conflict-entangled",
+        "bloat-overengineered",
+        "multi-group-contention",
+        "wide-context",
+        "concurrency-state",
+        "adversarial-security",
+        "ambiguous-fog",
+        "combinatorial-graph",
+        "performance-critical",
+        "formal-proof",
+        "cross-repo-coordination"
+      ]
+    },
+    "risk-": {
+      "color": "B60205",
+      "description_template": "Blast-radius risk class {VALUE}.",
+      "values": [
+        "r0",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    },
+    "ponytail-": {
+      "color": "2F4F4F",
+      "description_template": "Ponytail simplicity rung/mode: {value}.",
+      "values": [
+        "lite",
+        "full",
+        "ultra",
+        "r0-yagni",
+        "r1-reuse",
+        "r2-stdlib",
+        "r3-native",
+        "r4-dep",
+        "r5-oneline",
+        "r6-mvp"
+      ]
+    },
+    "stage-": {
+      "color": "675193",
+      "description_template": "Stage: {value}.",
+      "values": [
+        "preflight",
+        "design",
+        "research",
+        "build",
+        "integrate",
+        "review",
+        "release",
+        "replan"
+      ]
+    },
+    "model-": {
+      "color": "5A7691",
+      "description_template": "Recommended worker model {value}.",
+      "values": [
+        "gpt-6-luna",
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5",
+        "claude-opus-5-5",
+        "claude-fable-5-2",
+        "gemini-3.8-flash",
+        "gemini-4-hydrogen",
+        "gemini-4-argon",
+        "gemini-4-carbon",
+        "gemini-4-neon",
+        "kimi-k2.7-code",
+        "kimi-k3",
+        "kimi-k3-256k",
+        "kimi-k3.1-pro",
+        "kimi-k3.1-pro-highspeed"
+      ]
+    },
+    "goal-": {
+      "color": "195440",
+      "pattern": "^goal-[a-z0-9][a-z0-9-]{0,44}$",
+      "description_template": "Goal {value}: every issue planned for this outcome."
+    },
+    "group-": {
+      "color": "1B7F79",
+      "pattern": "^group-[a-z0-9][a-z0-9-]{0,43}$",
+      "description_template": "Active multi-agent host squad: {value}."
+    }
+  },
+  "complexity_model_matrix": {
+    "L1": {
+      "max_recommended_size": "S",
+      "default_effort": "low",
+      "preferred_models": [
+        "claude-haiku-5-5",
+        "gpt-6-luna",
+        "gemini-3.8-flash",
+        "kimi-k2.7-code"
+      ],
+      "ponytail_rule": "Use for XS/S mechanical edits, `shortcut:` debt scans, preflight conflict sweeps, and label/doc sync."
+    },
+    "L2": {
+      "max_recommended_size": "L",
+      "default_effort": "medium",
+      "preferred_models": [
+        "claude-sonnet-5-5",
+        "gpt-6.1-sol",
+        "gemini-4-argon",
+        "kimi-k3"
+      ],
+      "ponytail_rule": "Default workhorse for isolated worktree feature cones, TDD Red-Green loops, mock-stub seams, and bug fixes."
+    },
+    "L3": {
+      "max_recommended_size": "XL",
+      "default_effort": "high",
+      "preferred_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon",
+        "kimi-k3.1-pro"
+      ],
+      "ponytail_rule": "Reserve for DAG decomposition, cross-repo contracts, Ponytail 7-rung subtraction audits, and 4-clause PRR review."
+    },
+    "L4": {
+      "max_recommended_size": "XL",
+      "default_effort": "xhigh",
+      "preferred_models": [
+        "claude-fable-5-2",
+        "gpt-6.2-astra",
+        "gemini-4-neon"
+      ],
+      "ponytail_rule": "Escalate only for concurrency/CAS races, adversarial red-teaming, or Zeller `ddmin` root-cause bisection."
+    },
+    "L5": {
+      "max_recommended_size": "XL",
+      "default_effort": "xhigh",
+      "preferred_models": [
+        "claude-fable-5-2",
+        "gpt-6.2-astra",
+        "gemini-4-carbon"
+      ],
+      "requires_human_merge": true,
+      "ponytail_rule": "Strictly for `.spec.lean` formal proofs and R4 trust-root security gates."
+    }
+  },
+  "strategy_presets": {
+    "tdd-red-green": {
+      "sota_foundation": "Kent Beck Test-Driven Development + Ponytail Minimal Green",
+      "scope": "single-task",
+      "orchestration_topology": "paired-or-single-worktree",
+      "default_tier": "L2",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-tdd-red-green",
+        "role-spec-author",
+        "role-cone-builder",
+        "pyr-unit",
+        "ponytail-full",
+        "stage-build"
+      ],
+      "steps": [
+        "1. RED: Write a deterministic failing unit test asserting observable public behavior (verify it fails for the right reason).",
+        "2. GREEN: Write the lowest-rung Ponytail implementation (stdlib/existing helper first) that turns the test green.",
+        "3. REFACTOR: Delete duplication/dead branches while keeping 100% of unit + regression tests green."
+      ],
+      "exit_gate": "New unit test fails on base SHA and passes 100% on HEAD with 0 regressions."
+    },
+    "testing-pyramid": {
+      "sota_foundation": "Mike Cohn / Martin Fowler 70-20-10 Testing Pyramid",
+      "scope": "task-or-epic",
+      "orchestration_topology": "parallel-layered-verification",
+      "default_tier": "L2",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-testing-pyramid",
+        "type-verification",
+        "role-spec-author",
+        "pyr-unit",
+        "pyr-contract",
+        "pyr-e2e-smoke"
+      ],
+      "steps": [
+        "1. Base (70% `pyr-unit`): Cover branches, edge cases (`0`, empty, malformed), and parsers in `<100ms` isolated unit tests.",
+        "2. Middle (20% `pyr-contract` / `pyr-integration`): Verify real module/CLI/schema wire boundaries without mocking away the contract.",
+        "3. Peak (10% `pyr-e2e-smoke`): Add at most 1 thin critical-path smoke test (ban slow, flaky duplicate E2E suites)."
+      ],
+      "exit_gate": "All 3 pyramid layers pass deterministically with zero network flakiness."
+    },
+    "property-fuzz": {
+      "sota_foundation": "QuickCheck / Hypothesis Property-Based & Invariant Fuzzing",
+      "scope": "single-task",
+      "orchestration_topology": "single-worktree",
+      "default_tier": "L3",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-property-fuzz",
+        "role-breaker-saboteur",
+        "pyr-property",
+        "diff-combinatorial-graph"
+      ],
+      "steps": [
+        "1. Define algebraic invariants (roundtrip codec identity, idempotency, monotonicity, DAG acyclicity, non-overlapping cones).",
+        "2. Generate 200+ seeded adversarial/boundary inputs (empty, Unicode, max depth, numeric `0`, duplicate keys).",
+        "3. Shrink any counterexample to minimal seed and lock it as a permanent deterministic regression test."
+      ],
+      "exit_gate": "Seeded property suite passes 100% and shrunk edge seeds are committed."
+    },
+    "characterization-golden": {
+      "sota_foundation": "Michael Feathers Working Effectively with Legacy Code (Golden Master)",
+      "scope": "single-task",
+      "orchestration_topology": "single-worktree",
+      "default_tier": "L2",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-characterization-golden",
+        "type-refactor",
+        "role-spec-author",
+        "pyr-integration"
+      ],
+      "steps": [
+        "1. Capture exact current outputs across representative corpus inputs as deterministic golden fixtures before touching code.",
+        "2. Refactor internal structure using Ponytail subtraction while holding golden outputs bit-identical.",
+        "3. Document any intentional bug-fix divergence explicitly in test assertions."
+      ],
+      "exit_gate": "Golden fixture diff == 0 bytes across full regression corpus."
+    },
+    "mutation-gate": {
+      "sota_foundation": "Diff-Scoped AST / Fault-Injection Adequacy Gate (GOV-COV-001)",
+      "scope": "single-task",
+      "orchestration_topology": "builder-plus-saboteur",
+      "default_tier": "L3",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-mutation-gate",
+        "role-gov-cov-001-steward",
+        "pyr-unit",
+        "pyr-contract"
+      ],
+      "steps": [
+        "1. Map every newly added guard, branch, or validator rule to a stable case ID.",
+        "2. Inject a deliberate fault (flip operator, drop field, corrupt state) and prove the new test catches it.",
+        "3. Restore clean implementation and verify passing + fault-rejection tests both execute in CI."
+      ],
+      "exit_gate": "100% of injected deliberate faults fail the new test as expected."
+    },
+    "spec-by-example": {
+      "sota_foundation": "Gojko Adzic Specification by Example",
+      "scope": "task-or-epic",
+      "orchestration_topology": "spec-then-build",
+      "default_tier": "L2",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-spec-by-example",
+        "role-spec-author",
+        "spec-bdd-gherkin",
+        "pyr-contract"
+      ],
+      "steps": [
+        "1. Express requirement as concrete input/output data table examples (happy path + boundary + rejection cases).",
+        "2. Bind table rows directly to a parameterized data-driven unittest/node runner.",
+        "3. Implement minimal logic satisfying all table rows."
+      ],
+      "exit_gate": "100% of specification example rows execute as automated tests."
+    },
+    "contract-first": {
+      "sota_foundation": "Consumer-Driven Contracts + Runnable Mock-Stub Decoupling (`[DECOUPLES #N]`)",
+      "scope": "multi-agent-group",
+      "orchestration_topology": "contract-then-parallel-cones",
+      "default_tier": "L3",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-contract-first",
+        "role-contract-mocker",
+        "spec-json-schema",
+        "pyr-contract",
+        "type-stub"
+      ],
+      "steps": [
+        "1. Commit machine-checked schema (`github-feature-contract.json` / OpenAPI / typed interface) and fixture payloads first.",
+        "2. Commit runnable `mock-stub` seam (`[DECOUPLES #N]`) so producer and consumer subagents build simultaneously with 0ms wait.",
+        "3. Verify both sides pass the shared contract fixture suite before integration."
+      ],
+      "exit_gate": "Contract validator + producer & consumer contract tests pass independently and jointly."
+    },
+    "adr-rfc": {
+      "sota_foundation": "Michael Nygard ADR + Quantitative Flip-Threshold RFC",
+      "scope": "single-task",
+      "orchestration_topology": "probe-then-decide",
+      "default_tier": "L3",
+      "default_complexity": "S",
+      "auto_tags": [
+        "strategy-adr-rfc",
+        "type-architecture",
+        "role-dag-architect",
+        "spec-adr",
+        "stage-design"
+      ],
+      "steps": [
+        "1. Write full trade-off analysis (Option A vs Option B, failure modes, cost/latency math, decision flip threshold) in Google Drive / SharePoint.",
+        "2. Link `< 2 KB` thin pointer + executable invariant check on the GitHub Issue.",
+        "3. Emit concrete file-disjoint Wave-1 tasks only if Rung 2 complexity is justified."
+      ],
+      "exit_gate": "Thin pointer resolves cleanly and downstream wave plan passes `contract.py --check-plan`."
+    },
+    "design-by-contract": {
+      "sota_foundation": "Bertrand Meyer Design by Contract (Preconditions, Postconditions, Invariants)",
+      "scope": "single-task",
+      "orchestration_topology": "single-worktree",
+      "default_tier": "L3",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-design-by-contract",
+        "role-cone-builder",
+        "spec-state-machine",
+        "pyr-unit"
+      ],
+      "steps": [
+        "1. Enforce explicit fail-closed input preconditions at public/external trust boundaries (zero redundant internal re-checks).",
+        "2. Assert state invariants and deterministic postconditions on mutations.",
+        "3. Test both valid transitions and explicit rejection of malformed inputs."
+      ],
+      "exit_gate": "Boundary precondition & postcondition invariant tests pass 100%."
+    },
+    "formal-lean4": {
+      "sota_foundation": "Lean 4 / Kripke Exhaustive State-Space & Termination Proof",
+      "scope": "single-task",
+      "orchestration_topology": "formal-prover-plus-human-lead",
+      "default_tier": "L5",
+      "default_complexity": "L",
+      "auto_tags": [
+        "strategy-formal-lean4",
+        "role-formal-prover",
+        "spec-lean4",
+        "pyr-formal",
+        "diff-formal-proof",
+        "risk-r4"
+      ],
+      "steps": [
+        "1. Encode state transitions and safety/liveness invariants in `.spec.lean` or Kripke model checker.",
+        "2. Prove zero `sorry` axioms and well-founded potential decrease (0 LLM tokens in verification gate).",
+        "3. Route PR to `04 · Ideas, Backlog & Human Vault` (`needs-human`) for mandatory human lead sign-off."
+      ],
+      "exit_gate": "Deterministic symbolic verifier exits 0 with 0 `sorry` + human lead approval."
+    },
+    "ponytail-simplify": {
+      "sota_foundation": "DietrichGebert Ponytail 7-Rung Simplicity Ladder (`R0-yagni`..`R6-mvp`)",
+      "scope": "task-or-sweep",
+      "orchestration_topology": "auditor-then-builder",
+      "default_tier": "L3",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-ponytail-simplify",
+        "type-simplify",
+        "role-ponytail-auditor",
+        "ponytail-ultra",
+        "diff-bloat-overengineered",
+        "pyr-unit"
+      ],
+      "steps": [
+        "1. Trace all callers, exports, configs, and tests first; identify lowest viable rung (`R0-yagni` delete -> `R1-reuse` -> `R2-stdlib`).",
+        "2. Delete speculative wrappers, single-caller indirections, and dead flags while preserving 100% validation, security, and tests.",
+        "3. Harvest any `shortcut:` debt tags and emit 4-clause findings + 2-line `Skipped/Unchecked` footer."
+      ],
+      "exit_gate": "Net LOC delta < 0 with 100% existing + risky-branch unit tests passing."
+    },
+    "strangler-fig": {
+      "sota_foundation": "Martin Fowler Strangler Fig Incremental Replacement",
+      "scope": "multi-task-wave",
+      "orchestration_topology": "wave-cascade",
+      "default_tier": "L3",
+      "default_complexity": "L",
+      "auto_tags": [
+        "strategy-strangler-fig",
+        "type-migration",
+        "role-integrator",
+        "pyr-integration",
+        "pyr-contract"
+      ],
+      "steps": [
+        "1. Introduce thin routing seam in front of legacy module with parity verification tests.",
+        "2. Migrate one bounded slice behind the seam while legacy callers stay green.",
+        "3. Flip default route and delete dead legacy code once 100% traffic/tests pass."
+      ],
+      "exit_gate": "Legacy and new paths pass contract parity and cutover is reversible."
+    },
+    "expand-contract": {
+      "sota_foundation": "Parallel Change (Expand -> Migrate -> Contract) Zero-Downtime Evolution",
+      "scope": "multi-task-wave",
+      "orchestration_topology": "3-wave-sequence",
+      "default_tier": "L3",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-expand-contract",
+        "type-migration",
+        "role-integrator",
+        "spec-json-schema",
+        "pyr-contract"
+      ],
+      "steps": [
+        "1. EXPAND: Add new schema field/API backwards-compatibly alongside old one (all existing tests pass untouched).",
+        "2. MIGRATE: Update readers/writers across repos in parallel file-disjoint cones.",
+        "3. CONTRACT: Remove deprecated field only after zero callers remain."
+      ],
+      "exit_gate": "Backwards-compatibility suite passes across both old and new schema versions."
+    },
+    "mikado-graph": {
+      "sota_foundation": "Ola Ellnestam & Daniel Brolund Mikado Method for Tangled Refactors",
+      "scope": "multi-task-wave",
+      "orchestration_topology": "bottom-up-dag",
+      "default_tier": "L3",
+      "default_complexity": "L",
+      "auto_tags": [
+        "strategy-mikado-graph",
+        "type-refactor",
+        "role-dag-architect",
+        "diff-merge-conflict-entangled",
+        "pyr-unit"
+      ],
+      "steps": [
+        "1. Attempt target change naively in scratch worktree; record exact compiler/test breakages as child prerequisite leaves.",
+        "2. Revert scratch breakage immediately so `main` never breaks; execute leaf prerequisites bottom-up in parallel worktrees.",
+        "3. Land root goal cleanly once all leaf prerequisites merge."
+      ],
+      "exit_gate": "Every intermediate commit in the Mikado DAG passes 100% of tests."
+    },
+    "ddmin-scientific": {
+      "sota_foundation": "Andreas Zeller Automated Delta Debugging (`ddmin`) + Scientific Debugging",
+      "scope": "single-task",
+      "orchestration_topology": "bisector-then-builder",
+      "default_tier": "L4",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-ddmin-scientific",
+        "type-defect",
+        "role-ddmin-bisector",
+        "pyr-unit"
+      ],
+      "steps": [
+        "1. Shrink failing input / commit range via binary `ddmin` / `git bisect` to a `<= 12 KB` minimal deterministic reproduction.",
+        "2. State falsifiable root-cause hypothesis (`[REFUTES #N]` if prior assumption broke) and lock minimal repro as a Red unit test.",
+        "3. Apply surgical fix and verify minimal repro + full regression suite turn Green."
+      ],
+      "exit_gate": "Minimized repro test fails before fix and passes after fix with 0 regressions."
+    },
+    "adversarial-redteam": {
+      "sota_foundation": "Cross-Vendor Adversarial Red-Team / Saboteur Audit",
+      "scope": "task-or-pr",
+      "orchestration_topology": "cross-vendor-pair",
+      "default_tier": "L4",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-adversarial-redteam",
+        "type-security",
+        "role-breaker-saboteur",
+        "diff-adversarial-security",
+        "risk-r3",
+        "pyr-property"
+      ],
+      "steps": [
+        "1. Independent vendor model attacks shell/YAML/SQL/prompt injection, path traversal, symlink escape, SSRF, and auth bypass.",
+        "2. Convert every viable exploit payload into a non-networked deterministic security regression test.",
+        "3. Harden boundary parser/permissions to fail closed."
+      ],
+      "exit_gate": "100% of red-team exploit payloads fail closed in automated unit tests."
+    },
+    "ab-same-vm-bench": {
+      "sota_foundation": "Same-VM Interleaved A/B Microbenchmark & Complexity Proof",
+      "scope": "single-task",
+      "orchestration_topology": "single-worktree-or-release-sidecar",
+      "default_tier": "L3",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-ab-same-vm-bench",
+        "type-benchmark",
+        "role-telemetry-calibrator",
+        "diff-performance-critical",
+        "pyr-integration"
+      ],
+      "steps": [
+        "1. Benchmark baseline (`origin/main`) and candidate (`HEAD`) interleaved on the same VM to cancel noisy-neighbor CPU jitter.",
+        "2. Measure wall p50/p95, peak RSS memory, and asymptotic call/query counts (e.g. GraphQL batching O(N/25)).",
+        "3. Keep optimization only if improvement exceeds threshold without hurting readability or safety."
+      ],
+      "exit_gate": "Same-VM A/B benchmark demonstrates target speedup/allocation drop with 100% test parity."
+    },
+    "parallel-cones": {
+      "sota_foundation": "Welsh-Powell Write-Cone Coloring + Isolated Git Worktree Swarm",
+      "scope": "multi-task-epic",
+      "orchestration_topology": "quad-host-or-subagent-worktrees",
+      "default_tier": "L3",
+      "default_complexity": "L",
+      "auto_tags": [
+        "strategy-parallel-cones",
+        "type-epic",
+        "role-squad-marshal",
+        "role-cone-builder",
+        "pyr-unit",
+        "pyr-integration"
+      ],
+      "steps": [
+        "1. Partition Epic via AST import/file cones so every parallel leaf task owns strictly disjoint paths (`Cone_Overlap == 0`).",
+        "2. Fan out model-matched subagents in isolated `git worktree` slots (L1 fast sweepers, L2 cone-builders, L3 cross-vendor reviewers).",
+        "3. Merge green leaves sequentially/synchronously into `main` with 0ms cross-group waiting."
+      ],
+      "exit_gate": "0 file-cone overlaps across Wave-1 leaves and 100% merged integration suite passes."
+    },
+    "walking-skeleton": {
+      "sota_foundation": "Alistair Cockburn Walking Skeleton (Thin Vertical E2E First)",
+      "scope": "multi-task-epic",
+      "orchestration_topology": "skeleton-then-parallel-cones",
+      "default_tier": "L3",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-walking-skeleton",
+        "type-feature",
+        "role-integrator",
+        "pyr-e2e-smoke",
+        "pyr-contract"
+      ],
+      "steps": [
+        "1. Wire the thinnest runnable end-to-end slice across CLI/API/schema/CI/release pipeline first.",
+        "2. Verify automated build, test, and cloud release action work on the skeleton.",
+        "3. Fan out parallel disjoint feature cones against the locked skeleton interfaces."
+      ],
+      "exit_gate": "End-to-end smoke test and reproducible packaging pass from Commit 1."
+    },
+    "prr-release-train": {
+      "sota_foundation": "Google SRE Production Readiness Review + 2x Bit-Identical Reproducible Release",
+      "scope": "release-wave",
+      "orchestration_topology": "auditor-then-cloud-autoland-action",
+      "default_tier": "L3",
+      "default_complexity": "M",
+      "auto_tags": [
+        "strategy-prr-release-train",
+        "type-readiness",
+        "role-prr-reviewer",
+        "role-release-captain",
+        "stage-release",
+        "pyr-e2e-smoke"
+      ],
+      "steps": [
+        "1. Run 4-clause PRR & Ponytail check (`location: what_it_does -> what_goes_wrong -> how_to_fix -> cost_of_inaction`) + 2-line `Skipped/Unchecked` footer.",
+        "2. Align all version manifests, verify full test suite + `--self-check` + `0` host/action drift.",
+        "3. Push `[release: vX.Y.Z]` so `claude-cloud-autoland-release.yml` publishes 2x SHA-256 verified zip, closes Project #4 items, and syncs Drive/SharePoint."
+      ],
+      "exit_gate": "Live GitHub Release published with 2x identical SHA-256 `.zip` and Project #4 clean."
+    }
+  },
+  "issue_form_templates": [
+    {
+      "filename": "01-idea-or-wish.yml",
+      "name": "01 · Idea / Wish (Thin Pointer -> Drive/SharePoint)",
+      "description": "Capture a raw feature wish, research probe, or moonshot into 04 · Ideas, Backlog & Human Vault.",
+      "default_labels": [
+        "type-idea",
+        "tier-l3",
+        "complexity-s",
+        "stage-research"
+      ]
+    },
+    {
+      "filename": "02-tdd-feature-task.yml",
+      "name": "02 · Feature Leaf (TDD + Testing Pyramid)",
+      "description": "Scoped, parallelizable feature cone routed automatically to the right model tier.",
+      "default_labels": [
+        "agent-task",
+        "type-feature",
+        "strategy-tdd-red-green",
+        "pyr-unit",
+        "tier-l2",
+        "complexity-m",
+        "stage-build"
+      ]
+    },
+    {
+      "filename": "03-bug-ddmin.yml",
+      "name": "03 · Defect / Bug (ddmin Scientific Repro)",
+      "description": "Reproduce, shrink to <=12 KB minimal repro, lock Red test, and fix.",
+      "default_labels": [
+        "agent-task",
+        "type-defect",
+        "strategy-ddmin-scientific",
+        "pyr-unit",
+        "tier-l2",
+        "complexity-s",
+        "stage-build"
+      ]
+    },
+    {
+      "filename": "04-ponytail-simplify.yml",
+      "name": "04 · Ponytail Simplify & Tech-Debt Cut",
+      "description": "Delete over-engineered bloat (R0..R6) with net negative LOC and 100% test/security preservation.",
+      "default_labels": [
+        "agent-task",
+        "type-simplify",
+        "strategy-ponytail-simplify",
+        "ponytail-full",
+        "pyr-unit",
+        "tier-l3",
+        "complexity-m",
+        "stage-build"
+      ]
+    },
+    {
+      "filename": "05-contract-or-adr-spec.yml",
+      "name": "05 · Contract-First Schema / ADR Spec",
+      "description": "Lock JSON schema, runnable mock-stub seam ([DECOUPLES #N]), and Drive/SharePoint spec.",
+      "default_labels": [
+        "agent-task",
+        "type-architecture",
+        "strategy-contract-first",
+        "spec-json-schema",
+        "pyr-contract",
+        "tier-l3",
+        "complexity-m",
+        "stage-design"
+      ]
+    },
+    {
+      "filename": "06-parallel-epic-wave.yml",
+      "name": "06 · Multi-Agent Parallel Wave Epic",
+      "description": "Parent Epic sliced into file-disjoint parallel cones across Claude, Codex, Antigravity, and Copilot.",
+      "default_labels": [
+        "agent-plan",
+        "type-epic",
+        "strategy-parallel-cones",
+        "tier-l3",
+        "complexity-l",
+        "stage-design"
+      ]
+    }
+  ],
+  "extensibility_contract": {
+    "extension_file": ".github/multiagent-extensions.json",
+    "allowed_extension_namespaces": [
+      "custom_types",
+      "custom_strategies",
+      "custom_roles",
+      "custom_specs",
+      "custom_views"
+    ],
+    "validation_rule": "Every custom extension entry inherits schema hex-color, <=50-char slug validation, and `min_tier`/`default_complexity` model routing automatically without modifying Python code."
+  }
+}

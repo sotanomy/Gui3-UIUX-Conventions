@@ -1,0 +1,59 @@
+# x-gh-multiagent-workflow-types: ["pit-crew"]
+# x-gh-multiagent-contract-schema: schemas/github-feature-contract.json
+# x-gh-multiagent-repo-profile: gui3-uiux-monorepo
+name: "Board View GC & Federation Shard Check"
+
+on:
+  schedule:
+    - cron: '43 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Apply GC instead of the default report-only dry run'
+        required: false
+        default: 'false'
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: board-gc-federation-${{ github.repository }}
+  cancel-in-progress: true
+
+jobs:
+  gc-and-federation:
+    name: "View GC (lean-extendable) & shard rollover report for Project #7"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: "Run view GC and federation shard rollover check"
+        env:
+          GH_TOKEN: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
+          HAS_PAT: ${{ (secrets.JUDGE_PAT || secrets.GH_TOKEN) != '' && 'true' || 'false' }}
+          GITHUB_CLASSIC_TOKEN: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN }}
+          PROJECT_NUMBER: '7'
+          APPLY: ${{ inputs.apply || 'false' }}
+          PROJECT_SHARD_COUNTS: ${{ vars.PROJECT_SHARD_COUNTS }}
+        run: |
+          set -uo pipefail
+          if [ "$HAS_PAT" != "true" ]; then
+            echo "Neither JUDGE_PAT nor GH_TOKEN is configured; running in report-only mode."
+            APPLY=false
+          fi
+          SCRIPTS="plugins/github-multiagent/skills/github-projects/scripts"
+          if [ -d "$SCRIPTS" ]; then export PYTHONPATH="$SCRIPTS${PYTHONPATH:+:$PYTHONPATH}"; fi
+          APPLY_FLAG=""
+          if [ "$APPLY" = "true" ]; then APPLY_FLAG="--apply"; fi
+          RETIRE_FLAG=""
+          if [ "$APPLY" = "true" ]; then RETIRE_FLAG="--retire"; fi
+          python3 -m gh_multiagent board --repo "$GITHUB_REPOSITORY" --board "delivery=$PROJECT_NUMBER" --board "planning=$PROJECT_NUMBER" --profile lean-extendable $APPLY_FLAG $RETIRE_FLAG || echo "skip: view GC unavailable"
+          python3 -m gh_multiagent federate --mode rollover-plan --counts "${PROJECT_SHARD_COUNTS:-0}" || echo "skip: federate rollover unavailable"

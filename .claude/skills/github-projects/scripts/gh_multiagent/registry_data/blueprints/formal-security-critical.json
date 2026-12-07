@@ -1,0 +1,34 @@
+{
+  "id": "formal-security-critical",
+  "extends": "base-software",
+  "title": "Formal Verification & High-Assurance Security Scheme",
+  "domain": "formal-and-security",
+  "roles": [
+    "lean-proof-author",
+    "threat-modeler"
+  ],
+  "types": [
+    "proof-obligation",
+    "security-finding"
+  ],
+  "artifacts": [
+    "lean-proof-receipt",
+    "threat-model"
+  ],
+  "strategies": [
+    "formal-lean4",
+    "contract-first",
+    "ddmin-scientific",
+    "adversarial-redteam"
+  ],
+  "accepted_test_runners": [
+    "lake build",
+    "python3 -m unittest",
+    "cargo test"
+  ],
+  "min_tier": "L3",
+  "domain_invariants": [
+    "Zero sorry or unverified axioms in .spec.lean proofs.",
+    "tier-l5 and .spec.lean changes require independent human sign-off."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "design-by-contract",
+  "origin": "Bertrand Meyer Design by Contract (Preconditions, Postconditions, Invariants)",
+  "default_tier": "L3",
+  "default_size": "M",
+  "gates": [
+    "gate-unit"
+  ],
+  "steps": [
+    "1. Enforce explicit fail-closed input preconditions at public/external trust boundaries (zero redundant internal re-checks).",
+    "2. Assert state invariants and deterministic postconditions on mutations.",
+    "3. Test both valid transitions and explicit rejection of malformed inputs."
+  ]
+}

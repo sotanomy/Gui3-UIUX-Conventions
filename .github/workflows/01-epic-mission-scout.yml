@@ -1,0 +1,73 @@
+# x-gh-multiagent-workflow-types: ["polyglot-sidecar"]
+# x-gh-multiagent-contract-schema: schemas/github-feature-contract.json
+# x-gh-multiagent-repo-profile: gui3-uiux-monorepo
+# x-gh-multiagent-action-pack: polyglot-zero-block-sidecar
+name: "01 · Epic Mission Scout (Zero-Block polyglot sidecar)"
+
+# $0 by default: the AST graph and cones are deterministic; POOL_ORDER providers are used only when their key exists.
+# Zero pull_request / issues triggers.
+on:
+  workflow_dispatch:
+    inputs:
+      mission:
+        description: 'Mission title (becomes missions/<slug>/)'
+        required: true
+        type: string
+      details:
+        description: 'Mission details, acceptance and constraints'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: polyglot-mission-scout-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    name: "Graphify .sv + .py + .ts and write MISSION_CTX.md (<= 8 KB) + cones.json"
+    runs-on: ubuntu-latest
+    env:
+      POOL_ORDER: 'gemini,openai,claude,copilot'
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      COPILOT_TOKEN: ${{ secrets.GH_TOKEN }}
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: "Resolve the model pool (GEMINI_API_KEY solo-ready; OPENAI/ANTHROPIC auto-enabled when present)"
+        run: python3 .github/scripts/gh_multiagent_polyglot.py pool
+
+      - name: "Mission context and cones"
+        env:
+          MISSION: ${{ inputs.mission }}
+          DETAILS: ${{ inputs.details }}
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/ai-context-out"
+          mkdir -p "$OUT"
+          python3 .github/scripts/gh_multiagent_polyglot.py graph --root . --out "$OUT"
+          python3 .github/scripts/gh_multiagent_polyglot.py mission --root . --title "$MISSION" --details "$DETAILS" --out "$OUT"
+
+      - name: "Publish to orphan origin/ai-context (lease-protected overlay, never main)"
+        env:
+          MESSAGE: 'chore(ai-context): mission scout'
+        run: |
+          set -euo pipefail
+          if [ -z "$(find "$RUNNER_TEMP/ai-context-out" -type f 2>/dev/null | head -n 1)" ]; then
+            echo "Nothing to publish."
+            exit 0
+          fi
+          python3 .github/scripts/gh_multiagent_polyglot.py publish --workspace . --src "$RUNNER_TEMP/ai-context-out" --message "$MESSAGE"

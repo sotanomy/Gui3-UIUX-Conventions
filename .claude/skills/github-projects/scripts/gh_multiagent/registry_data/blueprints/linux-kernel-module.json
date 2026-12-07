@@ -1,0 +1,47 @@
+{
+  "id": "linux-kernel-module",
+  "extends": "base-software",
+  "title": "Linux Kernel Module Scheme",
+  "domain": "linux-kernel-module",
+  "state_workflow": "kernel-patch-lifecycle",
+  "roles": [
+    "integrator"
+  ],
+  "artifacts": [
+    "dt-binding-report",
+    "kunit-log",
+    "checkpatch-report"
+  ],
+  "strategies": [
+    "contract-first"
+  ],
+  "accepted_test_runners": [
+    "kunit",
+    "kselftest"
+  ],
+  "min_tier": "L3",
+  "commit_conventions": {
+    "subject_regex": "^[a-z0-9_./,-]+: \\S.*",
+    "require_dco": true
+  },
+  "required_artifacts": [
+    {
+      "label": "artifact-dt-binding-report",
+      "gate": "gate-dt-binding-check",
+      "path": "receipts/dt-binding-check*"
+    },
+    {
+      "label": "artifact-kunit-log",
+      "gate": "gate-kunit",
+      "path": "receipts/kunit*"
+    },
+    {
+      "label": "artifact-checkpatch-report",
+      "gate": "gate-checkpatch",
+      "path": "receipts/checkpatch*"
+    }
+  ],
+  "domain_invariants": [
+    "Every patch passes checkpatch, KUnit and dt-binding checks and carries a Signed-off-by."
+  ]
+}

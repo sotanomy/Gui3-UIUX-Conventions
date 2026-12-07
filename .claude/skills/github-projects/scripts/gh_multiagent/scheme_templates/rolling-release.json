@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "id": "rolling-release",
+  "goal": {
+    "id": "release-evidence",
+    "outcome": "Publish a small release and use its evidence to select the next wave.",
+    "success": [
+      "Every release artifact traces to required checks on a merged commit.",
+      "A successor milestone has an explicit evidence-backed outcome."
+    ]
+  },
+  "projects": [
+    4,
+    5
+  ],
+  "milestone": "Publish a small release and use its evidence to select the next wave",
+  "strategy": "small-first",
+  "planning_schemes": [
+    "rolling-release"
+  ],
+  "board_types": [
+    "delivery",
+    "implementation",
+    "release-roadmap"
+  ],
+  "tasks": [
+    {
+      "key": "inventory",
+      "title": "Inventory user-visible changes",
+      "stage": "research",
+      "complexity": "S",
+      "requires": [
+        "git",
+        "github-write"
+      ],
+      "recommended_models": [
+        "gemini-3.8-flash",
+        "gpt-6.2-sol",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "docs/changes.md"
+      ],
+      "depends_on": [],
+      "acceptance": "Tie each proposed release note to a merged PR and issue."
+    },
+    {
+      "key": "smoke",
+      "title": "Run the supported installation matrix",
+      "stage": "build",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "tests/install/"
+      ],
+      "depends_on": [],
+      "acceptance": "Record results for each supported host and the exact revision tested."
+    },
+    {
+      "key": "publish",
+      "title": "Verify the tagged release and package digest",
+      "stage": "release",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "release"
+      ],
+      "recommended_models": [
+        "gpt-6.2-astra",
+        "gemini-4-neon",
+        "claude-opus-5-5"
+      ],
+      "paths": [
+        "docs/release-receipt.md"
+      ],
+      "depends_on": [
+        "inventory",
+        "smoke"
+      ],
+      "acceptance": "Demonstrate an installation from the tagged artifact and compare the published SHA-256."
+    },
+    {
+      "key": "adjust",
+      "title": "Set the next wave after checking release evidence",
+      "stage": "replan",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "research"
+      ],
+      "recommended_models": [
+        "gpt-6.2-astra",
+        "gemini-4-neon",
+        "claude-opus-5-5"
+      ],
+      "paths": [
+        "plans/next/"
+      ],
+      "depends_on": [
+        "publish"
+      ],
+      "acceptance": "Use the verified receipt to revise scope, publish a milestone and identify its first eligible task."
+    }
+  ]
+}

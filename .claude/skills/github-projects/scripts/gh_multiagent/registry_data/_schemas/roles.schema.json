@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/duongtu-codex/github-multiagent-plugin/registry/_schemas/roles.schema.json",
+  "title": "github-multiagent registry/roles primitive",
+  "description": "One JSON file per primitive in registry/roles/; the file stem must equal `id`.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "min_tier",
+    "read_only",
+    "duty"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,38}$"
+    },
+    "min_tier": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ]
+    },
+    "read_only": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "id": "contract-first",
+  "goal": {
+    "id": "compatible-interface",
+    "outcome": "Ship a compatible interface through independently implemented components.",
+    "success": [
+      "A published compatibility contract includes boundary cases.",
+      "Consumer and provider pass shared fixtures on the merged head."
+    ]
+  },
+  "projects": [
+    4,
+    5
+  ],
+  "milestone": "Ship a compatible interface through independently implemented components",
+  "strategy": "critical-path",
+  "planning_schemes": [
+    "contract-first"
+  ],
+  "board_types": [
+    "delivery",
+    "decisions",
+    "implementation",
+    "integration"
+  ],
+  "tasks": [
+    {
+      "key": "contract",
+      "title": "Agree on a versioned contract",
+      "stage": "design",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-astra",
+        "gemini-4-neon",
+        "claude-opus-5-5"
+      ],
+      "paths": [
+        "docs/contract.md",
+        "tests/fixtures/contract.json"
+      ],
+      "depends_on": [],
+      "acceptance": "Write positive and negative fixtures with versioning and compatibility rules."
+    },
+    {
+      "key": "provider",
+      "title": "Implement the provider against fixtures",
+      "stage": "build",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "src/provider/",
+        "tests/provider/"
+      ],
+      "depends_on": [
+        "contract"
+      ],
+      "acceptance": "Run all provider fixtures and cover the documented error responses."
+    },
+    {
+      "key": "consumer",
+      "title": "Implement the consumer against fixtures",
+      "stage": "build",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "src/consumer/",
+        "tests/consumer/"
+      ],
+      "depends_on": [
+        "contract"
+      ],
+      "acceptance": "Run the consumer fixtures including unsupported responses."
+    },
+    {
+      "key": "integrate",
+      "title": "Exercise a real round trip",
+      "stage": "integrate",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-astra",
+        "gemini-4-neon",
+        "claude-opus-5-5"
+      ],
+      "paths": [
+        "tests/integration/"
+      ],
+      "depends_on": [
+        "consumer",
+        "provider"
+      ],
+      "acceptance": "Capture a compatible round trip and rejection through both public entry points."
+    }
+  ]
+}

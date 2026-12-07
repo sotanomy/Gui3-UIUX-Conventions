@@ -1,0 +1,14 @@
+{
+  "id": "testing-pyramid",
+  "origin": "Mike Cohn / Martin Fowler 70-20-10 Testing Pyramid",
+  "default_tier": "L2",
+  "default_size": "M",
+  "gates": [
+    "gate-unit"
+  ],
+  "steps": [
+    "1. Base (70% `pyr-unit`): Cover branches, edge cases (`0`, empty, malformed), and parsers in `<100ms` isolated unit tests.",
+    "2. Middle (20% `pyr-contract` / `pyr-integration`): Verify real module/CLI/schema wire boundaries without mocking away the contract.",
+    "3. Peak (10% `pyr-e2e-smoke`): Add at most 1 thin critical-path smoke test (ban slow, flaky duplicate E2E suites)."
+  ]
+}

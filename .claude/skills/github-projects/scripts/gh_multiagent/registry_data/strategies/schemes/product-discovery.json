@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "id": "product-discovery",
+  "goal": {
+    "id": "product-discovery",
+    "outcome": "Decide which onboarding problem to address first",
+    "success": [
+      "Two independent sources identify a reproducible point of friction.",
+      "The decision names a target user, measurable outcome and a reason for deferring the alternative."
+    ]
+  },
+  "projects": [
+    4,
+    5
+  ],
+  "milestone": "Decide which onboarding problem to address first",
+  "strategy": "critical-path",
+  "planning_schemes": [
+    "product-discovery"
+  ],
+  "board_types": [
+    "delivery",
+    "discovery",
+    "decisions"
+  ],
+  "tasks": [
+    {
+      "key": "feedback",
+      "title": "Summarize reported onboarding friction",
+      "stage": "research",
+      "task_type": "discovery",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "research"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "research/feedback.md"
+      ],
+      "depends_on": [],
+      "acceptance": "Group existing feedback by user goal. Link anonymized evidence and record the limits of the sample."
+    },
+    {
+      "key": "journey",
+      "title": "Walk through the first-use journey",
+      "stage": "research",
+      "task_type": "discovery",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "research"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "research/journey.md"
+      ],
+      "depends_on": [],
+      "acceptance": "Record the steps, outcomes and points of friction in a repeatable walkthrough."
+    },
+    {
+      "key": "decision",
+      "title": "Select the first problem and its success measure",
+      "stage": "design",
+      "task_type": "discovery",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "research"
+      ],
+      "recommended_models": [
+        "gpt-6.2-astra",
+        "gemini-4-neon",
+        "claude-opus-5-5"
+      ],
+      "paths": [
+        "docs/decisions/onboarding.md"
+      ],
+      "depends_on": [
+        "feedback",
+        "journey"
+      ],
+      "acceptance": "Cite both inputs, compare at least two explanations and give the selected outcome a measurable threshold."
+    }
+  ]
+}

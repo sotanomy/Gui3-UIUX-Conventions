@@ -1,0 +1,14 @@
+{
+  "id": "property-fuzz",
+  "origin": "QuickCheck / Hypothesis Property-Based & Invariant Fuzzing",
+  "default_tier": "L3",
+  "default_size": "M",
+  "gates": [
+    "gate-property-fuzz"
+  ],
+  "steps": [
+    "1. Define algebraic invariants (roundtrip codec identity, idempotency, monotonicity, DAG acyclicity, non-overlapping cones).",
+    "2. Generate 200+ seeded adversarial/boundary inputs (empty, Unicode, max depth, numeric `0`, duplicate keys).",
+    "3. Shrink any counterexample to minimal seed and lock it as a permanent deterministic regression test."
+  ]
+}

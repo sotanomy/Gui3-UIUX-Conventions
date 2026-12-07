@@ -1,0 +1,56 @@
+# x-gh-multiagent-workflow-types: ["polyglot-sidecar"]
+# x-gh-multiagent-contract-schema: schemas/github-feature-contract.json
+# x-gh-multiagent-repo-profile: gui3-uiux-monorepo
+# x-gh-multiagent-action-pack: polyglot-zero-block-sidecar
+name: "06 · Month-End Batch Fuzzer (surplus credits, cocotb + JSON-Schema boundaries)"
+
+on:
+  schedule:
+    - cron: "0 2 24-30 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: polyglot-fuzzer-${{ github.repository }}
+  cancel-in-progress: true
+
+jobs:
+  fuzz:
+    name: "Boundary stimulus pack in fuzz-fixtures/"
+    runs-on: ubuntu-latest
+    env:
+      POOL_ORDER: 'gemini,openai,claude,copilot'
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      COPILOT_TOKEN: ${{ secrets.GH_TOKEN }}
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: "cocotb port-boundary vectors and JSON-Schema boundary instances"
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ai-context-out"
+          python3 .github/scripts/gh_multiagent_polyglot.py fuzz --root . --out "$RUNNER_TEMP/ai-context-out"
+
+      - name: "Publish to orphan origin/ai-context (lease-protected overlay, never main)"
+        env:
+          MESSAGE: 'chore(ai-context): month-end fuzz fixtures'
+        run: |
+          set -euo pipefail
+          if [ -z "$(find "$RUNNER_TEMP/ai-context-out" -type f 2>/dev/null | head -n 1)" ]; then
+            echo "Nothing to publish."
+            exit 0
+          fi
+          python3 .github/scripts/gh_multiagent_polyglot.py publish --workspace . --src "$RUNNER_TEMP/ai-context-out" --message "$MESSAGE"

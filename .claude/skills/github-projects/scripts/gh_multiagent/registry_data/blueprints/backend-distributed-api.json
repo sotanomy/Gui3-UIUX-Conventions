@@ -1,0 +1,44 @@
+{
+  "id": "backend-distributed-api",
+  "extends": "base-software",
+  "title": "Backend Distributed API Scheme",
+  "domain": "backend-distributed-api",
+  "roles": [
+    "contract-mocker"
+  ],
+  "artifacts": [
+    "openapi-contract",
+    "load-test-report"
+  ],
+  "strategies": [
+    "contract-first",
+    "expand-contract"
+  ],
+  "accepted_test_runners": [
+    "pytest",
+    "unittest",
+    "go-test",
+    "k6"
+  ],
+  "min_tier": "L3",
+  "commit_conventions": {
+    "subject_regex": "^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\\([\\w./-]+\\))?!?: \\S.*",
+    "require_dco": false
+  },
+  "required_artifacts": [
+    {
+      "label": "artifact-openapi-contract",
+      "gate": "gate-contract-tests",
+      "path": "**/openapi*.y*ml"
+    },
+    {
+      "label": "artifact-load-test-report",
+      "gate": "gate-idempotency",
+      "path": "receipts/load-test*"
+    }
+  ],
+  "domain_invariants": [
+    "Mutating endpoints are idempotent under retry.",
+    "Schema changes follow expand, migrate, contract."
+  ]
+}

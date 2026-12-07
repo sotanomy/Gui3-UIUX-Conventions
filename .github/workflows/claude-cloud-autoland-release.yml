@@ -1,0 +1,733 @@
+# x-gh-multiagent-workflow-types: ["release-publish"]
+# x-gh-multiagent-contract-schema: schemas/github-feature-contract.json
+# x-gh-multiagent-repo-profile: gui3-uiux-monorepo
+name: "Cloud Agent Auto-Land & Zero-Human Release"
+
+on:
+  push:
+    branches:
+      - 'claude/**'
+      - 'codex/**'
+      - 'copilot/**'
+      - 'antigravity/**'
+      - 'main'
+  workflow_run:
+    # "Repository checks" (check.yml) gates GUI3 PRs; the plugin names stay for drift parity.
+    workflows: ["Repository checks", "Verify plugin", "Plugin checks"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional release tag (e.g. v0.11.0) to cut from main'
+        required: false
+        type: string
+      source_branch:
+        description: 'Optional cloud agent branch (e.g. claude/ship-v010) to land first'
+        required: false
+        type: string
+      project_number:
+        description: 'Personal GitHub Project v2 number to close out'
+        required: false
+        default: '7'
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  checks: read
+  actions: read
+
+concurrency:
+  group: cloud-autoland-release-${{ github.repository }}-${{ github.event_name }}-${{ github.event.workflow_run.head_branch || github.ref }}
+  cancel-in-progress: false
+
+env:
+  DEFAULT_PROJECT_NUMBER: '7'
+  # GUI3 user-owned Drive slots (.github/gdrive-sync.json is the source; tools/ops reads it). 0 POST /files.
+  GDRIVE_DEFAULT_INFO_SLOT: '1-YUKIE4nQnOXufhwVa9OIiOsv8YvvkUp'
+  GDRIVE_DEFAULT_ZIP_SLOT: '1hHfHYD05zU2R9wvkrQ_Q0OLcPMpx0WLb'
+  GDRIVE_DEFAULT_CATALOG_SLOT: '1XJNXHdBkQi_uQp8CzgdRMaMFOlwFdAJD'
+  GDRIVE_DEFAULT_SUMS_SLOT: '1tdS6f03R0QfI2uiMAxeNmQ3Eo-NPUbi3'
+  GDRIVE_DEFAULT_ACTION_PACK_SLOT: '1nD_HBQySnAmtHdYDubs1OTP7CVhWCmGg'
+  GDRIVE_LATEST_FOLDER: '1i7yLG_0VBOBNJXqh0_4bFI5P-vXxMqkZ'
+  GDRIVE_ARCHIVE_FOLDER_V0_6_0: '11uJ-c0Z_qauUaq2q3UkWAzMdxPI9l7DO'
+
+jobs:
+  autoland-cloud-branch:
+    name: "Rebase, Test & Land Cloud Agent Branch"
+    if: ${{ (github.event_name == 'push' && github.ref_name != 'main') || (github.event_name == 'workflow_dispatch' && inputs.source_branch != '') }}
+    runs-on: ubuntu-latest
+    outputs:
+      landed: ${{ steps.land.outputs.landed }}
+      landed_sha: ${{ steps.land.outputs.landed_sha }}
+      release_hint: ${{ steps.prep.outputs.release_hint }}
+    steps:
+      - name: "Checkout repository with full history"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
+
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: "Set up Node.js 24 (when package.json is present)"
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: "Rebase onto main, check L5 guard & align release manifests"
+        id: prep
+        env:
+          GH_TOKEN: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
+          TARGET_BRANCH: ${{ inputs.source_branch || github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin main "$TARGET_BRANCH" --tags
+          git checkout -B "$TARGET_BRANCH" "origin/$TARGET_BRANCH"
+
+          if git merge-base --is-ancestor HEAD origin/main; then
+            echo "Branch $TARGET_BRANCH is already merged into origin/main."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+          CHANGED=$(git diff --name-only origin/main...HEAD)
+          HEAD_MSG=$(git log -1 --pretty=%B)
+          if echo "$CHANGED" | grep -E '\.spec\.lean$' >/dev/null && ! echo "$HEAD_MSG" | grep -Fq '[human-approved-l5]'; then
+            echo "::error::L5 formal specification (*.spec.lean) modified without [human-approved-l5]. Escalating."
+            PR_NUM=$(gh pr list --state open --head "$TARGET_BRANCH" --json number -q '.[0].number' 2>/dev/null || true)
+            if [ -n "$PR_NUM" ]; then
+              gh label create "needs-human" --color "D93F0B" --description "Protected L5 formal path" --force || true
+              gh pr edit "$PR_NUM" --add-label "needs-human" || true
+            fi
+            exit 1
+          fi
+
+          if ! git rebase origin/main; then
+            git rebase --abort || true
+            echo "::error::Automatic rebase of $TARGET_BRANCH onto origin/main hit a merge conflict."
+            PR_NUM=$(gh pr list --state open --head "$TARGET_BRANCH" --json number -q '.[0].number' 2>/dev/null || true)
+            if [ -n "$PR_NUM" ]; then
+              gh label create "ai-fix" --color "FBCA04" --description "Autonomous conflict fix needed" --force || true
+              gh pr edit "$PR_NUM" --add-label "ai-fix" || true
+              gh pr comment "$PR_NUM" --body "Automated rebase onto \`main\` hit a conflict. Please rebase \`$TARGET_BRANCH\` onto \`origin/main\` and push." || true
+            fi
+            exit 1
+          fi
+
+          python3 - << 'PY'
+          import json, os, pathlib, re, subprocess
+
+          msg = subprocess.check_output(["git", "log", "-1", "--pretty=%B"], text=True)
+          m = re.search(r"\[release:\s*v?(\d+\.\d+\.\d+)\]", msg, re.I)
+          hint = m.group(1) if m else ""
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"release_hint={hint}\n")
+
+          if not hint:
+              raise SystemExit(0)
+
+          dirty = False
+          for toml_rel in ("plugins/github-multiagent/pyproject.toml", "pyproject.toml"):
+              p = pathlib.Path(toml_rel)
+              if p.is_file():
+                  txt = p.read_text(encoding="utf-8")
+                  new_txt = re.sub(r'(?m)^(version\s*=\s*")[^"]+(")', rf"\g<1>{hint}\2", txt, count=1)
+                  if new_txt != txt:
+                      p.write_text(new_txt, encoding="utf-8")
+                      dirty = True
+
+          for json_rel in (
+              "plugins/github-multiagent/.claude-plugin/plugin.json",
+              "plugins/github-multiagent/.codex-plugin/plugin.json",
+              "plugins/github-multiagent/.cursor-plugin/plugin.json",
+              "plugins/github-multiagent/.antigravity-plugin/plugin.json",
+              "package.json",
+          ):
+              p = pathlib.Path(json_rel)
+              if p.is_file():
+                  data = json.loads(p.read_text(encoding="utf-8"))
+                  if "version" in data and data["version"] != hint:
+                      data["version"] = hint
+                      p.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+                      dirty = True
+
+          for contract_rel in (
+              "plugins/github-multiagent/src/gh_multiagent/schemas/github-feature-contract.json",
+              "plugins/github-multiagent/skills/github-projects/scripts/gh_multiagent/schemas/github-feature-contract.json",
+          ):
+              contract_json = pathlib.Path(contract_rel)
+              if contract_json.is_file():
+                  data = json.loads(contract_json.read_text(encoding="utf-8"))
+                  if "plugin_version" in data and data["plugin_version"] != hint:
+                      data["plugin_version"] = hint
+                      contract_json.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                      dirty = True
+
+          contract_py = pathlib.Path("plugins/github-multiagent/skills/github-projects/scripts/gh_multiagent/contract.py")
+          if contract_py.is_file():
+              txt = contract_py.read_text(encoding="utf-8")
+              new_txt = re.sub(r'("plugin_version"\s*:\s*")[^"]+(")', rf"\g<1>{hint}\2", txt, count=1)
+              if new_txt != txt:
+                  contract_py.write_text(new_txt, encoding="utf-8")
+                  dirty = True
+
+          gh_py = pathlib.Path("plugins/github-multiagent/src/gh_multiagent/integrations/github.py")
+          if not gh_py.is_file():
+              gh_py = pathlib.Path("plugins/github-multiagent/skills/github-projects/scripts/gh_multiagent/github.py")
+          if gh_py.is_file():
+              txt = gh_py.read_text(encoding="utf-8")
+              new_txt = re.sub(r'("clientInfo"\s*:\s*\{"name"\s*:\s*"github-multiagent",\s*"version"\s*:\s*")[^"]+(")', rf"\g<1>{hint}\2", txt, count=1)
+              if new_txt != txt:
+                  gh_py.write_text(new_txt, encoding="utf-8")
+                  dirty = True
+
+          mcp_py = pathlib.Path("plugins/github-multiagent/skills/github-projects/scripts/mcp_server.py")
+          if mcp_py.is_file():
+              txt = mcp_py.read_text(encoding="utf-8")
+              new_txt = re.sub(r'("serverInfo"\s*:\s*\{"name"\s*:\s*"github-multiagent",\s*"version"\s*:\s*")[^"]+(")', rf"\g<1>{hint}\2", txt, count=1)
+              if new_txt != txt:
+                  mcp_py.write_text(new_txt, encoding="utf-8")
+                  dirty = True
+
+          if dirty:
+              # v0.14.0 layout: regenerate the embedded contract fallback, legacy shim copies and living docs.
+              for tool, flag in (("tools/dev/contract_fallback.py", "--write"), ("tools/dev/shim_gen.py", "--write"),
+                                 ("tools/dev/doc_gen.py", "--generate")):
+                  if pathlib.Path(tool).is_file():
+                      subprocess.run(["python3", tool, flag], check=True)
+              subprocess.run(["git", "add", "-A"], check=True)
+              subprocess.run(["git", "commit", "-m", f"chore(release): align version manifests to {hint}"], check=True)
+          PY
+
+      - name: "Blueprint pre-landing gate (blueprint_enforcer.py --verify-branch)"
+        if: steps.prep.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          ENFORCER="plugins/github-multiagent/skills/github-projects/scripts/gh_multiagent/blueprint_enforcer.py"
+          if [ -f "$ENFORCER" ]; then
+            python3 "$ENFORCER" --verify-branch --workspace . --base origin/main --head HEAD
+          else
+            echo "skip: blueprint_enforcer.py not present"
+          fi
+
+      - name: "Run Polyglot Verification Suite (Python unittest + Contract + Node 24)"
+        if: steps.prep.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          if [ -d "tests" ] && find tests -name 'test*.py' | grep -q .; then
+            if [ -d "plugins/github-multiagent/skills/github-projects/scripts" ]; then
+              PYTHONPATH="plugins/github-multiagent/skills/github-projects/scripts${PYTHONPATH:+:$PYTHONPATH}" python3 -m unittest discover -s tests -v
+            elif [ -d "tests/multiagent" ]; then
+              # GUI3: the RAG suites need google-genai and hosted credentials; the release gate is tests/multiagent.
+              python3 -m unittest discover -s tests/multiagent -v
+            else
+              python3 -m unittest discover -s tests -v
+            fi
+          fi
+          CONTRACT_PY="plugins/github-multiagent/skills/github-projects/scripts/gh_multiagent/contract.py"
+          if [ -f "$CONTRACT_PY" ]; then
+            python3 "$CONTRACT_PY" --self-check
+          fi
+          if [ -f "tools/dev/doc_gen.py" ] && [ -f "tools/dev/repo_doctor.py" ]; then
+            PYTHONPATH="plugins/github-multiagent/skills/github-projects/scripts${PYTHONPATH:+:$PYTHONPATH}" python3 -m gh_multiagent docs --check --workspace .
+            PYTHONPATH="plugins/github-multiagent/skills/github-projects/scripts${PYTHONPATH:+:$PYTHONPATH}" python3 -m gh_multiagent doctor --strict --workspace .
+          fi
+          if [ -f "package.json" ]; then
+            if [ -f "package-lock.json" ]; then
+              npm ci --offline --ignore-scripts --no-audit --no-fund || npm ci --ignore-scripts --no-audit --no-fund
+            fi
+            npm run check --if-present
+            npm run verify:all -- --base origin/main
+          fi
+
+      - name: "Synchronously Land Verified Branch onto main"
+        id: land
+        if: steps.prep.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
+          HAS_PAT: ${{ (secrets.JUDGE_PAT || secrets.GH_TOKEN) != '' && 'true' || 'false' }}
+          TARGET_BRANCH: ${{ inputs.source_branch || github.ref_name }}
+        run: |
+          set -euo pipefail
+          HEAD_TITLE=$(git log -1 --pretty=%s)
+          HEAD_BODY=$(git log origin/main..HEAD --pretty=format:"- %s (%h)%n%b")
+
+          if [ "$HAS_PAT" = "true" ]; then
+            git push origin "HEAD:refs/heads/$TARGET_BRANCH" --force-with-lease
+            PR_NUM=$(gh pr list --state open --head "$TARGET_BRANCH" --base main --json number -q '.[0].number' || true)
+            if [ -z "$PR_NUM" ]; then
+              gh pr create --base main --head "$TARGET_BRANCH" --title "$HEAD_TITLE" --body "$HEAD_BODY" || true
+              PR_NUM=$(gh pr list --state open --head "$TARGET_BRANCH" --base main --json number -q '.[0].number' || true)
+            fi
+            if [ -n "$PR_NUM" ]; then
+              gh pr ready "$PR_NUM" 2>/dev/null || true
+              if gh pr merge "$PR_NUM" --squash --admin --delete-branch || gh pr merge "$PR_NUM" --squash --delete-branch; then
+                git fetch origin main
+                LANDED_SHA=$(git rev-parse origin/main)
+                echo "landed=true" >> "$GITHUB_OUTPUT"
+                echo "landed_sha=$LANDED_SHA" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
+          fi
+
+          git fetch origin main
+          git checkout -B main origin/main
+          git merge --squash "$TARGET_BRANCH"
+          git commit -m "$HEAD_TITLE" -m "$HEAD_BODY"
+          if ! git push origin main; then
+            echo "::warning title=NOT_LANDED::main refused the direct push (ruleset, no JUDGE_PAT/GH_TOKEN). Open a PR for $TARGET_BRANCH; it squash-merges and releases as soon as Verify plugin is green."
+            echo "landed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! git push origin --delete "$TARGET_BRANCH"; then
+            echo "::warning::Landed, but branch $TARGET_BRANCH could not be deleted."
+          fi
+          LANDED_SHA=$(git rev-parse HEAD)
+          echo "landed=true" >> "$GITHUB_OUTPUT"
+          echo "landed_sha=$LANDED_SHA" >> "$GITHUB_OUTPUT"
+
+  automerge-on-verify-green:
+    name: "Instant Squash-Merge on Verify plugin Green (or Mobile Failure Alert)"
+    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    outputs:
+      merged: ${{ steps.merge.outputs.merged }}
+      merged_sha: ${{ steps.merge.outputs.merged_sha }}
+      release_hint: ${{ steps.decide.outputs.release_hint }}
+    steps:
+      - name: "Checkout trusted main (never the PR head)"
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: "Decide: merge, alert or skip (same-repo, non-draft, main, no needs-human, approved *.spec.lean)"
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -f tools/ops/release_audit_and_sync.py ]; then
+            echo "::warning title=SKIPPED::tools/ops/release_audit_and_sync.py is not on main; Verify-green auto-merge is off."
+            echo "action=skip" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python3 tools/ops/release_audit_and_sync.py automerge-decision \
+            --repo "$GITHUB_REPOSITORY" --event "$GITHUB_EVENT_PATH" --github-output "$GITHUB_OUTPUT"
+
+      - name: "Squash-merge the green PR (gh pr merge, REST, verified git squash-push)"
+        id: merge
+        if: steps.decide.outputs.action == 'merge'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAT: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN }}
+          PR_NUM: ${{ steps.decide.outputs.pr }}
+          HEAD_SHA: ${{ steps.decide.outputs.head_sha }}
+          HEAD_REF: ${{ steps.decide.outputs.head_ref }}
+          SUBJECT: ${{ steps.decide.outputs.subject }}
+        run: |
+          set -euo pipefail
+          merged_sha() {
+            gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUM" --jq 'select(.merged == true) | .merge_commit_sha'
+          }
+          if gh pr merge "$PR_NUM" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$HEAD_SHA" --subject "$SUBJECT"; then
+            echo "Merged PR #$PR_NUM with gh pr merge."
+          elif gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR_NUM/merge" -f merge_method=squash -f sha="$HEAD_SHA" -f commit_title="$SUBJECT"; then
+            echo "Merged PR #$PR_NUM with the REST merge endpoint."
+            if ! gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$HEAD_REF"; then
+              echo "::warning::Merged, but branch $HEAD_REF could not be deleted."
+            fi
+          elif [ -n "$PAT" ]; then
+            echo "::warning::API merges were refused; trying a verified git squash-push with JUDGE_PAT/GH_TOKEN."
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git remote set-url origin "https://x-access-token:${PAT}@github.com/${GITHUB_REPOSITORY}.git"
+            git fetch origin main "$HEAD_SHA"
+            git checkout -B main origin/main
+            git merge --squash "$HEAD_SHA"
+            git commit -m "$SUBJECT"
+            LOCAL=$(git rev-parse HEAD)
+            git push origin "HEAD:refs/heads/main"
+            REMOTE=$(git ls-remote origin refs/heads/main | cut -f1)
+            if [ "$REMOTE" != "$LOCAL" ]; then
+              echo "::error::Squash-push verification failed: origin/main is $REMOTE, expected $LOCAL."
+              exit 1
+            fi
+            GH_TOKEN="$PAT" gh pr close "$PR_NUM" --repo "$GITHUB_REPOSITORY" --delete-branch --comment "Squash-pushed to main as $LOCAL after Verify plugin went green."
+            echo "merged=true" >> "$GITHUB_OUTPUT"
+            echo "merged_sha=$LOCAL" >> "$GITHUB_OUTPUT"
+            exit 0
+          else
+            echo "::error::PR #$PR_NUM is green but every merge path was refused (no JUDGE_PAT/GH_TOKEN for the git fallback)."
+            exit 1
+          fi
+          SHA=$(merged_sha)
+          if [ -z "$SHA" ]; then
+            echo "::error::GitHub does not report PR #$PR_NUM as merged."
+            exit 1
+          fi
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+          echo "merged_sha=$SHA" >> "$GITHUB_OUTPUT"
+
+      - name: "Label ai-fix & post the <= 15-line mobile failure alert"
+        if: steps.decide.outputs.action == 'alert'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUM: ${{ steps.decide.outputs.pr }}
+          HEAD_SHA: ${{ steps.decide.outputs.head_sha }}
+          HEAD_REF: ${{ steps.decide.outputs.head_ref }}
+          CONCLUSION: ${{ steps.decide.outputs.conclusion }}
+          POST_COMMENT: ${{ steps.decide.outputs.post_comment }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          gh label create "ai-fix" --repo "$GITHUB_REPOSITORY" --color "FBCA04" --description "Autonomous fix needed" --force
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUM/labels" -f "labels[]=ai-fix" > /dev/null
+          if [ "$POST_COMMENT" != "true" ]; then
+            echo "An alert for $HEAD_SHA is already on PR #$PR_NUM."
+            exit 0
+          fi
+          FAILED_JOBS=()
+          while IFS= read -r job; do
+            [ -n "$job" ] && FAILED_JOBS+=(--failed-job "$job")
+          done < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100" --jq '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped" and .conclusion != null) | .name')
+          python3 tools/ops/release_audit_and_sync.py failure-alert --pr "$PR_NUM" --conclusion "$CONCLUSION" \
+            --run-url "$RUN_URL" --head-sha "$HEAD_SHA" --branch "$HEAD_REF" "${FAILED_JOBS[@]}" > alert.md
+          gh pr comment "$PR_NUM" --repo "$GITHUB_REPOSITORY" --body-file alert.md
+
+  autorelease-main:
+    name: "Cut Reproducible GitHub Release, Close Project #7 & Sync Drive"
+    needs: [autoland-cloud-branch, automerge-on-verify-green]
+    if: ${{ !cancelled() && ((github.event_name == 'push' && github.ref_name == 'main') || github.event_name == 'workflow_dispatch' || needs.autoland-cloud-branch.outputs.landed == 'true' || needs.automerge-on-verify-green.outputs.merged == 'true') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout latest main with tags"
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
+
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: "Detect Target Release Version & Check Idempotency"
+        id: detect
+        env:
+          GH_TOKEN: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+          HINT_VER: ${{ needs.autoland-cloud-branch.outputs.release_hint || needs.automerge-on-verify-green.outputs.release_hint }}
+        run: |
+          python3 - << 'PY'
+          import json, os, pathlib, re, subprocess, tomllib
+
+          raw = (os.environ.get("INPUT_TAG") or os.environ.get("HINT_VER") or "").strip()
+          ver = raw.lstrip("v") if raw else ""
+
+          if not ver:
+              msg = subprocess.check_output(["git", "log", "-1", "--pretty=%B"], text=True)
+              m = re.search(r"\[release:\s*v?(\d+\.\d+\.\d+)\]", msg, re.I)
+              if m:
+                  ver = m.group(1)
+
+          if not ver:
+              for toml_rel in ("plugins/github-multiagent/pyproject.toml", "pyproject.toml"):
+                  p = pathlib.Path(toml_rel)
+                  if p.is_file():
+                      doc = tomllib.loads(p.read_text(encoding="utf-8"))
+                      ver = doc.get("project", {}).get("version", "")
+                      if ver:
+                          break
+
+          if not ver and pathlib.Path("package.json").is_file():
+              ver = json.loads(pathlib.Path("package.json").read_text(encoding="utf-8")).get("version", "")
+
+          if not ver or not re.fullmatch(r"\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?", ver):
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                  out.write("should_release=false\n")
+              raise SystemExit(0)
+
+          tag = f"v{ver}"
+          force_dispatch = bool((os.environ.get("INPUT_TAG") or "").strip())
+          rel_check = subprocess.run(
+              ["gh", "release", "view", tag, "--json", "tagName,assets"],
+              capture_output=True, text=True
+          )
+          if rel_check.returncode == 0 and not force_dispatch:
+              assets = json.loads(rel_check.stdout).get("assets", [])
+              if any(a.get("name", "").endswith(".zip") for a in assets):
+                  with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                      out.write("should_release=false\n")
+                  raise SystemExit(0)
+
+          sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("should_release=true\n")
+              out.write(f"version={ver}\n")
+              out.write(f"tag={tag}\n")
+              out.write(f"main_sha={sha}\n")
+          PY
+
+      - name: "Verify main Tests (when triggered directly on main)"
+        if: steps.detect.outputs.should_release == 'true' && needs.autoland-cloud-branch.outputs.landed != 'true'
+        run: |
+          set -euo pipefail
+          if [ -d "tests" ] && find tests -name 'test*.py' | grep -q .; then
+            if [ -d "plugins/github-multiagent/skills/github-projects/scripts" ]; then
+              PYTHONPATH="plugins/github-multiagent/skills/github-projects/scripts${PYTHONPATH:+:$PYTHONPATH}" python3 -m unittest discover -s tests -v
+            elif [ -d "tests/multiagent" ]; then
+              # GUI3: the RAG suites need google-genai and hosted credentials; the release gate is tests/multiagent.
+              python3 -m unittest discover -s tests/multiagent -v
+            else
+              python3 -m unittest discover -s tests -v
+            fi
+          fi
+          if [ -f "tools/dev/doc_gen.py" ] && [ -f "tools/dev/repo_doctor.py" ]; then
+            PYTHONPATH="plugins/github-multiagent/skills/github-projects/scripts${PYTHONPATH:+:$PYTHONPATH}" python3 -m gh_multiagent docs --check --workspace .
+            PYTHONPATH="plugins/github-multiagent/skills/github-projects/scripts${PYTHONPATH:+:$PYTHONPATH}" python3 -m gh_multiagent doctor --strict --workspace .
+          fi
+
+      - name: "Build & Verify 2x Bit-Identical Reproducible Bundle (.zip + RELEASE-INFO.txt)"
+        id: bundle
+        if: steps.detect.outputs.should_release == 'true'
+        env:
+          VER: ${{ steps.detect.outputs.version }}
+          TAG: ${{ steps.detect.outputs.tag }}
+          MAIN_SHA: ${{ steps.detect.outputs.main_sha }}
+          REPO_SLUG: ${{ github.repository }}
+        run: |
+          python3 - << 'PY'
+          import hashlib, os, pathlib, subprocess, zipfile
+
+          ver = os.environ["VER"]
+          tag = os.environ["TAG"]
+          sha = os.environ["MAIN_SHA"]
+          repo_slug = os.environ["REPO_SLUG"]
+          repo_short = repo_slug.split("/")[1]
+          pkg_name = "github-multiagent" if pathlib.Path("plugins/github-multiagent").is_dir() else repo_short
+
+          dist = pathlib.Path("dist")
+          dist.mkdir(parents=True, exist_ok=True)
+          zip_path = dist / f"{pkg_name}-{tag}.zip"
+          info_path = dist / f"{pkg_name}-{tag}.RELEASE-INFO.txt"
+
+          rb = pathlib.Path("scripts/release_bundle.py")
+          used_script = False
+          if rb.is_file():
+              help_txt = subprocess.run(["python3", str(rb), "--help"], capture_output=True, text=True).stdout
+              cmd = ["python3", str(rb)]
+              if "output" in help_txt or "dist" in help_txt or "positional arguments" in help_txt:
+                  cmd.append(str(dist))
+              if "--verify-reproducible" in help_txt:
+                  cmd.append("--verify-reproducible")
+              if "--ref" in help_txt:
+                  cmd.extend(["--ref", sha])
+              if "--release-info" in help_txt:
+                  cmd.append("--release-info")
+              res = subprocess.run(cmd)
+              if res.returncode == 0:
+                  zips = sorted(dist.glob("*.zip"), key=lambda p: p.stat().st_mtime, reverse=True)
+                  if zips:
+                      zip_path = zips[0]
+                      used_script = True
+                  infos = sorted(dist.glob("*RELEASE-INFO*.txt"), key=lambda p: p.stat().st_mtime, reverse=True)
+                  if infos:
+                      info_path = infos[0]
+
+          def build_deterministic_zip(dest: pathlib.Path) -> str:
+              src_root = pathlib.Path("plugins/github-multiagent") if pathlib.Path("plugins/github-multiagent").is_dir() else pathlib.Path(".")
+              tracked = subprocess.check_output(["git", "ls-files", str(src_root)], text=True).splitlines()
+              files = sorted(
+                  pathlib.Path(f) for f in tracked
+                  if pathlib.Path(f).is_file() and not f.startswith("dist/")
+              )
+              with zipfile.ZipFile(dest, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+                  for fpath in files:
+                      rel = fpath.relative_to(src_root) if src_root != pathlib.Path(".") else fpath
+                      zi = zipfile.ZipInfo(f"{pkg_name}/{rel.as_posix()}", date_time=(1980, 1, 1, 0, 0, 0))
+                      zi.compress_type = zipfile.ZIP_DEFLATED
+                      zi.external_attr = (0o755 if os.access(fpath, os.X_OK) else 0o644) << 16
+                      zi.create_system = 3
+                      zf.writestr(zi, fpath.read_bytes())
+              return hashlib.sha256(dest.read_bytes()).hexdigest()
+
+          if not used_script or not zip_path.is_file():
+              tmp1, tmp2 = dist / "_repro_1.zip", dist / "_repro_2.zip"
+              h1, h2 = build_deterministic_zip(tmp1), build_deterministic_zip(tmp2)
+              if h1 != h2:
+                  raise RuntimeError(f"Reproducibility gate failed: {h1} != {h2}")
+              tmp1.replace(zip_path)
+              tmp2.unlink(missing_ok=True)
+
+          sha256 = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+          if not info_path.is_file():
+              commits = subprocess.check_output(["git", "log", "-10", "--pretty=format:- %h %s"], text=True).strip()
+              info_path.write_text(
+                  f"{pkg_name} {tag}\n\n"
+                  f"Release: https://github.com/{repo_slug}/releases/tag/{tag}\n"
+                  f"Asset: {zip_path.name} ({zip_path.stat().st_size:,} bytes)\n"
+                  f"SHA-256: {sha256}\n"
+                  f"Revision: {sha} (main)\n"
+                  f"Reproducible: 2x bit-identical SHA-256 verified in GitHub Actions\n\n"
+                  f"Recent commits:\n{commits}\n",
+                  encoding="utf-8",
+              )
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"zip_path={zip_path.as_posix()}\n")
+              out.write(f"info_path={info_path.as_posix()}\n")
+              out.write(f"sha256={sha256}\n")
+          PY
+
+      - name: "Build Release Matrix (core + schema packs, 2x reproducible)"
+        id: matrix
+        if: steps.detect.outputs.should_release == 'true'
+        continue-on-error: true
+        env:
+          VER: ${{ steps.detect.outputs.version }}
+          MAIN_SHA: ${{ steps.detect.outputs.main_sha }}
+        run: |
+          set -uo pipefail
+          if [ ! -f tools/build/__main__.py ]; then
+            echo "tools/build not present; using dist/ assets only."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if python3 -m tools.build --out-dir build/dist --version "$VER" --ref "$MAIN_SHA" --verify-reproducible; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "assets<<ASSET_LIST_EOF"
+              find build/dist -type f | sort
+              echo "ASSET_LIST_EOF"
+            } >> "$GITHUB_OUTPUT"
+          else
+            echo "Release matrix build failed; falling back to dist/ assets."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "Tag & Publish GitHub Release"
+        if: steps.detect.outputs.should_release == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
+          TAG: ${{ steps.detect.outputs.tag }}
+          MAIN_SHA: ${{ steps.detect.outputs.main_sha }}
+          ZIP_PATH: ${{ steps.bundle.outputs.zip_path }}
+          INFO_PATH: ${{ steps.bundle.outputs.info_path }}
+          SHA256: ${{ steps.bundle.outputs.sha256 }}
+          MATRIX_OK: ${{ steps.matrix.outputs.ok }}
+        run: |
+          set -euo pipefail
+          ASSETS=("$ZIP_PATH" "$INFO_PATH")
+          if [ "${MATRIX_OK:-false}" = "true" ]; then
+            ASSETS=()
+            for f in build/dist/*; do [ -f "$f" ] && ASSETS+=("$f"); done
+            for f in build/dist/packs/*.zip; do [ -f "$f" ] && ASSETS+=("$f"); done
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            git tag -a "$TAG" "$MAIN_SHA" -m "Release $TAG (SHA-256: $SHA256)"
+            git push origin "refs/tags/$TAG"
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+          else
+            gh release create "$TAG" "${ASSETS[@]}" \
+              --target "$MAIN_SHA" \
+              --title "$TAG" \
+              --generate-notes
+          fi
+
+      - name: "Clean Project #7 Views (lean-extendable 4-view profile)"
+        if: steps.detect.outputs.should_release == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN }}
+          GITHUB_CLASSIC_TOKEN: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN }}
+          HAS_PAT: ${{ (secrets.JUDGE_PAT || secrets.GH_TOKEN) != '' && 'true' || 'false' }}
+          PROJECT_NUM: ${{ inputs.project_number || env.DEFAULT_PROJECT_NUMBER }}
+        run: |
+          set -euo pipefail
+          if [ "$HAS_PAT" != "true" ]; then
+            echo "::warning title=SKIPPED_MISSING_SECRET::Neither JUDGE_PAT nor GH_TOKEN is configured; Project #$PROJECT_NUM views were not cleaned."
+            exit 0
+          fi
+          SCRIPTS="plugins/github-multiagent/skills/github-projects/scripts"
+          if [ -d "$SCRIPTS" ]; then export PYTHONPATH="$SCRIPTS${PYTHONPATH:+:$PYTHONPATH}"; fi
+          python3 -m gh_multiagent board --repo "$GITHUB_REPOSITORY" --board "delivery=$PROJECT_NUM" --board "planning=$PROJECT_NUM" --profile lean-extendable --apply --retire
+
+      - name: "Truthful Release Sync Audit (labels, milestone, Project #7, 4 Drive slots)"
+        id: audit
+        if: steps.detect.outputs.should_release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JUDGE_PAT: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN }}
+          GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
+          GDRIVE_ACCESS_TOKEN: ${{ secrets.GDRIVE_ACCESS_TOKEN }}
+          TAG: ${{ steps.detect.outputs.tag }}
+          MATRIX_OK: ${{ steps.matrix.outputs.ok }}
+          PROJECT_NUM: ${{ inputs.project_number || env.DEFAULT_PROJECT_NUMBER }}
+        run: |
+          set -uo pipefail
+          if [ ! -f tools/ops/release_audit_and_sync.py ]; then
+            echo "::warning title=SKIPPED::tools/ops/release_audit_and_sync.py is not in this repository; no sync audit."
+            echo "audit_rc=0" >> "$GITHUB_OUTPUT"
+            echo "audit_file=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          RELEASE_DIR="build/dist"
+          if [ "${MATRIX_OK:-false}" != "true" ]; then RELEASE_DIR="dist"; fi
+          mkdir -p build/dist
+          python3 tools/ops/release_audit_and_sync.py run-release-sync \
+            --repo "$GITHUB_REPOSITORY" --tag "$TAG" --project "$PROJECT_NUM" --workspace . \
+            --release-dir "$RELEASE_DIR" \
+            --out "build/dist/release-sync-audit-$TAG.json" \
+            --receipt "build/release-sync-receipt-$TAG.md" \
+            --step-summary "$GITHUB_STEP_SUMMARY"
+          RC=$?
+          echo "audit_rc=$RC" >> "$GITHUB_OUTPUT"
+          echo "audit_file=build/dist/release-sync-audit-$TAG.json" >> "$GITHUB_OUTPUT"
+
+      - name: "Attach release-sync-audit JSON (14th asset) & append the receipt to the Release notes"
+        if: steps.detect.outputs.should_release == 'true' && steps.audit.outputs.audit_file != ''
+        env:
+          GH_TOKEN: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
+          TAG: ${{ steps.detect.outputs.tag }}
+          AUDIT_FILE: ${{ steps.audit.outputs.audit_file }}
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" "$AUDIT_FILE" --clobber
+          gh release view "$TAG" --json body --jq .body > build/release-notes-old.md
+          python3 tools/ops/release_audit_and_sync.py merge-notes --notes build/release-notes-old.md \
+            --receipt "build/release-sync-receipt-$TAG.md" --out build/release-notes-new.md
+          gh release edit "$TAG" --notes-file build/release-notes-new.md
+
+      - name: "Fail the run when any audited side effect FAILED"
+        if: steps.detect.outputs.should_release == 'true' && steps.audit.outputs.audit_rc != '0'
+        env:
+          AUDIT_RC: ${{ steps.audit.outputs.audit_rc }}
+        run: |
+          echo "::error::The release sync audit recorded FAILED steps (exit $AUDIT_RC); see the receipt in the run summary and release notes."
+          exit 1

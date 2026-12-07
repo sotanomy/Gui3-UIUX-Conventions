@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "id": "test-driven",
+  "goal": {
+    "id": "test-driven",
+    "outcome": "Ship a behavior defined by executable examples",
+    "success": [
+      "An agreed example fails for the intended reason on the baseline.",
+      "The public entry point passes the examples and boundary cases."
+    ]
+  },
+  "projects": [
+    4,
+    5
+  ],
+  "milestone": "Ship a behavior defined by executable examples",
+  "strategy": "critical-path",
+  "planning_schemes": [
+    "test-driven"
+  ],
+  "board_types": [
+    "delivery",
+    "verification",
+    "implementation"
+  ],
+  "tasks": [
+    {
+      "key": "examples",
+      "title": "Specify behavior with a failing example",
+      "stage": "design",
+      "task_type": "verification",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "spec/examples/"
+      ],
+      "depends_on": [],
+      "acceptance": "Record the expected output, failure on baseline and a repeatable command. Keep the specification independently reviewable."
+    },
+    {
+      "key": "implement",
+      "title": "Implement the smallest change satisfying the examples",
+      "stage": "build",
+      "task_type": "verification",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "src/",
+        "tests/unit/"
+      ],
+      "depends_on": [
+        "examples"
+      ],
+      "acceptance": "Run the accepted examples and preserve pre-existing behavior outside the new cases."
+    },
+    {
+      "key": "acceptance",
+      "title": "Verify boundary cases through the public entry point",
+      "stage": "integrate",
+      "task_type": "verification",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "tests/acceptance/behavior/"
+      ],
+      "depends_on": [
+        "implement"
+      ],
+      "acceptance": "Run the user-facing entry point with the nominal, empty and boundary inputs and record the observed results."
+    }
+  ]
+}

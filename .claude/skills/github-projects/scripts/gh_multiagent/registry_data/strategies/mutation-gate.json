@@ -1,0 +1,14 @@
+{
+  "id": "mutation-gate",
+  "origin": "Diff-Scoped AST / Fault-Injection Adequacy Gate (GOV-COV-001)",
+  "default_tier": "L3",
+  "default_size": "M",
+  "gates": [
+    "gate-mutation"
+  ],
+  "steps": [
+    "1. Map every newly added guard, branch, or validator rule to a stable case ID.",
+    "2. Inject a deliberate fault (flip operator, drop field, corrupt state) and prove the new test catches it.",
+    "3. Restore clean implementation and verify passing + fault-rejection tests both execute in CI."
+  ]
+}

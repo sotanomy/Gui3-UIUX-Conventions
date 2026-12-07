@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/duongtu-codex/github-multiagent-plugin/registry/_schemas/types.schema.json",
+  "title": "github-multiagent registry/types primitive",
+  "description": "One JSON file per primitive in registry/types/; the file stem must equal `id`.",
+  "type": "object",
+  "required": [
+    "id",
+    "native_github_type",
+    "default_tier",
+    "default_size",
+    "description"
+  ],
+  "properties": {
+    "default_size": {
+      "enum": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "default_tier": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,38}$"
+    },
+    "native_github_type": {
+      "enum": [
+        "Epic",
+        "Task",
+        "Bug",
+        "Probe"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

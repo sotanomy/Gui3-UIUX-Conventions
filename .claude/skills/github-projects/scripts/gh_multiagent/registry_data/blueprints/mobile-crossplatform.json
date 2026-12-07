@@ -1,0 +1,30 @@
+{
+  "id": "mobile-crossplatform",
+  "extends": "base-software",
+  "title": "Mobile App Cross-Platform Scheme",
+  "domain": "mobile-apps",
+  "roles": [
+    "mobile-screen-builder",
+    "mobile-a11y-perf-qa"
+  ],
+  "types": [
+    "screen-flow",
+    "lifecycle-crash"
+  ],
+  "artifacts": [
+    "device-matrix-receipt"
+  ],
+  "strategies": [
+    "testing-pyramid"
+  ],
+  "accepted_test_runners": [
+    "./gradlew testDebugUnitTest",
+    "flutter test",
+    "npm test",
+    "xcodebuild test"
+  ],
+  "domain_invariants": [
+    "Screens survive process death, rotation and offline mode.",
+    "Controls enforce 48x48dp touch targets and accessibility labels."
+  ]
+}

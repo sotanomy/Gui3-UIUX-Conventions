@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "id": "performance-tuning",
+  "goal": {
+    "id": "performance-tuning",
+    "outcome": "Improve response time on a representative workload",
+    "success": [
+      "The baseline and candidate use the same dataset, machine class and measurement protocol.",
+      "The candidate meets the chosen latency target and stays inside its resource budget."
+    ]
+  },
+  "projects": [
+    4,
+    5
+  ],
+  "milestone": "Improve response time on a representative workload",
+  "strategy": "critical-path",
+  "planning_schemes": [
+    "performance-tuning"
+  ],
+  "board_types": [
+    "delivery",
+    "benchmarks",
+    "implementation",
+    "verification"
+  ],
+  "tasks": [
+    {
+      "key": "baseline",
+      "title": "Record the baseline and a performance budget",
+      "stage": "research",
+      "task_type": "benchmark",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "research"
+      ],
+      "recommended_models": [
+        "gpt-6.2-astra",
+        "gemini-4-neon",
+        "claude-opus-5-5"
+      ],
+      "paths": [
+        "benchmarks/baseline/"
+      ],
+      "depends_on": [],
+      "acceptance": "Pin the workload, sample size, warmup, latency percentiles, resource budget and repeat-to-repeat variation."
+    },
+    {
+      "key": "optimize",
+      "title": "Optimize the measured bottleneck",
+      "stage": "build",
+      "task_type": "benchmark",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-astra",
+        "gemini-4-neon",
+        "claude-opus-5-5"
+      ],
+      "paths": [
+        "src/",
+        "benchmarks/candidate/"
+      ],
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "Change one identified bottleneck and report the candidate using the baseline protocol."
+    },
+    {
+      "key": "budget",
+      "title": "Verify the gain and check for regressions",
+      "stage": "review",
+      "task_type": "verification",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "gpt-6.2-sol",
+        "gemini-4-hydrogen",
+        "claude-sonnet-5-5"
+      ],
+      "paths": [
+        "benchmarks/verification/"
+      ],
+      "depends_on": [
+        "optimize"
+      ],
+      "acceptance": "Repeat measurements on independent runs and report both the latency distribution and resource consumption."
+    }
+  ]
+}

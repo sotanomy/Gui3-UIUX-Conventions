@@ -1,0 +1,70 @@
+{
+  "id": "kernel-patch-lifecycle",
+  "title": "Linux Kernel Patch-Series Lifecycle",
+  "initial_state": "RFC / Draft",
+  "states": [
+    {
+      "name": "RFC / Draft",
+      "slug": "rfc-draft",
+      "category": "backlog",
+      "color": "6E7781"
+    },
+    {
+      "name": "Ready for Patch",
+      "slug": "ready-for-patch",
+      "category": "todo",
+      "color": "1D76DB"
+    },
+    {
+      "name": "Driver / KUnit Dev",
+      "slug": "driver-kunit-dev",
+      "category": "in_progress",
+      "color": "0E8A16"
+    },
+    {
+      "name": "Maintainer & KASAN Review",
+      "slug": "maintainer-kasan-review",
+      "category": "review",
+      "color": "8250DF"
+    },
+    {
+      "name": "Queued in -next / Merged",
+      "slug": "merged-next",
+      "category": "done",
+      "color": "246BCE"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "RFC / Draft",
+      "to": "Ready for Patch",
+      "trigger": "dt-abi-locked",
+      "gates": [
+        "gate-dt-binding-check"
+      ]
+    },
+    {
+      "from": "Ready for Patch",
+      "to": "Driver / KUnit Dev",
+      "trigger": "worktree-claim",
+      "gates": []
+    },
+    {
+      "from": "Driver / KUnit Dev",
+      "to": "Maintainer & KASAN Review",
+      "trigger": "patch-posted",
+      "gates": [
+        "gate-checkpatch",
+        "gate-kunit"
+      ]
+    },
+    {
+      "from": "Maintainer & KASAN Review",
+      "to": "Queued in -next / Merged",
+      "trigger": "acked-by-maintainer",
+      "gates": [
+        "gate-kasan-lockdep"
+      ]
+    }
+  ]
+}

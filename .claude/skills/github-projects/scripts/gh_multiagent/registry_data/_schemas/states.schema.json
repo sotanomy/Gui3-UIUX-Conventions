@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/duongtu-codex/github-multiagent-plugin/registry/_schemas/states.schema.json",
+  "title": "github-multiagent registry/states primitive",
+  "description": "One JSON file per primitive in registry/states/; the file stem must equal `id`.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "initial_state",
+    "states",
+    "transitions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,38}$"
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "slug",
+          "category"
+        ],
+        "properties": {
+          "category": {
+            "enum": [
+              "backlog",
+              "todo",
+              "in_progress",
+              "review",
+              "blocked",
+              "done"
+            ]
+          }
+        }
+      }
+    },
+    "title": {
+      "type": "string"
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

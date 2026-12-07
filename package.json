@@ -1,6 +1,7 @@
 {
   "name": "gui3-uiux-conventions",
   "private": true,
+  "version": "0.6.0",
   "description": "Developer commands for the GUI3 package source repository",
   "engines": {
     "node": ">=22.13.0"
@@ -12,6 +13,9 @@
     "test": "node tools/repository/package-workflow.mjs check && node --test tools/repository/package-workflow.test.mjs tools/repository/doctor.test.mjs",
     "verify:release": "node tools/repository/run-python.mjs tools/repository/verify-release.py",
     "verify:release:test": "node --test tools/repository/verify-release.test.mjs",
-    "package": "node tools/repository/package-workflow.mjs package"
+    "package": "node tools/repository/package-workflow.mjs package",
+    "verify:atlas": "npm --prefix packages/gui3-atlas-framework run test:atlas && node packages/gui3-atlas-framework/src/specimens/engineering/gov-cov-001.mjs",
+    "verify:multiagent": "node tools/repository/run-python.mjs tests/multiagent/run_all.py",
+    "verify:all": "node tools/repository/package-workflow.mjs check && npm test && npm run verify:release:test && npm run verify:atlas && npm run verify:multiagent"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "id": "contract-first",
+  "origin": "Consumer-Driven Contracts + Runnable Mock-Stub Decoupling (`[DECOUPLES #N]`)",
+  "default_tier": "L3",
+  "default_size": "M",
+  "gates": [
+    "gate-contract-tests"
+  ],
+  "steps": [
+    "1. Commit machine-checked schema (`github-feature-contract.json` / OpenAPI / typed interface) and fixture payloads first.",
+    "2. Commit runnable `mock-stub` seam (`[DECOUPLES #N]`) so producer and consumer subagents build simultaneously with 0ms wait.",
+    "3. Verify both sides pass the shared contract fixture suite before integration."
+  ]
+}

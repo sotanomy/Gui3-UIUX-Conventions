@@ -1,0 +1,3162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/duongtu-codex/github-multiagent-plugin/schemas/github-feature-contract.json",
+  "title": "Unified GitHub Multiagent v0.7.0 Superset Schema: 4-Host Subagent Scaffolder, Project/Repo Orchestration, Ponytail Ladder & Lock-Free Multi-Agent-Group Contract",
+  "contract_version": "2.5.0-polyglot-gui3-orchestration",
+  "plugin_version": "0.15.0",
+  "human_involvement_policy": {
+    "mode": "tokens_and_keys_only",
+    "allowed_manual_scope": [
+      "actions_secrets_entry",
+      "copilot_mcp_secrets_entry"
+    ],
+    "required_actions_secrets": [
+      "JUDGE_PAT",
+      "ANTHROPIC_API_KEY",
+      "OPENAI_API_KEY"
+    ],
+    "optional_actions_secrets": [
+      "GEMINI_API_KEY",
+      "GDRIVE_SA_JSON"
+    ],
+    "automated_via_api": [
+      "master_project_provisioning",
+      "saved_view_lenses_and_board_topology",
+      "intent_broadcast_and_optimistic_group_leases",
+      "preflight_conflict_rebase_and_merge_all",
+      "repository_merge_settings",
+      "default_branch_ruleset",
+      "contracted_labels_sync",
+      "prr_and_quorum_automerge",
+      "post_merge_queue_and_ledger_reconcile"
+    ],
+    "hosted_sessions_native_auth": [
+      "google-antigravity",
+      "openai-codex",
+      "claude-code",
+      "github-copilot"
+    ],
+    "actions_keys_are_optional_addons": true
+  },
+  "planning_methodology_contract": {
+    "allowed_executable_schemes": [
+      "bottom-up",
+      "test-driven",
+      "rolling-release",
+      "release-readiness",
+      "bug-triage",
+      "parallel-delivery",
+      "paired-delivery",
+      "kanban-flow",
+      "incremental-migration",
+      "performance-tuning",
+      "contract-first",
+      "tiered-routing",
+      "research",
+      "architecture",
+      "risk-first",
+      "research-comparison",
+      "sprint-planning",
+      "product-discovery",
+      "preflight-sweep",
+      "multi-group-swarm",
+      "ponytail-simplify",
+      "work-stealing-harvest",
+      "prr-plan",
+      "board-development",
+      "full-auto-swarm",
+      "gui3-paired-atlas",
+      "gov-cov-001-gate",
+      "cross-host-quad-swarm"
+    ],
+    "disallowed_untestable_only_schemes": [
+      "top-down"
+    ],
+    "task_testability_rule": "Every non-manual task must own concrete repository file paths and specify a deterministic verification command in `test_command` or acceptance that invokes an accepted test runner or plugin CLI check; empty and no-op (`echo`, `true`, `:`) commands are rejected.",
+    "accepted_test_runners": [
+      "unittest",
+      "pytest",
+      "node --test",
+      "npm test",
+      "npm run check",
+      "npm run verify:all",
+      "pnpm verify:all",
+      "npx playwright test",
+      "vitest",
+      "jest",
+      "cargo test",
+      "go test"
+    ]
+  },
+  "project_boards": {
+    "board_profiles": {
+      "lean-extendable": {
+        "selector": "board_profile: \"lean-extendable\" in a v2 plan with project_roles",
+        "views": [
+          {
+            "name": "01 · Active Milestone & Wave Flow",
+            "layout": "board",
+            "role": "delivery",
+            "filter": "is:open -status:Backlog"
+          },
+          {
+            "name": "02 · Parallel Ready Queue",
+            "layout": "table",
+            "role": "delivery",
+            "filter": "is:issue is:open status:Todo -label:agent-blocked -label:agent-manual"
+          },
+          {
+            "name": "03 · Upcoming Milestones & Roadmap",
+            "layout": "roadmap",
+            "role": "planning",
+            "filter": "is:issue label:agent-plan"
+          },
+          {
+            "name": "04 · Ideas, Backlog & Human Vault",
+            "layout": "table",
+            "role": "planning",
+            "filter": "is:open label:type-idea,type-discovery,agent-manual,human-setup,needs-human"
+          }
+        ],
+        "per_goal_view_copies": false,
+        "foreign_views": "Owner and extension views are never retired.",
+        "view_gc": {
+          "function": "project_views.view_gc_plan",
+          "github_view_limit": 50,
+          "headroom": 10,
+          "target_max_views": 40,
+          "retires": "Obsolete plugin-owned per-goal copies first, then legacy views of other profiles, oldest first, only as many as needed before views are created.",
+          "never_retires": [
+            "foreign views",
+            "views in the active profile",
+            "views an open plan's handoff uses"
+          ]
+        },
+        "update_view_number_in_place": 1,
+        "retires_legacy_views": "Every standard-profile (D1..D11, P1..P6) and VIEW_TYPES title in the taxonomy's retirable_legacy_plugin_views, plus per-goal copies, with board --profile lean-extendable --apply --retire."
+      }
+    },
+    "fields": {
+      "Status": {
+        "data_type": "SINGLE_SELECT",
+        "options": [
+          "Todo",
+          "In Progress",
+          "Done"
+        ],
+        "queue_state_map": {
+          "ready": "Todo",
+          "blocked": "Todo",
+          "manual": "Todo",
+          "doing": "In Progress",
+          "review": "In Progress",
+          "accepted": "Done"
+        },
+        "native_issue_statuses": [
+          "Backlog",
+          "Todo",
+          "In progress",
+          "In review",
+          "Done",
+          "Not planned",
+          "Duplicate"
+        ]
+      },
+      "Tier": {
+        "data_type": "SINGLE_SELECT",
+        "options": [
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "Role": {
+        "data_type": "SINGLE_SELECT",
+        "options": [
+          "squad-marshal",
+          "conflict-sweeper",
+          "ponytail-auditor",
+          "debt-harvester",
+          "contract-mocker",
+          "telemetry-calibrator",
+          "triage-router",
+          "research-prober",
+          "dag-architect",
+          "board-steward",
+          "spec-author",
+          "cone-builder",
+          "integrator",
+          "prr-reviewer",
+          "breaker-saboteur",
+          "ddmin-bisector",
+          "formal-prover",
+          "release-captain"
+        ]
+      },
+      "Risk_Class": {
+        "data_type": "SINGLE_SELECT",
+        "options": [
+          "R0-isolated",
+          "R1-module",
+          "R2-cross-module",
+          "R3-public-contract",
+          "R4-control-plane"
+        ]
+      },
+      "Agent_Group": {
+        "data_type": "TEXT",
+        "pattern": "^[a-z0-9-]+#[a-z0-9-]+(?:\\|ttl=[0-9TZ:-]+)?$",
+        "description": "Optimistic non-blocking group lease stamp, e.g. `claude-code#g1|ttl=2026-12-06T13:00:00Z`."
+      },
+      "Ponytail_Mode": {
+        "data_type": "SINGLE_SELECT",
+        "options": [
+          "lite",
+          "full",
+          "ultra",
+          "off"
+        ]
+      }
+    },
+    "layouts": [
+      "board",
+      "table",
+      "roadmap"
+    ],
+    "status_updates": {
+      "statuses": [
+        "ON_TRACK",
+        "AT_RISK",
+        "COMPLETE"
+      ],
+      "max_body_bytes": 4096
+    },
+    "views": {
+      "delivery": {
+        "title": "All goal work",
+        "role": "delivery",
+        "layout": "board",
+        "label": "",
+        "qualifiers": ""
+      },
+      "architecture": {
+        "title": "Architecture",
+        "role": "delivery",
+        "layout": "board",
+        "label": "type-architecture",
+        "qualifiers": ""
+      },
+      "decisions": {
+        "title": "Decisions",
+        "role": "planning",
+        "layout": "table",
+        "label": "stage-design",
+        "qualifiers": ""
+      },
+      "research": {
+        "title": "Research evidence",
+        "role": "planning",
+        "layout": "table",
+        "label": "stage-research",
+        "qualifiers": ""
+      },
+      "implementation": {
+        "title": "Implementation",
+        "role": "delivery",
+        "layout": "board",
+        "label": "stage-build",
+        "qualifiers": ""
+      },
+      "integration": {
+        "title": "Integration",
+        "role": "delivery",
+        "layout": "board",
+        "label": "stage-integrate",
+        "qualifiers": ""
+      },
+      "peer-review": {
+        "title": "Peer review",
+        "role": "delivery",
+        "layout": "board",
+        "label": "agent-review",
+        "qualifiers": ""
+      },
+      "release-roadmap": {
+        "title": "Release roadmap",
+        "role": "planning",
+        "layout": "roadmap",
+        "label": "stage-release",
+        "qualifiers": ""
+      },
+      "discovery": {
+        "title": "Product discovery",
+        "role": "planning",
+        "layout": "table",
+        "label": "type-discovery",
+        "qualifiers": ""
+      },
+      "defects": {
+        "title": "Defect triage",
+        "role": "delivery",
+        "layout": "board",
+        "label": "type-defect",
+        "qualifiers": ""
+      },
+      "verification": {
+        "title": "Verification",
+        "role": "delivery",
+        "layout": "board",
+        "label": "type-verification",
+        "qualifiers": ""
+      },
+      "migration": {
+        "title": "Migration batches",
+        "role": "delivery",
+        "layout": "board",
+        "label": "type-migration",
+        "qualifiers": ""
+      },
+      "benchmarks": {
+        "title": "Performance benchmarks",
+        "role": "planning",
+        "layout": "table",
+        "label": "type-benchmark",
+        "qualifiers": ""
+      },
+      "readiness": {
+        "title": "Release readiness",
+        "role": "delivery",
+        "layout": "board",
+        "label": "type-readiness",
+        "qualifiers": ""
+      },
+      "sprint-scope": {
+        "title": "Sprint scope",
+        "role": "planning",
+        "layout": "table",
+        "label": "type-sprint",
+        "qualifiers": ""
+      },
+      "retrospective": {
+        "title": "Retrospective",
+        "role": "planning",
+        "layout": "table",
+        "label": "stage-replan",
+        "qualifiers": ""
+      },
+      "ready": {
+        "title": "Ready to pull",
+        "role": "delivery",
+        "layout": "board",
+        "label": "",
+        "qualifiers": "is:open status:Todo -label:agent-blocked -label:agent-manual"
+      },
+      "blocked": {
+        "title": "Waiting on dependencies",
+        "role": "delivery",
+        "layout": "board",
+        "label": "agent-blocked",
+        "qualifiers": ""
+      },
+      "human-gates": {
+        "title": "Human decisions",
+        "role": "planning",
+        "layout": "table",
+        "label": "agent-manual",
+        "qualifiers": ""
+      },
+      "quorum-escalations": {
+        "title": "Quorum escalations",
+        "role": "planning",
+        "layout": "table",
+        "label": "needs-human",
+        "qualifiers": ""
+      },
+      "preflight-sweep": {
+        "title": "00a · Pre-Flight Conflict Sweep & Intent Beacons",
+        "role": "delivery",
+        "layout": "board",
+        "label": "",
+        "qualifiers": "is:open label:intent-active,type-sweep,ai-fix"
+      },
+      "ponytail-cuts": {
+        "title": "02b · Ponytail Audit, Shortcut Debt & Cuts",
+        "role": "planning",
+        "layout": "table",
+        "label": "",
+        "qualifiers": "is:open label:type-debt,type-simplify"
+      }
+    }
+  },
+  "issue_types": {
+    "allowed": [
+      "Epic",
+      "Plan",
+      "Probe",
+      "Task",
+      "Invariant",
+      "Bug"
+    ],
+    "leaf_only": [
+      "Probe",
+      "Invariant"
+    ],
+    "plan_parent_type": "Epic",
+    "plan_task_type": "Task"
+  },
+  "labels": {
+    "max_length": 50,
+    "static": {
+      "agent-plan": {
+        "color": "1D76DB",
+        "description": "Dispatched plan parent Epic issue"
+      },
+      "agent-task": {
+        "color": "246BCE",
+        "description": "Managed worker task issue"
+      },
+      "agent-blocked": {
+        "color": "A36B28",
+        "description": "Task waiting on native issue or queue prerequisites"
+      },
+      "agent-review": {
+        "color": "8250DF",
+        "description": "Submitted PR awaiting independent or quorum review"
+      },
+      "agent-manual": {
+        "color": "BD7044",
+        "description": "Human-owned token or credential bootstrap task"
+      },
+      "quorum-approved": {
+        "color": "0E8A16",
+        "description": "Unanimous multi-vendor Quorum Gate passed"
+      },
+      "ai-fix": {
+        "color": "FBCA04",
+        "description": "Autonomous self-fix round requested by Quorum Gate"
+      },
+      "fix-round-1": {
+        "color": "FEF2C0",
+        "description": "Autonomous repair attempt 1 of 3"
+      },
+      "fix-round-2": {
+        "color": "F9D0C4",
+        "description": "Autonomous repair attempt 2 of 3"
+      },
+      "fix-round-3": {
+        "color": "E99695",
+        "description": "Autonomous repair attempt 3 of 3 (final)"
+      },
+      "needs-human": {
+        "color": "D93F0B",
+        "description": "Protected control-plane/L5 path or 3-round retry cap reached"
+      },
+      "intent-active": {
+        "color": "0052CC",
+        "description": "Live multi-agent-group Intent Broadcast & optimistic TTL lease"
+      },
+      "human-setup": {
+        "color": "F5C451",
+        "description": "Owner action in repository settings."
+      }
+    },
+    "prefixed": {
+      "goal-": {
+        "pattern": "^goal-[a-z0-9][a-z0-9-]{0,44}$",
+        "color": "195440"
+      },
+      "stage-": {
+        "values": [
+          "preflight",
+          "design",
+          "research",
+          "build",
+          "integrate",
+          "review",
+          "release",
+          "replan"
+        ],
+        "color": "675193"
+      },
+      "complexity-": {
+        "values": [
+          "xs",
+          "s",
+          "m",
+          "l",
+          "xl"
+        ],
+        "color": "8B673B"
+      },
+      "tier-": {
+        "values": [
+          "l1",
+          "l2",
+          "l3",
+          "l4",
+          "l5"
+        ],
+        "colors": {
+          "l1": "9BD6AE",
+          "l2": "64B5CD",
+          "l3": "5A83D1",
+          "l4": "9A77C9",
+          "l5": "CA6B69"
+        }
+      },
+      "type-": {
+        "values": [
+          "idea",
+          "epic",
+          "feature",
+          "architecture",
+          "discovery",
+          "defect",
+          "verification",
+          "migration",
+          "benchmark",
+          "security",
+          "refactor",
+          "simplify",
+          "debt",
+          "stub",
+          "sweep",
+          "readiness",
+          "sprint",
+          "board-dev",
+          "prr"
+        ],
+        "color": "39735D"
+      },
+      "model-": {
+        "values": [
+          "gpt-6-luna",
+          "gpt-6.1-sol",
+          "gpt-6.2-sol",
+          "gpt-6.2-astra",
+          "claude-haiku-5-5",
+          "claude-sonnet-5-5",
+          "claude-opus-5-5",
+          "claude-fable-5-2",
+          "gemini-3.8-flash",
+          "gemini-4-hydrogen",
+          "gemini-4-argon",
+          "gemini-4-carbon",
+          "gemini-4-neon",
+          "kimi-k2.7-code",
+          "kimi-k3",
+          "kimi-k3-256k",
+          "kimi-k3.1-pro",
+          "kimi-k3.1-pro-highspeed"
+        ],
+        "color": "5A7691"
+      },
+      "group-": {
+        "pattern": "^group-[a-z0-9][a-z0-9-]{0,43}$",
+        "color": "1B7F79"
+      },
+      "ponytail-": {
+        "values": [
+          "lite",
+          "full",
+          "ultra",
+          "r0-yagni",
+          "r1-reuse",
+          "r2-stdlib",
+          "r3-native",
+          "r4-dep",
+          "r5-oneline",
+          "r6-mvp"
+        ],
+        "color": "2F4F4F"
+      },
+      "role-": {
+        "values": [
+          "squad-marshal",
+          "conflict-sweeper",
+          "ponytail-auditor",
+          "debt-harvester",
+          "contract-mocker",
+          "telemetry-calibrator",
+          "triage-router",
+          "research-prober",
+          "dag-architect",
+          "board-steward",
+          "spec-author",
+          "cone-builder",
+          "integrator",
+          "prr-reviewer",
+          "breaker-saboteur",
+          "ddmin-bisector",
+          "formal-prover",
+          "release-captain",
+          "gui3-workbench-builder",
+          "gov-cov-001-steward",
+          "gui3-atlas-integrator",
+          "gui3-visual-browser-qa"
+        ],
+        "color": "006B75"
+      },
+      "diff-": {
+        "values": [
+          "mechanical",
+          "merge-conflict-entangled",
+          "bloat-overengineered",
+          "multi-group-contention",
+          "wide-context",
+          "concurrency-state",
+          "adversarial-security",
+          "ambiguous-fog",
+          "combinatorial-graph",
+          "performance-critical",
+          "formal-proof",
+          "cross-repo-coordination"
+        ],
+        "color": "5319E7"
+      },
+      "risk-": {
+        "values": [
+          "r0",
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "color": "B60205"
+      },
+      "strategy-": {
+        "values": [
+          "tdd-red-green",
+          "testing-pyramid",
+          "property-fuzz",
+          "characterization-golden",
+          "mutation-gate",
+          "spec-by-example",
+          "contract-first",
+          "adr-rfc",
+          "design-by-contract",
+          "formal-lean4",
+          "ponytail-simplify",
+          "strangler-fig",
+          "expand-contract",
+          "mikado-graph",
+          "ddmin-scientific",
+          "adversarial-redteam",
+          "ab-same-vm-bench",
+          "parallel-cones",
+          "walking-skeleton",
+          "prr-release-train"
+        ],
+        "color": "0E8A16"
+      },
+      "pyr-": {
+        "values": [
+          "unit",
+          "integration",
+          "contract",
+          "property",
+          "visual-a11y",
+          "e2e-smoke",
+          "formal"
+        ],
+        "color": "1D76DB"
+      },
+      "spec-": {
+        "values": [
+          "json-schema",
+          "adr",
+          "rfc",
+          "bdd-gherkin",
+          "api-openapi",
+          "state-machine",
+          "ui-atlas",
+          "lean4"
+        ],
+        "color": "0052CC"
+      }
+    },
+    "workflow_exclusion_regex": "^(?:(?:agent|goal|group|ponytail|stage|complexity|model|tier|type|role|diff|risk|strategy|pyr|spec|quorum|fix-round)-|(?:intent-active|ai-fix|needs-human|human-setup)$)",
+    "taxonomy_source": {
+      "file": "sota-taxonomy-and-strategies.json",
+      "schema_revision": "2.6.0-unified-sota-strategies-and-lean-board",
+      "rule": "tag_families and core_labels in the taxonomy are the single source of truth; contract.py --self-check fails when labels.prefixed or labels.static drift from it."
+    }
+  },
+  "markers_and_payloads": {
+    "task_marker_regex": "^<!-- github-multiagent ([a-z0-9][a-z0-9-]{0,59})/([a-z0-9][a-z0-9-]{0,59}) -->$",
+    "plan_parent_marker_regex": "^<!-- github-multiagent-plan ([a-z0-9][a-z0-9-]{0,59}) -->$",
+    "release_assets_marker_prefix": "<!-- github-multiagent release-assets ",
+    "closing_reference_regex": "\\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?)\\s+(?:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)?#[1-9][0-9]*\\b",
+    "quorum_verdict": {
+      "required": [
+        "approve",
+        "blocking_issues"
+      ],
+      "optional": [
+        "skipped",
+        "vendor",
+        "model",
+        "risk_class",
+        "ponytail_rung",
+        "rollback_verified",
+        "four_clause_findings"
+      ]
+    }
+  },
+  "workflow_types": {
+    "verify-ci": {
+      "check_context": "Verify plugin",
+      "allowed_events": [
+        "push",
+        "pull_request",
+        "pull_request_review",
+        "workflow_dispatch"
+      ],
+      "max_permissions": {
+        "contents": "read",
+        "pull-requests": "read"
+      }
+    },
+    "quorum-gate": {
+      "job_id": "quorum-gate",
+      "check_context": "quorum-gate",
+      "allowed_events": [
+        "pull_request"
+      ],
+      "required_pr_types": [
+        "opened",
+        "synchronize",
+        "reopened",
+        "ready_for_review"
+      ],
+      "permissions": {
+        "contents": "write",
+        "pull-requests": "write",
+        "issues": "write"
+      },
+      "required_secrets": [
+        "JUDGE_PAT",
+        "ANTHROPIC_API_KEY",
+        "OPENAI_API_KEY"
+      ]
+    },
+    "queue-reconcile": {
+      "job_id": "reconcile-multiagent-queue",
+      "allowed_events": [
+        "pull_request"
+      ],
+      "required_pr_types": [
+        "closed"
+      ],
+      "permissions": {
+        "contents": "write",
+        "pull-requests": "write",
+        "issues": "write"
+      },
+      "required_secrets": [
+        "JUDGE_PAT"
+      ]
+    },
+    "source-automation": {
+      "allowed_events": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "permissions": {
+        "contents": "read",
+        "actions": "read"
+      }
+    },
+    "release-publish": {
+      "allowed_events": [
+        "push",
+        "workflow_dispatch",
+        "workflow_run"
+      ],
+      "permissions": {
+        "contents": "write",
+        "issues": "write",
+        "pull-requests": "write",
+        "checks": "read",
+        "actions": "read"
+      }
+    },
+    "wave-cascade": {
+      "job_id": "cascade-next-wave",
+      "allowed_events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "required_pr_types": [
+        "closed"
+      ],
+      "permissions": {
+        "contents": "write",
+        "pull-requests": "write",
+        "issues": "write"
+      },
+      "required_secrets": []
+    },
+    "pit-crew": {
+      "allowed_events": [
+        "push",
+        "release",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "permissions": {
+        "contents": "write",
+        "issues": "write"
+      }
+    },
+    "polyglot-sidecar": {
+      "allowed_events": [
+        "push",
+        "release",
+        "schedule",
+        "workflow_dispatch",
+        "workflow_run"
+      ],
+      "forbidden_events": [
+        "pull_request",
+        "pull_request_target",
+        "pull_request_review",
+        "issues",
+        "issue_comment"
+      ],
+      "permissions": {
+        "contents": "write",
+        "actions": "read"
+      }
+    },
+    "cone-worker": {
+      "allowed_events": [
+        "workflow_dispatch"
+      ],
+      "forbidden_events": [
+        "pull_request",
+        "pull_request_target",
+        "pull_request_review",
+        "issues",
+        "issue_comment"
+      ],
+      "permissions": {
+        "contents": "write",
+        "pull-requests": "write"
+      }
+    }
+  },
+  "delivery_and_ruleset": {
+    "delivery_merge_modes": [
+      "after-review",
+      "quorum-auto"
+    ],
+    "quorum_allowed_merge_methods": [
+      "squash"
+    ],
+    "required_approving_review_count": 0,
+    "required_status_checks": [
+      "Verify plugin",
+      "quorum-gate"
+    ],
+    "protected_paths": [
+      ".github/**",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "rules/**",
+      "cursor-rules/**",
+      "scripts/repo_settings.py",
+      ".env*",
+      "*.spec.lean",
+      ".claude/agents/**",
+      ".codex/**",
+      "agents/**"
+    ]
+  },
+  "baseline_shipped_release": {
+    "tag": "v0.6.0",
+    "commit": "4961d75f75b6e1694b02a19a9ef2df5d8079fd6e",
+    "zip_sha256": "b432b11e78ec17269be7d5001c29c65480d7778e53212989744ea8dec7f2dee6",
+    "unit_tests_passing": 341
+  },
+  "schema_revision": "2.4.0-four-host-orchestration",
+  "sota_foundations": {
+    "ponytail_simplicity_ladder": {
+      "source": "https://github.com/DietrichGebert/ponytail",
+      "motto": "Lazy about the solution, never about reading. The best code is the code you never wrote.",
+      "intensity_modes": [
+        "lite",
+        "full",
+        "ultra",
+        "off"
+      ],
+      "default_mode": "full",
+      "pre_write_reading_rule": "Read the task and trace every place the change touches (callers, tests, fixtures, config, exports, production load) BEFORE picking a rung.",
+      "rungs": [
+        {
+          "rung": "R0-yagni",
+          "order": 0,
+          "rule": "Does this need to exist? Skip unrequested features, flags, and speculative flexibility; name skipped scope in 1 line."
+        },
+        {
+          "rung": "R1-codebase-reuse",
+          "order": 1,
+          "rule": "Already in this codebase (helper, module, service, pattern)? Reuse it in surrounding house style."
+        },
+        {
+          "rung": "R2-stdlib",
+          "order": 2,
+          "rule": "Does the language standard library solve it (`json`, `re`, `ast`, `fnmatch`, `difflib`, `unittest`, `urllib`)? Use stdlib."
+        },
+        {
+          "rung": "R3-native-platform",
+          "order": 3,
+          "rule": "Does GitHub / OS / browser provide it natively (Project V2 fields, Saved Views, Sub-Issues, Rulesets, `--squash --auto`)? Use native."
+        },
+        {
+          "rung": "R4-installed-dep",
+          "order": 4,
+          "rule": "Does an already-installed dependency solve it? Never add a new package for a few lines."
+        },
+        {
+          "rung": "R5-one-line",
+          "order": 5,
+          "rule": "Can it be one clear line a reader understands at a glance? Write one line."
+        },
+        {
+          "rung": "R6-minimum-viable",
+          "order": 6,
+          "rule": "Otherwise write the smallest complete code that works."
+        }
+      ],
+      "never_cut_guards": [
+        "trust_boundary_validation",
+        "data_loss_and_corruption_guards",
+        "security_and_secret_isolation",
+        "accessibility_and_cli_ergonomics",
+        "one_deterministic_test_per_risky_branch_loop_or_parser"
+      ],
+      "shortcut_marker_convention": {
+        "token": "shortcut:",
+        "format": "shortcut: <deliberate simplification and concrete trigger to revisit>",
+        "harvest_command": "git grep -n 'shortcut:'"
+      },
+      "four_clause_review_schema": {
+        "required_fields": [
+          "location",
+          "what_it_does",
+          "what_goes_wrong",
+          "how_to_fix",
+          "cost_of_inaction"
+        ]
+      },
+      "mandatory_completion_footer": {
+        "required_lines": [
+          "Skipped/Unchecked",
+          "Known Risk / Shortcuts"
+        ]
+      }
+    },
+    "lock_free_multi_group_coordination": {
+      "theories": [
+        "CALM Theorem (Coordination-Free Monotonic Progress)",
+        "Stigmergic Blackboard Intent Broadcasts (`[INTENT-BROADCAST]`)",
+        "Optimistic TTL Leases (`lease_ttl_minutes: 20`, zero blocking mutexes)",
+        "Cilk Work-Stealing & Consumer-Driven Stub Decoupling (`mock-stub`)"
+      ],
+      "supported_multi_agent_hosts": {
+        "claude-code": {
+          "subagent_mechanism": "Parallel `Task` subagents + isolated `git worktree` slots",
+          "typical_group_width": 4
+        },
+        "openai-codex": {
+          "subagent_mechanism": "Parallel cloud/CLI sandbox tasks synced via Master Project #1",
+          "typical_group_width": 4
+        },
+        "google-antigravity": {
+          "subagent_mechanism": "Parallel asynchronous subagents + Workspace/Drive bridge",
+          "typical_group_width": 4
+        },
+        "github-copilot": {
+          "subagent_mechanism": "Cloud Coding Agent + Agent Merge + Copilot Reviewer",
+          "typical_group_width": 3
+        },
+        "kimi-claw": {
+          "subagent_mechanism": "CLI high-speed worker pool (`kimi-k3.1-pro` + `kimi-k2.7-code`)",
+          "typical_group_width": 3
+        },
+        "gemini-cli": {
+          "subagent_mechanism": "1M-context lead (`gemini-4-carbon`/`neon`) + Flash leaf subagents",
+          "typical_group_width": 3
+        }
+      },
+      "mandatory_init_sequence": [
+        {
+          "step": 0,
+          "id": "broadcast-intent-first",
+          "rule": "BEFORE touching any branch, PR, or issue, post an `[INTENT-BROADCAST]` beacon on Master Project #1 (`00-master-hub` status update + targeted PR/issue comment) stating `group_id`, `host`, `subagent_roles`, `target_items`, `write_cone`, `problem_to_solve`, and `lease_expires_at`."
+        },
+        {
+          "step": 1,
+          "id": "clear-conflicts-and-merge-all",
+          "rule": "Sweep `00a-preflight-sweep` FIRST: claim any unleased `CONFLICTING`, `BEHIND`, `DRAFT` (CI-green), or `ai-fix` PRs, rebase cleanly onto `main`, pass unit + contract checks, mark `gh pr ready`, and enable `gh pr merge --squash --auto --delete-branch` so `main` advances before new branches fork."
+        },
+        {
+          "step": 2,
+          "id": "intra-group-disjoint-fanout",
+          "rule": "Partition the session's internal subagents across Welsh-Powell disjoint write-cones (`git worktree` per subagent) on Master Project #1."
+        },
+        {
+          "step": 3,
+          "id": "zero-wait-work-stealing",
+          "rule": "NEVER sleep, poll, or wait on another agent or `agent-group`. If an item carries a live peer `Agent_Group` lease (`age < 20m`) or `agent-blocked`, immediately skip it and cascade to: (a) unclaimed conflict/merge sweep PRs, (b) unclaimed leaf cones, (c) expired-lease work-stealing (`age >= 20m` with 0 new commits), (d) `mock-stub` interface decoupling or TDD Red specs (`05-tdd-spec-red`), or (e) Ponytail `shortcut:` debt & complexity cuts (`02b-ponytail-debt-and-cuts`)."
+        }
+      ],
+      "intent_broadcast_schema": {
+        "required": [
+          "group_id",
+          "host_runtime",
+          "active_roles",
+          "intent_phase",
+          "target_items",
+          "write_cone",
+          "problem_to_solve",
+          "lease_ttl_minutes"
+        ],
+        "max_lease_ttl_minutes": 45,
+        "default_lease_ttl_minutes": 20
+      }
+    }
+  },
+  "master_board_architecture": {
+    "max_projects": 1,
+    "config_path": ".github/master-board.json",
+    "discovery_rule": "All repositories, schemes, agent roles, and concurrent multi-agent groups synchronize through ONE Master Personal GitHub Project (`projects: [1]`) with optimistic TTL leases (`Agent_Group` field) and `[INTENT-BROADCAST]` status updates—zero external lock servers, zero cross-group blocking.",
+    "fields": {
+      "Status": {
+        "data_type": "SINGLE_SELECT",
+        "options": [
+          "Todo",
+          "In Progress",
+          "Done"
+        ],
+        "queue_state_map": {
+          "ready": "Todo",
+          "blocked": "Todo",
+          "manual": "Todo",
+          "doing": "In Progress",
+          "review": "In Progress",
+          "accepted": "Done"
+        },
+        "native_issue_statuses": [
+          "Backlog",
+          "Todo",
+          "In progress",
+          "In review",
+          "Done",
+          "Not planned",
+          "Duplicate"
+        ]
+      },
+      "Tier": {
+        "data_type": "SINGLE_SELECT",
+        "options": [
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "Role": {
+        "data_type": "SINGLE_SELECT",
+        "options": [
+          "squad-marshal",
+          "conflict-sweeper",
+          "ponytail-auditor",
+          "debt-harvester",
+          "contract-mocker",
+          "telemetry-calibrator",
+          "triage-router",
+          "research-prober",
+          "dag-architect",
+          "board-steward",
+          "spec-author",
+          "cone-builder",
+          "integrator",
+          "prr-reviewer",
+          "breaker-saboteur",
+          "ddmin-bisector",
+          "formal-prover",
+          "release-captain",
+          "gui3-workbench-builder",
+          "gov-cov-001-steward",
+          "gui3-atlas-integrator",
+          "gui3-visual-browser-qa"
+        ]
+      },
+      "Risk_Class": {
+        "data_type": "SINGLE_SELECT",
+        "options": [
+          "R0-isolated",
+          "R1-module",
+          "R2-cross-module",
+          "R3-public-contract",
+          "R4-control-plane"
+        ]
+      },
+      "Agent_Group": {
+        "data_type": "TEXT",
+        "pattern": "^[a-z0-9-]+#[a-z0-9-]+(?:\\|ttl=[0-9TZ:-]+)?$",
+        "description": "Optimistic non-blocking group lease stamp, e.g. `claude-code#g1|ttl=2026-12-06T13:00:00Z`."
+      },
+      "Ponytail_Mode": {
+        "data_type": "SINGLE_SELECT",
+        "options": [
+          "lite",
+          "full",
+          "ultra",
+          "off"
+        ]
+      }
+    },
+    "layouts": [
+      "board",
+      "table",
+      "roadmap"
+    ],
+    "status_updates": {
+      "statuses": [
+        "ON_TRACK",
+        "AT_RISK",
+        "COMPLETE"
+      ],
+      "max_body_bytes": 4096
+    }
+  },
+  "agent_roles": {
+    "squad-marshal": {
+      "title": "Multi-Agent Group Init Coordinator & Intent Broadcaster",
+      "min_tier": "L3",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write"
+      ],
+      "primary_boards": [
+        "00a-preflight-sweep",
+        "00-master-hub"
+      ],
+      "allowed_item_types": [
+        "intent-beacon",
+        "conflict-sweep",
+        "goal-epic",
+        "wave-plan",
+        "host-dispatch-bundle"
+      ],
+      "testable_duty": "Broadcast `[INTENT-BROADCAST]` on Master Project #1 before any mutation, fan out intra-group subagents onto disjoint `git worktree` cones, and steal expired (`>=20m` idle) peer leases without blocking."
+    },
+    "conflict-sweeper": {
+      "title": "Phase-0 Rebase, Conflict Resolver & Merge-All Janitor",
+      "min_tier": "L2",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "primary_boards": [
+        "00a-preflight-sweep",
+        "08-prr-and-quorum-review"
+      ],
+      "allowed_item_types": [
+        "conflict-sweep",
+        "work-pr",
+        "intent-beacon"
+      ],
+      "testable_duty": "First step on session init: announce intent, rebase `CONFLICTING`/`BEHIND` PRs onto `main`, pass unit + contract suites, run `gh pr ready`, and queue `gh pr merge --squash --auto`."
+    },
+    "ponytail-auditor": {
+      "title": "Ponytail 7-Rung Subtractor & Paged-On-Call Senior Reviewer",
+      "min_tier": "L3",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "review"
+      ],
+      "primary_boards": [
+        "02b-ponytail-debt-and-cuts",
+        "08-prr-and-quorum-review"
+      ],
+      "allowed_item_types": [
+        "ponytail-cut",
+        "prr-checklist",
+        "work-pr",
+        "shortcut-debt"
+      ],
+      "testable_duty": "Trace callers/exports/load beyond the diff, enforce Ponytail Rungs R0..R6, emit 4-clause findings (`what_it_does`, `what_goes_wrong`, `how_to_fix`, `cost_of_inaction`), and cut bloat while keeping all safety/test guards."
+    },
+    "debt-harvester": {
+      "title": "Ponytail `shortcut:` Debt & LOC-Gain Harvester",
+      "min_tier": "L1",
+      "min_size": "S",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "primary_boards": [
+        "02b-ponytail-debt-and-cuts",
+        "01-intake-triage"
+      ],
+      "allowed_item_types": [
+        "shortcut-debt",
+        "ponytail-cut"
+      ],
+      "testable_duty": "Scan `git grep -n 'shortcut:'` and PR `Skipped/Unchecked` footers when build cones are busy, filing deterministic XS/S `shortcut-debt` cards and net-LOC reduction receipts."
+    },
+    "contract-mocker": {
+      "title": "Consumer-Driven Interface Stub & Lock-Free Decoupler",
+      "min_tier": "L2",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "primary_boards": [
+        "03-contracts-and-dag",
+        "05-tdd-spec-red"
+      ],
+      "allowed_item_types": [
+        "mock-stub",
+        "contract-spec"
+      ],
+      "testable_duty": "Commit runnable interface stubs and golden mock fixtures (`[DECOUPLES #N]`) so downstream `agent-groups` build and test immediately without waiting on upstream PRs."
+    },
+    "telemetry-calibrator": {
+      "title": "Ponytail Band Cost/Reuse & Throughput Calibrator",
+      "min_tier": "L1",
+      "min_size": "S",
+      "requires": [
+        "git",
+        "github-write"
+      ],
+      "primary_boards": [
+        "00-master-hub",
+        "02b-ponytail-debt-and-cuts"
+      ],
+      "allowed_item_types": [
+        "board-evolution",
+        "shortcut-debt"
+      ],
+      "testable_duty": "Compute token cost, code-reuse ratio, cycle time, and retry rates across provider buckets (`gh-multiagent calibration`), tuning `Ponytail_Mode` (`lite|full|ultra`) with JSON verification."
+    },
+    "triage-router": {
+      "title": "Intake & Orphan Triage Router",
+      "min_tier": "L1",
+      "min_size": "S",
+      "requires": [
+        "git",
+        "github-write"
+      ],
+      "primary_boards": [
+        "01-intake-triage",
+        "00-master-hub"
+      ],
+      "allowed_item_types": [
+        "goal-epic",
+        "defect-bug",
+        "work-task",
+        "shortcut-debt"
+      ],
+      "testable_duty": "Classify requests via Ponytail Rung 0..2 and run deterministic Jaccard/Union-Find orphan triage (`gh-multiagent goals`)."
+    },
+    "research-prober": {
+      "title": "Executable Spike & Benchmark Prober",
+      "min_tier": "L3",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "research",
+        "test"
+      ],
+      "primary_boards": [
+        "02-discovery-probes"
+      ],
+      "allowed_item_types": [
+        "spike-probe"
+      ],
+      "testable_duty": "Author `<= 50`-line runnable benchmark/falsification scripts exiting 0 (verified) or 2 (`[REFUTES #N]`)."
+    },
+    "dag-architect": {
+      "title": "Top-Down DAG & Interface Contract Slicer",
+      "min_tier": "L3",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "primary_boards": [
+        "03-contracts-and-dag",
+        "00-master-hub"
+      ],
+      "allowed_item_types": [
+        "goal-epic",
+        "wave-plan",
+        "contract-spec",
+        "mock-stub"
+      ],
+      "testable_duty": "Decompose Epics into `plans/<id>.json` passing `gh-multiagent plan` (0 conflicts, 0 redundant edges) + non-blocking `mock-stub` boundaries."
+    },
+    "board-steward": {
+      "title": "Master Board, Schema & Ruleset Developer",
+      "min_tier": "L2",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "primary_boards": [
+        "04-board-and-harness-dev",
+        "00-master-hub"
+      ],
+      "allowed_item_types": [
+        "board-evolution",
+        "contract-spec"
+      ],
+      "testable_duty": "Develop and synchronize Master Board views, board relationships, `github-feature-contract.json`, and `repo_settings.py` with unit tests."
+    },
+    "spec-author": {
+      "title": "TDD Red-Spec & Fixture Author",
+      "min_tier": "L3",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "primary_boards": [
+        "05-tdd-spec-red",
+        "03-contracts-and-dag"
+      ],
+      "allowed_item_types": [
+        "contract-spec",
+        "mock-stub",
+        "work-task"
+      ],
+      "testable_duty": "Write failing specification tests (`tests/test_*.py`) and JSON fixtures without touching `src/` implementation files."
+    },
+    "cone-builder": {
+      "title": "Disjoint Write-Cone Ponytail Implementer",
+      "min_tier": "L2",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "primary_boards": [
+        "06-implementation-cones",
+        "02b-ponytail-debt-and-cuts"
+      ],
+      "allowed_item_types": [
+        "work-task",
+        "defect-bug",
+        "ponytail-cut",
+        "work-pr"
+      ],
+      "testable_duty": "Implement Ponytail-minimal (`R0..R6`) `<= 64 KB` changes on disjoint paths until unit + contract suites exit 0, ending with `Skipped/Unchecked` & `Known Risk` lines."
+    },
+    "integrator": {
+      "title": "Wave & Cross-Repo Integrator",
+      "min_tier": "L3",
+      "min_size": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "primary_boards": [
+        "07-integration-wiring"
+      ],
+      "allowed_item_types": [
+        "work-task",
+        "work-pr",
+        "conflict-sweep"
+      ],
+      "testable_duty": "Replace `mock-stub` seams with accepted parallel leaf cones across modules/repos and pass end-to-end integration tests."
+    },
+    "prr-reviewer": {
+      "title": "PR & Production Readiness Review (PRR) Auditor",
+      "min_tier": "L3",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "review"
+      ],
+      "primary_boards": [
+        "08-prr-and-quorum-review"
+      ],
+      "allowed_item_types": [
+        "prr-checklist",
+        "work-pr"
+      ],
+      "testable_duty": "Audit exact PR head against PRR checklist (blast radius, rollback command, Ponytail 4-clause check, test delta) and emit schema-valid Quorum JSON."
+    },
+    "breaker-saboteur": {
+      "title": "Adversarial Edge-Case & Mutation Breaker",
+      "min_tier": "L3",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "review"
+      ],
+      "primary_boards": [
+        "09-deep-verify-and-formal",
+        "08-prr-and-quorum-review"
+      ],
+      "allowed_item_types": [
+        "defect-bug",
+        "contract-spec"
+      ],
+      "testable_duty": "Attempt to break PR heads using `<= 30`-line adversarial unit tests or mutation perturbations against public contracts."
+    },
+    "ddmin-bisector": {
+      "title": "Delta-Debugging Failure Minimizer & Replanner",
+      "min_tier": "L4",
+      "min_size": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "primary_boards": [
+        "10-escalation-and-replan"
+      ],
+      "allowed_item_types": [
+        "defect-bug",
+        "wave-plan"
+      ],
+      "testable_duty": "Bisect regressions and shrink `fix-round-3` failure logs to `<= 12 KB` minimal repros before triggering replan or `needs-human`."
+    },
+    "formal-prover": {
+      "title": "Neurosymbolic & Lean 4 Invariant Prover",
+      "min_tier": "L4",
+      "min_size": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "lean4"
+      ],
+      "primary_boards": [
+        "09-deep-verify-and-formal"
+      ],
+      "allowed_item_types": [
+        "contract-spec"
+      ],
+      "testable_duty": "Prove zero-sorry `.spec.lean` or Z3 state-machine invariants with deterministic `lake build` / prover verification."
+    },
+    "release-captain": {
+      "title": "Reproducible Release & Attestation Publisher",
+      "min_tier": "L2",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "release"
+      ],
+      "primary_boards": [
+        "11-release-train"
+      ],
+      "allowed_item_types": [
+        "release-candidate"
+      ],
+      "testable_duty": "Verify PRR completion, 7-manifest version parity, 2x bit-identical SHA-256 zip builds, `gh-multiagent cr` publication, and in-place Drive sync."
+    },
+    "gui3-workbench-builder": {
+      "title": "GUI3 Workbench Component & Host Onboarding Builder",
+      "min_tier": "L2",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "primary_boards": [
+        "06-implementation-cones",
+        "04-board-and-harness-dev"
+      ],
+      "allowed_item_types": [
+        "work-task",
+        "defect-bug",
+        "work-pr",
+        "gui3-component-specimen"
+      ],
+      "testable_duty": "Build assigned GUI3 component/state cones inside `.gui3-root` with only `--gui3-*` / `--vscode-*` CSS tokens, keep numeric entity id `0` and `#component=<id>&state=<id>` routes working across reload, Back and Forward, and pass `npm run check` plus the cone's `node --test` suite."
+    },
+    "gov-cov-001-steward": {
+      "title": "GOV-COV-001 Convention Coverage Steward",
+      "min_tier": "L3",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test",
+        "review"
+      ],
+      "primary_boards": [
+        "05-tdd-spec-red",
+        "09-deep-verify-and-formal"
+      ],
+      "allowed_item_types": [
+        "contract-spec",
+        "work-task",
+        "prr-checklist"
+      ],
+      "testable_duty": "Enforce GOV-COV-001: every convention rule carries a stable rule/case ID, a passing fixture and a deliberate-fault fixture that proves the checker fails on the violation; review each change with Ponytail 4-clause findings."
+    },
+    "gui3-atlas-integrator": {
+      "title": "GUI3 Atlas & Paired-Root Integrator",
+      "min_tier": "L3",
+      "min_size": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "primary_boards": [
+        "07-integration-wiring",
+        "11-release-train"
+      ],
+      "allowed_item_types": [
+        "work-task",
+        "work-pr",
+        "release-candidate",
+        "paired-root-sync"
+      ],
+      "testable_duty": "Wire accepted component cones into the Atlas router and registry, freeze the offline build with recorded SHA-256 inputs, and keep Latest Standard and Dev roots aligned without changing release pins."
+    },
+    "gui3-visual-browser-qa": {
+      "title": "GUI3 Verify-Only Visual & Browser QA",
+      "min_tier": "L2",
+      "min_size": "M",
+      "requires": [
+        "git",
+        "test",
+        "review"
+      ],
+      "primary_boards": [
+        "09-deep-verify-and-formal",
+        "08-prr-and-quorum-review"
+      ],
+      "allowed_item_types": [
+        "prr-checklist",
+        "work-pr",
+        "visual-qa-verdict"
+      ],
+      "testable_duty": "Verify-only: run the offline Node 24 gates and Playwright in Chromium and Firefox at 320/960/1440 CSS px across GitHub Light Default, One Dark Pro and two high-contrast themes with axe and Escape focus return, require 0 external requests, and file a verdict without editing or committing files."
+    }
+  },
+  "board_types": {
+    "00-master-hub": {
+      "view_name": "00 · Master Topology, Agent Groups & Active Goals",
+      "category": "control",
+      "layout": "table",
+      "legacy_alias": "delivery",
+      "filter": "-status:Done",
+      "owner_roles": [
+        "squad-marshal",
+        "dag-architect",
+        "board-steward",
+        "telemetry-calibrator"
+      ],
+      "purpose": "Root control map of the single Master Project showing active `Agent_Group` leases, `[INTENT-BROADCAST]` beacons, schemes, and wave rollups."
+    },
+    "00a-preflight-sweep": {
+      "view_name": "00a · Pre-Flight Conflict Sweep, Merge-All & Intent Beacons",
+      "category": "preflight",
+      "layout": "board",
+      "legacy_alias": "ready",
+      "filter": "is:open label:intent-active,type-sweep,ai-fix",
+      "owner_roles": [
+        "squad-marshal",
+        "conflict-sweeper"
+      ],
+      "purpose": "Mandatory Session-Init Stop #1: broadcast group intent, resolve conflicting/behind PRs, flip green drafts ready, and squash-merge all clear PRs before forking new work."
+    },
+    "01-intake-triage": {
+      "view_name": "01 · Intake, Orphans & Ponytail Rung 0..2 Gate",
+      "category": "planning",
+      "layout": "table",
+      "legacy_alias": "defects",
+      "filter": "is:open no:parent-issue -label:agent-plan -status:Done",
+      "owner_roles": [
+        "triage-router",
+        "debt-harvester"
+      ],
+      "purpose": "Bottom-up orphan clustering (`attach | cluster | standalone`), defect intake, and Ponytail Rung 0..2 YAGNI/stdlib gating."
+    },
+    "02-discovery-probes": {
+      "view_name": "02 · Discovery, Benchmarks & Risk Probes",
+      "category": "planning",
+      "layout": "table",
+      "legacy_alias": "research",
+      "filter": "is:open label:stage-research,type-discovery,type-benchmark",
+      "owner_roles": [
+        "research-prober"
+      ],
+      "purpose": "Executable spikes, A/B benchmark harnesses, and high-uncertainty falsification probes before committing build waves."
+    },
+    "02b-ponytail-debt-and-cuts": {
+      "view_name": "02b · Ponytail Audit, Shortcut Debt & Net-Negative Cuts",
+      "category": "simplification",
+      "layout": "table",
+      "legacy_alias": "simplification",
+      "filter": "is:open label:type-debt,type-simplify",
+      "owner_roles": [
+        "ponytail-auditor",
+        "debt-harvester",
+        "telemetry-calibrator"
+      ],
+      "purpose": "Zero-wait work-stealing backlog of `shortcut:` markers and over-engineered modules slated for stdlib/native/1-line subtraction."
+    },
+    "03-contracts-and-dag": {
+      "view_name": "03 · Top-Down DAG, Mock Stubs & Contracts",
+      "category": "planning",
+      "layout": "table",
+      "legacy_alias": "decisions",
+      "filter": "is:open label:stage-design,type-architecture,type-stub",
+      "owner_roles": [
+        "dag-architect",
+        "contract-mocker",
+        "spec-author"
+      ],
+      "purpose": "Validated `plans/<id>.json` wave slicing and `mock-stub` decoupling contracts so multiple `agent-groups` execute concurrently without waiting."
+    },
+    "04-board-and-harness-dev": {
+      "view_name": "04 · Board Development, Rulesets & Harness",
+      "category": "board-dev",
+      "layout": "board",
+      "legacy_alias": "architecture",
+      "filter": "is:open label:type-board-dev",
+      "owner_roles": [
+        "board-steward"
+      ],
+      "purpose": "Evolving Master Board fields (`Agent_Group`, `Ponytail_Mode`), saved views, board relationships, `github-feature-contract.json`, and `repo_settings.py`."
+    },
+    "05-tdd-spec-red": {
+      "view_name": "05 · TDD Red Specs & Contract Fixtures",
+      "category": "execution",
+      "layout": "board",
+      "legacy_alias": "verification",
+      "filter": "is:open label:type-verification status:Todo",
+      "owner_roles": [
+        "spec-author",
+        "contract-mocker"
+      ],
+      "purpose": "Failing specification tests and golden mock fixtures locked prior to (or in parallel with) implementation."
+    },
+    "06-implementation-cones": {
+      "view_name": "06 · Implementation (Disjoint Multi-Group Write-Cones)",
+      "category": "execution",
+      "layout": "board",
+      "legacy_alias": "implementation",
+      "filter": "is:open label:stage-build -label:agent-blocked -label:agent-manual",
+      "owner_roles": [
+        "cone-builder"
+      ],
+      "purpose": "Welsh-Powell conflict-free implementation tasks (`<= 64 KB` cones) leased optimistically across parallel `agent-groups`."
+    },
+    "07-integration-wiring": {
+      "view_name": "07 · Integration & Cross-Repo Migration",
+      "category": "execution",
+      "layout": "board",
+      "legacy_alias": "integration",
+      "filter": "is:open label:stage-integrate,type-migration",
+      "owner_roles": [
+        "integrator"
+      ],
+      "purpose": "Swapping `mock-stub` seams with accepted parallel cones, cross-repo `depends_on_issues` cutovers, and reversible migration slices."
+    },
+    "08-prr-and-quorum-review": {
+      "view_name": "08 · PRR Plan, Ponytail Review & Quorum Gate",
+      "category": "prr-quality",
+      "layout": "board",
+      "legacy_alias": "peer-review",
+      "filter": "is:open label:agent-review,type-prr,ai-fix",
+      "owner_roles": [
+        "prr-reviewer",
+        "ponytail-auditor",
+        "conflict-sweeper"
+      ],
+      "purpose": "PRR + Ponytail 4-clause senior review + 2-vendor Quorum verdict + `--squash --auto` merge or `fix-round-1..3` bounce."
+    },
+    "09-deep-verify-and-formal": {
+      "view_name": "09 · Deep Verify, Fuzzing & Lean 4 Proofs",
+      "category": "prr-quality",
+      "layout": "table",
+      "legacy_alias": "readiness",
+      "filter": "is:open label:tier-l4,tier-l5",
+      "owner_roles": [
+        "breaker-saboteur",
+        "formal-prover"
+      ],
+      "purpose": "Property-based state fuzzing, mutation-kill verification, Z3 deadlock checks, and `.spec.lean` proofs."
+    },
+    "10-escalation-and-replan": {
+      "view_name": "10 · Blocked, ddmin Escalations & Replan",
+      "category": "control",
+      "layout": "table",
+      "legacy_alias": "blocked",
+      "filter": "is:open label:agent-blocked,fix-round-3,stage-replan",
+      "owner_roles": [
+        "ddmin-bisector",
+        "dag-architect"
+      ],
+      "purpose": "Dependency wait queue (auto-bypassed by work-stealing workers), `<= 12 KB` `ddmin` failure escalations, and `[REFUTES #N]` wave replanning."
+    },
+    "11-release-train": {
+      "view_name": "11 · Release Train & Bundle Attestation",
+      "category": "release",
+      "layout": "roadmap",
+      "legacy_alias": "release-roadmap",
+      "filter": "label:stage-release,type-readiness",
+      "owner_roles": [
+        "release-captain"
+      ],
+      "purpose": "2x SHA-256 reproducible zip verification, PRR sign-off audit, `gh-multiagent cr` tag publication, and Drive `releases/latest` slot sync."
+    },
+    "12-human-vault": {
+      "view_name": "12 · Human Secrets & R4 Control-Plane Vault",
+      "category": "human-boundary",
+      "layout": "table",
+      "legacy_alias": "human-gates",
+      "filter": "is:open label:agent-manual,needs-human",
+      "owner_roles": [],
+      "purpose": "Strictly `tokens_and_keys_only` secret entry (`JUDGE_PAT`, API keys) and rare `R4-control-plane` / `.spec.lean` human sign-offs."
+    }
+  },
+  "board_relationships": [
+    {
+      "from": "00-master-hub",
+      "relation": "PREFLIGHTS_VIA",
+      "to": "00a-preflight-sweep",
+      "rule": "Every agent-group init session MUST enter `00a-preflight-sweep` first to broadcast intent, clear conflicts, and merge ready PRs."
+    },
+    {
+      "from": "00a-preflight-sweep",
+      "relation": "FAST_MERGES_VIA",
+      "to": "08-prr-and-quorum-review",
+      "rule": "Rebased conflict-free PRs with passing tests route straight into Quorum `--squash --auto` merge."
+    },
+    {
+      "from": "00a-preflight-sweep",
+      "relation": "DISPATCHES_CLEAN_MAIN_TO",
+      "to": "06-implementation-cones",
+      "rule": "Once conflicting/ready PRs are swept, subagents fan out onto disjoint cones from fresh `main`."
+    },
+    {
+      "from": "00a-preflight-sweep",
+      "relation": "STEALS_IDLE_WORK_FROM",
+      "to": "02b-ponytail-debt-and-cuts",
+      "rule": "Subagents whose primary cones are leased by peer groups immediately pull Ponytail cuts or `shortcut:` debt without waiting."
+    },
+    {
+      "from": "00-master-hub",
+      "relation": "ROUTES_TO",
+      "to": "01-intake-triage",
+      "rule": "Unparented issues and new requests enter triage and Ponytail Rung 0..2 check."
+    },
+    {
+      "from": "01-intake-triage",
+      "relation": "ESCALATES_UNCERTAINTY_TO",
+      "to": "02-discovery-probes",
+      "rule": "Items with difficulty `ambiguous-fog` spawn an executable Probe before planning."
+    },
+    {
+      "from": "01-intake-triage",
+      "relation": "PROMOTES_EPIC_TO",
+      "to": "03-contracts-and-dag",
+      "rule": "Multi-task goals or >=3 clustered orphans promote to DAG slicing + stub decoupling."
+    },
+    {
+      "from": "01-intake-triage",
+      "relation": "FASTPATHS_TO",
+      "to": "06-implementation-cones",
+      "rule": "Bounded single-module tasks route straight to disjoint cone implementation."
+    },
+    {
+      "from": "02b-ponytail-debt-and-cuts",
+      "relation": "PROMOTES_CUTS_TO",
+      "to": "06-implementation-cones",
+      "rule": "Ranked `/ponytail-audit` cuts and due `shortcut:` cards dispatch as XS/S subtraction tasks."
+    },
+    {
+      "from": "08-prr-and-quorum-review",
+      "relation": "HARVESTS_SHORTCUTS_TO",
+      "to": "02b-ponytail-debt-and-cuts",
+      "rule": "Merged PRs carrying `shortcut:` markers or `Skipped/Unchecked` items feed `debt-harvester`."
+    },
+    {
+      "from": "02-discovery-probes",
+      "relation": "INFORMS",
+      "to": "03-contracts-and-dag",
+      "rule": "Passing probes (`exit 0`) lock concrete parameters for wave plans; `exit 2` marks `[REFUTES #N]`."
+    },
+    {
+      "from": "04-board-and-harness-dev",
+      "relation": "CONFIGURES",
+      "to": "00-master-hub",
+      "rule": "Schema, view, and ruleset updates synchronize all Master Project lenses via `repo_settings.py`."
+    },
+    {
+      "from": "03-contracts-and-dag",
+      "relation": "FEEDS_INTO",
+      "to": "05-tdd-spec-red",
+      "rule": "Locked contracts and `mock-stub` interfaces spawn red specification tests in parallel."
+    },
+    {
+      "from": "03-contracts-and-dag",
+      "relation": "DISPATCHES_LEAVES_TO",
+      "to": "06-implementation-cones",
+      "rule": "Validated `plans/<id>.json` + `mock-stub` seams dispatch non-blocking parallel `work-task` cones across agent-groups."
+    },
+    {
+      "from": "05-tdd-spec-red",
+      "relation": "UNLOCKS",
+      "to": "06-implementation-cones",
+      "rule": "Verified failing baseline tests and mock fixtures guide `cone-builder` implementation."
+    },
+    {
+      "from": "12-human-vault",
+      "relation": "GATES_SECRETS_FOR",
+      "to": "06-implementation-cones",
+      "rule": "Only tasks declaring missing Actions secrets wait on `12-human-vault`; peer tasks continue unblocked."
+    },
+    {
+      "from": "06-implementation-cones",
+      "relation": "CONVERGES_INTO",
+      "to": "07-integration-wiring",
+      "rule": "Completed parallel cones replace `mock-stub` seams in cross-module/cross-repo integration."
+    },
+    {
+      "from": "06-implementation-cones",
+      "relation": "SUBMITS_PR_TO",
+      "to": "08-prr-and-quorum-review",
+      "rule": "Every opened/updated PR enters PRR + Ponytail 4-clause + Quorum review."
+    },
+    {
+      "from": "07-integration-wiring",
+      "relation": "SUBMITS_PR_TO",
+      "to": "08-prr-and-quorum-review",
+      "rule": "Integration PRs require full PRR blast-radius & rollback audit."
+    },
+    {
+      "from": "08-prr-and-quorum-review",
+      "relation": "CO_VERIFIES_WITH",
+      "to": "09-deep-verify-and-formal",
+      "rule": "`R2/R3` and `L4/L5` PRs trigger property fuzzing, breaker tests, or Lean 4 checks."
+    },
+    {
+      "from": "08-prr-and-quorum-review",
+      "relation": "BOUNCES_FIX_TO",
+      "to": "06-implementation-cones",
+      "rule": "Quorum rejection rounds 1..2 (`ai-fix`) return concrete blocking issues to any available builder."
+    },
+    {
+      "from": "08-prr-and-quorum-review",
+      "relation": "FLAGS_CONFLICTS_TO",
+      "to": "00a-preflight-sweep",
+      "rule": "PRs that drift into merge conflicts as `main` advances surface immediately in `00a-preflight-sweep`."
+    },
+    {
+      "from": "08-prr-and-quorum-review",
+      "relation": "ESCALATES_ROUND3_TO",
+      "to": "10-escalation-and-replan",
+      "rule": "`fix-round-3` exhaustion triggers `ddmin` <=12 KB reduction."
+    },
+    {
+      "from": "10-escalation-and-replan",
+      "relation": "REPLANS_INTO",
+      "to": "03-contracts-and-dag",
+      "rule": "Minimized counterexamples or refuted assumptions trigger a revised wave plan."
+    },
+    {
+      "from": "10-escalation-and-replan",
+      "relation": "ESCALATES_R4_TO",
+      "to": "12-human-vault",
+      "rule": "Unresolvable `R4-control-plane` or contradictory spec conflicts surface `needs-human`."
+    },
+    {
+      "from": "08-prr-and-quorum-review",
+      "relation": "PROMOTES_MERGED_TO",
+      "to": "11-release-train",
+      "rule": "Squash-merged + queue-accepted waves advance milestone release readiness."
+    },
+    {
+      "from": "09-deep-verify-and-formal",
+      "relation": "GATES",
+      "to": "11-release-train",
+      "rule": "All formal/fuzz invariants in the milestone must pass before tag publication."
+    }
+  ],
+  "item_types": {
+    "intent-beacon": {
+      "github_entity": "Issue",
+      "native_issue_type": "Task",
+      "can_have_children": false,
+      "required_label": "intent-active",
+      "default_board": "00a-preflight-sweep"
+    },
+    "conflict-sweep": {
+      "github_entity": "Issue",
+      "native_issue_type": "Task",
+      "can_have_children": false,
+      "required_label": "type-sweep",
+      "default_board": "00a-preflight-sweep"
+    },
+    "shortcut-debt": {
+      "github_entity": "Issue",
+      "native_issue_type": "Task",
+      "can_have_children": false,
+      "required_label": "type-debt",
+      "default_board": "02b-ponytail-debt-and-cuts"
+    },
+    "ponytail-cut": {
+      "github_entity": "Issue",
+      "native_issue_type": "Task",
+      "can_have_children": false,
+      "required_label": "type-simplify",
+      "default_board": "02b-ponytail-debt-and-cuts"
+    },
+    "mock-stub": {
+      "github_entity": "Issue",
+      "native_issue_type": "Invariant",
+      "can_have_children": false,
+      "required_label": "type-stub",
+      "default_board": "03-contracts-and-dag"
+    },
+    "goal-epic": {
+      "github_entity": "Issue",
+      "native_issue_type": "Epic",
+      "can_have_children": true,
+      "required_label": "agent-plan",
+      "default_board": "00-master-hub"
+    },
+    "wave-plan": {
+      "github_entity": "Issue",
+      "native_issue_type": "Plan",
+      "can_have_children": true,
+      "required_label": "agent-plan",
+      "default_board": "03-contracts-and-dag"
+    },
+    "board-evolution": {
+      "github_entity": "Issue",
+      "native_issue_type": "Task",
+      "can_have_children": false,
+      "required_label": "type-board-dev",
+      "default_board": "04-board-and-harness-dev"
+    },
+    "spike-probe": {
+      "github_entity": "Issue",
+      "native_issue_type": "Probe",
+      "can_have_children": false,
+      "required_label": "stage-research",
+      "default_board": "02-discovery-probes"
+    },
+    "contract-spec": {
+      "github_entity": "Issue",
+      "native_issue_type": "Invariant",
+      "can_have_children": false,
+      "required_label": "type-verification",
+      "default_board": "05-tdd-spec-red"
+    },
+    "work-task": {
+      "github_entity": "Issue",
+      "native_issue_type": "Task",
+      "can_have_children": true,
+      "required_label": "agent-task",
+      "default_board": "06-implementation-cones"
+    },
+    "defect-bug": {
+      "github_entity": "Issue",
+      "native_issue_type": "Bug",
+      "can_have_children": true,
+      "required_label": "type-defect",
+      "default_board": "01-intake-triage"
+    },
+    "prr-checklist": {
+      "github_entity": "Issue",
+      "native_issue_type": "Task",
+      "can_have_children": false,
+      "required_label": "type-prr",
+      "default_board": "08-prr-and-quorum-review"
+    },
+    "work-pr": {
+      "github_entity": "PullRequest",
+      "native_issue_type": null,
+      "can_have_children": false,
+      "required_label": "agent-review",
+      "default_board": "08-prr-and-quorum-review"
+    },
+    "release-candidate": {
+      "github_entity": "Issue",
+      "native_issue_type": "Task",
+      "can_have_children": false,
+      "required_label": "type-readiness",
+      "default_board": "11-release-train"
+    },
+    "gui3-component-specimen": {
+      "github_entity": "Issue",
+      "native_issue_type": "Task",
+      "can_have_children": false,
+      "required_label": "agent-task",
+      "default_board": "06-implementation-cones"
+    },
+    "paired-root-sync": {
+      "github_entity": "Issue",
+      "native_issue_type": "Task",
+      "can_have_children": false,
+      "required_label": "agent-task",
+      "default_board": "07-integration-wiring"
+    },
+    "visual-qa-verdict": {
+      "github_entity": "Issue",
+      "native_issue_type": "Task",
+      "can_have_children": false,
+      "required_label": "type-verification",
+      "default_board": "09-deep-verify-and-formal"
+    },
+    "host-dispatch-bundle": {
+      "github_entity": "Issue",
+      "native_issue_type": "Task",
+      "can_have_children": false,
+      "required_label": "agent-plan",
+      "default_board": "00-master-hub"
+    }
+  },
+  "item_relationships": {
+    "CONTAINS": {
+      "mechanism": "GraphQL addSubIssue / REST sub_issues",
+      "acyclic": true,
+      "same_owner_required": true,
+      "cross_owner_fallback": "BLOCKS",
+      "disallowed_sources": [
+        "spike-probe",
+        "contract-spec",
+        "mock-stub",
+        "intent-beacon",
+        "work-pr"
+      ]
+    },
+    "BLOCKS": {
+      "mechanism": "REST/GraphQL blocked_by",
+      "acyclic": true,
+      "transitive_reduced": true,
+      "cross_repo": true
+    },
+    "BROADCASTS_INTENT_ON": {
+      "mechanism": "Project Status Update + [INTENT #N group=<id> ttl=20m]",
+      "allowed_sources": [
+        "intent-beacon"
+      ],
+      "allowed_targets": [
+        "work-pr",
+        "conflict-sweep",
+        "work-task",
+        "wave-plan",
+        "goal-epic",
+        "defect-bug",
+        "ponytail-cut"
+      ]
+    },
+    "DECOUPLES_VIA_STUB": {
+      "mechanism": "addRelatesTo + [DECOUPLES #N]",
+      "allowed_sources": [
+        "mock-stub"
+      ],
+      "allowed_targets": [
+        "work-task",
+        "wave-plan",
+        "goal-epic"
+      ]
+    },
+    "SIMPLIFIES": {
+      "mechanism": "addRelatesTo + [SIMPLIFIES #N]",
+      "allowed_sources": [
+        "ponytail-cut"
+      ],
+      "allowed_targets": [
+        "work-task",
+        "work-pr",
+        "goal-epic"
+      ]
+    },
+    "DEFERRED_TO": {
+      "mechanism": "Inline `shortcut:` comment + [SHORTCUT #N]",
+      "allowed_sources": [
+        "work-pr",
+        "work-task",
+        "ponytail-cut"
+      ],
+      "allowed_targets": [
+        "shortcut-debt"
+      ]
+    },
+    "VERIFIES": {
+      "mechanism": "addRelatesTo + [VERIFIES #N]",
+      "allowed_sources": [
+        "contract-spec",
+        "spike-probe",
+        "prr-checklist",
+        "mock-stub"
+      ],
+      "allowed_targets": [
+        "goal-epic",
+        "wave-plan",
+        "work-task",
+        "board-evolution",
+        "ponytail-cut",
+        "release-candidate"
+      ]
+    },
+    "REFUTES": {
+      "mechanism": "addRelatesTo + [REFUTES #N]",
+      "allowed_sources": [
+        "spike-probe",
+        "contract-spec",
+        "defect-bug"
+      ],
+      "allowed_targets": [
+        "goal-epic",
+        "wave-plan",
+        "work-task"
+      ]
+    },
+    "DERIVED_FROM": {
+      "mechanism": "addRelatesTo + [DERIVED_FROM #N]",
+      "allowed_sources": [
+        "goal-epic",
+        "wave-plan",
+        "work-task",
+        "defect-bug",
+        "shortcut-debt",
+        "ponytail-cut"
+      ],
+      "allowed_targets": [
+        "defect-bug",
+        "spike-probe",
+        "work-task",
+        "work-pr",
+        "shortcut-debt"
+      ]
+    },
+    "CLOSES": {
+      "mechanism": "PR closing keyword (Closes #N)",
+      "allowed_sources": [
+        "work-pr"
+      ],
+      "allowed_targets": [
+        "work-task",
+        "defect-bug",
+        "board-evolution",
+        "contract-spec",
+        "spike-probe",
+        "prr-checklist",
+        "conflict-sweep",
+        "shortcut-debt",
+        "ponytail-cut",
+        "mock-stub",
+        "release-candidate"
+      ]
+    },
+    "AUDITS": {
+      "mechanism": "SHA-pinned PRR / Ponytail 4-clause / Quorum JSON verdict",
+      "allowed_sources": [
+        "prr-checklist"
+      ],
+      "allowed_targets": [
+        "work-pr"
+      ]
+    },
+    "SUPERSEDES": {
+      "mechanism": "[SUPERSEDES #N] + close as not_planned",
+      "allowed_sources": [
+        "wave-plan",
+        "contract-spec",
+        "mock-stub",
+        "intent-beacon"
+      ],
+      "allowed_targets": [
+        "wave-plan",
+        "contract-spec",
+        "mock-stub",
+        "intent-beacon"
+      ]
+    }
+  },
+  "difficulty_taxonomy": {
+    "reasoning_tiers": {
+      "L1": {
+        "name": "Routine",
+        "summary": "Triage, `shortcut:` debt harvest, telemetry calibration, S-scope docs."
+      },
+      "L2": {
+        "name": "Builder",
+        "summary": "Conflict sweeping, mock-stub seams, scoped Ponytail implementation, board/ruleset scripts."
+      },
+      "L3": {
+        "name": "Architect",
+        "summary": "Multi-group squad marshaling, DAG slicing, Ponytail 7-rung senior audits, PRR review."
+      },
+      "L4": {
+        "name": "Deep-Verify",
+        "summary": "Adversarial breaking, ddmin bisection, concurrency/lease-race invariants."
+      },
+      "L5": {
+        "name": "Formal-Core",
+        "summary": "Global `.spec.lean` theorems or R4 control-plane security proofs."
+      }
+    },
+    "cone_sizes": {
+      "XS": {
+        "max_files": 2,
+        "max_kb": 8,
+        "weight": 1,
+        "note": "Ponytail Rung-0..5 one-liner/stdlib fastpath eligible."
+      },
+      "S": {
+        "max_files": 4,
+        "max_kb": 16,
+        "weight": 1,
+        "note": "Single compact unit."
+      },
+      "M": {
+        "max_files": 8,
+        "max_kb": 32,
+        "weight": 2,
+        "note": "Standard single-module + test slice."
+      },
+      "L": {
+        "max_files": 15,
+        "max_kb": 64,
+        "weight": 3,
+        "note": "Multi-file subsystem ceiling for 1 subagent worktree."
+      },
+      "XL": {
+        "max_files": 999,
+        "max_kb": 256,
+        "weight": 5,
+        "note": "Must be sliced by `dag-architect` unless 1M-context read-only."
+      }
+    },
+    "difficulty_kinds": {
+      "mechanical": {
+        "min_tier": "L1",
+        "required_gate": "unit_or_cli_smoke"
+      },
+      "merge-conflict-entangled": {
+        "min_tier": "L2",
+        "required_gate": "clean_rebase_and_full_unit_pass"
+      },
+      "bloat-overengineered": {
+        "min_tier": "L2",
+        "required_gate": "ponytail_net_loc_reduction_and_test_parity"
+      },
+      "multi-group-contention": {
+        "min_tier": "L3",
+        "required_gate": "optimistic_lease_and_stub_decouple_test"
+      },
+      "wide-context": {
+        "min_tier": "L3",
+        "required_gate": "ast_or_plan_validation"
+      },
+      "concurrency-state": {
+        "min_tier": "L3",
+        "required_gate": "interleaving_or_cas_race_test"
+      },
+      "adversarial-security": {
+        "min_tier": "L3",
+        "required_gate": "injection_and_prr_security_test"
+      },
+      "ambiguous-fog": {
+        "min_tier": "L3",
+        "required_gate": "executable_probe_exit_code"
+      },
+      "combinatorial-graph": {
+        "min_tier": "L3",
+        "required_gate": "property_and_cycle_invariant_test"
+      },
+      "performance-critical": {
+        "min_tier": "L3",
+        "required_gate": "baseline_vs_head_benchmark"
+      },
+      "formal-proof": {
+        "min_tier": "L4",
+        "required_gate": "lean4_or_smt_zero_sorry"
+      },
+      "cross-repo-coordination": {
+        "min_tier": "L3",
+        "required_gate": "shared_contract_fixture_test"
+      }
+    },
+    "risk_classes": {
+      "R0-isolated": {
+        "prr_depth": "lite-auto",
+        "quorum_judges": 1,
+        "human_required": false
+      },
+      "R1-module": {
+        "prr_depth": "standard-auto",
+        "quorum_judges": 2,
+        "human_required": false
+      },
+      "R2-cross-module": {
+        "prr_depth": "full-prr-plan",
+        "quorum_judges": 2,
+        "human_required": false
+      },
+      "R3-public-contract": {
+        "prr_depth": "full-prr-plus-breaker",
+        "quorum_judges": 2,
+        "human_required": false
+      },
+      "R4-control-plane": {
+        "prr_depth": "full-prr-human-lock",
+        "quorum_judges": 2,
+        "human_required": true
+      }
+    }
+  },
+  "prr_plan_contract": {
+    "description": "Mandatory Pull-Request, Ponytail 4-Clause & Production Readiness Review (PRR) schema.",
+    "required_sections": [
+      "intent_broadcast_reference",
+      "blast_radius_and_risk_class",
+      "ponytail_rung_and_four_clause_findings",
+      "contract_and_schema_compatibility",
+      "deterministic_test_and_mutation_evidence",
+      "rollback_command_and_reversibility",
+      "skipped_unchecked_and_known_risk_footer",
+      "quorum_multi_vendor_verdict"
+    ],
+    "verdict_json_schema": {
+      "required": [
+        "approve",
+        "risk_class",
+        "ponytail_rung",
+        "rollback_verified",
+        "blocking_issues"
+      ],
+      "backward_compatible_minimal": [
+        "approve",
+        "blocking_issues"
+      ]
+    }
+  },
+  "scheme_workflows": {
+    "preflight-sweep": [
+      {
+        "phase": "broadcast-group-intent",
+        "role": "squad-marshal",
+        "board": "00a-preflight-sweep",
+        "stage": "preflight",
+        "gate": "Post `[INTENT-BROADCAST]` on Master Project #1 + targeted PRs/issues with 20m optimistic TTL."
+      },
+      {
+        "phase": "rebase-conflicts-and-merge-all",
+        "role": "conflict-sweeper",
+        "board": "00a-preflight-sweep",
+        "stage": "preflight",
+        "gate": "Rebase unclaimed conflicting/behind PRs onto `main`, pass unit tests, run `gh pr ready` + `gh pr merge --squash --auto`."
+      }
+    ],
+    "multi-group-swarm": [
+      {
+        "phase": "broadcast-and-sweep-deck",
+        "role": "conflict-sweeper",
+        "board": "00a-preflight-sweep",
+        "stage": "preflight",
+        "gate": "Broadcast intent + clear all open conflicting/ready PRs without blocking on peer-leased PRs."
+      },
+      {
+        "phase": "emit-nonblocking-mock-stubs",
+        "role": "contract-mocker",
+        "board": "03-contracts-and-dag",
+        "stage": "design",
+        "gate": "Commit `mock-stub` interfaces (`[DECOUPLES #N]`) so parallel `agent-groups` start cones with zero wait."
+      },
+      {
+        "phase": "parallel-worktree-cones",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Execute Ponytail-minimal (`R0..R6`) disjoint cones across intra-group subagents; pass unit + contract checks."
+      },
+      {
+        "phase": "ponytail-and-quorum-automerge",
+        "role": "prr-reviewer",
+        "board": "08-prr-and-quorum-review",
+        "stage": "review",
+        "gate": "Pass Ponytail 4-clause check + PRR + 2-vendor Quorum `--squash --auto` merge."
+      }
+    ],
+    "ponytail-simplify": [
+      {
+        "phase": "seven-rung-repo-audit",
+        "role": "ponytail-auditor",
+        "board": "02b-ponytail-debt-and-cuts",
+        "stage": "research",
+        "gate": "Trace callers/load and rank over-engineered code via 4-clause findings + Rung R0..R5 replacements."
+      },
+      {
+        "phase": "net-negative-loc-cut",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Land subtraction PR (`LOC delta < 0`) preserving 100% security, validation, and unit tests."
+      },
+      {
+        "phase": "harvest-shortcut-ledger",
+        "role": "debt-harvester",
+        "board": "02b-ponytail-debt-and-cuts",
+        "stage": "review",
+        "gate": "Scan `shortcut:` markers via `git grep` and reconcile Master Project debt cards."
+      }
+    ],
+    "work-stealing-harvest": [
+      {
+        "phase": "steal-expired-or-unclaimed-work",
+        "role": "squad-marshal",
+        "board": "00a-preflight-sweep",
+        "stage": "preflight",
+        "gate": "Skip live peer leases (`<20m`); steal idle expired leases (`>=20m`) with `[LEASE-STOLEN]` broadcast."
+      },
+      {
+        "phase": "speculative-red-specs-or-stubs",
+        "role": "spec-author",
+        "board": "05-tdd-spec-red",
+        "stage": "design",
+        "gate": "Author failing spec tests or `mock-stub` fixtures for upcoming waves while upstream cones are busy."
+      },
+      {
+        "phase": "harvest-shortcuts-and-calibrate",
+        "role": "debt-harvester",
+        "board": "02b-ponytail-debt-and-cuts",
+        "stage": "build",
+        "gate": "Close XS/S `shortcut-debt` items and update Ponytail reuse/cost calibration."
+      }
+    ],
+    "top-down": [
+      {
+        "phase": "slice-dag-and-contracts",
+        "role": "dag-architect",
+        "board": "03-contracts-and-dag",
+        "stage": "design",
+        "gate": "Validate `plans/<id>.json` via `gh-multiagent plan` + `mock-stub` seams."
+      },
+      {
+        "phase": "build-dispatched-cones",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Pass unit tests on disjoint paths."
+      },
+      {
+        "phase": "prr-and-quorum-audit",
+        "role": "prr-reviewer",
+        "board": "08-prr-and-quorum-review",
+        "stage": "review",
+        "gate": "Pass PRR checklist + Quorum verdict."
+      }
+    ],
+    "bottom-up": [
+      {
+        "phase": "triage-and-claim-leaves",
+        "role": "triage-router",
+        "board": "01-intake-triage",
+        "stage": "design",
+        "gate": "Deterministic `orphan_triage` clustering + Ponytail Rung 0..2 gate."
+      },
+      {
+        "phase": "implement-leaf-slices",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Smallest verifiable unit tests pass."
+      },
+      {
+        "phase": "wire-module-integration",
+        "role": "integrator",
+        "board": "07-integration-wiring",
+        "stage": "integrate",
+        "gate": "End-to-end integration tests pass."
+      }
+    ],
+    "prr-plan": [
+      {
+        "phase": "author-prr-blast-and-rollback-plan",
+        "role": "prr-reviewer",
+        "board": "08-prr-and-quorum-review",
+        "stage": "review",
+        "gate": "Verify Risk_Class R0..R4, rollback command, and test delta."
+      },
+      {
+        "phase": "ponytail-senior-diff-audit",
+        "role": "ponytail-auditor",
+        "board": "08-prr-and-quorum-review",
+        "stage": "review",
+        "gate": "Emit 4-clause findings on bugs/load/security/bloat + verify `Skipped/Unchecked` footer."
+      },
+      {
+        "phase": "adversarial-breaker-probe",
+        "role": "breaker-saboteur",
+        "board": "09-deep-verify-and-formal",
+        "stage": "review",
+        "gate": "Survive adversarial edge-case & mutation probes."
+      },
+      {
+        "phase": "quorum-signoff-or-bounce",
+        "role": "prr-reviewer",
+        "board": "08-prr-and-quorum-review",
+        "stage": "review",
+        "gate": "Emit schema-valid Quorum JSON verdict."
+      }
+    ],
+    "board-development": [
+      {
+        "phase": "evolve-contract-and-views",
+        "role": "board-steward",
+        "board": "04-board-and-harness-dev",
+        "stage": "build",
+        "gate": "Update `github-feature-contract.json` + view topology and pass contract unit tests."
+      },
+      {
+        "phase": "sync-master-board-and-rulesets",
+        "role": "board-steward",
+        "board": "04-board-and-harness-dev",
+        "stage": "integrate",
+        "gate": "Run `repo_settings.py --check/--apply` and verify saved view filters."
+      }
+    ],
+    "full-auto-swarm": [
+      {
+        "phase": "intent-and-conflict-sweep",
+        "role": "conflict-sweeper",
+        "board": "00a-preflight-sweep",
+        "stage": "preflight",
+        "gate": "Broadcast intent + clear/merge all ready PRs."
+      },
+      {
+        "phase": "intake-and-rung-gate",
+        "role": "triage-router",
+        "board": "01-intake-triage",
+        "stage": "design",
+        "gate": "Ponytail Rung 0..2 classification."
+      },
+      {
+        "phase": "dag-and-stub-sync",
+        "role": "dag-architect",
+        "board": "03-contracts-and-dag",
+        "stage": "design",
+        "gate": "Validated wave DAG + `mock-stub` seams on Master Board."
+      },
+      {
+        "phase": "red-spec-lock",
+        "role": "spec-author",
+        "board": "05-tdd-spec-red",
+        "stage": "design",
+        "gate": "Failing baseline spec tests committed."
+      },
+      {
+        "phase": "parallel-cone-build",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "All unit + contract suites green."
+      },
+      {
+        "phase": "prr-quorum-and-release",
+        "role": "prr-reviewer",
+        "board": "08-prr-and-quorum-review",
+        "stage": "review",
+        "gate": "PRR + Ponytail + Quorum auto-merge -> `11-release-train`."
+      }
+    ],
+    "test-driven": [
+      {
+        "phase": "red-spec-tests",
+        "role": "spec-author",
+        "board": "05-tdd-spec-red",
+        "stage": "design",
+        "gate": "Failing spec test on baseline (`tests/` only)."
+      },
+      {
+        "phase": "green-cone-build",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Implementation passes spec (`src/` only)."
+      }
+    ],
+    "research": [
+      {
+        "phase": "executable-research-probe",
+        "role": "research-prober",
+        "board": "02-discovery-probes",
+        "stage": "research",
+        "gate": "Probe script outputs JSON evidence + exit code."
+      }
+    ],
+    "architecture": [
+      {
+        "phase": "ast-boundary-and-dag-lock",
+        "role": "dag-architect",
+        "board": "03-contracts-and-dag",
+        "stage": "design",
+        "gate": "AST import-boundary test + validated plan DAG."
+      }
+    ],
+    "contract-first": [
+      {
+        "phase": "shared-fixture-and-mock-stub",
+        "role": "contract-mocker",
+        "board": "03-contracts-and-dag",
+        "stage": "design",
+        "gate": "Shared JSON schema + runnable `mock-stub` pass."
+      },
+      {
+        "phase": "parallel-provider-consumer",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Provider & consumer pass shared fixtures without blocking each other."
+      }
+    ],
+    "risk-first": [
+      {
+        "phase": "falsify-top-risk-spike",
+        "role": "research-prober",
+        "board": "02-discovery-probes",
+        "stage": "research",
+        "gate": "`<=50`-line spike exits 0 or halts via `[REFUTES #N]`."
+      },
+      {
+        "phase": "build-de-risked-slice",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Unit suite green."
+      }
+    ],
+    "rolling-release": [
+      {
+        "phase": "build-verified-increment",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Unit + install smoke tests pass."
+      },
+      {
+        "phase": "attest-and-publish-release",
+        "role": "release-captain",
+        "board": "11-release-train",
+        "stage": "release",
+        "gate": "2x identical SHA-256 zip + `gh-multiagent cr`."
+      }
+    ],
+    "paired-delivery": [
+      {
+        "phase": "author-scoped-pr",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Tested PR closing issue."
+      },
+      {
+        "phase": "independent-prr-review",
+        "role": "prr-reviewer",
+        "board": "08-prr-and-quorum-review",
+        "stage": "review",
+        "gate": "Cross-session PRR + merge."
+      }
+    ],
+    "parallel-delivery": [
+      {
+        "phase": "disjoint-cones-wave",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Zero-overlap parallel PRs green."
+      },
+      {
+        "phase": "wave-integration",
+        "role": "integrator",
+        "board": "07-integration-wiring",
+        "stage": "integrate",
+        "gate": "Combined integration suite green."
+      }
+    ],
+    "research-comparison": [
+      {
+        "phase": "parallel-option-benchmarks",
+        "role": "research-prober",
+        "board": "02-discovery-probes",
+        "stage": "research",
+        "gate": "Comparable JSON benchmark receipts."
+      },
+      {
+        "phase": "lock-winning-architecture",
+        "role": "dag-architect",
+        "board": "03-contracts-and-dag",
+        "stage": "design",
+        "gate": "Selector threshold locks plan JSON."
+      }
+    ],
+    "sprint-planning": [
+      {
+        "phase": "capacity-boxed-execution",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Milestone slice unit tests pass."
+      },
+      {
+        "phase": "calibration-replan",
+        "role": "telemetry-calibrator",
+        "board": "00-master-hub",
+        "stage": "replan",
+        "gate": "`progress` + `calibration` emit next plan."
+      }
+    ],
+    "kanban-flow": [
+      {
+        "phase": "sweep-then-wip-capped-pull",
+        "role": "conflict-sweeper",
+        "board": "00a-preflight-sweep",
+        "stage": "preflight",
+        "gate": "Unblock & merge ready PRs first."
+      },
+      {
+        "phase": "wip-capped-board-pull",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "1 active claim/subagent; zero idle wait."
+      }
+    ],
+    "product-discovery": [
+      {
+        "phase": "workflow-step-benchmark",
+        "role": "research-prober",
+        "board": "02-discovery-probes",
+        "stage": "research",
+        "gate": "Executable acceptance script measures UX/CLI steps."
+      }
+    ],
+    "bug-triage": [
+      {
+        "phase": "triage-and-repro-test",
+        "role": "triage-router",
+        "board": "01-intake-triage",
+        "stage": "research",
+        "gate": "Minimal failing repro test committed."
+      },
+      {
+        "phase": "minimal-bugfix",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Repro + regression suite green."
+      }
+    ],
+    "incremental-migration": [
+      {
+        "phase": "reversible-cutover-slice",
+        "role": "integrator",
+        "board": "07-integration-wiring",
+        "stage": "integrate",
+        "gate": "Dual-read parity + rollback toggle test pass."
+      }
+    ],
+    "performance-tuning": [
+      {
+        "phase": "baseline-profile-probe",
+        "role": "research-prober",
+        "board": "02-discovery-probes",
+        "stage": "research",
+        "gate": "Repeatable baseline benchmark JSON."
+      },
+      {
+        "phase": "hotpath-optimization",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Benchmark delta >= target with 0 regressions."
+      }
+    ],
+    "tiered-routing": [
+      {
+        "phase": "architecture-contract",
+        "role": "dag-architect",
+        "board": "03-contracts-and-dag",
+        "stage": "design",
+        "gate": "L3 interface contract locked."
+      },
+      {
+        "phase": "scoped-implementation",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "L2 module unit tests pass."
+      },
+      {
+        "phase": "formal-invariant-check",
+        "role": "formal-prover",
+        "board": "09-deep-verify-and-formal",
+        "stage": "review",
+        "gate": "L4/L5 proof & breaker suite green."
+      }
+    ],
+    "release-readiness": [
+      {
+        "phase": "prr-release-audit",
+        "role": "prr-reviewer",
+        "board": "08-prr-and-quorum-review",
+        "stage": "review",
+        "gate": "All PRR checklists & rollback commands verified."
+      },
+      {
+        "phase": "bundle-and-publish",
+        "role": "release-captain",
+        "board": "11-release-train",
+        "stage": "release",
+        "gate": "2x SHA-256 match + `gh-multiagent cr`."
+      }
+    ],
+    "gui3-paired-atlas": [
+      {
+        "phase": "wave1-01-workbench",
+        "role": "gui3-workbench-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Slot 01 Workbench cone builds component/state specimens inside .gui3-root; `npm run check` + `node --test` green."
+      },
+      {
+        "phase": "wave1-02-engineering-gov-cov-001",
+        "role": "gov-cov-001-steward",
+        "board": "05-tdd-spec-red",
+        "stage": "build",
+        "gate": "Slot 02 Engineering/GOV-COV-001 convention coverage passes; disjoint paths from slot 01."
+      },
+      {
+        "phase": "wave2-03-visual-qa",
+        "role": "gui3-visual-browser-qa",
+        "board": "09-deep-verify-and-formal",
+        "stage": "review",
+        "gate": "Slot 03 Chromium/Firefox `npx playwright test` verdict by a different-vendor verify-only agent; no writes."
+      },
+      {
+        "phase": "wave3-04-freeze-and-paired-root-sync",
+        "role": "gui3-atlas-integrator",
+        "board": "07-integration-wiring",
+        "stage": "integrate",
+        "gate": "Slot 04 offline freeze + paired-root sync; `npm run verify:all` green and roots byte-identical."
+      }
+    ],
+    "gov-cov-001-gate": [
+      {
+        "phase": "coverage-spec",
+        "role": "spec-author",
+        "board": "05-tdd-spec-red",
+        "stage": "design",
+        "gate": "GOV-COV-001 convention-coverage checks written and run red on a deliberate fault."
+      },
+      {
+        "phase": "coverage-implementation",
+        "role": "gov-cov-001-steward",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Coverage gate passes on the real tree and fails on the deliberate-fault fixture."
+      },
+      {
+        "phase": "coverage-verdict",
+        "role": "prr-reviewer",
+        "board": "08-prr-and-quorum-review",
+        "stage": "review",
+        "gate": "Passing run and deliberate-fault run both recorded against the exact head SHA."
+      }
+    ],
+    "cross-host-quad-swarm": [
+      {
+        "phase": "intent-and-host-bundles",
+        "role": "squad-marshal",
+        "board": "00-master-hub",
+        "stage": "preflight",
+        "gate": "Intent broadcast; one host-dispatch-bundle per host (claude-code, codex, antigravity, copilot) with disjoint write cones."
+      },
+      {
+        "phase": "wave1-parallel-leaves",
+        "role": "cone-builder",
+        "board": "06-implementation-cones",
+        "stage": "build",
+        "gate": "Four parallel wave-1 leaves, one per host, each tests green inside its own cone."
+      },
+      {
+        "phase": "cross-vendor-review-ring",
+        "role": "prr-reviewer",
+        "board": "08-prr-and-quorum-review",
+        "stage": "review",
+        "gate": "Each leaf is reviewed by a different vendor's host in a ring; no self-review."
+      },
+      {
+        "phase": "integrate-and-merge",
+        "role": "integrator",
+        "board": "07-integration-wiring",
+        "stage": "integrate",
+        "gate": "Leaves merged in dependency order through Quorum; full test suite green."
+      }
+    ]
+  },
+  "extensibility": {
+    "custom_namespace_prefix": "x-",
+    "rule": "Repositories may add `x-*` custom boards, roles, item types, or difficulty tags in `.github/master-board.json` provided every custom role declares `min_tier`, `requires`, `primary_boards`, and `testable_duty`, and every custom board declares at least one `board_relationships` edge to an existing board."
+  },
+  "host_orchestration_adapters": {
+    "setup_entrypoints": [
+      "gh-multiagent.py cs <solution> [--repo <repo>...] --setup-hosts",
+      "gh-multiagent.py setup-hosts --workspace . --hosts all --apply",
+      "gh-multiagent.py board --repo <owner/repo> --profile standard --board delivery=1 --apply --setup-hosts",
+      "scripts/repo_settings.py --apply",
+      "install-skills.py --client all <workspace>"
+    ],
+    "hosts": {
+      "claude-code": {
+        "role_dir": ".claude/agents",
+        "role_file_pattern": ".claude/agents/{role}.md",
+        "settings_file": ".claude/settings.json",
+        "isolation_mechanism": "Native `isolation: worktree` frontmatter on write roles + optional `teammateMode: auto`",
+        "tier_model_map": {
+          "L1": "haiku",
+          "L2": "sonnet",
+          "L3": "opus",
+          "L4": "opus",
+          "L5": "opus"
+        }
+      },
+      "openai-codex": {
+        "config_file": ".codex/config.toml",
+        "role_dir": ".codex/agents",
+        "role_file_pattern": ".codex/agents/{role}.toml",
+        "max_concurrent_threads_per_session": 6,
+        "default_subagent_model": "gpt-5.4-mini",
+        "default_subagent_reasoning_effort": "low",
+        "isolation_mechanism": "Shared workspace by default; mandatory `git worktree add` per write subagent + `features.shell_tool = false` on read-only auditors",
+        "tier_model_map": {
+          "L1": {
+            "model": "gpt-5.4-mini",
+            "effort": "low"
+          },
+          "L2": {
+            "model": "gpt-5.5",
+            "effort": "medium"
+          },
+          "L3": {
+            "model": "gpt-5.5",
+            "effort": "high"
+          },
+          "L4": {
+            "model": "gpt-5.5",
+            "effort": "high"
+          },
+          "L5": {
+            "model": "gpt-5.5",
+            "effort": "high"
+          }
+        }
+      },
+      "google-antigravity": {
+        "role_dir": "agents",
+        "role_file_pattern": "agents/{role}.md",
+        "isolation_mechanism": "Native isolated `branch` Git worktrees + `/swarm` (broad waves), `/boost` (hard conflicts/ddmin), `/teamwork` (milestone gates)",
+        "orchestrator_commands": [
+          "/swarm",
+          "/boost",
+          "/teamwork",
+          "invoke_subagent"
+        ],
+        "tier_model_map": {
+          "L1": "flash_lite",
+          "L2": "flash",
+          "L3": "pro",
+          "L4": "pro",
+          "L5": "pro"
+        }
+      },
+      "github-copilot": {
+        "role_dir": ".github/agents",
+        "coordinator_name": "multiagent-orchestrator",
+        "coordinator_file": ".github/agents/multiagent-orchestrator.agent.md",
+        "role_file_pattern": ".github/agents/{role}.agent.md",
+        "isolation_mechanism": "Shared filesystem without locks in `/fleet` & VS Code `agent` tool; coordinator enforces strict disjoint write-cone file paths",
+        "orchestrator_commands": [
+          "/fleet",
+          "agent"
+        ],
+        "tier_model_map": {
+          "L1": "claude-haiku-4.5",
+          "L2": "claude-sonnet-4.5",
+          "L3": "claude-opus-4.5",
+          "L4": "claude-opus-4.5",
+          "L5": "claude-opus-4.5"
+        }
+      }
+    },
+    "project_and_repo_orchestration_commands": {
+      "squad-marshal": [
+        "python3 scripts/gh-multiagent.py cs <solution> --project 1 --session <id> --setup-hosts",
+        "python3 scripts/gh-multiagent.py group-init --repo <owner/repo> --project 1 --group <host>#<squad> --shard-state",
+        "python3 scripts/gh-multiagent.py ledger <plan> --repo <owner/repo> --post-status",
+        "python3 scripts/gh-multiagent.py dispatch <plan.json> --repo <owner/repo> --ref <sha> --project 1 --session <id>"
+      ],
+      "board-steward": [
+        "python3 scripts/gh-multiagent.py board --repo <owner/repo> --profile standard --board delivery=1 --apply --setup-hosts",
+        "python3 scripts/gh-multiagent.py setup-hosts --workspace . --hosts all --apply",
+        "python3 scripts/repo_settings.py --repo <owner/repo> --apply"
+      ],
+      "conflict-sweeper": [
+        "python3 scripts/gh-multiagent.py sweep-conflicts --repo <owner/repo> --group <host>#<squad> --apply --broadcast --verify-pr-head",
+        "gh pr list --state open --json number,mergeable,isDraft,labels",
+        "gh pr ready <PR> && gh pr merge <PR> --squash --auto --delete-branch"
+      ],
+      "triage-router": [
+        "python3 scripts/gh-multiagent.py goals --repo <owner/repo>",
+        "python3 scripts/gh-multiagent.py sync <plan> --repo <owner/repo>"
+      ],
+      "contract-mocker": [
+        "python3 scripts/gh-multiagent.py ponytail-debt --issue <N> --interface <Name> --spec <spec.json> --stub-out <path>"
+      ],
+      "cone-builder": [
+        "python3 scripts/gh-multiagent.py next <plan> --repo <owner/repo> --session <id>",
+        "python3 scripts/gh-multiagent.py take <plan> --repo <owner/repo> --session <id>"
+      ],
+      "ponytail-auditor": [
+        "python3 scripts/gh-multiagent.py ponytail-debt --workspace . --json",
+        "python3 scripts/gh-multiagent.py validate-contract --self-check",
+        "git grep -n 'shortcut:'"
+      ],
+      "debt-harvester": [
+        "python3 scripts/gh-multiagent.py ponytail-debt --workspace . --json",
+        "git grep -n 'shortcut:'"
+      ],
+      "prr-reviewer": [
+        "python3 scripts/gh-multiagent.py check-formal-pr --repo <owner/repo> --pr <PR> --human-lead <login>",
+        "python3 scripts/gh-multiagent.py merge-reviewed <plan> <task> --repo <owner/repo> --session <id> --head <sha>"
+      ],
+      "release-captain": [
+        "python3 scripts/release_bundle.py dist",
+        "python3 scripts/gh-multiagent.py cr --repo <owner/repo> --plan <plan>"
+      ],
+      "gui3-workbench-builder": [
+        "npm run check",
+        "npm test",
+        "python3 scripts/rag_search.py \"<query>\""
+      ],
+      "gov-cov-001-steward": [
+        "npm run check",
+        "node --test <rule-fixture>.test.mjs"
+      ],
+      "gui3-atlas-integrator": [
+        "npm run check",
+        "npm test",
+        "npm run verify:release:test"
+      ],
+      "gui3-visual-browser-qa": [
+        "npm run check",
+        "npx playwright test --trace off"
+      ]
+    }
+  },
+  "repo_profiles": {
+    "plugin-control-plane": {
+      "repository": "duongtu-codex/github-multiagent-plugin",
+      "master_project": 1,
+      "plugin_cli": "python3 scripts/gh-multiagent.py",
+      "test_gates": [
+        "PYTHONPATH=plugins/github-multiagent/skills/github-projects/scripts python3 -m unittest discover -s tests",
+        "python3 plugins/github-multiagent/skills/github-projects/scripts/gh_multiagent/contract.py --self-check",
+        "python3 plugins/github-multiagent/skills/github-projects/scripts/gh-multiagent.py setup-hosts --workspace . --check"
+      ],
+      "read_first": [],
+      "preserve_paths": [
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "verify_only_roles": [],
+      "scaffold_roles": [
+        "squad-marshal",
+        "board-steward",
+        "conflict-sweeper",
+        "triage-router",
+        "contract-mocker",
+        "spec-author",
+        "cone-builder",
+        "integrator",
+        "ponytail-auditor",
+        "prr-reviewer",
+        "debt-harvester",
+        "release-captain"
+      ]
+    },
+    "gui3-uiux-monorepo": {
+      "repository": "duongtu-codex/Gui3-UIUX-Conventions",
+      "master_project": 4,
+      "plugin_cli": "python3 ../github-multiagent-plugin/plugins/github-multiagent/skills/github-projects/scripts/gh-multiagent.py",
+      "node_engine": "24",
+      "test_gates": [
+        "npm run check",
+        "npm test"
+      ],
+      "read_first": [
+        "AGENTS.md",
+        ".agent/CONSTITUTION.md",
+        ".agent/INDEX.md"
+      ],
+      "preserve_paths": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        ".agent/CONSTITUTION.md",
+        ".agent/INDEX.md",
+        ".github/copilot-instructions.md",
+        ".claude/settings.json"
+      ],
+      "verify_only_roles": [
+        "gui3-visual-browser-qa"
+      ],
+      "scaffold_roles": [
+        "squad-marshal",
+        "conflict-sweeper",
+        "ponytail-auditor",
+        "gui3-workbench-builder",
+        "gov-cov-001-steward",
+        "gui3-atlas-integrator",
+        "gui3-visual-browser-qa"
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "frontend-qa-lifecycle",
+  "title": "Frontend UI/UX Visual-QA Lifecycle",
+  "initial_state": "Todo",
+  "states": [
+    {
+      "name": "Backlog",
+      "slug": "backlog",
+      "category": "backlog",
+      "color": "6E7781"
+    },
+    {
+      "name": "Todo",
+      "slug": "todo",
+      "category": "todo",
+      "color": "1D76DB"
+    },
+    {
+      "name": "In Progress",
+      "slug": "in-progress",
+      "category": "in_progress",
+      "color": "0E8A16"
+    },
+    {
+      "name": "Visual QA",
+      "slug": "visual-qa",
+      "category": "review",
+      "color": "8250DF"
+    },
+    {
+      "name": "Needs Human",
+      "slug": "needs-human",
+      "category": "blocked",
+      "color": "A36B28"
+    },
+    {
+      "name": "Done",
+      "slug": "done",
+      "category": "done",
+      "color": "246BCE"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "Backlog",
+      "to": "Todo",
+      "trigger": "plan-dispatched",
+      "gates": []
+    },
+    {
+      "from": "Todo",
+      "to": "In Progress",
+      "trigger": "agent-claim",
+      "gates": []
+    },
+    {
+      "from": "In Progress",
+      "to": "Visual QA",
+      "trigger": "pr-opened",
+      "gates": [
+        "gate-unit",
+        "gate-token-contrast"
+      ]
+    },
+    {
+      "from": "Visual QA",
+      "to": "Done",
+      "trigger": "pr-merged",
+      "gates": [
+        "gate-two-engine-playwright"
+      ]
+    },
+    {
+      "from": "Visual QA",
+      "to": "Needs Human",
+      "trigger": "qa-escalated",
+      "gates": [
+        "needs-human"
+      ]
+    },
+    {
+      "from": "Needs Human",
+      "to": "In Progress",
+      "trigger": "human-resolved",
+      "gates": []
+    }
+  ]
+}
