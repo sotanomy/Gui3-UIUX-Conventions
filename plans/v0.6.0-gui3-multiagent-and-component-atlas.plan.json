@@ -1,0 +1,194 @@
+{
+  "schema_version": 2,
+  "id": "gui3-v060-multiagent-and-atlas-0018",
+  "goal": {
+    "id": "gui3-v060-multiagent-and-component-atlas-0018",
+    "outcome": "Adopt github-multiagent v0.15.0 on the dedicated Personal GitHub Project #7 \"GUI3 UI/UX Conventions\" and ship GUI3 v0.6.0: the Iteration 0018 Component Atlas with 16 public-export Workbench and Engineering specimens across 50 #component=<id>&state=<id> states, GOV-COV-001 deliberate-fault gates and offline two-engine verification, synced 1:1 with the GUI3 Google Drive workspace (0 POST /files).",
+    "success": [
+      "All four Wave-1 cones land with their focused gates and 0 path overlaps.",
+      "The router resolves 16 components and 50 states; #container= routes are unchanged.",
+      "v0.6.0 is published with 2x bit-identical SHA-256 assets and a release-sync audit."
+    ]
+  },
+  "projects": [
+    7
+  ],
+  "project_roles": {
+    "delivery": 7,
+    "planning": 7
+  },
+  "board_profile": "lean-extendable",
+  "milestone": "v0.6.0 · Adopt github-multiagent v0.15.0, Dedicated GitHub Project & GUI3 Component Atlas 0018",
+  "strategy": "critical-path",
+  "worker_scope": "project",
+  "parent_issue": true,
+  "delivery": {
+    "merge": "quorum-auto",
+    "release_tag": "v0.6.0"
+  },
+  "planning_schemes": [
+    "bottom-up",
+    "test-driven",
+    "contract-first",
+    "rolling-release"
+  ],
+  "tasks": [
+    {
+      "key": "gui3-multiagent-v0150-project-actions-and-drive-bridge-leaf",
+      "tier": "L3",
+      "task_type": "architecture",
+      "title": "[role:board-steward] Adopt github-multiagent v0.15.0 actions, dedicated Project #7 and the GUI3 Drive bridge",
+      "stage": "build",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        ".claude/skills/",
+        ".github/project-settings.schema.json",
+        ".github/gdrive-sync.json",
+        ".github/scripts/",
+        ".github/workflows/01-epic-mission-scout.yml",
+        ".github/workflows/02-parallel-cone-workers.yml",
+        ".github/workflows/03-continuous-polyglot-sync.yml",
+        ".github/workflows/04-ci-failure-forensics.yml",
+        ".github/workflows/05-release-checkpoint-polyglot.yml",
+        ".github/workflows/06-month-end-batch-fuzzer.yml",
+        ".github/workflows/ai-context-pitcrew.yml",
+        ".github/workflows/board-gc-and-federation.yml",
+        ".github/workflows/claude-cloud-autoland-release.yml",
+        ".github/agents/multiagent-orchestrator.agent.md",
+        "CLAUDE.md",
+        ".gitignore",
+        "package.json",
+        "tools/ops/",
+        "tools/build/",
+        "tests/multiagent/"
+      ],
+      "depends_on": [],
+      "acceptance": "`python3 -m unittest discover -s tests/multiagent -v` and `gh-multiagent.py plan plans/v0.6.0-gui3-multiagent-and-component-atlas.plan.json --repo duongtu-codex/Gui3-UIUX-Conventions` pass; workflow_run lists include \"Repository checks\"; every Drive slot ID comes from the GUI3 URLs in .github/gdrive-sync.json; 0 POST /files."
+    },
+    {
+      "key": "gui3-01-workbench-specimens-and-contract-leaf",
+      "tier": "L2",
+      "task_type": "feature",
+      "title": "[role:gui3-workbench-builder] 8 VS Code Workbench specimens and contract",
+      "stage": "build",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-atlas-framework/src/specimens/workbench/",
+        "packages/gui3-atlas-framework/contracts/01-workbench-contract.json",
+        "packages/gui3-atlas-framework/tests/workbench-specimens.test.mjs"
+      ],
+      "depends_on": [],
+      "acceptance": "`node --test packages/gui3-atlas-framework/tests/workbench-specimens.test.mjs && npm run check` pass: IconButton, ToggleButton, SplitButton, Combobox, Tooltip, Popover, Tabs and CommandPalette with copyable TSX, Code-OSS geometry, Codicons, --vscode-* tokens, ID 0 safety and Escape focus return (26 states)."
+    },
+    {
+      "key": "gui3-02-engineering-artcraft-and-gov-cov-001-leaf",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:gov-cov-001-steward] 8 Engineering/ArtCraft specimens on Containers alpha.3 and GOV-COV-001",
+      "stage": "build",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-atlas-framework/src/specimens/engineering/",
+        "packages/gui3-atlas-framework/contracts/02-engineering-contract.json",
+        "packages/gui3-atlas-framework/tests/gov-cov-001-engineering.test.mjs"
+      ],
+      "depends_on": [],
+      "acceptance": "`node --test packages/gui3-atlas-framework/tests/gov-cov-001-engineering.test.mjs` passes: Tree, NumericField, HexAddressField, ArrayField, PropertyInspector, DataGrid, LineChart and Heatmap (24 states); GOV-COV-001 exits 0 on the passing specimens and non-zero on the deliberate-fault fixture; invalid drafts are preserved; layer ID 0 -> validated edit -> workbench return."
+    },
+    {
+      "key": "gui3-03-two-engine-offline-preflight-harness-leaf",
+      "tier": "L2",
+      "task_type": "verification",
+      "title": "[role:gui3-visual-browser-qa] Offline two-engine preflight harness and receipts",
+      "stage": "build",
+      "complexity": "S",
+      "requires": [
+        "git",
+        "test",
+        "browser"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-atlas-framework/qa/03-preflight-harness.mjs",
+        "packages/gui3-atlas-framework/tests/two-engine-preflight.test.mjs",
+        "receipts/"
+      ],
+      "depends_on": [],
+      "acceptance": "`node --test packages/gui3-atlas-framework/tests/two-engine-preflight.test.mjs` passes with 0 external HTTP requests across Chromium and Firefox (availability recorded), 4 themes and 320/960/1440 CSS px; receipts/token-contrast-v0.6.0.json and receipts/playwright-two-engine-v0.6.0.json are committed."
+    },
+    {
+      "key": "gui3-04-atlas-router-freeze-and-ship-v0-6-0",
+      "tier": "L3",
+      "task_type": "readiness",
+      "title": "[role:release-captain] Atlas router, full verification and ship GUI3 v0.6.0",
+      "stage": "release",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-atlas-framework/src/router/",
+        "packages/gui3-atlas-framework/src/index.ts",
+        "packages/gui3-atlas-framework/package.json",
+        "packages/gui3-atlas-framework/tests/atlas-router.test.mjs",
+        "config/package-catalog.json",
+        "plans/v0.6.0-gui3-multiagent-and-component-atlas.plan.json",
+        "CHANGELOG.md"
+      ],
+      "depends_on": [
+        "gui3-multiagent-v0150-project-actions-and-drive-bridge-leaf",
+        "gui3-01-workbench-specimens-and-contract-leaf",
+        "gui3-02-engineering-artcraft-and-gov-cov-001-leaf",
+        "gui3-03-two-engine-offline-preflight-harness-leaf"
+      ],
+      "acceptance": "Stable #component=<id>&state=<id> routing over 16 components and 50 states (reload, Back, Forward) with #container= routes intact; `python3 -m unittest discover -s tests/multiagent -v`, `npm run check`, `npm test`, `npm run verify:release:test` and `npm run verify:all` pass; v0.6.0 is released with 2x bit-identical Gui3-UIUX-Conventions-v0.6.0.zip, RELEASE-INFO.txt, package-catalog-index-v0.6.0.json, SHA256SUMS-v0.6.0.txt, action-pack-polyglot-zero-block-sidecar-v0.6.0.zip and release-sync-audit-v0.6.0.json."
+    }
+  ],
+  "closeout": {
+    "command": "/cr",
+    "depends_on": [
+      "gui3-04-atlas-router-freeze-and-ship-v0-6-0"
+    ],
+    "issues": [],
+    "pull_requests": []
+  }
+}
