@@ -1,0 +1,427 @@
+{
+  "schema": "gui3/component-atlas-contract/v1",
+  "cone": "gui3-01-workbench-specimens-and-contract-leaf",
+  "release": "v0.6.0",
+  "iteration": "0018",
+  "tier": "L2",
+  "task_type": "feature",
+  "owned_paths": [
+    "packages/gui3-atlas-framework/src/specimens/workbench/",
+    "packages/gui3-atlas-framework/contracts/01-workbench-contract.json",
+    "packages/gui3-atlas-framework/tests/workbench-specimens.test.mjs"
+  ],
+  "invariants": {
+    "entityIdZero": "Every command carries entityId 0 and ids compare with ===; a numeric 0 is a real target.",
+    "escapeFocusReturn": "Escape closes an open surface and focus returns to its trigger or stays on its anchor.",
+    "tokens": "Only --vscode-* custom properties paint a specimen.",
+    "geometry": "Compact Code-OSS density in CSS px."
+  },
+  "components": [
+    {
+      "id": "icon-button",
+      "export": "IconButton",
+      "package": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "source": "packages/gui3-primitives/src/IconButton.tsx",
+      "region": "codeoss.editor-actions",
+      "codicons": [
+        "save"
+      ],
+      "geometry": {
+        "width": 22,
+        "height": 22,
+        "iconSize": 16,
+        "radius": 5
+      },
+      "tokens": [
+        "--vscode-icon-foreground",
+        "--vscode-toolbar-hoverBackground",
+        "--vscode-focusBorder",
+        "--vscode-disabledForeground"
+      ],
+      "states": [
+        {
+          "id": "ready",
+          "action": "Enter",
+          "focusBefore": "icon-button",
+          "focusAfter": "icon-button",
+          "expected": "Named button \"Save file\" emits codeoss.editor.save once"
+        },
+        {
+          "id": "focused",
+          "action": "Tab",
+          "focusBefore": "body",
+          "focusAfter": "icon-button",
+          "expected": "Button receives focus and exposes accessible name \"Save file\"; no command is emitted"
+        },
+        {
+          "id": "disabled",
+          "action": "Enter",
+          "focusBefore": "body",
+          "focusAfter": "body",
+          "expected": "Disabled button is skipped by Tab and suppresses the command (zero emitted)"
+        }
+      ]
+    },
+    {
+      "id": "toggle-button",
+      "export": "ToggleButton",
+      "package": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "source": "packages/gui3-primitives/src/ToggleButton.tsx",
+      "region": "codeoss.view-actions",
+      "codicons": [
+        "word-wrap"
+      ],
+      "geometry": {
+        "width": 22,
+        "height": 22,
+        "iconSize": 16,
+        "radius": 3
+      },
+      "tokens": [
+        "--vscode-inputOption-activeBackground",
+        "--vscode-inputOption-activeBorder",
+        "--vscode-inputOption-activeForeground",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "off",
+          "action": "Tab",
+          "focusBefore": "body",
+          "focusAfter": "toggle-button",
+          "expected": "aria-pressed is false and the value is false; no command is emitted"
+        },
+        {
+          "id": "on",
+          "action": "Space",
+          "focusBefore": "toggle-button",
+          "focusAfter": "toggle-button",
+          "expected": "aria-pressed becomes true, the value is true and one command is emitted"
+        },
+        {
+          "id": "restored",
+          "action": "Space",
+          "focusBefore": "toggle-button",
+          "focusAfter": "toggle-button",
+          "expected": "aria-pressed and the value return to false; two commands total"
+        }
+      ]
+    },
+    {
+      "id": "split-button",
+      "export": "SplitButton",
+      "package": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "source": "packages/gui3-primitives/src/SplitButton.tsx",
+      "region": "codeoss.title-bar",
+      "codicons": [
+        "play",
+        "chevron-down"
+      ],
+      "geometry": {
+        "height": 26,
+        "primaryMinWidth": 48,
+        "triggerWidth": 18,
+        "radius": 2
+      },
+      "tokens": [
+        "--vscode-button-background",
+        "--vscode-button-foreground",
+        "--vscode-button-hoverBackground",
+        "--vscode-button-separator",
+        "--vscode-menu-background",
+        "--vscode-menu-selectionBackground",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "ready",
+          "action": "Enter",
+          "focusBefore": "split-primary",
+          "focusAfter": "split-primary",
+          "expected": "Primary \"Run\" emits codeoss.titlebar.run once as a press command; the menu stays closed"
+        },
+        {
+          "id": "menu-open",
+          "action": "ArrowDown",
+          "focusBefore": "split-menu-trigger",
+          "focusAfter": "split-menuitem-0",
+          "expected": "Trigger \"Run options\" (aria-haspopup=menu) expands and role=menu shows; no command is emitted"
+        },
+        {
+          "id": "chosen",
+          "action": "ArrowDown then Enter",
+          "focusBefore": "split-menuitem-0",
+          "focusAfter": "split-menu-trigger",
+          "expected": "Menu item 1 emits codeoss.titlebar.runWithoutDebugging as a menu command, distinct from the primary id; menu closes"
+        }
+      ]
+    },
+    {
+      "id": "combobox",
+      "export": "Combobox",
+      "package": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "source": "packages/gui3-primitives/src/Combobox.tsx",
+      "region": "codeoss.quick-pick",
+      "codicons": [
+        "chevron-down",
+        "check"
+      ],
+      "geometry": {
+        "height": 26,
+        "rowHeight": 22,
+        "listMaxHeight": 220,
+        "radius": 2
+      },
+      "tokens": [
+        "--vscode-input-background",
+        "--vscode-input-foreground",
+        "--vscode-input-border",
+        "--vscode-quickInputList-focusBackground",
+        "--vscode-list-activeSelectionForeground",
+        "--vscode-disabledForeground",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "closed",
+          "action": "Tab",
+          "focusBefore": "body",
+          "focusAfter": "combobox-input",
+          "expected": "Input role=combobox is focused, collapsed, no listbox and no command"
+        },
+        {
+          "id": "filtered",
+          "action": "type \"j\"",
+          "focusBefore": "combobox-input",
+          "focusAfter": "combobox-input",
+          "expected": "Listbox shows only matching options; the first match is the active descendant; nothing is committed"
+        },
+        {
+          "id": "empty",
+          "action": "type \"zzz\"",
+          "focusBefore": "combobox-input",
+          "focusAfter": "combobox-input",
+          "expected": "Listbox shows a disabled \"No matches\" row; Enter commits nothing"
+        },
+        {
+          "id": "committed",
+          "action": "type \"j\", ArrowDown, Enter",
+          "focusBefore": "combobox-input",
+          "focusAfter": "combobox-input",
+          "expected": "Only the accepted option commits: one change command, value updates, list closes"
+        }
+      ]
+    },
+    {
+      "id": "tooltip",
+      "export": "Tooltip",
+      "package": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "source": "packages/gui3-primitives/src/Tooltip.tsx",
+      "region": "codeoss.status-bar",
+      "codicons": [
+        "warning"
+      ],
+      "geometry": {
+        "statusItemHeight": 22,
+        "paddingBlock": 4,
+        "paddingInline": 8,
+        "maxWidth": 500,
+        "radius": 3
+      },
+      "tokens": [
+        "--vscode-statusBarItem-hoverBackground",
+        "--vscode-editorHoverWidget-background",
+        "--vscode-editorHoverWidget-foreground",
+        "--vscode-editorHoverWidget-border",
+        "--vscode-widget-shadow"
+      ],
+      "states": [
+        {
+          "id": "hidden",
+          "action": "none",
+          "focusBefore": "body",
+          "focusAfter": "body",
+          "expected": "No role=tooltip is shown; the description stays in a hidden span referenced by aria-describedby"
+        },
+        {
+          "id": "focused-visible",
+          "action": "Tab",
+          "focusBefore": "body",
+          "focusAfter": "status-action",
+          "expected": "Trigger \"Problems\" is focused and role=tooltip shows the description; the tooltip is not focusable"
+        },
+        {
+          "id": "dismissed",
+          "action": "Escape",
+          "focusBefore": "status-action",
+          "focusAfter": "status-action",
+          "expected": "Tooltip is removed, focus stays on the status action and Enter still emits its command once"
+        }
+      ]
+    },
+    {
+      "id": "popover",
+      "export": "Popover",
+      "package": "@gui3/primitives",
+      "version": "0.1.0-alpha.2",
+      "source": "packages/gui3-primitives/src/Popover.tsx",
+      "region": "codeoss.context-view",
+      "codicons": [
+        "settings-gear"
+      ],
+      "geometry": {
+        "triggerSize": 22,
+        "panelWidth": 280,
+        "paddingBlock": 8,
+        "paddingInline": 12,
+        "radius": 4
+      },
+      "tokens": [
+        "--vscode-editorWidget-background",
+        "--vscode-editorWidget-border",
+        "--vscode-widget-shadow",
+        "--vscode-input-background",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "closed",
+          "action": "Tab",
+          "focusBefore": "body",
+          "focusAfter": "popover-trigger",
+          "expected": "Trigger \"Editor settings\" (aria-haspopup=dialog) is focused and collapsed; no dialog"
+        },
+        {
+          "id": "open",
+          "action": "Enter",
+          "focusBefore": "popover-trigger",
+          "focusAfter": "popover-field",
+          "expected": "Dialog \"Editor settings\" opens and aria-expanded is true; focus moves to the first control inside"
+        },
+        {
+          "id": "returned",
+          "action": "Escape",
+          "focusBefore": "popover-field",
+          "focusAfter": "popover-trigger",
+          "expected": "Escape dismisses the dialog, the edited value is kept and focus returns to the trigger"
+        }
+      ]
+    },
+    {
+      "id": "tabs",
+      "export": "Tabs",
+      "package": "@gui3/containers",
+      "version": "0.1.0-alpha.5",
+      "source": "packages/gui3-containers/src/Tabs.tsx",
+      "region": "codeoss.editor-tabs",
+      "codicons": [
+        "file-code",
+        "close"
+      ],
+      "geometry": {
+        "tabHeight": 35,
+        "tabMinWidth": 80,
+        "closeSize": 16,
+        "paddingInline": 10
+      },
+      "tokens": [
+        "--vscode-tab-activeBackground",
+        "--vscode-tab-inactiveBackground",
+        "--vscode-tab-activeForeground",
+        "--vscode-tab-inactiveForeground",
+        "--vscode-tab-border",
+        "--vscode-tab-activeBorderTop",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "first-active",
+          "action": "Tab",
+          "focusBefore": "body",
+          "focusAfter": "tab-main",
+          "expected": "First tab is selected with tabindex 0 and its tabpanel is visible; focus enters on the selected tab"
+        },
+        {
+          "id": "second-focused",
+          "action": "ArrowRight",
+          "focusBefore": "tab-main",
+          "focusAfter": "tab-util",
+          "expected": "Roving focus moves to the second tab; manual activation keeps the first tab selected and its panel visible"
+        },
+        {
+          "id": "second-active",
+          "action": "Enter",
+          "focusBefore": "tab-util",
+          "focusAfter": "tab-util",
+          "expected": "Second tab becomes selected, its panel is shown and onValueChange fires once"
+        }
+      ]
+    },
+    {
+      "id": "command-palette",
+      "export": "CommandPalette",
+      "package": "@gui3/containers",
+      "version": "0.1.0-alpha.5",
+      "source": "packages/gui3-containers/src/CommandPalette.tsx",
+      "region": "codeoss.command-palette",
+      "codicons": [
+        "search"
+      ],
+      "geometry": {
+        "width": 600,
+        "inputHeight": 26,
+        "rowHeight": 22,
+        "top": 11,
+        "radius": 6
+      },
+      "tokens": [
+        "--vscode-quickInput-background",
+        "--vscode-quickInput-foreground",
+        "--vscode-quickInputList-focusBackground",
+        "--vscode-pickerGroup-foreground",
+        "--vscode-input-background",
+        "--vscode-widget-shadow",
+        "--vscode-focusBorder"
+      ],
+      "states": [
+        {
+          "id": "open",
+          "action": "Enter",
+          "focusBefore": "palette-invoker",
+          "focusAfter": "palette-input",
+          "expected": "Palette opens with the \"Search commands\" combobox expanded and every command listed"
+        },
+        {
+          "id": "filtered",
+          "action": "type \"side\"",
+          "focusBefore": "palette-input",
+          "focusAfter": "palette-input",
+          "expected": "Only matching commands are listed; the first enabled one is selected; nothing runs"
+        },
+        {
+          "id": "invoked",
+          "action": "Enter",
+          "focusBefore": "palette-input",
+          "focusAfter": "palette-invoker",
+          "expected": "Palette closes and the chosen command runs once; the invoker regains focus"
+        },
+        {
+          "id": "cancelled",
+          "action": "Escape",
+          "focusBefore": "palette-input",
+          "focusAfter": "palette-invoker",
+          "expected": "Reopened palette closes without running a command and the invoker regains focus"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "components": 8,
+    "states": 26
+  }
+}
