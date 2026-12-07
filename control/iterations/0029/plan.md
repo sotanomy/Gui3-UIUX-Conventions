@@ -44,3 +44,23 @@ python3 -m unittest discover -s tests -p test_iteration_records.py
 The lead is the planner and Git writer for slot 01 in this checkout. Slots 02 to 04 each deliver through a slot PR against `main` and file their numbered output in it. Merge in order 02 and 03 (either first), then 04. Slot 04 re-runs the real-fixture checks after both merges. The coordinator then runs `npm run check` and `npm test` on the integrated `main` and links the PRs here.
 
 The request covers planning and slot 01. No slot is complete until its output links a pushed implementation at a full Git SHA with a receipt for each check.
+
+## Results
+
+The lead session ran all four slots, because no other host was running. It was the only Git writer, and the slots merged in plan order:
+
+| Slot | Work PR | Output |
+| --- | --- | --- |
+| 01 | [#155](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/155) | [Complete](outputs/01.md) |
+| 02 | [#156](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/156) | [Complete](outputs/02.md) |
+| 03 | [#157](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/157) | [Complete](outputs/03.md) |
+| 04 | [#158](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/pull/158) | [Blocked](outputs/04.md) |
+
+Slot 04 is blocked on three inputs this environment lacks: the Playwright Firefox build, `axe-core`, and a React build of the packages that can mount offline. Its Chromium results are on `main`.
+
+The coordinator checked the integrated `main` at [`849c65c32e6f01685731c05f5d026d848af6924f`](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/commit/849c65c32e6f01685731c05f5d026d848af6924f) with Node.js v24.22.3 and npm 11.19.1, offline:
+
+- `npm run check`: exit 0.
+- `npm test`: 12/12.
+- `node --test packages/gui3-atlas-framework/component-atlas/*/*.test.mjs`: 112/112.
+- `uv run --with pymilvus --with google-genai python3 -m unittest discover -s tests`: 243 tests OK.
