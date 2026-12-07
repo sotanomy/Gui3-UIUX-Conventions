@@ -1,0 +1,1626 @@
+{
+  "schema": "gui3.engineering-coverage/1",
+  "standard": "GOV-COV-001",
+  "standardSource": {
+    "path": "latest-standard/gui3-plans-specs/gui3-development-standard-rule-ownership-routed-checks-and-handoff.md",
+    "sha256": "e1f006f92688c93a6e64f8453c0a872a5f63eb98794a1bfc836da677e4e84c61"
+  },
+  "iteration": "0029",
+  "slot": "03",
+  "cone": "packages/gui3-atlas-framework/component-atlas/engineering",
+  "assignment": {
+    "path": "control/iterations/0029/prompts/03.md",
+    "sha256": "321dfe571e4409b5d4436c94b3b86add55a24b36cd10477f2931ef4ebf26041e"
+  },
+  "roles": {
+    "mapping": "slot-03 gov-cov-001-steward (GOV-COV-001 01: rule and case mappings)",
+    "checks": "slot-03 gov-cov-001-steward (GOV-COV-001 02: runnable checks and deliberate faults)",
+    "review": "slot-04 gui3-visual-browser-qa (GOV-COV-001 03: independent review; pending)",
+    "freeze": "coordinator (GOV-COV-001 04: freezes the register at the tested SHA; pending)"
+  },
+  "environment": {
+    "runtime": "Node.js 24 (node:test, node:assert); no npm install, no network, no React at runtime",
+    "replay": "node --test packages/gui3-atlas-framework/component-atlas/engineering/*.test.mjs",
+    "resolution": "Records, fixtures and checks are plain ESM. Package exports are resolved by reading packages/<pkg>/package.json and src/index.ts from this checkout; component behavior is restated from the cited sources and pinned by verbatim source anchors (ENG-SRC-001) and the SHA-256 values below."
+  },
+  "conventions": {
+    "ruleId": "ENG-<AREA>-NNN. Never renumber; a new obligation takes the next number.",
+    "caseId": "<rule id>-C<n>. C1 is the passing fixture; faults and asserts take the next numbers. Never reuse a retired case id.",
+    "layer": "GUI3 node of the owning package (N08 Tree, N09 Forms, N10 Table, N11 Charts); atlas-record for cross-cutting record rules.",
+    "evidence": "script = node:test against deterministic fixtures. Browser, visual and native evidence are separate lanes (see gaps)."
+  },
+  "sources": {
+    "packages/gui3-charts/src/CartesianChart.tsx": "448bd8417afc33c2d155f7c0cd06741a39325d1b74afeeef26a9bfa76f6a7776",
+    "packages/gui3-charts/src/ChartChrome.tsx": "45e153f0a0fb6199d0a007247839ec7218b9287a00aa115ffebd52dc44c3e898",
+    "packages/gui3-charts/src/Heatmap.tsx": "1d9c0a7db93eff2a7f4a7950207d1be24ca453d7a46d5c5cfc785a48b2df93a4",
+    "packages/gui3-charts/src/LineChart.tsx": "45215d2770d317105eeb6bd8d384e4ead77b025de63eeb814504bf3d739e3efc",
+    "packages/gui3-charts/src/lttb.ts": "2c031ef4822f032e2a6f24002b703b4367ad4117234f64d6c7c24951db9c850d",
+    "packages/gui3-charts/src/series-cues.ts": "e5366d5641aab5730b9f4c1a4b3b5ca5d25ec4118a9abd7cf2c6a52de8357c0c",
+    "packages/gui3-forms/src/ArrayField.tsx": "6d737627f0ebe9b77d564687370482764dc9b294f68f9493b32ed59be2e04162",
+    "packages/gui3-forms/src/HexAddressField.tsx": "577865020f10a057a8b032168346f102c0cd6ae3b5ec9c8a8a78c86ddc8dd7d2",
+    "packages/gui3-forms/src/InspectorRow.tsx": "66964a8ddfc2b68a6754a7f1c4366d6a56b5e397dd0ee86b622c944f4868dd97",
+    "packages/gui3-forms/src/NumericField.tsx": "5209770f19d79d80d7b31a0db0c087d3b89437bafa4baf163768b459001a5364",
+    "packages/gui3-forms/src/PropertyInspector.tsx": "e0825edfdcce2dff39018fc1cbe1f3403afd72528f8c7f48ab49d190e1369dd7",
+    "packages/gui3-forms/src/ValidationSummary.tsx": "e172cf2c9c5bce3074c3657482ebbdf1c39307e6e659a3253bb12e23aaf3475d",
+    "packages/gui3-forms/src/validation.ts": "58e2d7fe39cc57dedd584882a4a4305100297531a6f93e0724ab6dae4d371cee",
+    "packages/gui3-table/src/DataGrid.tsx": "f136eb6a00d923395d735879d4f983bdb2269f3da121eba224ab64e905472f61",
+    "packages/gui3-table/src/GridRow.tsx": "b6d51ce3933d871698ba0df1c5e041218921075e918701aef3689d2d3aba413e",
+    "packages/gui3-table/src/GridViewport.tsx": "af2f4615464d80887b03fcf3121a82f5d7b35a7e031c9f95cb4289412da1ed8a",
+    "packages/gui3-table/src/SelectionControls.tsx": "1faece2ae91ad061f951308cb49b37341f41863f3f498a21e71152551aecc5b6",
+    "packages/gui3-table/src/query.ts": "84bee7c278ccaf6dee0716683b608710a8124afbd3b1e2ebfc3af585a84bbc60",
+    "packages/gui3-table/src/selection.ts": "e817a56b26ebd2db7148c980c7fe68445aadc3556f9e0b0865ce181a45af3aa2",
+    "packages/gui3-tree/src/Tree.tsx": "6a7ae4cf30e824d98cde67aeb2fa07f2e930ae905741a7ef62ed0fd61e46719b",
+    "packages/gui3-tree/src/TreeRowView.tsx": "c9913b3bfa0f4b934a81ba93bf49d721df13ba7a1ef1657b7be357522c3490bc",
+    "packages/gui3-tree/src/tree-model.ts": "bce51e0ee0fc1e4373224ea4d4d85559624c16e27f6deb868bcc57d971597c49"
+  },
+  "rules": [
+    {
+      "id": "ENG-ARR-001",
+      "title": "Add emits addItem and appends one item with a fresh identity; existing identities and values are unchanged",
+      "component": "array-field",
+      "package": "@gui3/forms",
+      "layer": "N09",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-forms/src/ArrayField.tsx",
+      "states": [
+        "array-field:added"
+      ],
+      "cases": [
+        {
+          "id": "ENG-ARR-001-C1",
+          "rule": "ENG-ARR-001",
+          "kind": "pass",
+          "title": "layer masks journey passes",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-ARR-001-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/array-field.test.mjs",
+          "expected": "pass: check() reports no violation for array-field"
+        },
+        {
+          "id": "ENG-ARR-001-C2",
+          "rule": "ENG-ARR-001",
+          "kind": "fault",
+          "title": "an added mask that reuses identity m-0 is caught",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-ARR-001-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/array-field.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-ARR-001\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-ARR-002",
+      "title": "Remove emits removeItem for the chosen identity; the other items keep their identities and values",
+      "component": "array-field",
+      "package": "@gui3/forms",
+      "layer": "N09",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-forms/src/ArrayField.tsx",
+      "states": [
+        "array-field:removed"
+      ],
+      "cases": [
+        {
+          "id": "ENG-ARR-002-C1",
+          "rule": "ENG-ARR-002",
+          "kind": "pass",
+          "title": "layer masks journey passes",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-ARR-002-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/array-field.test.mjs",
+          "expected": "pass: check() reports no violation for array-field"
+        },
+        {
+          "id": "ENG-ARR-002-C2",
+          "rule": "ENG-ARR-002",
+          "kind": "fault",
+          "title": "values bound by position (Depth shows Luma after removing m-1) are caught",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-ARR-002-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/array-field.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-ARR-002\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-ARR-003",
+      "title": "Item and remove-button names, the count badge and focus after add and remove follow ArrayField.tsx",
+      "component": "array-field",
+      "package": "@gui3/forms",
+      "layer": "N09",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-forms/src/ArrayField.tsx",
+      "states": [
+        "array-field:initial",
+        "array-field:added",
+        "array-field:removed"
+      ],
+      "cases": [
+        {
+          "id": "ENG-ARR-003-C1",
+          "rule": "ENG-ARR-003",
+          "kind": "pass",
+          "title": "layer masks journey passes",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-ARR-003-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/array-field.test.mjs",
+          "expected": "pass: check() reports no violation for array-field"
+        },
+        {
+          "id": "ENG-ARR-003-C2",
+          "rule": "ENG-ARR-003",
+          "kind": "fault",
+          "title": "item names that are not renumbered after removal are caught",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-ARR-003-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/array-field.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-ARR-003\"]"
+        },
+        {
+          "id": "ENG-ARR-003-C3",
+          "rule": "ENG-ARR-003",
+          "kind": "fault",
+          "title": "focus dropped to the document after removal is caught even when record and fixture agree",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-ARR-003-C3 \" packages/gui3-atlas-framework/component-atlas/engineering/array-field.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-ARR-003\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-CSS-001",
+      "title": "Record TSX uses only var(--gui3-*) or var(--vscode-*) tokens: no raw colors, pixel values or other custom properties",
+      "component": "*",
+      "package": "@gui3/atlas-framework",
+      "layer": "atlas-record",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-atlas-framework/component-atlas/engineering/check.mjs",
+      "states": [
+        "tree:collapsed",
+        "tree:expanded",
+        "tree:child-selected",
+        "numeric-field:valid",
+        "numeric-field:invalid-draft",
+        "numeric-field:corrected",
+        "hex-address-field:initial",
+        "hex-address-field:invalid-draft",
+        "hex-address-field:committed",
+        "array-field:initial",
+        "array-field:added",
+        "array-field:removed",
+        "property-inspector:clean",
+        "property-inspector:invalid",
+        "property-inspector:corrected",
+        "data-grid:initial",
+        "data-grid:multiselected",
+        "data-grid:sorted",
+        "line-chart:populated",
+        "line-chart:inspected",
+        "line-chart:empty",
+        "heatmap:populated",
+        "heatmap:sparse",
+        "heatmap:restored"
+      ],
+      "cases": [
+        {
+          "id": "ENG-CSS-001-C1",
+          "rule": "ENG-CSS-001",
+          "kind": "pass",
+          "title": "passing fixture reports no violation",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-CSS-001-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/tokens.test.mjs",
+          "expected": "pass: check() reports no violation for all 8 records"
+        },
+        {
+          "id": "ENG-CSS-001-C2",
+          "rule": "ENG-CSS-001",
+          "kind": "fault",
+          "title": "an inline raw color and pixel value in the TSX snippet are caught",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-CSS-001-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/tokens.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-CSS-001\"] for each of the 8 records"
+        },
+        {
+          "id": "ENG-CSS-001-C3",
+          "rule": "ENG-CSS-001",
+          "kind": "assert",
+          "title": "every stylesheet in the cone uses only --gui3-*/--vscode-* tokens and a raw stylesheet is rejected",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-CSS-001-C3 \" packages/gui3-atlas-framework/component-atlas/engineering/tokens.test.mjs",
+          "expected": "pass: every assertion holds"
+        }
+      ]
+    },
+    {
+      "id": "ENG-EXP-001",
+      "title": "exportName is the assigned export, resolves from the package public src/index.ts to the record source, and package/version match package.json",
+      "component": "*",
+      "package": "@gui3/atlas-framework",
+      "layer": "atlas-record",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-atlas-framework/component-atlas/engineering/check.mjs",
+      "states": [
+        "tree:collapsed",
+        "tree:expanded",
+        "tree:child-selected",
+        "numeric-field:valid",
+        "numeric-field:invalid-draft",
+        "numeric-field:corrected",
+        "hex-address-field:initial",
+        "hex-address-field:invalid-draft",
+        "hex-address-field:committed",
+        "array-field:initial",
+        "array-field:added",
+        "array-field:removed",
+        "property-inspector:clean",
+        "property-inspector:invalid",
+        "property-inspector:corrected",
+        "data-grid:initial",
+        "data-grid:multiselected",
+        "data-grid:sorted",
+        "line-chart:populated",
+        "line-chart:inspected",
+        "line-chart:empty",
+        "heatmap:populated",
+        "heatmap:sparse",
+        "heatmap:restored"
+      ],
+      "cases": [
+        {
+          "id": "ENG-EXP-001-C1",
+          "rule": "ENG-EXP-001",
+          "kind": "pass",
+          "title": "passing fixture reports no violation",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-EXP-001-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/exports.test.mjs",
+          "expected": "pass: check() reports no violation for all 8 records"
+        },
+        {
+          "id": "ENG-EXP-001-C2",
+          "rule": "ENG-EXP-001",
+          "kind": "fault",
+          "title": "a fake export name that the public index does not export is caught",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-EXP-001-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/exports.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-EXP-001\"] for each of the 8 records"
+        },
+        {
+          "id": "ENG-EXP-001-C3",
+          "rule": "ENG-EXP-001",
+          "kind": "assert",
+          "title": "the resolver follows export *, export { X } and export { X as Y } chains and rejects type-only and fake names",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-EXP-001-C3 \" packages/gui3-atlas-framework/component-atlas/engineering/exports.test.mjs",
+          "expected": "pass: every assertion holds"
+        }
+      ]
+    },
+    {
+      "id": "ENG-GRID-001",
+      "title": "Space on rows 0 and 2 selects both IDs; the row whose ID is 0 is selected (compared with ===)",
+      "component": "data-grid",
+      "package": "@gui3/table",
+      "layer": "N10",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-table/src/DataGrid.tsx",
+      "states": [
+        "data-grid:multiselected"
+      ],
+      "cases": [
+        {
+          "id": "ENG-GRID-001-C1",
+          "rule": "ENG-GRID-001",
+          "kind": "pass",
+          "title": "routing matrix journey passes",
+          "package": "@gui3/table",
+          "layer": "N10",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-GRID-001-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/data-grid.test.mjs",
+          "expected": "pass: check() reports no violation for data-grid"
+        },
+        {
+          "id": "ENG-GRID-001-C2",
+          "rule": "ENG-GRID-001",
+          "kind": "fault",
+          "title": "a truthiness test that never selects row id 0 is caught",
+          "package": "@gui3/table",
+          "layer": "N10",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-GRID-001-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/data-grid.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-GRID-001\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-GRID-002",
+      "title": "Sorting by Signal reorders rows and sets aria-sort while the selected set of IDs is unchanged",
+      "component": "data-grid",
+      "package": "@gui3/table",
+      "layer": "N10",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-table/src/DataGrid.tsx",
+      "states": [
+        "data-grid:sorted"
+      ],
+      "cases": [
+        {
+          "id": "ENG-GRID-002-C1",
+          "rule": "ENG-GRID-002",
+          "kind": "pass",
+          "title": "routing matrix journey passes",
+          "package": "@gui3/table",
+          "layer": "N10",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-GRID-002-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/data-grid.test.mjs",
+          "expected": "pass: check() reports no violation for data-grid"
+        },
+        {
+          "id": "ENG-GRID-002-C2",
+          "rule": "ENG-GRID-002",
+          "kind": "fault",
+          "title": "selection kept by row position instead of row id after sorting is caught",
+          "package": "@gui3/table",
+          "layer": "N10",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-GRID-002-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/data-grid.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-GRID-002\"]"
+        },
+        {
+          "id": "ENG-GRID-002-C3",
+          "rule": "ENG-GRID-002",
+          "kind": "assert",
+          "title": "A4: rows 0 and 2 are selected, reordered by the sort and both still selected (===)",
+          "package": "@gui3/table",
+          "layer": "N10",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-GRID-002-C3 \" packages/gui3-atlas-framework/component-atlas/engineering/data-grid.test.mjs",
+          "expected": "pass: every assertion holds"
+        }
+      ]
+    },
+    {
+      "id": "ENG-GRID-003",
+      "title": "Row aria-selected, the selection bar text and the inspector agree with the selection store in every state",
+      "component": "data-grid",
+      "package": "@gui3/table",
+      "layer": "N10",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-table/src/DataGrid.tsx",
+      "states": [
+        "data-grid:initial",
+        "data-grid:multiselected",
+        "data-grid:sorted"
+      ],
+      "cases": [
+        {
+          "id": "ENG-GRID-003-C1",
+          "rule": "ENG-GRID-003",
+          "kind": "pass",
+          "title": "routing matrix journey passes",
+          "package": "@gui3/table",
+          "layer": "N10",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-GRID-003-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/data-grid.test.mjs",
+          "expected": "pass: check() reports no violation for data-grid"
+        },
+        {
+          "id": "ENG-GRID-003-C2",
+          "rule": "ENG-GRID-003",
+          "kind": "fault",
+          "title": "an inspector still in pre-sort order is caught",
+          "package": "@gui3/table",
+          "layer": "N10",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-GRID-003-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/data-grid.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-GRID-003\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-HEAT-001",
+      "title": "The inspected cell value in the live region and focusPoint command tracks the selected fixture data",
+      "component": "heatmap",
+      "package": "@gui3/charts",
+      "layer": "N11",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-charts/src/Heatmap.tsx",
+      "states": [
+        "heatmap:populated",
+        "heatmap:sparse",
+        "heatmap:restored"
+      ],
+      "cases": [
+        {
+          "id": "ENG-HEAT-001-C1",
+          "rule": "ENG-HEAT-001",
+          "kind": "pass",
+          "title": "topology matrix journey passes",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-HEAT-001-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/heatmap.test.mjs",
+          "expected": "pass: check() reports no violation for heatmap"
+        },
+        {
+          "id": "ENG-HEAT-001-C2",
+          "rule": "ENG-HEAT-001",
+          "kind": "fault",
+          "title": "a sparse-cell announcement that still reads the populated value is caught",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-HEAT-001-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/heatmap.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-HEAT-001\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-HEAT-002",
+      "title": "The accessible summary counts the sampled cells of the selected data; the sparse data really has missing cells",
+      "component": "heatmap",
+      "package": "@gui3/charts",
+      "layer": "N11",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-charts/src/Heatmap.tsx",
+      "states": [
+        "heatmap:populated",
+        "heatmap:sparse",
+        "heatmap:restored"
+      ],
+      "cases": [
+        {
+          "id": "ENG-HEAT-002-C1",
+          "rule": "ENG-HEAT-002",
+          "kind": "pass",
+          "title": "topology matrix journey passes",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-HEAT-002-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/heatmap.test.mjs",
+          "expected": "pass: check() reports no violation for heatmap"
+        },
+        {
+          "id": "ENG-HEAT-002-C2",
+          "rule": "ENG-HEAT-002",
+          "kind": "fault",
+          "title": "a stale populated summary on the sparse data is caught",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-HEAT-002-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/heatmap.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-HEAT-002\"]"
+        },
+        {
+          "id": "ENG-HEAT-002-C3",
+          "rule": "ENG-HEAT-002",
+          "kind": "assert",
+          "title": "A4: populated, sparse and restored accessible summaries are asserted",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-HEAT-002-C3 \" packages/gui3-atlas-framework/component-atlas/engineering/heatmap.test.mjs",
+          "expected": "pass: every assertion holds"
+        }
+      ]
+    },
+    {
+      "id": "ENG-HEAT-003",
+      "title": "Restore brings back the populated matrix exactly and focus stays on the matrix area across both data switches",
+      "component": "heatmap",
+      "package": "@gui3/charts",
+      "layer": "N11",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-charts/src/Heatmap.tsx",
+      "states": [
+        "heatmap:sparse",
+        "heatmap:restored"
+      ],
+      "cases": [
+        {
+          "id": "ENG-HEAT-003-C1",
+          "rule": "ENG-HEAT-003",
+          "kind": "pass",
+          "title": "topology matrix journey passes",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-HEAT-003-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/heatmap.test.mjs",
+          "expected": "pass: check() reports no violation for heatmap"
+        },
+        {
+          "id": "ENG-HEAT-003-C2",
+          "rule": "ENG-HEAT-003",
+          "kind": "fault",
+          "title": "a restore that keeps the sparse matrix is caught",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-HEAT-003-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/heatmap.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-HEAT-003\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-HEX-001",
+      "title": "The feedback text equals the package validator verdict for the typed draft",
+      "component": "hex-address-field",
+      "package": "@gui3/forms",
+      "layer": "N09",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-forms/src/HexAddressField.tsx",
+      "states": [
+        "hex-address-field:invalid-draft"
+      ],
+      "cases": [
+        {
+          "id": "ENG-HEX-001-C1",
+          "rule": "ENG-HEX-001",
+          "kind": "pass",
+          "title": "base address journey passes",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-HEX-001-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/hex-address-field.test.mjs",
+          "expected": "pass: check() reports no violation for hex-address-field"
+        },
+        {
+          "id": "ENG-HEX-001-C2",
+          "rule": "ENG-HEX-001",
+          "kind": "fault",
+          "title": "feedback that differs from the hex validator message is caught",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-HEX-001-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/hex-address-field.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-HEX-001\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-HEX-002",
+      "title": "Feedback is associated with the field (aria-invalid, #<id>-error in aria-describedby) and focus stays on the field",
+      "component": "hex-address-field",
+      "package": "@gui3/forms",
+      "layer": "N09",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-forms/src/HexAddressField.tsx",
+      "states": [
+        "hex-address-field:initial",
+        "hex-address-field:invalid-draft",
+        "hex-address-field:committed"
+      ],
+      "cases": [
+        {
+          "id": "ENG-HEX-002-C1",
+          "rule": "ENG-HEX-002",
+          "kind": "pass",
+          "title": "base address journey passes",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-HEX-002-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/hex-address-field.test.mjs",
+          "expected": "pass: check() reports no violation for hex-address-field"
+        },
+        {
+          "id": "ENG-HEX-002-C2",
+          "rule": "ENG-HEX-002",
+          "kind": "fault",
+          "title": "feedback not associated with the field is caught",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-HEX-002-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/hex-address-field.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-HEX-002\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-HEX-003",
+      "title": "An invalid draft cannot commit; the committed address and display equal formatHexAddress of the public API",
+      "component": "hex-address-field",
+      "package": "@gui3/forms",
+      "layer": "N09",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-forms/src/HexAddressField.tsx",
+      "states": [
+        "hex-address-field:invalid-draft",
+        "hex-address-field:committed"
+      ],
+      "cases": [
+        {
+          "id": "ENG-HEX-003-C1",
+          "rule": "ENG-HEX-003",
+          "kind": "pass",
+          "title": "base address journey passes",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-HEX-003-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/hex-address-field.test.mjs",
+          "expected": "pass: check() reports no violation for hex-address-field"
+        },
+        {
+          "id": "ENG-HEX-003-C2",
+          "rule": "ENG-HEX-003",
+          "kind": "fault",
+          "title": "a committed address that skips the package nibble grouping is caught",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-HEX-003-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/hex-address-field.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-HEX-003\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-LINE-001",
+      "title": "The inspected sample announced in the live region and the focusPoint command equal the fixture sample",
+      "component": "line-chart",
+      "package": "@gui3/charts",
+      "layer": "N11",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-charts/src/LineChart.tsx",
+      "states": [
+        "line-chart:populated",
+        "line-chart:inspected"
+      ],
+      "cases": [
+        {
+          "id": "ENG-LINE-001-C1",
+          "rule": "ENG-LINE-001",
+          "kind": "pass",
+          "title": "sequence lane journey passes",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-LINE-001-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/line-chart.test.mjs",
+          "expected": "pass: check() reports no violation for line-chart"
+        },
+        {
+          "id": "ENG-LINE-001-C2",
+          "rule": "ENG-LINE-001",
+          "kind": "fault",
+          "title": "an announcement of the previous sample (off by one) is caught",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-LINE-001-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/line-chart.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-LINE-001\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-LINE-002",
+      "title": "The accessible summary and the derived status agree with the selected trace",
+      "component": "line-chart",
+      "package": "@gui3/charts",
+      "layer": "N11",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-charts/src/LineChart.tsx",
+      "states": [
+        "line-chart:populated",
+        "line-chart:inspected",
+        "line-chart:empty"
+      ],
+      "cases": [
+        {
+          "id": "ENG-LINE-002-C1",
+          "rule": "ENG-LINE-002",
+          "kind": "pass",
+          "title": "sequence lane journey passes",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-LINE-002-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/line-chart.test.mjs",
+          "expected": "pass: check() reports no violation for line-chart"
+        },
+        {
+          "id": "ENG-LINE-002-C2",
+          "rule": "ENG-LINE-002",
+          "kind": "fault",
+          "title": "a stale populated summary on the no-data trace is caught",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-LINE-002-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/line-chart.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-LINE-002\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-LINE-003",
+      "title": "The no-data trace renders the distinct empty status box, removes the plot area and holds no stale sample",
+      "component": "line-chart",
+      "package": "@gui3/charts",
+      "layer": "N11",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-charts/src/LineChart.tsx",
+      "states": [
+        "line-chart:empty"
+      ],
+      "cases": [
+        {
+          "id": "ENG-LINE-003-C1",
+          "rule": "ENG-LINE-003",
+          "kind": "pass",
+          "title": "sequence lane journey passes",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-LINE-003-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/line-chart.test.mjs",
+          "expected": "pass: check() reports no violation for line-chart"
+        },
+        {
+          "id": "ENG-LINE-003-C2",
+          "rule": "ENG-LINE-003",
+          "kind": "fault",
+          "title": "an empty chart whose live region still announces the last sample is caught",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-LINE-003-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/line-chart.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-LINE-003\"]"
+        },
+        {
+          "id": "ENG-LINE-003-C3",
+          "rule": "ENG-LINE-003",
+          "kind": "assert",
+          "title": "A4: populated, inspected and no-data accessible summaries and values are asserted",
+          "package": "@gui3/charts",
+          "layer": "N11",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-LINE-003-C3 \" packages/gui3-atlas-framework/component-atlas/engineering/line-chart.test.mjs",
+          "expected": "pass: every assertion holds"
+        }
+      ]
+    },
+    {
+      "id": "ENG-NUM-001",
+      "title": "The feedback text equals the package validator verdict for the typed draft",
+      "component": "numeric-field",
+      "package": "@gui3/forms",
+      "layer": "N09",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-forms/src/NumericField.tsx",
+      "states": [
+        "numeric-field:invalid-draft"
+      ],
+      "cases": [
+        {
+          "id": "ENG-NUM-001-C1",
+          "rule": "ENG-NUM-001",
+          "kind": "pass",
+          "title": "decision threshold journey passes",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-NUM-001-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/numeric-field.test.mjs",
+          "expected": "pass: check() reports no violation for numeric-field"
+        },
+        {
+          "id": "ENG-NUM-001-C2",
+          "rule": "ENG-NUM-001",
+          "kind": "fault",
+          "title": "a generic message instead of the validator range message is caught",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-NUM-001-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/numeric-field.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-NUM-001\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-NUM-002",
+      "title": "An invalid draft emits no commit and cannot change the committed value; every command carries entity id 0",
+      "component": "numeric-field",
+      "package": "@gui3/forms",
+      "layer": "N09",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-forms/src/NumericField.tsx",
+      "states": [
+        "numeric-field:invalid-draft",
+        "numeric-field:corrected"
+      ],
+      "cases": [
+        {
+          "id": "ENG-NUM-002-C1",
+          "rule": "ENG-NUM-002",
+          "kind": "pass",
+          "title": "decision threshold journey passes",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-NUM-002-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/numeric-field.test.mjs",
+          "expected": "pass: check() reports no violation for numeric-field"
+        },
+        {
+          "id": "ENG-NUM-002-C2",
+          "rule": "ENG-NUM-002",
+          "kind": "fault",
+          "title": "an invalid draft that commits 150 is caught",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-NUM-002-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/numeric-field.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-NUM-002\"]"
+        },
+        {
+          "id": "ENG-NUM-002-C3",
+          "rule": "ENG-NUM-002",
+          "kind": "fault",
+          "title": "commands that drop entity id 0 through a truthiness test are caught",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-NUM-002-C3 \" packages/gui3-atlas-framework/component-atlas/engineering/numeric-field.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-NUM-002\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-NUM-003",
+      "title": "Feedback is associated with the field (aria-invalid, #<id>-error in aria-describedby) and focus stays on the field",
+      "component": "numeric-field",
+      "package": "@gui3/forms",
+      "layer": "N09",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-forms/src/NumericField.tsx",
+      "states": [
+        "numeric-field:valid",
+        "numeric-field:invalid-draft",
+        "numeric-field:corrected"
+      ],
+      "cases": [
+        {
+          "id": "ENG-NUM-003-C1",
+          "rule": "ENG-NUM-003",
+          "kind": "pass",
+          "title": "decision threshold journey passes",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-NUM-003-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/numeric-field.test.mjs",
+          "expected": "pass: check() reports no violation for numeric-field"
+        },
+        {
+          "id": "ENG-NUM-003-C2",
+          "rule": "ENG-NUM-003",
+          "kind": "fault",
+          "title": "feedback that aria-describedby does not reference is caught",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-NUM-003-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/numeric-field.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-NUM-003\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-PI-001",
+      "title": "The validation summary lists exactly the validator issue for the draft, named \"<label>: <message>\"",
+      "component": "property-inspector",
+      "package": "@gui3/forms",
+      "layer": "N09",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-forms/src/PropertyInspector.tsx",
+      "states": [
+        "property-inspector:clean",
+        "property-inspector:invalid",
+        "property-inspector:corrected"
+      ],
+      "cases": [
+        {
+          "id": "ENG-PI-001-C1",
+          "rule": "ENG-PI-001",
+          "kind": "pass",
+          "title": "shot framer journey passes",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-PI-001-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/property-inspector.test.mjs",
+          "expected": "pass: check() reports no violation for property-inspector"
+        },
+        {
+          "id": "ENG-PI-001-C2",
+          "rule": "ENG-PI-001",
+          "kind": "fault",
+          "title": "a summary link named without its message is caught",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-PI-001-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/property-inspector.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-PI-001\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-PI-002",
+      "title": "Activating the summary link emits focusField for its control and focus lands on that field in an open section",
+      "component": "property-inspector",
+      "package": "@gui3/forms",
+      "layer": "N09",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-forms/src/PropertyInspector.tsx",
+      "states": [
+        "property-inspector:invalid"
+      ],
+      "cases": [
+        {
+          "id": "ENG-PI-002-C1",
+          "rule": "ENG-PI-002",
+          "kind": "pass",
+          "title": "shot framer journey passes",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-PI-002-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/property-inspector.test.mjs",
+          "expected": "pass: check() reports no violation for property-inspector"
+        },
+        {
+          "id": "ENG-PI-002-C2",
+          "rule": "ENG-PI-002",
+          "kind": "fault",
+          "title": "a summary link that leaves focus on itself and emits no focusField is caught",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-PI-002-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/property-inspector.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-PI-002\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-PI-003",
+      "title": "Draft, committed value, focus and the form node survive the inspector layout change; only a valid draft commits",
+      "component": "property-inspector",
+      "package": "@gui3/forms",
+      "layer": "N09",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-forms/src/PropertyInspector.tsx",
+      "states": [
+        "property-inspector:invalid",
+        "property-inspector:corrected"
+      ],
+      "cases": [
+        {
+          "id": "ENG-PI-003-C1",
+          "rule": "ENG-PI-003",
+          "kind": "pass",
+          "title": "shot framer journey passes",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-PI-003-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/property-inspector.test.mjs",
+          "expected": "pass: check() reports no violation for property-inspector"
+        },
+        {
+          "id": "ENG-PI-003-C2",
+          "rule": "ENG-PI-003",
+          "kind": "fault",
+          "title": "an inspector remounted by the layout change is caught",
+          "package": "@gui3/forms",
+          "layer": "N09",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-PI-003-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/property-inspector.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-PI-003\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-REC-001",
+      "title": "Record shape: id, title, package, version, exportName, region, tsx, source and states; each state has id, selector, action, expected, focusBefore and focusAfter",
+      "component": "*",
+      "package": "@gui3/atlas-framework",
+      "layer": "atlas-record",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-atlas-framework/component-atlas/engineering/check.mjs",
+      "states": [
+        "tree:collapsed",
+        "tree:expanded",
+        "tree:child-selected",
+        "numeric-field:valid",
+        "numeric-field:invalid-draft",
+        "numeric-field:corrected",
+        "hex-address-field:initial",
+        "hex-address-field:invalid-draft",
+        "hex-address-field:committed",
+        "array-field:initial",
+        "array-field:added",
+        "array-field:removed",
+        "property-inspector:clean",
+        "property-inspector:invalid",
+        "property-inspector:corrected",
+        "data-grid:initial",
+        "data-grid:multiselected",
+        "data-grid:sorted",
+        "line-chart:populated",
+        "line-chart:inspected",
+        "line-chart:empty",
+        "heatmap:populated",
+        "heatmap:sparse",
+        "heatmap:restored"
+      ],
+      "cases": [
+        {
+          "id": "ENG-REC-001-C1",
+          "rule": "ENG-REC-001",
+          "kind": "pass",
+          "title": "passing fixture reports no violation",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-REC-001-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/records.test.mjs",
+          "expected": "pass: check() reports no violation for all 8 records"
+        },
+        {
+          "id": "ENG-REC-001-C2",
+          "rule": "ENG-REC-001",
+          "kind": "fault",
+          "title": "a state without its expected result is caught",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-REC-001-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/records.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-REC-001\"] for each of the 8 records"
+        }
+      ]
+    },
+    {
+      "id": "ENG-REC-002",
+      "title": "Record id, package, region and the ordered state ids match the frozen 0018/0029 assignment (compared with ===)",
+      "component": "*",
+      "package": "@gui3/atlas-framework",
+      "layer": "atlas-record",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-atlas-framework/component-atlas/engineering/check.mjs",
+      "states": [
+        "tree:collapsed",
+        "tree:expanded",
+        "tree:child-selected",
+        "numeric-field:valid",
+        "numeric-field:invalid-draft",
+        "numeric-field:corrected",
+        "hex-address-field:initial",
+        "hex-address-field:invalid-draft",
+        "hex-address-field:committed",
+        "array-field:initial",
+        "array-field:added",
+        "array-field:removed",
+        "property-inspector:clean",
+        "property-inspector:invalid",
+        "property-inspector:corrected",
+        "data-grid:initial",
+        "data-grid:multiselected",
+        "data-grid:sorted",
+        "line-chart:populated",
+        "line-chart:inspected",
+        "line-chart:empty",
+        "heatmap:populated",
+        "heatmap:sparse",
+        "heatmap:restored"
+      ],
+      "cases": [
+        {
+          "id": "ENG-REC-002-C1",
+          "rule": "ENG-REC-002",
+          "kind": "pass",
+          "title": "passing fixture reports no violation",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-REC-002-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/records.test.mjs",
+          "expected": "pass: check() reports no violation for all 8 records"
+        },
+        {
+          "id": "ENG-REC-002-C2",
+          "rule": "ENG-REC-002",
+          "kind": "fault",
+          "title": "a record moved to an unassigned workbench region is caught",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-REC-002-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/records.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-REC-002\"] for each of the 8 records"
+        }
+      ]
+    },
+    {
+      "id": "ENG-REC-003",
+      "title": "Every selector, focusBefore and focusAfter is stable: no React useId token, no positional pseudo-class, balanced syntax",
+      "component": "*",
+      "package": "@gui3/atlas-framework",
+      "layer": "atlas-record",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-atlas-framework/component-atlas/engineering/check.mjs",
+      "states": [
+        "tree:collapsed",
+        "tree:expanded",
+        "tree:child-selected",
+        "numeric-field:valid",
+        "numeric-field:invalid-draft",
+        "numeric-field:corrected",
+        "hex-address-field:initial",
+        "hex-address-field:invalid-draft",
+        "hex-address-field:committed",
+        "array-field:initial",
+        "array-field:added",
+        "array-field:removed",
+        "property-inspector:clean",
+        "property-inspector:invalid",
+        "property-inspector:corrected",
+        "data-grid:initial",
+        "data-grid:multiselected",
+        "data-grid:sorted",
+        "line-chart:populated",
+        "line-chart:inspected",
+        "line-chart:empty",
+        "heatmap:populated",
+        "heatmap:sparse",
+        "heatmap:restored"
+      ],
+      "cases": [
+        {
+          "id": "ENG-REC-003-C1",
+          "rule": "ENG-REC-003",
+          "kind": "pass",
+          "title": "passing fixture reports no violation",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-REC-003-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/records.test.mjs",
+          "expected": "pass: check() reports no violation for all 8 records"
+        },
+        {
+          "id": "ENG-REC-003-C2",
+          "rule": "ENG-REC-003",
+          "kind": "fault",
+          "title": "a selector built from a React useId value is caught",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-REC-003-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/records.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-REC-003\"] for each of the 8 records"
+        },
+        {
+          "id": "ENG-REC-003-C3",
+          "rule": "ENG-REC-003",
+          "kind": "fault",
+          "title": "a positional :nth-child selector is caught",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-REC-003-C3 \" packages/gui3-atlas-framework/component-atlas/engineering/records.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-REC-003\"] for each of the 8 records"
+        }
+      ]
+    },
+    {
+      "id": "ENG-REC-004",
+      "title": "Each record state has a fixture step whose focus before and after equal the record; every fixture step names a record state",
+      "component": "*",
+      "package": "@gui3/atlas-framework",
+      "layer": "atlas-record",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-atlas-framework/component-atlas/engineering/check.mjs",
+      "states": [
+        "tree:collapsed",
+        "tree:expanded",
+        "tree:child-selected",
+        "numeric-field:valid",
+        "numeric-field:invalid-draft",
+        "numeric-field:corrected",
+        "hex-address-field:initial",
+        "hex-address-field:invalid-draft",
+        "hex-address-field:committed",
+        "array-field:initial",
+        "array-field:added",
+        "array-field:removed",
+        "property-inspector:clean",
+        "property-inspector:invalid",
+        "property-inspector:corrected",
+        "data-grid:initial",
+        "data-grid:multiselected",
+        "data-grid:sorted",
+        "line-chart:populated",
+        "line-chart:inspected",
+        "line-chart:empty",
+        "heatmap:populated",
+        "heatmap:sparse",
+        "heatmap:restored"
+      ],
+      "cases": [
+        {
+          "id": "ENG-REC-004-C1",
+          "rule": "ENG-REC-004",
+          "kind": "pass",
+          "title": "passing fixture reports no violation",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-REC-004-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/records.test.mjs",
+          "expected": "pass: check() reports no violation for all 8 records"
+        },
+        {
+          "id": "ENG-REC-004-C2",
+          "rule": "ENG-REC-004",
+          "kind": "fault",
+          "title": "a record focus destination that the fixture does not reach is caught",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-REC-004-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/records.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-REC-004\"] for each of the 8 records"
+        }
+      ]
+    },
+    {
+      "id": "ENG-SRC-001",
+      "title": "The cited source and every fixture anchor exist inside the record package and the anchor text is present verbatim",
+      "component": "*",
+      "package": "@gui3/atlas-framework",
+      "layer": "atlas-record",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-atlas-framework/component-atlas/engineering/check.mjs",
+      "states": [
+        "tree:collapsed",
+        "tree:expanded",
+        "tree:child-selected",
+        "numeric-field:valid",
+        "numeric-field:invalid-draft",
+        "numeric-field:corrected",
+        "hex-address-field:initial",
+        "hex-address-field:invalid-draft",
+        "hex-address-field:committed",
+        "array-field:initial",
+        "array-field:added",
+        "array-field:removed",
+        "property-inspector:clean",
+        "property-inspector:invalid",
+        "property-inspector:corrected",
+        "data-grid:initial",
+        "data-grid:multiselected",
+        "data-grid:sorted",
+        "line-chart:populated",
+        "line-chart:inspected",
+        "line-chart:empty",
+        "heatmap:populated",
+        "heatmap:sparse",
+        "heatmap:restored"
+      ],
+      "cases": [
+        {
+          "id": "ENG-SRC-001-C1",
+          "rule": "ENG-SRC-001",
+          "kind": "pass",
+          "title": "passing fixture reports no violation",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-SRC-001-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/records.test.mjs",
+          "expected": "pass: check() reports no violation for all 8 records"
+        },
+        {
+          "id": "ENG-SRC-001-C2",
+          "rule": "ENG-SRC-001",
+          "kind": "fault",
+          "title": "a fixture anchor that no longer matches its source line is caught",
+          "package": "@gui3/atlas-framework",
+          "layer": "atlas-record",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-SRC-001-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/records.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-SRC-001\"] for each of the 8 records"
+        }
+      ]
+    },
+    {
+      "id": "ENG-TREE-001",
+      "title": "Visible rows and aria-expanded follow the consumer expansion: the group is collapsed, then expanded with its children visible",
+      "component": "tree",
+      "package": "@gui3/tree",
+      "layer": "N08",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-tree/src/Tree.tsx",
+      "states": [
+        "tree:collapsed",
+        "tree:expanded"
+      ],
+      "cases": [
+        {
+          "id": "ENG-TREE-001-C1",
+          "rule": "ENG-TREE-001",
+          "kind": "pass",
+          "title": "layer stack journey passes",
+          "package": "@gui3/tree",
+          "layer": "N08",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-TREE-001-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/tree.test.mjs",
+          "expected": "pass: check() reports no violation for tree"
+        },
+        {
+          "id": "ENG-TREE-001-C2",
+          "rule": "ENG-TREE-001",
+          "kind": "fault",
+          "title": "stale aria-expanded=false on the expanded group is caught",
+          "package": "@gui3/tree",
+          "layer": "N08",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-TREE-001-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/tree.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-TREE-001\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-TREE-002",
+      "title": "Keyboard selection records the child identity (id 0) with === and it survives collapse",
+      "component": "tree",
+      "package": "@gui3/tree",
+      "layer": "N08",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-tree/src/Tree.tsx",
+      "states": [
+        "tree:child-selected",
+        "tree:collapsed"
+      ],
+      "cases": [
+        {
+          "id": "ENG-TREE-002-C1",
+          "rule": "ENG-TREE-002",
+          "kind": "pass",
+          "title": "layer stack journey passes",
+          "package": "@gui3/tree",
+          "layer": "N08",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-TREE-002-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/tree.test.mjs",
+          "expected": "pass: check() reports no violation for tree"
+        },
+        {
+          "id": "ENG-TREE-002-C2",
+          "rule": "ENG-TREE-002",
+          "kind": "fault",
+          "title": "a truthiness test that drops child id 0 from the selection is caught",
+          "package": "@gui3/tree",
+          "layer": "N08",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-TREE-002-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/tree.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-TREE-002\"]"
+        }
+      ]
+    },
+    {
+      "id": "ENG-TREE-003",
+      "title": "Focus stays on the tree and aria-activedescendant follows the Tree.tsx keyboard replay across expand, select and collapse",
+      "component": "tree",
+      "package": "@gui3/tree",
+      "layer": "N08",
+      "owner": "slot-03 gov-cov-001-steward",
+      "source": "packages/gui3-tree/src/Tree.tsx",
+      "states": [
+        "tree:collapsed",
+        "tree:expanded",
+        "tree:child-selected"
+      ],
+      "cases": [
+        {
+          "id": "ENG-TREE-003-C1",
+          "rule": "ENG-TREE-003",
+          "kind": "pass",
+          "title": "layer stack journey passes",
+          "package": "@gui3/tree",
+          "layer": "N08",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-TREE-003-C1 \" packages/gui3-atlas-framework/component-atlas/engineering/tree.test.mjs",
+          "expected": "pass: check() reports no violation for tree"
+        },
+        {
+          "id": "ENG-TREE-003-C2",
+          "rule": "ENG-TREE-003",
+          "kind": "fault",
+          "title": "focus left on the hidden child after collapse is caught",
+          "package": "@gui3/tree",
+          "layer": "N08",
+          "owner": "slot-03 gov-cov-001-steward",
+          "evidence": "script",
+          "run": "node --test --test-name-pattern=\"^ENG-TREE-003-C2 \" packages/gui3-atlas-framework/component-atlas/engineering/tree.test.mjs",
+          "expected": "fail-then-caught: after the edit check() returns exactly [\"ENG-TREE-003\"]"
+        }
+      ]
+    }
+  ],
+  "retired": [],
+  "retiredNote": "No case is retired or replaced. This is the first executable register for the 0018 Engineering acceptance cases; all 24 are carried forward unchanged (see inherited).",
+  "inherited": [
+    {
+      "id": "INH-0018-ENG",
+      "source": "control/iterations/0018/GUI3-Iteration-0018-Four-Executor-Prompts.md#02--gemini-carbon-b--engineering-controls-and-artcraft-inspector",
+      "revision": "d436cd993b93df8c5ffd2c129410d8165bbd7369",
+      "sha256": "9b41b3c20f8c5fb6262d73c11e666e57558e69e12fec33f04c26afd9b7cb14c7",
+      "scope": "The eight Engineering component acceptance cases and their 24 states.",
+      "states": [
+        "tree:collapsed",
+        "tree:expanded",
+        "tree:child-selected",
+        "numeric-field:valid",
+        "numeric-field:invalid-draft",
+        "numeric-field:corrected",
+        "hex-address-field:initial",
+        "hex-address-field:invalid-draft",
+        "hex-address-field:committed",
+        "array-field:initial",
+        "array-field:added",
+        "array-field:removed",
+        "property-inspector:clean",
+        "property-inspector:invalid",
+        "property-inspector:corrected",
+        "data-grid:initial",
+        "data-grid:multiselected",
+        "data-grid:sorted",
+        "line-chart:populated",
+        "line-chart:inspected",
+        "line-chart:empty",
+        "heatmap:populated",
+        "heatmap:sparse",
+        "heatmap:restored"
+      ],
+      "result": "NOT RUN at the source revision: 0018 fixtures and independent QA were never delivered, so no prior evidence is inherited. First executed by this register."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-01",
+      "lane": "browser",
+      "obligation": "Replay every state selector, key sequence, expected result and focus destination in Chromium and Firefox from #component=<id>&state=<id>.",
+      "owner": "slot-04 gui3-atlas-integrator / gui3-visual-browser-qa",
+      "rerun": "The slot 04 A3 Playwright command on the integrated registry (control/iterations/0029/prompts/04.md)."
+    },
+    {
+      "id": "GAP-02",
+      "lane": "visual",
+      "obligation": "GitHub Light Default, One Dark Pro and both high-contrast themes; inspector beside the editor when wide and beneath it when narrow.",
+      "owner": "slot-04 gui3-visual-browser-qa",
+      "rerun": "The slot 04 A4 and A5 checks (control/iterations/0029/prompts/04.md)."
+    },
+    {
+      "id": "GAP-03",
+      "lane": "native",
+      "obligation": "Native Code-OSS host behavior for the eight components.",
+      "owner": "coordinator",
+      "rerun": "NOT RUN: no native host in this slot."
+    },
+    {
+      "id": "GAP-04",
+      "lane": "script",
+      "obligation": "Parity of the restated oracles (validateNumericDraft, validateHexAddressDraft, formatHexAddress, formatChartNumber, Tree keyboard) with the package modules themselves.",
+      "owner": "slot-03 gov-cov-001-steward",
+      "rerun": "Anchors and SHA-256 pins are checked by node --test packages/gui3-atlas-framework/component-atlas/engineering/coverage.test.mjs; a module-level parity run needs the packages built or a TypeScript-capable runner."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "component": "line-chart",
+      "owner": "N11 @gui3/charts",
+      "observation": "ChartChrome renders children only when status is ready, so switching a focused LineChart to the no-data trace unmounts the plot area and focus falls to the document body.",
+      "evidence": "packages/gui3-charts/src/ChartChrome.tsx: {status === 'ready' && children}",
+      "recorded": "line-chart:empty focusAfter is body; ENG-LINE-003 rejects a focus selector that names the removed plot area."
+    },
+    {
+      "id": "F-02",
+      "component": "line-chart",
+      "owner": "N11 @gui3/charts",
+      "observation": "CartesianChart only sets liveText from announceFocusPoint and never clears it on a data change, so an unkeyed chart keeps announcing the last sample after it becomes empty.",
+      "evidence": "packages/gui3-charts/src/CartesianChart.tsx: setLiveText(...) in announceFocusPoint only",
+      "recorded": "The composition keys LineChart by trace id; ENG-LINE-003-C2 is the deliberate fault for the stale announcement."
+    },
+    {
+      "id": "F-03",
+      "component": "heatmap",
+      "owner": "slot-04 gui3-visual-browser-qa",
+      "observation": "Heatmap ArrowUp moves to row r + 1 and ArrowDown to r - 1. Whether that matches the visual direction depends on the ECharts category axis orientation.",
+      "evidence": "packages/gui3-charts/src/Heatmap.tsx: r = Math.min(rows.length - 1, r + 1);",
+      "recorded": "The fixture journey uses ArrowLeft/ArrowRight only; the vertical direction needs browser confirmation."
+    }
+  ],
+  "counts": {
+    "components": 8,
+    "states": 24,
+    "rules": 31,
+    "cases": 70,
+    "byKind": {
+      "pass": 31,
+      "fault": 34,
+      "assert": 5
+    },
+    "byEvidence": {
+      "script": 70
+    }
+  }
+}
