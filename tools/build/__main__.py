@@ -5,7 +5,7 @@ anything unless both builds are bit-identical (SHA-256):
 
     Gui3-UIUX-Conventions-vX.Y.Z.zip                 every tracked file at the ref, fixed timestamps and modes
     Gui3-UIUX-Conventions-vX.Y.Z.RELEASE-INFO.txt    tag, ref, sizes and digests
-    package-catalog-index-vX.Y.Z.json                config/package-catalog.json packages + Component Atlas contracts
+    package-catalog-index-vX.Y.Z.json                config/package-catalog.json packages, Component Atlas contracts, uiuxContainers
     packs/action-pack-polyglot-zero-block-sidecar-vX.Y.Z.zip   the six sidecar workflows and their script
     <package>-<version>.tgz                          one deterministic npm tarball per workspace package (23)
     SHA256SUMS-vX.Y.Z.txt                            digests of every file above
@@ -78,6 +78,22 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def uiux_containers(ref: str) -> dict:
+    """v0.11.0+: the GUI3-UIUX-Containers summary (absent before the catalog existed)."""
+    try:
+        summary = json.loads(blob(ref, "GUI3-UIUX-Containers/containers-index.json"))["summary"]
+    except subprocess.CalledProcessError:
+        return {}
+    return {"uiuxContainers": {
+        "catalog": "GUI3-UIUX-Containers/containers-index.json", "package": summary["package"],
+        "compatibility": summary["compatibility"], "n07Implemented": summary["n07Implemented"],
+        "tier2PlannedV0120": summary["tier2PlannedV0120"], "canonicalShells": summary["canonicalShells"],
+        "catalogTotal": summary["catalogTotal"], "referenceContainers": summary["referenceContainers"],
+        "authoredStates": summary["authoredStates"], "liveLabs": summary["liveLabs"],
+        "chipGwMappings": summary["chipGwMappings"],
+        "collections": {name: c["count"] for name, c in summary["collections"].items()}}}
+
+
 def catalog_index(ref: str, tag: str, packs: list[dict] | None = None) -> bytes:
     catalog = json.loads(blob(ref, "config/package-catalog.json"))
     by_name = {p["name"]: p for p in packs or []}
@@ -100,6 +116,7 @@ def catalog_index(ref: str, tag: str, packs: list[dict] | None = None) -> bytes:
                           "tarSha256": by_name[p["name"]]["tarSha256"], "tarballFiles": by_name[p["name"]]["files"]}
                          if p["name"] in by_name else {})} for p in catalog["packages"]],
         "compatibility": catalog.get("compatibility", []),
+        **uiux_containers(ref),
         "componentAtlas": {"contracts": contracts,
                            "components": sum(len(c["components"]) for c in contracts),
                            "states": sum(len(x["states"]) for c in contracts for x in c["components"])},
