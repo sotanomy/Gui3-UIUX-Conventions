@@ -1,7 +1,7 @@
 {
   "name": "gui3-uiux-conventions",
   "private": true,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Developer commands for the GUI3 package source repository",
   "engines": {
     "node": ">=22.13.0"
@@ -16,6 +16,30 @@
     "package": "node tools/repository/package-workflow.mjs package",
     "verify:atlas": "npm --prefix packages/gui3-atlas-framework run test:atlas && node packages/gui3-atlas-framework/src/specimens/engineering/gov-cov-001.mjs",
     "verify:multiagent": "node tools/repository/run-python.mjs tests/multiagent/run_all.py",
-    "verify:all": "node tools/repository/package-workflow.mjs check && npm test && npm run verify:release:test && npm run verify:atlas && npm run verify:multiagent"
+    "verify:all": "node tools/repository/package-workflow.mjs check && npm test && npm run verify:release:test && npm run verify:atlas && npm run verify:multiagent && npm run verify:functional && npm run verify:dom-journeys && npm run verify:playwright-two-engine",
+    "verify:functional": "node --test tests/functional/consumer-tarball-smoke.test.mjs tests/functional/full-monorepo-functional.test.mjs",
+    "verify:dom-journeys": "node --test packages/gui3-atlas-framework/tests/interactive-dom-journeys.test.mjs",
+    "verify:playwright-two-engine": "node tools/qa/run-two-engine-uiux-and-screenshots.mjs --verify"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@tanstack/react-store": "0.11.4",
+    "@tanstack/react-table": "9.3.1",
+    "@tanstack/react-virtual": "3.14.28",
+    "@tanstack/store": "0.11.3",
+    "@tanstack/table-core": "9.3.1",
+    "@types/node": "22.20.7",
+    "@types/react": "19.2.5",
+    "@types/react-dom": "19.2.3",
+    "@typescript-eslint/parser": "8.74.0",
+    "axe-core": "4.11.0",
+    "esbuild": "0.27.1",
+    "eslint": "10.16.0",
+    "postcss-selector-parser": "7.2.1",
+    "postcss-value-parser": "4.2.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "stylelint": "17.16.0",
+    "typescript": "5.9.3"
   }
 }

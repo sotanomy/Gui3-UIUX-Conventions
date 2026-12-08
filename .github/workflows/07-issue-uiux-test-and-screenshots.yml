@@ -1,0 +1,226 @@
+# x-gh-multiagent-workflow-types: ["issue-visual-test"]
+# x-gh-multiagent-repo-profile: gui3-uiux-monorepo
+#
+# Real two-engine UI/UX test with Issue screenshot evidence.
+#   * workflow_dispatch: run for a milestone or an Issue list (the release workflow dispatches it after a release).
+#   * Issue comment `/test-uiux` or `/screenshot <component> [state]` from the owner, a member or a collaborator.
+# It runs headless Chromium and Firefox with axe-core (tools/qa/run-two-engine-uiux-and-screenshots.mjs), commits
+# the PNGs to the orphan `ai-context` branch (never `main`), and upserts one idempotent scorecard comment
+# (`<!-- gh-multiagent:visual-uiux-evidence -->`) per Issue with images pinned to the ai-context commit.
+# Only the built-in GITHUB_TOKEN is used. The code that runs is always the default branch.
+name: "07 · Issue UI/UX test and screenshots"
+
+on:
+  workflow_dispatch:
+    inputs:
+      milestone:
+        description: 'Milestone title (or its leading "vX.Y.Z" part) whose Issues get the scorecard'
+        required: false
+        default: ''
+        type: string
+      issues:
+        description: 'Comma-separated Issue numbers'
+        required: false
+        default: ''
+        type: string
+      component:
+        description: 'Limit screenshots to one component id (all themes and viewports)'
+        required: false
+        default: ''
+        type: string
+      state:
+        description: 'Limit screenshots to one state id of that component'
+        required: false
+        default: ''
+        type: string
+      scope:
+        description: 'Screenshot folder under ai-context:screenshots/ (default: package.json version, e.g. v0.7.0)'
+        required: false
+        default: ''
+        type: string
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: issue-visual-test-ai-context
+  cancel-in-progress: false
+
+jobs:
+  test-and-shoot:
+    name: "Chromium + Firefox UI/UX test, screenshots and Issue scorecard"
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issue_comment' && !github.event.issue.pull_request &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+       (startsWith(github.event.comment.body, '/test-uiux') || startsWith(github.event.comment.body, '/screenshot')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: "Checkout the default branch (trusted code)"
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: "Set up Node.js 22"
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: "Resolve the request"
+        id: req
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          IN_MILESTONE: ${{ inputs.milestone }}
+          IN_ISSUES: ${{ inputs.issues }}
+          IN_COMPONENT: ${{ inputs.component }}
+          IN_STATE: ${{ inputs.state }}
+          IN_SCOPE: ${{ inputs.scope }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re
+          out = {}
+          version = "v" + json.load(open("package.json"))["version"]
+          ident = re.compile(r"\A[A-Za-z0-9_.-]{1,64}\Z")
+          if os.environ["EVENT_NAME"] == "issue_comment":
+              words = os.environ.get("COMMENT_BODY", "").strip().splitlines()[0].split()
+              out["issues"] = os.environ["ISSUE_NUMBER"]
+              out["milestone"] = ""
+              out["component"] = words[1] if words[0] == "/screenshot" and len(words) > 1 else ""
+              out["state"] = words[2] if words[0] == "/screenshot" and len(words) > 2 else ""
+              out["scope"] = f"issue-{os.environ['ISSUE_NUMBER']}"
+          else:
+              out["issues"] = os.environ.get("IN_ISSUES", "")
+              out["milestone"] = os.environ.get("IN_MILESTONE", "")
+              out["component"] = os.environ.get("IN_COMPONENT", "")
+              out["state"] = os.environ.get("IN_STATE", "")
+              out["scope"] = os.environ.get("IN_SCOPE", "") or version
+          for key in ("component", "state", "scope"):
+              if out[key] and not ident.match(out[key]):
+                  raise SystemExit(f"invalid {key}: {out[key]!r}")
+          if not re.fullmatch(r"[0-9, ]*", out["issues"]):
+              raise SystemExit("issues must be numbers")
+          if len(out["milestone"]) > 200 or "\n" in out["milestone"]:
+              raise SystemExit("invalid milestone")
+          out["release"] = version
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              for key, value in out.items():
+                  fh.write(f"{key}={value}\n")
+          print(out)
+          PY
+
+      - name: "Acknowledge the comment"
+        if: github.event_name == 'issue_comment'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/issues/comments/$COMMENT_ID/reactions" -f content=eyes > /dev/null || true
+
+      - name: "Install dependencies and real Chromium + Firefox"
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium firefox
+
+      - name: "Run the two-engine UI/UX test (axe-core, 4 themes, 320/960/1440 px, DOM journeys, screenshots)"
+        id: run
+        env:
+          GH_MULTIAGENT_SCREENSHOT_DIR: ${{ runner.temp }}/evidence
+          GH_MULTIAGENT_RECEIPT_OUT: ${{ runner.temp }}/receipts
+          GH_MULTIAGENT_COMPONENT: ${{ steps.req.outputs.component }}
+          GH_MULTIAGENT_STATE: ${{ steps.req.outputs.state }}
+          GH_MULTIAGENT_SCOPE: ${{ steps.req.outputs.scope }}
+        run: |
+          code=0
+          node tools/qa/run-two-engine-uiux-and-screenshots.mjs --verify || code=$?
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+
+      - name: "Commit screenshots to the orphan ai-context branch (0 binaries on main)"
+        id: ctx
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SRC: ${{ runner.temp }}/evidence/screenshots
+          RECEIPTS: ${{ runner.temp }}/receipts
+          SCOPE: ${{ steps.req.outputs.scope }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          WT="$RUNNER_TEMP/ai-context"
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git init -q "$WT"
+          cd "$WT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "$REMOTE"
+          for attempt in 1 2 3 4; do
+            if git fetch -q --depth=1 origin ai-context 2>/dev/null; then
+              git checkout -q -B ai-context FETCH_HEAD
+            else
+              git checkout -q --orphan ai-context
+              printf '# ai-context\n\nOrphan branch owned by the gh-multiagent workflows (screenshots, receipts, CI context). Never merged into main.\n' > README.md
+            fi
+            mkdir -p "screenshots/$SCOPE" "receipts/$SCOPE"
+            for f in "$SRC/$SCOPE"/*.png; do cp "$f" "screenshots/$SCOPE/"; done
+            for f in "$RECEIPTS"/*.json; do cp "$f" "receipts/$SCOPE/"; done
+            git add -A
+            if git diff --cached --quiet; then
+              echo "No new screenshots."
+            else
+              git commit -q -m "screenshots/$SCOPE: two-engine UI/UX evidence" -m "$RUN_URL"
+            fi
+            if git push -q origin HEAD:refs/heads/ai-context; then
+              break
+            fi
+            echo "ai-context moved; retrying ($attempt)"
+            cd "$RUNNER_TEMP" && rm -rf "$WT" && git init -q "$WT" && cd "$WT"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git remote add origin "$REMOTE"
+            sleep $((attempt * 5))
+          done
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: "Upsert the scorecard on the Issues"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.ctx.outputs.sha }}
+          ISSUES: ${{ steps.req.outputs.issues }}
+          MILESTONE: ${{ steps.req.outputs.milestone }}
+          RELEASE: ${{ steps.req.outputs.release }}
+          RECEIPTS: ${{ runner.temp }}/receipts
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ISSUES" ] && [ -z "$MILESTONE" ]; then
+            echo "No Issues requested; the scorecard is in the run summary only."
+            python3 tools/qa/publish-issue-visual-evidence.py --receipt "$RECEIPTS/playwright-two-engine-$RELEASE.json" \
+              --token-receipt "$RECEIPTS/token-contrast-$RELEASE.json" --repo "$GITHUB_REPOSITORY" --ai-context-sha "$SHA" \
+              --run-url "$RUN_URL" --dry-run >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 tools/qa/publish-issue-visual-evidence.py --receipt "$RECEIPTS/playwright-two-engine-$RELEASE.json" \
+            --token-receipt "$RECEIPTS/token-contrast-$RELEASE.json" --repo "$GITHUB_REPOSITORY" --ai-context-sha "$SHA" \
+            --issues "$ISSUES" --milestone "$MILESTONE" --run-url "$RUN_URL"
+
+      - name: "Upload receipts"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uiux-receipts-${{ github.run_id }}
+          path: ${{ runner.temp }}/receipts
+          if-no-files-found: ignore
+
+      - name: "Fail when the UI/UX test failed"
+        if: steps.run.outputs.exit != '0'
+        run: |
+          echo "::error::The two-engine UI/UX test failed; see the receipt and the Issue scorecard."
+          exit 1

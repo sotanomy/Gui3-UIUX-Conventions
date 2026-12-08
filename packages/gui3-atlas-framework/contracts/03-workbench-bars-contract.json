@@ -1,0 +1,173 @@
+{
+  "schema": "gui3/workbench-bars-contract/v1",
+  "cone": "gui3-interactive-workbench-bars-and-dom-journeys",
+  "release": "v0.7.0",
+  "tier": "L3",
+  "task_type": "feature",
+  "owned_paths": [
+    "packages/gui3-atlas-framework/src/bars/",
+    "packages/gui3-atlas-framework/contracts/03-workbench-bars-contract.json",
+    "packages/gui3-atlas-framework/tests/interactive-dom-journeys.test.mjs",
+    "packages/gui3-atlas-framework/component-atlas/shell/"
+  ],
+  "export": "@gui3/atlas-framework/bars",
+  "invariants": {
+    "entityIdZero": "The Status Bar renders entity 0 as \"Selected 0\"; ids compare with === and presence is tested against null, never by truthiness.",
+    "escapeFocusReturn": "Escape closes the command palette or a live-preview popover and returns document.activeElement to the exact element that opened it.",
+    "draftRetention": "An invalid draft (HexAddressField, NumericField, ArrayField, PropertyInspector) survives Live -> TSX -> Live tab switches with its text, aria-invalid and message.",
+    "keyboard": "Bars are WAI-ARIA toolbars with one tab stop (ArrowLeft/Right, Home, End); live lists use ArrowUp/Down, Home, End, Enter and Space; the Live/TSX tabs use ArrowLeft/Right with manual activation.",
+    "history": "#component=<id>&state=<id> routes survive reload; Back and Forward restore them, including the Title Bar back and forward commands.",
+    "tokens": "Bar geometry comes from --gui3-title-bar-height (35px) and --gui3-status-bar-height (22px); colors from --gui3-title-* and --gui3-status-* tokens."
+  },
+  "bars": [
+    {
+      "id": "titlebar",
+      "height": 35,
+      "token": "--gui3-title-bar-height",
+      "role": "toolbar",
+      "label": "Title bar",
+      "items": [
+        {
+          "id": "toggle-nav",
+          "command": "workbench.action.toggleSidebarVisibility",
+          "label": "Toggle component list",
+          "group": "leading"
+        },
+        {
+          "id": "back",
+          "command": "workbench.action.navigateBack",
+          "label": "Go back",
+          "group": "leading"
+        },
+        {
+          "id": "forward",
+          "command": "workbench.action.navigateForward",
+          "label": "Go forward",
+          "group": "leading"
+        },
+        {
+          "id": "palette",
+          "command": "workbench.action.showCommands",
+          "label": "Show all commands",
+          "group": "center"
+        },
+        {
+          "id": "theme",
+          "command": "workbench.action.selectTheme",
+          "label": "Next color theme",
+          "group": "trailing"
+        }
+      ]
+    },
+    {
+      "id": "statusbar",
+      "height": 22,
+      "token": "--gui3-status-bar-height",
+      "role": "toolbar",
+      "label": "Status bar",
+      "items": [
+        {
+          "id": "route",
+          "command": "atlas.focusComponent",
+          "label": "Focus component",
+          "group": "leading"
+        },
+        {
+          "id": "selection",
+          "command": "atlas.selectFirstEntity",
+          "label": "Selected entity",
+          "group": "leading"
+        },
+        {
+          "id": "problems",
+          "command": "atlas.showDraftProblems",
+          "label": "Draft problems",
+          "group": "trailing"
+        },
+        {
+          "id": "theme",
+          "command": "workbench.action.selectTheme",
+          "label": "Color theme",
+          "group": "trailing"
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "id": "workbench.action.toggleSidebarVisibility",
+      "title": "Toggle Component List",
+      "keybinding": "Ctrl+B"
+    },
+    {
+      "id": "workbench.action.navigateBack",
+      "title": "Go Back",
+      "keybinding": "Alt+ArrowLeft"
+    },
+    {
+      "id": "workbench.action.navigateForward",
+      "title": "Go Forward",
+      "keybinding": "Alt+ArrowRight"
+    },
+    {
+      "id": "workbench.action.showCommands",
+      "title": "Show All Commands",
+      "keybinding": "Ctrl+Shift+P"
+    },
+    {
+      "id": "workbench.action.selectTheme",
+      "title": "Next Color Theme",
+      "keybinding": "Ctrl+K Ctrl+T"
+    },
+    {
+      "id": "atlas.focusComponent",
+      "title": "Focus Component",
+      "keybinding": "Ctrl+1"
+    },
+    {
+      "id": "atlas.showDraftProblems",
+      "title": "Show Draft Problems",
+      "keybinding": "Ctrl+Shift+M"
+    },
+    {
+      "id": "atlas.selectFirstEntity",
+      "title": "Select Entity 0",
+      "keybinding": "Ctrl+0"
+    }
+  ],
+  "rules": [
+    {
+      "id": "BAR-GEO-001",
+      "text": "Title Bar is 35 CSS px and Status Bar is 22 CSS px, bound to their tokens."
+    },
+    {
+      "id": "BAR-CMD-001",
+      "text": "Every bar item routes a registered command; command ids are unique."
+    },
+    {
+      "id": "BAR-A11Y-001",
+      "text": "Every bar and item has a nonblank accessible name; item ids are unique per bar."
+    },
+    {
+      "id": "BAR-KEY-001",
+      "text": "Keybindings are unique."
+    },
+    {
+      "id": "BAR-ID0-001",
+      "text": "Entity 0 renders as a selection."
+    }
+  ],
+  "faults": [
+    "status-bar-height-drift.mjs",
+    "unrouted-title-command.mjs",
+    "entity-zero-falsy.mjs",
+    "unnamed-status-item.mjs"
+  ],
+  "journeys": [
+    "id-zero-selection",
+    "invalid-draft-retention",
+    "keyboard-navigation",
+    "escape-focus-return",
+    "hash-reload-history"
+  ]
+}

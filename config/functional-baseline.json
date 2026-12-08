@@ -1,0 +1,35 @@
+{
+  "schema": "gui3/functional-baseline/v1",
+  "note": "Recorded upstream limitations for npm run verify:functional. Each entry stays visible in the report. The suite fails when an entry starts passing (remove it) or a listed package shows a new diagnostic code.",
+  "compile": {
+    "@gui3/qa": {
+      "codes": ["TS2322", "TS2741", "TS7006"],
+      "reason": "src/fixtures.tsx targets the @gui3/primitives 0.1.0-alpha.1 props (Input onChange, ToggleButton onPressedChange, Popover trigger, IconButton label); the source tree carries primitives 0.1.0-alpha.2, whose fields use onCommand.",
+      "recorded": "v0.7.0"
+    },
+    "@gui3/charts": {
+      "codes": ["TS2345", "TS2677"],
+      "reason": "CartesianChart.tsx tooltip rows (nullable map before a type-predicate filter) and echarts-options.ts Float64Array map callback do not type-check under TypeScript 5.9.3 strict; the package build falls back to Babel.",
+      "recorded": "v0.7.0"
+    }
+  },
+  "build": {
+    "@gui3/qa": {
+      "reason": "tsc -p tsconfig.json fails on the same fixtures.tsx diagnostics; dist/ is still emitted for the tarball and the unit tests.",
+      "recorded": "v0.7.0"
+    },
+    "@gui3/charts": {
+      "reason": "scripts/build.mjs falls back to @babel/core when tsc fails, and Babel is not part of the locked inputs; dist/ comes from the tsc emit.",
+      "recorded": "v0.7.0"
+    }
+  },
+  "test": {
+    "@gui3/atlas-framework": {
+      "reason": "npm test drives demo/gui3-atlas-framework.html, whose demo/build.mjs installs file:../vendor/*.tgz inputs that the repository does not ship. The Component Atlas suites run in npm run verify:atlas and npm run verify:dom-journeys.",
+      "recorded": "v0.7.0"
+    }
+  },
+  "lint": {},
+  "pack": {},
+  "consumer": {}
+}

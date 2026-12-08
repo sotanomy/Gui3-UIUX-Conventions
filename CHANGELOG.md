@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.7.0 · Full Functional & Real 2-Engine Playwright UI/UX Testing, GitHub Issue Screenshot Evidence & Central Secret-Hub Sync
+
+Plan: [`plans/v0.7.0-gui3-full-functional-uiux-and-issue-screenshots.plan.json`](plans/v0.7.0-gui3-full-functional-uiux-and-issue-screenshots.plan.json) on the dedicated Personal GitHub Project #7 "GUI3 UI/UX Conventions" (milestone v0.7.0, Issues #168 to #172). The request named Project #5; #5 is the plugin's "GitHub Multiagent · Goal strategy" board, so #7 is used.
+
+### Full-monorepo functional suite (`npm run verify:functional`)
+- `tools/repository/functional-suite.mjs` (also `node tools/repository/package-workflow.mjs functional [--report FILE]`) stages all 13 `packages/gui3-*` workspaces outside the checkout, links them as `node_modules/@gui3/*`, and in dependency order runs `tsc --noEmit`, each package's own build and unit tests (116 node:test cases), `gui3-lint --max-warnings 0` (6 packages, 0 warnings), `npm pack --ignore-scripts`, an offline consumer fixture that imports every ESM export and type-checks every `.d.ts` export under NodeNext, and the GOV-COV-001 replay (engineering + workbench bars, 5 deliberate faults all exit non-zero).
+- `config/functional-baseline.json` keeps three upstream limitations visible and ratcheted: `@gui3/qa` fixtures target the primitives 0.1.0-alpha.1 props, `@gui3/charts` has two strict TypeScript 5.9 errors and a Babel build fallback, and the Atlas Framework demo test needs vendored tarballs that the repository does not ship.
+
+### Actionable Title Bar and Status Bar, Live/TSX preview (`@gui3/atlas-framework/bars`, additive)
+- `src/bars/`: 35 px Title Bar and 22 px Status Bar records bound to `--gui3-title-bar-height` and `--gui3-status-bar-height`, a command router with Code-OSS command ids and keybindings, WAI-ARIA toolbar rendering with one tab stop, and the `gov-cov-001-bars.mjs` gate with 4 deliberate-fault fixtures. Contract: `contracts/03-workbench-bars-contract.json`.
+- The Component Atlas shell gains the bars, a command palette (Ctrl+Shift+P), and a Live/TSX preview per specimen with entities 0, 1 and 2, invalid-draft fields for NumericField, HexAddressField, ArrayField and PropertyInspector, and a details popover.
+- `tests/interactive-dom-journeys.test.mjs` (`npm run verify:dom-journeys`) drives the five journeys in real Chromium and Firefox: numeric ID 0 selection, invalid-draft retention across Live and TSX, keyboard roving and arrow navigation, Escape focus return to the exact opener, and URL hash reload with Back/Forward history.
+
+### Real two-engine UI/UX and Issue screenshots (`npm run verify:playwright-two-engine`)
+- `tools/qa/run-two-engine-uiux-and-screenshots.mjs` runs headless Chromium and Firefox with every non-local request aborted, sweeps `dark-modern`, `light-modern`, `high-contrast-dark` and `high-contrast-light` at 320, 960 and 1440 CSS px over 16 components plus axe on all 50 state routes (WCAG 2.0/2.1/2.2 A and AA tags), runs the five journeys, and writes `receipts/playwright-two-engine-v0.7.0.json` and `receipts/token-contrast-v0.7.0.json` with browser versions, user agents and PNG SHA-256 digests.
+- `.github/workflows/07-issue-uiux-test-and-screenshots.yml` (`issue-visual-test`) commits the PNGs to the orphan `ai-context` branch and upserts one `<!-- gh-multiagent:visual-uiux-evidence -->` scorecard per Issue through `tools/qa/publish-issue-visual-evidence.py`; `/test-uiux` and `/screenshot <component> [state]` Issue comments trigger it with the built-in `GITHUB_TOKEN`.
+- Fixes found by the run: the bars sit in the page flow so they never cover a target (axe `target-size` at 320 px), and Status Bar items keep a 24 px minimum target width.
+
+### Release and central secret hub
+- `npm run verify:all` adds the three gates. `claude-cloud-autoland-release.yml` uses Node 22, installs Chromium and Firefox before `verify:all`, finds `blueprint_enforcer.py` under `.claude/skills/`, runs on `release: published`, dispatches the 07 scorecards for the release milestone, and sends `fleet-release-published` to `duongtu-codex/github-multiagent-plugin` when `FLEET_DISPATCH_PAT` is set (otherwise the hub's scheduled or manual sync picks the release up).
+- `.github/gdrive-sync.json` and `tools/ops/gdrive_workspace_sync.py` map the pre-allocated `releases/v0.6.0` and `releases/v0.7.0` slots (0 `POST /files`). GUI3 holds no Drive secret; the hub's `GDRIVE_SA_JSON` patches the slots.
+
 ## v0.6.0 · Adopt github-multiagent v0.15.0, Dedicated GitHub Project & GUI3 Component Atlas 0018
 
 Plan: [`plans/v0.6.0-gui3-multiagent-and-component-atlas.plan.json`](plans/v0.6.0-gui3-multiagent-and-component-atlas.plan.json) on the dedicated Personal GitHub Project #7 "GUI3 UI/UX Conventions" (lean-extendable, 4 views).

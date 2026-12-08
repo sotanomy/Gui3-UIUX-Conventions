@@ -43,7 +43,8 @@ class AdoptionTest(unittest.TestCase):
 
     def test_root_package_scripts(self):
         pkg = read_json("package.json")
-        self.assertEqual(pkg["version"], "0.6.0")
+        # v0.6.0 adopted the plan; later releases keep the same verify:all prefix.
+        self.assertGreaterEqual(tuple(int(x) for x in pkg["version"].split(".")), (0, 6, 0))
         self.assertTrue(pkg["scripts"]["verify:all"].startswith(
             "node tools/repository/package-workflow.mjs check && npm test && npm run verify:release:test"))
         for step in ("verify:atlas", "verify:multiagent"):
@@ -89,6 +90,8 @@ class PlanTest(unittest.TestCase):
             for path in task["paths"]:
                 target = ROOT / path
                 files = [target] if target.is_file() else [f for f in target.rglob("*") if f.is_file()]
+                # receipts/ also holds later releases' receipts; the v0.6.0 cone owns only its own.
+                files = [f for f in files if not (path.startswith("receipts") and "v0.6.0" not in f.name)]
                 size += sum(f.stat().st_size for f in files)
             self.assertLessEqual(size, 64 * 1024, f"{task['key']} cone is {size} bytes")
         final = tasks["gui3-04-atlas-router-freeze-and-ship-v0-6-0"]

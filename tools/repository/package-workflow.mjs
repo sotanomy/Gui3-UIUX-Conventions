@@ -203,6 +203,21 @@ function runPackageScript(directory, command) {
   process.exitCode = child.status ?? 1;
 }
 
+// `npm run verify:functional`: stage every packages/gui3-* workspace and run tsc, build, unit tests,
+// gui3-lint --max-warnings 0, offline tarball consumer smoke and the GOV-COV-001 replay.
+// `--report FILE` writes the JSON verdicts; `--keep` leaves the staging tree for inspection.
+async function runFunctional(options) {
+  const { runFunctionalSuite, summarize } = await import('./functional-suite.mjs');
+  const at = options.indexOf('--report');
+  const report = await runFunctionalSuite({ keep: options.includes('--keep'), log: line => console.error('· ' + line) });
+  if (at >= 0) {
+    const { writeFileSync } = await import('node:fs');
+    writeFileSync(options[at + 1], JSON.stringify(report, null, 2) + '\n');
+  }
+  console.log(summarize(report));
+  if (!report.ok) process.exitCode = 1;
+}
+
 function main(args) {
   const [action, name, command = 'info'] = args;
   const catalog = readCatalog();
@@ -211,12 +226,13 @@ function main(args) {
     console.log('Checked ' + catalog.packages.length + ' package identities, release pins, GUI3 peer ranges, public exports and source producers.');
     return;
   }
+  if (action === 'functional') return runFunctional(args.slice(1));
   if (action === 'list' && args.length === 1) {
     console.log(formatCatalogList(catalog));
     return;
   }
   if (action !== 'package' || !name || !commands.includes(command) || args.length > 3) {
-    throw new Error('Usage: npm run packages | npm run check | npm run package -- <name> [' + commands.join('|') + ']');
+    throw new Error('Usage: npm run packages | npm run check | npm run verify:functional | npm run package -- <name> [' + commands.join('|') + ']');
   }
   const entry = catalog.packages.find(p => p.name === name || p.name.slice(6) === name || 'gui3-' + p.name.slice(6) === name);
   if (!entry) throw new Error('Unknown package ' + name + '. Run npm run packages for the available names.');
@@ -237,5 +253,5 @@ function main(args) {
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  try { main(process.argv.slice(2)); } catch (error) { console.error(error.message); process.exitCode = 1; }
+  Promise.resolve().then(() => main(process.argv.slice(2))).catch(error => { console.error(error.message); process.exitCode = 1; });
 }

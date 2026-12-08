@@ -92,3 +92,293 @@ a:focus-visible,
 .atlas-skip:focus {
   transform: none;
 }
+
+/* v0.7.0 · Actionable Title Bar (35 px) and Status Bar (22 px). Geometry and colors come from tokens. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.atlas {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* The bars sit in the page flow (not sticky), so they never cover a target in the content. */
+.atlas-bar-host {
+  flex: 0 0 auto;
+}
+
+.atlas-titlebar,
+.atlas-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-2);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.atlas-titlebar {
+  height: var(--gui3-title-bar-height);
+  background: var(--gui3-title-bg);
+  color: var(--gui3-title-fg);
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+  padding-inline: var(--gui3-space-2);
+}
+
+.atlas-statusbar {
+  height: var(--gui3-status-bar-height);
+  background: var(--gui3-status-bg);
+  color: var(--gui3-status-fg);
+  font-size: var(--gui3-font-size-status);
+  padding-inline: var(--gui3-space-2);
+}
+
+.atlas-bar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--gui3-space-1);
+  min-width: 0;
+}
+
+.atlas-bar-center {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.atlas-bar-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.atlas-bar-item {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: var(--gui3-border-width) solid transparent;
+  border-radius: var(--gui3-radius-control);
+  padding-inline: var(--gui3-space-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.atlas-titlebar .atlas-bar-item {
+  min-height: var(--gui3-action-target-size);
+  min-width: var(--gui3-action-target-size);
+}
+
+.atlas-statusbar .atlas-bar-item {
+  min-width: var(--gui3-action-target-size);
+  height: var(--gui3-status-bar-height);
+  line-height: var(--gui3-status-bar-height);
+  padding-block: 0;
+}
+
+.atlas-bar-item:hover {
+  background: var(--gui3-hover-bg);
+  color: var(--gui3-hover-fg);
+}
+
+.atlas-bar-item[aria-pressed="true"] {
+  border-color: var(--gui3-border);
+}
+
+.atlas-bar-item:focus-visible {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: calc(-1 * var(--gui3-focus-width));
+}
+
+.atlas-statusbar .atlas-bar-item:focus-visible {
+  outline-color: var(--gui3-status-focus-ring);
+}
+
+@media (max-width: 30em) {
+  .atlas-bar-title { display: none; }
+}
+
+.atlas-visually-hidden {
+  position: absolute;
+  width: var(--gui3-border-width);
+  height: var(--gui3-border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Live / TSX preview */
+.atlas-tabs {
+  display: flex;
+  gap: var(--gui3-space-1);
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+  margin-block-start: var(--gui3-space-4);
+}
+
+.atlas-tabs [role="tab"] {
+  font: inherit;
+  min-height: var(--gui3-action-target-size);
+  padding-inline: var(--gui3-space-4);
+  background: var(--gui3-tab-inactive-bg);
+  color: var(--gui3-tab-inactive-fg);
+  border: var(--gui3-border-width) solid transparent;
+  cursor: pointer;
+}
+
+.atlas-tabs [role="tab"][aria-selected="true"] {
+  background: var(--gui3-tab-active-bg);
+  color: var(--gui3-tab-active-fg);
+  border-color: var(--gui3-border);
+  border-block-end-color: transparent;
+}
+
+.atlas-tabs [role="tab"]:focus-visible,
+.atlas-panel:focus-visible,
+.atlas-entities [role="option"]:focus-visible,
+.atlas-action:focus-visible,
+.atlas-draft:focus-visible,
+.atlas-palette input:focus-visible {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: calc(-1 * var(--gui3-focus-width));
+}
+
+.atlas-panel {
+  padding-block: var(--gui3-space-4);
+}
+
+.atlas-entities {
+  list-style: none;
+  margin: 0 0 var(--gui3-space-4);
+  padding: 0;
+  border: var(--gui3-border-width) solid var(--gui3-widget-border);
+  max-width: 100%;
+}
+
+.atlas-entities [role="option"] {
+  min-height: var(--gui3-row-height);
+  line-height: var(--gui3-row-height);
+  padding-inline: var(--gui3-space-4);
+  cursor: pointer;
+}
+
+.atlas-entities [role="option"][aria-selected="true"] {
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+}
+
+.atlas-field {
+  display: grid;
+  gap: var(--gui3-space-2);
+  margin-block-end: var(--gui3-space-4);
+  max-width: 100%;
+}
+
+.atlas-draft {
+  font: inherit;
+  font-family: var(--gui3-font-mono);
+  min-height: var(--gui3-control-height);
+  box-sizing: border-box;
+  max-width: 100%;
+  background: var(--gui3-input-bg);
+  color: var(--gui3-input-fg);
+  border: var(--gui3-border-width) solid var(--gui3-input-border);
+  border-radius: var(--gui3-radius-control);
+  padding-inline: var(--gui3-space-3);
+}
+
+.atlas-draft[aria-invalid="true"] {
+  border-color: var(--gui3-error-fg);
+}
+
+.atlas-draft-hint,
+.atlas-draft-message {
+  margin: 0;
+}
+
+.atlas-draft-message {
+  color: var(--gui3-error-fg);
+}
+
+.atlas-action {
+  font: inherit;
+  min-height: var(--gui3-action-target-size);
+  padding-inline: var(--gui3-space-4);
+  background: var(--gui3-button-bg);
+  color: var(--gui3-button-fg);
+  border: var(--gui3-border-width) solid var(--gui3-border);
+  border-radius: var(--gui3-radius-control);
+  cursor: pointer;
+}
+
+.atlas-popover {
+  margin-block-start: var(--gui3-space-2);
+  padding: var(--gui3-space-4);
+  background: var(--gui3-widget-bg);
+  color: var(--gui3-widget-fg);
+  border: var(--gui3-border-width) solid var(--gui3-widget-border);
+  border-radius: var(--gui3-radius-widget);
+  box-shadow: var(--gui3-elevation-popover);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.atlas-popover h2 {
+  font-size: var(--gui3-font-size);
+  margin: 0 0 var(--gui3-space-2);
+}
+
+.atlas-palette {
+  position: fixed;
+  inset-block-start: calc(var(--gui3-title-bar-height) + var(--gui3-space-2));
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(calc(2 * var(--gui3-inspector-width)), calc(100vw - 2 * var(--gui3-space-4)));
+  z-index: 3;
+  background: var(--gui3-widget-bg);
+  color: var(--gui3-widget-fg);
+  border: var(--gui3-border-width) solid var(--gui3-widget-border);
+  border-radius: var(--gui3-radius-widget);
+  box-shadow: var(--gui3-elevation-dialog);
+  padding: var(--gui3-space-2);
+  box-sizing: border-box;
+}
+
+.atlas-palette input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  min-height: var(--gui3-control-height);
+  background: var(--gui3-input-bg);
+  color: var(--gui3-input-fg);
+  border: var(--gui3-border-width) solid var(--gui3-input-border);
+}
+
+.atlas-palette ul {
+  list-style: none;
+  margin: var(--gui3-space-2) 0 0;
+  padding: 0;
+}
+
+.atlas-palette [role="option"] {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gui3-space-4);
+  min-height: var(--gui3-row-height);
+  line-height: var(--gui3-row-height);
+  padding-inline: var(--gui3-space-3);
+  cursor: pointer;
+}
+
+.atlas-palette [role="option"][aria-selected="true"] {
+  background: var(--gui3-selection-bg);
+  color: var(--gui3-selection-fg);
+}
+
+.atlas-keybinding {
+  font-family: var(--gui3-font-mono);
+}

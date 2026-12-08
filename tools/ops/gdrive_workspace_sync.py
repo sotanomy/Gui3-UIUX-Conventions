@@ -45,6 +45,13 @@ PREALLOCATED = {
         "sums": "1bi1hBq9aqw90VhLOrE_ywGECWB8voIMw",
         "action_pack": "1ZvSztqKSQN_cuE0uFFAZvT80zlVlyVEq",
     }},
+    "v0.7.0": {"folder": "1jCejEDFTRNxgleJ6uLORsbsV-S1k6OuE", "slots": {
+        "zip": "1iVLczKbiTZ2uNSu3ns5YDhURXW_qmZnn",
+        "info": "1o0PNXi-BUxtBbrfavHcCO9LwQXBaEnRb",
+        "catalog": "1rteibAJutPUbtdmB2l3OYfMF3bOyLlwu",
+        "sums": "1BBS7J-PAw0whNFRptCwOpTh_R4MpSFuz",
+        "action_pack": "1ZlSQ_T-ymHUj5LuqSJWKNzR9-oIGtZ2L",
+    }},
 }
 LIVE_DOCS = {
     "1Ej2Tv6ax7a7-q1TW2Sy_YL87WPW_xtJa0-8M2z1qisU": "GUI3 Master Playbook",

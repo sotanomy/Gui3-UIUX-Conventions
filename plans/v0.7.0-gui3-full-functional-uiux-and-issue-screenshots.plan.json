@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "id": "gui3-v070-full-functional-uiux-and-issue-screenshots",
+  "goal": {
+    "id": "gui3-v070-full-test-uiux-issue-shots",
+    "outcome": "Ship duongtu-codex/Gui3-UIUX-Conventions v0.7.0 on the dedicated Personal GitHub Project #7 \"GUI3 UI/UX Conventions\": actionable Title Bar and Status Bar commands, real full-monorepo functional tests (tsc across every @gui3/* workspace, offline consumer .tgz installs, gui3-lint --max-warnings 0, GOV-COV-001 positive and deliberate-fault replay), interactive DOM journeys (ID 0, invalid-draft retention, keyboard navigation, Escape focus return, URL hash reload), real air-gapped headless Chromium + Firefox Playwright with axe-core WCAG 2.2 AA across 4 themes and 320/960/1440 CSS px, inline screenshot scorecards on GitHub Issues through origin/ai-context, and v0.6.0 + v0.7.0 Drive archive slot maps for the central secret hub (0 POST /files).",
+    "success": [
+      "npm run verify:functional compiles every @gui3/* TypeScript workspace, runs every per-package unit suite, smoke-installs packed .tgz tarballs in an offline consumer fixture (ESM + .d.ts), passes gui3-lint --max-warnings 0 and replays GOV-COV-001 positive and deliberate-fault fixtures.",
+      "npm run verify:dom-journeys verifies ID 0 selection, invalid-draft retention across Live <-> TSX, keyboard navigation, Escape focus return and hash reload/history across 16 components, 50 states and the Title/Status Bars.",
+      "npm run verify:playwright-two-engine launches real headless Chromium and Firefox with 0 external requests, 0 axe-core WCAG 2.2 AA violations across 4 themes and 3 viewports, and writes authentic receipts with browser versions and PNG SHA-256 digests.",
+      "v0.7.0 is released with 2x bit-identical SHA-256 assets; .github/gdrive-sync.json maps the v0.6.0 and v0.7.0 archive slots."
+    ]
+  },
+  "projects": [
+    7
+  ],
+  "project_roles": {
+    "delivery": 7,
+    "planning": 7
+  },
+  "board_profile": "lean-extendable",
+  "milestone": "v0.7.0 · Full Functional & Real 2-Engine Playwright UI/UX Testing, GitHub Issue Screenshot Evidence & Central Secret-Hub Sync",
+  "strategy": "critical-path",
+  "worker_scope": "project",
+  "parent_issue": true,
+  "delivery": {
+    "merge": "quorum-auto",
+    "release_tag": "v0.7.0"
+  },
+  "planning_schemes": [
+    "bottom-up",
+    "test-driven",
+    "contract-first",
+    "rolling-release"
+  ],
+  "tasks": [
+    {
+      "key": "gui3-full-package-build-consumer-and-gov-cov-suite",
+      "tier": "L3",
+      "task_type": "verification",
+      "title": "[role:cone-builder] Full @gui3/* tsc compile, offline .tgz consumer smoke test, gui3-lint --max-warnings 0 & GOV-COV-001 fault replay",
+      "stage": "build",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "tools/repository/package-workflow.mjs",
+        "tools/repository/functional-suite.mjs",
+        "config/functional-baseline.json",
+        "tests/functional/full-monorepo-functional.test.mjs",
+        "tests/functional/consumer-tarball-smoke.test.mjs"
+      ],
+      "depends_on": [],
+      "acceptance": "node --test tests/functional/*.test.mjs: every packages/gui3-* workspace compiles (recorded upstream limitations stay visible and ratcheted), .tgz tarballs resolve ESM + .d.ts exports offline, gui3-lint reports 0 warnings, GOV-COV-001 deliberate faults exit non-zero."
+    },
+    {
+      "key": "gui3-interactive-workbench-bars-and-dom-journeys",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:cone-builder] Actionable Title/Status Bar commands & interactive DOM journeys (ID 0, draft retention, keyboard nav, Escape focus return, URL hash reload)",
+      "stage": "build",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-atlas-framework/src/bars/",
+        "packages/gui3-atlas-framework/contracts/03-workbench-bars-contract.json",
+        "packages/gui3-atlas-framework/tests/interactive-dom-journeys.test.mjs",
+        "packages/gui3-atlas-framework/component-atlas/shell/"
+      ],
+      "depends_on": [],
+      "acceptance": "node --test packages/gui3-atlas-framework/tests/interactive-dom-journeys.test.mjs drives real browser events across 16 components, 50 states and the Title/Status Bars."
+    },
+    {
+      "key": "gui3-real-two-engine-playwright-and-issue-shots",
+      "tier": "L3",
+      "task_type": "verification",
+      "title": "[role:cone-builder] Real offline Chromium + Firefox Playwright + axe-core runner, cropped PNG capture and 07-issue-uiux-test-and-screenshots.yml Issue publisher",
+      "stage": "build",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "tools/qa/run-two-engine-uiux-and-screenshots.mjs",
+        "tools/qa/publish-issue-visual-evidence.py",
+        ".github/workflows/07-issue-uiux-test-and-screenshots.yml",
+        "receipts/"
+      ],
+      "depends_on": [],
+      "acceptance": "npx playwright install chromium firefox && node tools/qa/run-two-engine-uiux-and-screenshots.mjs --verify: authentic Chromium + Firefox receipts, 0 external requests, 0 axe-core WCAG 2.2 AA violations across 4 themes and 320/960/1440 px, cropped PNGs and an idempotent Issue scorecard."
+    },
+    {
+      "key": "gui3-central-hub-dispatch-backfill-and-ship-v070",
+      "tier": "L3",
+      "task_type": "readiness",
+      "title": "[role:release-captain] Wire npm run verify:all, harden claude-cloud-autoland-release.yml + central secret-hub dispatch, publish Issue screenshot galleries & ship v0.7.0",
+      "stage": "release",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "package.json",
+        "package-lock.json",
+        ".github/gdrive-sync.json",
+        ".github/workflows/claude-cloud-autoland-release.yml",
+        "plans/v0.7.0-gui3-full-functional-uiux-and-issue-screenshots.plan.json",
+        "CHANGELOG.md"
+      ],
+      "depends_on": [
+        "gui3-full-package-build-consumer-and-gov-cov-suite",
+        "gui3-interactive-workbench-bars-and-dom-journeys",
+        "gui3-real-two-engine-playwright-and-issue-shots"
+      ],
+      "acceptance": "npm run verify:all and python3 -m unittest discover -s tests/multiagent -v pass; screenshot scorecards on every v0.7.0 Issue; 2x bit-identical GitHub Release v0.7.0; gdrive-sync.json maps releases/v0.6.0, releases/v0.7.0 and releases/latest (0 POST /files)."
+    }
+  ]
+}

@@ -13,6 +13,9 @@ LATEST = {"zip": "1hHfHYD05zU2R9wvkrQ_Q0OLcPMpx0WLb", "info": "1-YUKIE4nQnOXufhw
 ARCHIVE = {"zip": "1SUTGzRH5pNAkQdvJKzjA-QrNgK_W6xpw", "info": "15Tcmat2cwp81ptFTbMTmigeNnQgzYr4X",
            "catalog": "1_9sP00lqdx17lP5GttyRF4AXbA_b7W9h", "sums": "1bi1hBq9aqw90VhLOrE_ywGECWB8voIMw",
            "action_pack": "1ZvSztqKSQN_cuE0uFFAZvT80zlVlyVEq"}
+ARCHIVE_V070 = {"zip": "1iVLczKbiTZ2uNSu3ns5YDhURXW_qmZnn", "info": "1o0PNXi-BUxtBbrfavHcCO9LwQXBaEnRb",
+                "catalog": "1rteibAJutPUbtdmB2l3OYfMF3bOyLlwu", "sums": "1BBS7J-PAw0whNFRptCwOpTh_R4MpSFuz",
+                "action_pack": "1ZlSQ_T-ymHUj5LuqSJWKNzR9-oIGtZ2L"}
 
 
 class DriveBridgeTest(unittest.TestCase):
@@ -22,7 +25,11 @@ class DriveBridgeTest(unittest.TestCase):
                          "1Ej2Tv6ax7a7-q1TW2Sy_YL87WPW_xtJa0-8M2z1qisU")
         self.assertEqual(WS.LATEST_SLOT_IDS, LATEST)
         self.assertEqual(WS.LATEST_FOLDER_ID, "1i7yLG_0VBOBNJXqh0_4bFI5P-vXxMqkZ")
-        self.assertEqual(WS.PREALLOCATED, {"v0.6.0": {"folder": "11uJ-c0Z_qauUaq2q3UkWAzMdxPI9l7DO", "slots": ARCHIVE}})
+        self.assertEqual(WS.PREALLOCATED, {"v0.6.0": {"folder": "11uJ-c0Z_qauUaq2q3UkWAzMdxPI9l7DO", "slots": ARCHIVE},
+                                           "v0.7.0": {"folder": "1jCejEDFTRNxgleJ6uLORsbsV-S1k6OuE", "slots": ARCHIVE_V070}})
+        for tag, archive in CONFIG["archives"].items():
+            self.assertEqual({k: GSS.drive_id(v) for k, v in archive["slots"].items()}, WS.PREALLOCATED[tag]["slots"], tag)
+            self.assertEqual(GSS.drive_id(archive["folder"]), WS.PREALLOCATED[tag]["folder"], tag)
         self.assertEqual(sorted(WS.LIVE_DOCS.values()), ["GUI3 Live Wave Ledger", "GUI3 Master Playbook", "GUI3 Milestone Roadmap"])
         self.assertEqual({k: v[0] for k, v in GSS.LATEST_SLOTS.items()}, {k: LATEST[k] for k in ("zip", "info", "catalog", "sums")})
 

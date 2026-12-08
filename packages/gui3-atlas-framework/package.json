@@ -24,8 +24,13 @@
       "types": "./src/specimens/engineering/index.d.mts",
       "import": "./src/specimens/engineering/index.mjs"
     },
+    "./bars": {
+      "types": "./src/bars/index.d.mts",
+      "import": "./src/bars/index.mjs"
+    },
     "./contracts/01-workbench-contract.json": "./contracts/01-workbench-contract.json",
-    "./contracts/02-engineering-contract.json": "./contracts/02-engineering-contract.json"
+    "./contracts/02-engineering-contract.json": "./contracts/02-engineering-contract.json",
+    "./contracts/03-workbench-bars-contract.json": "./contracts/03-workbench-bars-contract.json"
   },
   "files": [
     "dist",
@@ -72,6 +77,7 @@
     "demo": "node demo/build.mjs",
     "test": "node test/demo.mjs",
     "prepack": "npm run build",
-    "test:atlas": "node --test tests/workbench-specimens.test.mjs tests/gov-cov-001-engineering.test.mjs tests/two-engine-preflight.test.mjs tests/atlas-router.test.mjs"
+    "test:atlas": "node --test tests/workbench-specimens.test.mjs tests/gov-cov-001-engineering.test.mjs tests/two-engine-preflight.test.mjs tests/atlas-router.test.mjs",
+    "test:dom-journeys": "node --test tests/interactive-dom-journeys.test.mjs"
   }
 }

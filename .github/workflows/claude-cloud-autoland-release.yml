@@ -11,6 +11,10 @@ on:
       - 'copilot/**'
       - 'antigravity/**'
       - 'main'
+  # v0.7.0: a published Release (from this workflow or by hand) dispatches the Issue screenshot scorecards
+  # and notifies the central secret hub (duongtu-codex/github-multiagent-plugin) to sync Drive.
+  release:
+    types: [published]
   workflow_run:
     # "Repository checks" (check.yml) gates GUI3 PRs; the plugin names stay for drift parity.
     workflows: ["Repository checks", "Verify plugin", "Plugin checks"]
@@ -36,7 +40,7 @@ permissions:
   issues: write
   pull-requests: write
   checks: read
-  actions: read
+  actions: write
 
 concurrency:
   group: cloud-autoland-release-${{ github.repository }}-${{ github.event_name }}-${{ github.event.workflow_run.head_branch || github.ref }}
@@ -74,11 +78,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: "Set up Node.js 24 (when package.json is present)"
+      - name: "Set up Node.js 22 (when package.json is present)"
         if: hashFiles('package.json') != ''
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '22'
 
       - name: "Rebase onto main, check L5 guard & align release manifests"
         id: prep
@@ -213,11 +217,20 @@ jobs:
         if: steps.prep.outputs.skip != 'true'
         run: |
           set -euo pipefail
-          ENFORCER="plugins/github-multiagent/skills/github-projects/scripts/gh_multiagent/blueprint_enforcer.py"
-          if [ -f "$ENFORCER" ]; then
-            python3 "$ENFORCER" --verify-branch --workspace . --base origin/main --head HEAD
-          else
+          # The plugin keeps the enforcer under plugins/; GUI3 vendors it with the skills under .claude/skills/.
+          ENFORCER=""
+          for candidate in \
+            plugins/github-multiagent/skills/github-projects/scripts/gh_multiagent/blueprint_enforcer.py \
+            .claude/skills/github-projects/scripts/gh_multiagent/blueprint_enforcer.py; do
+            if [ -f "$candidate" ]; then ENFORCER="$candidate"; break; fi
+          done
+          if [ -z "$ENFORCER" ]; then
             echo "skip: blueprint_enforcer.py not present"
+          elif [ ! -f .github/project-settings.schema.json ] && [ ! -d plugins/github-multiagent ]; then
+            echo "skip: no .github/project-settings.schema.json for $ENFORCER"
+          else
+            PYTHONPATH="$(dirname "$(dirname "$ENFORCER")")${PYTHONPATH:+:$PYTHONPATH}" \
+              python3 "$ENFORCER" --verify-branch --workspace . --base origin/main --head HEAD
           fi
 
       - name: "Run Polyglot Verification Suite (Python unittest + Contract + Node 24)"
@@ -246,8 +259,14 @@ jobs:
             if [ -f "package-lock.json" ]; then
               npm ci --offline --ignore-scripts --no-audit --no-fund || npm ci --ignore-scripts --no-audit --no-fund
             fi
+            # v0.7.0 gates drive real headless Chromium and Firefox (verify:dom-journeys, verify:playwright-two-engine).
+            if grep -q '"verify:playwright-two-engine"' package.json; then
+              npx playwright install --with-deps chromium firefox
+            fi
             npm run check --if-present
             npm run verify:all -- --base origin/main
+            # Verification rewrites receipts/ and writes screenshots; land exactly the committed branch.
+            git checkout -- . && git clean -fdq -- receipts .gui3-screenshots 2>/dev/null || true
           fi
 
       - name: "Synchronously Land Verified Branch onto main"
@@ -418,6 +437,9 @@ jobs:
     needs: [autoland-cloud-branch, automerge-on-verify-green]
     if: ${{ !cancelled() && ((github.event_name == 'push' && github.ref_name == 'main') || github.event_name == 'workflow_dispatch' || needs.autoland-cloud-branch.outputs.landed == 'true' || needs.automerge-on-verify-green.outputs.merged == 'true') }}
     runs-on: ubuntu-latest
+    outputs:
+      released: ${{ steps.detect.outputs.should_release }}
+      tag: ${{ steps.detect.outputs.tag }}
     steps:
       - name: "Checkout latest main with tags"
         uses: actions/checkout@v4
@@ -731,3 +753,54 @@ jobs:
         run: |
           echo "::error::The release sync audit recorded FAILED steps (exit $AUDIT_RC); see the receipt in the run summary and release notes."
           exit 1
+
+  fleet-dispatch-and-issue-evidence:
+    name: "Dispatch Issue Screenshot Scorecards & Notify the Central Secret Hub"
+    needs: [autorelease-main]
+    if: ${{ !cancelled() && (github.event_name == 'release' || needs.autorelease-main.outputs.released == 'true') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Resolve the released tag"
+        id: tag
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          BUILT_TAG: ${{ needs.autorelease-main.outputs.tag }}
+        run: |
+          set -euo pipefail
+          TAG="${RELEASE_TAG:-$BUILT_TAG}"
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?$'; then
+            echo "::error::Unexpected tag '$TAG'"; exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: "Dispatch 07 · Issue UI/UX test and screenshots for the release milestone"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/$GITHUB_REPOSITORY/contents/.github/workflows/07-issue-uiux-test-and-screenshots.yml?ref=main" >/dev/null 2>&1; then
+            gh workflow run 07-issue-uiux-test-and-screenshots.yml --repo "$GITHUB_REPOSITORY" --ref main -f milestone="$TAG" -f scope="$TAG"
+            echo "Dispatched the $TAG screenshot scorecards." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "skip: 07-issue-uiux-test-and-screenshots.yml is not on main"
+          fi
+
+      - name: "Notify the central secret hub (fleet-release-published)"
+        env:
+          FLEET_DISPATCH_PAT: ${{ secrets.FLEET_DISPATCH_PAT }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          HUB: duongtu-codex/github-multiagent-plugin
+        run: |
+          set -euo pipefail
+          if [ -z "${FLEET_DISPATCH_PAT:-}" ]; then
+            echo "::notice title=HUB_SCHEDULED_SYNC::FLEET_DISPATCH_PAT is not set; the central hub's scheduled or manual fleet sync picks up $TAG."
+            echo "Central hub: scheduled/manual fleet sync will pick up $TAG (no FLEET_DISPATCH_PAT)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          GH_TOKEN="$FLEET_DISPATCH_PAT" gh api -X POST "repos/$HUB/dispatches" \
+            -f event_type=fleet-release-published \
+            -f "client_payload[repository]=$GITHUB_REPOSITORY" \
+            -f "client_payload[tag]=$TAG" \
+            -f "client_payload[sha]=$GITHUB_SHA"
+          echo "Central hub notified: fleet-release-published $TAG." >> "$GITHUB_STEP_SUMMARY"

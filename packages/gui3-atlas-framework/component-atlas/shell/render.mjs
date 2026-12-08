@@ -1,5 +1,6 @@
 // DOM rendering for the atlas shell. Text goes through textContent only; nothing is parsed as HTML.
 import { THEME_CLASS, formatRoute, idKey } from "./router.mjs";
+import { renderPreview } from "./live.mjs";
 
 function element(document, tag, attributes = {}, ...children) {
   const node = document.createElement(tag);
@@ -31,7 +32,7 @@ export function renderNav(document, nav, registry, result) {
   nav.replaceChildren(element(document, "h2", { id: "atlas-nav-title" }, "Components"), list);
 }
 
-function renderComponent(document, main, result) {
+function renderComponent(document, main, result, live = null) {
   const { component, state, route } = result;
   const states = element(document, "ol", { class: "atlas-states" });
   for (const item of component.states) {
@@ -48,7 +49,10 @@ function renderComponent(document, main, result) {
     ...definition(document, "Expected", state.expected),
     ...definition(document, "Focus", `${state.focusBefore} → ${state.focusAfter}`),
   );
-  const usage = element(document, "pre", { class: "atlas-tsx" }, element(document, "code", {}, component.tsx));
+  // With a live session (the browser entry) the TSX usage sits behind the Live/TSX tabs; without one it is inline.
+  const usage = live
+    ? renderPreview(document, live.session, component, live.hooks)
+    : element(document, "pre", { class: "atlas-tsx" }, element(document, "code", {}, component.tsx));
   const section = element(document, "section", {
     class: "atlas-component",
     "data-component": idKey(component.id),
@@ -71,10 +75,10 @@ function renderMessage(document, main, status, heading, text) {
   ));
 }
 
-export function renderResult(document, { nav, main }, registry, result) {
+export function renderResult(document, { nav, main }, registry, result, live = null) {
   applyTheme(document, result.route.theme);
   renderNav(document, nav, registry, result);
-  if (result.status === "ok") return renderComponent(document, main, result);
+  if (result.status === "ok") return renderComponent(document, main, result, live);
   if (result.status === "not-found") {
     const what = result.missing === "component"
       ? `No component has id “${result.route.component}”.`
