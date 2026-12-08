@@ -1,0 +1,1796 @@
+{
+  "collection": "design",
+  "title": "Design tools",
+  "count": 90,
+  "states": 343,
+  "liveLabs": 0,
+  "entries": [
+    {
+      "id": "photocraft.menu",
+      "title": "Application menu",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "open",
+        "disabled"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Access editing, image, layer and window commands.",
+      "route": "#container=photocraft.menu"
+    },
+    {
+      "id": "photocraft.tools",
+      "title": "Tool rail",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "activity",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "selected",
+        "flyout-open"
+      ],
+      "shell": "n07.activity-bar",
+      "shellName": "ActivityBar",
+      "status": "implemented",
+      "description": "Choose selection, painting, type and navigation tools.",
+      "route": "#container=photocraft.tools"
+    },
+    {
+      "id": "photocraft.canvas",
+      "title": "Document canvas",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "selection",
+        "transform",
+        "zoomed",
+        "empty"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Edit a layered image document.",
+      "route": "#container=photocraft.canvas"
+    },
+    {
+      "id": "photocraft.layers",
+      "title": "Layers panel",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "layers",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "selected",
+        "group-expanded",
+        "hidden",
+        "locked"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "Manage layers, groups, masks and visibility.",
+      "route": "#container=photocraft.layers"
+    },
+    {
+      "id": "photocraft.properties",
+      "title": "Properties panel",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "changed",
+        "empty"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Edit properties and adjustment parameters.",
+      "route": "#container=photocraft.properties"
+    },
+    {
+      "id": "photocraft.history",
+      "title": "History panel",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "table",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "selected",
+        "snapshot",
+        "empty"
+      ],
+      "shell": "n07.scroll-area",
+      "shellName": "ScrollArea",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/table",
+      "description": "Inspect document edit states and snapshots.",
+      "route": "#container=photocraft.history"
+    },
+    {
+      "id": "photocraft.color",
+      "title": "Color / Swatches panel",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "changed",
+        "menu-open"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Choose colors for the active editing context.",
+      "route": "#container=photocraft.color"
+    },
+    {
+      "id": "photocraft.histogram",
+      "title": "Histogram panel",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "compact",
+        "expanded",
+        "all-channels",
+        "cached"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Inspect image tonal distribution.",
+      "route": "#container=photocraft.histogram"
+    },
+    {
+      "id": "photocraft.dock",
+      "title": "Docked panel group",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "tabs",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "active-tab",
+        "narrow",
+        "overflow"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Switch among a related panel group.",
+      "route": "#container=photocraft.dock"
+    },
+    {
+      "id": "photocraft.layer-style",
+      "title": "Layer Style dialog and draft",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "preview-edited",
+        "child-open",
+        "cancelled",
+        "confirmed",
+        "stale-target"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced layer style dialog and draft with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.layer-style"
+    },
+    {
+      "id": "photocraft.canvas-context-menu",
+      "title": "Canvas tool context menu",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "checked",
+        "disabled",
+        "stale-dismissed"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced canvas tool context menu with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.canvas-context-menu"
+    },
+    {
+      "id": "photocraft.hover-submenu",
+      "title": "Hover submenu and menu aim",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "submenu-open",
+        "aim-corridor",
+        "disabled",
+        "child-dismissed"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced hover submenu and menu aim with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.hover-submenu"
+    },
+    {
+      "id": "photocraft.document-tab-context",
+      "title": "Document tab context menu",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "single-document",
+        "unsaved-document",
+        "missing-file-path",
+        "target-closed"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced document tab context menu with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.document-tab-context"
+    },
+    {
+      "id": "photocraft.layer-style-color-picker",
+      "title": "Layer Style Color Picker child",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "preview-color",
+        "cancelled",
+        "confirmed",
+        "second-child-refused"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced layer style color picker child with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.layer-style-color-picker"
+    },
+    {
+      "id": "photocraft.contour-editor",
+      "title": "Contour Editor child",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "editing",
+        "cancelled",
+        "confirmed"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced contour editor child with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.contour-editor"
+    },
+    {
+      "id": "photocraft.color-picker",
+      "title": "General Color Picker and sampling",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "sampling",
+        "preview-edited",
+        "cancelled",
+        "confirmed"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced general color picker and sampling with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.color-picker"
+    },
+    {
+      "id": "photocraft.unsaved-changes",
+      "title": "Unsaved changes prompt",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "pending",
+        "multiple-documents",
+        "saving",
+        "save-failed",
+        "cancelled"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced unsaved changes prompt with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.unsaved-changes"
+    },
+    {
+      "id": "photocraft.tooltip",
+      "title": "Control tooltip policy",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover-delay",
+        "open",
+        "disabled"
+      ],
+      "shell": "n07.card",
+      "shellName": "Card",
+      "status": "implemented",
+      "description": "Source-traced control tooltip policy with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.tooltip"
+    },
+    {
+      "id": "photoshop.contextual-task-bar",
+      "title": "Contextual Task Bar",
+      "collection": "design",
+      "author": "Adobe Photoshop",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "setup",
+        "refine",
+        "overlay",
+        "new-adjustment"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "An on-canvas bar follows the current operation. The Adjustment Brush offers type, brush size and hardness at setup. After applying an adjustment, the bar exposes mask refinement and a choice to replace or add an adjustment.",
+      "route": "#container=photoshop.contextual-task-bar"
+    },
+    {
+      "id": "photoshop.layers-panel",
+      "title": "Layers panel",
+      "collection": "design",
+      "author": "Adobe Photoshop",
+      "pattern": "layers",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "layer",
+        "mask",
+        "collapsed",
+        "solo"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "The disclosure triangle changes the visible tree. The eye column separately changes document visibility. The active image or mask thumbnail carries a border. Option/Alt-clicking an eye isolates its layer. Repeating that gesture restores earlier visibility if other rows were left alone.",
+      "route": "#container=photoshop.layers-panel"
+    },
+    {
+      "id": "photoshop.canvas-layer-menu",
+      "title": "Canvas layer selection menu",
+      "collection": "design",
+      "author": "Adobe Photoshop",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "ready",
+        "menu",
+        "chosen"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "With the Move tool active, right-click in the image on Windows or Control-click on macOS to choose a layer through the context menu. Auto Select can instead pick the uppermost layer or group under the pointer.",
+      "route": "#container=photoshop.canvas-layer-menu"
+    },
+    {
+      "id": "photoshop.filter-gallery",
+      "title": "Filter Gallery",
+      "collection": "design",
+      "author": "Adobe Photoshop",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "preview",
+        "stacked",
+        "bypassed",
+        "applied"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Choose a target layer and open Filter Gallery from Filter. Preview is at left, filter thumbnails in the middle and settings at right. Effects can be stacked, reordered and bypassed before confirmation.",
+      "route": "#container=photoshop.filter-gallery"
+    },
+    {
+      "id": "illustrator.contextual-task-bar",
+      "title": "Contextual Task Bar",
+      "collection": "design",
+      "author": "Adobe Illustrator",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "blank",
+        "path",
+        "group",
+        "linked-image",
+        "options"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "The floating bar responds to selection and tool. Open paths, groups and linked images each offer different next steps. Its overflow can pin, reset or hide the bar. Window > Contextual Task Bar brings it back.",
+      "route": "#container=illustrator.contextual-task-bar"
+    },
+    {
+      "id": "illustrator.tool-flyout",
+      "title": "Grouped tool flyout",
+      "collection": "design",
+      "author": "Adobe Illustrator",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "rest",
+        "tooltip",
+        "flyout",
+        "selected"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "A corner triangle identifies tools with hidden alternatives. Press and hold reveals the group. Hover exposes the shortcut. Repeated Alt-click (Windows) or Option-click (macOS) cycles through hidden tools.",
+      "route": "#container=illustrator.tool-flyout"
+    },
+    {
+      "id": "illustrator.appearance",
+      "title": "Appearance panel",
+      "collection": "design",
+      "author": "Adobe Illustrator",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "stack",
+        "hidden",
+        "nested",
+        "settings"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "The panel lists appearance attributes for the current target. The eye toggles a single attribute. Double-click Contents to drill into a group. Clicking an underlined attribute opens its settings dialog. Attributes can be dragged to reorder the rendering stack.",
+      "route": "#container=illustrator.appearance"
+    },
+    {
+      "id": "illustrator.properties",
+      "title": "Properties panel",
+      "collection": "design",
+      "author": "Adobe Illustrator",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "document",
+        "text",
+        "multiple",
+        "expanded"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "With nothing selected the inspector offers document options. A text selection exposes character and paragraph settings; a multi-selection exposes shared properties. Section ellipses and underlined options reveal further controls.",
+      "route": "#container=illustrator.properties"
+    },
+    {
+      "id": "premiere.properties",
+      "title": "Properties panel",
+      "collection": "design",
+      "author": "Adobe Premiere Pro",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "mixed",
+        "video",
+        "audio",
+        "shared"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Adjust the common properties of a timeline selection in one place. A multiple selection can include different values for the same property.",
+      "route": "#container=premiere.properties"
+    },
+    {
+      "id": "premiere.comparison-view",
+      "title": "Program Monitor comparison",
+      "collection": "design",
+      "author": "Adobe Premiere Pro",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "shot",
+        "single",
+        "split",
+        "frame"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Compare two shots, or compare a single frame before and after an effect. Pairing mode and display layout are independent controls.",
+      "route": "#container=premiere.comparison-view"
+    },
+    {
+      "id": "premiere.markers",
+      "title": "Markers panel",
+      "collection": "design",
+      "author": "Adobe Premiere Pro",
+      "pattern": "table",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "all",
+        "filtered",
+        "source",
+        "dialog"
+      ],
+      "shell": "n07.scroll-area",
+      "shellName": "ScrollArea",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/table",
+      "description": "Inspect and filter markers from a source clip or one or more timeline items. Open a specific marker for editing.",
+      "route": "#container=premiere.markers"
+    },
+    {
+      "id": "premiere.overlay-settings",
+      "title": "Monitor overlay settings",
+      "collection": "design",
+      "author": "Adobe Premiere Pro",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "positions",
+        "menu",
+        "playback",
+        "edit-point"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Choose the metadata that appears over footage using a dialog laid out like the monitor it controls.",
+      "route": "#container=premiere.overlay-settings"
+    },
+    {
+      "id": "after-effects.composition-mini-flowchart",
+      "title": "Composition Mini-Flowchart",
+      "collection": "design",
+      "author": "Adobe After Effects",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "open",
+        "closed",
+        "candidate",
+        "reordered"
+      ],
+      "shell": "n07.quick-pick",
+      "shellName": "QuickPick",
+      "status": "implemented",
+      "description": "Navigate the compositions that feed or consume the current composition without leaving the editing workspace.",
+      "route": "#container=after-effects.composition-mini-flowchart"
+    },
+    {
+      "id": "after-effects.graph-editor",
+      "title": "Graph Editor options",
+      "collection": "design",
+      "author": "Adobe After Effects",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "options",
+        "value",
+        "speed",
+        "reference"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Choose both which animated properties to display and how to graph them in the Timeline.",
+      "route": "#container=after-effects.graph-editor"
+    },
+    {
+      "id": "after-effects.properties",
+      "title": "Properties panel and Quick Set Anchor",
+      "collection": "design",
+      "author": "Adobe After Effects",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "text",
+        "shape",
+        "menu",
+        "anchor"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Inspect a selected layer’s transform and type-specific controls without expanding the timeline tree.",
+      "route": "#container=after-effects.properties"
+    },
+    {
+      "id": "after-effects.preview",
+      "title": "Preview shortcut settings",
+      "collection": "design",
+      "author": "Adobe After Effects",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "spacebar",
+        "numpad",
+        "cache",
+        "playing"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Use different playback behaviors for different shortcuts. The visible shortcut also configures the panel’s Play control.",
+      "route": "#container=after-effects.preview"
+    },
+    {
+      "id": "acrobat.selection-toolbar",
+      "title": "Text selection toolbar",
+      "collection": "design",
+      "author": "Adobe Acrobat",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "ready",
+        "floating",
+        "draft",
+        "posted"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "A text selection exposes markup actions beside the passage. Add a comment carries the selected passage into a draft that can be posted.",
+      "route": "#container=acrobat.selection-toolbar"
+    },
+    {
+      "id": "acrobat.comments-filter",
+      "title": "Comments filter",
+      "collection": "design",
+      "author": "Adobe Acrobat",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "all",
+        "filters",
+        "highlight",
+        "cleared"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "The Comments pane filters review threads by annotation type or read status. Clearing filters restores the wider discussion.",
+      "route": "#container=acrobat.comments-filter"
+    },
+    {
+      "id": "acrobat.customize-toolbar",
+      "title": "Customize Quick action toolbar",
+      "collection": "design",
+      "author": "Adobe Acrobat",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "browse",
+        "added",
+        "reordered",
+        "saved"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "A two-pane dialog stages changes to the Quick action toolbar. Available tools sit on the right and the ordered toolbar list sits on the left.",
+      "route": "#container=acrobat.customize-toolbar"
+    },
+    {
+      "id": "spectrum.action-menu",
+      "title": "Action menu",
+      "collection": "design",
+      "author": "Adobe React Spectrum",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "closed",
+        "open",
+        "first",
+        "last"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "An ellipsis button opens commands for one asset.",
+      "route": "#container=spectrum.action-menu"
+    },
+    {
+      "id": "spectrum.submenu",
+      "title": "Cascading submenu",
+      "collection": "design",
+      "author": "Adobe React Spectrum",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "parent",
+        "pending",
+        "open",
+        "keyboard"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "A parent command opens a second menu while retaining its place in the first.",
+      "route": "#container=spectrum.submenu"
+    },
+    {
+      "id": "spectrum.popover",
+      "title": "Anchored popover",
+      "collection": "design",
+      "author": "Adobe React Spectrum",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "closed",
+        "open",
+        "flipped"
+      ],
+      "shell": "n07.card",
+      "shellName": "Card",
+      "status": "implemented",
+      "description": "A trigger-relative surface can move to the opposite side when space runs short.",
+      "route": "#container=spectrum.popover"
+    },
+    {
+      "id": "spectrum.modal",
+      "title": "Modal dialog and nested overlay",
+      "collection": "design",
+      "author": "Adobe React Spectrum",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "closed",
+        "open",
+        "child-open",
+        "returned"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "A contained dialog isolates background content and gives nested overlays their own dismissal level.",
+      "route": "#container=spectrum.modal"
+    },
+    {
+      "id": "spectrum.tooltip",
+      "title": "Tooltip warm-up and focus",
+      "collection": "design",
+      "author": "Adobe React Spectrum",
+      "pattern": "notification",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "idle",
+        "pending",
+        "open",
+        "warm",
+        "focus"
+      ],
+      "shell": "n07.card",
+      "shellName": "Card",
+      "status": "implemented",
+      "description": "A passive description opens after pointer dwell or directly on visible keyboard focus.",
+      "route": "#container=spectrum.tooltip"
+    },
+    {
+      "id": "spectrum.action-bar",
+      "title": "Selection action bar",
+      "collection": "design",
+      "author": "Adobe React Spectrum",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "empty",
+        "single",
+        "multiple",
+        "all",
+        "exiting"
+      ],
+      "shell": "n07.action-bar",
+      "shellName": "ActionBar",
+      "status": "implemented",
+      "description": "A collection’s current selection exposes a count, a clear button and actions for the selected assets.",
+      "route": "#container=spectrum.action-bar"
+    },
+    {
+      "id": "rive.state-machine-graph",
+      "title": "State machine graph",
+      "collection": "design",
+      "author": "Rive",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "graph",
+        "transition",
+        "playing"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Rive opens the selected machine graph in place of the timeline. The Idle and Engaged dial states are an atlas reconstruction of a data-bound transition.",
+      "route": "#container=rive.state-machine-graph"
+    },
+    {
+      "id": "rive.layout-inspector",
+      "title": "Responsive layout inspector",
+      "collection": "design",
+      "author": "Rive",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "row",
+        "column",
+        "fill"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Reconstruction of Rive parent direction and child sizing. Relative children follow the parent arrangement. A child with Fill takes available space, shared with any other Fill children.",
+      "route": "#container=rive.layout-inspector"
+    },
+    {
+      "id": "rive.selection-inspector",
+      "title": "Selection property inspector",
+      "collection": "design",
+      "author": "Rive",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "stage",
+        "shape",
+        "computed"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "The right Inspector follows selection. In this reconstructed dial, expanding Computed Transform reveals the resolved position after parent transforms and constraints.",
+      "route": "#container=rive.selection-inspector"
+    },
+    {
+      "id": "rive.timeline",
+      "title": "Animation timeline and work area",
+      "collection": "design",
+      "author": "Rive",
+      "pattern": "timeline",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "keys",
+        "scrubbed",
+        "work-area",
+        "settings"
+      ],
+      "shell": "tier2.timeline-viewport-frame",
+      "shellName": "TimelineViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "The selected artboard owns its timelines. The atlas reconstructs one timeline with two keyed properties and a movable playback work area.",
+      "route": "#container=rive.timeline"
+    },
+    {
+      "id": "framer.breakpoint-canvas",
+      "title": "Breakpoint canvas and overrides",
+      "collection": "design",
+      "author": "Framer",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "primary",
+        "inherited",
+        "override"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Framer keeps breakpoints connected to one page. This reconstruction overrides one tablet property and uses illustrative frame widths.",
+      "route": "#container=framer.breakpoint-canvas"
+    },
+    {
+      "id": "framer.stack-grid",
+      "title": "Stack and grid layout",
+      "collection": "design",
+      "author": "Framer",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "row",
+        "column",
+        "grid"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Framer Stacks arrange content along an axis and Grids align content in tracks. The reconstructed edition tiles show how the same items reflow.",
+      "route": "#container=framer.stack-grid"
+    },
+    {
+      "id": "framer.responsive-preview",
+      "title": "Responsive preview viewport",
+      "collection": "design",
+      "author": "Framer",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Selecting a breakpoint and clicking Preview opens its width. The atlas reconstructs an editorial page at three example widths.",
+      "route": "#container=framer.responsive-preview"
+    },
+    {
+      "id": "framer.layout-guides",
+      "title": "Breakpoint layout guides",
+      "collection": "design",
+      "author": "Framer",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "hidden",
+        "columns",
+        "rows"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "A selected breakpoint owns its layout-grid settings. This reconstruction shows columns or rows over the same page design.",
+      "route": "#container=framer.layout-guides"
+    },
+    {
+      "id": "affine.document-mode",
+      "title": "Page and Edgeless workspace",
+      "collection": "design",
+      "author": "AFFiNE",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "page",
+        "edgeless",
+        "outline"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "One field guide appears as flowing text or as independently positioned notes. The right outline recovers reading order on a spatial canvas.",
+      "route": "#container=affine.document-mode"
+    },
+    {
+      "id": "affine.note-visibility",
+      "title": "Note visibility across views",
+      "collection": "design",
+      "author": "AFFiNE",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "both",
+        "canvas-only",
+        "page-only"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "The note model admits three visibility values. A paired Page and Edgeless specimen makes each value’s consequence visible.",
+      "route": "#container=affine.note-visibility"
+    },
+    {
+      "id": "affine.frame-order",
+      "title": "Frame sequence and presenter",
+      "collection": "design",
+      "author": "AFFiNE",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "frames",
+        "reordered",
+        "presenting"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "The frame panel orders an Edgeless presentation independently of the positions of its frames. The presenter follows that order.",
+      "route": "#container=affine.frame-order"
+    },
+    {
+      "id": "craft.nested-card",
+      "title": "Nested page and card",
+      "collection": "design",
+      "author": "Craft",
+      "pattern": "editor",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "page-link",
+        "card",
+        "opened"
+      ],
+      "shell": "n07.editor-group-container",
+      "shellName": "EditorGroupContainer",
+      "status": "implemented",
+      "description": "A nested page can appear as a compact title or a visual card inside its parent. Opening it reveals its own editable blocks.",
+      "route": "#container=craft.nested-card"
+    },
+    {
+      "id": "craft.document-sidebar",
+      "title": "Folder and document sidebars",
+      "collection": "design",
+      "author": "Craft",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "folders",
+        "document",
+        "nested"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Web and Windows expose separate folder and document sidebars. One follows workspace hierarchy while the other provides context for the open document.",
+      "route": "#container=craft.document-sidebar"
+    },
+    {
+      "id": "craft.window-tabs",
+      "title": "Windows document tab strip",
+      "collection": "design",
+      "author": "Craft",
+      "pattern": "tabs",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "two-tabs",
+        "reordered",
+        "overflow",
+        "context-menu"
+      ],
+      "shell": "n07.tabs",
+      "shellName": "Tabs",
+      "status": "implemented",
+      "description": "Document tabs in a Windows window can be reordered, accessed through overflow, and managed with a tab-specific context menu.",
+      "route": "#container=craft.window-tabs"
+    },
+    {
+      "id": "zed.pane-group",
+      "title": "Split editor panes",
+      "collection": "design",
+      "author": "Zed",
+      "pattern": "editor",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "split",
+        "single",
+        "resized"
+      ],
+      "shell": "n07.split-pane",
+      "shellName": "SplitPane",
+      "status": "implemented",
+      "description": "A pane owns its tab strip and editor. A split replaces one leaf with an axis whose children can share unequal space.",
+      "route": "#container=zed.pane-group"
+    },
+    {
+      "id": "zed.panel-dock",
+      "title": "Panel dock",
+      "collection": "design",
+      "author": "Zed",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "open",
+        "closed",
+        "zoomed"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "This reconstruction follows Zed’s terminal panel in its default bottom dock. Users can also place the panel at either side or open a terminal as a regular center tab.",
+      "route": "#container=zed.panel-dock"
+    },
+    {
+      "id": "zed.search-multibuffer",
+      "title": "Search result multibuffer",
+      "collection": "design",
+      "author": "Zed",
+      "pattern": "editor",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "matches",
+        "no-matches",
+        "source-file"
+      ],
+      "shell": "n07.editor-group-container",
+      "shellName": "EditorGroupContainer",
+      "status": "implemented",
+      "description": "Project search collects excerpts from different files into a single editable surface. A divider or command opens an excerpt in its source file.",
+      "route": "#container=zed.search-multibuffer"
+    },
+    {
+      "id": "open-design.artifact-viewer",
+      "title": "Live artifact viewer",
+      "collection": "design",
+      "author": "OpenDesign",
+      "pattern": "tabs",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "preview",
+        "code",
+        "data",
+        "history"
+      ],
+      "shell": "n07.preview-modal",
+      "shellName": "PreviewModal",
+      "status": "implemented",
+      "description": "This reconstruction depicts OpenDesign 0.27.3’s specialized LiveArtifactViewer. Live artifacts expose preview, code, data and refresh history. Ordinary HTML files use a separate Preview/Code workflow.",
+      "route": "#container=open-design.artifact-viewer"
+    },
+    {
+      "id": "open-design.manual-inspector",
+      "title": "Floating edit inspector",
+      "collection": "design",
+      "author": "OpenDesign",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "target",
+        "canvas",
+        "page",
+        "dirty"
+      ],
+      "shell": "tier2.floating-palette",
+      "shellName": "FloatingPalette",
+      "status": "planned-v0.12.0",
+      "description": "Manual editing starts with a clear canvas. Pinning an element opens its floating inspector. Choosing the empty canvas can open a separate page-styles card.",
+      "route": "#container=open-design.manual-inspector"
+    },
+    {
+      "id": "open-design.review-comments",
+      "title": "Review pins and comment list",
+      "collection": "design",
+      "author": "OpenDesign",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "listed",
+        "active",
+        "reordered",
+        "collapsed"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Numbered pins connect comments to the preview. The review list can change order while the pin numbers keep identifying the same comments.",
+      "route": "#container=open-design.review-comments"
+    },
+    {
+      "id": "motiff.auto-layout",
+      "title": "Auto-layout sizing inspector",
+      "collection": "design",
+      "author": "Motiff (historical)",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "hug",
+        "fill",
+        "fixed"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "The historical Motiff editor exposed different size policies for a parent and its children. Width and height could follow separate rules.",
+      "route": "#container=motiff.auto-layout"
+    },
+    {
+      "id": "motiff.ai-layout",
+      "title": "AI Layout structure mode",
+      "collection": "design",
+      "author": "Motiff (historical)",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "freeform",
+        "temporary",
+        "saved"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Motiff’s historical AI Layout tool inferred temporary groups for mobile screens. Exiting could discard the temporary structure or keep it for subsequent edits.",
+      "route": "#container=motiff.ai-layout"
+    },
+    {
+      "id": "motiff.spacing-inspector",
+      "title": "Gap & padding inspector",
+      "collection": "design",
+      "author": "Motiff (historical)",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "numeric",
+        "hover",
+        "independent"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "The historical auto-layout inspector paired numeric spacing fields with on-canvas handles. A disclosure let designers enter four padding edges independently.",
+      "route": "#container=motiff.spacing-inspector"
+    },
+    {
+      "id": "penpot.flex-layout",
+      "title": "Flex board & child positioning",
+      "collection": "design",
+      "author": "Penpot",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "row",
+        "wrap",
+        "absolute"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "A Penpot board can arrange children in a line or wrap them across lines. An absolutely positioned child leaves that flow.",
+      "route": "#container=penpot.flex-layout"
+    },
+    {
+      "id": "penpot.grid-layout",
+      "title": "Grid tracks & named areas",
+      "collection": "design",
+      "author": "Penpot",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "tracks",
+        "manual",
+        "area"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Grid editing separates track dimensions from cell placement. Selecting Area exposes a field for the name of the selected region.",
+      "route": "#container=penpot.grid-layout"
+    },
+    {
+      "id": "penpot.inspect-panel",
+      "title": "Inspect sidebar & measurements",
+      "collection": "design",
+      "author": "Penpot",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "info",
+        "distance",
+        "code"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "A selected layer anchors Penpot’s inspector. Hovering another layer reveals distance, while the Code tab exposes styles and markup for the selection.",
+      "route": "#container=penpot.inspect-panel"
+    },
+    {
+      "id": "tldraw.camera",
+      "title": "Camera & zoom menu",
+      "collection": "design",
+      "author": "tldraw",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "menu",
+        "fit",
+        "selection"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "A viewport can frame all page content or only selected shapes. Compare the bounds each command uses.",
+      "route": "#container=tldraw.camera"
+    },
+    {
+      "id": "tldraw.shared-styles",
+      "title": "Shared styles inspector",
+      "collection": "design",
+      "author": "tldraw",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "single",
+        "mixed",
+        "shared"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "A style can have one shared value or mixed values across the selected shapes.",
+      "route": "#container=tldraw.shared-styles"
+    },
+    {
+      "id": "spline-hana.interaction",
+      "title": "Rotate a layer in Hana",
+      "collection": "design",
+      "author": "Spline / Hana",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "effect-enabled",
+        "pivot-rings",
+        "tilted-card",
+        "effect-disabled"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Hana: add 3D Transform to a layer in Effects. Hover the layer to reveal three rotation rings at its pivot. Drag one ring to rotate on that axis. Toggle the eye on the effect row to disable the transform and retain its values.",
+      "route": "#container=spline-hana.interaction"
+    },
+    {
+      "id": "jitter.interaction",
+      "title": "Add a Move action",
+      "collection": "design",
+      "author": "Jitter",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "layer-selected",
+        "custom-picker",
+        "move-action"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select a layer. In Animate, choose New animation, Custom, then Move. The editor adds a timeline action. Select the action to reopen Animate and edit its parameters.",
+      "route": "#container=jitter.interaction"
+    },
+    {
+      "id": "graphite.interaction",
+      "title": "Insert a Rectangle node",
+      "collection": "design",
+      "author": "Graphite",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "graph-ready",
+        "node-catalog",
+        "rectangle-inserted"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Right-click empty space in the editable node graph. Search for Rectangle in the node catalog. Select it. The menu clears and the graph receives a new node positioned at the original creation point.",
+      "route": "#container=graphite.interaction"
+    },
+    {
+      "id": "excalidraw.interaction",
+      "title": "Group two selected shapes",
+      "collection": "design",
+      "author": "Excalidraw",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "multi-selection",
+        "selection-menu",
+        "group-selected"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select two separate elements and right-click within the selection. Choose Group selection. The menu closes, focus returns to the editor container, and the action updates both elements to share the selected group ID.",
+      "route": "#container=excalidraw.interaction"
+    },
+    {
+      "id": "heptabase.interaction",
+      "title": "Open a card as a popup, then a tab",
+      "collection": "design",
+      "author": "Heptabase",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "board-selection",
+        "card-popup",
+        "card-tab"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select a whiteboard card → Ctrl/Cmd+Enter opens that card in a popup → repeat Ctrl/Cmd+Enter inside the popup to open the card in a tab.",
+      "route": "#container=heptabase.interaction"
+    },
+    {
+      "id": "obsidian.interaction",
+      "title": "Connect cards and label the edge",
+      "collection": "design",
+      "author": "Obsidian",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "edge-handle",
+        "connected-cards",
+        "editing-label",
+        "labeled-edge"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Hover a card edge → drag the revealed circular handle to a second card → double-click the new edge → type a label → Escape or click the canvas to finish labeling.",
+      "route": "#container=obsidian.interaction"
+    },
+    {
+      "id": "linear.interaction",
+      "title": "Save an issue draft",
+      "collection": "design",
+      "author": "Linear",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "issue-composer",
+        "draft-prompt",
+        "saved-draft"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Press C → type a title in the issue composer → press Escape → save the draft in the confirmation modal → open Drafts in the sidebar. Navigating elsewhere from the composer follows a different retention path.",
+      "route": "#container=linear.interaction"
+    },
+    {
+      "id": "blender.interaction",
+      "title": "Add an Animation workspace through Menu Search",
+      "collection": "design",
+      "author": "Blender",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "menu-search",
+        "workspace-menu",
+        "general-menu",
+        "animation-workspace"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "F3 → type Add Workspace → Return → G for General → A for Animation. The upstream UI simulation asserts that the current workspace is Animation.",
+      "route": "#container=blender.interaction"
+    },
+    {
+      "id": "plasticity.interaction",
+      "title": "Fillet a solid edge",
+      "collection": "design",
+      "author": "Plasticity",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "edge",
+        "preview",
+        "committed"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select a solid edge → Fillet starts (or press B) → drag the yellow distance handle → confirm with OK or right-click. Positive distance rounds the edge; negative distance chamfers it.",
+      "route": "#container=plasticity.interaction"
+    },
+    {
+      "id": "bitwig-studio.interaction",
+      "title": "File a browser result in Favorites",
+      "collection": "design",
+      "author": "Bitwig Studio",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "search",
+        "result",
+        "favorite"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Open Pop-up Browser with + → type in Search → Tab accepts a source/filter suggestion → Down focuses results → 0 toggles the selected result’s favorite status. The collection marker changes.",
+      "route": "#container=bitwig-studio.interaction"
+    },
+    {
+      "id": "rive.interaction",
+      "title": "Keep a viewport preview tab",
+      "collection": "design",
+      "author": "Rive",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "preview",
+        "kept",
+        "menu"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Open a preview tab (italic label) → click or drag the tab to retain it → open another item. An unpinned preview would be replaced. Right-click a tab to choose which neighboring tabs to close.",
+      "route": "#container=rive.interaction"
+    },
+    {
+      "id": "framer.interaction",
+      "title": "Edit breakpoint typography",
+      "collection": "design",
+      "author": "Framer",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "style",
+        "dialog",
+        "tablet"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Open a text style in Assets → Edit Style modal → Add Breakpoint → edit Tablet line height. Bound text uses the shared style’s breakpoint-specific typography.",
+      "route": "#container=framer.interaction"
+    },
+    {
+      "id": "penpot.interaction",
+      "title": "Show or hide a layer",
+      "collection": "design",
+      "author": "Penpot",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "layer-visible",
+        "row-hover",
+        "layer-hidden"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Hover a layer row → click its eye control → the shape disappears from the canvas and remains available in Layers → click the eye again to show it.",
+      "route": "#container=penpot.interaction"
+    },
+    {
+      "id": "motiff.interaction",
+      "title": "Export a design to Figma",
+      "collection": "design",
+      "author": "Motiff (historical)",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "document-open",
+        "file-submenu",
+        "fig-exported"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Open a design document → open the editor menu → enter File → choose Save as Figma file… → import the exported .fig in Figma.",
+      "route": "#container=motiff.interaction"
+    },
+    {
+      "id": "tldraw.interaction",
+      "title": "Lock the selected shape",
+      "collection": "design",
+      "author": "tldraw",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "shape-selected",
+        "context-edit",
+        "shape-locked"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select an unlocked shape → right-click → Edit → Toggle locked (or Shift+L) → shape becomes locked and selection clears. Right-click the locked shape to reach the unlock action.",
+      "route": "#container=tldraw.interaction"
+    },
+    {
+      "id": "affine.interaction",
+      "title": "Insert a database from a paragraph",
+      "collection": "design",
+      "author": "AFFiNE",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "paragraph",
+        "slash-menu",
+        "table-view"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Focus an empty paragraph → type / → choose Table View → the empty line becomes a database table with a Title column and three rows.",
+      "route": "#container=affine.interaction"
+    },
+    {
+      "id": "craft.interaction",
+      "title": "Group blocks into a subpage",
+      "collection": "design",
+      "author": "Craft",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "blocks",
+        "grouped-page",
+        "inside-page"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select related blocks → press ⌘G to group them into a page → open the page to see the grouped blocks. Card style changes how the entry appears in the parent.",
+      "route": "#container=craft.interaction"
+    },
+    {
+      "id": "zed.interaction",
+      "title": "Rename a file in the project tree",
+      "collection": "design",
+      "author": "Zed",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "selected",
+        "row-menu",
+        "inline-edit",
+        "renamed"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select sketch.rs in the project tree → F2 or row context menu › Rename → replace selected stem → Enter → renamed tree entry. Escape cancels.",
+      "route": "#container=zed.interaction"
+    },
+    {
+      "id": "open-design.interaction",
+      "title": "Attach feedback to an HTML element",
+      "collection": "design",
+      "author": "OpenDesign",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "preview",
+        "pick",
+        "composer",
+        "saved"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Open an HTML artifact in Preview → Comment → pick a heading → type feedback in the element-anchored composer → save → reopen the saved marker.",
+      "route": "#container=open-design.interaction"
+    }
+  ]
+}

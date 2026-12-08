@@ -1,0 +1,66 @@
+{
+  "collection": "templates",
+  "title": "Atlas templates",
+  "count": 3,
+  "states": 9,
+  "liveLabs": 0,
+  "entries": [
+    {
+      "id": "atlas-templates.signal-track-actions",
+      "title": "Signal track hover actions",
+      "collection": "templates",
+      "author": "GUI3 templates",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "idle",
+        "hover",
+        "focused"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "A waveform track reveals visibility and pin controls on hover or keyboard focus. Their reserved space keeps the waveform aligned.",
+      "route": "#container=atlas-templates.signal-track-actions"
+    },
+    {
+      "id": "atlas-templates.track-settings",
+      "title": "Anchored track settings",
+      "collection": "templates",
+      "author": "GUI3 templates",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "closed",
+        "open",
+        "invalid"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "A settings button opens a compact form attached to the selected track. Invalid entries keep the form open and explain the allowed range.",
+      "route": "#container=atlas-templates.track-settings"
+    },
+    {
+      "id": "atlas-templates.mixed-selection",
+      "title": "Mixed-selection inspector",
+      "collection": "templates",
+      "author": "GUI3 templates",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "single",
+        "mixed",
+        "applied"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "A properties inspector derives the stroke width from the selected signals. A batch edit changes only the selected tracks.",
+      "route": "#container=atlas-templates.mixed-selection"
+    }
+  ]
+}

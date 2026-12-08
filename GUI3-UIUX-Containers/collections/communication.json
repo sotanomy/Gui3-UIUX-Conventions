@@ -1,0 +1,608 @@
+{
+  "collection": "communication",
+  "title": "Communication",
+  "count": 29,
+  "states": 132,
+  "liveLabs": 0,
+  "entries": [
+    {
+      "id": "slack.navigation",
+      "title": "Navigation rail",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "activity",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "selected"
+      ],
+      "shell": "n07.activity-bar",
+      "shellName": "ActivityBar",
+      "status": "implemented",
+      "description": "Switch between Home, DMs, Activity and Files.",
+      "route": "#container=slack.navigation"
+    },
+    {
+      "id": "slack.sidebar",
+      "title": "Conversation sidebar",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "collapsed",
+        "expanded",
+        "unread"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Navigate channels and direct messages within Home.",
+      "route": "#container=slack.sidebar"
+    },
+    {
+      "id": "slack.section",
+      "title": "Sidebar section",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "tree",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "expanded",
+        "collapsed",
+        "hover",
+        "focus"
+      ],
+      "shell": "n07.collapsible-section",
+      "shellName": "CollapsibleSection",
+      "status": "implemented",
+      "description": "Group related conversations under a named section.",
+      "route": "#container=slack.section"
+    },
+    {
+      "id": "slack.header",
+      "title": "Conversation header",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "overflow"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "Present the channel name and conversation resource tabs.",
+      "route": "#container=slack.header"
+    },
+    {
+      "id": "slack.messages",
+      "title": "Message viewport",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "chat",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "unread",
+        "loading",
+        "empty"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Read a channel or DM timeline.",
+      "route": "#container=slack.messages"
+    },
+    {
+      "id": "slack.message-actions",
+      "title": "Message action toolbar",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "menu-open"
+      ],
+      "shell": "n07.action-bar",
+      "shellName": "ActionBar",
+      "status": "implemented",
+      "description": "Expose contextual actions beside a message.",
+      "route": "#container=slack.message-actions"
+    },
+    {
+      "id": "slack.thread",
+      "title": "Thread pane",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "thread",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "replying",
+        "window-open"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Keep a focused discussion beside its originating conversation.",
+      "route": "#container=slack.thread"
+    },
+    {
+      "id": "slack.composer",
+      "title": "Message composer",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "composer",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "focused",
+        "draft",
+        "attachment",
+        "sending"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Compose formatted text with mentions and attachments.",
+      "route": "#container=slack.composer"
+    },
+    {
+      "id": "slack.search",
+      "title": "Search interface",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "results",
+        "empty"
+      ],
+      "shell": "n07.quick-pick",
+      "shellName": "QuickPick",
+      "status": "implemented",
+      "description": "Find messages, files, channels and people.",
+      "route": "#container=slack.search"
+    },
+    {
+      "id": "slack.activity",
+      "title": "Activity view",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "table",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "detailed",
+        "dense",
+        "empty",
+        "unread"
+      ],
+      "shell": "n07.scroll-area",
+      "shellName": "ScrollArea",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/table",
+      "description": "Review mentions, thread replies and reactions.",
+      "route": "#container=slack.activity"
+    },
+    {
+      "id": "chatgpt.sidebar",
+      "title": "History sidebar",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "expanded",
+        "collapsed",
+        "hover",
+        "focus"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Navigate recent chats and project entry points.",
+      "route": "#container=chatgpt.sidebar"
+    },
+    {
+      "id": "chatgpt.projects",
+      "title": "Project navigation",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "tree",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "selected",
+        "empty"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "Group related conversations, instructions and sources.",
+      "route": "#container=chatgpt.projects"
+    },
+    {
+      "id": "chatgpt.search",
+      "title": "Sidebar search",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "focused",
+        "results",
+        "empty"
+      ],
+      "shell": "n07.quick-pick",
+      "shellName": "QuickPick",
+      "status": "implemented",
+      "description": "Find existing account content through filtered results.",
+      "route": "#container=chatgpt.search"
+    },
+    {
+      "id": "chatgpt.project-sources",
+      "title": "Project sources",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "loading",
+        "error"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Present source material belonging to a project.",
+      "route": "#container=chatgpt.project-sources"
+    },
+    {
+      "id": "chatgpt.conversation",
+      "title": "Conversation viewport",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "chat",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "streaming",
+        "loading",
+        "empty"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Read prompts and assistant responses in one thread.",
+      "route": "#container=chatgpt.conversation"
+    },
+    {
+      "id": "chatgpt.composer",
+      "title": "Prompt composer",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "composer",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "focused",
+        "draft",
+        "tools-open",
+        "attachment"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Enter a request and choose available tools.",
+      "route": "#container=chatgpt.composer"
+    },
+    {
+      "id": "chatgpt.tools",
+      "title": "Composer tools menu",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "hover",
+        "focus"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Select available tools for the next request.",
+      "route": "#container=chatgpt.tools"
+    },
+    {
+      "id": "chatgpt.canvas",
+      "title": "Canvas workspace",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "selected-text",
+        "editing",
+        "preview"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Edit writing or code alongside the conversation.",
+      "route": "#container=chatgpt.canvas"
+    },
+    {
+      "id": "chatgpt.canvas-toolbar",
+      "title": "Canvas toolbar",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "overflow"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "Access Canvas actions above editable content.",
+      "route": "#container=chatgpt.canvas-toolbar"
+    },
+    {
+      "id": "claude-code.panel",
+      "title": "IDE conversation panel",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "chat",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Host the assistant conversation inside VS Code.",
+      "route": "#container=claude-code.panel"
+    },
+    {
+      "id": "claude-code.prompt",
+      "title": "IDE prompt box",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "composer",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "focused",
+        "draft",
+        "mention-open",
+        "attachment"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Compose requests and reference workspace files.",
+      "route": "#container=claude-code.prompt"
+    },
+    {
+      "id": "claude-code.sessions",
+      "title": "IDE sessions list",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "selected",
+        "filtered",
+        "empty"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Find and resume previous coding conversations.",
+      "route": "#container=claude-code.sessions"
+    },
+    {
+      "id": "claude-code.plan",
+      "title": "Plan review",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "default",
+        "editing",
+        "accepted"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Review proposed steps before accepting a plan.",
+      "route": "#container=claude-code.plan"
+    },
+    {
+      "id": "claude-code.diff",
+      "title": "Inline diff review",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "editor",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "selected",
+        "accepted",
+        "rejected"
+      ],
+      "shell": "n07.editor-group-container",
+      "shellName": "EditorGroupContainer",
+      "status": "implemented",
+      "description": "Inspect proposed or applied source changes in context.",
+      "route": "#container=claude-code.diff"
+    },
+    {
+      "id": "claude-code.permission",
+      "title": "Permission card",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "pending",
+        "approved",
+        "denied"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Present a requested action and its approval choices.",
+      "route": "#container=claude-code.permission"
+    },
+    {
+      "id": "claude-code.terminal-prompt",
+      "title": "Terminal prompt",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "terminal",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "editing",
+        "history-search",
+        "command-completion"
+      ],
+      "shell": "tier2.terminal-output-frame",
+      "shellName": "TerminalOutputFrame",
+      "status": "planned-v0.12.0",
+      "description": "Enter interactive commands, multiline requests and shell mode.",
+      "route": "#container=claude-code.terminal-prompt"
+    },
+    {
+      "id": "claude-code.transcript",
+      "title": "Terminal transcript viewer",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "terminal",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "collapsed",
+        "expanded",
+        "scrolling"
+      ],
+      "shell": "tier2.terminal-output-frame",
+      "shellName": "TerminalOutputFrame",
+      "status": "planned-v0.12.0",
+      "description": "Expand execution and tool-use details.",
+      "route": "#container=claude-code.transcript"
+    },
+    {
+      "id": "claude-code.task-list",
+      "title": "Terminal task list",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "table",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "default",
+        "running",
+        "complete"
+      ],
+      "shell": "n07.scroll-area",
+      "shellName": "ScrollArea",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/table",
+      "description": "Track session work in the terminal.",
+      "route": "#container=claude-code.task-list"
+    },
+    {
+      "id": "claude-code.config",
+      "title": "Terminal configuration dialog",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "changed",
+        "error"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Adjust terminal preferences through /config.",
+      "route": "#container=claude-code.config"
+    }
+  ]
+}
