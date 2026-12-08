@@ -71,7 +71,7 @@ class ScriptsTest(unittest.TestCase):
         for step in ("verify:functional", "verify:dom-journeys", "verify:playwright-two-engine"):
             self.assertIn(f"npm run {step}", scripts["verify:all"])
             self.assertIn(step, scripts)
-        self.assertTrue(scripts["verify:all"].endswith("npm run verify:playwright-two-engine"))
+        self.assertIn("npm run verify:playwright-two-engine", scripts["verify:all"])  # v0.8.0 appends the Pages gates
         self.assertIn("--verify", scripts["verify:playwright-two-engine"])
 
     def test_functional_baseline_entries_carry_reasons(self):
@@ -148,7 +148,7 @@ class ReleaseWiringTest(unittest.TestCase):
 
     def test_gdrive_archives_map_v060_and_v070(self):
         config = read_json(".github/gdrive-sync.json")
-        self.assertEqual(sorted(config["archives"]), ["v0.6.0", "v0.7.0"])
+        self.assertLessEqual({"v0.6.0", "v0.7.0"}, set(config["archives"]))  # later releases add their own slots
         for tag, archive in config["archives"].items():
             self.assertEqual(sorted(archive["slots"]), ["action_pack", "catalog", "info", "sums", "zip"], tag)
             for url in archive["slots"].values():

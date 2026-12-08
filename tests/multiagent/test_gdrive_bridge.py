@@ -25,8 +25,9 @@ class DriveBridgeTest(unittest.TestCase):
                          "1Ej2Tv6ax7a7-q1TW2Sy_YL87WPW_xtJa0-8M2z1qisU")
         self.assertEqual(WS.LATEST_SLOT_IDS, LATEST)
         self.assertEqual(WS.LATEST_FOLDER_ID, "1i7yLG_0VBOBNJXqh0_4bFI5P-vXxMqkZ")
-        self.assertEqual(WS.PREALLOCATED, {"v0.6.0": {"folder": "11uJ-c0Z_qauUaq2q3UkWAzMdxPI9l7DO", "slots": ARCHIVE},
-                                           "v0.7.0": {"folder": "1jCejEDFTRNxgleJ6uLORsbsV-S1k6OuE", "slots": ARCHIVE_V070}})
+        expected = {"v0.6.0": {"folder": "11uJ-c0Z_qauUaq2q3UkWAzMdxPI9l7DO", "slots": ARCHIVE},
+                    "v0.7.0": {"folder": "1jCejEDFTRNxgleJ6uLORsbsV-S1k6OuE", "slots": ARCHIVE_V070}}
+        self.assertEqual({k: WS.PREALLOCATED[k] for k in expected}, expected)  # v0.8.0+ add their own archives
         for tag, archive in CONFIG["archives"].items():
             self.assertEqual({k: GSS.drive_id(v) for k, v in archive["slots"].items()}, WS.PREALLOCATED[tag]["slots"], tag)
             self.assertEqual(GSS.drive_id(archive["folder"]), WS.PREALLOCATED[tag]["folder"], tag)

@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "id": "gui3-v080-visual-readme-and-github-pages-demo",
+  "goal": {
+    "id": "gui3-v080-visual-readme-pages-demo",
+    "outcome": "Ship GUI3 v0.8.0 on Project #7: Playwright-rendered README screenshots (Chromium + Firefox) behind a dark/light <picture> showcase with a freshness test, an interactive GitHub Pages portal that bundles every GUI3 Atlas, an 08-deploy-github-pages workflow, the v0.8.0 Drive slots and an instant fleet-release-published hub dispatch so Drive releases/latest advances to latest (v0.8.0).",
+    "success": [
+      "README.md carries the gui3:readme-visual-showcase block with 11 real PNGs whose SHA-256 match docs/assets/screenshots/manifest.json.",
+      "npm run build:pages assembles _site/ (/, /component-atlas/, /containers/, /workbench-reviewer/, /table-atlas/, /qa-conformance/, /standards/) and npm run test:pages passes offline in Chromium and Firefox with 0 broken links and 0 console errors.",
+      ".github/workflows/08-deploy-github-pages.yml deploys _site/ and mirrors it to gh-pages; .github/gdrive-sync.json maps v0.8.0; the release notifies the hub with target_repo_id.",
+      "v0.8.0 is released with gui3-pages-demo-v0.8.0.zip and Drive releases/latest reads latest (v0.8.0)."
+    ]
+  },
+  "projects": [
+    7
+  ],
+  "project_roles": {
+    "delivery": 7,
+    "planning": 7
+  },
+  "board_profile": "lean-extendable",
+  "milestone": "v0.8.0 · Auto-Updated Visual README Screenshots, Interactive GitHub Pages Demo Portal & Instant Drive latest Sync",
+  "strategy": "critical-path",
+  "worker_scope": "project",
+  "parent_issue": false,
+  "delivery": {
+    "merge": "quorum-auto",
+    "release_tag": "v0.8.0"
+  },
+  "planning_schemes": [
+    "bottom-up",
+    "test-driven",
+    "contract-first",
+    "rolling-release"
+  ],
+  "tasks": [
+    {
+      "key": "gui3-playwright-readme-screenshots-and-visual-readme",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:cone-builder] Playwright README screenshots (Chromium + Firefox) and the visual README showcase",
+      "stage": "build",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "tools/docs/update-readme-screenshots.mjs",
+        "docs/assets/screenshots/",
+        "README.md",
+        "tests/functional/readme-screenshots-freshness.test.mjs"
+      ],
+      "depends_on": [],
+      "acceptance": "node --test tests/functional/readme-screenshots-freshness.test.mjs: every README image exists, is a valid PNG with non-zero dimensions and matches its SHA-256 digest."
+    },
+    {
+      "key": "gui3-interactive-github-pages-portal-and-multi-atlas",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:cone-builder] Interactive GitHub Pages portal and multi-Atlas bundle",
+      "stage": "build",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "site/index.html",
+        "tools/pages/build-pages-bundle.mjs",
+        "tools/pages/zip_site.py",
+        "tests/functional/github-pages-bundle.test.mjs"
+      ],
+      "depends_on": [],
+      "acceptance": "npm run test:pages loads every route offline in Chromium and Firefox with 0 broken links, 0 console errors and a passing five-journey self-test."
+    },
+    {
+      "key": "gui3-github-pages-deploy-workflow-and-hub-dispatch",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:cone-builder] Pages deploy workflow, v0.8.0 Drive slots and hub dispatch",
+      "stage": "build",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        ".github/workflows/08-deploy-github-pages.yml",
+        ".github/gdrive-sync.json",
+        ".github/workflows/claude-cloud-autoland-release.yml",
+        "tests/multiagent/test_gui3_pages_and_drive_contract.py"
+      ],
+      "depends_on": [],
+      "acceptance": "python3 -m unittest tests/multiagent/test_gui3_pages_and_drive_contract.py passes."
+    },
+    {
+      "key": "gui3-wire-pages-verify-all-and-ship-v0-8-0",
+      "tier": "L3",
+      "task_type": "readiness",
+      "title": "[role:release-captain] Wire Pages and screenshots into verify:all and ship v0.8.0",
+      "stage": "release",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "package.json",
+        "package-lock.json",
+        ".gitignore",
+        "CHANGELOG.md",
+        "receipts/",
+        "plans/v0.8.0-gui3-visual-readme-and-github-pages-demo.plan.json"
+      ],
+      "depends_on": [
+        "gui3-playwright-readme-screenshots-and-visual-readme",
+        "gui3-interactive-github-pages-portal-and-multi-atlas",
+        "gui3-github-pages-deploy-workflow-and-hub-dispatch"
+      ],
+      "acceptance": "npm run verify:all passes, v0.8.0 ships with gui3-pages-demo-v0.8.0.zip, Pages is deployed and Drive releases/latest reads latest (v0.8.0)."
+    }
+  ]
+}

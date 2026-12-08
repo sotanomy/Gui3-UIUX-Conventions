@@ -1,8 +1,105 @@
 # GUI3 UI/UX Conventions
 
-GUI3 is a workbench component library and a set of UI/UX conventions. Editable component source lives in [packages/](packages/), versions and status live in [config/package-catalog.json](config/package-catalog.json), and four collections organize releases, candidates, proposals and decisions: **Latest Standard**, **Dev**, **Ideas** and **Control**.
+GUI3 is a VS Code–style workbench component library and a set of UI/UX conventions: workbench primitives, dense engineering forms, offline telemetry charts and tables, and Atlases that are checked in headless Chromium and Firefox. Editable component source lives in [packages/](packages/), and versions and status live in [config/package-catalog.json](config/package-catalog.json).
 
-**Agent workspace** · [Wave 2 task pool](https://github.com/users/duongtu-codex/projects/3/views/6) · [Ready to pull](https://github.com/users/duongtu-codex/projects/3/views/8) · [Four session prompts](control/iterations/0024/plan.md#four-assignments) · [Research board](https://github.com/users/duongtu-codex/projects/3/views/1) · [Milestones](https://github.com/users/duongtu-codex/projects/3/views/4) · [Agent assignments](https://github.com/users/duongtu-codex/projects/3/views/2)
+- **Live demo and Component Atlas (GitHub Pages):** [duongtu-codex.github.io/Gui3-UIUX-Conventions](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/)
+- **Releases:** [GitHub Releases](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases) · Drive mirror: [workspace](https://drive.google.com/drive/folders/1AosjN1KCRda1n2h-s-Wz2UwhnhJsgxyZ) · [`releases/`](https://drive.google.com/drive/folders/1iXmhem0LKL8tGniicQCUVNuUsP72v_6m)
+- **Work tracking:** [GitHub Project #7 · GUI3 UI/UX Conventions](https://github.com/users/duongtu-codex/projects/7)
+
+## Screenshots
+
+<!-- gui3:readme-visual-showcase:start -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/hero-workbench-dark-modern.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/screenshots/hero-workbench-light-modern.png">
+  <img alt="GUI3 Component Atlas with the 35 px Title Bar, the 22 px Status Bar and the DataGrid specimen" src="docs/assets/screenshots/hero-workbench-dark-modern.png" width="100%">
+</picture>
+
+| Specimen | Dark Modern | Light Modern | High contrast |
+| :--- | :--- | :--- | :--- |
+| **Workbench bars and `CommandPalette` (`ID 0` command)** | ![Workbench bars, Dark Modern, 1440 px, Chromium](docs/assets/screenshots/workbench-bars-dark-modern-1440-chromium.png) | ![Workbench bars, Light Modern, 1440 px, Chromium](docs/assets/screenshots/workbench-bars-light-modern-1440-chromium.png) | ![Workbench bars, High Contrast Dark, 1440 px, Firefox](docs/assets/screenshots/workbench-bars-hc-dark-1440-firefox.png) |
+| **Engineering forms (`HexAddressField` invalid draft, `PropertyInspector`)** | ![HexAddressField invalid draft, Dark Modern, 1440 px, Chromium](docs/assets/screenshots/engineering-forms-dark-modern-1440-chromium.png) | ![PropertyInspector invalid, Light Modern, 1440 px, Chromium](docs/assets/screenshots/engineering-forms-light-modern-1440-chromium.png) | ![HexAddressField invalid draft, High Contrast Light, 960 px, Firefox](docs/assets/screenshots/engineering-forms-hc-light-960-firefox.png) |
+| **Telemetry (`LineChart`, `Heatmap`, 320 px reflow)** | ![LineChart inspected, Dark Modern, 1440 px, Chromium](docs/assets/screenshots/telemetry-charts-dark-modern-1440-chromium.png) | ![Heatmap, Light Modern, 1440 px, Chromium](docs/assets/screenshots/telemetry-charts-light-modern-1440-chromium.png) | ![LineChart, High Contrast Dark, 320 px, Firefox](docs/assets/screenshots/telemetry-charts-hc-dark-320-firefox.png) |
+<!-- gui3:readme-visual-showcase:end -->
+
+`npm run build:docs-and-screenshots` renders these PNGs from the live Component Atlas in headless Chromium and Firefox (no network access) and records their SHA-256 digests in [`docs/assets/screenshots/manifest.json`](docs/assets/screenshots/manifest.json). `npm run verify:all` refreshes them, and `tests/functional/readme-screenshots-freshness.test.mjs` fails when the README points at a missing, empty or stale image. Per-Issue screenshot strips for all four themes and three widths go to the orphan `ai-context` branch, not `main`.
+
+## Live Atlases on GitHub Pages
+
+| Route | What you can do there | Packages |
+| :--- | :--- | :--- |
+| [`/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/) | Four-theme playground with `#component=<id>&state=<id>` deep links, a `Ctrl+K` command palette, Live Preview / React TSX / GOV-COV-001 tabs, the package catalog and a five-journey self-test | `@gui3/atlas-framework`, `@gui3/tokens` |
+| [`/component-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/component-atlas/) | All 16 workbench and engineering specimens across 50 addressable states | `@gui3/atlas-framework` |
+| [`/containers/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/containers/) | Two-level Activity Bar, view groups, pinning and overflow scenarios | `@gui3/containers` |
+| [`/workbench-reviewer/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/workbench-reviewer/) | Contrast inspector, token explorer and icon atlas | `@gui3/tokens`, `@gui3/standards` |
+| [`/table-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/table-atlas/) | Dense register and telemetry `DataGrid` layouts and feature coverage | `@gui3/table` |
+| [`/qa-conformance/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/qa-conformance/) | QA conformance Atlas and the latest two-engine receipts (JSON) | `@gui3/qa`, `@gui3/lint` |
+| [`/standards/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/standards/) | Index of the Latest Standard package records | all |
+
+`npm run build:pages` assembles these routes into `_site/` (ignored by Git), and `.github/workflows/08-deploy-github-pages.yml` deploys it on every push to `main` and every release.
+
+## Quickstart
+
+Requires Node.js 22.13+, npm 10+, Python 3.9+ and Git 2.31+.
+
+```sh
+git clone https://github.com/duongtu-codex/Gui3-UIUX-Conventions.git
+cd Gui3-UIUX-Conventions
+
+# Offline catalog and manifest checks (no npm install needed)
+npm run doctor
+npm run packages
+npm run check
+
+# Install dependencies and the two browser engines
+npm ci
+npx playwright install --with-deps chromium firefox
+
+# Functional build, DOM journeys and the two-engine UI/UX gate
+npm run verify:functional
+npm run verify:dom-journeys
+npm run verify:playwright-two-engine
+
+# Refresh the README screenshots and build the Pages bundle
+npm run build:docs-and-screenshots
+npm run build:pages
+npm run test:pages
+
+# Everything above, as CI runs it
+npm run verify:all
+```
+
+## Five UI/UX invariants
+
+1. **`ID 0` is a real ID.** Row, tab, option, tree node and command `id: 0` is never dropped by a truthiness check.
+2. **Invalid drafts are kept.** An unparsable value in `HexAddressField`, `NumericField` or `ArrayField` stays in the field with its validation message (GOV-COV-001).
+3. **`Escape` returns focus.** Menus, the command palette, comboboxes, popovers and tooltips support arrow/Home/End navigation and return focus to their trigger.
+4. **Both engines, offline.** Chromium and Firefox pass with 0 external requests across four themes and 320/960/1440 px with 0 `axe-core` violations.
+5. **Scoped tokens.** Styles stay under `.gui3-root` and use `--vscode-*` / `--gui3-*` tokens; every GOV-COV-001 rule proves that a deliberate fault fails.
+
+## Packages
+
+| Package | Version | Status | Scope |
+| :--- | :--- | :--- | :--- |
+| `@gui3/atlas-framework` | `0.1.0-alpha.1` | Selected working alpha | 16-component Atlas with `#component=<id>&state=<id>` routes and the actionable bars |
+| `@gui3/charts` | `0.1.0` | Mature pin | `LineChart`, `AreaChart`, `BarChart`, `ScatterChart`, `Sparkline`, `Heatmap` |
+| `@gui3/containers` | `0.1.0-alpha.5` | Selected working alpha | Two-level Activity Bar, `Tabs`, `CommandPalette`; shared hosts pin `0.1.0-alpha.3` |
+| `@gui3/echarts-offline-bridge` | `5.6.1` | Scoped SVG acceptance | Air-gapped SVG renderer peer for `@gui3/charts` |
+| `@gui3/forms` | `0.1.0-alpha.2` | Selected working alpha | `HexAddressField`, `NumericField`, `ArrayField`, `PropertyInspector` |
+| `@gui3/lint` | `0.1.0` | Mature pin | ESLint and Stylelint token-scoping rules (`--max-warnings 0`) |
+| `@gui3/primitives` | `0.1.0-alpha.2` | Selected working alpha | Workbench controls (`IconButton`, `ToggleButton`, `SplitButton`, `Combobox`, `Popover`, `Tooltip`) |
+| `@gui3/qa` | `0.1.0-alpha.1` | Selected working alpha | Two-engine Playwright, `axe-core`, contrast and visual-diff harness |
+| `@gui3/standards` | `0.4.1` | Mature pin | Workbench geometry (35 px Title Bar, 22 px Status Bar) and the pro-desktop checklist |
+| `@gui3/table` | `0.1.0-alpha.2` | Selected working alpha | High-density engineering `DataGrid` and the Table Atlas |
+| `@gui3/tokens` | `0.4.0` | Mature pin | `--vscode-*` / `--gui3-*` token sheets for Dark, Light, HC Dark and HC Light |
+| `@gui3/tree` | `0.1.0-alpha.1` | Selected working alpha | Hierarchical tree explorer with keyboard expansion |
+| `@gui3/ux-core` | `0.1.0` | Mature pin | Focus restoration, roving tabindex, keyboard shortcuts and `ID 0` selection helpers |
+
+## Test from a GitHub Issue
+
+Comment `/test-uiux`, `/test-functional` or `/screenshot --component=hex-address-field --state=invalid-draft` on an Issue (or add the `test:uiux` label). [`07-issue-uiux-test-and-screenshots.yml`](.github/workflows/07-issue-uiux-test-and-screenshots.yml) runs the suite in headless Chromium and Firefox, stores the PNGs on `ai-context` and posts one scorecard on the Issue. Releases are mirrored to Google Drive by the central hub in [`duongtu-codex/github-multiagent-plugin`](https://github.com/duongtu-codex/github-multiagent-plugin), so this repository holds no Drive secret.
+
+## Repository areas
 
 | Owning area | Where it belongs |
 | --- | --- |
@@ -13,26 +110,6 @@ GUI3 is a workbench component library and a set of UI/UX conventions. Editable c
 | **Iterations** · Start or resume agent work | Open the [iteration directory](control/iterations/) on `main` for the plan, slot prompts and outputs. The [agent instructions](AGENTS.md) and [planning skill](skills/gui3-plan-and-dispatch/SKILL.md) explain how to publish and execute a new iteration. |
 
 The [Drive migration inventory](docs/drive-migration.md) traces the four collections back to all 853 original files. The [source kit index](source-kits/) makes additional packaged source searchable.
-
-## Get started
-
-Clone to a short local path on Linux, Windows (PowerShell) or macOS, then run `npm run doctor` to verify Node.js 22.13+, npm 10+, Git 2.31+ and Python 3.9+ (`py -3`, `python` or `python3`), inspect the package catalog, run the offline checks, and build and pack `@gui3/tokens`:
-
-```sh
-git clone --filter=blob:none --single-branch https://github.com/duongtu-codex/Gui3-UIUX-Conventions.git gui3-uiux-conventions
-cd gui3-uiux-conventions
-npm run doctor
-npm run packages
-npm run check
-npm test
-npm run verify:release:test
-npm --prefix packages/gui3-tokens run build
-npm --prefix packages/gui3-tokens run check:pack
-```
-
-`npm run doctor` exits `0` when the base offline toolchain is ready and reports optional tools separately (`uv` or `pymilvus`/`google-genai` for index tests, authenticated `gh` or redacted `GEMINI_API_KEY`/`ZILLIZ_TOKEN`/`ZILLIZ_URI` bindings for semantic search, and `gh` for GitHub Releases) without blocking offline work. Open [the VS Code workspace](gui3-uiux-conventions.code-workspace) to run **GUI3: Check prerequisites** and the check/test tasks from the Tasks menu, or open the repository in [GitHub Codespaces or a local dev container](.devcontainer/devcontainer.json), which runs `npm run doctor` automatically on creation.
-
-The repository ZIP opens directly at this same source tree; `npm run doctor`, `npm run packages`, `npm run check`, `npm test` and the Tokens build work without `.git` metadata (`npm run verify:release:test` still uses `git` on `PATH` to build bundle fixtures). If you **already have a local repository**, use the [existing-checkout instructions](docs/local-git.md) to preview and integrate changes on a review branch. Each component keeps its own `package.json`, lockfile where supplied, and consumer tests; see the [package development guide](docs/package-development.md) to build other packages or reproduce a released consumer.
 
 ## Find the code
 

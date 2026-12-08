@@ -11,7 +11,13 @@
     "repository": "duongtu-codex/github-multiagent-plugin",
     "dispatch_event": "fleet-release-published",
     "dispatch_secret": "FLEET_DISPATCH_PAT",
-    "note": "The hub holds GH_TOKEN/JUDGE_PAT and GDRIVE_SA_JSON and PATCHes these pre-allocated slots (0 POST /files); GUI3 needs no Drive secret."
+    "note": "The hub holds GH_TOKEN/JUDGE_PAT and GDRIVE_SA_JSON and PATCHes these pre-allocated slots (0 POST /files); GUI3 needs no Drive secret.",
+    "target_repo_id": "gui3-uiux-conventions",
+    "dispatch_secret_fallbacks": [
+      "JUDGE_PAT",
+      "GH_TOKEN"
+    ],
+    "drift_poll": "Since plugin v0.16.1 the hub compares this repository's GitHub releases/latest tag with the Drive `latest (vX.Y.Z)` folder every 10 minutes and syncs when GitHub is ahead; releases/latest never moves backwards."
   },
   "latest": {
     "folder": "https://drive.google.com/drive/folders/1i7yLG_0VBOBNJXqh0_4bFI5P-vXxMqkZ",
@@ -57,6 +63,16 @@
         "catalog": "https://drive.google.com/file/d/1rteibAJutPUbtdmB2l3OYfMF3bOyLlwu/view",
         "sums": "https://drive.google.com/file/d/1BBS7J-PAw0whNFRptCwOpTh_R4MpSFuz/view",
         "action_pack": "https://drive.google.com/file/d/1ZlSQ_T-ymHUj5LuqSJWKNzR9-oIGtZ2L/view"
+      }
+    },
+    "v0.8.0": {
+      "folder": "https://drive.google.com/drive/folders/11bIXPbuBXfkB-XSWivoPC27NQqjvqIcw",
+      "slots": {
+        "zip": "https://drive.google.com/file/d/1aqFtmgsevXSdnlYwTISGVN6PFQ0CRJY3/view",
+        "info": "https://drive.google.com/file/d/1HViTKaM4lsBB87YHEbIEnZcsIs0FKoAj/view",
+        "catalog": "https://drive.google.com/file/d/1_U3sC7cvDJqE9YCB9GjrH0hhNv5A_Bdy/view",
+        "sums": "https://drive.google.com/file/d/1SVf5TgODZw_tuG6cVz2PnmPTOwcKN-RM/view",
+        "action_pack": "https://drive.google.com/file/d/1kWFoPg4qiNKhE4ZcJXWJSBHHwyKP2dW5/view"
       }
     }
   },

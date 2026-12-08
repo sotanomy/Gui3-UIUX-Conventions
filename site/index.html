@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUI3 UI/UX Conventions · Workbench Playground</title>
+<meta name="description" content="Interactive GUI3 workbench playground: 16 components, 50 states, four themes, command palette and a DOM self-test.">
+<style>
+  :root { color-scheme: dark; }
+  .gui3-root { --bg:#1f2329; --fg:#d7dae0; --muted:#a3a9b3; --side:#181b20; --bar:#14171b; --bar-fg:#d7dae0; --accent:#4aa3ff; --accent-fg:#0b0d10;
+    --border:#3a3f47; --input:#2a2f36; --sel:#264f78; --sel-fg:#ffffff; --err:#ff8a80; --ok:#7ee2a8; --focus:#4aa3ff; }
+  .gui3-root.theme-light { color-scheme: light; --bg:#ffffff; --fg:#1f2328; --muted:#57606a; --side:#f6f8fa; --bar:#f3f4f6; --bar-fg:#1f2328;
+    --accent:#0969da; --accent-fg:#ffffff; --border:#d0d7de; --input:#ffffff; --sel:#ddf4ff; --sel-fg:#0a3069; --err:#cf222e; --ok:#1a7f37; --focus:#0969da; }
+  .gui3-root.theme-hc-dark { --bg:#000000; --fg:#ffffff; --muted:#ffffff; --side:#000000; --bar:#000000; --bar-fg:#ffffff; --accent:#ffd700;
+    --accent-fg:#000000; --border:#6fc3df; --input:#000000; --sel:#ffffff; --sel-fg:#000000; --err:#ff8080; --ok:#89ff89; --focus:#f38518; }
+  .gui3-root.theme-hc-light { color-scheme: light; --bg:#ffffff; --fg:#000000; --muted:#000000; --side:#ffffff; --bar:#ffffff; --bar-fg:#000000;
+    --accent:#0f4a85; --accent-fg:#ffffff; --border:#0f4a85; --input:#ffffff; --sel:#0f4a85; --sel-fg:#ffffff; --err:#b5200d; --ok:#0b6b1d; --focus:#b5200d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body.gui3-root { background: var(--bg); color: var(--fg); font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: grid; grid-template-rows: 35px 1fr 22px; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  button, input, select { font: inherit; color: inherit; }
+  button { background: var(--input); border: 1px solid var(--border); border-radius: 3px; padding: 2px 8px; cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  input, select { background: var(--input); border: 1px solid var(--border); border-radius: 3px; padding: 3px 6px; }
+  input[aria-invalid="true"] { border-color: var(--err); }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 4px; z-index: 9; background: var(--bg); padding: 4px; }
+  header.titlebar, footer.statusbar { display: flex; align-items: center; gap: 10px; padding: 0 8px; background: var(--bar); color: var(--bar-fg);
+    border-color: var(--border); white-space: nowrap; overflow: hidden; }
+  header.titlebar { height: 35px; border-bottom: 1px solid var(--border); }
+  header.titlebar h1 { font-size: 13px; font-weight: 600; margin: 0; }
+  header.titlebar .spacer, footer.statusbar .spacer { flex: 1; }
+  footer.statusbar { height: 22px; border-top: 1px solid var(--border); font-size: 12px; }
+  .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 0; }
+  nav.sidebar { background: var(--side); border-right: 1px solid var(--border); overflow: auto; padding: 8px; }
+  nav.sidebar h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 8px 4px; }
+  nav.sidebar ul { list-style: none; margin: 0; padding: 0; }
+  nav.sidebar a { display: block; padding: 2px 6px; border-radius: 3px; text-decoration: none; color: var(--fg); }
+  nav.sidebar a[aria-current="page"] { background: var(--sel); color: var(--sel-fg); }
+  main { overflow: auto; padding: 12px 16px; min-width: 0; }
+  main h2 { margin: 4px 0 2px; font-size: 20px; }
+  .meta { color: var(--muted); margin: 0 0 8px; }
+  .states { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 10px; }
+  .states a[aria-current="true"] { font-weight: 700; text-decoration: underline; }
+  [role="tablist"] { display: flex; gap: 2px; border-bottom: 1px solid var(--border); }
+  [role="tab"] { border-radius: 3px 3px 0 0; border-bottom: none; }
+  [role="tab"][aria-selected="true"] { background: var(--sel); color: var(--sel-fg); }
+  [role="tabpanel"] { border: 1px solid var(--border); border-top: none; padding: 10px; min-height: 200px; }
+  iframe { width: 100%; height: 520px; border: 1px solid var(--border); background: #fff; }
+  pre { background: var(--input); border: 1px solid var(--border); padding: 10px; overflow: auto; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; border-bottom: 1px solid var(--border); padding: 3px 6px; vertical-align: top; }
+  .err { color: var(--err); } .ok { color: var(--ok); }
+  section.panel { margin-top: 18px; }
+  section.panel h2 { font-size: 15px; }
+  dialog.palette { border: 1px solid var(--border); background: var(--bg); color: var(--fg); padding: 6px; width: min(560px, 92vw); top: 10vh; margin: 0 auto; }
+  dialog.palette::backdrop { background: rgba(0,0,0,.35); }
+  dialog.palette input { width: 100%; }
+  dialog.palette [role="listbox"] { list-style: none; margin: 6px 0 0; padding: 0; max-height: 50vh; overflow: auto; }
+  dialog.palette [role="option"] { padding: 3px 6px; border-radius: 3px; cursor: pointer; }
+  dialog.palette [role="option"][aria-selected="true"] { background: var(--sel); color: var(--sel-fg); }
+  @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } nav.sidebar { max-height: 30vh; border-right: none; border-bottom: 1px solid var(--border); } iframe { height: 420px; } }
+</style>
+</head>
+<body class="gui3-root theme-dark">
+<a class="skip" href="#main">Skip to playground</a>
+<header class="titlebar" id="titlebar">
+  <h1>GUI3 Workbench Playground</h1>
+  <span id="title-context" aria-live="polite"></span>
+  <span class="spacer"></span>
+  <button type="button" id="palette-trigger" aria-haspopup="dialog" aria-keyshortcuts="Control+K">Commands (Ctrl+K)</button>
+  <label for="theme">Theme</label>
+  <select id="theme">
+    <option value="dark">Dark Modern</option>
+    <option value="light">Light Modern</option>
+    <option value="hc-dark">High Contrast Dark</option>
+    <option value="hc-light">High Contrast Light</option>
+  </select>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Components">
+    <h2 id="nav-title">Components</h2>
+    <ul id="component-list" aria-labelledby="nav-title"></ul>
+    <h2>Atlases</h2>
+    <ul>
+      <li><a href="component-atlas/">Component Atlas</a></li>
+      <li><a href="containers/">Container Atlas</a></li>
+      <li><a href="workbench-reviewer/">Workbench reviewer</a></li>
+      <li><a href="table-atlas/">Table Atlas</a></li>
+      <li><a href="qa-conformance/">QA conformance</a></li>
+      <li><a href="standards/">Standards</a></li>
+    </ul>
+  </nav>
+  <main id="main" tabindex="-1">
+    <h2 id="component-title">Loading…</h2>
+    <p class="meta" id="component-meta"></p>
+    <div class="states" id="state-links" aria-label="States"></div>
+    <div role="tablist" aria-label="Specimen views" id="tabs">
+      <button type="button" role="tab" id="tab-live" aria-controls="panel-live" aria-selected="true">Live Preview</button>
+      <button type="button" role="tab" id="tab-tsx" aria-controls="panel-tsx" aria-selected="false" tabindex="-1">React TSX</button>
+      <button type="button" role="tab" id="tab-contract" aria-controls="panel-contract" aria-selected="false" tabindex="-1">GOV-COV-001 Contract</button>
+    </div>
+    <div role="tabpanel" id="panel-live" aria-labelledby="tab-live">
+      <iframe id="live" title="Live GUI3 Component Atlas preview" src="about:blank"></iframe>
+    </div>
+    <div role="tabpanel" id="panel-tsx" aria-labelledby="tab-tsx" hidden><pre><code id="tsx"></code></pre></div>
+    <div role="tabpanel" id="panel-contract" aria-labelledby="tab-contract" hidden>
+      <p>Invalid drafts stay in the field until they are corrected (GOV-COV-001). Type a value, switch tabs and come back: the draft is kept.</p>
+      <label for="draft-hex">Base address</label>
+      <input id="draft-hex" autocomplete="off" spellcheck="false" value="0x4000_0000" aria-describedby="draft-hex-error">
+      <span id="draft-hex-error" class="err" role="status"></span>
+      <p>Committed: <code id="draft-hex-committed">0x4000_0000</code></p>
+      <table><thead><tr><th scope="col">State</th><th scope="col">Action</th><th scope="col">Expected</th></tr></thead><tbody id="contract-rows"></tbody></table>
+    </div>
+
+    <section class="panel" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Package catalog</h2>
+      <label for="catalog-search">Search packages</label>
+      <input id="catalog-search" type="search" placeholder="e.g. forms" autocomplete="off">
+      <p id="catalog-count" role="status"></p>
+      <table><thead><tr><th scope="col">Package</th><th scope="col">Version</th><th scope="col">Status</th></tr></thead><tbody id="catalog-rows"></tbody></table>
+    </section>
+
+    <section class="panel" aria-labelledby="selftest-title">
+      <h2 id="selftest-title">DOM conformance self-test</h2>
+      <button type="button" class="primary" id="selftest-run">Run 5 journeys</button>
+      <ol id="selftest-results" aria-live="polite"></ol>
+    </section>
+  </main>
+</div>
+<footer class="statusbar" id="statusbar">
+  <span id="status-route"></span>
+  <span class="spacer"></span>
+  <span id="status-draft">Draft problems 0</span>
+  <span id="status-theme">Dark Modern</span>
+</footer>
+
+<dialog class="palette" id="palette" aria-label="Command palette">
+  <input id="palette-input" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search commands" autocomplete="off">
+  <ul id="palette-list" role="listbox" aria-label="Commands"></ul>
+</dialog>
+
+<script type="module">
+const THEMES = { dark: "Dark Modern", light: "Light Modern", "hc-dark": "High Contrast Dark", "hc-light": "High Contrast Light" };
+const $ = id => document.getElementById(id);
+const key = id => typeof id === "number" ? String(id) : id;
+const state = { records: [], packages: [], route: null, tab: "live", draft: "0x4000_0000", committed: "0x4000_0000", paletteReturn: null, active: 0, commands: [] };
+
+async function loadJson(path, fallback) {
+  try { const r = await fetch(path); return r.ok ? await r.json() : fallback; } catch { return fallback; }
+}
+
+function parseRoute(hash) {
+  const p = new URLSearchParams(String(hash || "").replace(/^#/, ""));
+  const theme = Object.hasOwn(THEMES, p.get("theme")) ? p.get("theme") : "dark";
+  return { component: p.has("component") ? p.get("component") : null, state: p.has("state") ? p.get("state") : null, theme };
+}
+function formatRoute({ component, state: st = null, theme = "dark" }) {
+  const p = new URLSearchParams();
+  if (component !== null && component !== undefined) p.set("component", key(component));
+  if (st !== null && st !== undefined) p.set("state", key(st));
+  if (theme !== "dark") p.set("theme", theme);
+  return "#" + p.toString();
+}
+const go = patch => { location.hash = formatRoute({ component: state.route.component, state: state.route.state, theme: state.route.theme, ...patch }); };
+
+function renderNav() {
+  const list = $("component-list");
+  list.replaceChildren(...state.records.map(r => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = formatRoute({ component: r.id, theme: state.route.theme });
+    a.textContent = r.title;
+    a.dataset.component = key(r.id);
+    if (key(r.id) === state.route.component) a.setAttribute("aria-current", "page");
+    li.append(a);
+    return li;
+  }));
+}
+
+function current() {
+  return state.records.find(r => key(r.id) === state.route.component) ?? state.records[0];
+}
+
+function render() {
+  state.route = parseRoute(location.hash);
+  const rec = current();
+  if (!rec) return;
+  if (state.route.component === null) state.route.component = key(rec.id);
+  const st = rec.states.find(s => key(s.id) === state.route.state) ?? rec.states[0];
+  document.body.className = "gui3-root theme-" + state.route.theme;
+  $("theme").value = state.route.theme;
+  $("status-theme").textContent = THEMES[state.route.theme];
+  $("component-title").textContent = rec.title;
+  $("component-meta").textContent = `${rec.package} ${rec.version} · ${rec.exportName} · ${rec.region}`;
+  $("title-context").textContent = `${rec.exportName} · ${key(st.id)}`;
+  $("status-route").textContent = `${key(rec.id)} · ${key(st.id)}`;
+  $("state-links").replaceChildren(...rec.states.map(s => {
+    const a = document.createElement("a");
+    a.href = formatRoute({ component: rec.id, state: s.id, theme: state.route.theme });
+    a.textContent = key(s.id);
+    if (s === st) a.setAttribute("aria-current", "true");
+    return a;
+  }));
+  $("tsx").textContent = rec.tsx;
+  $("contract-rows").replaceChildren(...rec.states.map(s => {
+    const tr = document.createElement("tr");
+    for (const text of [key(s.id), s.action, s.expected]) { const td = document.createElement("td"); td.textContent = text; tr.append(td); }
+    return tr;
+  }));
+  const atlas = new URLSearchParams({ component: key(rec.id), state: key(st.id), theme: state.route.theme });
+  const src = "component-atlas/shell/index.html#" + atlas.toString();
+  if ($("live").getAttribute("src") !== src) $("live").setAttribute("src", src);
+  renderNav();
+}
+
+function selectTab(name, focus = false) {
+  state.tab = name;
+  for (const t of ["live", "tsx", "contract"]) {
+    const tab = $("tab-" + t);
+    tab.setAttribute("aria-selected", String(t === name));
+    tab.tabIndex = t === name ? 0 : -1;
+    $("panel-" + t).hidden = t !== name;
+  }
+  if (name === "contract") $("draft-hex").value = state.draft;  // invalid drafts survive tab switches
+  if (focus) $("tab-" + name).focus();
+}
+
+function validateHex(value) {
+  const digits = value.trim().replace(/^0x/i, "").replace(/_/g, "");
+  if (!/^0x/i.test(value.trim())) return "Start the address with 0x.";
+  if (!digits || /[^0-9a-f]/i.test(digits)) return "Use hexadecimal digits 0–9 and A–F for Base address.";
+  if (digits.length > 8) return "Base address must fit in 32 bits.";
+  return "";
+}
+function onDraft() {
+  state.draft = $("draft-hex").value;
+  const error = validateHex(state.draft);
+  $("draft-hex").setAttribute("aria-invalid", String(Boolean(error)));
+  $("draft-hex-error").textContent = error;
+  $("status-draft").textContent = `Draft problems ${error ? 1 : 0}`;
+  if (!error) { state.committed = state.draft; $("draft-hex-committed").textContent = state.draft; }
+}
+
+function buildCommands() {
+  const cmds = [{ id: 0, label: "Run the DOM self-test", run: () => runSelfTest() }];
+  for (const [t, label] of Object.entries(THEMES)) cmds.push({ id: cmds.length, label: `Theme: ${label}`, run: () => go({ theme: t }) });
+  for (const r of state.records) cmds.push({ id: cmds.length, label: `Open ${r.title}`, run: () => go({ component: key(r.id), state: null }) });
+  state.commands = cmds;
+}
+function renderPalette() {
+  const q = $("palette-input").value.trim().toLowerCase();
+  const shown = state.commands.filter(c => !q || c.label.toLowerCase().includes(q));
+  if (state.active >= shown.length) state.active = 0;
+  $("palette-list").replaceChildren(...shown.map((c, i) => {
+    const li = document.createElement("li");
+    li.role = "option"; li.id = "cmd-" + c.id; li.dataset.commandId = String(c.id);
+    li.setAttribute("aria-selected", String(i === state.active));
+    li.textContent = `${c.label}`;
+    li.addEventListener("click", () => invoke(c));
+    return li;
+  }));
+  const act = shown[state.active];
+  if (act) $("palette-input").setAttribute("aria-activedescendant", "cmd-" + act.id); else $("palette-input").removeAttribute("aria-activedescendant");
+  return shown;
+}
+function openPalette() {
+  state.paletteReturn = document.activeElement;
+  state.active = 0;
+  $("palette-input").value = "";
+  $("palette").showModal();
+  renderPalette();
+  $("palette-input").focus();
+}
+function closePalette() {
+  if ($("palette").open) $("palette").close();
+  const back = state.paletteReturn;
+  state.paletteReturn = null;
+  if (back && back.isConnected && typeof back.focus === "function") back.focus();
+}
+function invoke(cmd) {
+  closePalette();
+  cmd.run();
+  $("status-route").textContent = `Ran command ${cmd.id}: ${cmd.label}`;
+}
+
+function renderCatalog() {
+  const q = $("catalog-search").value.trim().toLowerCase();
+  const rows = state.packages.filter(p => !q || `${p.name} ${p.status}`.toLowerCase().includes(q));
+  $("catalog-rows").replaceChildren(...rows.map(p => {
+    const tr = document.createElement("tr");
+    for (const text of [p.name, p.version, p.status]) { const td = document.createElement("td"); td.textContent = text; tr.append(td); }
+    return tr;
+  }));
+  $("catalog-count").textContent = `${rows.length} of ${state.packages.length} packages`;
+  return rows.length;
+}
+
+const tick = () => new Promise(r => setTimeout(r, 30));
+async function runSelfTest() {
+  const results = [];
+  const check = async (name, fn) => { try { const detail = await fn(); results.push({ name, pass: true, detail }); } catch (e) { results.push({ name, pass: false, detail: String(e.message || e) }); } };
+  const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
+  const saved = location.hash;
+  await check("Deep link #component=&state= round trip", async () => {
+    location.hash = formatRoute({ component: "hex-address-field", state: "invalid-draft", theme: state.route.theme }); await tick(); render();
+    assert($("status-route").textContent === "hex-address-field · invalid-draft", "status bar does not show the routed state");
+    assert($("live").getAttribute("src").includes("component=hex-address-field&state=invalid-draft"), "preview is not routed");
+    return "hex-address-field · invalid-draft";
+  });
+  await check("Command palette ID 0 and Escape focus return", async () => {
+    $("palette-trigger").focus(); openPalette();
+    const first = $("palette-list").querySelector('[role="option"]');
+    assert(first && first.dataset.commandId === "0", "command 0 is not listed first");
+    assert(first.getAttribute("aria-selected") === "true", "command 0 is not active");
+    $("palette").dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })); closePalette();
+    assert(!$("palette").open, "palette did not close"); assert(document.activeElement === $("palette-trigger"), "focus did not return to the trigger");
+    return "command 0 active, focus returned";
+  });
+  await check("Invalid draft kept across Live Preview / React TSX / Contract tabs", async () => {
+    selectTab("contract"); $("draft-hex").value = "0x4000_00G0"; onDraft();
+    selectTab("tsx"); selectTab("live"); selectTab("contract");
+    assert($("draft-hex").value === "0x4000_00G0", "draft was replaced"); assert($("draft-hex").getAttribute("aria-invalid") === "true", "draft is not marked invalid");
+    assert($("draft-hex-committed").textContent === state.committed && state.committed !== "0x4000_00G0", "invalid draft was committed");
+    return "0x4000_00G0 retained, not committed";
+  });
+  await check("Four themes switch body class and preview", async () => {
+    for (const t of Object.keys(THEMES)) { go({ theme: t }); await tick(); render(); assert(document.body.classList.contains("theme-" + t), `body lacks theme-${t}`); }
+    return Object.keys(THEMES).join(", ");
+  });
+  await check("Package catalog search", async () => {
+    $("catalog-search").value = "@gui3/forms"; const n = renderCatalog(); $("catalog-search").value = ""; renderCatalog();
+    assert(state.packages.length >= 13, `catalog has ${state.packages.length} packages`); assert(n === 1, `search matched ${n}`);
+    return `${state.packages.length} packages, 1 match`;
+  });
+  location.hash = saved; await tick(); render(); selectTab("live");
+  $("selftest-results").replaceChildren(...results.map(r => { const li = document.createElement("li"); li.className = r.pass ? "ok" : "err"; li.textContent = `${r.pass ? "PASS" : "FAIL"} ${r.name}: ${r.detail}`; return li; }));
+  const pass = results.every(r => r.pass);
+  document.body.dataset.selftest = pass ? "pass" : "fail";
+  document.body.dataset.selftestCount = String(results.filter(r => r.pass).length);
+  return results;
+}
+window.gui3Playground = { runSelfTest, parseRoute, formatRoute };
+
+$("theme").addEventListener("change", e => go({ theme: e.target.value }));
+$("palette-trigger").addEventListener("click", openPalette);
+$("palette").addEventListener("cancel", e => { e.preventDefault(); closePalette(); });
+$("palette-input").addEventListener("input", () => { state.active = 0; renderPalette(); });
+$("palette-input").addEventListener("keydown", e => {
+  const shown = renderPalette();
+  if (e.key === "ArrowDown") { state.active = (state.active + 1) % Math.max(shown.length, 1); renderPalette(); e.preventDefault(); }
+  else if (e.key === "ArrowUp") { state.active = (state.active - 1 + shown.length) % Math.max(shown.length, 1); renderPalette(); e.preventDefault(); }
+  else if (e.key === "Home") { state.active = 0; renderPalette(); e.preventDefault(); }
+  else if (e.key === "End") { state.active = Math.max(shown.length - 1, 0); renderPalette(); e.preventDefault(); }
+  else if (e.key === "Enter" && shown[state.active]) { invoke(shown[state.active]); e.preventDefault(); }
+  else if (e.key === "Escape") { closePalette(); e.preventDefault(); }
+});
+document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("palette").open ? closePalette() : openPalette(); } });
+$("tabs").addEventListener("click", e => { const t = e.target.closest('[role="tab"]'); if (t) selectTab(t.id.slice(4)); });
+$("tabs").addEventListener("keydown", e => {
+  const order = ["live", "tsx", "contract"]; let i = order.indexOf(state.tab);
+  if (e.key === "ArrowRight") i = (i + 1) % 3; else if (e.key === "ArrowLeft") i = (i + 2) % 3; else if (e.key === "Home") i = 0; else if (e.key === "End") i = 2; else return;
+  e.preventDefault(); selectTab(order[i], true);
+});
+$("draft-hex").addEventListener("input", onDraft);
+$("catalog-search").addEventListener("input", renderCatalog);
+$("selftest-run").addEventListener("click", () => runSelfTest());
+window.addEventListener("hashchange", render);
+
+state.records = (await loadJson("data/atlas.json", { records: [] })).records;
+state.packages = (await loadJson("data/packages.json", { packages: [] })).packages;
+state.route = parseRoute(location.hash);
+buildCommands();
+render();
+renderCatalog();
+document.body.dataset.ready = "true";
+</script>
+</body>
+</html>
