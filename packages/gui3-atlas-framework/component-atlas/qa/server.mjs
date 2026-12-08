@@ -7,6 +7,7 @@ import { readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ensureAtlasWorkbench } from "../react/build.mjs";
 
 const atlas = fileURLToPath(new URL("../", import.meta.url));
 const pkgSrc = fileURLToPath(new URL("../../src/", import.meta.url));
@@ -26,8 +27,10 @@ export function resolveRequest(pathname) {
   return file.startsWith(root.endsWith(sep) ? root : root + sep) ? file : null;
 }
 
-export function startAtlasServer({ port = 0, host = "127.0.0.1" } = {}) {
+// Builds shell/dist/ (React workbench) when it is missing or older than its sources.
+export async function startAtlasServer({ port = 0, host = "127.0.0.1" } = {}) {
   ensureTokens();
+  await ensureAtlasWorkbench();
   const server = createServer(async (request, response) => {
     const file = resolveRequest(decodeURIComponent(new URL(request.url, "http://127.0.0.1").pathname));
     if (!file) { response.writeHead(403).end(); return; }

@@ -18,48 +18,58 @@ function lowerBound(arr, target) {
   return lo;
 }
 
-function lttbPairs(points, threshold) {
-  const n = points.length;
-  if (threshold >= n || threshold < 3) return points;
-  const out = [points[0]];
+const isValidY = v => v != null && Number.isFinite(v);
+
+/**
+ * Gap-preserving LTTB index selection over n samples. Besides the usual one-per-bucket pick it keeps the first
+ * gap (null) of each bucket and every bucket's first isolated valid sample together with its two gap
+ * neighbours (F-1c), so a downsampled series still shows the isolated point as an isolated point.
+ * xAt/yAt read sample i (0..n-1); returns strictly ascending indices.
+ */
+function lttbIndices(n, xAt, yAt, threshold) {
+  const out = [0];
   const every = (n - 2) / (threshold - 2);
   let a = 0;
+  const yOrNull = i => (i < 0 || i >= n ? null : yAt(i));
+  const push = (idx) => { if (idx > out[out.length - 1]) out.push(idx); };
   for (let i = 0; i < threshold - 2; i++) {
     const avgStart = Math.min(n - 1, Math.floor((i + 1) * every) + 1);
     const avgEnd = Math.min(n, Math.floor((i + 2) * every) + 1);
     let avgX = 0, avgY = 0, cnt = 0;
     for (let j = avgStart; j < avgEnd; j++) {
-      const py = points[j][1];
-      if (py != null && Number.isFinite(py)) {
-        avgX += points[j][0];
-        avgY += py;
-        cnt++;
-      }
+      const py = yAt(j);
+      if (isValidY(py)) { avgX += xAt(j); avgY += py; cnt++; }
     }
     if (cnt > 0) { avgX /= cnt; avgY /= cnt; }
-    const rangeOffs = Math.min(n - 1, Math.floor(i * every) + 1);
-    const rangeTo = Math.min(n - 1, Math.floor((i + 1) * every) + 1);
-    const ax = points[a][0];
-    const ay = points[a][1] ?? 0;
-    let maxArea = -1;
-    let nextA = rangeOffs;
-    for (let j = rangeOffs; j < rangeTo; j++) {
-      const py = points[j][1];
-      if (py == null || !Number.isFinite(py)) {
-        nextA = j;
-        break;
-      }
-      const area = Math.abs((ax - avgX) * (py - ay) - (ax - points[j][0]) * (avgY - ay));
-      if (area > maxArea) {
-        maxArea = area;
-        nextA = j;
-      }
+    const lo = Math.min(n - 1, Math.floor(i * every) + 1);
+    const hi = Math.min(n - 1, Math.floor((i + 1) * every) + 1);
+    const ax = xAt(a);
+    const rawAy = yAt(a);
+    const ay = isValidY(rawAy) ? rawAy : 0;
+    let best = -1, maxArea = -1, firstNull = -1, iso = -1;
+    for (let j = lo; j < hi; j++) {
+      const py = yAt(j);
+      if (!isValidY(py)) { if (firstNull < 0) firstNull = j; continue; }
+      if (iso < 0 && !isValidY(yOrNull(j - 1)) && !isValidY(yOrNull(j + 1))) iso = j;
+      const area = Math.abs((ax - avgX) * (py - ay) - (ax - xAt(j)) * (avgY - ay));
+      if (area > maxArea) { maxArea = area; best = j; }
     }
-    out.push(points[nextA]);
-    a = nextA;
+    const picks = new Set();
+    if (firstNull >= 0) picks.add(firstNull);
+    if (best >= 0) picks.add(best);
+    if (iso >= 0) { picks.add(iso); if (iso > 0) picks.add(iso - 1); if (iso + 1 < n) picks.add(iso + 1); }
+    if (picks.size === 0) picks.add(lo);
+    for (const idx of [...picks].sort((p, q) => p - q)) push(idx);
+    a = best >= 0 ? best : out[out.length - 1];
   }
-  out.push(points[n - 1]);
+  push(n - 1);
   return out;
+}
+
+function lttbPairs(points, threshold) {
+  const n = points.length;
+  if (threshold >= n || threshold < 3) return points;
+  return lttbIndices(n, i => points[i][0], i => points[i][1], threshold).map(i => points[i]);
 }
 
 const lttbSliceCache = new WeakMap();
@@ -91,48 +101,11 @@ function sampleSeriesDirect(data, startIdx, endIdx, threshold, defaultBase) {
       out[i] = [vx, vy != null && Number.isFinite(vy) ? vy : null, defaultBase];
     }
   } else {
-    out = new Array(threshold);
-    const [fx, fy] = extractDataXY(data[startIdx], startIdx);
-    out[0] = [fx, fy != null && Number.isFinite(fy) ? fy : null, defaultBase];
-    const every = (count - 2) / (threshold - 2);
-    let a = startIdx;
-    for (let i = 0; i < threshold - 2; i++) {
-      const avgStart = Math.min(endIdx, startIdx + Math.floor((i + 1) * every) + 1);
-      const avgEnd = Math.min(endIdx + 1, startIdx + Math.floor((i + 2) * every) + 1);
-      let avgX = 0, avgY = 0, cnt = 0;
-      for (let j = avgStart; j < avgEnd; j++) {
-        const [jx, jy] = extractDataXY(data[j], j);
-        if (jy != null && Number.isFinite(jy)) {
-          avgX += jx;
-          avgY += jy;
-          cnt++;
-        }
-      }
-      if (cnt > 0) { avgX /= cnt; avgY /= cnt; }
-      const rangeOffs = Math.min(endIdx, startIdx + Math.floor(i * every) + 1);
-      const rangeTo = Math.min(endIdx, startIdx + Math.floor((i + 1) * every) + 1);
-      const [ax, rawAy] = extractDataXY(data[a], a);
-      const ay = rawAy != null && Number.isFinite(rawAy) ? rawAy : 0;
-      let maxArea = -1;
-      let nextA = rangeOffs;
-      for (let j = rangeOffs; j < rangeTo; j++) {
-        const [jx, jy] = extractDataXY(data[j], j);
-        if (jy == null || !Number.isFinite(jy)) {
-          nextA = j;
-          break;
-        }
-        const area = Math.abs((ax - avgX) * (jy - ay) - (ax - jx) * (avgY - ay));
-        if (area > maxArea) {
-          maxArea = area;
-          nextA = j;
-        }
-      }
-      const [nx, ny] = extractDataXY(data[nextA], nextA);
-      out[i + 1] = [nx, ny != null && Number.isFinite(ny) ? ny : null, defaultBase];
-      a = nextA;
-    }
-    const [lx, ly] = extractDataXY(data[endIdx], endIdx);
-    out[threshold - 1] = [lx, ly != null && Number.isFinite(ly) ? ly : null, defaultBase];
+    const xy = i => extractDataXY(data[startIdx + i], startIdx + i);
+    out = lttbIndices(count, i => xy(i)[0], i => xy(i)[1], threshold).map((i) => {
+      const [vx, vy] = xy(i);
+      return [vx, isValidY(vy) ? vy : null, defaultBase];
+    });
   }
   lttbSliceCache.set(data, { key, base: defaultBase, pts: out });
   return out;
@@ -242,6 +215,8 @@ class OfflineEChartsInstance {
   getHeight() { return this._height; }
   isDisposed() { return this._disposed; }
   getOption() { return this._option; }
+  /** Offline instrumentation: canvas markers painted by the last render ({seriesIndex,x,y,radius,isolated}). */
+  getRenderedMarkers() { return this._canvasMarkers ? this._canvasMarkers.slice() : []; }
 
   on(eventName, handler) {
     if (!this._handlers.has(eventName)) this._handlers.set(eventName, new Set());
@@ -965,6 +940,7 @@ class OfflineEChartsInstance {
     const barGroups = barSeries.some(s => s.stack) ? 1 : Math.max(1, barSeries.length);
     let barGroupCursor = 0;
     const stackAccum = new Map();
+    const symbolQueue = [];
 
     for (let sIdx = 0; sIdx < seriesArr.length; sIdx++) {
       const s = seriesArr[sIdx];
@@ -1169,13 +1145,24 @@ class OfflineEChartsInstance {
       ctx.stroke();
       ctx.restore();
 
-      if (s.showSymbol && pairs.length <= 300) {
+      // F-1c: an isolated valid sample (null/gap on both sides, value 0 and the leading/terminal sample
+      // included) always gets an explicit marker, even with showSymbol=false or more than 300 points,
+      // exactly as the SVG renderer does. Markers are queued and painted after the plot clip is released
+      // so a marker on the plot edge is not cut in half.
+      const showAllSymbols = Boolean(s.showSymbol) && pairs.length <= 300;
+      let validCount = 0;
+      for (let k = 0; k < pairs.length; k++) if (pairs[k][1] != null) validCount++;
+      if (validCount > 0) {
         const sym = s.symbol || 'circle';
         const r = Math.max(2.5, (s.symbolSize || 6) / 2);
         for (let k = 0; k < pairs.length; k++) {
           if (pairs[k][1] == null) continue;
+          const hasLeft = k > 0 && pairs[k - 1][1] != null;
+          const hasRight = k + 1 < pairs.length && pairs[k + 1][1] != null;
+          const isIsolated = connectNulls ? validCount === 1 : !hasLeft && !hasRight;
+          if (!showAllSymbols && !isIsolated) continue;
           const [px, py] = this.convertToPixel('grid', [pairs[k][0], pairs[k][1]]);
-          this._drawCanvasSymbol(ctx, sym, px, py, r, color, opt.backgroundColor || '#ffffff');
+          symbolQueue.push({ sym, px, py, r, color, bg: opt.backgroundColor || '#ffffff', seriesIndex: sIdx, isolated: isIsolated });
         }
       }
     }
@@ -1203,6 +1190,18 @@ class OfflineEChartsInstance {
     }
 
     ctx.restore(); // end clip
+
+    const symPad = 5;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(Math.max(0, L.left - symPad), Math.max(0, L.top - symPad), L.plotW + symPad * 2, L.plotH + symPad * 2);
+    ctx.clip();
+    for (const m of symbolQueue) this._drawCanvasSymbol(ctx, m.sym, m.px, m.py, m.r, m.color, m.bg);
+    ctx.restore();
+    this._canvasMarkers = symbolQueue.map(m => ({ seriesIndex: m.seriesIndex, x: m.px, y: m.py, radius: m.r, isolated: m.isolated }));
+    canvas.setAttribute('data-gui3-markers', String(symbolQueue.length));
+    canvas.setAttribute('data-gui3-isolated-markers', String(symbolQueue.filter(m => m.isolated).length));
+
     ctx.restore(); // end dpr
     this._renderHoverCanvas(L);
   }

@@ -52,7 +52,7 @@ export const STATUS_BAR = Object.freeze({
 
 export const BARS = Object.freeze([TITLE_BAR, STATUS_BAR]);
 
-const THEME_NAMES = Object.freeze({ light: "Light Modern", dark: "Dark Modern", "hc-light": "High Contrast Light", "hc-dark": "High Contrast Dark" });
+const THEME_NAMES = Object.freeze({ light: "GitHub Light Default", dark: "One Dark Pro", "hc-light": "High Contrast Light", "hc-dark": "High Contrast Dark" });
 
 /** Visible status-bar text for a host state. `selection` may be the number 0, which is a real selection. */
 export function statusText(item, state) {

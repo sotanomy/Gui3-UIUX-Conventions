@@ -1,7 +1,7 @@
 {
   "name": "gui3-uiux-conventions",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Developer commands for the GUI3 package source repository",
   "engines": {
     "node": ">=22.13.0"
@@ -16,14 +16,15 @@
     "package": "node tools/repository/package-workflow.mjs package",
     "verify:atlas": "npm --prefix packages/gui3-atlas-framework run test:atlas && node packages/gui3-atlas-framework/src/specimens/engineering/gov-cov-001.mjs",
     "verify:multiagent": "node tools/repository/run-python.mjs tests/multiagent/run_all.py",
-    "verify:all": "node tools/repository/package-workflow.mjs check && npm test && npm run verify:release:test && npm run verify:atlas && npm run verify:multiagent && npm run verify:functional && npm run verify:dom-journeys && npm run verify:playwright-two-engine && npm run verify:readme-screenshots && npm run build:pages && npm run test:pages",
+    "verify:all": "node tools/repository/package-workflow.mjs check && npm test && npm run verify:release:test && npm run verify:atlas && npm run verify:multiagent && npm run verify:functional && npm run verify:dom-journeys && npm run verify:playwright-two-engine && npm run verify:v090-gates && npm run verify:readme-screenshots && npm run build:pages && npm run test:pages",
     "verify:functional": "node --test tests/functional/consumer-tarball-smoke.test.mjs tests/functional/full-monorepo-functional.test.mjs",
     "verify:dom-journeys": "node --test packages/gui3-atlas-framework/tests/interactive-dom-journeys.test.mjs",
     "verify:playwright-two-engine": "node tools/qa/run-two-engine-uiux-and-screenshots.mjs --verify",
     "build:docs-and-screenshots": "node tools/docs/update-readme-screenshots.mjs",
     "verify:readme-screenshots": "node tools/docs/update-readme-screenshots.mjs --out .gui3-screenshots/readme && node --test tests/functional/readme-screenshots-freshness.test.mjs",
     "build:pages": "node tools/pages/build-pages-bundle.mjs",
-    "test:pages": "node --test tests/functional/github-pages-bundle.test.mjs"
+    "test:pages": "node --test tests/functional/github-pages-bundle.test.mjs",
+    "verify:v090-gates": "node --test tests/functional/authentic-atlas-specimens.test.mjs tests/functional/hold-graduations-v090.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

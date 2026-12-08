@@ -1,0 +1,63 @@
+{
+  "name": "@gui3/patterns",
+  "version": "0.1.0-alpha.2",
+  "description": "GUI3 MasterDetail pattern: numeric entity IDs (0 is valid), master scroll and tree expansion continuity, Escape focus return and host-inherited theming across split and stacked layouts",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./MasterDetail": {
+      "types": "./dist/MasterDetail.d.ts",
+      "import": "./dist/MasterDetail.js"
+    },
+    "./fixtures": {
+      "types": "./dist/registers.d.ts",
+      "import": "./dist/registers.js"
+    },
+    "./state": {
+      "types": "./dist/state.d.ts",
+      "import": "./dist/state.js"
+    },
+    "./styles.css": "./src/styles.css",
+    "./registry": "./registry/patterns.registry.json",
+    "./registry/patterns.registry.json": "./registry/patterns.registry.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "registry",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@gui3/charts": "0.1.0",
+    "@gui3/forms": "0.1.0-alpha.2",
+    "@gui3/primitives": "0.1.0-alpha.2",
+    "@gui3/table": "0.1.0-alpha.2",
+    "@gui3/tokens": "^0.4.0",
+    "@gui3/tree": "0.1.0-alpha.1",
+    "@gui3/ux-core": "^0.1.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": ">=5.9.0 <8"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "flagship": "node flagship/build.mjs",
+    "test": "npm run build && node scripts/check-manifest.mjs && node --test tests/*.test.mjs",
+    "prepack": "npm run build"
+  }
+}

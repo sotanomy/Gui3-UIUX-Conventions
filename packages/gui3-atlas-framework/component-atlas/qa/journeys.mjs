@@ -14,12 +14,15 @@ export const JOURNEY_IDS = Object.freeze([
   "url_hash_reload_and_history_persistence",
 ]);
 
+// Real @gui3/forms fields: the draft input, its package-rendered error and a value that corrects it.
 export const DRAFT_CASES = Object.freeze([
-  { component: "numeric-field", invalid: "150", valid: "-12", message: /Use -60–12 dB/ },
-  { component: "hex-address-field", invalid: "0xZZ", valid: "0x4000_1000", message: /hexadecimal digits/ },
-  { component: "array-field", invalid: "0, 99", valid: "0, 3", message: /Use ids 0 to 15/ },
-  { component: "property-inspector", invalid: "96000.5", valid: "96000", message: /whole number/ },
+  { component: "numeric-field", control: "decision-threshold", invalid: "180", valid: "87.5", message: /Use 0–100 %/ },
+  { component: "hex-address-field", control: "reg-ctrl", invalid: "0xZZ", valid: "0x5A", message: /hexadecimal digits/ },
+  { component: "property-inspector", control: "shot-focal-length", invalid: "2", valid: "50", message: /Use 8–1200 mm/ },
 ]);
+
+// The first state of a route that opens a modal palette is replayed on load; the last state of every record is quiet.
+const quiet = record => formatRoute({ component: record.id, state: record.states.at(-1).id });
 
 function recorder(id) {
   const result = { id, status: "PASS", checks: 0, failures: [] };
@@ -33,11 +36,12 @@ function recorder(id) {
 async function open(page, origin, hash = "") {
   await page.goto(`${origin}/shell/index.html${hash}`);
   await page.locator("html[data-atlas-ready='true']").waitFor();
+  await page.waitForFunction(() => !document.querySelector("[data-replay='pending']")); // the specimen finished replaying its state
 }
 
 const activeInfo = page => page.evaluate(() => {
   const el = document.activeElement;
-  return { tag: el?.tagName ?? null, part: el?.dataset?.part ?? null, entity: el?.dataset?.entityId ?? null, tab: el?.dataset?.tab ?? null, bar: el?.dataset?.barItem ?? null, marker: el?.dataset?.journeyMarker ?? null, text: el?.textContent ?? null };
+  return { tag: el?.tagName ?? null, id: el?.id ?? null, invalid: el?.getAttribute?.("aria-invalid") ?? null, inDialog: Boolean(el?.closest?.("[role=dialog],dialog")), part: el?.dataset?.part ?? null, entity: el?.dataset?.entityId ?? null, tab: el?.dataset?.tab ?? null, bar: el?.dataset?.barItem ?? null, marker: el?.dataset?.journeyMarker ?? null, text: el?.textContent ?? null };
 });
 const waitTheme = (page, theme) => page.waitForFunction(value => document.body.dataset.theme === value, theme, { timeout: 3000 }).then(() => true, () => false);
 const barState = page => page.evaluate(() => window.gui3Atlas.barState());
@@ -52,7 +56,7 @@ export async function idZeroSelection(page, origin) {
   const { result, check } = recorder("numeric_id_zero_selection");
   for (const record of records) {
     await guarded(async () => {
-      await open(page, origin, formatRoute({ component: record.id }));
+      await open(page, origin, quiet(record));
       await page.locator("[data-entity-id='1']").click();
       check((await barState(page)).selection === 1, `${record.id}: click selects entity 1`);
       await page.locator("[data-entity-id='0']").click();
@@ -80,7 +84,7 @@ export async function idZeroSelection(page, origin) {
   return result;
 }
 
-/** 2 · Invalid drafts survive Live -> TSX -> Live (mouse and keyboard) and state changes. */
+/** 2 · Invalid drafts survive Live -> React TSX -> Live (mouse and keyboard) and route changes. */
 export async function draftRetention(page, origin) {
   const { result, check } = recorder("invalid_draft_retention_across_tabs");
   await open(page, origin, formatRoute({ component: DRAFT_CASES[0].component }));
@@ -89,47 +93,53 @@ export async function draftRetention(page, origin) {
     await guarded(async () => {
       const record = records.find(entry => idKey(entry.id) === item.component);
       await page.evaluate(hash => { window.location.hash = hash; }, formatRoute({ component: record.id, state: record.states[1].id }));
-      await page.locator(`section[data-component='${item.component}']`).waitFor();
-      const draft = page.locator("[data-part='draft']");
+      await page.locator(`section[data-component='${item.component}'][data-state='${idKey(record.states[1].id)}']`).waitFor();
+      const draft = page.locator(`#${item.control}`);
+      const messageBox = page.locator(`#${item.control}-error`);
       await draft.fill(item.invalid);
       expectedProblems += 1;
       check(await draft.getAttribute("aria-invalid") === "true", `${item.component}: invalid draft sets aria-invalid`);
-      const message = await page.locator("[data-part='draft-message']").textContent();
+      const message = await messageBox.textContent();
       check(item.message.test(message), `${item.component}: message "${message}"`);
-      // Mouse: TSX then Live.
-      await page.getByRole("tab", { name: "TSX" }).click();
-      check(await page.locator("[data-part='draft']").count() === 0, `${item.component}: draft input leaves the DOM on TSX`);
-      check(await page.locator("#atlas-panel-tsx").isVisible(), `${item.component}: TSX panel visible`);
-      await page.getByRole("tab", { name: "Live" }).click();
+      // Mouse: React TSX then Live preview.
+      await page.getByRole("tab", { name: "React TSX" }).click();
+      check(await page.locator(`#${item.control}`).count() === 0, `${item.component}: draft input leaves the DOM on React TSX`);
+      check(await page.locator("#atlas-panel-tsx").isVisible(), `${item.component}: React TSX panel visible`);
+      await page.getByRole("tab", { name: "Live preview" }).click();
       check(await draft.inputValue() === item.invalid, `${item.component}: draft text retained after mouse tab switch`);
       check(await draft.getAttribute("aria-invalid") === "true", `${item.component}: aria-invalid retained`);
-      check((await page.locator("[data-part='draft-message']").textContent()) === message, `${item.component}: message retained`);
-      // Keyboard: ArrowRight + Enter to TSX, ArrowLeft + Space back to Live.
-      await page.getByRole("tab", { name: "Live" }).focus();
+      check((await messageBox.textContent()) === message, `${item.component}: message retained`);
+      // Keyboard: ArrowRight + Enter to React TSX, ArrowLeft + Space back to Live preview.
+      await page.getByRole("tab", { name: "Live preview" }).focus();
       await page.keyboard.press("ArrowRight");
       await page.keyboard.press("Enter");
-      check(await page.getByRole("tab", { name: "TSX" }).getAttribute("aria-selected") === "true", `${item.component}: keyboard activates TSX`);
+      check(await page.getByRole("tab", { name: "React TSX" }).getAttribute("aria-selected") === "true", `${item.component}: keyboard activates React TSX`);
       await page.keyboard.press("ArrowLeft");
       await page.keyboard.press(" ");
       check(await draft.inputValue() === item.invalid, `${item.component}: draft retained after keyboard tab switch`);
-      // Another state of the same component, then back.
-      await page.locator(".atlas-states").getByRole("link", { name: String(record.states[2].id), exact: true }).click();
+      // Another state of the same component (it does not touch the draft), then back.
+      await page.locator(".atlas-states").getByRole("link", { name: String(record.states[0].id), exact: true }).click();
+      await page.locator(`section[data-state='${idKey(record.states[0].id)}']`).waitFor();
+      check(await draft.inputValue() === item.invalid, `${item.component}: draft retained across state navigation`);
       await page.goBack();
       await page.locator(`section[data-state='${idKey(record.states[1].id)}']`).waitFor();
-      check(await draft.inputValue() === item.invalid, `${item.component}: draft retained across state navigation`);
+      check(await draft.getAttribute("aria-invalid") === "true", `${item.component}: aria-invalid retained after Back`);
       check((await statusText(page, "problems")) === `Draft problems ${expectedProblems}`, `${item.component}: status bar counts ${expectedProblems} draft problems`);
     }, check, item.component);
   }
   await guarded(async () => {
     // Correcting a draft clears its problem; Ctrl+Shift+M focuses the first remaining invalid draft.
     const last = DRAFT_CASES[DRAFT_CASES.length - 1];
-    await page.locator("[data-part='draft']").fill(last.valid);
-    check(await page.locator("[data-part='draft']").getAttribute("aria-invalid") === "false", `${last.component}: correction clears aria-invalid`);
+    const field = page.locator(`#${last.control}`);
+    await page.evaluate(hash => { window.location.hash = hash; }, formatRoute({ component: last.component, state: "invalid" }));
+    await field.fill(last.valid);
+    check(await field.getAttribute("aria-invalid") !== "true", `${last.component}: correction clears aria-invalid (the package omits the attribute when valid)`);
     check((await statusText(page, "problems")) === `Draft problems ${DRAFT_CASES.length - 1}`, "status bar decrements draft problems");
     await page.evaluate(hash => { window.location.hash = hash; }, formatRoute({ component: DRAFT_CASES[0].component }));
     await page.locator(`section[data-component='${DRAFT_CASES[0].component}']`).waitFor();
     await page.keyboard.press("Control+Shift+M");
-    check((await activeInfo(page)).part === "draft", "Ctrl+Shift+M focuses the invalid draft");
+    const info = await activeInfo(page);
+    check(info.id === DRAFT_CASES[0].control && info.invalid === "true", "Ctrl+Shift+M focuses the invalid draft");
   }, check, "draft problems command");
   return result;
 }
@@ -159,14 +169,14 @@ export async function keyboardNavigation(page, origin) {
     await page.keyboard.press("ArrowLeft");
     check((await activeInfo(page)).bar === "theme", "ArrowLeft wraps to the last item");
     await page.keyboard.press("Tab");
-    check((await activeInfo(page)).tag === "A", "the Title Bar is one tab stop; Tab leaves it for the component list");
+    check(await page.evaluate(() => !document.activeElement.closest("[data-bar='titlebar']")), "the Title Bar is one tab stop; Tab leaves it");
     // Enter on a Title Bar item routes its command (toggle the component list).
     await page.locator("[data-bar-item='toggle-nav']").focus();
     await page.keyboard.press("Enter");
-    check(await page.locator("#atlas-nav").isHidden(), "Enter on Toggle component list hides the list");
+    check(await page.locator(".g3af-explorer").isHidden(), "Enter on Toggle component list hides the list");
     check(await page.locator("[data-bar-item='toggle-nav']").getAttribute("aria-pressed") === "false", "toggle reports aria-pressed=false");
     await page.keyboard.press(" ");
-    check(await page.locator("#atlas-nav").isVisible(), "Space shows the list again");
+    check(await page.locator(".g3af-explorer").isVisible(), "Space shows the list again");
     // Status Bar roving.
     await page.locator("[data-bar='statusbar'] [data-bar-item='route']").focus();
     await page.keyboard.press("ArrowRight");
@@ -176,7 +186,7 @@ export async function keyboardNavigation(page, origin) {
   }, check, "bars");
   for (const record of records) {
     await guarded(async () => {
-      await open(page, origin, formatRoute({ component: record.id }));
+      await open(page, origin, quiet(record));
       await page.locator("[data-entity-id='0']").focus();
       await page.keyboard.press("ArrowDown");
       check((await activeInfo(page)).entity === "1", `${record.id}: ArrowDown`);
@@ -191,50 +201,54 @@ export async function keyboardNavigation(page, origin) {
       await page.keyboard.press("ArrowDown");
       await page.keyboard.press(" ");
       check((await barState(page)).selection === 1, `${record.id}: Space selects entity 1`);
-      await page.getByRole("tab", { name: "Live" }).focus();
+      await page.getByRole("tab", { name: "Live preview" }).focus();
       await page.keyboard.press("ArrowRight");
       const info = await activeInfo(page);
-      check(info.tab === "tsx", `${record.id}: ArrowRight moves to TSX`);
-      check(await page.getByRole("tab", { name: "Live" }).getAttribute("aria-selected") === "true", `${record.id}: manual activation keeps Live selected`);
+      check(info.tab === "tsx", `${record.id}: ArrowRight moves to React TSX`);
+      check(await page.getByRole("tab", { name: "Live preview" }).getAttribute("aria-selected") === "true", `${record.id}: manual activation keeps Live preview selected`);
     }, check, record.id);
   }
   return result;
 }
 
-/** 4 · Escape closes the details popover and the command palette; focus returns to the exact opener. */
+/** 4 · Escape closes the real Popover and the Ctrl+K Command Palette; focus returns to the exact opener. */
 export async function escapeFocusReturn(page, origin) {
   const { result, check } = recorder("escape_dismissal_focus_return");
   for (const record of records) {
     await guarded(async () => {
-      await open(page, origin, formatRoute({ component: record.id }));
-      const trigger = page.locator("[data-part='popover-trigger']");
+      await open(page, origin, quiet(record));
+      const trigger = page.locator("button[aria-haspopup='dialog'][aria-label='Show details']");
+      const surface = page.getByRole("dialog", { name: `${record.title} details` });
       await trigger.evaluate(el => { el.dataset.journeyMarker = "opener"; });
       await trigger.click();
-      check(await page.locator("[data-part='popover']").isVisible(), `${record.id}: popover opens`);
-      check((await activeInfo(page)).part === "popover-close", `${record.id}: focus moves into the popover`);
+      check(await surface.isVisible(), `${record.id}: popover opens`);
+      check((await activeInfo(page)).inDialog, `${record.id}: focus moves into the popover`);
       check(await trigger.getAttribute("aria-expanded") === "true", `${record.id}: aria-expanded=true`);
       await page.keyboard.press("Escape");
-      check(await page.locator("[data-part='popover']").isHidden(), `${record.id}: Escape closes the popover`);
+      check(await surface.count() === 0 || await surface.isHidden(), `${record.id}: Escape closes the popover`);
       check((await activeInfo(page)).marker === "opener", `${record.id}: focus returns to the exact trigger`);
       check(await trigger.getAttribute("aria-expanded") === "false", `${record.id}: aria-expanded=false`);
     }, check, record.id);
   }
   await guarded(async () => {
-    await open(page, origin, formatRoute({ component: "command-palette", state: "open" }));
+    await open(page, origin, formatRoute({ component: "tree", state: "expanded" }));
+    const palette = page.getByRole("dialog", { name: "Command Palette" });
     const opener = page.locator("[data-bar-item='palette']");
     await opener.focus();
     await page.keyboard.press("Enter");
-    check(await page.locator("[data-part='palette']").isVisible(), "Title Bar Commands opens the palette");
-    check((await activeInfo(page)).part === "palette-input", "focus moves to the palette input");
+    check(await palette.isVisible(), "Title Bar Commands opens the palette");
+    check((await activeInfo(page)).tag === "INPUT" && (await activeInfo(page)).inDialog, "focus moves to the palette input");
     await page.keyboard.press("Escape");
-    check(await page.locator("[data-part='palette']").count() === 0, "Escape closes the palette");
+    check(await palette.count() === 0, "Escape closes the palette");
     check((await activeInfo(page)).bar === "palette", "focus returns to the Commands button");
-    // Ctrl+Shift+P from a list entity returns focus to that same entity.
-    await page.locator("[data-entity-id='1']").focus();
-    await page.keyboard.press("Control+Shift+P");
-    check(await page.locator("[data-part='palette']").isVisible(), "Ctrl+Shift+P opens the palette");
-    await page.keyboard.press("Escape");
-    check((await activeInfo(page)).entity === "1", "focus returns to entity 1");
+    // Ctrl+K from a list entity returns focus to that same entity (entity 0 included).
+    for (const id of ["1", "0"]) {
+      await page.locator(`[data-entity-id='${id}']`).focus();
+      await page.keyboard.press("Control+k");
+      check(await palette.isVisible(), `Ctrl+K opens the palette from entity ${id}`);
+      await page.keyboard.press("Escape");
+      check((await activeInfo(page)).entity === id, `focus returns to entity ${id}`);
+    }
     // Running a command from the palette: type, Enter, and the command routes.
     await page.locator("[data-entity-id='2']").focus();
     await page.keyboard.press("Control+Shift+P");

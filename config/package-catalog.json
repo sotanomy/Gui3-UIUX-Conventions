@@ -116,7 +116,7 @@
       "gui3Peers": {},
       "selectionRecord": {
         "accountableRole": "N11 integration owner",
-        "demonstratedUse": "Chromium at 320 and 1280 px exercised the SVG cases, accessible table, row 1 History and exact Escape focus return. Canvas F-1c remains open.",
+        "demonstratedUse": "Chromium at 320 and 1280 px exercised the SVG cases, accessible table, row 1 History and exact Escape focus return. Canvas F-1c closed in v0.9.0: isolated samples, including 0 between gaps, paint markers in SVG and Canvas.",
         "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"
       }
     },
@@ -398,6 +398,37 @@
         "demonstratedUse": "In offline Chromium, Quick Open exposed the public API search. Escape closed the dialog. The 0.2.0 Atlas kit vendors the exact UX Core 0.1.0 tarball.",
         "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"
       }
+    },
+    {
+      "name": "@gui3/patterns",
+      "version": "0.1.0-alpha.2",
+      "status": "Selected working alpha",
+      "directory": "packages/gui3-patterns",
+      "approvedPin": null,
+      "publicExports": [
+        ".",
+        "./MasterDetail",
+        "./fixtures",
+        "./package.json",
+        "./registry",
+        "./registry/patterns.registry.json",
+        "./state",
+        "./styles.css"
+      ],
+      "gui3Peers": {
+        "@gui3/charts": "0.1.0",
+        "@gui3/forms": "0.1.0-alpha.2",
+        "@gui3/primitives": "0.1.0-alpha.2",
+        "@gui3/table": "0.1.0-alpha.2",
+        "@gui3/tokens": "^0.4.0",
+        "@gui3/tree": "0.1.0-alpha.1",
+        "@gui3/ux-core": "^0.1.0"
+      },
+      "selectionRecord": {
+        "accountableRole": "Patterns owner",
+        "demonstratedUse": "v0.9.0 graduates N12 holds H-1 keyboard navigation, H-2 scroll continuity and H-3 host styling: entity ID 0, scroll offset, tree expansion, Escape focus return and four-theme token inheritance pass at 1440, 960 and 320 px in Chromium and Firefox (tests/functional/hold-graduations-v090.test.mjs).",
+        "evidenceUrl": "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/179"
+      }
     }
   ],
   "compatibility": [
@@ -416,14 +447,5 @@
       "directory": "compatibility/gui3-containers-0.1.0-alpha.3"
     }
   ],
-  "held": [
-    {
-      "node": "N12",
-      "name": "@gui3/patterns",
-      "version": "0.1.0-alpha.1",
-      "reason": "Copied recipe H-1 keyboard navigation, H-2 scroll continuity, H-3 host styling. No previous working distribution identified.",
-      "devAtlasUrl": "https://drive.google.com/file/d/1OVr9ldZ3-8bhuhrP01JIW848TZoJIW4h/view",
-      "decisionUrl": "https://drive.google.com/file/d/1iJXHWsTTlXNTGuO0IDHEP-rxpdqbZP9T/view"
-    }
-  ]
+  "held": []
 }

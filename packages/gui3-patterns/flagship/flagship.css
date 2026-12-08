@@ -1,0 +1,33 @@
+html, body, #root { margin: 0; block-size: 100%; }
+body { overflow: hidden; }
+.gui3-root.flagship { display: grid; grid-template-rows: 35px minmax(0, 1fr) 22px; block-size: 100vh; min-block-size: 0; color: var(--gui3-editor-fg); background: var(--gui3-editor-bg); font: var(--gui3-font-size) / var(--gui3-line-height) var(--gui3-font-ui); }
+.flagship * { box-sizing: border-box; }
+.flagship [hidden] { display: none !important; }
+.flagship .g3af-titlebar { block-size: 35px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 12px; color: var(--gui3-title-fg); background: var(--gui3-title-bg); border-block-end: 1px solid var(--gui3-border); white-space: nowrap; overflow: hidden; }
+.flagship .g3af-titlebar span { color: var(--gui3-muted-fg); overflow: hidden; text-overflow: ellipsis; }
+.flagship .g3af-body { display: grid; grid-template-columns: 48px 320px minmax(0, 1fr) 280px; min-block-size: 0; min-inline-size: 0; }
+.flagship .g3af-body[data-explorer="false"] { grid-template-columns: 48px 0 minmax(0, 1fr) 280px; }
+.flagship .g3af-body[data-details="false"] { grid-template-columns: 48px 320px minmax(0, 1fr) 0; }
+.flagship .g3af-body[data-explorer="false"][data-details="false"] { grid-template-columns: 48px 0 minmax(0, 1fr) 0; }
+.flagship .g3af-activitybar { grid-column: 1; inline-size: 48px; background: var(--gui3-activity-bg); color: var(--gui3-activity-inactive-fg); border-inline-end: 1px solid var(--gui3-border); }
+.flagship .g3af-activitybar nav, .flagship nav.g3af-activitybar { display: flex; flex-direction: column; }
+.flagship .g3af-activitybar button { display: grid; place-items: center; inline-size: 48px; block-size: 48px; padding: 0; color: inherit; background: none; border: 0; border-inline-start: 2px solid transparent; cursor: pointer; }
+.flagship .g3af-activitybar button[aria-pressed="true"] { color: var(--gui3-activity-fg); border-inline-start-color: var(--gui3-activity-active-border); }
+.flagship .g3af-activitybar button:hover { color: var(--gui3-activity-fg); }
+.flagship .g3af-activitybar button:focus-visible, .flagship .g3af-body :focus-visible { outline: 2px solid var(--gui3-focus-ring); outline-offset: -2px; }
+.flagship .g3af-explorer { grid-column: 2; inline-size: 320px; display: flex; flex-direction: column; min-block-size: 0; overflow: hidden; background: var(--gui3-sidebar-bg); color: var(--gui3-sidebar-fg); border-inline-end: 1px solid var(--gui3-border); }
+.flagship .g3af-inspector { grid-column: 4; inline-size: 280px; display: flex; flex-direction: column; min-block-size: 0; overflow: auto; background: var(--gui3-sidebar-bg); color: var(--gui3-sidebar-fg); border-inline-start: 1px solid var(--gui3-border); }
+.flagship .g3af-explorer h2, .flagship .g3af-inspector h2 { display: flex; align-items: center; justify-content: space-between; flex: none; margin: 0; padding: 0 12px; min-block-size: var(--gui3-view-title-height); font-size: var(--gui3-font-size-small); letter-spacing: .04em; text-transform: uppercase; }
+.flagship .g3af-explorer .g3-md-tree { flex: 1 1 auto; min-block-size: 0; }
+.flagship .g3af-editor { grid-column: 3; display: flex; flex-direction: column; min-block-size: 0; min-inline-size: 0; overflow: hidden; background: var(--gui3-editor-bg); }
+.flagship-tab { flex: none; display: flex; block-size: var(--gui3-tab-height); background: var(--gui3-tab-inactive-bg); border-block-end: 1px solid var(--gui3-border); }
+.flagship-tab [role="tab"] { display: flex; align-items: center; padding: 0 12px; color: var(--gui3-tab-active-fg); background: var(--gui3-tab-active-bg); border-inline-end: 1px solid var(--gui3-border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flagship-editor-body { flex: 1 1 auto; min-block-size: 0; min-inline-size: 0; }
+.flagship .g3af-statusbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; color: var(--gui3-status-fg); background: var(--gui3-status-bg); border-block-start: 1px solid var(--gui3-border); font-size: var(--gui3-font-size-status); white-space: nowrap; overflow: hidden; }
+.flagship .g3af-statusbar footer, .flagship footer.g3af-statusbar { block-size: 22px; }
+
+/* v0.9.0 telemetry plate (?view=telemetry) */
+.flagship-telemetry { display: grid; gap: 12px; padding: 12px; overflow: auto; min-height: 0; }
+.flagship-telemetry-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; }
+.flagship-telemetry-grid { min-width: 0; overflow: auto; }
+@media (max-width: 960px) { .flagship-telemetry-row { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,106 @@
+/* @gui3/patterns MasterDetail. Inherits the host .gui3-root theme and density; it never pins data-gui3-theme. */
+:is(.gui3-root .g3-md, .g3-md.gui3-root) {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--gui3-border-width);
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+  color: var(--gui3-editor-fg);
+  background: var(--gui3-border);
+  font-family: var(--gui3-font-ui);
+  font-size: var(--gui3-font-size);
+  line-height: var(--gui3-line-height);
+}
+:is(.gui3-root .g3-md, .g3-md.gui3-root)[data-layout="split"] {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+:is(.gui3-root .g3-md, .g3-md.gui3-root)[data-layout="stacked"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+}
+.gui3-root .g3-md-master,
+.gui3-root .g3-md-detail {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  background: var(--gui3-editor-bg);
+}
+.gui3-root .g3-md-master {
+  overflow: hidden;
+}
+.gui3-root .g3-md-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gui3-space-2);
+  flex: none;
+  min-inline-size: 0;
+  min-block-size: var(--gui3-pane-header-height);
+  padding-inline: var(--gui3-space-3);
+  color: var(--gui3-sidebar-fg);
+  background: var(--gui3-sidebar-bg);
+  border-block-end: var(--gui3-border-width) solid var(--gui3-border);
+}
+.gui3-root .g3-md-heading strong {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gui3-root .g3-md-tree {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 30%;
+  min-block-size: 8rem;
+  min-inline-size: 0;
+  overflow: hidden;
+  color: var(--gui3-sidebar-fg);
+  background: var(--gui3-sidebar-bg);
+}
+.gui3-root .g3-md-tree > .gui3-field {
+  flex: none;
+  margin: var(--gui3-space-1) var(--gui3-space-2);
+}
+.gui3-root .g3-md-tree .g3-tree-slot {
+  flex: 1 1 0;
+  block-size: auto;
+  min-block-size: 0;
+}
+.gui3-root .g3-md-grid {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-block-size: 8rem;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+.gui3-root .g3-md-grid > * {
+  flex: 1 1 0;
+  block-size: auto;
+  min-block-size: 0;
+}
+.gui3-root .g3-md-empty {
+  margin: 0;
+  padding: var(--gui3-space-4);
+  color: var(--gui3-muted-fg);
+}
+.gui3-root .g3-md-detail > .g3-inspector {
+  flex: none;
+}
+.gui3-root .g3-md-detail .gui3-chart,
+.gui3-root .g3-md-detail [class*="gui3-chart"] {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+@media (forced-colors: active) {
+  :is(.gui3-root .g3-md, .g3-md.gui3-root) {
+    background: CanvasText;
+  }
+}

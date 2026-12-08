@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "node": "N12",
+  "package": "@gui3/patterns",
+  "version": "0.1.0-alpha.2",
+  "stage": "developer-candidate",
+  "holds": {
+    "H-1": "Tree keyboard navigation: onTreeCommand handles `focus` commands and keeps treeActiveId, so ArrowDown/Home/End move aria-activedescendant.",
+    "H-2": "Scroll continuity: master and detail stay mounted for split and stacked layouts; tree and grid scrollTop are remembered and re-applied after a layout change.",
+    "H-3": "Host styling: the root never sets data-gui3-theme or data-gui3-density unless the `theme`/`density` props are given."
+  },
+  "entries": [
+    {
+      "name": "MasterDetail",
+      "entry": ".",
+      "subpath": "./MasterDetail",
+      "kind": "component"
+    },
+    {
+      "name": "createSyntheticRegisters",
+      "entry": ".",
+      "subpath": "./fixtures",
+      "kind": "fixture"
+    },
+    {
+      "name": "resolveEffectiveLayout",
+      "entry": ".",
+      "subpath": "./state",
+      "kind": "mechanic"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "master-detail",
+      "name": "MasterDetail recipe",
+      "component": "MasterDetail",
+      "title": "Copyable MasterDetail: copy these files into a consumer and keep the relative imports",
+      "dependencies": [
+        "@gui3/charts",
+        "@gui3/forms",
+        "@gui3/primitives",
+        "@gui3/table",
+        "@gui3/tree",
+        "react"
+      ],
+      "fixtureSemantics": "createSyntheticRegisters(): 64 registers over 8 banks (IDs 0-63); each has 3 supply rails with a zero first sample, gaps and isolated samples. Synthetic data.",
+      "files": [
+        {
+          "path": "src/MasterDetail.tsx",
+          "sha256": "d91a58931886fa5f5dce437b7faf9c80f5d9427cfa76ee1033273f0298edc4b8"
+        },
+        {
+          "path": "src/registers.ts",
+          "sha256": "ba7d618048300a211626f187797085c9714a599ffbaae489fa76f70ac0319c33"
+        },
+        {
+          "path": "src/state.ts",
+          "sha256": "71c5e1241dbfe69f51256c8f94a0e91487e388636d85287c3d2e39d1d169f1cc"
+        },
+        {
+          "path": "src/styles.css",
+          "sha256": "a48a195c043bdfa841dbc8cae9e2418ddd243a53d8786b460b9524703240cd38"
+        }
+      ]
+    }
+  ]
+}

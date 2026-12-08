@@ -12,6 +12,8 @@ export interface EChartsType {
   isDisposed(): boolean;
   setOption(option: Record<string, unknown>, opts?: boolean | { notMerge?: boolean; lazyUpdate?: boolean; silent?: boolean; replaceMerge?: string | readonly string[] }): void;
   getOption(): Record<string, unknown>;
+  /** Offline instrumentation (canvas only): markers painted by the last render. */
+  getRenderedMarkers?(): Array<{ seriesIndex: number; x: number; y: number; radius: number; isolated: boolean }>;
   resize(opts?: { width?: number; height?: number }): void;
   dispatchAction(payload: Record<string, unknown>): void;
   on(eventName: string, handler: (params: Record<string, unknown>) => void): void;

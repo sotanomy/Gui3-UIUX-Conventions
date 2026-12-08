@@ -10,33 +10,64 @@ GUI3 is a VS Code–style workbench component library and a set of UI/UX convent
 
 <!-- gui3:readme-visual-showcase:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/hero-workbench-dark-modern.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/screenshots/hero-workbench-light-modern.png">
-  <img alt="GUI3 Component Atlas with the 35 px Title Bar, the 22 px Status Bar and the DataGrid specimen" src="docs/assets/screenshots/hero-workbench-dark-modern.png" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/hero-masterdetail-dark-1440-chromium.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/screenshots/hero-masterdetail-light-1440-chromium.png">
+  <img alt="@gui3/patterns MasterDetail register workbench in the @gui3/atlas-framework AtlasFrame: 48 px Activity Bar, 320 px Explorer tree, compact DataGrid, three-rail SVG LineChart, 280 px inspector and 22 px Status Bar" src="docs/assets/screenshots/hero-masterdetail-dark-1440-chromium.png" width="100%">
 </picture>
 
-| Specimen | Dark Modern | Light Modern | High contrast |
+**(a) MasterDetail engineering workbench** (`@gui3/patterns` + `@gui3/tree`, `@gui3/table`, `@gui3/charts`, `@gui3/forms` in `AtlasFrame`). Register `ID 0` is selected; the 960 px capture stacks master over detail.
+
+| One Dark Pro · 1440 px @2x · Chromium | GitHub Light Default · 1440 px @2x · Chromium | High Contrast Dark · 960 px · Firefox |
+| :--- | :--- | :--- |
+| ![MasterDetail, One Dark Pro, 1440 px, Chromium](docs/assets/screenshots/hero-masterdetail-dark-1440-chromium.png) | ![MasterDetail, GitHub Light Default, 1440 px, Chromium](docs/assets/screenshots/hero-masterdetail-light-1440-chromium.png) | ![MasterDetail, High Contrast Dark, 960 px, Firefox](docs/assets/screenshots/hero-masterdetail-hc-dark-960-firefox.png) |
+
+**(b) Workbench Reviewer** ([`/workbench-reviewer/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/workbench-reviewer/)): 64 WCAG contrast pairs across the four palettes and the Activity Bar geometry drawing plate.
+
+| Contrast · GitHub Light Default · Chromium | Geometry · One Dark Pro · Firefox |
+| :--- | :--- |
+| ![Workbench Reviewer contrast table, 1440 px, Chromium](docs/assets/screenshots/reviewer-contrast-light-1440-chromium.png) | ![Workbench Reviewer Activity Bar geometry, 1440 px, Firefox](docs/assets/screenshots/reviewer-geometry-dark-1440-firefox.png) |
+
+**(c) Two-level Nested Activity Bar and Container Workbench** ([`/containers/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/containers/), `@gui3/containers`).
+
+| Nested Activity Bar Atlas 0.1.0-alpha.5 · Chromium | Container Atlas · Firefox |
+| :--- | :--- |
+| ![Nested Activity Bar Atlas, 1440 px, Chromium](docs/assets/screenshots/containers-nested-activity-light-1440-chromium.png) | ![Container Atlas, 1440 px, Firefox](docs/assets/screenshots/containers-workbench-light-1440-firefox.png) |
+
+**(d) Engineering forms and the 8-bit register editor.** Before each capture the tool types `0x4000_00G0` into the `CTRL` `HexAddressField`, leaves the field and switches to React TSX and back: the draft is retained with `aria-invalid="true"` and the Status Bar reads **Draft problems 1**.
+
+| One Dark Pro · 1440 px @2x · Chromium | High Contrast Light · 1440 px @2x · Firefox | High Contrast Dark · 320 px · Chromium |
+| :--- | :--- | :--- |
+| ![HexAddressField invalid draft, One Dark Pro, 1440 px, Chromium](docs/assets/screenshots/forms-register-editor-dark-1440-chromium.png) | ![HexAddressField invalid draft, High Contrast Light, 1440 px, Firefox](docs/assets/screenshots/forms-register-editor-hc-light-1440-firefox.png) | ![HexAddressField invalid draft, High Contrast Dark, 320 px, Chromium](docs/assets/screenshots/forms-register-editor-hc-dark-320-chromium.png) |
+
+**(e) Telemetry:** a 50,000-sample three-rail Canvas `LineChart` (LTTB), a NoC topology `Heatmap` and a multi-selected compact `DataGrid`.
+
+| GitHub Light Default · 1440 px @2x · Chromium | High Contrast Dark · 1440 px @2x · Firefox | High Contrast Light · 960 px · Chromium | One Dark Pro · 320 px · Firefox |
 | :--- | :--- | :--- | :--- |
-| **Workbench bars and `CommandPalette` (`ID 0` command)** | ![Workbench bars, Dark Modern, 1440 px, Chromium](docs/assets/screenshots/workbench-bars-dark-modern-1440-chromium.png) | ![Workbench bars, Light Modern, 1440 px, Chromium](docs/assets/screenshots/workbench-bars-light-modern-1440-chromium.png) | ![Workbench bars, High Contrast Dark, 1440 px, Firefox](docs/assets/screenshots/workbench-bars-hc-dark-1440-firefox.png) |
-| **Engineering forms (`HexAddressField` invalid draft, `PropertyInspector`)** | ![HexAddressField invalid draft, Dark Modern, 1440 px, Chromium](docs/assets/screenshots/engineering-forms-dark-modern-1440-chromium.png) | ![PropertyInspector invalid, Light Modern, 1440 px, Chromium](docs/assets/screenshots/engineering-forms-light-modern-1440-chromium.png) | ![HexAddressField invalid draft, High Contrast Light, 960 px, Firefox](docs/assets/screenshots/engineering-forms-hc-light-960-firefox.png) |
-| **Telemetry (`LineChart`, `Heatmap`, 320 px reflow)** | ![LineChart inspected, Dark Modern, 1440 px, Chromium](docs/assets/screenshots/telemetry-charts-dark-modern-1440-chromium.png) | ![Heatmap, Light Modern, 1440 px, Chromium](docs/assets/screenshots/telemetry-charts-light-modern-1440-chromium.png) | ![LineChart, High Contrast Dark, 320 px, Firefox](docs/assets/screenshots/telemetry-charts-hc-dark-320-firefox.png) |
+| ![Telemetry plate, GitHub Light Default, 1440 px, Chromium](docs/assets/screenshots/telemetry-plate-light-1440-chromium.png) | ![Telemetry plate, High Contrast Dark, 1440 px, Firefox](docs/assets/screenshots/telemetry-plate-hc-dark-1440-firefox.png) | ![DataGrid multi-selected, High Contrast Light, 960 px, Chromium](docs/assets/screenshots/telemetry-grid-hc-light-960-chromium.png) | ![Telemetry plate, One Dark Pro, 320 px, Firefox](docs/assets/screenshots/telemetry-plate-dark-320-firefox.png) |
 <!-- gui3:readme-visual-showcase:end -->
 
-`npm run build:docs-and-screenshots` renders these PNGs from the live Component Atlas in headless Chromium and Firefox (no network access) and records their SHA-256 digests in [`docs/assets/screenshots/manifest.json`](docs/assets/screenshots/manifest.json). `npm run verify:all` refreshes them, and `tests/functional/readme-screenshots-freshness.test.mjs` fails when the README points at a missing, empty or stale image. Per-Issue screenshot strips for all four themes and three widths go to the orphan `ai-context` branch, not `main`.
+`npm run build:docs-and-screenshots` builds the offline Pages bundle, serves it from 127.0.0.1 with every other request blocked, runs each plate's state setup and captures it in headless Chromium and Firefox (1440 × 900 at `deviceScaleFactor: 2`, plus 960 px and 320 px). Every capture first passes the GOV-COV-001 anti-stub gate (`.g3af-frame` chrome at 35/48/320/280/22 px, rendered `<svg>`/`<canvas>` chart marks, multi-column `[role="gridcell"]` cells, no legacy `Row 0` / `Series 0` placeholder lists); [`manifest.json`](docs/assets/screenshots/manifest.json) records each SHA-256 and its gate facts, and `tests/functional/readme-screenshots-freshness.test.mjs` re-runs the gate live and fails on a missing, stale or stub image. Per-Issue screenshot strips go to the orphan `ai-context` branch, not `main`.
 
 ## Live Atlases on GitHub Pages
 
 | Route | What you can do there | Packages |
 | :--- | :--- | :--- |
-| [`/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/) | Four-theme playground with `#component=<id>&state=<id>` deep links, a `Ctrl+K` command palette, Live Preview / React TSX / GOV-COV-001 tabs, the package catalog and a five-journey self-test | `@gui3/atlas-framework`, `@gui3/tokens` |
-| [`/component-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/component-atlas/) | All 16 workbench and engineering specimens across 50 addressable states | `@gui3/atlas-framework` |
-| [`/containers/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/containers/) | Two-level Activity Bar, view groups, pinning and overflow scenarios | `@gui3/containers` |
-| [`/workbench-reviewer/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/workbench-reviewer/) | Contrast inspector, token explorer and icon atlas | `@gui3/tokens`, `@gui3/standards` |
-| [`/table-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/table-atlas/) | Dense register and telemetry `DataGrid` layouts and feature coverage | `@gui3/table` |
-| [`/qa-conformance/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/qa-conformance/) | QA conformance Atlas and the latest two-engine receipts (JSON) | `@gui3/qa`, `@gui3/lint` |
+| [`/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/) | Unified Workbench Portal: Code-OSS chrome, four themes, the 10 Atlases and every Component Atlas route, fully offline | `@gui3/atlas-framework`, `@gui3/tokens` |
+| [`/component-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/component-atlas/) | React 19 `AtlasFrame` workbench: 16 specimens and 50 `#component=<id>&state=<id>&theme=<id>` routes rendering real `@gui3/*` exports | `@gui3/atlas-framework` and all component packages |
+| [`/master-detail/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/master-detail/) | MasterDetail register workbench (`?theme=dark|light|hc-dark|hc-light`, `&view=telemetry` for the 50,000-sample plate) | `@gui3/patterns` |
+| [`/workbench-reviewer/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/workbench-reviewer/) | Contrast inspector, geometry plates, token explorer and icon atlas | `@gui3/tokens`, `@gui3/standards` |
+| [`/containers/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/containers/) | Nested Activity Bar Atlas 0.1.0-alpha.5, Container Atlas and START-HERE | `@gui3/containers` |
+| [`/forms-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/forms-atlas/) | N09 Forms Scenarios Atlas 0.1.0-alpha.2 | `@gui3/forms` |
+| [`/table-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/table-atlas/) | N10 Table Atlas 0.1.0-alpha.2 builder and review pages | `@gui3/table` |
+| [`/charts-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/charts-atlas/) | Charts Atlas 0.1.0 and the ECharts 5.6.1 offline SVG bridge Atlas | `@gui3/charts`, `@gui3/echarts-offline-bridge` |
+| [`/tree-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/tree-atlas/) | N08 Tree Atlas | `@gui3/tree` |
+| [`/primitives-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/primitives-atlas/) | N06 Primitives Atlas 0.1.0-alpha.2 and Scenario Atlas | `@gui3/patterns` | `0.1.0-alpha.2` | Selected working alpha | N12 `MasterDetail` (holds H-1..H-3 graduated in v0.9.0) and the register workbench flagship |
+| `@gui3/primitives` |
+| [`/tokens-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/tokens-atlas/) | N03 Tokens 0.4.0 Atlas | `@gui3/tokens` |
+| [`/qa-conformance/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/qa-conformance/) | N13 QA Conformance Atlas and the latest two-engine receipts (JSON) | `@gui3/qa`, `@gui3/lint` |
 | [`/standards/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/standards/) | Index of the Latest Standard package records | all |
 
-`npm run build:pages` assembles these routes into `_site/` (ignored by Git), and `.github/workflows/08-deploy-github-pages.yml` deploys it on every push to `main` and every release.
+`npm run build:pages` assembles these routes and `.nojekyll` into `_site/` (ignored by Git) with zero CDN or web-font references, rewrites repository `blob/main` links to local routes, and `npm run test:pages` crawls every page in Chromium and Firefox for 0 HTTP 404s, 0 external requests and 0 console errors, and `.github/workflows/08-deploy-github-pages.yml` deploys it on every push to `main` and every release.
 
 ## Quickstart
 
@@ -84,7 +115,7 @@ npm run verify:all
 | `@gui3/atlas-framework` | `0.1.0-alpha.1` | Selected working alpha | 16-component Atlas with `#component=<id>&state=<id>` routes and the actionable bars |
 | `@gui3/charts` | `0.1.0` | Mature pin | `LineChart`, `AreaChart`, `BarChart`, `ScatterChart`, `Sparkline`, `Heatmap` |
 | `@gui3/containers` | `0.1.0-alpha.5` | Selected working alpha | Two-level Activity Bar, `Tabs`, `CommandPalette`; shared hosts pin `0.1.0-alpha.3` |
-| `@gui3/echarts-offline-bridge` | `5.6.1` | Scoped SVG acceptance | Air-gapped SVG renderer peer for `@gui3/charts` |
+| `@gui3/echarts-offline-bridge` | `5.6.1` | Scoped SVG acceptance | Air-gapped SVG and Canvas renderer peer for `@gui3/charts`; isolated samples (F-1c) paint markers in both |
 | `@gui3/forms` | `0.1.0-alpha.2` | Selected working alpha | `HexAddressField`, `NumericField`, `ArrayField`, `PropertyInspector` |
 | `@gui3/lint` | `0.1.0` | Mature pin | ESLint and Stylelint token-scoping rules (`--max-warnings 0`) |
 | `@gui3/primitives` | `0.1.0-alpha.2` | Selected working alpha | Workbench controls (`IconButton`, `ToggleButton`, `SplitButton`, `Combobox`, `Popover`, `Tooltip`) |

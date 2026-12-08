@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "id": "gui3-v090-authentic-atlas-portal-and-readme-showcase",
+  "goal": {
+    "id": "gui3-v090-authentic-atlas-portal",
+    "outcome": "Ship GUI3 v0.9.0 on Project #7 (blueprint frontend-uiux): the authentic React 19 @gui3/atlas-framework workbench rendering real @gui3/* exports in all 16 specimens and 50 routes, a zero-CDN 10-Atlas offline GitHub Pages portal with zero dead links, graduated N12 MasterDetail, Charts F-1c and coverage F-03-006 holds, and a 2x HiDPI state-exercised README showcase behind a GOV-COV-001 anti-stub gate; Drive releases/latest advances to latest (v0.9.0) without POST /files.",
+    "success": [
+      "All 16 Component Atlas specimens and 50 #component&state&theme routes mount real compiled @gui3/* exports inside the React AtlasFrame (.g3af-frame 35/48/320/280/22 px) with no NOUNS placeholder stub.",
+      "npm run build:pages bundles 10 offline Atlases plus .nojekyll; npm run test:pages reports 0 HTTP 404s, 0 external requests and 0 console/page errors in Chromium and Firefox.",
+      "@gui3/patterns MasterDetail holds H-1..H-3, Charts F-1c (SVG and Canvas isolated-sample markers) and F-03-006 (v1.1.0 catalog ancestry) close with positive and deliberate-fault tests.",
+      "README.md shows 2x HiDPI state-exercised plates; readme-screenshots-freshness asserts the anti-stub gate; receipts/playwright-two-engine-v0.9.0.json and receipts/token-contrast-v0.9.0.json exist; v0.9.0 is released and Pages redeployed."
+    ]
+  },
+  "projects": [
+    7
+  ],
+  "project_roles": {
+    "delivery": 7,
+    "planning": 7
+  },
+  "board_profile": "lean-extendable",
+  "blueprint": "frontend-uiux",
+  "milestone": "v0.9.0 · Authentic @gui3/atlas-framework React Workbench, 10-Atlas Offline Portal, Hold Graduation & 2x HiDPI README Showcase",
+  "strategy": "critical-path",
+  "worker_scope": "project",
+  "parent_issue": false,
+  "delivery": {
+    "merge": "quorum-auto",
+    "release_tag": "v0.9.0"
+  },
+  "planning_schemes": [
+    "bottom-up",
+    "test-driven",
+    "contract-first",
+    "rolling-release"
+  ],
+  "preserved_paths": [
+    "AGENTS.md",
+    ".agent/CONSTITUTION.md",
+    "packages/*/AGENTS.md"
+  ],
+  "tasks": [
+    {
+      "key": "gui3-v090-a-authentic-react-atlas-workbench",
+      "tier": "L4",
+      "task_type": "feature",
+      "title": "[role:gui3-workbench-builder] Authentic React 19 @gui3/atlas-framework workbench and 16 real compiled @gui3/* specimens",
+      "stage": "build",
+      "complexity": "XL",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-atlas-framework/",
+        "tests/functional/authentic-atlas-specimens.test.mjs"
+      ],
+      "depends_on": [],
+      "acceptance": "node --test tests/functional/authentic-atlas-specimens.test.mjs: every one of the 50 routes mounts .g3af-frame with 35/48/320/280/22 px chrome and real @gui3/* DOM (gridcells, svg/canvas chart paths, HexAddressField aria-invalid retention); deliberate-fault fixtures (placeholder NOUNS, ID 0 falsy) are detected."
+    },
+    {
+      "key": "gui3-v090-b-ten-atlas-offline-pages-portal",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:cone-builder] Unified 10-Atlas offline GitHub Pages portal with zero dead links",
+      "stage": "build",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "site/",
+        "tools/pages/build-pages-bundle.mjs",
+        "tests/functional/github-pages-bundle.test.mjs"
+      ],
+      "depends_on": [],
+      "acceptance": "npm run build:pages && npm run test:pages: 10 Atlas routes plus .nojekyll, no cdn.tailwindcss.com/fonts.googleapis.com, no github.com/.../blob/... links, 0 404s, 0 external requests and 0 console errors in Chromium and Firefox."
+    },
+    {
+      "key": "gui3-v090-c-graduate-n12-f1c-f03006-holds",
+      "tier": "L4",
+      "task_type": "feature",
+      "title": "[role:cone-builder] Graduate held N12 MasterDetail, Charts F-1c and coverage ancestry F-03-006",
+      "stage": "build",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-patterns/",
+        "packages/gui3-charts/",
+        "packages/gui3-echarts-offline-bridge/",
+        "tools/conformance/",
+        "tests/functional/hold-graduations-v090.test.mjs"
+      ],
+      "depends_on": [],
+      "acceptance": "node --test tests/functional/hold-graduations-v090.test.mjs: MasterDetail keeps ID 0, scroll, expansion and Escape focus across 1440/960/320 px and 4 themes; isolated samples incl. 0 between gaps show markers in SVG and Canvas; coverage replay binds catalog v1.1.0; each has a deliberate-fault twin."
+    },
+    {
+      "key": "gui3-v090-d-hidpi-readme-showcase-and-release",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:release-captain] 2x HiDPI state-exercised README showcase, GOV-COV-001 anti-stub gate, Pages deploy and Drive latest (v0.9.0)",
+      "stage": "release",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "README.md",
+        "docs/assets/screenshots/",
+        "tools/docs/update-readme-screenshots.mjs",
+        "tests/functional/readme-screenshots-freshness.test.mjs",
+        "receipts/",
+        "plans/v0.9.0-gui3-authentic-atlas-portal-and-readme-showcase.plan.json",
+        ".github/gdrive-sync.json",
+        "package.json",
+        "CHANGELOG.md"
+      ],
+      "depends_on": [
+        "gui3-v090-a-authentic-react-atlas-workbench",
+        "gui3-v090-b-ten-atlas-offline-pages-portal",
+        "gui3-v090-c-graduate-n12-f1c-f03006-holds"
+      ],
+      "acceptance": "npm run verify:all and python3 -m unittest discover -s tests/multiagent -v pass; anti-stub gate green; v0.9.0 tag and release exist; Pages redeployed; Drive latest reads latest (v0.9.0)."
+    }
+  ]
+}

@@ -1,5 +1,30 @@
 # Changelog
 
+## v0.9.0 · Authentic @gui3/atlas-framework React Workbench, 10-Atlas Offline Portal, Hold Graduation & 2x HiDPI README Showcase
+
+Plan: [`plans/v0.9.0-gui3-authentic-atlas-portal-and-readme-showcase.plan.json`](plans/v0.9.0-gui3-authentic-atlas-portal-and-readme-showcase.plan.json) on Personal GitHub Project #7 (blueprint `frontend-uiux`, milestone v0.9.0, Issues #177 to #180), executed as a 2-wave critical-path DAG with disjoint Wave-1 write cones. `AGENTS.md`, `.agent/CONSTITUTION.md` and every `packages/*/AGENTS.md` are unchanged.
+
+### Wave 1 · Leaf A: authentic React 19 Component Atlas (#177)
+- `packages/gui3-atlas-framework/component-atlas/react/` replaces the vanilla-DOM Live preview stub (the `Row 0/1/2`, `Series 0/1/2`, `Item 0/1/2` lists) with a React 19 `AtlasFrame` workbench: 35 px title bar (sidebar toggle, back/forward, `Ctrl+K` `CommandPalette` that is `ID 0` safe and returns focus on `Escape`, four-theme and compact/comfortable/touch density switchers), 48 px activity bar with the embedded AtlasCustomIcons WOFF2 and a 2 px active border, 320 px filterable explorer with collapsible groups, 35 px Live preview / React TSX / GOV-COV-001 States tabs with a breadcrumb, 280 px inspector and 22 px status bar.
+- All 16 specimens and 50 `#component=<id>&state=<id>&theme=<id>` routes mount real `@gui3/*` exports compiled from package source with esbuild (`node packages/gui3-atlas-framework/component-atlas/react/build.mjs`): primitives, `Tabs`, `CommandPalette`, the ArtCraft `Tree`, `NumericField`, `HexAddressField` (8-bit register bank, invalid drafts kept across tab and route switches), `ArrayField`, `PropertyInspector`, the compact 32 px `DataGrid` with a 40 px toolbar and multi-select, and SVG + Canvas `LineChart` and `Heatmap`. The old shell stays reachable with `?registry=stub`.
+- `tests/functional/authentic-atlas-specimens.test.mjs` walks all 50 routes in Chromium and Firefox (0 external requests, 0 console errors) and proves five deliberate faults (placeholder list, `ID 0` falsy, dropped draft, geometry drift, single-column grid) fail the shared checker.
+
+### Wave 1 · Leaf B: 10-Atlas offline GitHub Pages portal (#178)
+- `site/index.html` is a zero-CDN Unified Workbench Portal in `@gui3/atlas-framework` chrome with `@gui3/tokens` themes and the AtlasCustomIcons WOFF2.
+- `npm run build:pages` bundles `/component-atlas/`, `/workbench-reviewer/`, `/containers/` (Nested Activity Bar Atlas 0.1.0-alpha.5 and Container Atlas), `/forms-atlas/`, `/table-atlas/`, `/charts-atlas/` (Charts Atlas and ECharts 5.6.1 bridge), `/tree-atlas/`, `/primitives-atlas/`, `/tokens-atlas/`, `/qa-conformance/` (with receipts), `/master-detail/` and `.nojekyll`. Repository `blob/main` links are rewritten to local routes, and the build fails on forbidden CDN or web-font hosts, load-time external references or dead local links.
+- `npm run test:pages` crawls every route and local link in Chromium and Firefox: 0 HTTP 404s, 0 external requests, 0 console and page errors, plus deliberate-fault fixtures.
+
+### Wave 1 · Leaf C: hold graduations (#179)
+- New `@gui3/patterns` 0.1.0-alpha.2 graduates N12 MasterDetail holds H-1..H-3 (entity `ID 0`, scroll offset, tree expansion, `Escape` focus return, four-theme token inheritance at 1440, 960 and 320 px) and ships the register workbench flagship (`packages/gui3-patterns/flagship/build.mjs`; `?view=telemetry` adds the 50,000-sample plate). It moves from `held` to `packages` in `config/package-catalog.json`.
+- Charts F-1c: the offline ECharts bridge's Canvas renderer now paints isolated samples (including `0` between gaps, leading and terminal) like SVG, and its LTTB downsampler keeps them.
+- F-03-006: `tools/conformance/coverage-replay.mjs` binds the gui3-conventions-coverage replay to the frozen v1.1.0 catalog (commit, tree, manifest and index hashes, ancestry) and rejects the stale v1.0.0 binding.
+- `tests/functional/hold-graduations-v090.test.mjs` (27 cases, Chromium and Firefox) covers each hold with positive and deliberate-fault cases. `npm run verify:v090-gates` runs it with the Leaf A suite and is part of `verify:all`.
+
+### Wave 2 · 2x HiDPI README showcase and anti-stub gate (#180)
+- `tools/docs/update-readme-screenshots.mjs` builds the Pages bundle, serves it offline and runs each plate's state setup before capturing 14 PNGs at 1440 × 900 `deviceScaleFactor: 2` plus 960 px and 320 px, across both engines and all four Code-OSS themes: (a) MasterDetail hero, (b) Workbench Reviewer, (c) Nested Activity Bar and Container Workbench, (d) the 8-bit register editor with the retained `0x4000_00G0` draft and **Draft problems 1**, (e) the 50,000-sample telemetry plate.
+- `tests/functional/readme-screenshots-freshness.test.mjs` enforces the GOV-COV-001 anti-stub gate: `.g3af-frame` chrome at 35/48/320/280/22 px, rendered `<svg>`/`<canvas>` marks, multi-column `[role="gridcell"]` cells, the retained draft and no legacy placeholder lists, both on recorded manifest facts and live in Chromium, with deliberate faults.
+- Receipts: `receipts/playwright-two-engine-v0.9.0.json` and `receipts/token-contrast-v0.9.0.json`.
+
 ## v0.8.0 · Auto-Updated Visual README Screenshots, Interactive GitHub Pages Demo Portal & Instant Drive latest Sync
 
 Plan: [`plans/v0.8.0-gui3-visual-readme-and-github-pages-demo.plan.json`](plans/v0.8.0-gui3-visual-readme-and-github-pages-demo.plan.json) on the dedicated Personal GitHub Project #7 "GUI3 UI/UX Conventions" (milestone v0.8.0, Issues #173 to #176). Uses github-multiagent v0.16.1 (`pages-deploy` workflow type, README showcase gate, 10-minute hub drift poll).
