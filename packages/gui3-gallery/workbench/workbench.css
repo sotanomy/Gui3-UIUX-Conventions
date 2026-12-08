@@ -169,3 +169,26 @@
 html, body { overflow: hidden; }
 /* Symbol sprites that specimen scripts attach to the real document body take no layout space. */
 body > svg { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
+/* v0.11.0 · GUI3 UI-UX Containers directory (/uiux-containers/) */
+.g3uc { display: flex; flex-direction: column; gap: var(--gui3-space-3); padding: var(--gui3-space-4) var(--gui3-space-5); min-width: 0; }
+.g3uc-title { font-size: var(--gui3-font-size); font-weight: 600; margin: 0 0 var(--gui3-space-2); }
+.g3uc-tabs { display: flex; flex-wrap: wrap; gap: var(--gui3-space-1); }
+.g3uc-tabs [role="tab"][aria-selected="true"] { background: var(--gui3-selection-bg); color: var(--gui3-selection-fg); }
+.g3uc-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gui3-space-2); }
+.g3uc-filters input { flex: 1 1 12em; min-width: 0; }
+.g3uc-count { color: var(--gui3-muted-fg); }
+.g3uc-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--gui3-space-4); min-width: 0; }
+.g3uc-list { max-height: 70vh; overflow: auto; border: var(--gui3-border-width) solid var(--gui3-border); min-width: 0; }
+.g3uc-list:focus-visible { outline: var(--gui3-focus-width) solid var(--gui3-focus-ring); outline-offset: calc(0em - var(--gui3-focus-width)); }
+.g3uc-list [role="option"] { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--gui3-space-2); padding: var(--gui3-space-1) var(--gui3-space-2); cursor: pointer; border-bottom: var(--gui3-border-width) solid var(--gui3-border); }
+.g3uc-list [role="option"][data-cursor="true"] { outline: var(--gui3-focus-width) solid var(--gui3-focus-ring); outline-offset: calc(0em - var(--gui3-focus-width)); }
+.g3uc-list [role="option"][aria-selected="true"] { background: var(--gui3-selection-bg); color: var(--gui3-selection-fg); }
+.g3uc-row-title { font-weight: 600; overflow-wrap: anywhere; }
+.g3uc-row-meta { grid-column: 1; font-size: var(--gui3-font-size-small); overflow-wrap: anywhere; }
+.g3uc-list [role="option"] > .gui3-badge, .g3uc-list [role="option"] > span:last-child { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.g3uc-detail { min-width: 0; }
+.g3uc-playground { display: flex; flex-direction: column; gap: var(--gui3-space-2); height: 26em; min-width: 0; border: var(--gui3-border-width) solid var(--gui3-border); }
+.g3uc-playground > .g3-workbench { flex: 1; min-height: 0; }
+.g3uc-pg-side, .g3uc-pg-editor { padding: var(--gui3-space-2); display: flex; flex-wrap: wrap; gap: var(--gui3-space-2); align-items: center; }
+.g3uc-pg-log { margin: 0; padding: 0 var(--gui3-space-2) var(--gui3-space-2); font-size: var(--gui3-font-size-small); }
+@media (max-width: 60em) { .g3uc-body { grid-template-columns: minmax(0, 1fr); } }

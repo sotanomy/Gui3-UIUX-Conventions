@@ -1,0 +1,5227 @@
+{
+  "schemaVersion": 1,
+  "generator": "tools/containers/build-uiux-containers-catalog.mjs",
+  "sources": {
+    "registry": {
+      "path": "packages/gui3-containers/registry/containers.registry.json",
+      "sha256": "ff9a524af075805ddce51edec5a70848c2d7a891b281861dbf147622ab946cfd"
+    },
+    "catalog": {
+      "path": "source-kits/gui3-atlas-container-catalog-dev-preview-2026-12-02-56faffbb/demo/container-catalog-qa/catalog.json",
+      "sha256": "d779c46547c380bff6b8fd82e5a0fed40b0ac39b6ffa061fb94198e95425aa0f",
+      "referenceRevision": "efb59d5a5946c60aa657b82ed2d9f5fc12949515",
+      "referenceHtmlSha256": "73037255f897a5ac2cf05b5e8410d47e9107e2c028fcf139618edbb392557bfe"
+    }
+  },
+  "summary": {
+    "package": "@gui3/containers@0.2.0",
+    "compatibility": "@gui3/containers@0.1.0-alpha.3",
+    "n07Implemented": 21,
+    "tier2PlannedV0120": 8,
+    "canonicalShells": 29,
+    "patterns": 20,
+    "patternsCovered": 20,
+    "catalogTotal": 213,
+    "referenceContainers": 203,
+    "authoredStates": 915,
+    "liveLabs": 10,
+    "chipGwMappings": 54,
+    "byStatus": {
+      "implemented": 150,
+      "planned-v0.12.0": 42,
+      "delegated-feature-pkg": 21
+    },
+    "collections": {
+      "codeoss": {
+        "count": 41,
+        "states": 250,
+        "liveLabs": 0
+      },
+      "design": {
+        "count": 90,
+        "states": 343,
+        "liveLabs": 0
+      },
+      "trace": {
+        "count": 40,
+        "states": 181,
+        "liveLabs": 0
+      },
+      "communication": {
+        "count": 29,
+        "states": 132,
+        "liveLabs": 0
+      },
+      "engineering": {
+        "count": 8,
+        "states": 0,
+        "liveLabs": 8
+      },
+      "artcraft": {
+        "count": 2,
+        "states": 0,
+        "liveLabs": 2
+      },
+      "templates": {
+        "count": 3,
+        "states": 9,
+        "liveLabs": 0
+      }
+    }
+  },
+  "shells": [
+    {
+      "id": "n07.sidebar-view-frame",
+      "name": "SidebarViewFrame",
+      "status": "implemented",
+      "tier": "N07-base",
+      "kind": "component",
+      "since": "0.1.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "sidebar",
+        "tree",
+        "layers"
+      ],
+      "route": "#container=n07.sidebar-view-frame",
+      "catalogEntries": 32
+    },
+    {
+      "id": "n07.split-pane",
+      "name": "SplitPane",
+      "status": "implemented",
+      "tier": "N07-base",
+      "kind": "component",
+      "since": "0.1.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "editor",
+        "panel"
+      ],
+      "route": "#container=n07.split-pane",
+      "catalogEntries": 3
+    },
+    {
+      "id": "n07.toolbar",
+      "name": "Toolbar",
+      "status": "implemented",
+      "tier": "N07-base",
+      "kind": "component",
+      "since": "0.1.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "toolbar"
+      ],
+      "route": "#container=n07.toolbar",
+      "catalogEntries": 8
+    },
+    {
+      "id": "n07.action-bar",
+      "name": "ActionBar",
+      "status": "implemented",
+      "tier": "N07-base",
+      "kind": "alias",
+      "aliasOf": "Toolbar",
+      "since": "0.1.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "toolbar"
+      ],
+      "route": "#container=n07.action-bar",
+      "catalogEntries": 4
+    },
+    {
+      "id": "n07.collapsible-section",
+      "name": "CollapsibleSection",
+      "status": "implemented",
+      "tier": "N07-base",
+      "kind": "component",
+      "since": "0.1.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "tree",
+        "panel"
+      ],
+      "route": "#container=n07.collapsible-section",
+      "catalogEntries": 2
+    },
+    {
+      "id": "n07.tabs",
+      "name": "Tabs",
+      "status": "implemented",
+      "tier": "N07-base",
+      "kind": "component",
+      "since": "0.1.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "tabs"
+      ],
+      "route": "#container=n07.tabs",
+      "catalogEntries": 2
+    },
+    {
+      "id": "n07.card",
+      "name": "Card",
+      "status": "implemented",
+      "tier": "N07-base",
+      "kind": "component",
+      "since": "0.1.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "panel",
+        "notification"
+      ],
+      "route": "#container=n07.card",
+      "catalogEntries": 10
+    },
+    {
+      "id": "n07.scroll-area",
+      "name": "ScrollArea",
+      "status": "implemented",
+      "tier": "N07-base",
+      "kind": "component",
+      "since": "0.1.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "table",
+        "chat"
+      ],
+      "route": "#container=n07.scroll-area",
+      "catalogEntries": 7
+    },
+    {
+      "id": "n07.modal",
+      "name": "Modal",
+      "status": "implemented",
+      "tier": "N07-base",
+      "kind": "component",
+      "since": "0.1.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "dialog"
+      ],
+      "route": "#container=n07.modal",
+      "catalogEntries": 19
+    },
+    {
+      "id": "n07.drawer",
+      "name": "Drawer",
+      "status": "implemented",
+      "tier": "N07-base",
+      "kind": "component",
+      "since": "0.1.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "dialog",
+        "panel"
+      ],
+      "route": "#container=n07.drawer",
+      "catalogEntries": 0
+    },
+    {
+      "id": "n07.preview-modal",
+      "name": "PreviewModal",
+      "status": "implemented",
+      "tier": "N07-base",
+      "kind": "component",
+      "since": "0.1.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "dialog",
+        "canvas"
+      ],
+      "route": "#container=n07.preview-modal",
+      "catalogEntries": 1
+    },
+    {
+      "id": "n07.command-palette",
+      "name": "CommandPalette",
+      "status": "implemented",
+      "tier": "N07-base",
+      "kind": "component",
+      "since": "0.1.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "quickpick"
+      ],
+      "route": "#container=n07.command-palette",
+      "catalogEntries": 1
+    },
+    {
+      "id": "n07.nested-activity-bar",
+      "name": "NestedActivityBar",
+      "status": "implemented",
+      "tier": "N07-base",
+      "kind": "component",
+      "since": "0.1.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "activity"
+      ],
+      "route": "#container=n07.nested-activity-bar",
+      "catalogEntries": 1
+    },
+    {
+      "id": "n07.workbench-shell",
+      "name": "WorkbenchShell",
+      "status": "implemented",
+      "tier": "tier-1-core-workbench",
+      "kind": "component",
+      "since": "0.2.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "editor",
+        "sidebar",
+        "panel",
+        "activity",
+        "status"
+      ],
+      "route": "#container=n07.workbench-shell",
+      "catalogEntries": 1
+    },
+    {
+      "id": "n07.title-bar",
+      "name": "TitleBar",
+      "status": "implemented",
+      "tier": "tier-1-core-workbench",
+      "kind": "component",
+      "since": "0.2.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "toolbar"
+      ],
+      "route": "#container=n07.title-bar",
+      "catalogEntries": 1
+    },
+    {
+      "id": "n07.status-bar",
+      "name": "StatusBar",
+      "status": "implemented",
+      "tier": "tier-1-core-workbench",
+      "kind": "component",
+      "since": "0.2.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "status"
+      ],
+      "route": "#container=n07.status-bar",
+      "catalogEntries": 1
+    },
+    {
+      "id": "n07.activity-bar",
+      "name": "ActivityBar",
+      "status": "implemented",
+      "tier": "tier-1-core-workbench",
+      "kind": "component",
+      "since": "0.2.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "activity"
+      ],
+      "route": "#container=n07.activity-bar",
+      "catalogEntries": 3
+    },
+    {
+      "id": "n07.dock-panel",
+      "name": "DockPanel",
+      "status": "implemented",
+      "tier": "tier-1-core-workbench",
+      "kind": "component",
+      "since": "0.2.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "panel",
+        "tabs",
+        "terminal"
+      ],
+      "route": "#container=n07.dock-panel",
+      "catalogEntries": 38
+    },
+    {
+      "id": "n07.editor-group-container",
+      "name": "EditorGroupContainer",
+      "status": "implemented",
+      "tier": "tier-1-core-workbench",
+      "kind": "component",
+      "since": "0.2.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "editor",
+        "tabs"
+      ],
+      "route": "#container=n07.editor-group-container",
+      "catalogEntries": 7
+    },
+    {
+      "id": "n07.context-menu",
+      "name": "ContextMenu",
+      "status": "implemented",
+      "tier": "tier-1-core-workbench",
+      "kind": "component",
+      "members": [
+        "MenuBar"
+      ],
+      "since": "0.2.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "menu"
+      ],
+      "route": "#container=n07.context-menu",
+      "catalogEntries": 21
+    },
+    {
+      "id": "n07.quick-pick",
+      "name": "QuickPick",
+      "status": "implemented",
+      "tier": "tier-1-core-workbench",
+      "kind": "component",
+      "since": "0.2.0",
+      "package": "@gui3/containers@0.2.0",
+      "patterns": [
+        "quickpick"
+      ],
+      "route": "#container=n07.quick-pick",
+      "catalogEntries": 9
+    },
+    {
+      "id": "tier2.breadcrumbs-bar",
+      "name": "BreadcrumbsBar",
+      "status": "planned-v0.12.0",
+      "tier": "tier-2-specialized-workspace-frame",
+      "kind": "component",
+      "since": "0.12.0",
+      "package": "@gui3/containers@0.3.0",
+      "patterns": [
+        "toolbar"
+      ],
+      "summary": "Path breadcrumbs with per-segment pickers, overflow and keyboard traversal above an editor or view.",
+      "route": "#container=tier2.breadcrumbs-bar",
+      "catalogEntries": 1
+    },
+    {
+      "id": "tier2.floating-palette",
+      "name": "FloatingPalette",
+      "status": "planned-v0.12.0",
+      "tier": "tier-2-specialized-workspace-frame",
+      "kind": "component",
+      "since": "0.12.0",
+      "package": "@gui3/containers@0.3.0",
+      "patterns": [
+        "toolbar",
+        "panel"
+      ],
+      "summary": "Draggable, dockable tool or property palette that floats over a canvas and snaps to workspace edges.",
+      "route": "#container=tier2.floating-palette",
+      "catalogEntries": 1
+    },
+    {
+      "id": "tier2.find-widget",
+      "name": "FindWidget",
+      "status": "planned-v0.12.0",
+      "tier": "tier-2-specialized-workspace-frame",
+      "kind": "component",
+      "since": "0.12.0",
+      "package": "@gui3/containers@0.3.0",
+      "patterns": [
+        "quickpick"
+      ],
+      "summary": "Inline find/replace overlay anchored to an editor or viewport with match count and option toggles.",
+      "route": "#container=tier2.find-widget",
+      "catalogEntries": 1
+    },
+    {
+      "id": "tier2.notification-center",
+      "name": "NotificationCenter",
+      "status": "planned-v0.12.0",
+      "tier": "tier-2-specialized-workspace-frame",
+      "kind": "component",
+      "since": "0.12.0",
+      "package": "@gui3/containers@0.3.0",
+      "patterns": [
+        "notification"
+      ],
+      "summary": "Toast stack plus notification center with severity, progress, actions and do-not-disturb.",
+      "route": "#container=tier2.notification-center",
+      "catalogEntries": 1
+    },
+    {
+      "id": "tier2.canvas-viewport-frame",
+      "name": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "tier": "tier-2-specialized-workspace-frame",
+      "kind": "component",
+      "since": "0.12.0",
+      "package": "@gui3/containers@0.3.0",
+      "patterns": [
+        "canvas",
+        "layers"
+      ],
+      "summary": "Pannable, zoomable canvas viewport with rulers, selection overlay and minimap slots.",
+      "route": "#container=tier2.canvas-viewport-frame",
+      "catalogEntries": 15
+    },
+    {
+      "id": "tier2.timeline-viewport-frame",
+      "name": "TimelineViewportFrame",
+      "status": "planned-v0.12.0",
+      "tier": "tier-2-specialized-workspace-frame",
+      "kind": "component",
+      "since": "0.12.0",
+      "package": "@gui3/containers@0.3.0",
+      "patterns": [
+        "timeline"
+      ],
+      "summary": "Time-axis viewport with lanes, cursors, markers, range selection and synchronized zoom.",
+      "route": "#container=tier2.timeline-viewport-frame",
+      "catalogEntries": 10
+    },
+    {
+      "id": "tier2.terminal-output-frame",
+      "name": "TerminalOutputFrame",
+      "status": "planned-v0.12.0",
+      "tier": "tier-2-specialized-workspace-frame",
+      "kind": "component",
+      "since": "0.12.0",
+      "package": "@gui3/containers@0.3.0",
+      "patterns": [
+        "terminal"
+      ],
+      "summary": "Terminal and output channel host with scrollback, link detection slots and channel switching.",
+      "route": "#container=tier2.terminal-output-frame",
+      "catalogEntries": 6
+    },
+    {
+      "id": "tier2.conversation-thread-frame",
+      "name": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "tier": "tier-2-specialized-workspace-frame",
+      "kind": "component",
+      "since": "0.12.0",
+      "package": "@gui3/containers@0.3.0",
+      "patterns": [
+        "chat",
+        "composer",
+        "thread"
+      ],
+      "summary": "Message viewport, thread pane and composer slots for chat and agent conversations.",
+      "route": "#container=tier2.conversation-thread-frame",
+      "catalogEntries": 7
+    }
+  ],
+  "entries": [
+    {
+      "id": "codeoss.title-bar",
+      "title": "Title Bar",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focused",
+        "narrow"
+      ],
+      "shell": "n07.title-bar",
+      "shellName": "TitleBar",
+      "status": "implemented",
+      "description": "Hosts window identity, workspace command entry and layout controls.",
+      "route": "#container=codeoss.title-bar"
+    },
+    {
+      "id": "codeoss.status-bar",
+      "title": "Status Bar",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "status",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "progress",
+        "warning",
+        "error",
+        "hidden"
+      ],
+      "shell": "n07.status-bar",
+      "shellName": "StatusBar",
+      "status": "implemented",
+      "description": "Compact workspace status and contextual actions at the bottom of the workbench.",
+      "route": "#container=codeoss.status-bar"
+    },
+    {
+      "id": "codeoss.activity-bar",
+      "title": "Activity Bar",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "activity",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "active",
+        "keyboard-focus",
+        "badge",
+        "overflow",
+        "hidden"
+      ],
+      "shell": "n07.activity-bar",
+      "shellName": "ActivityBar",
+      "status": "implemented",
+      "description": "Navigation items select a View Container, normally exposing its Views in the Primary Sidebar.",
+      "route": "#container=codeoss.activity-bar"
+    },
+    {
+      "id": "gui3.nested-activity",
+      "title": "Nested activity bars",
+      "collection": "engineering",
+      "author": "GUI3",
+      "pattern": "activity",
+      "kind": "live-lab",
+      "states": 0,
+      "authoredStateIds": [],
+      "shell": "n07.nested-activity-bar",
+      "shellName": "NestedActivityBar",
+      "status": "implemented",
+      "description": "A vertical workspace rail owns a horizontal row of views for each activity.",
+      "route": "#container=gui3.nested-activity"
+    },
+    {
+      "id": "codeoss.command-palette",
+      "title": "Command Palette",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "filtering",
+        "focused-result",
+        "no-results"
+      ],
+      "shell": "n07.command-palette",
+      "shellName": "CommandPalette",
+      "status": "implemented",
+      "description": "A searchable command surface.",
+      "route": "#container=codeoss.command-palette"
+    },
+    {
+      "id": "gui3.topology-canvas",
+      "title": "Topology canvas & node inspector",
+      "collection": "engineering",
+      "author": "GUI3",
+      "pattern": "canvas",
+      "kind": "live-lab",
+      "states": 0,
+      "authoredStateIds": [],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Follow connections between a client, gateway and two downstream nodes.",
+      "route": "#container=gui3.topology-canvas"
+    },
+    {
+      "id": "gui3.sequence-lanes",
+      "title": "Sequence lanes & step inspector",
+      "collection": "engineering",
+      "author": "GUI3",
+      "pattern": "timeline",
+      "kind": "live-lab",
+      "states": 0,
+      "authoredStateIds": [],
+      "shell": "tier2.timeline-viewport-frame",
+      "shellName": "TimelineViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Walk a request across four participants and inspect each message in order.",
+      "route": "#container=gui3.sequence-lanes"
+    },
+    {
+      "id": "gui3.simulator-console",
+      "title": "Simulator console & event log",
+      "collection": "engineering",
+      "author": "GUI3",
+      "pattern": "panel",
+      "kind": "live-lab",
+      "states": 0,
+      "authoredStateIds": [],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Run a bounded sample against a configurable queue and inspect accepted and deferred work.",
+      "route": "#container=gui3.simulator-console"
+    },
+    {
+      "id": "artcraft.layer-stack",
+      "title": "Layer stack & composition",
+      "collection": "artcraft",
+      "author": "ArtCraft study",
+      "pattern": "layers",
+      "kind": "live-lab",
+      "states": 0,
+      "authoredStateIds": [],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "Select, hide and reorder image layers while watching the composed scene.",
+      "route": "#container=artcraft.layer-stack"
+    },
+    {
+      "id": "artcraft.shot-framer",
+      "title": "Shot framer & camera presets",
+      "collection": "artcraft",
+      "author": "ArtCraft study",
+      "pattern": "canvas",
+      "kind": "live-lab",
+      "states": 0,
+      "authoredStateIds": [],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Frame one scene with camera presets, horizontal pan and a saved shot.",
+      "route": "#container=artcraft.shot-framer"
+    },
+    {
+      "id": "codeoss.workbench",
+      "title": "Workbench",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "editor",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "narrow",
+        "sidebar-hidden",
+        "panel-hidden",
+        "focused-region"
+      ],
+      "shell": "n07.workbench-shell",
+      "shellName": "WorkbenchShell",
+      "status": "implemented",
+      "description": "The overall window composition that allocates navigation, editing, auxiliary views and status.",
+      "route": "#container=codeoss.workbench"
+    },
+    {
+      "id": "codeoss.primary-sidebar",
+      "title": "Primary Sidebar",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 8,
+      "authoredStateIds": [
+        "default",
+        "expanded",
+        "collapsed",
+        "narrow",
+        "multiple-views",
+        "single-view",
+        "empty",
+        "loading"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Hosts one or more related Views in the selected View Container.",
+      "route": "#container=codeoss.primary-sidebar"
+    },
+    {
+      "id": "codeoss.secondary-sidebar",
+      "title": "Secondary Sidebar",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "visible",
+        "hidden",
+        "narrow",
+        "relocated-view"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "An auxiliary location for user-arranged Views and View Containers.",
+      "route": "#container=codeoss.secondary-sidebar"
+    },
+    {
+      "id": "codeoss.view-container",
+      "title": "View Container",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "selected",
+        "unselected",
+        "single-view",
+        "multiple-views",
+        "moved"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "A named parent that groups Views and is represented by a navigation item or panel tab.",
+      "route": "#container=codeoss.view-container"
+    },
+    {
+      "id": "codeoss.view",
+      "title": "View",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "expanded",
+        "collapsed",
+        "empty",
+        "loading",
+        "error",
+        "moved"
+      ],
+      "shell": "n07.collapsible-section",
+      "shellName": "CollapsibleSection",
+      "status": "implemented",
+      "description": "A content surface in a sidebar or panel: Tree View, Welcome View, or Webview View.",
+      "route": "#container=codeoss.view"
+    },
+    {
+      "id": "codeoss.tree-view",
+      "title": "Tree View",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "tree",
+      "kind": "reference",
+      "states": 8,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "selected",
+        "focused",
+        "expanded",
+        "collapsed",
+        "empty",
+        "loading"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "Hierarchical or list data backed by a TreeDataProvider.",
+      "route": "#container=codeoss.tree-view"
+    },
+    {
+      "id": "codeoss.view-actions",
+      "title": "View Actions",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "overflow-open",
+        "context-hidden"
+      ],
+      "shell": "n07.action-bar",
+      "shellName": "ActionBar",
+      "status": "implemented",
+      "description": "Commands scoped to a View or its items.",
+      "route": "#container=codeoss.view-actions"
+    },
+    {
+      "id": "codeoss.editor-area",
+      "title": "Editor Area",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "editor",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "single-group",
+        "split-group",
+        "empty",
+        "active",
+        "inactive",
+        "narrow"
+      ],
+      "shell": "n07.editor-group-container",
+      "shellName": "EditorGroupContainer",
+      "status": "implemented",
+      "description": "One or more Editor Groups hold editors, custom editors, and webview panels.",
+      "route": "#container=codeoss.editor-area"
+    },
+    {
+      "id": "codeoss.editor-actions",
+      "title": "Editor Actions",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "disabled",
+        "overflow-open",
+        "context-hidden"
+      ],
+      "shell": "n07.action-bar",
+      "shellName": "ActionBar",
+      "status": "implemented",
+      "description": "Contextual actions in the editor toolbar, with secondary commands in overflow.",
+      "route": "#container=codeoss.editor-actions"
+    },
+    {
+      "id": "codeoss.panel",
+      "title": "Panel",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "hidden",
+        "maximized",
+        "split",
+        "narrow",
+        "tab-selected"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Supporting View Containers such as Terminal, Problems, Output and contributed tools.",
+      "route": "#container=codeoss.panel"
+    },
+    {
+      "id": "codeoss.quick-pick",
+      "title": "Quick Pick / command picker",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 9,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "query",
+        "keyboard-focus",
+        "multi-select",
+        "loading-delay",
+        "loading",
+        "dismissed"
+      ],
+      "shell": "n07.quick-pick",
+      "shellName": "QuickPick",
+      "status": "implemented",
+      "description": "Source-traced quick pick / command picker with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.quick-pick"
+    },
+    {
+      "id": "codeoss.notification",
+      "title": "Notification",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "notification",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "information",
+        "warning",
+        "error",
+        "progress",
+        "cancelled",
+        "dismissed"
+      ],
+      "shell": "tier2.notification-center",
+      "shellName": "NotificationCenter",
+      "status": "planned-v0.12.0",
+      "description": "Brief information, warnings, errors or progress surfaced at the lower right.",
+      "route": "#container=codeoss.notification"
+    },
+    {
+      "id": "codeoss.context-menu",
+      "title": "Browser context menu",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 10,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "keyboard-focus",
+        "disabled",
+        "confirmed",
+        "cancelled",
+        "dismissed",
+        "item-hover",
+        "submenu-open"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced browser context menu with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.context-menu"
+    },
+    {
+      "id": "codeoss.webview",
+      "title": "Webview / Custom Content",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "editor",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "loading",
+        "ready",
+        "narrow",
+        "error",
+        "keyboard-focus",
+        "high-contrast"
+      ],
+      "shell": "n07.editor-group-container",
+      "shellName": "EditorGroupContainer",
+      "status": "implemented",
+      "description": "Custom HTML for capabilities beyond native extension surfaces; a Webview View can also live in a View Container.",
+      "route": "#container=codeoss.webview"
+    },
+    {
+      "id": "codeoss.settings",
+      "title": "Settings",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "table",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "modified",
+        "search-filtered",
+        "validation-error",
+        "reset"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/forms",
+      "description": "The host-rendered UI for extension configuration.",
+      "route": "#container=codeoss.settings"
+    },
+    {
+      "id": "codeoss.editor-tabs",
+      "title": "Editor Tabs",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "tabs",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "selected",
+        "focused",
+        "overflow"
+      ],
+      "shell": "n07.editor-group-container",
+      "shellName": "EditorGroupContainer",
+      "status": "implemented",
+      "description": "Switch between documents within one Editor Group.",
+      "route": "#container=codeoss.editor-tabs"
+    },
+    {
+      "id": "codeoss.breadcrumbs",
+      "title": "Breadcrumbs",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focused",
+        "overflow"
+      ],
+      "shell": "tier2.breadcrumbs-bar",
+      "shellName": "BreadcrumbsBar",
+      "status": "planned-v0.12.0",
+      "description": "Show the active file and symbol location above the document.",
+      "route": "#container=codeoss.breadcrumbs"
+    },
+    {
+      "id": "codeoss.terminal",
+      "title": "Integrated Terminal",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "terminal",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "loading",
+        "error"
+      ],
+      "shell": "tier2.terminal-output-frame",
+      "shellName": "TerminalOutputFrame",
+      "status": "planned-v0.12.0",
+      "description": "Host terminal sessions in a supporting panel.",
+      "route": "#container=codeoss.terminal"
+    },
+    {
+      "id": "codeoss.output",
+      "title": "Output Channel",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "terminal",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "shell": "tier2.terminal-output-frame",
+      "shellName": "TerminalOutputFrame",
+      "status": "planned-v0.12.0",
+      "description": "Display extension diagnostics in an append-only output surface.",
+      "route": "#container=codeoss.output"
+    },
+    {
+      "id": "codeoss.diff-editor",
+      "title": "Diff Editor",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "editor",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "selected",
+        "focused",
+        "narrow"
+      ],
+      "shell": "n07.editor-group-container",
+      "shellName": "EditorGroupContainer",
+      "status": "implemented",
+      "description": "Compare document revisions and inspect changed ranges.",
+      "route": "#container=codeoss.diff-editor"
+    },
+    {
+      "id": "codeoss.hover-card",
+      "title": "Rich hover card",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 9,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "hover-delay",
+        "open",
+        "hover",
+        "keyboard-focus",
+        "content-resized",
+        "edge-flipped",
+        "dismissed"
+      ],
+      "shell": "n07.card",
+      "shellName": "Card",
+      "status": "implemented",
+      "description": "Source-traced rich hover card with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.hover-card"
+    },
+    {
+      "id": "codeoss.find-widget",
+      "title": "Find Widget",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "results",
+        "empty"
+      ],
+      "shell": "tier2.find-widget",
+      "shellName": "FindWidget",
+      "status": "planned-v0.12.0",
+      "description": "Find text within the active document without leaving its editor context.",
+      "route": "#container=codeoss.find-widget"
+    },
+    {
+      "id": "codeoss.suggest-widget",
+      "title": "Completion Widget",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "loading",
+        "empty"
+      ],
+      "shell": "n07.quick-pick",
+      "shellName": "QuickPick",
+      "status": "implemented",
+      "description": "Present contextual completion candidates beside the editing caret.",
+      "route": "#container=codeoss.suggest-widget"
+    },
+    {
+      "id": "slack.navigation",
+      "title": "Navigation rail",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "activity",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "selected"
+      ],
+      "shell": "n07.activity-bar",
+      "shellName": "ActivityBar",
+      "status": "implemented",
+      "description": "Switch between Home, DMs, Activity and Files.",
+      "route": "#container=slack.navigation"
+    },
+    {
+      "id": "slack.sidebar",
+      "title": "Conversation sidebar",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "collapsed",
+        "expanded",
+        "unread"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Navigate channels and direct messages within Home.",
+      "route": "#container=slack.sidebar"
+    },
+    {
+      "id": "slack.section",
+      "title": "Sidebar section",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "tree",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "expanded",
+        "collapsed",
+        "hover",
+        "focus"
+      ],
+      "shell": "n07.collapsible-section",
+      "shellName": "CollapsibleSection",
+      "status": "implemented",
+      "description": "Group related conversations under a named section.",
+      "route": "#container=slack.section"
+    },
+    {
+      "id": "slack.header",
+      "title": "Conversation header",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "overflow"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "Present the channel name and conversation resource tabs.",
+      "route": "#container=slack.header"
+    },
+    {
+      "id": "slack.messages",
+      "title": "Message viewport",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "chat",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "unread",
+        "loading",
+        "empty"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Read a channel or DM timeline.",
+      "route": "#container=slack.messages"
+    },
+    {
+      "id": "slack.message-actions",
+      "title": "Message action toolbar",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "menu-open"
+      ],
+      "shell": "n07.action-bar",
+      "shellName": "ActionBar",
+      "status": "implemented",
+      "description": "Expose contextual actions beside a message.",
+      "route": "#container=slack.message-actions"
+    },
+    {
+      "id": "slack.thread",
+      "title": "Thread pane",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "thread",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "replying",
+        "window-open"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Keep a focused discussion beside its originating conversation.",
+      "route": "#container=slack.thread"
+    },
+    {
+      "id": "slack.composer",
+      "title": "Message composer",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "composer",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "focused",
+        "draft",
+        "attachment",
+        "sending"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Compose formatted text with mentions and attachments.",
+      "route": "#container=slack.composer"
+    },
+    {
+      "id": "slack.search",
+      "title": "Search interface",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "results",
+        "empty"
+      ],
+      "shell": "n07.quick-pick",
+      "shellName": "QuickPick",
+      "status": "implemented",
+      "description": "Find messages, files, channels and people.",
+      "route": "#container=slack.search"
+    },
+    {
+      "id": "slack.activity",
+      "title": "Activity view",
+      "collection": "communication",
+      "author": "Slack",
+      "pattern": "table",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "detailed",
+        "dense",
+        "empty",
+        "unread"
+      ],
+      "shell": "n07.scroll-area",
+      "shellName": "ScrollArea",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/table",
+      "description": "Review mentions, thread replies and reactions.",
+      "route": "#container=slack.activity"
+    },
+    {
+      "id": "chatgpt.sidebar",
+      "title": "History sidebar",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "expanded",
+        "collapsed",
+        "hover",
+        "focus"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Navigate recent chats and project entry points.",
+      "route": "#container=chatgpt.sidebar"
+    },
+    {
+      "id": "chatgpt.projects",
+      "title": "Project navigation",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "tree",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "selected",
+        "empty"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "Group related conversations, instructions and sources.",
+      "route": "#container=chatgpt.projects"
+    },
+    {
+      "id": "chatgpt.search",
+      "title": "Sidebar search",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "focused",
+        "results",
+        "empty"
+      ],
+      "shell": "n07.quick-pick",
+      "shellName": "QuickPick",
+      "status": "implemented",
+      "description": "Find existing account content through filtered results.",
+      "route": "#container=chatgpt.search"
+    },
+    {
+      "id": "chatgpt.project-sources",
+      "title": "Project sources",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "loading",
+        "error"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Present source material belonging to a project.",
+      "route": "#container=chatgpt.project-sources"
+    },
+    {
+      "id": "chatgpt.conversation",
+      "title": "Conversation viewport",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "chat",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "streaming",
+        "loading",
+        "empty"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Read prompts and assistant responses in one thread.",
+      "route": "#container=chatgpt.conversation"
+    },
+    {
+      "id": "chatgpt.composer",
+      "title": "Prompt composer",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "composer",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "focused",
+        "draft",
+        "tools-open",
+        "attachment"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Enter a request and choose available tools.",
+      "route": "#container=chatgpt.composer"
+    },
+    {
+      "id": "chatgpt.tools",
+      "title": "Composer tools menu",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "hover",
+        "focus"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Select available tools for the next request.",
+      "route": "#container=chatgpt.tools"
+    },
+    {
+      "id": "chatgpt.canvas",
+      "title": "Canvas workspace",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "selected-text",
+        "editing",
+        "preview"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Edit writing or code alongside the conversation.",
+      "route": "#container=chatgpt.canvas"
+    },
+    {
+      "id": "chatgpt.canvas-toolbar",
+      "title": "Canvas toolbar",
+      "collection": "communication",
+      "author": "ChatGPT",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "focus",
+        "overflow"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "Access Canvas actions above editable content.",
+      "route": "#container=chatgpt.canvas-toolbar"
+    },
+    {
+      "id": "claude-code.panel",
+      "title": "IDE conversation panel",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "chat",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Host the assistant conversation inside VS Code.",
+      "route": "#container=claude-code.panel"
+    },
+    {
+      "id": "claude-code.prompt",
+      "title": "IDE prompt box",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "composer",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "focused",
+        "draft",
+        "mention-open",
+        "attachment"
+      ],
+      "shell": "tier2.conversation-thread-frame",
+      "shellName": "ConversationThreadFrame",
+      "status": "planned-v0.12.0",
+      "description": "Compose requests and reference workspace files.",
+      "route": "#container=claude-code.prompt"
+    },
+    {
+      "id": "claude-code.sessions",
+      "title": "IDE sessions list",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "selected",
+        "filtered",
+        "empty"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Find and resume previous coding conversations.",
+      "route": "#container=claude-code.sessions"
+    },
+    {
+      "id": "claude-code.plan",
+      "title": "Plan review",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "default",
+        "editing",
+        "accepted"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Review proposed steps before accepting a plan.",
+      "route": "#container=claude-code.plan"
+    },
+    {
+      "id": "claude-code.diff",
+      "title": "Inline diff review",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "editor",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "selected",
+        "accepted",
+        "rejected"
+      ],
+      "shell": "n07.editor-group-container",
+      "shellName": "EditorGroupContainer",
+      "status": "implemented",
+      "description": "Inspect proposed or applied source changes in context.",
+      "route": "#container=claude-code.diff"
+    },
+    {
+      "id": "claude-code.permission",
+      "title": "Permission card",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "pending",
+        "approved",
+        "denied"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Present a requested action and its approval choices.",
+      "route": "#container=claude-code.permission"
+    },
+    {
+      "id": "claude-code.terminal-prompt",
+      "title": "Terminal prompt",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "terminal",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "editing",
+        "history-search",
+        "command-completion"
+      ],
+      "shell": "tier2.terminal-output-frame",
+      "shellName": "TerminalOutputFrame",
+      "status": "planned-v0.12.0",
+      "description": "Enter interactive commands, multiline requests and shell mode.",
+      "route": "#container=claude-code.terminal-prompt"
+    },
+    {
+      "id": "claude-code.transcript",
+      "title": "Terminal transcript viewer",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "terminal",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "collapsed",
+        "expanded",
+        "scrolling"
+      ],
+      "shell": "tier2.terminal-output-frame",
+      "shellName": "TerminalOutputFrame",
+      "status": "planned-v0.12.0",
+      "description": "Expand execution and tool-use details.",
+      "route": "#container=claude-code.transcript"
+    },
+    {
+      "id": "claude-code.task-list",
+      "title": "Terminal task list",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "table",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "default",
+        "running",
+        "complete"
+      ],
+      "shell": "n07.scroll-area",
+      "shellName": "ScrollArea",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/table",
+      "description": "Track session work in the terminal.",
+      "route": "#container=claude-code.task-list"
+    },
+    {
+      "id": "claude-code.config",
+      "title": "Terminal configuration dialog",
+      "collection": "communication",
+      "author": "Claude Code",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "changed",
+        "error"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Adjust terminal preferences through /config.",
+      "route": "#container=claude-code.config"
+    },
+    {
+      "id": "photocraft.menu",
+      "title": "Application menu",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "open",
+        "disabled"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Access editing, image, layer and window commands.",
+      "route": "#container=photocraft.menu"
+    },
+    {
+      "id": "photocraft.tools",
+      "title": "Tool rail",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "activity",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "selected",
+        "flyout-open"
+      ],
+      "shell": "n07.activity-bar",
+      "shellName": "ActivityBar",
+      "status": "implemented",
+      "description": "Choose selection, painting, type and navigation tools.",
+      "route": "#container=photocraft.tools"
+    },
+    {
+      "id": "photocraft.canvas",
+      "title": "Document canvas",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "selection",
+        "transform",
+        "zoomed",
+        "empty"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Edit a layered image document.",
+      "route": "#container=photocraft.canvas"
+    },
+    {
+      "id": "photocraft.layers",
+      "title": "Layers panel",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "layers",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "selected",
+        "group-expanded",
+        "hidden",
+        "locked"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "Manage layers, groups, masks and visibility.",
+      "route": "#container=photocraft.layers"
+    },
+    {
+      "id": "photocraft.properties",
+      "title": "Properties panel",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "changed",
+        "empty"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Edit properties and adjustment parameters.",
+      "route": "#container=photocraft.properties"
+    },
+    {
+      "id": "photocraft.history",
+      "title": "History panel",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "table",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "selected",
+        "snapshot",
+        "empty"
+      ],
+      "shell": "n07.scroll-area",
+      "shellName": "ScrollArea",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/table",
+      "description": "Inspect document edit states and snapshots.",
+      "route": "#container=photocraft.history"
+    },
+    {
+      "id": "photocraft.color",
+      "title": "Color / Swatches panel",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "changed",
+        "menu-open"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Choose colors for the active editing context.",
+      "route": "#container=photocraft.color"
+    },
+    {
+      "id": "photocraft.histogram",
+      "title": "Histogram panel",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "compact",
+        "expanded",
+        "all-channels",
+        "cached"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Inspect image tonal distribution.",
+      "route": "#container=photocraft.histogram"
+    },
+    {
+      "id": "photocraft.dock",
+      "title": "Docked panel group",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "tabs",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "active-tab",
+        "narrow",
+        "overflow"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Switch among a related panel group.",
+      "route": "#container=photocraft.dock"
+    },
+    {
+      "id": "photocraft.layer-style",
+      "title": "Layer Style dialog and draft",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "preview-edited",
+        "child-open",
+        "cancelled",
+        "confirmed",
+        "stale-target"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced layer style dialog and draft with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.layer-style"
+    },
+    {
+      "id": "surfer.toolbar",
+      "title": "Grouped toolbar",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "disabled",
+        "overflow"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "Provide file, zoom, navigation and waveform commands.",
+      "route": "#container=surfer.toolbar"
+    },
+    {
+      "id": "surfer.hierarchy",
+      "title": "Scopes / variables side panel",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "tree",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "expanded",
+        "collapsed",
+        "selected",
+        "empty"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "Browse design scopes and variables.",
+      "route": "#container=surfer.hierarchy"
+    },
+    {
+      "id": "surfer.waveform",
+      "title": "Waveform viewport",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "timeline",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "zoomed",
+        "panned",
+        "empty",
+        "loading"
+      ],
+      "shell": "tier2.timeline-viewport-frame",
+      "shellName": "TimelineViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Display signal values over simulation time.",
+      "route": "#container=surfer.waveform"
+    },
+    {
+      "id": "surfer.groups",
+      "title": "Signal group",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "tree",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "expanded",
+        "collapsed",
+        "focused",
+        "selected"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "Organize waveform items into nested groups.",
+      "route": "#container=surfer.groups"
+    },
+    {
+      "id": "surfer.command",
+      "title": "Command prompt window",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "query",
+        "keyboard-focus",
+        "completion",
+        "input-error",
+        "closed"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced command prompt window with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=surfer.command"
+    },
+    {
+      "id": "surfer.cursor",
+      "title": "Primary time cursor",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "timeline",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "default",
+        "moving",
+        "snapped"
+      ],
+      "shell": "tier2.timeline-viewport-frame",
+      "shellName": "TimelineViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Select a simulation time in the waveform.",
+      "route": "#container=surfer.cursor"
+    },
+    {
+      "id": "surfer.markers",
+      "title": "Marker differences window",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "table",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "empty",
+        "selected"
+      ],
+      "shell": "n07.scroll-area",
+      "shellName": "ScrollArea",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/table",
+      "description": "Compare marker and cursor time differences.",
+      "route": "#container=surfer.markers"
+    },
+    {
+      "id": "surfer.multiview",
+      "title": "Additional waveform viewport",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "timeline",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "single",
+        "split",
+        "active"
+      ],
+      "shell": "tier2.timeline-viewport-frame",
+      "shellName": "TimelineViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Inspect more than one waveform time window.",
+      "route": "#container=surfer.multiview"
+    },
+    {
+      "id": "surfer.memory",
+      "title": "Memory viewer window",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "table",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "empty"
+      ],
+      "shell": "n07.scroll-area",
+      "shellName": "ScrollArea",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/table",
+      "description": "Inspect a memory array from a design scope.",
+      "route": "#container=surfer.memory"
+    },
+    {
+      "id": "surfer.logs",
+      "title": "Log window",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "terminal",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "empty",
+        "error"
+      ],
+      "shell": "tier2.terminal-output-frame",
+      "shellName": "TerminalOutputFrame",
+      "status": "planned-v0.12.0",
+      "description": "Inspect viewer diagnostics.",
+      "route": "#container=surfer.logs"
+    },
+    {
+      "id": "vaporview.netlist",
+      "title": "Netlist tree",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "tree",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "expanded",
+        "collapsed",
+        "selected",
+        "filtered"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "Browse waveform scopes and variables.",
+      "route": "#container=vaporview.netlist"
+    },
+    {
+      "id": "vaporview.search",
+      "title": "Netlist search",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "focused",
+        "results",
+        "empty"
+      ],
+      "shell": "n07.quick-pick",
+      "shellName": "QuickPick",
+      "status": "implemented",
+      "description": "Find a scope or variable in the design hierarchy.",
+      "route": "#container=vaporview.search"
+    },
+    {
+      "id": "vaporview.waveform",
+      "title": "Waveform editor",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "timeline",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "zoomed",
+        "panned",
+        "empty"
+      ],
+      "shell": "tier2.timeline-viewport-frame",
+      "shellName": "TimelineViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Display sampled signals and simulation transitions.",
+      "route": "#container=vaporview.waveform"
+    },
+    {
+      "id": "vaporview.toolbar",
+      "title": "Waveform toolbar",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "keyboard-focus",
+        "disabled",
+        "overflow-open"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "Group waveform file actions, time-scale controls and edge navigation above the signal viewport.",
+      "route": "#container=vaporview.toolbar"
+    },
+    {
+      "id": "vaporview.signals",
+      "title": "Signal list",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "tree",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "selected",
+        "dragging",
+        "renamed"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "Select, reorder and customize visible signals.",
+      "route": "#container=vaporview.signals"
+    },
+    {
+      "id": "vaporview.groups",
+      "title": "Signal group",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "tree",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "expanded",
+        "collapsed",
+        "selected"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "Group selected waveform signals.",
+      "route": "#container=vaporview.groups"
+    },
+    {
+      "id": "vaporview.markers",
+      "title": "Main / alt time markers",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "timeline",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "main",
+        "alternate",
+        "moving"
+      ],
+      "shell": "tier2.timeline-viewport-frame",
+      "shellName": "TimelineViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Measure and navigate simulation timestamps.",
+      "route": "#container=vaporview.markers"
+    },
+    {
+      "id": "vaporview.value-search",
+      "title": "Waveform value search",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "query",
+        "match",
+        "empty"
+      ],
+      "shell": "n07.quick-pick",
+      "shellName": "QuickPick",
+      "status": "implemented",
+      "description": "Locate matching values within a waveform dump.",
+      "route": "#container=vaporview.value-search"
+    },
+    {
+      "id": "vaporview.terminal-links",
+      "title": "Linked terminal output",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "terminal",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "activated"
+      ],
+      "shell": "tier2.terminal-output-frame",
+      "shellName": "TerminalOutputFrame",
+      "status": "planned-v0.12.0",
+      "description": "Navigate from timestamps or instance paths to waveforms.",
+      "route": "#container=vaporview.terminal-links"
+    },
+    {
+      "id": "vaporview.remote",
+      "title": "Remote viewer input sequence",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "cancelled",
+        "password",
+        "confirmed"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced remote viewer input sequence with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=vaporview.remote"
+    },
+    {
+      "id": "codeoss.hover-actions",
+      "title": "Hover action row",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "hover",
+        "action-focused",
+        "confirmed"
+      ],
+      "shell": "n07.card",
+      "shellName": "Card",
+      "status": "implemented",
+      "description": "Source-traced hover action row with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.hover-actions"
+    },
+    {
+      "id": "codeoss.sticky-hover",
+      "title": "Sticky and nested hover",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "sticky",
+        "alt-locked",
+        "nested-open",
+        "child-dismissed",
+        "closed"
+      ],
+      "shell": "n07.card",
+      "shellName": "Card",
+      "status": "implemented",
+      "description": "Source-traced sticky and nested hover with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.sticky-hover"
+    },
+    {
+      "id": "codeoss.context-menu-item",
+      "title": "Context menu action item",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "hover",
+        "keyboard-focus",
+        "disabled",
+        "alternate-action",
+        "confirmed"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced context menu action item with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.context-menu-item"
+    },
+    {
+      "id": "codeoss.context-menu-checkbox",
+      "title": "Checkable menu item",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "checked",
+        "keyboard-focus",
+        "disabled"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced checkable menu item with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.context-menu-checkbox"
+    },
+    {
+      "id": "codeoss.context-menu-submenu",
+      "title": "Hover submenu cascade",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 8,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "hover-delay",
+        "open",
+        "edge-flipped",
+        "keyboard-focus",
+        "close-pending",
+        "parent-restored"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced hover submenu cascade with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.context-menu-submenu"
+    },
+    {
+      "id": "codeoss.context-menu-separator",
+      "title": "Menu separator and group header",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "default",
+        "group-header",
+        "empty"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced menu separator and group header with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.context-menu-separator"
+    },
+    {
+      "id": "codeoss.context-view",
+      "title": "Anchored context-view host",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "fixed",
+        "open",
+        "fallback-fixed",
+        "edge-flipped",
+        "dismissed"
+      ],
+      "shell": "n07.card",
+      "shellName": "Card",
+      "status": "implemented",
+      "description": "Source-traced anchored context-view host with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.context-view"
+    },
+    {
+      "id": "codeoss.modal-dialog",
+      "title": "Browser modal dialog",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 8,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "keyboard-focus",
+        "checkbox-checked",
+        "action-focused",
+        "escape-cancelled",
+        "backdrop-refocused"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced browser modal dialog with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.modal-dialog"
+    },
+    {
+      "id": "codeoss.dialog-input",
+      "title": "Modal input row",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "prefilled",
+        "keyboard-focus",
+        "password",
+        "confirmed",
+        "cancelled"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced modal input row with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.dialog-input"
+    },
+    {
+      "id": "codeoss.dialog-checkbox",
+      "title": "Modal checkbox row",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "default",
+        "checked",
+        "keyboard-focus"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced modal checkbox row with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.dialog-checkbox"
+    },
+    {
+      "id": "codeoss.dialog-actions",
+      "title": "Modal action row and close control",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "keyboard-focus",
+        "cancel-focused",
+        "submenu-open",
+        "close-disabled",
+        "confirmed"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced modal action row and close control with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.dialog-actions"
+    },
+    {
+      "id": "codeoss.quick-input-validation",
+      "title": "Validated Quick Input prompt",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 8,
+      "authoredStateIds": [
+        "default",
+        "empty",
+        "query",
+        "loading",
+        "input-error",
+        "warning",
+        "confirmed",
+        "cancelled"
+      ],
+      "shell": "n07.quick-pick",
+      "shellName": "QuickPick",
+      "status": "implemented",
+      "description": "Source-traced validated quick input prompt with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.quick-input-validation"
+    },
+    {
+      "id": "codeoss.tree-item-context-menu",
+      "title": "Tree row context menu",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 8,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "hover",
+        "inline-actions",
+        "open",
+        "multi-select",
+        "empty",
+        "cancelled"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced tree row context menu with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.tree-item-context-menu"
+    },
+    {
+      "id": "codeoss.dropdown-menu",
+      "title": "Toolbar dropdown / overflow menu",
+      "collection": "codeoss",
+      "author": "Code-OSS",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "hover",
+        "keyboard-focus",
+        "open",
+        "dismissed"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced toolbar dropdown / overflow menu with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=codeoss.dropdown-menu"
+    },
+    {
+      "id": "vaporview.signal-context-menu",
+      "title": "Signal context menu",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "submenu-open",
+        "group-context",
+        "empty-space"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced signal context menu with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=vaporview.signal-context-menu"
+    },
+    {
+      "id": "vaporview.ruler-settings-menu",
+      "title": "Ruler settings menu",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "submenu-open",
+        "ruler-lines-on",
+        "ruler-lines-off"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced ruler settings menu with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=vaporview.ruler-settings-menu"
+    },
+    {
+      "id": "vaporview.value-format-submenu",
+      "title": "Value format submenu",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "integer-signal",
+        "real-signal",
+        "fixed-point-input"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced value format submenu with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=vaporview.value-format-submenu"
+    },
+    {
+      "id": "vaporview.toolbar-tooltip",
+      "title": "Toolbar tooltip",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "hover-delay",
+        "open",
+        "dismissed"
+      ],
+      "shell": "n07.card",
+      "shellName": "Card",
+      "status": "implemented",
+      "description": "Source-traced toolbar tooltip with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=vaporview.toolbar-tooltip"
+    },
+    {
+      "id": "vaporview.signal-name-tooltip",
+      "title": "Signal name tooltip",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "long-name"
+      ],
+      "shell": "n07.card",
+      "shellName": "Card",
+      "status": "implemented",
+      "description": "Source-traced signal name tooltip with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=vaporview.signal-name-tooltip"
+    },
+    {
+      "id": "vaporview.time-unit-picker",
+      "title": "Time unit picker",
+      "collection": "trace",
+      "author": "Vaporview",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "checked",
+        "cancelled"
+      ],
+      "shell": "n07.quick-pick",
+      "shellName": "QuickPick",
+      "status": "implemented",
+      "description": "Source-traced time unit picker with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=vaporview.time-unit-picker"
+    },
+    {
+      "id": "surfer.item-context-menu",
+      "title": "Item context menu and format submenu",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 7,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "submenu-open",
+        "nested-open",
+        "color-selected",
+        "multi-select"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced item context menu and format submenu with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=surfer.item-context-menu"
+    },
+    {
+      "id": "surfer.variable-tooltip",
+      "title": "Variable metadata tooltip",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "unknown-metadata",
+        "disabled-by-setting"
+      ],
+      "shell": "n07.card",
+      "shellName": "Card",
+      "status": "implemented",
+      "description": "Source-traced variable metadata tooltip with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=surfer.variable-tooltip"
+    },
+    {
+      "id": "surfer.reload-dialog",
+      "title": "File change confirmation window",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "keyboard-focus",
+        "checkbox-checked",
+        "cancelled",
+        "closed"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced file change confirmation window with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=surfer.reload-dialog"
+    },
+    {
+      "id": "surfer.server-file-window",
+      "title": "Server file selection window",
+      "collection": "trace",
+      "author": "Surfer",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "checked",
+        "disabled",
+        "hover",
+        "closed"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced server file selection window with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=surfer.server-file-window"
+    },
+    {
+      "id": "photocraft.canvas-context-menu",
+      "title": "Canvas tool context menu",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "closed",
+        "open",
+        "checked",
+        "disabled",
+        "stale-dismissed"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced canvas tool context menu with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.canvas-context-menu"
+    },
+    {
+      "id": "photocraft.hover-submenu",
+      "title": "Hover submenu and menu aim",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "submenu-open",
+        "aim-corridor",
+        "disabled",
+        "child-dismissed"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced hover submenu and menu aim with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.hover-submenu"
+    },
+    {
+      "id": "photocraft.document-tab-context",
+      "title": "Document tab context menu",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "single-document",
+        "unsaved-document",
+        "missing-file-path",
+        "target-closed"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Source-traced document tab context menu with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.document-tab-context"
+    },
+    {
+      "id": "photocraft.layer-style-color-picker",
+      "title": "Layer Style Color Picker child",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "preview-color",
+        "cancelled",
+        "confirmed",
+        "second-child-refused"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced layer style color picker child with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.layer-style-color-picker"
+    },
+    {
+      "id": "photocraft.contour-editor",
+      "title": "Contour Editor child",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "editing",
+        "cancelled",
+        "confirmed"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced contour editor child with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.contour-editor"
+    },
+    {
+      "id": "photocraft.color-picker",
+      "title": "General Color Picker and sampling",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "open",
+        "sampling",
+        "preview-edited",
+        "cancelled",
+        "confirmed"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced general color picker and sampling with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.color-picker"
+    },
+    {
+      "id": "photocraft.unsaved-changes",
+      "title": "Unsaved changes prompt",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 6,
+      "authoredStateIds": [
+        "default",
+        "pending",
+        "multiple-documents",
+        "saving",
+        "save-failed",
+        "cancelled"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Source-traced unsaved changes prompt with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.unsaved-changes"
+    },
+    {
+      "id": "photocraft.tooltip",
+      "title": "Control tooltip policy",
+      "collection": "design",
+      "author": "PhotoCraft",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "default",
+        "hover-delay",
+        "open",
+        "disabled"
+      ],
+      "shell": "n07.card",
+      "shellName": "Card",
+      "status": "implemented",
+      "description": "Source-traced control tooltip policy with nested anatomy, lifecycle decisions and exact source references.",
+      "route": "#container=photocraft.tooltip"
+    },
+    {
+      "id": "photoshop.contextual-task-bar",
+      "title": "Contextual Task Bar",
+      "collection": "design",
+      "author": "Adobe Photoshop",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "setup",
+        "refine",
+        "overlay",
+        "new-adjustment"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "An on-canvas bar follows the current operation. The Adjustment Brush offers type, brush size and hardness at setup. After applying an adjustment, the bar exposes mask refinement and a choice to replace or add an adjustment.",
+      "route": "#container=photoshop.contextual-task-bar"
+    },
+    {
+      "id": "photoshop.layers-panel",
+      "title": "Layers panel",
+      "collection": "design",
+      "author": "Adobe Photoshop",
+      "pattern": "layers",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "layer",
+        "mask",
+        "collapsed",
+        "solo"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "The disclosure triangle changes the visible tree. The eye column separately changes document visibility. The active image or mask thumbnail carries a border. Option/Alt-clicking an eye isolates its layer. Repeating that gesture restores earlier visibility if other rows were left alone.",
+      "route": "#container=photoshop.layers-panel"
+    },
+    {
+      "id": "photoshop.canvas-layer-menu",
+      "title": "Canvas layer selection menu",
+      "collection": "design",
+      "author": "Adobe Photoshop",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "ready",
+        "menu",
+        "chosen"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "With the Move tool active, right-click in the image on Windows or Control-click on macOS to choose a layer through the context menu. Auto Select can instead pick the uppermost layer or group under the pointer.",
+      "route": "#container=photoshop.canvas-layer-menu"
+    },
+    {
+      "id": "photoshop.filter-gallery",
+      "title": "Filter Gallery",
+      "collection": "design",
+      "author": "Adobe Photoshop",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "preview",
+        "stacked",
+        "bypassed",
+        "applied"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Choose a target layer and open Filter Gallery from Filter. Preview is at left, filter thumbnails in the middle and settings at right. Effects can be stacked, reordered and bypassed before confirmation.",
+      "route": "#container=photoshop.filter-gallery"
+    },
+    {
+      "id": "illustrator.contextual-task-bar",
+      "title": "Contextual Task Bar",
+      "collection": "design",
+      "author": "Adobe Illustrator",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "blank",
+        "path",
+        "group",
+        "linked-image",
+        "options"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "The floating bar responds to selection and tool. Open paths, groups and linked images each offer different next steps. Its overflow can pin, reset or hide the bar. Window > Contextual Task Bar brings it back.",
+      "route": "#container=illustrator.contextual-task-bar"
+    },
+    {
+      "id": "illustrator.tool-flyout",
+      "title": "Grouped tool flyout",
+      "collection": "design",
+      "author": "Adobe Illustrator",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "rest",
+        "tooltip",
+        "flyout",
+        "selected"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "A corner triangle identifies tools with hidden alternatives. Press and hold reveals the group. Hover exposes the shortcut. Repeated Alt-click (Windows) or Option-click (macOS) cycles through hidden tools.",
+      "route": "#container=illustrator.tool-flyout"
+    },
+    {
+      "id": "illustrator.appearance",
+      "title": "Appearance panel",
+      "collection": "design",
+      "author": "Adobe Illustrator",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "stack",
+        "hidden",
+        "nested",
+        "settings"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "The panel lists appearance attributes for the current target. The eye toggles a single attribute. Double-click Contents to drill into a group. Clicking an underlined attribute opens its settings dialog. Attributes can be dragged to reorder the rendering stack.",
+      "route": "#container=illustrator.appearance"
+    },
+    {
+      "id": "illustrator.properties",
+      "title": "Properties panel",
+      "collection": "design",
+      "author": "Adobe Illustrator",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "document",
+        "text",
+        "multiple",
+        "expanded"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "With nothing selected the inspector offers document options. A text selection exposes character and paragraph settings; a multi-selection exposes shared properties. Section ellipses and underlined options reveal further controls.",
+      "route": "#container=illustrator.properties"
+    },
+    {
+      "id": "premiere.properties",
+      "title": "Properties panel",
+      "collection": "design",
+      "author": "Adobe Premiere Pro",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "mixed",
+        "video",
+        "audio",
+        "shared"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Adjust the common properties of a timeline selection in one place. A multiple selection can include different values for the same property.",
+      "route": "#container=premiere.properties"
+    },
+    {
+      "id": "premiere.comparison-view",
+      "title": "Program Monitor comparison",
+      "collection": "design",
+      "author": "Adobe Premiere Pro",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "shot",
+        "single",
+        "split",
+        "frame"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Compare two shots, or compare a single frame before and after an effect. Pairing mode and display layout are independent controls.",
+      "route": "#container=premiere.comparison-view"
+    },
+    {
+      "id": "premiere.markers",
+      "title": "Markers panel",
+      "collection": "design",
+      "author": "Adobe Premiere Pro",
+      "pattern": "table",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "all",
+        "filtered",
+        "source",
+        "dialog"
+      ],
+      "shell": "n07.scroll-area",
+      "shellName": "ScrollArea",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/table",
+      "description": "Inspect and filter markers from a source clip or one or more timeline items. Open a specific marker for editing.",
+      "route": "#container=premiere.markers"
+    },
+    {
+      "id": "premiere.overlay-settings",
+      "title": "Monitor overlay settings",
+      "collection": "design",
+      "author": "Adobe Premiere Pro",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "positions",
+        "menu",
+        "playback",
+        "edit-point"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "Choose the metadata that appears over footage using a dialog laid out like the monitor it controls.",
+      "route": "#container=premiere.overlay-settings"
+    },
+    {
+      "id": "after-effects.composition-mini-flowchart",
+      "title": "Composition Mini-Flowchart",
+      "collection": "design",
+      "author": "Adobe After Effects",
+      "pattern": "quickpick",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "open",
+        "closed",
+        "candidate",
+        "reordered"
+      ],
+      "shell": "n07.quick-pick",
+      "shellName": "QuickPick",
+      "status": "implemented",
+      "description": "Navigate the compositions that feed or consume the current composition without leaving the editing workspace.",
+      "route": "#container=after-effects.composition-mini-flowchart"
+    },
+    {
+      "id": "after-effects.graph-editor",
+      "title": "Graph Editor options",
+      "collection": "design",
+      "author": "Adobe After Effects",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "options",
+        "value",
+        "speed",
+        "reference"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "Choose both which animated properties to display and how to graph them in the Timeline.",
+      "route": "#container=after-effects.graph-editor"
+    },
+    {
+      "id": "after-effects.properties",
+      "title": "Properties panel and Quick Set Anchor",
+      "collection": "design",
+      "author": "Adobe After Effects",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "text",
+        "shape",
+        "menu",
+        "anchor"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Inspect a selected layer’s transform and type-specific controls without expanding the timeline tree.",
+      "route": "#container=after-effects.properties"
+    },
+    {
+      "id": "after-effects.preview",
+      "title": "Preview shortcut settings",
+      "collection": "design",
+      "author": "Adobe After Effects",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "spacebar",
+        "numpad",
+        "cache",
+        "playing"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Use different playback behaviors for different shortcuts. The visible shortcut also configures the panel’s Play control.",
+      "route": "#container=after-effects.preview"
+    },
+    {
+      "id": "acrobat.selection-toolbar",
+      "title": "Text selection toolbar",
+      "collection": "design",
+      "author": "Adobe Acrobat",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "ready",
+        "floating",
+        "draft",
+        "posted"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "A text selection exposes markup actions beside the passage. Add a comment carries the selected passage into a draft that can be posted.",
+      "route": "#container=acrobat.selection-toolbar"
+    },
+    {
+      "id": "acrobat.comments-filter",
+      "title": "Comments filter",
+      "collection": "design",
+      "author": "Adobe Acrobat",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "all",
+        "filters",
+        "highlight",
+        "cleared"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "The Comments pane filters review threads by annotation type or read status. Clearing filters restores the wider discussion.",
+      "route": "#container=acrobat.comments-filter"
+    },
+    {
+      "id": "acrobat.customize-toolbar",
+      "title": "Customize Quick action toolbar",
+      "collection": "design",
+      "author": "Adobe Acrobat",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "browse",
+        "added",
+        "reordered",
+        "saved"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "A two-pane dialog stages changes to the Quick action toolbar. Available tools sit on the right and the ordered toolbar list sits on the left.",
+      "route": "#container=acrobat.customize-toolbar"
+    },
+    {
+      "id": "spectrum.action-menu",
+      "title": "Action menu",
+      "collection": "design",
+      "author": "Adobe React Spectrum",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "closed",
+        "open",
+        "first",
+        "last"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "An ellipsis button opens commands for one asset.",
+      "route": "#container=spectrum.action-menu"
+    },
+    {
+      "id": "spectrum.submenu",
+      "title": "Cascading submenu",
+      "collection": "design",
+      "author": "Adobe React Spectrum",
+      "pattern": "menu",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "parent",
+        "pending",
+        "open",
+        "keyboard"
+      ],
+      "shell": "n07.context-menu",
+      "shellName": "ContextMenu",
+      "status": "implemented",
+      "description": "A parent command opens a second menu while retaining its place in the first.",
+      "route": "#container=spectrum.submenu"
+    },
+    {
+      "id": "spectrum.popover",
+      "title": "Anchored popover",
+      "collection": "design",
+      "author": "Adobe React Spectrum",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "closed",
+        "open",
+        "flipped"
+      ],
+      "shell": "n07.card",
+      "shellName": "Card",
+      "status": "implemented",
+      "description": "A trigger-relative surface can move to the opposite side when space runs short.",
+      "route": "#container=spectrum.popover"
+    },
+    {
+      "id": "spectrum.modal",
+      "title": "Modal dialog and nested overlay",
+      "collection": "design",
+      "author": "Adobe React Spectrum",
+      "pattern": "dialog",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "closed",
+        "open",
+        "child-open",
+        "returned"
+      ],
+      "shell": "n07.modal",
+      "shellName": "Modal",
+      "status": "implemented",
+      "description": "A contained dialog isolates background content and gives nested overlays their own dismissal level.",
+      "route": "#container=spectrum.modal"
+    },
+    {
+      "id": "spectrum.tooltip",
+      "title": "Tooltip warm-up and focus",
+      "collection": "design",
+      "author": "Adobe React Spectrum",
+      "pattern": "notification",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "idle",
+        "pending",
+        "open",
+        "warm",
+        "focus"
+      ],
+      "shell": "n07.card",
+      "shellName": "Card",
+      "status": "implemented",
+      "description": "A passive description opens after pointer dwell or directly on visible keyboard focus.",
+      "route": "#container=spectrum.tooltip"
+    },
+    {
+      "id": "spectrum.action-bar",
+      "title": "Selection action bar",
+      "collection": "design",
+      "author": "Adobe React Spectrum",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 5,
+      "authoredStateIds": [
+        "empty",
+        "single",
+        "multiple",
+        "all",
+        "exiting"
+      ],
+      "shell": "n07.action-bar",
+      "shellName": "ActionBar",
+      "status": "implemented",
+      "description": "A collection’s current selection exposes a count, a clear button and actions for the selected assets.",
+      "route": "#container=spectrum.action-bar"
+    },
+    {
+      "id": "rive.state-machine-graph",
+      "title": "State machine graph",
+      "collection": "design",
+      "author": "Rive",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "graph",
+        "transition",
+        "playing"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Rive opens the selected machine graph in place of the timeline. The Idle and Engaged dial states are an atlas reconstruction of a data-bound transition.",
+      "route": "#container=rive.state-machine-graph"
+    },
+    {
+      "id": "rive.layout-inspector",
+      "title": "Responsive layout inspector",
+      "collection": "design",
+      "author": "Rive",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "row",
+        "column",
+        "fill"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Reconstruction of Rive parent direction and child sizing. Relative children follow the parent arrangement. A child with Fill takes available space, shared with any other Fill children.",
+      "route": "#container=rive.layout-inspector"
+    },
+    {
+      "id": "rive.selection-inspector",
+      "title": "Selection property inspector",
+      "collection": "design",
+      "author": "Rive",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "stage",
+        "shape",
+        "computed"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "The right Inspector follows selection. In this reconstructed dial, expanding Computed Transform reveals the resolved position after parent transforms and constraints.",
+      "route": "#container=rive.selection-inspector"
+    },
+    {
+      "id": "rive.timeline",
+      "title": "Animation timeline and work area",
+      "collection": "design",
+      "author": "Rive",
+      "pattern": "timeline",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "keys",
+        "scrubbed",
+        "work-area",
+        "settings"
+      ],
+      "shell": "tier2.timeline-viewport-frame",
+      "shellName": "TimelineViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "The selected artboard owns its timelines. The atlas reconstructs one timeline with two keyed properties and a movable playback work area.",
+      "route": "#container=rive.timeline"
+    },
+    {
+      "id": "framer.breakpoint-canvas",
+      "title": "Breakpoint canvas and overrides",
+      "collection": "design",
+      "author": "Framer",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "primary",
+        "inherited",
+        "override"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Framer keeps breakpoints connected to one page. This reconstruction overrides one tablet property and uses illustrative frame widths.",
+      "route": "#container=framer.breakpoint-canvas"
+    },
+    {
+      "id": "framer.stack-grid",
+      "title": "Stack and grid layout",
+      "collection": "design",
+      "author": "Framer",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "row",
+        "column",
+        "grid"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Framer Stacks arrange content along an axis and Grids align content in tracks. The reconstructed edition tiles show how the same items reflow.",
+      "route": "#container=framer.stack-grid"
+    },
+    {
+      "id": "framer.responsive-preview",
+      "title": "Responsive preview viewport",
+      "collection": "design",
+      "author": "Framer",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Selecting a breakpoint and clicking Preview opens its width. The atlas reconstructs an editorial page at three example widths.",
+      "route": "#container=framer.responsive-preview"
+    },
+    {
+      "id": "framer.layout-guides",
+      "title": "Breakpoint layout guides",
+      "collection": "design",
+      "author": "Framer",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "hidden",
+        "columns",
+        "rows"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "A selected breakpoint owns its layout-grid settings. This reconstruction shows columns or rows over the same page design.",
+      "route": "#container=framer.layout-guides"
+    },
+    {
+      "id": "affine.document-mode",
+      "title": "Page and Edgeless workspace",
+      "collection": "design",
+      "author": "AFFiNE",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "page",
+        "edgeless",
+        "outline"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "One field guide appears as flowing text or as independently positioned notes. The right outline recovers reading order on a spatial canvas.",
+      "route": "#container=affine.document-mode"
+    },
+    {
+      "id": "affine.note-visibility",
+      "title": "Note visibility across views",
+      "collection": "design",
+      "author": "AFFiNE",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "both",
+        "canvas-only",
+        "page-only"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "The note model admits three visibility values. A paired Page and Edgeless specimen makes each value’s consequence visible.",
+      "route": "#container=affine.note-visibility"
+    },
+    {
+      "id": "affine.frame-order",
+      "title": "Frame sequence and presenter",
+      "collection": "design",
+      "author": "AFFiNE",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "frames",
+        "reordered",
+        "presenting"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "The frame panel orders an Edgeless presentation independently of the positions of its frames. The presenter follows that order.",
+      "route": "#container=affine.frame-order"
+    },
+    {
+      "id": "craft.nested-card",
+      "title": "Nested page and card",
+      "collection": "design",
+      "author": "Craft",
+      "pattern": "editor",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "page-link",
+        "card",
+        "opened"
+      ],
+      "shell": "n07.editor-group-container",
+      "shellName": "EditorGroupContainer",
+      "status": "implemented",
+      "description": "A nested page can appear as a compact title or a visual card inside its parent. Opening it reveals its own editable blocks.",
+      "route": "#container=craft.nested-card"
+    },
+    {
+      "id": "craft.document-sidebar",
+      "title": "Folder and document sidebars",
+      "collection": "design",
+      "author": "Craft",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "folders",
+        "document",
+        "nested"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Web and Windows expose separate folder and document sidebars. One follows workspace hierarchy while the other provides context for the open document.",
+      "route": "#container=craft.document-sidebar"
+    },
+    {
+      "id": "craft.window-tabs",
+      "title": "Windows document tab strip",
+      "collection": "design",
+      "author": "Craft",
+      "pattern": "tabs",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "two-tabs",
+        "reordered",
+        "overflow",
+        "context-menu"
+      ],
+      "shell": "n07.tabs",
+      "shellName": "Tabs",
+      "status": "implemented",
+      "description": "Document tabs in a Windows window can be reordered, accessed through overflow, and managed with a tab-specific context menu.",
+      "route": "#container=craft.window-tabs"
+    },
+    {
+      "id": "foxglove.panel-layout",
+      "title": "Split layout and panel settings",
+      "collection": "trace",
+      "author": "Foxglove",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "split",
+        "settings",
+        "expanded",
+        "restored"
+      ],
+      "shell": "n07.split-pane",
+      "shellName": "SplitPane",
+      "status": "implemented",
+      "description": "Panel titles own local actions. A single settings sidebar follows the selected panel across a split workspace.",
+      "route": "#container=foxglove.panel-layout"
+    },
+    {
+      "id": "foxglove.tab-panel",
+      "title": "Grouping panels into tabs",
+      "collection": "trace",
+      "author": "Foxglove",
+      "pattern": "tabs",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "selected-panels",
+        "grouped",
+        "separate",
+        "switched"
+      ],
+      "shell": "n07.tabs",
+      "shellName": "Tabs",
+      "status": "implemented",
+      "description": "One grouping action keeps selected panels together on a tab. A second creates one tab for each panel.",
+      "route": "#container=foxglove.tab-panel"
+    },
+    {
+      "id": "foxglove.playback",
+      "title": "Recording playback and range",
+      "collection": "trace",
+      "author": "Foxglove",
+      "pattern": "timeline",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "paused",
+        "playing",
+        "seek",
+        "range"
+      ],
+      "shell": "tier2.timeline-viewport-frame",
+      "shellName": "TimelineViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "A recording-wide transport advances or seeks the log-time cursor. A range editor stages new playback bounds.",
+      "route": "#container=foxglove.playback"
+    },
+    {
+      "id": "foxglove.linked-plots",
+      "title": "Synchronized plot windows",
+      "collection": "trace",
+      "author": "Foxglove",
+      "pattern": "timeline",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "full",
+        "synced",
+        "local",
+        "hover"
+      ],
+      "shell": "tier2.timeline-viewport-frame",
+      "shellName": "TimelineViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Timestamp-based plot panels can share an x-axis zoom window while each series retains its own y scale.",
+      "route": "#container=foxglove.linked-plots"
+    },
+    {
+      "id": "rerun.blueprint-tree",
+      "title": "Blueprint hierarchy and visibility",
+      "collection": "trace",
+      "author": "Rerun",
+      "pattern": "tree",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "expanded",
+        "hover",
+        "hidden",
+        "reset"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "The left tree describes the viewport, its containers, views and data results. An entity can have different visibility in different views.",
+      "route": "#container=rerun.blueprint-tree"
+    },
+    {
+      "id": "rerun.viewport-container",
+      "title": "Blueprint viewport container",
+      "collection": "trace",
+      "author": "Rerun",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "horizontal",
+        "vertical",
+        "grid",
+        "tabs"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "A blueprint container arranges its children horizontally, vertically, in a grid, or behind tabs.",
+      "route": "#container=rerun.viewport-container"
+    },
+    {
+      "id": "rerun.selection-inspector",
+      "title": "Selection inspector and history",
+      "collection": "trace",
+      "author": "Rerun",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "entity",
+        "instance",
+        "multiple",
+        "history"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "The selection inspector shows the selected item in context. Logged data follows the current time, while blueprint settings belong to the item's view.",
+      "route": "#container=rerun.selection-inspector"
+    },
+    {
+      "id": "rerun.time-panel",
+      "title": "Time panel and event streams",
+      "collection": "trace",
+      "author": "Rerun",
+      "pattern": "timeline",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "streams",
+        "expanded",
+        "scrub",
+        "loop"
+      ],
+      "shell": "tier2.timeline-viewport-frame",
+      "shellName": "TimelineViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "An entity tree and event rows share a horizontal time axis. The current timeline can be a frame sequence or another logged time dimension.",
+      "route": "#container=rerun.time-panel"
+    },
+    {
+      "id": "zed.pane-group",
+      "title": "Split editor panes",
+      "collection": "design",
+      "author": "Zed",
+      "pattern": "editor",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "split",
+        "single",
+        "resized"
+      ],
+      "shell": "n07.split-pane",
+      "shellName": "SplitPane",
+      "status": "implemented",
+      "description": "A pane owns its tab strip and editor. A split replaces one leaf with an axis whose children can share unequal space.",
+      "route": "#container=zed.pane-group"
+    },
+    {
+      "id": "zed.panel-dock",
+      "title": "Panel dock",
+      "collection": "design",
+      "author": "Zed",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "open",
+        "closed",
+        "zoomed"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "This reconstruction follows Zed’s terminal panel in its default bottom dock. Users can also place the panel at either side or open a terminal as a regular center tab.",
+      "route": "#container=zed.panel-dock"
+    },
+    {
+      "id": "zed.search-multibuffer",
+      "title": "Search result multibuffer",
+      "collection": "design",
+      "author": "Zed",
+      "pattern": "editor",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "matches",
+        "no-matches",
+        "source-file"
+      ],
+      "shell": "n07.editor-group-container",
+      "shellName": "EditorGroupContainer",
+      "status": "implemented",
+      "description": "Project search collects excerpts from different files into a single editable surface. A divider or command opens an excerpt in its source file.",
+      "route": "#container=zed.search-multibuffer"
+    },
+    {
+      "id": "open-design.artifact-viewer",
+      "title": "Live artifact viewer",
+      "collection": "design",
+      "author": "OpenDesign",
+      "pattern": "tabs",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "preview",
+        "code",
+        "data",
+        "history"
+      ],
+      "shell": "n07.preview-modal",
+      "shellName": "PreviewModal",
+      "status": "implemented",
+      "description": "This reconstruction depicts OpenDesign 0.27.3’s specialized LiveArtifactViewer. Live artifacts expose preview, code, data and refresh history. Ordinary HTML files use a separate Preview/Code workflow.",
+      "route": "#container=open-design.artifact-viewer"
+    },
+    {
+      "id": "open-design.manual-inspector",
+      "title": "Floating edit inspector",
+      "collection": "design",
+      "author": "OpenDesign",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "target",
+        "canvas",
+        "page",
+        "dirty"
+      ],
+      "shell": "tier2.floating-palette",
+      "shellName": "FloatingPalette",
+      "status": "planned-v0.12.0",
+      "description": "Manual editing starts with a clear canvas. Pinning an element opens its floating inspector. Choosing the empty canvas can open a separate page-styles card.",
+      "route": "#container=open-design.manual-inspector"
+    },
+    {
+      "id": "open-design.review-comments",
+      "title": "Review pins and comment list",
+      "collection": "design",
+      "author": "OpenDesign",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "listed",
+        "active",
+        "reordered",
+        "collapsed"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "Numbered pins connect comments to the preview. The review list can change order while the pin numbers keep identifying the same comments.",
+      "route": "#container=open-design.review-comments"
+    },
+    {
+      "id": "motiff.auto-layout",
+      "title": "Auto-layout sizing inspector",
+      "collection": "design",
+      "author": "Motiff (historical)",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "hug",
+        "fill",
+        "fixed"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "The historical Motiff editor exposed different size policies for a parent and its children. Width and height could follow separate rules.",
+      "route": "#container=motiff.auto-layout"
+    },
+    {
+      "id": "motiff.ai-layout",
+      "title": "AI Layout structure mode",
+      "collection": "design",
+      "author": "Motiff (historical)",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "freeform",
+        "temporary",
+        "saved"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Motiff’s historical AI Layout tool inferred temporary groups for mobile screens. Exiting could discard the temporary structure or keep it for subsequent edits.",
+      "route": "#container=motiff.ai-layout"
+    },
+    {
+      "id": "motiff.spacing-inspector",
+      "title": "Gap & padding inspector",
+      "collection": "design",
+      "author": "Motiff (historical)",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "numeric",
+        "hover",
+        "independent"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "The historical auto-layout inspector paired numeric spacing fields with on-canvas handles. A disclosure let designers enter four padding edges independently.",
+      "route": "#container=motiff.spacing-inspector"
+    },
+    {
+      "id": "penpot.flex-layout",
+      "title": "Flex board & child positioning",
+      "collection": "design",
+      "author": "Penpot",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "row",
+        "wrap",
+        "absolute"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "A Penpot board can arrange children in a line or wrap them across lines. An absolutely positioned child leaves that flow.",
+      "route": "#container=penpot.flex-layout"
+    },
+    {
+      "id": "penpot.grid-layout",
+      "title": "Grid tracks & named areas",
+      "collection": "design",
+      "author": "Penpot",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "tracks",
+        "manual",
+        "area"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "Grid editing separates track dimensions from cell placement. Selecting Area exposes a field for the name of the selected region.",
+      "route": "#container=penpot.grid-layout"
+    },
+    {
+      "id": "penpot.inspect-panel",
+      "title": "Inspect sidebar & measurements",
+      "collection": "design",
+      "author": "Penpot",
+      "pattern": "sidebar",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "info",
+        "distance",
+        "code"
+      ],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "implemented",
+      "description": "A selected layer anchors Penpot’s inspector. Hovering another layer reveals distance, while the Code tab exposes styles and markup for the selection.",
+      "route": "#container=penpot.inspect-panel"
+    },
+    {
+      "id": "tldraw.camera",
+      "title": "Camera & zoom menu",
+      "collection": "design",
+      "author": "tldraw",
+      "pattern": "canvas",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "menu",
+        "fit",
+        "selection"
+      ],
+      "shell": "tier2.canvas-viewport-frame",
+      "shellName": "CanvasViewportFrame",
+      "status": "planned-v0.12.0",
+      "description": "A viewport can frame all page content or only selected shapes. Compare the bounds each command uses.",
+      "route": "#container=tldraw.camera"
+    },
+    {
+      "id": "tldraw.shared-styles",
+      "title": "Shared styles inspector",
+      "collection": "design",
+      "author": "tldraw",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "single",
+        "mixed",
+        "shared"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "A style can have one shared value or mixed values across the selected shapes.",
+      "route": "#container=tldraw.shared-styles"
+    },
+    {
+      "id": "spline-hana.interaction",
+      "title": "Rotate a layer in Hana",
+      "collection": "design",
+      "author": "Spline / Hana",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "effect-enabled",
+        "pivot-rings",
+        "tilted-card",
+        "effect-disabled"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Hana: add 3D Transform to a layer in Effects. Hover the layer to reveal three rotation rings at its pivot. Drag one ring to rotate on that axis. Toggle the eye on the effect row to disable the transform and retain its values.",
+      "route": "#container=spline-hana.interaction"
+    },
+    {
+      "id": "jitter.interaction",
+      "title": "Add a Move action",
+      "collection": "design",
+      "author": "Jitter",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "layer-selected",
+        "custom-picker",
+        "move-action"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select a layer. In Animate, choose New animation, Custom, then Move. The editor adds a timeline action. Select the action to reopen Animate and edit its parameters.",
+      "route": "#container=jitter.interaction"
+    },
+    {
+      "id": "graphite.interaction",
+      "title": "Insert a Rectangle node",
+      "collection": "design",
+      "author": "Graphite",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "graph-ready",
+        "node-catalog",
+        "rectangle-inserted"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Right-click empty space in the editable node graph. Search for Rectangle in the node catalog. Select it. The menu clears and the graph receives a new node positioned at the original creation point.",
+      "route": "#container=graphite.interaction"
+    },
+    {
+      "id": "excalidraw.interaction",
+      "title": "Group two selected shapes",
+      "collection": "design",
+      "author": "Excalidraw",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "multi-selection",
+        "selection-menu",
+        "group-selected"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select two separate elements and right-click within the selection. Choose Group selection. The menu closes, focus returns to the editor container, and the action updates both elements to share the selected group ID.",
+      "route": "#container=excalidraw.interaction"
+    },
+    {
+      "id": "heptabase.interaction",
+      "title": "Open a card as a popup, then a tab",
+      "collection": "design",
+      "author": "Heptabase",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "board-selection",
+        "card-popup",
+        "card-tab"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select a whiteboard card → Ctrl/Cmd+Enter opens that card in a popup → repeat Ctrl/Cmd+Enter inside the popup to open the card in a tab.",
+      "route": "#container=heptabase.interaction"
+    },
+    {
+      "id": "obsidian.interaction",
+      "title": "Connect cards and label the edge",
+      "collection": "design",
+      "author": "Obsidian",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "edge-handle",
+        "connected-cards",
+        "editing-label",
+        "labeled-edge"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Hover a card edge → drag the revealed circular handle to a second card → double-click the new edge → type a label → Escape or click the canvas to finish labeling.",
+      "route": "#container=obsidian.interaction"
+    },
+    {
+      "id": "linear.interaction",
+      "title": "Save an issue draft",
+      "collection": "design",
+      "author": "Linear",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "issue-composer",
+        "draft-prompt",
+        "saved-draft"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Press C → type a title in the issue composer → press Escape → save the draft in the confirmation modal → open Drafts in the sidebar. Navigating elsewhere from the composer follows a different retention path.",
+      "route": "#container=linear.interaction"
+    },
+    {
+      "id": "blender.interaction",
+      "title": "Add an Animation workspace through Menu Search",
+      "collection": "design",
+      "author": "Blender",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "menu-search",
+        "workspace-menu",
+        "general-menu",
+        "animation-workspace"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "F3 → type Add Workspace → Return → G for General → A for Animation. The upstream UI simulation asserts that the current workspace is Animation.",
+      "route": "#container=blender.interaction"
+    },
+    {
+      "id": "plasticity.interaction",
+      "title": "Fillet a solid edge",
+      "collection": "design",
+      "author": "Plasticity",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "edge",
+        "preview",
+        "committed"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select a solid edge → Fillet starts (or press B) → drag the yellow distance handle → confirm with OK or right-click. Positive distance rounds the edge; negative distance chamfers it.",
+      "route": "#container=plasticity.interaction"
+    },
+    {
+      "id": "bitwig-studio.interaction",
+      "title": "File a browser result in Favorites",
+      "collection": "design",
+      "author": "Bitwig Studio",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "search",
+        "result",
+        "favorite"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Open Pop-up Browser with + → type in Search → Tab accepts a source/filter suggestion → Down focuses results → 0 toggles the selected result’s favorite status. The collection marker changes.",
+      "route": "#container=bitwig-studio.interaction"
+    },
+    {
+      "id": "rive.interaction",
+      "title": "Keep a viewport preview tab",
+      "collection": "design",
+      "author": "Rive",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "preview",
+        "kept",
+        "menu"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Open a preview tab (italic label) → click or drag the tab to retain it → open another item. An unpinned preview would be replaced. Right-click a tab to choose which neighboring tabs to close.",
+      "route": "#container=rive.interaction"
+    },
+    {
+      "id": "framer.interaction",
+      "title": "Edit breakpoint typography",
+      "collection": "design",
+      "author": "Framer",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "style",
+        "dialog",
+        "tablet"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Open a text style in Assets → Edit Style modal → Add Breakpoint → edit Tablet line height. Bound text uses the shared style’s breakpoint-specific typography.",
+      "route": "#container=framer.interaction"
+    },
+    {
+      "id": "penpot.interaction",
+      "title": "Show or hide a layer",
+      "collection": "design",
+      "author": "Penpot",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "layer-visible",
+        "row-hover",
+        "layer-hidden"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Hover a layer row → click its eye control → the shape disappears from the canvas and remains available in Layers → click the eye again to show it.",
+      "route": "#container=penpot.interaction"
+    },
+    {
+      "id": "motiff.interaction",
+      "title": "Export a design to Figma",
+      "collection": "design",
+      "author": "Motiff (historical)",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "document-open",
+        "file-submenu",
+        "fig-exported"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Open a design document → open the editor menu → enter File → choose Save as Figma file… → import the exported .fig in Figma.",
+      "route": "#container=motiff.interaction"
+    },
+    {
+      "id": "tldraw.interaction",
+      "title": "Lock the selected shape",
+      "collection": "design",
+      "author": "tldraw",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "shape-selected",
+        "context-edit",
+        "shape-locked"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select an unlocked shape → right-click → Edit → Toggle locked (or Shift+L) → shape becomes locked and selection clears. Right-click the locked shape to reach the unlock action.",
+      "route": "#container=tldraw.interaction"
+    },
+    {
+      "id": "affine.interaction",
+      "title": "Insert a database from a paragraph",
+      "collection": "design",
+      "author": "AFFiNE",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "paragraph",
+        "slash-menu",
+        "table-view"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Focus an empty paragraph → type / → choose Table View → the empty line becomes a database table with a Title column and three rows.",
+      "route": "#container=affine.interaction"
+    },
+    {
+      "id": "craft.interaction",
+      "title": "Group blocks into a subpage",
+      "collection": "design",
+      "author": "Craft",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "blocks",
+        "grouped-page",
+        "inside-page"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select related blocks → press ⌘G to group them into a page → open the page to see the grouped blocks. Card style changes how the entry appears in the parent.",
+      "route": "#container=craft.interaction"
+    },
+    {
+      "id": "foxglove.interaction",
+      "title": "Retarget panel settings",
+      "collection": "trace",
+      "author": "Foxglove",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "panel-layout",
+        "settings-3d",
+        "settings-plot"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Use a panel toolbar cog or comma → settings sidebar opens and the selected panel gains a purple border → click another panel → the sidebar shows that panel’s settings.",
+      "route": "#container=foxglove.interaction"
+    },
+    {
+      "id": "rerun.interaction",
+      "title": "Toggle blueprint view visibility",
+      "collection": "trace",
+      "author": "Rerun",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "view-visible",
+        "eye-control",
+        "view-hidden"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Hover a view in the Blueprint tree → the eye control appears → click to hide the view → click the eye again to restore it.",
+      "route": "#container=rerun.interaction"
+    },
+    {
+      "id": "zed.interaction",
+      "title": "Rename a file in the project tree",
+      "collection": "design",
+      "author": "Zed",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "selected",
+        "row-menu",
+        "inline-edit",
+        "renamed"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Select sketch.rs in the project tree → F2 or row context menu › Rename → replace selected stem → Enter → renamed tree entry. Escape cancels.",
+      "route": "#container=zed.interaction"
+    },
+    {
+      "id": "open-design.interaction",
+      "title": "Attach feedback to an HTML element",
+      "collection": "design",
+      "author": "OpenDesign",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 4,
+      "authoredStateIds": [
+        "preview",
+        "pick",
+        "composer",
+        "saved"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Open an HTML artifact in Preview → Comment → pick a heading → type feedback in the element-anchored composer → save → reopen the saved marker.",
+      "route": "#container=open-design.interaction"
+    },
+    {
+      "id": "atlas-templates.signal-track-actions",
+      "title": "Signal track hover actions",
+      "collection": "templates",
+      "author": "GUI3 templates",
+      "pattern": "toolbar",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "idle",
+        "hover",
+        "focused"
+      ],
+      "shell": "n07.toolbar",
+      "shellName": "Toolbar",
+      "status": "implemented",
+      "description": "A waveform track reveals visibility and pin controls on hover or keyboard focus. Their reserved space keeps the waveform aligned.",
+      "route": "#container=atlas-templates.signal-track-actions"
+    },
+    {
+      "id": "atlas-templates.track-settings",
+      "title": "Anchored track settings",
+      "collection": "templates",
+      "author": "GUI3 templates",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "closed",
+        "open",
+        "invalid"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "A settings button opens a compact form attached to the selected track. Invalid entries keep the form open and explain the allowed range.",
+      "route": "#container=atlas-templates.track-settings"
+    },
+    {
+      "id": "atlas-templates.mixed-selection",
+      "title": "Mixed-selection inspector",
+      "collection": "templates",
+      "author": "GUI3 templates",
+      "pattern": "panel",
+      "kind": "reference",
+      "states": 3,
+      "authoredStateIds": [
+        "single",
+        "mixed",
+        "applied"
+      ],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "A properties inspector derives the stroke width from the selected signals. A batch edit changes only the selected tracks.",
+      "route": "#container=atlas-templates.mixed-selection"
+    },
+    {
+      "id": "gui3.routing-matrix",
+      "title": "Routing matrix & row detail",
+      "collection": "engineering",
+      "author": "GUI3",
+      "pattern": "table",
+      "kind": "live-lab",
+      "states": 0,
+      "authoredStateIds": [],
+      "shell": "n07.scroll-area",
+      "shellName": "ScrollArea",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/table",
+      "description": "Find an endpoint across producer, consumer and transport, then inspect its route.",
+      "route": "#container=gui3.routing-matrix"
+    },
+    {
+      "id": "gui3.source-browser",
+      "title": "Source tree & code viewer",
+      "collection": "engineering",
+      "author": "GUI3",
+      "pattern": "tree",
+      "kind": "live-lab",
+      "states": 0,
+      "authoredStateIds": [],
+      "shell": "n07.split-pane",
+      "shellName": "SplitPane",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/tree",
+      "description": "Open a source file beside its directory tree and navigate to a specific line.",
+      "route": "#container=gui3.source-browser"
+    },
+    {
+      "id": "gui3.decision-inspector",
+      "title": "Decision form & result inspector",
+      "collection": "engineering",
+      "author": "GUI3",
+      "pattern": "panel",
+      "kind": "live-lab",
+      "states": 0,
+      "authoredStateIds": [],
+      "shell": "n07.sidebar-view-frame",
+      "shellName": "SidebarViewFrame",
+      "status": "delegated-feature-pkg",
+      "delegate": "@gui3/forms",
+      "description": "Choose a task lifetime and data volume to inspect a placement rule.",
+      "route": "#container=gui3.decision-inspector"
+    },
+    {
+      "id": "gui3.problems-panel",
+      "title": "Problems panel & source location",
+      "collection": "engineering",
+      "author": "GUI3",
+      "pattern": "panel",
+      "kind": "live-lab",
+      "states": 0,
+      "authoredStateIds": [],
+      "shell": "n07.dock-panel",
+      "shellName": "DockPanel",
+      "status": "implemented",
+      "description": "Filter diagnostics by severity and follow a problem to its source location.",
+      "route": "#container=gui3.problems-panel"
+    }
+  ],
+  "chipGw": [
+    {
+      "id": "overview",
+      "badge": "OVW",
+      "group": "Overview",
+      "title": "Conclusion-First Proof & KPIs",
+      "target": "gui3.decision-inspector"
+    },
+    {
+      "id": "ref-evolution",
+      "badge": "EVO",
+      "group": "Overview",
+      "title": "Modular Directory Evolution & Formula (S0→S10)",
+      "target": "gui3.source-browser"
+    },
+    {
+      "id": "ref-perspectives",
+      "badge": "ARCH",
+      "group": "Overview",
+      "title": "New .proto (0 GW Rebuild) & 6 Perspectives",
+      "target": "gui3.topology-canvas"
+    },
+    {
+      "id": "l0-host",
+      "badge": "L0",
+      "group": "Architecture",
+      "title": "Host & Remote Client Topology",
+      "target": "gui3.topology-canvas"
+    },
+    {
+      "id": "l1-mesh",
+      "badge": "L1",
+      "group": "Architecture",
+      "title": "Intra-Chip Multi-Service Mesh",
+      "target": "gui3.topology-canvas"
+    },
+    {
+      "id": "l2-sequence",
+      "badge": "L2",
+      "group": "Architecture",
+      "title": "17-Case Sequence Diagram Studio",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "l3-diff",
+      "badge": "L3",
+      "group": "Architecture",
+      "title": "Architecture Delta Diff",
+      "target": "codeoss.diff-editor"
+    },
+    {
+      "id": "l4-workspace",
+      "badge": "L4",
+      "group": "Architecture",
+      "title": "Remote Workspace & VS Code Trigger",
+      "target": "gui3.source-browser"
+    },
+    {
+      "id": "l5-archetypes",
+      "badge": "L5",
+      "group": "Architecture",
+      "title": "6 Service Archetypes (Sync/Async)",
+      "target": "gui3.decision-inspector"
+    },
+    {
+      "id": "l6-matrix",
+      "badge": "L6",
+      "group": "Architecture",
+      "title": "Features & Protocol Matrix",
+      "target": "gui3.routing-matrix"
+    },
+    {
+      "id": "l7-framework",
+      "badge": "L7",
+      "group": "Architecture",
+      "title": "Unified ChipServiceApp SDK",
+      "target": "gui3.source-browser"
+    },
+    {
+      "id": "l8-scenarios",
+      "badge": "L8",
+      "group": "Architecture",
+      "title": "Top Arch & 10 Real-World Scenarios",
+      "target": "gui3.decision-inspector"
+    },
+    {
+      "id": "l9-ports",
+      "badge": "L9",
+      "group": "Architecture",
+      "title": "Safe Port Band (19001–19064)",
+      "target": "gui3.routing-matrix"
+    },
+    {
+      "id": "l10-hal",
+      "badge": "L10",
+      "group": "Architecture",
+      "title": "Single-Connector HAL Arbiter",
+      "target": "gui3.simulator-console"
+    },
+    {
+      "id": "l11-repos",
+      "badge": "L11",
+      "group": "Architecture",
+      "title": "Process × GitHub Repo Matrix",
+      "target": "gui3.routing-matrix"
+    },
+    {
+      "id": "l12-stories",
+      "badge": "L12",
+      "group": "Architecture",
+      "title": "Decision & 18 Dev User Stories",
+      "target": "gui3.decision-inspector"
+    },
+    {
+      "id": "l13-invariants",
+      "badge": "L13",
+      "group": "Architecture",
+      "title": "Zero-Hang GW & Zero-Lock DuckDB",
+      "target": "gui3.topology-canvas"
+    },
+    {
+      "id": "l14-complete",
+      "badge": "L14",
+      "group": "Architecture",
+      "title": "100% Coverage & Hot-Plugins",
+      "target": "gui3.source-browser"
+    },
+    {
+      "id": "l15-pcr",
+      "badge": "L15",
+      "group": "Architecture",
+      "title": "Perspectives × Consistency × Reliability",
+      "target": "gui3.decision-inspector"
+    },
+    {
+      "id": "l16-engine",
+      "badge": "L16",
+      "group": "Architecture",
+      "title": "4 Perspective Diagrams & Decision Engine",
+      "target": "gui3.decision-inspector"
+    },
+    {
+      "id": "l17-dualmode",
+      "badge": "L17",
+      "group": "Architecture",
+      "title": "Dual-Mode Chip-GW (Path A + Path B)",
+      "target": "gui3.topology-canvas"
+    },
+    {
+      "id": "l18-optimal",
+      "badge": "L18",
+      "group": "Architecture",
+      "title": "Optimal 1-Port Bench-GW (-97% Overhead)",
+      "target": "gui3.topology-canvas"
+    },
+    {
+      "id": "seq-q-status",
+      "badge": "QRY",
+      "group": "Sequences",
+      "title": "Q1 · Query Status & Health ($SRV.INFO + TTL)",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-q-sync-rpc",
+      "badge": "QRY",
+      "group": "Sequences",
+      "title": "Q2 · Sync Command / Register R/W (Unary)",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-q-async-task",
+      "badge": "QRY",
+      "group": "Sequences",
+      "title": "Q3 · Trigger Async Task (Job ID + Cancel)",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-q-pubsub-stream",
+      "badge": "QRY",
+      "group": "Sequences",
+      "title": "Q4 · Live Telemetry Stream (SubscribeEvents)",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-q-artifact-fw",
+      "badge": "QRY",
+      "group": "Sequences",
+      "title": "Q5 · Firmware Upload & Artifact Download",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-q-bidi-console",
+      "badge": "QRY",
+      "group": "Sequences",
+      "title": "Q6 · Interactive Bidi Console (UART / GDB)",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-boot-dag",
+      "badge": "SEQ",
+      "group": "Sequences",
+      "title": "S1 · Host Cold Boot DAG (process-compose)",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-setup-chipgw",
+      "badge": "SEQ",
+      "group": "Sequences",
+      "title": "S2 · Proc 1 Chip-GW & Plugin Bootstrap",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-setup-hal",
+      "badge": "SEQ",
+      "group": "Sequences",
+      "title": "S3 · Proc 2 HAL Arbiter & Watchdog Setup",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-setup-service",
+      "badge": "SEQ",
+      "group": "Sequences",
+      "title": "S4 · New Microservice Setup (Opt Proc 3)",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-setup-new-proto",
+      "badge": "SEQ",
+      "group": "Sequences",
+      "title": "S6 · New .proto Service (0 GW Recompile)",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-setup-duckdb",
+      "badge": "SEQ",
+      "group": "Sequences",
+      "title": "S5 · Telemetry & Zero-Lock DuckDB Lake",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-e2e-protocol",
+      "badge": "SEQ",
+      "group": "Sequences",
+      "title": "R1 · 10-Step End-to-End Protocol Flow",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-remote-apirunner",
+      "badge": "SEQ",
+      "group": "Sequences",
+      "title": "R2 · Syncthing + api-runner -> HAL Flow",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-hal-contention",
+      "badge": "SEQ",
+      "group": "Sequences",
+      "title": "R3 · HAL 4-Lane Contention & Preemption",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-gw-zero-hang",
+      "badge": "SEQ",
+      "group": "Sequences",
+      "title": "R4 · Zero-Hang GW Bulkheads & NATS 503",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "seq-hot-plugin-sim",
+      "badge": "SEQ",
+      "group": "Sequences",
+      "title": "R5 · Hot-Plugin Reload & --sim Twin",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "sim-interactions",
+      "badge": "LAB",
+      "group": "Labs",
+      "title": "Service Interaction Walkthrough",
+      "target": "gui3.sequence-lanes"
+    },
+    {
+      "id": "sim-workspace",
+      "badge": "LAB",
+      "group": "Labs",
+      "title": "Remote Workspace Sync & Trigger",
+      "target": "gui3.source-browser"
+    },
+    {
+      "id": "sim-archetypes",
+      "badge": "LAB",
+      "group": "Labs",
+      "title": "Service Archetypes Explorer",
+      "target": "gui3.decision-inspector"
+    },
+    {
+      "id": "sim-scenarios",
+      "badge": "LAB",
+      "group": "Labs",
+      "title": "10 Real-World Scenarios Mapper",
+      "target": "gui3.decision-inspector"
+    },
+    {
+      "id": "sim-framework",
+      "badge": "LAB",
+      "group": "Labs",
+      "title": "Unified ChipServiceApp SDK",
+      "target": "gui3.source-browser"
+    },
+    {
+      "id": "sim-ports",
+      "badge": "LAB",
+      "group": "Labs",
+      "title": "Host Port Budget Inspector",
+      "target": "gui3.routing-matrix"
+    },
+    {
+      "id": "sim-hal",
+      "badge": "LAB",
+      "group": "Labs",
+      "title": "Single-Connector HAL Arbiter Sim",
+      "target": "gui3.simulator-console"
+    },
+    {
+      "id": "sim-invariants",
+      "badge": "LAB",
+      "group": "Labs",
+      "title": "Long-Run Stress Simulator",
+      "target": "gui3.simulator-console"
+    },
+    {
+      "id": "sim-coverage",
+      "badge": "LAB",
+      "group": "Labs",
+      "title": "100% Dev Coverage Sandbox",
+      "target": "gui3.simulator-console"
+    },
+    {
+      "id": "sim-decision",
+      "badge": "LAB",
+      "group": "Labs",
+      "title": "Deterministic Decision Engine",
+      "target": "gui3.decision-inspector"
+    },
+    {
+      "id": "sim-isolation",
+      "badge": "LAB",
+      "group": "Labs",
+      "title": "NATS Isolation & 503 Guard Tester",
+      "target": "gui3.simulator-console"
+    },
+    {
+      "id": "ref-filetree",
+      "badge": "TREE",
+      "group": "Code & references",
+      "title": "All Services Setup File Structure (11)",
+      "target": "gui3.source-browser"
+    },
+    {
+      "id": "ref-code",
+      "badge": "CODE",
+      "group": "Code & references",
+      "title": "Code Workbench (22 Source Files)",
+      "target": "gui3.source-browser"
+    },
+    {
+      "id": "ref-tables",
+      "badge": "TBL",
+      "group": "Code & references",
+      "title": "Routing Matrix & Tables A–D",
+      "target": "gui3.routing-matrix"
+    },
+    {
+      "id": "ref-provenance",
+      "badge": "DSL",
+      "group": "Code & references",
+      "title": "Multi-DSL & Visual Provenance",
+      "target": "gui3.source-browser"
+    }
+  ]
+}

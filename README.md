@@ -4,6 +4,7 @@ GUI3 is a VS Code–style workbench component library and a set of UI/UX convent
 
 - **Live workbench (GitHub Pages):** [duongtu-codex.github.io/Gui3-UIUX-Conventions](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/)
 - **Releases:** [GitHub Releases](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/releases) · Drive mirror: [workspace](https://drive.google.com/drive/folders/1AosjN1KCRda1n2h-s-Wz2UwhnhJsgxyZ) · [`releases/`](https://drive.google.com/drive/folders/1iXmhem0LKL8tGniicQCUVNuUsP72v_6m)
+- **Every UI-UX container:** [GUI3-UIUX-Containers/](GUI3-UIUX-Containers/README.md) (schema-validated catalog: 21 implemented + 8 planned shells, 213 atlas entries) · interactive at [`/uiux-containers/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/uiux-containers/)
 - **Work tracking:** [GitHub Project #7 · GUI3 UI/UX Conventions](https://github.com/users/duongtu-codex/projects/7)
 
 ## Screenshots
@@ -44,6 +45,13 @@ GUI3 is a VS Code–style workbench component library and a set of UI/UX convent
 | Forms · HC Dark · 320 · Chromium | Icons · HC Light · 320 · Firefox |
 | :---: | :---: |
 | ![Forms pane, High Contrast Dark, 320 px, Chromium](docs/assets/screenshots/forms-hc-dark-320-chromium.png) | ![Icons Atlas, High Contrast Light, 320 px, Firefox](docs/assets/screenshots/workbench-hc-light-320-firefox.png) |
+**(f) GUI3 UI-UX Containers** ([`/uiux-containers/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/uiux-containers/), [`GUI3-UIUX-Containers/`](GUI3-UIUX-Containers/README.md)): the directory of all 21 `@gui3/containers@0.2.0` runtime containers, the 8 Tier-2 frames planned for v0.12.0 and the 213 UI Container Atlas entries, with the live Tier-1 playground (`WorkbenchShell`, `TitleBar`, `ActivityBar`, `EditorGroupContainer`, `DockPanel`, `StatusBar`, `MenuBar`, `QuickPick`).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/uiux-containers-dark-1440-chromium.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/screenshots/uiux-containers-light-1440-chromium.png">
+  <img alt="GUI3 UI-UX Containers directory inside the workbench: collection tabs, pattern and status filters, the container list and the WorkbenchShell detail with the live Tier-1 playground" src="docs/assets/screenshots/uiux-containers-dark-1440-chromium.png" width="100%">
+</picture>
 <!-- gui3:readme-visual-showcase:end -->
 
 `npm run build:docs-and-screenshots` builds the offline Pages bundle, serves it from 127.0.0.1 with every other request blocked, opens each workbench deep link and captures it in headless Chromium and Firefox (1440 × 900 at `deviceScaleFactor: 2`, plus 960 px and 320 px). Every capture first passes the GUI3-LAW-006 / GOV-COV-001 anti-stub gate (one `.g3af-frame` at 35/48/320/280/22 px, 0 iframes, the deep-linked editor tab, all 23 packages in the Explorer, rendered `<svg>`/`<canvas>` chart marks, multi-column `[role="gridcell"]` cells, no `Row 0` / `Series 0` placeholder lists); [`manifest.json`](docs/assets/screenshots/manifest.json) records each SHA-256 and its gate facts, and `tests/functional/readme-screenshots-freshness.test.mjs` re-runs the gate live.
@@ -57,6 +65,7 @@ GitHub Pages serves one React 19 `@gui3/workbench` SPA. There are no separate at
 | [`/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/) | Welcome: the 23-package gallery index | `@gui3/gallery` |
 | [`/icons-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/icons-atlas/) | Icons Atlas 6.5.2, 1,300 glyphs | `@gui3/icons` |
 | [`/patterns-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/patterns-atlas/) | The 8 canonical patterns | `@gui3/patterns` |
+| [`/uiux-containers/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/uiux-containers/) | GUI3 UI-UX Containers directory: 29 canonical shells, 213 atlas entries, Tier-1 playground | `@gui3/containers` |
 | [`/master-detail/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/master-detail/) | MasterDetail register map (patterns) | `@gui3/patterns` |
 | [`/workbench-reviewer/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/workbench-reviewer/) | Workbench Reviewer 0.4.3 | `@gui3/workbench-reviewer` |
 | [`/component-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/component-atlas/) | Component Atlas specimens | `@gui3/atlas-framework` |
@@ -123,7 +132,7 @@ npm run verify:all
 | :--- | :--- | :--- | :--- |
 | `@gui3/atlas-framework` | `0.1.0-alpha.1` | Selected working alpha | 16-component Atlas with `#component=<id>&state=<id>` routes and the actionable bars |
 | `@gui3/charts` | `0.1.0` | Mature pin | `LineChart`, `AreaChart`, `BarChart`, `ScatterChart`, `Sparkline`, `Heatmap` |
-| `@gui3/containers` | `0.1.0-alpha.5` | Selected working alpha | Two-level Activity Bar, `Tabs`, `CommandPalette`; shared hosts pin `0.1.0-alpha.3` |
+| `@gui3/containers` | `0.2.0` | Selected working alpha | 21 runtime containers: the 8 Tier-1 Core Workbench containers (`WorkbenchShell`, `TitleBar`, `StatusBar`, `ActivityBar`, `DockPanel`, `EditorGroupContainer`, `ContextMenu`/`MenuBar`, `QuickPick`), two-level Activity Bar, `Tabs`, `CommandPalette`; shared hosts pin `0.1.0-alpha.3`. Catalog: [GUI3-UIUX-Containers](GUI3-UIUX-Containers/README.md) |
 | `@gui3/echarts-offline-bridge` | `5.6.1` | Scoped SVG acceptance | Air-gapped SVG and Canvas renderer peer for `@gui3/charts`; isolated samples (F-1c) paint markers in both |
 | `@gui3/forms` | `0.1.0-alpha.2` | Selected working alpha | `HexAddressField`, `NumericField`, `ArrayField`, `PropertyInspector` |
 | `@gui3/lint` | `0.1.0` | Mature pin | ESLint and Stylelint token-scoping rules (`--max-warnings 0`) |

@@ -4,3 +4,4 @@ export { Toolbar, Toolbar as ActionBar, type ToolbarProps, type ToolbarAction, t
 export * from './structural.js';
 export * from './overlays.js';
 export { NestedActivityBar, type NestedActivityBarProps, type NestedActivityState, type ActivityGroup, type ActivityView } from './NestedActivityBar.js';
+export * from './workbench.js';

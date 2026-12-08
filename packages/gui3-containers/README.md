@@ -1,15 +1,15 @@
-# GUI3 Containers 0.1.0
+# GUI3 Containers 0.2.0
 
 N07 supplies the frame, pane layout, grouped content and overlay surfaces inside a GUI3 workbench. The consuming feature owns the selected subject, its data and its commands. The host supplies the available space, theme and density.
 
-Version 0.1.0 ships the standalone React workbench package, including independent `CollapsibleSection` disclosures and `NestedActivityBar`. Alpha.3 added eight containers to the three available in alpha.2; shared workbenches combining Charts, Tree, Table or Forms continue to use `0.1.0-alpha.3`. Existing sidebar, sash and toolbar consumers can keep their imports and callbacks.
+Version 0.2.0 adds the eight Tier-1 Core Workbench containers (`WorkbenchShell`, `TitleBar`, `StatusBar`, `ActivityBar`, `DockPanel`, `EditorGroupContainer`, `ContextMenu`/`MenuBar` and `QuickPick`), for 21 registered runtime containers. Version 0.1.0 shipped the standalone React workbench package, including independent `CollapsibleSection` disclosures and `NestedActivityBar`. Alpha.3 added eight containers to the three available in alpha.2; shared workbenches combining Charts, Tree, Table or Forms continue to use `0.1.0-alpha.3`. Existing sidebar, sash and toolbar consumers can keep their imports and callbacks.
 
 ## Install and use
 
 Download the four tarballs first. Install them together in a React application so npm can resolve the private package graph.
 
 ```sh
-npm install ./gui3-tokens-0.4.0.tgz ./gui3-ux-core-0.1.0.tgz ./gui3-primitives-0.1.0-alpha.2.tgz ./gui3-containers-0.1.0.tgz react@19 react-dom@19
+npm install ./gui3-tokens-0.4.0.tgz ./gui3-ux-core-0.1.0.tgz ./gui3-primitives-0.1.0-alpha.2.tgz ./gui3-containers-0.2.0.tgz react@19 react-dom@19
 ```
 
 ```tsx
@@ -93,6 +93,34 @@ The inline row uses the N03 toolbar height for its active density. A badge remai
 ### SidebarViewFrame
 
 Use the title and optional actions in the header, and pass the feature's scrolling content as children. The surrounding host sets the available height. To pin the toolbar above the remaining space, give the host two grid rows, `auto minmax(0, 1fr)`.
+
+## Tier-1 Core Workbench containers (0.2.0)
+
+```tsx
+import {WorkbenchShell, TitleBar, ActivityBar, EditorGroupContainer, DockPanel, StatusBar} from '@gui3/containers';
+
+<WorkbenchShell label="GUI3 workbench"
+  titleBar={<TitleBar title="GUI3" commandLabel="Search GUI3" onCommandTrigger={openQuickPick}/>}
+  activityBar={<ActivityBar items={activities} activeId={0} onActivate={setActivity}/>}
+  primarySidebar={<ExplorerView/>}
+  editor={<EditorGroupContainer tabs={tabs} activeId={active} onActivate={setActive}
+    onClose={(id, next) => closeTab(id, next)} renderEditor={tab => <Editor file={tab.id}/>}/>}
+  panel={<DockPanel views={[{id: 0, label: 'Problems', content: <Problems/>}]}/>}
+  statusBar={<StatusBar items={[{id: 0, label: 'main', align: 'start', actionable: true}]} onItemCommand={runStatus}/>}/>
+```
+
+| Container | Owns | Keyboard |
+|---|---|---|
+| `WorkbenchShell` | Title, Activity, Primary/Secondary side bar, Editor, Panel and Status slots; `compact` (< 600 CSS px, overlay side bar), `medium` and `wide` (>= 1200) layouts | F6 / Shift+F6 cycle parts; Escape closes the compact overlay side bar and returns focus |
+| `TitleBar` | 35px bar (`--gui3-title-bar-height`): window identity, command trigger, layout toggles | Roving layout toggles |
+| `StatusBar` | 22px bar (`--gui3-status-bar-height`): start/end items, `progress` / `warning` / `error` tones | Roving actionable items |
+| `ActivityBar` | 48px rail: active indicator, badges, overflow, footer items | Arrow / Home / End roving tabindex |
+| `DockPanel` | Bottom, start or end dock: tabbed views, collapse, maximize, sash clamped by `pane-model` | Arrow tabs; sash Arrow (Shift = coarse), Home, End; Escape restores a maximized dock |
+| `EditorGroupContainer` | Tab strip + editor pane: pinned-first order, dirty marker, split request, empty state | Arrow / Home / End; Delete or Ctrl/Cmd+W closes and focuses the neighbour |
+| `ContextMenu` / `MenuBar` | Portal menu with submenus, checkable items, separators; menubar wrapper | Arrows, typeahead, ArrowRight/Left for submenus and sibling menus, Escape returns focus to the opener |
+| `QuickPick` | Filterable single/multi-select picker in the palette dialog surface, empty state | Arrows, Home/End, PageUp/PageDown, Space toggles (multi), Enter accepts, Escape returns focus |
+
+Every identifier accepts `0` (ID 0 safety): presence checks use `!= null` and keys distinguish `0` from `'0'`.
 
 ## Build and check
 

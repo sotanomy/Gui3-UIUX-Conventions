@@ -253,6 +253,8 @@ export function govCovReplay(root = repoRoot) {
   const gates = [
     { id: 'engineering', gate: join(pkg, 'src/specimens/engineering/gov-cov-001.mjs'), faults: join(pkg, 'src/specimens/engineering/faults') },
     { id: 'workbench-bars', gate: join(pkg, 'src/bars/gov-cov-001-bars.mjs'), faults: join(pkg, 'src/bars/faults') },
+    { id: 'uiux-containers', gate: join(root, 'tools/gui3-conventions-coverage/uiux-containers/gov-cov-001-uiux-containers.mjs'),
+      faults: join(root, 'tools/gui3-conventions-coverage/uiux-containers/faults') },
   ].filter(item => existsSync(item.gate));
   const replays = [];
   for (const { id, gate, faults } of gates) {

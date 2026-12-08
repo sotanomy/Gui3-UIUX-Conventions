@@ -34,6 +34,7 @@ export const DEEP_LINKS = Object.freeze({
   "qa-conformance/": "gui3-qa", "standards/": "gui3-standards", "master-detail/": "gui3-patterns", "graph-atlas/": "gui3-graph",
   "governance-atlas/": "gui3-design-governance", "graph/": "gui3-graph",
   "governance/": "gui3-design-governance", "coverage/": "gui3-conventions-coverage", "host-workbench/": "gui3-workbench",
+  "uiux-containers/": "gui3-containers",
 });
 
 export const THEMES = Object.freeze([["light", "GitHub Light Default"], ["dark", "One Dark Pro"], ["hc-light", "High Contrast Light"], ["hc-dark", "High Contrast Dark"]]);

@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { Badge, Input } from "@gui3/primitives";
 
-export type ItemKind = "doc" | "specimen" | "receipt" | "package";
+export type ItemKind = "doc" | "specimen" | "receipt" | "package" | "uiux";
 export interface ContentItem { id: string; kind: ItemKind; pkg: string; title: string; href: string; raw?: string; group?: string }
 export interface OutlineEntry { level: number; id: string; text: string }
 interface DocContent { title: string; html: string; outline: OutlineEntry[]; source?: string }

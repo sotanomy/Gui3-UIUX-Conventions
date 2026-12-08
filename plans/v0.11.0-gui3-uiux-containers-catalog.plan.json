@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "id": "gui3-v0110-uiux-containers-catalog-and-directory",
+  "goal": {
+    "id": "gui3-v0110-uiux-containers",
+    "outcome": "Ship GUI3 v0.11.0 on Project #7: @gui3/containers@0.2.0 with the 8 Tier-1 Core Workbench containers (21 runtime containers), GUI3-UIUX-Containers/ as the single schema-validated catalog of every GUI3 UI-UX container (21 implemented + 8 Tier-2 planned + 213 atlas entries mapped to 29 canonical shells), GOV-COV-001 drift gates, a /uiux-containers/ Pages directory verified offline in Chromium and Firefox with axe-core, refreshed README, 2x reproducible release and Drive releases/latest sync.",
+    "success": [
+      "@gui3/containers@0.2.0 exports 21 registry entries; the 8 Tier-1 containers ship with types, token CSS, keyboard, ID 0 safety and Escape focus return; compatibility/gui3-containers-0.1.0-alpha.3 is byte-identical.",
+      "npm run build:uiux-containers -- --check passes: 21 implemented + 8 planned-v0.12.0 = 29 canonical shells, 213 catalog entries (codeoss 41, design 90, trace 40, communication 29, engineering 8, artcraft 2, templates 3), 915 authored states, 10 live labs, 54 Chip-GW mappings, 0 duplicate IDs.",
+      "GOV-COV-001 positive and deliberate-fault gates (missing ID, duplicate ID, omitted N07 export, unmapped pattern, stale README) run in verify:functional.",
+      "/uiux-containers/ passes offline Chromium + Firefox Playwright with 0 external requests and 0 axe WCAG 2.2 AA violations across 4 themes and 320/960/1440 CSS px.",
+      "v0.11.0 released with 2x bit-identical SHA-256 assets; Pages deployed; Drive releases/latest updated by PATCH only."
+    ]
+  },
+  "projects": [7],
+  "project_roles": {"delivery": 7, "planning": 7},
+  "board_profile": "lean-extendable",
+  "blueprint": "frontend-uiux",
+  "milestone": "v0.11.0 · GUI3-UIUX-Containers Full Catalog, Tier-1 Workbench Containers, GOV-COV-001 Gates & Pages Directory",
+  "strategy": "critical-path",
+  "worker_scope": "project",
+  "parent_issue": false,
+  "delivery": {"merge": "quorum-auto", "release_tag": "v0.11.0"},
+  "planning_schemes": ["bottom-up", "test-driven", "contract-first", "rolling-release"],
+  "preserved_paths": ["AGENTS.md", ".agent/CONSTITUTION.md", "packages/*/AGENTS.md", "compatibility/gui3-containers-0.1.0-alpha.3/"],
+  "tasks": [
+    {
+      "key": "gui3-v0110-w1a-tier1-core-workbench-containers",
+      "tier": "L3", "task_type": "feature",
+      "title": "[role:cone-builder] W1A · @gui3/containers@0.2.0 with 8 Tier-1 Core Workbench containers (21 total)",
+      "stage": "build", "complexity": "L", "wave": 1,
+      "requires": ["git", "github-write", "test"],
+      "recommended_models": ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-carbon"],
+      "paths": ["packages/gui3-containers/"],
+      "depends_on": [],
+      "acceptance": "WorkbenchShell, TitleBar, StatusBar, ActivityBar, DockPanel, EditorGroupContainer, ContextMenu/MenuBar and QuickPick export with types, token CSS, keyboard navigation, ID 0 safety and Escape focus return; registry lists 21 entries; tsc, unit tests, offline pack and gui3-lint --max-warnings 0 pass."
+    },
+    {
+      "key": "gui3-v0110-w1b-uiux-containers-catalog-and-schema",
+      "tier": "L3", "task_type": "feature",
+      "title": "[role:cone-builder] W1B · GUI3-UIUX-Containers/ catalog, schema and deterministic generator",
+      "stage": "build", "complexity": "L", "wave": 1,
+      "requires": ["git", "github-write", "test"],
+      "recommended_models": ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-carbon"],
+      "paths": ["GUI3-UIUX-Containers/", "tools/containers/build-uiux-containers-catalog.mjs"],
+      "depends_on": [],
+      "acceptance": "npm run build:uiux-containers -- --check passes with 21 implemented + 8 planned shells, 213 catalog entries in 7 collections, 915 authored states, 10 live labs, 54 Chip-GW mappings and 0 duplicate IDs; output validates against schemas/uiux-containers.schema.json."
+    },
+    {
+      "key": "gui3-v0110-w1c-gov-cov-and-functional-gates",
+      "tier": "L3", "task_type": "verification",
+      "title": "[role:cone-builder] W1C · GOV-COV-001 positive + deliberate-fault gates for GUI3-UIUX-Containers",
+      "stage": "build", "complexity": "M", "wave": 1,
+      "requires": ["git", "github-write", "test"],
+      "recommended_models": ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-carbon"],
+      "paths": ["tests/functional/uiux-containers-catalog.test.mjs", "tools/gui3-conventions-coverage/"],
+      "depends_on": [],
+      "acceptance": "node --test tests/functional/uiux-containers-catalog.test.mjs passes in verify:functional; faults (missing ID, duplicate ID, omitted N07 export, unmapped pattern, stale README) exit non-zero; standalone 0.2.0 consumer smoke and alpha.3 shared-host regression pass."
+    },
+    {
+      "key": "gui3-v0110-w1d-pages-directory-and-two-engine-qa",
+      "tier": "L3", "task_type": "feature",
+      "title": "[role:gui3-workbench-builder] W1D · /uiux-containers/ Pages directory + Tier-1 playground with two-engine QA",
+      "stage": "build", "complexity": "L", "wave": 1,
+      "requires": ["git", "github-write", "test"],
+      "recommended_models": ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-carbon"],
+      "paths": ["site/", "tools/pages/build-pages-bundle.mjs", "tests/qa/uiux-containers-playwright.test.mjs"],
+      "depends_on": [],
+      "acceptance": "Offline Chromium + Firefox Playwright + axe-core WCAG 2.2 AA: 0 external requests, 0 violations across 4 themes and 320/960/1440 CSS px, collection tabs, pattern/status filters, ID 0 selection, Escape focus return and #container=<id> persistence."
+    },
+    {
+      "key": "gui3-v0110-w2-wire-readme-verify-all-and-ship",
+      "tier": "L3", "task_type": "release",
+      "title": "[role:release-captain] W2 · README, catalog index, verify:all, 2x reproducible release v0.11.0 and Drive sync",
+      "stage": "release", "complexity": "M", "wave": 2,
+      "requires": ["git", "github-write", "test"],
+      "recommended_models": ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-carbon"],
+      "paths": ["README.md", "tools/repository/", "docs/assets/screenshots/", ".github/gdrive-sync.json"],
+      "depends_on": ["gui3-v0110-w1a-tier1-core-workbench-containers", "gui3-v0110-w1b-uiux-containers-catalog-and-schema", "gui3-v0110-w1c-gov-cov-and-functional-gates", "gui3-v0110-w1d-pages-directory-and-two-engine-qa"],
+      "acceptance": "README links GUI3-UIUX-Containers/README.md and /uiux-containers/; package-catalog-index-v0.11.0.json carries uiuxContainers counts; verify:all, python3 -m unittest and 2x reproducible build pass; v0.11.0 released, Pages deployed and Drive releases/latest updated."
+    }
+  ]
+}

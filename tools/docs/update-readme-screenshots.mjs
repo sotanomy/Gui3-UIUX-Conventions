@@ -49,6 +49,8 @@ export const SHOTS = Object.freeze([
   { file: "workbench-reviewer-light-1440-chromium.png", plate: "reviewer", kind: "frame", path: route("workbench-reviewer/", "light"), theme: "light", width: 1440, engine: "chromium", setup: "reviewer", tab: "item:workbench-reviewer-index" },
   { file: "workbench-reviewer-dark-1440-firefox.png", plate: "reviewer", kind: "frame", path: route("workbench-reviewer/", "dark"), theme: "dark", width: 1440, engine: "firefox", setup: "reviewer", tab: "item:workbench-reviewer-index" },
   { file: "forms-hc-dark-320-chromium.png", plate: "responsive", kind: "responsive", path: route("forms-atlas/", "hc-dark"), theme: "hc-dark", width: 320, engine: "chromium", setup: "pane", tab: "gui3-forms" },
+  { file: "uiux-containers-dark-1440-chromium.png", plate: "uiux-containers", kind: "frame", path: route("uiux-containers/", "dark") + "&container=n07.workbench-shell", theme: "dark", width: 1440, engine: "chromium", setup: "uiux", tab: "item:uiux-containers" },
+  { file: "uiux-containers-light-1440-chromium.png", plate: "uiux-containers", kind: "frame", path: route("uiux-containers/", "light") + "&container=n07.workbench-shell", theme: "light", width: 1440, engine: "chromium", setup: "uiux", tab: "item:uiux-containers" },
   { file: "workbench-hc-light-320-firefox.png", plate: "responsive", kind: "responsive", path: route("icons-atlas/", "hc-light"), theme: "hc-light", width: 320, engine: "firefox", setup: "pane", tab: "gui3-icons" },
 ]);
 
@@ -109,6 +111,8 @@ export function collectGateFacts() {
     icons: document.querySelectorAll("[data-icon-id]").length,
     activeTab: document.querySelector('[role="tab"][aria-selected="true"][data-tab]')?.dataset.tab ?? null,
     iframes: document.querySelectorAll("iframe").length,
+    uiuxRows: document.querySelectorAll("section[data-uiux-containers] [role='option']").length,
+    uiuxPlayground: document.querySelectorAll(".g3uc-playground .g3-workbench").length,
     selectedSummary: Number(/\b(\d+) selected\b/.exec(document.body.innerText)?.[1] ?? 0),
     text: document.body.innerText,
   };
@@ -129,6 +133,7 @@ export function gateViolations(shot, facts) {
   } else if (facts.chrome.titlebar !== GEOMETRY.titlebar || facts.chrome.statusbar !== GEOMETRY.statusbar) out.push("STUB-GEOMETRY-responsive");
   if (shot.setup === "icons" && facts.icons < 100) out.push("STUB-ICON-GRID");
   if ((shot.setup === "table-charts" || shot.setup === "table") && (facts.gridColumns < 3 || facts.gridcells < 6)) out.push("STUB-GRID-COLUMNS");
+  if (shot.setup === "uiux" && (facts.uiuxRows < 21 || facts.uiuxPlayground !== 1)) out.push("STUB-UIUX-DIRECTORY");
   if ((shot.setup === "table-charts" || shot.setup === "charts") && facts.svgPaths + facts.canvases < 40) out.push("STUB-CHART-PATHS");
   return [...new Set(out)];
 }
@@ -170,6 +175,7 @@ export async function runSetup(page, shot) {
   await page.waitForSelector('body[data-ready="true"]', { state: "attached", timeout: 30_000 });
   await page.waitForFunction(tab => document.querySelector('[role="tab"][aria-selected="true"][data-tab]')?.dataset.tab === tab, shot.tab, { timeout: 15_000 });
   if (shot.setup === "icons") await page.waitForSelector("[data-icon-id]", { state: "attached", timeout: 15_000 });
+  if (shot.setup === "uiux") await page.waitForSelector(".g3uc-playground .g3-workbench", { state: "attached", timeout: 15_000 });
   if (shot.setup === "table-charts" || shot.setup === "table") await page.waitForSelector('[role="gridcell"]', { state: "attached", timeout: 15_000 });
   await settle(page);
 }

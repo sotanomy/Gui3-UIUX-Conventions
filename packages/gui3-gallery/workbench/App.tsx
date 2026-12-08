@@ -13,6 +13,7 @@ import { ErrorBoundary } from "@gui3/patterns";
 import { PANES } from "./panes";
 import { BASE_URL, CONTENT_INDEX, Gui3DocEditorPane, Gui3ReceiptEditorPane, Gui3SpecimenEditorPane, currentHref, isItemKey, itemForHref, itemKey, itemOf, runningSpecimen, type ContentItem, type OutlineEntry } from "./editor-inputs";
 import DATA from "gui3:workbench-data";
+import { Gui3UiuxContainersEditorPane } from "./uiux-containers";
 
 const pkgIndex = (dir: string) => PACKAGES.findIndex(p => p.dir === dir);
 const GROUPS = [...new Set(PACKAGES.map(p => p.group))];
@@ -20,7 +21,7 @@ const GROUP_BASE = 1000;
 const ITEM_BASE = 2000;
 const SUBGROUP_BASE = 5000;
 const SUBGROUPS = [...new Set(CONTENT_INDEX.filter(i => i.group !== undefined).map(i => `${i.pkg}|${i.group}`))];
-const KIND_LABEL: Record<string, string> = { doc: "doc", specimen: "specimen", receipt: "receipt", package: "editor" };
+const KIND_LABEL: Record<string, string> = { doc: "doc", specimen: "specimen", receipt: "receipt", package: "editor", uiux: "directory" };
 /** Explorer nodes: packages keep IDs 0..22 (ID 0 is @gui3/gallery, a real node); groups use 1000+, editor inputs
  * (legacy sub-pages, docs and receipts) 2000+ under their package folder, sub-folders 5000+. */
 const TREE_NODES: TreeNode[] = [
@@ -142,7 +143,10 @@ export function App() {
   const pushed = useRef(false);
   useEffect(() => {
     const isPkg = !isItemKey(active);
-    const hash = formatHash(isPkg && !(active === "gui3-gallery" && !window.location.hash) ? active : null, profile);
+    let hash = formatHash(isPkg && !(active === "gui3-gallery" && !window.location.hash) ? active : null, profile);
+    // The UI-UX Containers directory keeps its own `#container=<id>` selection next to the profile keys.
+    const container = activeItem?.kind === "uiux" ? new URLSearchParams(window.location.hash.slice(1)).get("container") : null;
+    if (container !== null) hash += (hash ? "&" : "#") + "container=" + encodeURIComponent(container);
     const target = new URL(hrefOfKey(active), BASE_URL);
     const samePath = currentHref() === (hrefOfKey(active).replace(/(^|\/)index\.html$/, "$1"));
     const url = (samePath ? window.location.pathname + window.location.search : target.pathname + target.search) + hash;
@@ -358,6 +362,7 @@ export function App() {
             {activeItem === undefined ? createElement(PANES[active], { theme: profile.theme })
               : activeItem.kind === "doc" ? <Gui3DocEditorPane item={activeItem} onOutline={setOutline} openHref={openHref} />
               : activeItem.kind === "receipt" ? <Gui3ReceiptEditorPane item={activeItem} />
+              : activeItem.kind === "uiux" ? <Gui3UiuxContainersEditorPane />
               : <Gui3SpecimenEditorPane item={activeItem} onNavigate={navigateTo} />}
           </ErrorBoundary>
         </div>
@@ -386,7 +391,7 @@ export function App() {
         </nav>
       </>}
       {activeItem !== undefined && activeItem.kind !== "doc" && <>
-        <h2 className="g3wb-view-title">{activeItem.kind === "receipt" ? "Receipt" : "Specimen"}</h2>
+        <h2 className="g3wb-view-title">{activeItem.kind === "receipt" ? "Receipt" : activeItem.kind === "uiux" ? "Directory" : "Specimen"}</h2>
         <dl className="g3wb-facts"><dt>Title</dt><dd>{activeItem.title}</dd><dt>URL</dt><dd><code>/{activeItem.raw ?? activeItem.href}</code></dd><dt>Kind</dt><dd>{activeItem.kind}</dd></dl>
       </>}
       <h2 className="g3wb-view-title">Convention Atlas</h2>

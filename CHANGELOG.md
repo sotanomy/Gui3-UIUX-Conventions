@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.11.0 · GUI3-UIUX-Containers Full Catalog, Tier-1 Core Workbench Containers, GOV-COV-001 Gates & Pages Directory
+
+Plan: [`plans/v0.11.0-gui3-uiux-containers-catalog.plan.json`](plans/v0.11.0-gui3-uiux-containers-catalog.plan.json) on Personal GitHub Project #7 (milestone 17, Issues #192 to #196). Builds on v0.10.1 (99cc47a).
+
+### `@gui3/containers@0.2.0`: the 8 Tier-1 Core Workbench containers (#192)
+- `WorkbenchShell` (F6 part cycling, compact/medium/wide layouts, compact side-bar overlay with Escape focus return), `TitleBar` (35 px), `StatusBar` (22 px, roving toolbar), `ActivityBar` (48 px, roving tabindex, overflow, badges), `DockPanel` (tabs, collapse, maximize, keyboard sash), `EditorGroupContainer` (pin, preview, close, Shift+Enter pin, Ctrl/Cmd+W close), `ContextMenu`/`MenuBar` (submenus, typeahead) and `QuickPick` (filtered palette, multi-select). That gives 21 registry containers.
+- Pure helpers in `workbench-model.ts` and `pane-model.ts` treat ID `0` as a real ID; `workbench.css` uses tokens and geometry only (`gui3-lint --max-warnings 0`: 39 files, 0 findings).
+- `compatibility/gui3-containers-0.1.0-alpha.3` is byte-identical (32 files) for the shared Charts, Tree, Table and Forms hosts.
+
+### `GUI3-UIUX-Containers/` catalog (#193)
+- One schema-validated catalog (`schemas/uiux-containers.schema.json`, JSON Schema 2020-12): `containers-index.json`, `n07-runtime-containers.json`, `tier2-v0120-roadmap.json` and seven collections (Code-OSS, Design, Trace, Communication, Engineering, ArtCraft, Templates).
+- 29 canonical shells (21 implemented, 8 planned for v0.12.0) and all 213 UI Container Atlas entries (203 reference containers with 915 authored states, 10 live labs, 54 Chip-GW mappings), each with a canonical shell, a status (`implemented`, `planned-v0.12.0`, `delegated-feature-pkg`) and a `#container=<id>` route; 20/20 patterns map to a shell.
+- `npm run build:uiux-containers [-- --check]` regenerates it deterministically from the registry, the exports and the vendored atlas kit.
+
+### GOV-COV-001 gates (#194)
+- `tools/gui3-conventions-coverage/uiux-containers/` checks the catalog against the registry, exports, schema and README, and catches six deliberate faults (duplicate or missing container ID, N07 registry drift, omitted export, stale README, unmapped pattern). `tests/functional/uiux-containers-catalog.test.mjs` runs in `verify:functional`; `verify:all` adds `verify:uiux-containers`.
+
+### `/uiux-containers/` on GitHub Pages (#195)
+- A directory editor inside the one workbench: collection tabs (All, N07 Implemented (21), Tier-2 v0.12.0 (8) and the seven collections), search, pattern and status filters, roving keyboard list, `#container=<id>` persistence and a live Tier-1 playground.
+- Offline Chromium and Firefox Playwright with axe WCAG 2.2 AA across 4 themes × 320/960/1440 (`tests/qa/uiux-containers-playwright.test.mjs`).
+
+### Release (#196)
+- README plate (f) with dark/light `<picture>` screenshots, `package-catalog-index-v0.11.0.json` with a `uiuxContainers` summary, and receipts for v0.11.0.
+
 ## v0.10.1 · Full-Tree GitHub Pages Workbench Unification: Root + All Sub-Pages, Sub-Path Asset Safety & Sovereign @gui3/* Polish
 
 Plan: [`plans/v0.10.1-gui3-full-tree-pages-workbench.plan.json`](plans/v0.10.1-gui3-full-tree-pages-workbench.plan.json) on Personal GitHub Project #7 (blueprint `frontend-uiux`, milestone v0.10.1, Issues #188 to #191). Builds on v0.10.0 (4ce7dc7).

@@ -27,7 +27,7 @@ test("the cone ships the eight named Engineering specimens and 24 states", () =>
 test("every specimen is a public export of its selected version and composes on the shared host alpha.3", () => {
   const host = catalog.compatibility.find(entry => entry.name === "@gui3/containers");
   assert.equal(host.version, SHARED_HOST.version);
-  assert.equal(catalog.packages.find(p => p.name === "@gui3/containers").version, "0.1.0-alpha.5", "standalone stays alpha.5");
+  assert.equal(catalog.packages.find(p => p.name === "@gui3/containers").version, "0.2.0", "standalone is the selected 0.2.0");
   for (const s of engineeringSpecimens) {
     const entry = catalog.packages.find(p => p.name === s.package);
     assert.equal(entry.version, s.version, s.id);
