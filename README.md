@@ -72,7 +72,7 @@ GitHub Pages serves one React 19 Code-OSS workbench. There are no separate atlas
 | [`/graph/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/graph/) | N00 DAG | `@gui3/graph` |
 | [`/governance/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/governance/) | 6-layer design governance | `@gui3/design-governance` |
 | [`/coverage/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/coverage/) | GOV-COV-001 rule coverage | `@gui3/conventions-coverage` |
-| [`/codeoss/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/codeoss/) | N16 Code-OSS contribution and 95/5 audit | `@gui3/codeoss-app` |
+| [`/codeoss/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/codeoss/) | N16 Code-OSS contribution and 95/5 audit | `@gui3/workbench` |
 
 `npm run build:pages` builds the workbench and these routes into `_site/` (ignored by Git) with zero CDN or web-font references. `npm run test:pages` crawls every route in Chromium and Firefox for 0 HTTP 404s, 0 external requests and 0 console errors and fails on any breakout page; `npm run verify:workbench` checks all 48 profiles (geometry + axe), deep links, the Command Palette, ID 0 selection and the 320 px layout. `.github/workflows/08-deploy-github-pages.yml` deploys on every push to `main` and every release.
 
@@ -135,10 +135,10 @@ npm run verify:all
 | `@gui3/patterns` | `0.1.0` | Selected working alpha | The 8 canonical patterns: `FilterBarLayout`, `MasterDetail`, `DiffViewerShell`, `LogStreamViewer`, `SettingsShell`, `EmptyState`, `ErrorBoundary`, `ToastCenter` |
 | `@gui3/graph` | `1.0.0` | Developer candidate | N00 package DAG (`graph.json`, schemas, `validate-graph.mjs`, `gui3-link`) |
 | `@gui3/icons` | `6.5.2` | Developer candidate | The single icon authority: 1,300 glyphs, `custom-icons.woff2`, `<Gui3Icon />`, u32 `ICON_ID` |
-| `vscode-gui3-icons` | `6.5.2` | Developer candidate | Code-OSS `contributes.icons` and product icon theme |
+| `@gui3/product-icons` | `6.5.2` | Developer candidate | Code-OSS `contributes.icons` and product icon theme |
 | `@gui3/gallery` | `0.1.0` | Developer candidate | Federated registry, `npx gui3 add`, MCP server, `llms-full.txt`, DTCG export and the Pages workbench |
-| `@gui3/codeoss-bridge` | `0.1.0` | Developer candidate | `mountReactRoot`, service hooks, keybinding firewall, ViewPane/EditorPane adapters |
-| `@gui3/codeoss-app` | `0.1.0` | Developer candidate | `contrib/gui3` harness, 48-profile matrix and the 95/5 core-seam audit |
+| `@gui3/host-bridge` | `0.1.0` | Developer candidate | `mountReactRoot`, service hooks, keybinding firewall, ViewPane/EditorPane adapters |
+| `@gui3/workbench` | `0.1.0` | Developer candidate | `contrib/gui3` harness, 48-profile matrix and the 95/5 core-seam audit |
 | `@gui3/workbench-reviewer` | `0.4.3` | Developer candidate | Geometry, 256-pair contrast, token and guide review pane |
 | `@gui3/conventions-coverage` | `0.1.0` | Developer candidate | GOV-COV-001 rule-to-case coverage and incremental diff checker |
 | `@gui3/design-governance` | `0.1.0` | Developer candidate | 6-layer governance verifier and suppression-debt gate |

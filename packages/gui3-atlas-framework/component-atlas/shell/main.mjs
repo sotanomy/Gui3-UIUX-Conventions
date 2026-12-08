@@ -4,7 +4,7 @@
 import { createRouter, formatRoute, idKey, THEMES } from "./router.mjs";
 import { renderResult } from "./render.mjs";
 import { createSession, draftProblems } from "./live.mjs";
-import { BAR_COMMANDS, createBarCommandRouter, matchKeybinding, renderBars, updateStatusBar } from "/pkg-src/bars/index.mjs";
+import { BAR_COMMANDS, createBarCommandRouter, matchKeybinding, renderBars, updateStatusBar } from "../pkg-src/bars/index.mjs";
 import { openPalette } from "./palette.mjs";
 
 const which = new URLSearchParams(window.location.search).get("registry") === "stub" ? "./stub-registry.mjs" : "./registry.mjs";

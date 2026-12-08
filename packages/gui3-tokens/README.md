@@ -127,8 +127,8 @@ The N02 v6.5.0 icon-font stack is `AtlasCustomIcons, codicon`. Apply `--gui3-fon
 | `--gui3-font-icon` | AtlasCustomIcons, codicon | `gui3.icon.fontFamily` |
 | `--gui3-activity-icon-size` | 24 px | `slot-density-inspector/parts.ts`, `slot-activity.grid` |
 | `--gui3-icon-status-size` | 14 px | `slot-density-inspector/parts.ts`, `slot-status.grid` |
-| `--gui3-control-height` | 28 px | `codeoss-compact-40px-toolbar/parts.ts`, `compact-search.grid` |
-| `--gui3-popover-header-shift` | 0 px | `codeoss-compact-40px-toolbar/states.ts`, `filter-popover-open.acceptance` |
+| `--gui3-control-height` | 28 px | `gui3-compact-40px-toolbar/parts.ts`, `compact-search.grid` |
+| `--gui3-popover-header-shift` | 0 px | `gui3-compact-40px-toolbar/states.ts`, `filter-popover-open.acceptance` |
 
 Template paths in the table are relative to the atlas’s `src/templates/` directory. In the compiled registry, current DTCG-backed roles carry `atlasPath`. A fixture-backed role carries `atlasFixture` with its source file, record ID, field and measurement excerpt. `previousAtlasPath` records the prior N02 path for migrated metrics. Consumers using N03 CSS keep their existing names. Direct consumers of N02 metadata can use the current binding type to show a working source reference.
 

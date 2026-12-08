@@ -128,3 +128,42 @@
   .g3wb-titlebar { justify-content: space-between; }
   .g3wb-statusbar > :nth-child(n + 4) { display: none; }
 }
+
+/* v0.10.1 editor inputs. Gui3DocEditorPane: prose and review pages in --gui3-* roles only (all four themes), no fixed
+   white page, no max-width breakout column. */
+.g3doc { padding: var(--gui3-space-5) var(--gui3-space-6); color: var(--gui3-editor-fg); background: var(--gui3-editor-bg); font-family: var(--gui3-font-ui); font-size: var(--gui3-font-size); line-height: var(--gui3-line-height); }
+.g3doc-source { display: flex; align-items: center; gap: var(--gui3-space-3); margin: 0 0 var(--gui3-space-4); color: var(--gui3-muted-fg); }
+.g3doc-body { max-width: 110ch; }
+.g3doc-body h1 { font-size: calc(var(--gui3-font-size) * 2); font-weight: 400; margin: var(--gui3-space-2) 0 var(--gui3-space-4); }
+.g3doc-body h2 { font-size: calc(var(--gui3-font-size) * 1.5); font-weight: 400; margin: var(--gui3-space-8) 0 var(--gui3-space-3); padding-bottom: var(--gui3-space-2); border-bottom: var(--gui3-border-width) solid var(--gui3-border); }
+.g3doc-body h3 { font-size: calc(var(--gui3-font-size) * 1.2); font-weight: 600; margin: var(--gui3-space-6) 0 var(--gui3-space-2); }
+.g3doc-body h1, .g3doc-body h2, .g3doc-body h3 { scroll-margin-top: var(--gui3-space-4); }
+.g3doc-body p, .g3doc-body li { max-width: 90ch; }
+.g3doc-body a { color: var(--gui3-link-fg); }
+.g3doc-body a:focus-visible { outline: var(--gui3-focus-width) solid var(--gui3-focus-ring); outline-offset: var(--gui3-border-width); }
+.g3doc-body code { font-family: var(--gui3-font-mono); font-size: var(--gui3-font-size-small); background: var(--gui3-widget-bg); border: var(--gui3-border-width) solid var(--gui3-widget-border); border-radius: var(--gui3-radius-control); padding: 0 var(--gui3-space-1); }
+.g3doc-body pre { background: var(--gui3-widget-bg); border: var(--gui3-border-width) solid var(--gui3-widget-border); border-radius: var(--gui3-radius-widget); padding: var(--gui3-space-3); overflow: auto; }
+.g3doc-body pre code { border: 0; padding: 0; background: transparent; }
+.g3doc-body table { border-collapse: collapse; width: 100%; margin: var(--gui3-space-3) 0; }
+.g3doc-body th, .g3doc-body td { text-align: start; vertical-align: top; padding: var(--gui3-space-2) var(--gui3-space-3); border-bottom: var(--gui3-border-width) solid var(--gui3-border); }
+.g3doc-body th { background: var(--gui3-sidebar-bg); color: var(--gui3-sidebar-fg); font-weight: 600; }
+.g3doc-body blockquote { margin: var(--gui3-space-3) 0; padding-inline-start: var(--gui3-space-4); border-inline-start: var(--gui3-focus-width) solid var(--gui3-border); color: var(--gui3-muted-fg); }
+.g3doc-body img { max-width: 100%; }
+.g3doc-offline { color: var(--gui3-muted-fg); text-decoration: underline dotted; }
+.g3doc-hash { word-break: break-all; }
+/* Inspector outline TOC (280px auxiliary bar). */
+.g3wb-toc ol { list-style: none; margin: 0; padding: 0; }
+.g3wb .g3wb-toc-item { display: block; width: 100%; min-height: var(--gui3-row-height); padding: 0 var(--gui3-space-4); border: 0; background: transparent; color: inherit; text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 0; }
+.g3wb .g3wb-toc-item:hover { background: var(--gui3-hover-bg); }
+.g3wb-toc li[data-level="3"] .g3wb-toc-item { padding-inline-start: calc(var(--gui3-space-4) + var(--gui3-indent-size)); }
+/* Gui3ReceiptEditorPane */
+.g3receipt { display: flex; flex-direction: column; gap: var(--gui3-space-3); padding: var(--gui3-space-4) var(--gui3-space-5); }
+.g3receipt-fact { display: contents; }
+.g3receipt-grid { max-height: 60vh; overflow: auto; border: var(--gui3-border-width) solid var(--gui3-border); }
+.g3receipt-raw { max-height: 50vh; overflow: auto; }
+.g3receipt-engines { display: flex; gap: var(--gui3-space-4); margin: 0; }
+/* Gui3SpecimenEditorPane: the specimen fills the editor canvas; its own DOM lives in a shadow root. */
+.g3sp-pane { position: relative; height: 100%; min-height: 0; display: flex; flex-direction: column; }
+.g3sp-slot { flex: 1; min-height: 0; }
+.g3sp-host { height: 100%; }
+html, body { overflow: hidden; }

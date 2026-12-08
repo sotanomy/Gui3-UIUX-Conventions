@@ -9,7 +9,7 @@ law is a HOLD: stop and record it in the slot output instead of weakening the ga
 
 GUI3 has exactly one shell: the React 19 workbench in `packages/gui3-gallery/workbench/`, built from
 `@gui3/atlas-framework` `AtlasFrame`, the `@gui3/containers` N07 two-level activity bar, the `@gui3/tree` explorer,
-`@gui3/icons` glyphs and `@gui3/codeoss-bridge` editor hosting, inherited from Code-OSS 1.140.0. Every GitHub Pages route
+`@gui3/icons` glyphs and `@gui3/host-bridge` editor hosting, inherited from Code-OSS 1.140.0. Every GitHub Pages route
 (`/`, `/icons-atlas/`, `/patterns-atlas/`, `/workbench-reviewer/`, `/component-atlas/`, `/containers/`, `/forms-atlas/`,
 `/table-atlas/`, `/charts-atlas/`, `/tree-atlas/`, `/primitives-atlas/`, `/tokens-atlas/`, `/qa-conformance/`,
 `/standards/`) mounts `.gui3-root.g3af-frame` and only preselects an editor tab and explorer node. No breakout pages,
@@ -62,7 +62,7 @@ Gate: `node packages/gui3-conventions-coverage/bin/gui3-coverage.mjs check`, `np
 ## GUI3-LAW-008 · Fork isolation and Drive PATCH-only sync
 
 The Code-OSS fork keeps at least 95% of its diff in `src/vs/workbench/contrib/gui3/`; only the files listed in
-`packages/gui3-codeoss-app/fork/core-seams.json` may change in core. Releases mirror to Google Drive by updating the
+`packages/gui3-workbench/fork/core-seams.json` may change in core. Releases mirror to Google Drive by updating the
 existing `releases/latest` slot files in place (PATCH, zero POST/create calls) through the hub workflow
 `fleet-control-and-drive-sync.yml`, and the Live Wave Ledger and Reconciliation Sheet are updated for each release.
-Gate: `node packages/gui3-codeoss-app/scripts/seam-audit.mjs`, `node tools/governance/check-laws.mjs --law 8`.
+Gate: `node packages/gui3-workbench/scripts/seam-audit.mjs`, `node tools/governance/check-laws.mjs --law 8`.

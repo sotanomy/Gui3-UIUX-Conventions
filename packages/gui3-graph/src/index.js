@@ -3,7 +3,7 @@
 
 export const NODE_ID = /^(?:N(?:0\d|1[0-6])|C0[1-9])$/;
 export const LINK_KINDS = Object.freeze(['runtime', 'peer', 'dev']);
-export const GROUPS = Object.freeze(['meta', 'assets', 'ux-ui', 'engines', 'tooling', 'codeoss', 'companion']);
+export const GROUPS = Object.freeze(['meta', 'assets', 'ux-ui', 'engines', 'tooling', 'host', 'companion']);
 
 /** Structural problems of one node.graph.json manifest (empty array = valid). */
 export function validateNode(node, where = node?.id ?? '?') {
@@ -11,7 +11,7 @@ export function validateNode(node, where = node?.id ?? '?') {
   const add = text => problems.push(`${where}: ${text}`);
   if (!node || typeof node !== 'object') return [`${where}: manifest is not an object`];
   if (!NODE_ID.test(node.id ?? '')) add(`invalid id ${JSON.stringify(node.id)}`);
-  if (typeof node.package !== 'string' || !/^(?:@gui3\/[a-z0-9-]+|vscode-gui3-icons)$/.test(node.package)) add(`invalid package ${JSON.stringify(node.package)}`);
+  if (typeof node.package !== 'string' || !/^@gui3\/[a-z0-9-]+$/.test(node.package)) add(`invalid package ${JSON.stringify(node.package)}`);
   if (typeof node.repo !== 'string' || !node.repo) add('missing repo');
   if (!GROUPS.includes(node.group)) add(`unknown group ${JSON.stringify(node.group)}`);
   if (!Array.isArray(node.gates) || node.gates.some(g => typeof g !== 'string')) add('gates must be a string array');

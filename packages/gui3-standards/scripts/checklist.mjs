@@ -16,7 +16,7 @@ const lines = [
   '',
   'Values are CSS pixels. Triplets are Compact / Comfortable / Touch. Content density, Activity Bar geometry and tab height are independent choices. Each verification below is a test for the consuming product. The release evidence identifies which tests ran on the reference.',
   '',
-  '[Workbench geometry](workbench-standard.md) · [Code-OSS source measurements](codeoss-baseline.md) · [Control states](control-states.md) · [Verification evidence](verification.md)',
+  '[Workbench geometry](workbench-standard.md) · [Code-OSS source measurements](host-baseline.md) · [Control states](control-states.md) · [Verification evidence](verification.md)',
   ''
 ];
 const cell = text => text.replaceAll('|', '\\|').replaceAll('\n', ' ');

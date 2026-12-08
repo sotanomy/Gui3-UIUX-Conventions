@@ -3,7 +3,7 @@
 if (new URLSearchParams(window.location.search).get("registry") === "stub") {
   document.getElementById("atlas-root").remove();
   document.querySelector("link[href='./dist/workbench.css']").remove();
-  document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/tokens.css" }), Object.assign(document.createElement("link"), { rel: "stylesheet", href: "./shell.css" }));
+  document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "../tokens.css" }), Object.assign(document.createElement("link"), { rel: "stylesheet", href: "./shell.css" }));
   document.body.insertAdjacentHTML("beforeend", '<a class="atlas-skip" href="#atlas-main" data-skip>Skip to component</a><header id="atlas-titlebar" class="atlas-bar-host"></header><div class="atlas"><nav id="atlas-nav" aria-labelledby="atlas-nav-title"></nav><main id="atlas-main" tabindex="-1"></main></div><footer id="atlas-statusbar" class="atlas-bar-host"></footer>');
   await import("./main.mjs");
 } else {

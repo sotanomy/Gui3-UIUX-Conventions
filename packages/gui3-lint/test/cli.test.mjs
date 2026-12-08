@@ -13,7 +13,7 @@ test('single offline CLI pass across N05–N16 positive and negative consumer fi
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   const denyNetwork=join(root,'offline.mjs');
   writeFileSync(denyNetwork,`import net from 'node:net';import dgram from 'node:dgram'; const fail=()=>{throw Error('Networking is disabled in this test')};net.Socket.prototype.connect=fail; dgram.Socket.prototype.send=fail;globalThis.fetch=fail;`);
-  const packages=['ux-core','primitives','containers','tree','forms','table','charts','patterns','qa','gallery','codeoss-bridge','codeoss-app'];
+  const packages=['ux-core','primitives','containers','tree','forms','table','charts','patterns','qa','gallery','host-bridge','workbench'];
   for (const [index,pkg] of packages.entries()) {
     const folder=join(root,pkg), id='N'+String(index+5).padStart(2,'0'); mkdirSync(folder);
     const name='@gui3/'+pkg;

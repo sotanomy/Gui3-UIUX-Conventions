@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@@TITLE@@ · GUI3 Workbench</title>
-<meta name="description" content="GUI3 UI/UX Conventions: one Code-OSS 1.140.0 workbench for all 23 @gui3 packages, offline.">
+<meta name="description" content="GUI3 UI/UX Conventions: one sovereign @gui3/workbench for all 23 @gui3 packages and every legacy sub-page, offline.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="@@BASE@@workbench/workbench.css">
 </head>
 <body>
 <!-- GUI3-LAW-001: every route mounts this one workbench; data-route only preselects its editor tab and explorer node. -->
 <div id="gui3-workbench" class="gui3-root g3af-frame" data-route="@@ROUTE@@" data-gui3-theme="light"><noscript>The GUI3 workbench needs JavaScript.</noscript></div>
+<script type="application/json" id="gui3-content-index">@@CONTENT_INDEX@@</script>
 <script src="@@BASE@@workbench/workbench.js"></script>
 </body>
 </html>

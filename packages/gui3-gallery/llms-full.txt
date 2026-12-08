@@ -120,79 +120,6 @@ Themed high-density **Apache ECharts (`echarts`)** React wrappers for the GUI3 e
 - Heatmap (component): import { Heatmap } from "@gui3/charts/Heatmap";
 - Sparkline (component): import { Sparkline } from "@gui3/charts/Sparkline";
 
-## @gui3/codeoss-app 0.1.0 (N16)
-
-GUI3 N16 Code-OSS 1.140.0 fork contribution: src/vs/workbench/contrib/gui3/ harness (view container, explorer view, EditorPane, commands) and the 95/5 core-seam diff auditor
-
-### README.md
-
-# @gui3/codeoss-app 0.1.0
-
-GUI3 N16 Code-OSS 1.140.0 fork contribution: src/vs/workbench/contrib/gui3/ harness (view container, explorer view, EditorPane, commands) and the 95/5 core-seam diff auditor
-
-- DAG node: `N16` (see `node.graph.json` and `@gui3/graph`)
-- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
-- Tests: `node --test tests/*.test.mjs && node scripts/seam-audit.mjs`
-
-Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
-
-### AGENTS.md
-
-# N16 Code-OSS App development
-
-Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..008) first. This package owns the `src/vs/workbench/contrib/gui3/` contribution and the 95/5 fork seam audit.
-
-GUI3-LAW-008: at least 95% of the fork diff lives in `src/vs/workbench/contrib/gui3/`; only the files in `fork/core-seams.json` may change in Code-OSS core. Run `node scripts/seam-audit.mjs` before changing the contribution or the core patch.
-
-The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs && node scripts/seam-audit.mjs` from this directory, then `npm run check` at the root.
-
-### Registry items
-
-- registerGui3Contribution (mechanic): import { registerGui3Contribution } from "@gui3/codeoss-app";
-- Gui3EditorInput (editor-input): import { Gui3EditorInput } from "@gui3/codeoss-app";
-- GUI3_CONFIGURATION (configuration): import { GUI3_CONFIGURATION } from "@gui3/codeoss-app";
-- seam-audit (cli): import { … } from "@gui3/codeoss-app/seam-audit";
-
-## @gui3/codeoss-bridge 0.1.0 (N15)
-
-GUI3 N15 Code-OSS bridge: mountReactRoot(): IDisposable, use*Service hooks, IContextKeyService keybinding firewall, ViewPane/EditorPane/AuxiliaryWindow adapters, .gui3-root CSS scoper and a web mock Code-OSS host
-
-### README.md
-
-# @gui3/codeoss-bridge 0.1.0
-
-GUI3 N15 Code-OSS bridge: mountReactRoot(): IDisposable, use*Service hooks, IContextKeyService keybinding firewall, ViewPane/EditorPane/AuxiliaryWindow adapters, .gui3-root CSS scoper and a web mock Code-OSS host
-
-- DAG node: `N15` (see `node.graph.json` and `@gui3/graph`)
-- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
-- Tests: `node --test tests/*.test.mjs`
-
-Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
-
-### AGENTS.md
-
-# N15 Code-OSS Bridge development
-
-Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..008) first. This package owns the React-in-Code-OSS host seam: `mountReactRoot(): IDisposable`, service hooks, keybinding firewall and pane adapters.
-
-Only this package may import Code-OSS service shapes; panes reach the host through `useService`/`useCommandService`/`useThemeService`/`useStorageService`. Every mount returns an IDisposable that unmounts the root and removes listeners. Width classes follow the 735/530/320 breakpoints.
-
-The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs` from this directory, then `npm run check` at the root.
-
-### Registry items
-
-- mountReactRoot (mechanic): import { mountReactRoot } from "@gui3/codeoss-bridge";
-- useService (hook): import { useService } from "@gui3/codeoss-bridge";
-- useCommandService (hook): import { useCommandService } from "@gui3/codeoss-bridge";
-- useThemeService (hook): import { useThemeService } from "@gui3/codeoss-bridge";
-- useStorageService (hook): import { useStorageService } from "@gui3/codeoss-bridge";
-- installKeybindingFirewall (mechanic): import { installKeybindingFirewall } from "@gui3/codeoss-bridge";
-- ViewPaneAdapter (adapter): import { ViewPaneAdapter } from "@gui3/codeoss-bridge";
-- EditorPaneAdapter (adapter): import { EditorPaneAdapter } from "@gui3/codeoss-bridge";
-- AuxiliaryWindowAdapter (adapter): import { AuxiliaryWindowAdapter } from "@gui3/codeoss-bridge";
-- scopeCss (mechanic): import { scopeCss } from "@gui3/codeoss-bridge/scope-css";
-- createMockHost (fixture): import { createMockHost } from "@gui3/codeoss-bridge/mock-host";
-
 ## @gui3/containers 0.1.0 (N07)
 
 GUI3 feature-owned frames, tabbed panes, previews, dialogs and command surfaces
@@ -580,6 +507,46 @@ The package follows the uniform blueprint: `package.json`, `node.graph.json`, `t
 - validate-graph (cli): import { … } from "@gui3/graph/validate-graph";
 - gui3-link (cli): import { … } from "@gui3/graph";
 
+## @gui3/host-bridge 0.1.0 (N15)
+
+GUI3 N15 Code-OSS bridge: mountReactRoot(): IDisposable, use*Service hooks, IContextKeyService keybinding firewall, ViewPane/EditorPane/AuxiliaryWindow adapters, .gui3-root CSS scoper and a web mock Code-OSS host
+
+### README.md
+
+# @gui3/host-bridge 0.1.0
+
+GUI3 N15 Code-OSS bridge: mountReactRoot(): IDisposable, use*Service hooks, IContextKeyService keybinding firewall, ViewPane/EditorPane/AuxiliaryWindow adapters, .gui3-root CSS scoper and a web mock Code-OSS host
+
+- DAG node: `N15` (see `node.graph.json` and `@gui3/graph`)
+- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
+- Tests: `node --test tests/*.test.mjs`
+
+Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
+
+### AGENTS.md
+
+# N15 Code-OSS Bridge development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..008) first. This package owns the React-in-Code-OSS host seam: `mountReactRoot(): IDisposable`, service hooks, keybinding firewall and pane adapters.
+
+Only this package may import Code-OSS service shapes; panes reach the host through `useService`/`useCommandService`/`useThemeService`/`useStorageService`. Every mount returns an IDisposable that unmounts the root and removes listeners. Width classes follow the 735/530/320 breakpoints.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs` from this directory, then `npm run check` at the root.
+
+### Registry items
+
+- mountReactRoot (mechanic): import { mountReactRoot } from "@gui3/host-bridge";
+- useService (hook): import { useService } from "@gui3/host-bridge";
+- useCommandService (hook): import { useCommandService } from "@gui3/host-bridge";
+- useThemeService (hook): import { useThemeService } from "@gui3/host-bridge";
+- useStorageService (hook): import { useStorageService } from "@gui3/host-bridge";
+- installKeybindingFirewall (mechanic): import { installKeybindingFirewall } from "@gui3/host-bridge";
+- ViewPaneAdapter (adapter): import { ViewPaneAdapter } from "@gui3/host-bridge";
+- EditorPaneAdapter (adapter): import { EditorPaneAdapter } from "@gui3/host-bridge";
+- AuxiliaryWindowAdapter (adapter): import { AuxiliaryWindowAdapter } from "@gui3/host-bridge";
+- scopeCss (mechanic): import { scopeCss } from "@gui3/host-bridge/scope-css";
+- createMockHost (fixture): import { createMockHost } from "@gui3/host-bridge/mock-host";
+
 ## @gui3/icons 6.5.2 (N02)
 
 GUI3 N02 single icon authority: 1,300 Codicon-harmonized 16x16 glyphs (1,228 commercial OSS + 72 authorized Marvell U+F600-U+F647), custom-icons font kit, <Gui3Icon />, <Icon />, branded u32 ICON_ID table and SVG paths
@@ -882,6 +849,38 @@ The candidate implements all 18 Wave 2 controls. Review docs/control-standard.md
 - HoverCard (component): import { HoverCard } from "@gui3/primitives/HoverCard";
 - Popover (component): import { Popover } from "@gui3/primitives/Popover";
 
+## @gui3/product-icons 6.5.2 (C03)
+
+Code-OSS product icon theme and contributes.icons for the GUI3 N02 icon atlas; the font comes from @gui3/icons at build time (GUI3-LAW-003).
+
+### README.md
+
+# @gui3/product-icons 6.5.2
+
+Code-OSS product icon theme and contributes.icons for the GUI3 N02 icon atlas; the font comes from @gui3/icons at build time (GUI3-LAW-003).
+
+- DAG node: `C03` (see `node.graph.json` and `@gui3/graph`)
+- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
+- Tests: `npm test`
+
+Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
+
+### AGENTS.md
+
+# C03 VS Code product icons development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..008) first. This package owns the Code-OSS product icon theme and `contributes.icons` for the GUI3 glyph set.
+
+The font comes from `@gui3/icons` at build time (`npm run build` copies it into `dist/`); never commit a second copy. Keep icon ids in `product-icon-theme.json` aligned with the N02 catalog slugs.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `npm test` from this directory, then `npm run check` at the root.
+
+### Registry items
+
+- gui3-product-icons (product-icon-theme): import { … } from "@gui3/product-icons/product-icon-theme.json";
+- contributes.icons (codeoss-contribution): import { … } from "@gui3/product-icons/package.json";
+- gui3-product-icons-commercial (codeoss-contribution): import { … } from "@gui3/product-icons/icons-commercial.json";
+
 ## @gui3/qa 0.1.0-alpha.1 (N13)
 
 Dual-mode Playwright + Code-OSS ICommandService conformance harness, 48-profile token verifier, WCAG 2.2 AA contrast/ARIA checks, and offline visual diffing for GUI3
@@ -949,7 +948,7 @@ GUI3 N01 defines how a dense engineering view occupies a Code-OSS workbench. Use
 | --- | --- |
 | [Workbench view standard](docs/workbench-standard.md) | Choose a region, size tree and table rows, fit commands into a split and verify the result. |
 | [Professional desktop checklist](docs/pro-desktop-checklist.md) | Review 27 concrete desktop anti-patterns. Each includes a preferred pattern and a test for the actual pane, input and workflow. |
-| [Code-OSS baseline](docs/codeoss-baseline.md) | Check exact shell measurements against commit-pinned implementation lines. |
+| [Code-OSS baseline](docs/host-baseline.md) | Check exact shell measurements against commit-pinned implementation lines. |
 | [GUI3 icon atlas contract](docs/icon-atlas.md) | Match glyph and target sizes, find real N02 artwork, preserve offline use and attribution. |
 | [Named themes and precedence](docs/appearance.md) | Resolve a named standalone preset, system preference, high contrast and host colors. |
 | [Control-state matrix](docs/control-states.md) | Separate keyboard focus, draft selection, applied configuration, disabled commands and four engineering message severities. |
@@ -1525,6 +1524,39 @@ Expose headless mechanics through the documented entry points. Keep document own
 - inSafeTriangle (geometry): import { inSafeTriangle } from "@gui3/ux-core/dom";
 - attachRovingFocus (mechanic): import { attachRovingFocus } from "@gui3/ux-core/dom";
 
+## @gui3/workbench 0.1.0 (N16)
+
+GUI3 N16 Code-OSS 1.140.0 fork contribution: src/vs/workbench/contrib/gui3/ harness (view container, explorer view, EditorPane, commands) and the 95/5 core-seam diff auditor
+
+### README.md
+
+# @gui3/workbench 0.1.0
+
+GUI3 N16 Code-OSS 1.140.0 fork contribution: src/vs/workbench/contrib/gui3/ harness (view container, explorer view, EditorPane, commands) and the 95/5 core-seam diff auditor
+
+- DAG node: `N16` (see `node.graph.json` and `@gui3/graph`)
+- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
+- Tests: `node --test tests/*.test.mjs && node scripts/seam-audit.mjs`
+
+Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
+
+### AGENTS.md
+
+# N16 Code-OSS App development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..008) first. This package owns the `src/vs/workbench/contrib/gui3/` contribution and the 95/5 fork seam audit.
+
+GUI3-LAW-008: at least 95% of the fork diff lives in `src/vs/workbench/contrib/gui3/`; only the files in `fork/core-seams.json` may change in Code-OSS core. Run `node scripts/seam-audit.mjs` before changing the contribution or the core patch.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs && node scripts/seam-audit.mjs` from this directory, then `npm run check` at the root.
+
+### Registry items
+
+- registerGui3Contribution (mechanic): import { registerGui3Contribution } from "@gui3/workbench";
+- Gui3EditorInput (editor-input): import { Gui3EditorInput } from "@gui3/workbench";
+- GUI3_CONFIGURATION (configuration): import { GUI3_CONFIGURATION } from "@gui3/workbench";
+- seam-audit (cli): import { … } from "@gui3/workbench/seam-audit";
+
 ## @gui3/workbench-reviewer 0.4.3 (C04)
 
 GUI3 Workbench Reviewer 0.4.3 as a package: mountable EditorPane review suite (geometry contract, 256-pair WCAG contrast matrix over N03 tokens, --gui3-*/--vscode-* token map, reference guides)
@@ -1556,36 +1588,4 @@ The package follows the uniform blueprint: `package.json`, `node.graph.json`, `t
 - WorkbenchReviewerPane (editor-pane): import { WorkbenchReviewerPane } from "@gui3/workbench-reviewer";
 - evaluateContrast (mechanic): import { evaluateContrast } from "@gui3/workbench-reviewer/contrast";
 - checkGeometry (mechanic): import { checkGeometry } from "@gui3/workbench-reviewer/geometry";
-
-## vscode-gui3-icons 6.5.2 (C03)
-
-Code-OSS product icon theme and contributes.icons for the GUI3 N02 icon atlas; the font comes from @gui3/icons at build time (GUI3-LAW-003).
-
-### README.md
-
-# vscode-gui3-icons 6.5.2
-
-Code-OSS product icon theme and contributes.icons for the GUI3 N02 icon atlas; the font comes from @gui3/icons at build time (GUI3-LAW-003).
-
-- DAG node: `C03` (see `node.graph.json` and `@gui3/graph`)
-- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
-- Tests: `npm test`
-
-Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
-
-### AGENTS.md
-
-# C03 VS Code product icons development
-
-Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..008) first. This package owns the Code-OSS product icon theme and `contributes.icons` for the GUI3 glyph set.
-
-The font comes from `@gui3/icons` at build time (`npm run build` copies it into `dist/`); never commit a second copy. Keep icon ids in `vscode-product-icon-theme.json` aligned with the N02 catalog slugs.
-
-The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `npm test` from this directory, then `npm run check` at the root.
-
-### Registry items
-
-- gui3-product-icons (product-icon-theme): import { … } from "vscode-gui3-icons/vscode-product-icon-theme.json";
-- contributes.icons (codeoss-contribution): import { … } from "vscode-gui3-icons/package.json";
-- vscode-gui3-icons-commercial (codeoss-contribution): import { … } from "vscode-gui3-icons/vscode-icons-commercial.json";
 

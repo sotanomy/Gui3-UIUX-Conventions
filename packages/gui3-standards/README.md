@@ -6,7 +6,7 @@ GUI3 N01 defines how a dense engineering view occupies a Code-OSS workbench. Use
 | --- | --- |
 | [Workbench view standard](docs/workbench-standard.md) | Choose a region, size tree and table rows, fit commands into a split and verify the result. |
 | [Professional desktop checklist](docs/pro-desktop-checklist.md) | Review 27 concrete desktop anti-patterns. Each includes a preferred pattern and a test for the actual pane, input and workflow. |
-| [Code-OSS baseline](docs/codeoss-baseline.md) | Check exact shell measurements against commit-pinned implementation lines. |
+| [Code-OSS baseline](docs/host-baseline.md) | Check exact shell measurements against commit-pinned implementation lines. |
 | [GUI3 icon atlas contract](docs/icon-atlas.md) | Match glyph and target sizes, find real N02 artwork, preserve offline use and attribution. |
 | [Named themes and precedence](docs/appearance.md) | Resolve a named standalone preset, system preference, high contrast and host colors. |
 | [Control-state matrix](docs/control-states.md) | Separate keyboard focus, draft selection, applied configuration, disabled commands and four engineering message severities. |

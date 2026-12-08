@@ -11,7 +11,7 @@ export async function loadAtlas(directory) {
   const [version,catalog,dtcg,vector,slots,toolbar] = await Promise.all([
     text('VERSION'), json('src/catalog/glyphs.json'), json('tokens/gui3-icon-tokens.dtcg.json'),
     json('public/fonts/iconify-atlas.json'), text('src/templates/slot-density-inspector/parts.ts'),
-    text('src/templates/codeoss-compact-40px-toolbar/metadata.ts')
+    text('src/templates/gui3-compact-40px-toolbar/metadata.ts')
   ]);
   // The slot fixture assigns a literal JSON array to its typed export.
   const literal = slots.match(/export const parts:[^=]+=[\s\S]*?(\[[\s\S]*\])\s*;/);

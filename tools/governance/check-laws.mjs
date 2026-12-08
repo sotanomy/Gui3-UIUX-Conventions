@@ -11,12 +11,14 @@ const read = rel => readFileSync(join(root, rel), "utf8");
 const json = rel => JSON.parse(read(rel));
 const [{ verifyWorkspace, PACKAGE_CONTRACT }, { checkWorkspace }, { checkCoverage }, { DEEP_LINKS }, { audit, contributionPatch }, negative] = await Promise.all([
   load("packages/gui3-design-governance/src/verify.js"), load("packages/gui3-graph/scripts/validate-graph.mjs"), load("packages/gui3-conventions-coverage/src/index.js"),
-  load("packages/gui3-gallery/workbench/routes.mjs"), load("packages/gui3-codeoss-app/scripts/seam-audit.mjs"), load("tools/governance/verify-negative.mjs")]);
+  load("packages/gui3-gallery/workbench/routes.mjs"), load("packages/gui3-workbench/scripts/seam-audit.mjs"), load("tools/governance/verify-negative.mjs")]);
+const [{ findNamespaceLeaks }, { CANONICAL_ROUTES }, { LEAVES }] = await Promise.all([load("tools/governance/sovereign-names.mjs"),
+  load("tools/pages/build-pages-bundle.mjs"), load("tools/pages/legacy-content.mjs")]);
 const findings = verifyWorkspace(root).findings;
 const byRule = prefix => findings.filter(f => f.rule.startsWith(prefix)).map(f => `${f.rule} ${f.path}${f.line ? ":" + f.line : ""}`);
 const packages = readdirSync(join(root, "packages")).filter(d => existsSync(join(root, "packages", d, "package.json"))).sort();
 const REQUIRED_ROUTES = ["", "icons-atlas/", "patterns-atlas/", "workbench-reviewer/", "component-atlas/", "containers/", "forms-atlas/", "table-atlas/",
-  "charts-atlas/", "tree-atlas/", "primitives-atlas/", "tokens-atlas/", "qa-conformance/", "standards/"];
+  "charts-atlas/", "tree-atlas/", "primitives-atlas/", "tokens-atlas/", "qa-conformance/", "standards/", "graph-atlas/", "governance-atlas/"];
 
 export const LAWS = {
   1: () => [
@@ -59,11 +61,23 @@ export const LAWS = {
   },
   7: () => [...checkCoverage(), ...Object.keys(negative.FAULTS).map(negative.runFault).filter(r => !r.caught || !r.baselineClean).map(r => `verify:negative missed ${r.fault}`)],
   8: () => {
-    const seams = json("packages/gui3-codeoss-app/fork/core-seams.json");
-    const result = audit([...contributionPatch(join(root, "packages/gui3-codeoss-app")), ...seams.corePatch], seams);
+    const seams = json("packages/gui3-workbench/fork/core-seams.json");
+    const result = audit([...contributionPatch(join(root, "packages/gui3-workbench")), ...seams.corePatch], seams);
     const sync = json(".github/gdrive-sync.json");
     return [...result.problems, ...(sync.post_files_calls_allowed === 0 ? [] : ["Drive sync allows POST /files"]),
       ...["zip", "info", "catalog", "sums", "action_pack"].filter(s => !sync.latest?.slots?.[s]?.url).map(s => `releases/latest slot ${s} has no pre-allocated file`)];
+  },
+  9: () => findNamespaceLeaks(root),
+  10: () => {
+    const scripts = json("package.json").scripts;
+    const shell = ["boot.mjs", "main.mjs"].map(f => `packages/gui3-atlas-framework/component-atlas/shell/${f}`);
+    return [
+      ...(CANONICAL_ROUTES.length === 38 ? [] : [`expected 38 canonical Pages routes, found ${CANONICAL_ROUTES.length}`]),
+      ...(LEAVES.length === 22 ? [] : [`expected 22 legacy .html leaves, found ${LEAVES.length}`]),
+      ...(scripts["verify:pages-full-tree"]?.includes("pages-full-tree-crawler.test.mjs") ? [] : ["npm run verify:pages-full-tree is not wired"]),
+      ...(scripts["verify:all"]?.includes("verify:pages-full-tree") ? [] : ["verify:all does not run verify:pages-full-tree"]),
+      ...shell.filter(f => existsSync(join(root, f)) && /["'`]\/(?:tokens\.css|pkg-src\/)/.test(read(f))).map(f => `${f}: root-absolute asset URL breaks the /<repo>/ sub-path`),
+    ];
   },
 };
 
@@ -72,7 +86,7 @@ if (isMain) {
   const argv = process.argv.slice(2);
   const at = argv.indexOf("--law");
   const ids = at >= 0 ? [Number(argv[at + 1])] : Object.keys(LAWS).map(Number);
-  const results = ids.map(id => ({ law: `GUI3-LAW-00${id}`, problems: LAWS[id]() }));
+  const results = ids.map(id => ({ law: `GUI3-LAW-${String(id).padStart(3, "0")}`, problems: LAWS[id]() }));
   if (argv.includes("--json")) console.log(JSON.stringify({ ok: results.every(r => !r.problems.length), results }, null, 2));
   else for (const r of results) console.log(`${r.problems.length ? "FAIL" : "ok  "} ${r.law}${r.problems.length ? "\n  " + r.problems.slice(0, 20).join("\n  ") : ""}`);
   process.exit(results.every(r => !r.problems.length) ? 0 : 1);

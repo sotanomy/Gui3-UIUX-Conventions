@@ -20,7 +20,7 @@ Use native view, editor-title, menu and status contributions when the host owns 
 
 ## Size the owned content
 
-These are CSS-pixel defaults at 100% zoom. The compact column preserves the GUI3 atlas toolbar and table contract. The comfortable and touch columns are GUI3 choices for content that the feature controls. Native shell geometry has separate settings. [Code-OSS baselines](codeoss-baseline.md) · [GUI3 project sources](icon-atlas.md)
+These are CSS-pixel defaults at 100% zoom. The compact column preserves the GUI3 atlas toolbar and table contract. The comfortable and touch columns are GUI3 choices for content that the feature controls. Native shell geometry has separate settings. [Code-OSS baselines](host-baseline.md) · [GUI3 project sources](icon-atlas.md)
 
 | Feature-owned role | Compact | Comfortable | Touch | Measure |
 | --- | ---: | ---: | ---: | --- |

@@ -19,7 +19,7 @@ export default function GraphPane() {
   const users = dependants(graph, node.id) as string[];
   return (
     <section className="g3wb-pane" aria-label="GUI3 package DAG">
-      <p className="g3wb-lede">{nodes.length} nodes · schema <code>{graph.schema}</code> · Code-OSS {graph.codeOss} · validated by <code>validate-graph.mjs --strict</code></p>
+      <p className="g3wb-lede">{nodes.length} nodes · schema <code>{graph.schema}</code> · Code-OSS {graph.upstreamBaseline} · validated by <code>validate-graph.mjs --strict</code></p>
       <div className="g3wb-layers">
         {layers.map((layer, depth) => (
           <div key={depth} role="toolbar" aria-label={`Layer ${depth}`} className="g3wb-layer">
