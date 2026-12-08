@@ -803,6 +803,19 @@ jobs:
             echo "skip: 07-issue-uiux-test-and-screenshots.yml is not on main"
           fi
 
+      - name: "Dispatch 08 · GitHub Pages deploy for the released main"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # A push or release made with github.token starts no workflow, so the release deploys Pages explicitly.
+          if gh api "repos/$GITHUB_REPOSITORY/contents/.github/workflows/08-deploy-github-pages.yml?ref=main" >/dev/null 2>&1; then
+            gh workflow run 08-deploy-github-pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+            echo "Dispatched the GitHub Pages deploy." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "skip: 08-deploy-github-pages.yml is not on main"
+          fi
+
       - name: "Notify the central secret hub (fleet-release-published)"
         env:
           FLEET_DISPATCH_PAT: ${{ secrets.FLEET_DISPATCH_PAT || secrets.JUDGE_PAT || secrets.GH_TOKEN }}

@@ -82,6 +82,7 @@ class DriveSlotAndDispatchTests(unittest.TestCase):
         self.assertIn("secrets.FLEET_DISPATCH_PAT || secrets.JUDGE_PAT || secrets.GH_TOKEN", text)
         self.assertIn("gui3-pages-demo-$TAG.zip", text)
         self.assertIn("tools/pages/zip_site.py", text)
+        self.assertIn("gh workflow run 08-deploy-github-pages.yml", text)  # github.token pushes start no workflow
 
 
 class PlanTests(unittest.TestCase):
