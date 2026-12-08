@@ -8,10 +8,19 @@
     "./pro-desktop-checklist.json": "./contracts/pro-desktop-checklist.json",
     "./node.graph.json": "./node.graph.json"
   },
-  "files": ["AGENTS.md", "contracts", "docs", "node.graph.json", "scripts"],
+  "files": [
+    "AGENTS.md",
+    "contracts",
+    "docs",
+    "node.graph.json",
+    "scripts",
+    "src"
+  ],
   "scripts": {
     "check": "node scripts/check.mjs && node scripts/checklist.mjs && node --test scripts/contract-checks.test.mjs",
     "test": "npm run check"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

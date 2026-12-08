@@ -26,3 +26,7 @@ For decisions made after the r5 source export, consult the [Latest Standard inde
 2. Preserve exported subpaths, keyboard and focus behavior, theme tokens, and package-specific release decisions. For a visual change, exercise the affected state and its narrow layout. Use the package’s existing tests and fixtures.
 3. Run the root checks and the relevant package build or test. Name the command, release input and environment when reporting a result. Keep documented upstream limitations visible.
 4. Keep dependency caches and generated distributions out of source changes. Preserve the input hashes and license notices for fixtures that require a released binary. Check CONTRIBUTING.md for the repository release and review workflow.
+
+## Constitution
+
+Every change follows the eight laws in [.agent/CONSTITUTION.md](.agent/CONSTITUTION.md): one Code-OSS workbench shell with no breakout pages (LAW-001), the uniform 23-package blueprint with packed tarball digests (LAW-002), `@gui3/icons` as the single icon authority (LAW-003), tokens and geometry only (LAW-004), ID 0 and focus return (LAW-005), 48-profile visual and accessibility proof (LAW-006), coverage with deliberate faults (LAW-007), and fork isolation with PATCH-only Drive sync (LAW-008). Run `npm run verify:laws` and `npm run verify:negative` before submitting; `npm run verify:all` runs both.

@@ -1,0 +1,27 @@
+{
+  "name": "@gui3/graph",
+  "version": "1.0.0",
+  "description": "GUI3 N00 package DAG: graph.json over N00-N16 and companion packages, JSON schemas, validate-graph --strict and the gui3-link CLI",
+  "type": "module",
+  "types": "./src/index.d.ts",
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "bin": { "gui3-link": "./bin/gui3-link.mjs", "gui3-validate-graph": "./scripts/validate-graph.mjs" },
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "import": "./src/index.js" },
+    "./graph.json": "./graph.json",
+    "./schemas/node.graph.schema.json": "./schemas/node.graph.schema.json",
+    "./schemas/graph.schema.json": "./schemas/graph.schema.json",
+    "./validate-graph": "./scripts/validate-graph.mjs",
+    "./node.graph.json": "./node.graph.json",
+    "./registry": "./registry/graph.registry.json",
+    "./registry/graph.registry.json": "./registry/graph.registry.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["src", "bin", "scripts", "schemas", "nodes", "graph.json", "registry", "atlas", "node.graph.json", "README.md", "AGENTS.md"],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-graph.mjs --strict"
+  },
+  "license": "MIT"
+}

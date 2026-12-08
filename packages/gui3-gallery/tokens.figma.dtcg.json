@@ -1,0 +1,1309 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "gui3": {
+    "shell": {
+      "activity-bar-width": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$description": "Width of the vertical rail.",
+        "$extensions": {
+          "gui3.css": "--gui3-activity-bar-width",
+          "gui3.modes": {
+            "chromeCompact": "36px"
+          }
+        }
+      },
+      "activity-item-size": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$description": "Vertical item height. Its hit area spans the entire rail width.",
+        "$extensions": {
+          "gui3.css": "--gui3-activity-item-size",
+          "gui3.modes": {
+            "chromeCompact": "28px"
+          }
+        }
+      },
+      "activity-icon-size": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Rendered activity glyph, centered in the rail cell.",
+        "$extensions": {
+          "gui3.css": "--gui3-activity-icon-size",
+          "gui3.modes": {
+            "chromeCompact": "16px"
+          }
+        }
+      },
+      "tab-height": {
+        "$type": "dimension",
+        "$value": "35px",
+        "$description": "Editor tab-strip height, controlled by the independent compact-tabs setting.",
+        "$extensions": {
+          "gui3.css": "--gui3-tab-height",
+          "gui3.modes": {
+            "tabsCompact": "22px"
+          }
+        }
+      },
+      "activity-indicator-width": {
+        "$type": "dimension",
+        "$value": "2px",
+        "$description": "Selected activity item leading-edge marker, independent of its keyboard focus outline.",
+        "$extensions": {
+          "gui3.css": "--gui3-activity-indicator-width",
+          "gui3.modes": {}
+        }
+      }
+    },
+    "layout": {
+      "sidebar-width": {
+        "$type": "dimension",
+        "$value": "320px",
+        "$description": "Initial width for a standalone workbench. Preserve the user resize.",
+        "$extensions": {
+          "gui3.css": "--gui3-sidebar-width",
+          "gui3.modes": {}
+        }
+      },
+      "sidebar-min-width": {
+        "$type": "dimension",
+        "$value": "170px",
+        "$description": "Native minimum inline size when visible. A narrow feature may require a larger content area.",
+        "$extensions": {
+          "gui3.css": "--gui3-sidebar-min-width",
+          "gui3.modes": {}
+        }
+      },
+      "view-title-height": {
+        "$type": "dimension",
+        "$value": "35px",
+        "$description": "Title of a view container in the sidebar.",
+        "$extensions": {
+          "gui3.css": "--gui3-view-title-height",
+          "gui3.modes": {}
+        }
+      },
+      "pane-header-height": {
+        "$type": "dimension",
+        "$value": "22px",
+        "$description": "Header of a collapsible pane.",
+        "$extensions": {
+          "gui3.css": "--gui3-pane-header-height",
+          "gui3.modes": {}
+        }
+      },
+      "status-bar-height": {
+        "$type": "dimension",
+        "$value": "22px",
+        "$description": "Height of the native status bar.",
+        "$extensions": {
+          "gui3.css": "--gui3-status-bar-height",
+          "gui3.modes": {}
+        }
+      },
+      "title-bar-height": {
+        "$type": "dimension",
+        "$value": "35px",
+        "$description": "Custom title bar with the Command Center. Other platforms and configurations may use different heights.",
+        "$extensions": {
+          "gui3.css": "--gui3-title-bar-height",
+          "gui3.modes": {}
+        }
+      },
+      "data-line-height": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Read-only telemetry line with no embedded buttons.",
+        "$extensions": {
+          "gui3.css": "--gui3-data-line-height",
+          "gui3.modes": {}
+        }
+      },
+      "indent-size": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "Horizontal increment for each nested tree level.",
+        "$extensions": {
+          "gui3.css": "--gui3-indent-size",
+          "gui3.modes": {}
+        }
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "1px",
+        "$description": "Divider and control stroke.",
+        "$extensions": {
+          "gui3.css": "--gui3-border-width",
+          "gui3.modes": {}
+        }
+      },
+      "focus-width": {
+        "$type": "dimension",
+        "$value": "2px",
+        "$description": "Width of a visible keyboard-focus outline.",
+        "$extensions": {
+          "gui3.css": "--gui3-focus-width",
+          "gui3.modes": {}
+        }
+      },
+      "radius-control": {
+        "$type": "dimension",
+        "$value": "3px",
+        "$description": "Corner radius for a field or toolbar button.",
+        "$extensions": {
+          "gui3.css": "--gui3-radius-control",
+          "gui3.modes": {}
+        }
+      },
+      "radius-widget": {
+        "$type": "dimension",
+        "$value": "5px",
+        "$description": "Corner radius for an overlay surface.",
+        "$extensions": {
+          "gui3.css": "--gui3-radius-widget",
+          "gui3.modes": {}
+        }
+      },
+      "popover-header-shift": {
+        "$type": "dimension",
+        "$value": "0px",
+        "$description": "Amount the toolbar may grow when its popover opens.",
+        "$extensions": {
+          "gui3.css": "--gui3-popover-header-shift",
+          "gui3.modes": {}
+        }
+      },
+      "inspector-width": {
+        "$type": "dimension",
+        "$value": "280px",
+        "$description": "Initial auxiliary pane width when shown.",
+        "$extensions": {
+          "gui3.css": "--gui3-inspector-width",
+          "gui3.modes": {}
+        }
+      },
+      "splitter-hit-size": {
+        "$type": "dimension",
+        "$value": "6px",
+        "$description": "Hit strip surrounding a visible one-pixel divider.",
+        "$extensions": {
+          "gui3.css": "--gui3-splitter-hit-size",
+          "gui3.modes": {}
+        }
+      },
+      "space-1": {
+        "$type": "dimension",
+        "$value": "2px",
+        "$description": "Spacing step for padding and gaps.",
+        "$extensions": {
+          "gui3.css": "--gui3-space-1",
+          "gui3.modes": {}
+        }
+      },
+      "space-2": {
+        "$type": "dimension",
+        "$value": "4px",
+        "$description": "Spacing step for padding and gaps.",
+        "$extensions": {
+          "gui3.css": "--gui3-space-2",
+          "gui3.modes": {}
+        }
+      },
+      "space-3": {
+        "$type": "dimension",
+        "$value": "6px",
+        "$description": "Spacing step for padding and gaps.",
+        "$extensions": {
+          "gui3.css": "--gui3-space-3",
+          "gui3.modes": {}
+        }
+      },
+      "space-4": {
+        "$type": "dimension",
+        "$value": "8px",
+        "$description": "Spacing step for padding and gaps.",
+        "$extensions": {
+          "gui3.css": "--gui3-space-4",
+          "gui3.modes": {}
+        }
+      },
+      "space-5": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "Spacing step for padding and gaps.",
+        "$extensions": {
+          "gui3.css": "--gui3-space-5",
+          "gui3.modes": {}
+        }
+      },
+      "space-6": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "Spacing step for padding and gaps.",
+        "$extensions": {
+          "gui3.css": "--gui3-space-6",
+          "gui3.modes": {}
+        }
+      },
+      "space-8": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Spacing step for padding and gaps.",
+        "$extensions": {
+          "gui3.css": "--gui3-space-8",
+          "gui3.modes": {}
+        }
+      }
+    },
+    "icon": {
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "Canonical inline/action glyph.",
+        "$extensions": {
+          "gui3.css": "--gui3-icon-size",
+          "gui3.modes": {}
+        }
+      },
+      "icon-compact-size": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "Compact adornment or secondary marker.",
+        "$extensions": {
+          "gui3.css": "--gui3-icon-compact-size",
+          "gui3.modes": {}
+        }
+      },
+      "icon-status-size": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$description": "Glyph in a status item.",
+        "$extensions": {
+          "gui3.css": "--gui3-icon-status-size",
+          "gui3.modes": {}
+        }
+      }
+    },
+    "type": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "13px",
+        "$description": "Workbench UI text.",
+        "$extensions": {
+          "gui3.css": "--gui3-font-size",
+          "gui3.modes": {},
+          "gui3.host": [
+            "--vscode-font-size"
+          ]
+        }
+      },
+      "font-size-small": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "Supporting information such as units.",
+        "$extensions": {
+          "gui3.css": "--gui3-font-size-small",
+          "gui3.modes": {},
+          "gui3.host": [
+            "--vscode-fontSize-label1"
+          ]
+        }
+      },
+      "font-size-status": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "Status bar text.",
+        "$extensions": {
+          "gui3.css": "--gui3-font-size-status",
+          "gui3.modes": {},
+          "gui3.host": [
+            "--vscode-fontSize-label1"
+          ]
+        }
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$description": "Default line box for compact content.",
+        "$extensions": {
+          "gui3.css": "--gui3-line-height",
+          "gui3.modes": {}
+        }
+      },
+      "font-ui": {
+        "$type": "fontFamily",
+        "$value": "Inter, \"Segoe UI\", Arial, sans-serif",
+        "$description": "Host UI typeface with the atlas offline system stack.",
+        "$extensions": {
+          "gui3.css": "--gui3-font-ui",
+          "gui3.modes": {},
+          "gui3.host": [
+            "--vscode-font-family"
+          ]
+        }
+      },
+      "font-mono": {
+        "$type": "fontFamily",
+        "$value": "SFMono-Regular, Consolas, \"Liberation Mono\", monospace",
+        "$description": "Monospace stack for identifiers, register values and numeric comparison.",
+        "$extensions": {
+          "gui3.css": "--gui3-font-mono",
+          "gui3.modes": {},
+          "gui3.host": [
+            "--vscode-editor-font-family"
+          ]
+        }
+      },
+      "font-icon": {
+        "$type": "fontFamily",
+        "$value": "AtlasCustomIcons, codicon",
+        "$description": "N02 icon face for a font-backed glyph specimen or workbench command. Load the approved local icon font before painting the glyph.",
+        "$extensions": {
+          "gui3.css": "--gui3-font-icon",
+          "gui3.modes": {}
+        }
+      }
+    },
+    "density": {
+      "row-height": {
+        "$type": "dimension",
+        "$value": "22px",
+        "$description": "Custom tree item. Native Explorer rows remain host-managed.",
+        "$extensions": {
+          "gui3.css": "--gui3-row-height",
+          "gui3.modes": {
+            "comfortable": "32px",
+            "touch": "44px"
+          }
+        }
+      },
+      "table-row-height": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "Minimum single-line body row in an interactive data table.",
+        "$extensions": {
+          "gui3.css": "--gui3-table-row-height",
+          "gui3.modes": {
+            "comfortable": "36px",
+            "touch": "44px"
+          }
+        }
+      },
+      "control-height": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$description": "Standalone field, picker or toolbar button.",
+        "$extensions": {
+          "gui3.css": "--gui3-control-height",
+          "gui3.modes": {
+            "comfortable": "32px",
+            "touch": "44px"
+          }
+        }
+      },
+      "action-target-size": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Square minimum command hit area outside compressed native trees.",
+        "$extensions": {
+          "gui3.css": "--gui3-action-target-size",
+          "gui3.modes": {
+            "comfortable": "32px",
+            "touch": "44px"
+          }
+        }
+      },
+      "toolbar-height": {
+        "$type": "dimension",
+        "$value": "40px",
+        "$description": "Minimum feature toolbar height when closed or showing a popover.",
+        "$extensions": {
+          "gui3.css": "--gui3-toolbar-height",
+          "gui3.modes": {
+            "comfortable": "44px",
+            "touch": "52px"
+          }
+        }
+      },
+      "table-header-height": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$description": "Column-header band. Taller content can grow.",
+        "$extensions": {
+          "gui3.css": "--gui3-table-header-height",
+          "gui3.modes": {
+            "comfortable": "36px",
+            "touch": "44px"
+          }
+        }
+      }
+    },
+    "motion": {
+      "motion-fast": {
+        "$type": "duration",
+        "$value": "80ms",
+        "$description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
+        "$extensions": {
+          "gui3.css": "--gui3-motion-fast",
+          "gui3.modes": {
+            "reducedMotion": "0ms"
+          }
+        }
+      },
+      "motion-enter": {
+        "$type": "duration",
+        "$value": "120ms",
+        "$description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
+        "$extensions": {
+          "gui3.css": "--gui3-motion-enter",
+          "gui3.modes": {
+            "reducedMotion": "0ms"
+          }
+        }
+      },
+      "motion-exit": {
+        "$type": "duration",
+        "$value": "80ms",
+        "$description": "Cosmetic transition duration. Reduced-motion mode sets it to zero.",
+        "$extensions": {
+          "gui3.css": "--gui3-motion-exit",
+          "gui3.modes": {
+            "reducedMotion": "0ms"
+          }
+        }
+      }
+    },
+    "layer": {
+      "z-content": {
+        "$type": "number",
+        "$value": "0",
+        "$description": "Relative stack index inside one GUI3 stacking context.",
+        "$extensions": {
+          "gui3.css": "--gui3-z-content",
+          "gui3.modes": {}
+        }
+      },
+      "z-sticky": {
+        "$type": "number",
+        "$value": "1",
+        "$description": "Relative stack index inside one GUI3 stacking context.",
+        "$extensions": {
+          "gui3.css": "--gui3-z-sticky",
+          "gui3.modes": {}
+        }
+      },
+      "z-popover": {
+        "$type": "number",
+        "$value": "10",
+        "$description": "Relative stack index inside one GUI3 stacking context.",
+        "$extensions": {
+          "gui3.css": "--gui3-z-popover",
+          "gui3.modes": {}
+        }
+      },
+      "z-dialog": {
+        "$type": "number",
+        "$value": "20",
+        "$description": "Relative stack index inside one GUI3 stacking context.",
+        "$extensions": {
+          "gui3.css": "--gui3-z-dialog",
+          "gui3.modes": {}
+        }
+      },
+      "z-tooltip": {
+        "$type": "number",
+        "$value": "30",
+        "$description": "Relative stack index inside one GUI3 stacking context.",
+        "$extensions": {
+          "gui3.css": "--gui3-z-tooltip",
+          "gui3.modes": {}
+        }
+      },
+      "elevation-popover": {
+        "$type": "shadow",
+        "$value": "0px 2px 8px 0px var(--gui3-shadow-color)",
+        "$description": "Overlay shadow uses the host widget shadow color. Draw an explicit border in high contrast.",
+        "$extensions": {
+          "gui3.css": "--gui3-elevation-popover",
+          "gui3.modes": {}
+        }
+      },
+      "elevation-dialog": {
+        "$type": "shadow",
+        "$value": "0px 8px 24px 0px var(--gui3-shadow-color)",
+        "$description": "Overlay shadow uses the host widget shadow color. Draw an explicit border in high contrast.",
+        "$extensions": {
+          "gui3.css": "--gui3-elevation-dialog",
+          "gui3.modes": {}
+        }
+      }
+    },
+    "palette": {
+      "editor-bg": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Editor bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-editor-bg",
+          "gui3.modes": {
+            "dark": "#282c34",
+            "hcDark": "#000000",
+            "hcLight": "#ffffff"
+          },
+          "gui3.host": [
+            "--vscode-editor-background"
+          ]
+        }
+      },
+      "editor-fg": {
+        "$type": "color",
+        "$value": "#1f2328",
+        "$description": "Editor fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-editor-fg",
+          "gui3.modes": {
+            "dark": "#abb2bf",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-editor-foreground"
+          ]
+        }
+      },
+      "sidebar-bg": {
+        "$type": "color",
+        "$value": "#f6f8fa",
+        "$description": "Sidebar bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-sidebar-bg",
+          "gui3.modes": {
+            "dark": "#21252b",
+            "hcDark": "#000000",
+            "hcLight": "#ffffff"
+          },
+          "gui3.host": [
+            "--vscode-sideBar-background"
+          ]
+        }
+      },
+      "sidebar-fg": {
+        "$type": "color",
+        "$value": "#1f2328",
+        "$description": "Sidebar fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-sidebar-fg",
+          "gui3.modes": {
+            "dark": "#abb2bf",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-sideBar-foreground",
+            "--vscode-foreground"
+          ]
+        }
+      },
+      "activity-bg": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Activity bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-activity-bg",
+          "gui3.modes": {
+            "dark": "#282c34",
+            "hcDark": "#000000",
+            "hcLight": "#ffffff"
+          },
+          "gui3.host": [
+            "--vscode-activityBar-background"
+          ]
+        }
+      },
+      "activity-fg": {
+        "$type": "color",
+        "$value": "#1f2328",
+        "$description": "Activity fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-activity-fg",
+          "gui3.modes": {
+            "dark": "#d7dae0",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-activityBar-foreground"
+          ]
+        }
+      },
+      "activity-inactive-fg": {
+        "$type": "color",
+        "$value": "#656d76",
+        "$description": "Activity inactive fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-activity-inactive-fg",
+          "gui3.modes": {
+            "dark": "#71757c",
+            "hcDark": "#e0e0e0",
+            "hcLight": "#333333"
+          },
+          "gui3.host": [
+            "--vscode-activityBar-inactiveForeground"
+          ]
+        }
+      },
+      "activity-active-border": {
+        "$type": "color",
+        "$value": "#0969da",
+        "$description": "Activity active border.",
+        "$extensions": {
+          "gui3.css": "--gui3-activity-active-border",
+          "gui3.modes": {
+            "dark": "#d7dae0",
+            "hcDark": "#fce100",
+            "hcLight": "#0000aa"
+          },
+          "gui3.host": [
+            "--vscode-activityBar-activeBorder"
+          ]
+        }
+      },
+      "status-bg": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Status bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-status-bg",
+          "gui3.modes": {
+            "dark": "#21252b",
+            "hcDark": "#000000",
+            "hcLight": "#ffffff"
+          },
+          "gui3.host": [
+            "--vscode-statusBar-background"
+          ]
+        }
+      },
+      "status-fg": {
+        "$type": "color",
+        "$value": "#656d76",
+        "$description": "Status fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-status-fg",
+          "gui3.modes": {
+            "dark": "#9da5b4",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-statusBar-foreground"
+          ]
+        }
+      },
+      "status-focus-ring": {
+        "$type": "color",
+        "$value": "#0969da",
+        "$description": "Status focus ring.",
+        "$extensions": {
+          "gui3.css": "--gui3-status-focus-ring",
+          "gui3.modes": {
+            "dark": "#9da5b4",
+            "hcDark": "#fce100",
+            "hcLight": "#0000aa"
+          },
+          "gui3.host": [
+            "--vscode-statusBar-focusBorder",
+            "--vscode-focusBorder"
+          ]
+        }
+      },
+      "tab-active-bg": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Tab active bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-tab-active-bg",
+          "gui3.modes": {
+            "dark": "#282c34",
+            "hcDark": "#000000",
+            "hcLight": "#ffffff"
+          },
+          "gui3.host": [
+            "--vscode-tab-activeBackground"
+          ]
+        }
+      },
+      "tab-active-fg": {
+        "$type": "color",
+        "$value": "#1f2328",
+        "$description": "Tab active fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-tab-active-fg",
+          "gui3.modes": {
+            "dark": "#dcdcdc",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-tab-activeForeground"
+          ]
+        }
+      },
+      "tab-inactive-bg": {
+        "$type": "color",
+        "$value": "#f6f8fa",
+        "$description": "Tab inactive bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-tab-inactive-bg",
+          "gui3.modes": {
+            "dark": "#21252b",
+            "hcDark": "#000000",
+            "hcLight": "#ffffff"
+          },
+          "gui3.host": [
+            "--vscode-tab-inactiveBackground"
+          ]
+        }
+      },
+      "tab-inactive-fg": {
+        "$type": "color",
+        "$value": "#656d76",
+        "$description": "Tab inactive fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-tab-inactive-fg",
+          "gui3.modes": {
+            "dark": "#898b8e",
+            "hcDark": "#e0e0e0",
+            "hcLight": "#333333"
+          },
+          "gui3.host": [
+            "--vscode-tab-inactiveForeground"
+          ]
+        }
+      },
+      "title-bg": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Title bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-title-bg",
+          "gui3.modes": {
+            "dark": "#282c34",
+            "hcDark": "#000000",
+            "hcLight": "#ffffff"
+          },
+          "gui3.host": [
+            "--vscode-titleBar-activeBackground"
+          ]
+        }
+      },
+      "title-fg": {
+        "$type": "color",
+        "$value": "#656d76",
+        "$description": "Title fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-title-fg",
+          "gui3.modes": {
+            "dark": "#9da5b4",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-titleBar-activeForeground"
+          ]
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#d0d7de",
+        "$description": "Border.",
+        "$extensions": {
+          "gui3.css": "--gui3-border",
+          "gui3.modes": {
+            "dark": "#3e4452",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-contrastBorder",
+            "--vscode-panel-border"
+          ]
+        }
+      },
+      "muted-fg": {
+        "$type": "color",
+        "$value": "#656d76",
+        "$description": "Muted fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-muted-fg",
+          "gui3.modes": {
+            "dark": "#abb2bf",
+            "hcDark": "#e0e0e0",
+            "hcLight": "#333333"
+          },
+          "gui3.host": [
+            "--vscode-descriptionForeground"
+          ]
+        }
+      },
+      "hover-bg": {
+        "$type": "color",
+        "$value": "#f4f6f8",
+        "$description": "Hover bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-hover-bg",
+          "gui3.modes": {
+            "dark": "#2c313a",
+            "hcDark": "#171717",
+            "hcLight": "#eeeeee"
+          },
+          "gui3.host": [
+            "--vscode-list-hoverBackground"
+          ]
+        }
+      },
+      "hover-fg": {
+        "$type": "color",
+        "$value": "#1f2328",
+        "$description": "Hover fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-hover-fg",
+          "gui3.modes": {
+            "dark": "#abb2bf",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-list-hoverForeground",
+            "--vscode-foreground"
+          ]
+        }
+      },
+      "selection-bg": {
+        "$type": "color",
+        "$value": "#eff1f3",
+        "$description": "Selection bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-selection-bg",
+          "gui3.modes": {
+            "dark": "#2c313a",
+            "hcDark": "#ffffff",
+            "hcLight": "#102d7b"
+          },
+          "gui3.host": [
+            "--vscode-list-activeSelectionBackground"
+          ]
+        }
+      },
+      "selection-fg": {
+        "$type": "color",
+        "$value": "#1f2328",
+        "$description": "Selection fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-selection-fg",
+          "gui3.modes": {
+            "dark": "#d7dae0",
+            "hcDark": "#000000",
+            "hcLight": "#ffffff"
+          },
+          "gui3.host": [
+            "--vscode-list-activeSelectionForeground"
+          ]
+        }
+      },
+      "selection-inactive-bg": {
+        "$type": "color",
+        "$value": "#eff1f3",
+        "$description": "Selection inactive bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-selection-inactive-bg",
+          "gui3.modes": {
+            "dark": "#323842",
+            "hcDark": "#262626",
+            "hcLight": "#dddddd"
+          },
+          "gui3.host": [
+            "--vscode-list-inactiveSelectionBackground"
+          ]
+        }
+      },
+      "selection-inactive-fg": {
+        "$type": "color",
+        "$value": "#1f2328",
+        "$description": "Selection inactive fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-selection-inactive-fg",
+          "gui3.modes": {
+            "dark": "#d7dae0",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-list-inactiveSelectionForeground",
+            "--vscode-foreground"
+          ]
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "#0969da",
+        "$description": "Focus ring.",
+        "$extensions": {
+          "gui3.css": "--gui3-focus-ring",
+          "gui3.modes": {
+            "dark": "#61afef",
+            "hcDark": "#fce100",
+            "hcLight": "#0000aa"
+          },
+          "gui3.host": [
+            "--vscode-focusBorder"
+          ]
+        }
+      },
+      "input-bg": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Input bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-input-bg",
+          "gui3.modes": {
+            "dark": "#1d1f23",
+            "hcDark": "#000000",
+            "hcLight": "#ffffff"
+          },
+          "gui3.host": [
+            "--vscode-input-background"
+          ]
+        }
+      },
+      "input-fg": {
+        "$type": "color",
+        "$value": "#1f2328",
+        "$description": "Input fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-input-fg",
+          "gui3.modes": {
+            "dark": "#abb2bf",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-input-foreground"
+          ]
+        }
+      },
+      "input-border": {
+        "$type": "color",
+        "$value": "#8b9095",
+        "$description": "Input border.",
+        "$extensions": {
+          "gui3.css": "--gui3-input-border",
+          "gui3.modes": {
+            "dark": "#737578",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-contrastBorder",
+            "--vscode-input-border"
+          ]
+        }
+      },
+      "button-bg": {
+        "$type": "color",
+        "$value": "#1f883d",
+        "$description": "Button bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-button-bg",
+          "gui3.modes": {
+            "dark": "#404754",
+            "hcDark": "#ffffff",
+            "hcLight": "#102d7b"
+          },
+          "gui3.host": [
+            "--vscode-button-background"
+          ]
+        }
+      },
+      "button-fg": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Button fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-button-fg",
+          "gui3.modes": {
+            "dark": "#ffffff",
+            "hcDark": "#000000",
+            "hcLight": "#ffffff"
+          },
+          "gui3.host": [
+            "--vscode-button-foreground"
+          ]
+        }
+      },
+      "button-hover-bg": {
+        "$type": "color",
+        "$value": "#1a7f37",
+        "$description": "Button hover bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-button-hover-bg",
+          "gui3.modes": {
+            "dark": "#4d5565",
+            "hcDark": "#e6e6e6",
+            "hcLight": "#001f66"
+          },
+          "gui3.host": [
+            "--vscode-button-hoverBackground"
+          ]
+        }
+      },
+      "link-fg": {
+        "$type": "color",
+        "$value": "#0969da",
+        "$description": "Link fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-link-fg",
+          "gui3.modes": {
+            "dark": "#61afef",
+            "hcDark": "#6fcfff",
+            "hcLight": "#0000aa"
+          },
+          "gui3.host": [
+            "--vscode-textLink-foreground"
+          ]
+        }
+      },
+      "widget-bg": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Widget bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-widget-bg",
+          "gui3.modes": {
+            "dark": "#21252b",
+            "hcDark": "#000000",
+            "hcLight": "#ffffff"
+          },
+          "gui3.host": [
+            "--vscode-editorWidget-background"
+          ]
+        }
+      },
+      "widget-fg": {
+        "$type": "color",
+        "$value": "#1f2328",
+        "$description": "Widget fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-widget-fg",
+          "gui3.modes": {
+            "dark": "#cccccc",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-editorWidget-foreground",
+            "--vscode-foreground"
+          ]
+        }
+      },
+      "widget-border": {
+        "$type": "color",
+        "$value": "#d0d7de",
+        "$description": "Widget border.",
+        "$extensions": {
+          "gui3.css": "--gui3-widget-border",
+          "gui3.modes": {
+            "dark": "#181a1f",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-contrastBorder",
+            "--vscode-widget-border"
+          ]
+        }
+      },
+      "shadow-color": {
+        "$type": "color",
+        "$value": "#00000029",
+        "$description": "Shadow color.",
+        "$extensions": {
+          "gui3.css": "--gui3-shadow-color",
+          "gui3.modes": {
+            "dark": "#0000005c",
+            "hcDark": "#00000000",
+            "hcLight": "#00000000"
+          },
+          "gui3.host": [
+            "--vscode-widget-shadow"
+          ]
+        }
+      },
+      "error-fg": {
+        "$type": "color",
+        "$value": "#cf222e",
+        "$description": "Error fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-error-fg",
+          "gui3.modes": {
+            "dark": "#f48771",
+            "hcDark": "#ff9d9d",
+            "hcLight": "#8b0000"
+          },
+          "gui3.host": [
+            "--vscode-errorForeground"
+          ]
+        }
+      },
+      "warning-fg": {
+        "$type": "color",
+        "$value": "#966400",
+        "$description": "Warning fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-warning-fg",
+          "gui3.modes": {
+            "dark": "#d19a66",
+            "hcDark": "#ffe15e",
+            "hcLight": "#584100"
+          },
+          "gui3.host": [
+            "--vscode-list-warningForeground"
+          ]
+        }
+      },
+      "info-fg": {
+        "$type": "color",
+        "$value": "#0969da",
+        "$description": "Info fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-info-fg",
+          "gui3.modes": {
+            "dark": "#61afef",
+            "hcDark": "#6fcfff",
+            "hcLight": "#002080"
+          },
+          "gui3.host": [
+            "--vscode-notificationsInfoIcon-foreground"
+          ]
+        }
+      },
+      "badge-bg": {
+        "$type": "color",
+        "$value": "#0969da",
+        "$description": "Badge bg.",
+        "$extensions": {
+          "gui3.css": "--gui3-badge-bg",
+          "gui3.modes": {
+            "dark": "#282c34",
+            "hcDark": "#ffffff",
+            "hcLight": "#000000"
+          },
+          "gui3.host": [
+            "--vscode-badge-background"
+          ]
+        }
+      },
+      "badge-fg": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Badge fg.",
+        "$extensions": {
+          "gui3.css": "--gui3-badge-fg",
+          "gui3.modes": {
+            "dark": "#d7dae0",
+            "hcDark": "#000000",
+            "hcLight": "#ffffff"
+          },
+          "gui3.host": [
+            "--vscode-badge-foreground"
+          ]
+        }
+      },
+      "success-fg": {
+        "$type": "color",
+        "$value": "#1a7f37",
+        "$description": "Passing executable check, paired with a checkmark and a status label.",
+        "$extensions": {
+          "gui3.css": "--gui3-success-fg",
+          "gui3.modes": {
+            "dark": "#8cc265",
+            "hcDark": "#82f79d",
+            "hcLight": "#075700"
+          },
+          "gui3.host": [
+            "--vscode-testing-iconPassed",
+            "--vscode-gitDecoration-addedResourceForeground"
+          ]
+        }
+      },
+      "disabled-fg": {
+        "$type": "color",
+        "$value": "#b0b0b0",
+        "$description": "Unavailable command label and icon. Use a native disabled state and explain the prerequisite where it can be read.",
+        "$extensions": {
+          "gui3.css": "--gui3-disabled-fg",
+          "gui3.modes": {
+            "dark": "#7a7c80",
+            "hcDark": "#a5a5a5",
+            "hcLight": "#767676"
+          },
+          "gui3.host": [
+            "--vscode-disabledForeground"
+          ]
+        }
+      },
+      "syntax-keyword-fg": {
+        "$type": "color",
+        "$value": "#cf222e",
+        "$description": "A keyword in the token inspector’s code sample.",
+        "$extensions": {
+          "gui3.css": "--gui3-syntax-keyword-fg",
+          "gui3.modes": {
+            "dark": "#c678dd",
+            "hcDark": "#d8adff",
+            "hcLight": "#5f157f"
+          },
+          "gui3.host": [
+            "--vscode-symbolIcon-keywordForeground",
+            "--vscode-editor-foreground"
+          ]
+        }
+      },
+      "syntax-string-fg": {
+        "$type": "color",
+        "$value": "#0a3069",
+        "$description": "A string in the token inspector’s code sample.",
+        "$extensions": {
+          "gui3.css": "--gui3-syntax-string-fg",
+          "gui3.modes": {
+            "dark": "#98c379",
+            "hcDark": "#9cf0b4",
+            "hcLight": "#145c21"
+          },
+          "gui3.host": [
+            "--vscode-symbolIcon-stringForeground",
+            "--vscode-editor-foreground"
+          ]
+        }
+      },
+      "syntax-comment-fg": {
+        "$type": "color",
+        "$value": "#6e7781",
+        "$description": "A comment in the token inspector’s code sample.",
+        "$extensions": {
+          "gui3.css": "--gui3-syntax-comment-fg",
+          "gui3.modes": {
+            "dark": "#8f939c",
+            "hcDark": "#c2c2c2",
+            "hcLight": "#535353"
+          },
+          "gui3.host": [
+            "--vscode-descriptionForeground",
+            "--vscode-editor-foreground"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,532 @@
+{
+  "schema": "gui3/graph/v1",
+  "version": "1.0.0",
+  "codeOss": "1.140.0",
+  "nodes": [
+    {
+      "id": "N00",
+      "repo": "gui3-graph",
+      "package": "@gui3/graph",
+      "group": "meta",
+      "gates": [
+        "M0"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [],
+        "peer": [],
+        "dev": []
+      },
+      "registry": "./registry/graph.registry.json",
+      "directory": "packages/gui3-graph"
+    },
+    {
+      "id": "N01",
+      "repo": "gui3-standards",
+      "package": "@gui3/standards",
+      "group": "assets",
+      "gates": [
+        "M0"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [],
+        "peer": [],
+        "dev": []
+      },
+      "registry": null,
+      "directory": "packages/gui3-standards"
+    },
+    {
+      "id": "N02",
+      "repo": "gui3-icons",
+      "package": "@gui3/icons",
+      "group": "assets",
+      "gates": [
+        "MI-0",
+        "MI-1",
+        "MI-2"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [
+          "N01"
+        ],
+        "peer": [],
+        "dev": []
+      },
+      "registry": "./registry/icons.registry.json",
+      "directory": "packages/gui3-icons"
+    },
+    {
+      "id": "N03",
+      "repo": "gui3-tokens",
+      "package": "@gui3/tokens",
+      "group": "assets",
+      "gates": [
+        "M2"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [
+          "N01",
+          "N02"
+        ],
+        "peer": [],
+        "dev": []
+      },
+      "registry": "./registry/tokens.registry.json",
+      "directory": "packages/gui3-tokens"
+    },
+    {
+      "id": "N04",
+      "repo": "gui3-lint",
+      "package": "@gui3/lint",
+      "group": "assets",
+      "gates": [
+        "M2"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [
+          "N01",
+          "N02",
+          "N03"
+        ],
+        "peer": [],
+        "dev": []
+      },
+      "registry": null,
+      "directory": "packages/gui3-lint"
+    },
+    {
+      "id": "N05",
+      "repo": "gui3-ux-core",
+      "package": "@gui3/ux-core",
+      "group": "ux-ui",
+      "gates": [
+        "M1",
+        "M3"
+      ],
+      "deliveryIndependent": false,
+      "links": {
+        "runtime": [
+          "N02",
+          "N03"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "registry": "./registry/ux-core.registry.json",
+      "directory": "packages/gui3-ux-core"
+    },
+    {
+      "id": "N06",
+      "repo": "gui3-primitives",
+      "package": "@gui3/primitives",
+      "group": "ux-ui",
+      "gates": [
+        "M3"
+      ],
+      "deliveryIndependent": false,
+      "links": {
+        "runtime": [
+          "N02",
+          "N03",
+          "N05"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "registry": "./registry/primitives.registry.json",
+      "directory": "packages/gui3-primitives"
+    },
+    {
+      "id": "N07",
+      "repo": "gui3-containers",
+      "package": "@gui3/containers",
+      "group": "ux-ui",
+      "gates": [
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "links": {
+        "runtime": [
+          "N03",
+          "N05",
+          "N06"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "registry": "./registry/containers.registry.json",
+      "directory": "packages/gui3-containers"
+    },
+    {
+      "id": "N08",
+      "repo": "gui3-tree",
+      "package": "@gui3/tree",
+      "group": "ux-ui",
+      "gates": [
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "links": {
+        "runtime": [
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "registry": "./registry/tree.registry.json",
+      "directory": "packages/gui3-tree"
+    },
+    {
+      "id": "N09",
+      "repo": "gui3-forms",
+      "package": "@gui3/forms",
+      "group": "ux-ui",
+      "gates": [
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "links": {
+        "runtime": [
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "registry": "./registry/forms.registry.json",
+      "directory": "packages/gui3-forms"
+    },
+    {
+      "id": "N10",
+      "repo": "gui3-table",
+      "package": "@gui3/table",
+      "group": "engines",
+      "gates": [
+        "M6-Table"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [],
+        "peer": [
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": "./registry/table.registry.json",
+      "directory": "packages/gui3-table"
+    },
+    {
+      "id": "N11",
+      "repo": "gui3-charts",
+      "package": "@gui3/charts",
+      "group": "engines",
+      "gates": [
+        "M6-Charts"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [],
+        "peer": [
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": "./registry/charts.registry.json",
+      "directory": "packages/gui3-charts"
+    },
+    {
+      "id": "N12",
+      "repo": "gui3-patterns",
+      "package": "@gui3/patterns",
+      "group": "tooling",
+      "gates": [
+        "M7"
+      ],
+      "deliveryIndependent": false,
+      "links": {
+        "runtime": [
+          "N07",
+          "N08",
+          "N09",
+          "N10",
+          "N11"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": "./registry/patterns.registry.json",
+      "directory": "packages/gui3-patterns"
+    },
+    {
+      "id": "N13",
+      "repo": "gui3-qa",
+      "package": "@gui3/qa",
+      "group": "tooling",
+      "gates": [
+        "M4"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [
+          "N05",
+          "N06"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "registry": null,
+      "directory": "packages/gui3-qa"
+    },
+    {
+      "id": "N14",
+      "repo": "gui3-gallery",
+      "package": "@gui3/gallery",
+      "group": "tooling",
+      "gates": [
+        "M4",
+        "M7"
+      ],
+      "deliveryIndependent": false,
+      "links": {
+        "runtime": [
+          "C01",
+          "N00",
+          "N02",
+          "N03",
+          "N06",
+          "N07",
+          "N08",
+          "N09",
+          "N10",
+          "N11",
+          "N12",
+          "N15"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": "./registry/index.registry.json",
+      "directory": "packages/gui3-gallery"
+    },
+    {
+      "id": "N15",
+      "repo": "gui3-codeoss-bridge",
+      "package": "@gui3/codeoss-bridge",
+      "group": "codeoss",
+      "gates": [
+        "M0.5",
+        "M3",
+        "M5"
+      ],
+      "deliveryIndependent": false,
+      "links": {
+        "runtime": [
+          "N02",
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": "./registry/codeoss-bridge.registry.json",
+      "directory": "packages/gui3-codeoss-bridge"
+    },
+    {
+      "id": "N16",
+      "repo": "gui3-codeoss-app",
+      "package": "@gui3/codeoss-app",
+      "group": "codeoss",
+      "gates": [
+        "M0.5",
+        "M8"
+      ],
+      "deliveryIndependent": false,
+      "links": {
+        "runtime": [
+          "N02",
+          "N10",
+          "N11",
+          "N12",
+          "N15"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": "./registry/codeoss-app.registry.json",
+      "directory": "packages/gui3-codeoss-app"
+    },
+    {
+      "id": "C01",
+      "repo": "gui3-atlas-framework",
+      "package": "@gui3/atlas-framework",
+      "group": "companion",
+      "gates": [
+        "M10"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [
+          "N03",
+          "N05",
+          "N06",
+          "N07"
+        ],
+        "peer": [],
+        "dev": [
+          "N04",
+          "N13"
+        ]
+      },
+      "registry": "./registry/atlas-framework.registry.json",
+      "directory": "packages/gui3-atlas-framework"
+    },
+    {
+      "id": "C02",
+      "repo": "gui3-echarts-offline-bridge",
+      "package": "@gui3/echarts-offline-bridge",
+      "group": "companion",
+      "gates": [
+        "M10"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [],
+        "peer": [],
+        "dev": []
+      },
+      "registry": null,
+      "directory": "packages/gui3-echarts-offline-bridge"
+    },
+    {
+      "id": "C03",
+      "repo": "vscode-gui3-icons",
+      "package": "vscode-gui3-icons",
+      "group": "companion",
+      "gates": [
+        "M10"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [
+          "N02"
+        ],
+        "peer": [],
+        "dev": []
+      },
+      "registry": "./registry/vscode-gui3-icons.registry.json",
+      "directory": "packages/vscode-gui3-icons"
+    },
+    {
+      "id": "C04",
+      "repo": "gui3-workbench-reviewer",
+      "package": "@gui3/workbench-reviewer",
+      "group": "companion",
+      "gates": [
+        "M10"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [
+          "N01",
+          "N02",
+          "N03"
+        ],
+        "peer": [],
+        "dev": [
+          "N13"
+        ]
+      },
+      "registry": "./registry/workbench-reviewer.registry.json",
+      "directory": "packages/gui3-workbench-reviewer"
+    },
+    {
+      "id": "C05",
+      "repo": "gui3-conventions-coverage",
+      "package": "@gui3/conventions-coverage",
+      "group": "companion",
+      "gates": [
+        "M10"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [
+          "N00"
+        ],
+        "peer": [],
+        "dev": [
+          "N04"
+        ]
+      },
+      "registry": "./registry/conventions-coverage.registry.json",
+      "directory": "packages/gui3-conventions-coverage"
+    },
+    {
+      "id": "C06",
+      "repo": "gui3-design-governance",
+      "package": "@gui3/design-governance",
+      "group": "companion",
+      "gates": [
+        "M10"
+      ],
+      "deliveryIndependent": true,
+      "links": {
+        "runtime": [
+          "N00",
+          "N04"
+        ],
+        "peer": [],
+        "dev": [
+          "N13"
+        ]
+      },
+      "registry": "./registry/design-governance.registry.json",
+      "directory": "packages/gui3-design-governance"
+    }
+  ]
+}

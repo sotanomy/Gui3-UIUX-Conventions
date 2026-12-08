@@ -1,7 +1,7 @@
 {
   "name": "@gui3/patterns",
-  "version": "0.1.0-alpha.2",
-  "description": "GUI3 MasterDetail pattern: numeric entity IDs (0 is valid), master scroll and tree expansion continuity, Escape focus return and host-inherited theming across split and stacked layouts",
+  "version": "0.1.0",
+  "description": "GUI3 N12 patterns: the 8 canonical workbench patterns (FilterBarLayout, MasterDetail, DiffViewerShell, LogStreamViewer, SettingsShell, EmptyState, ErrorBoundary, ToastCenter) on @gui3/* primitives with numeric IDs where 0 is valid",
   "type": "module",
   "types": "./dist/index.d.ts",
   "sideEffects": [
@@ -19,6 +19,34 @@
       "types": "./dist/MasterDetail.d.ts",
       "import": "./dist/MasterDetail.js"
     },
+    "./FilterBarLayout": {
+      "types": "./dist/FilterBarLayout.d.ts",
+      "import": "./dist/FilterBarLayout.js"
+    },
+    "./DiffViewerShell": {
+      "types": "./dist/DiffViewerShell.d.ts",
+      "import": "./dist/DiffViewerShell.js"
+    },
+    "./LogStreamViewer": {
+      "types": "./dist/LogStreamViewer.d.ts",
+      "import": "./dist/LogStreamViewer.js"
+    },
+    "./SettingsShell": {
+      "types": "./dist/SettingsShell.d.ts",
+      "import": "./dist/SettingsShell.js"
+    },
+    "./EmptyState": {
+      "types": "./dist/EmptyState.d.ts",
+      "import": "./dist/EmptyState.js"
+    },
+    "./ErrorBoundary": {
+      "types": "./dist/ErrorBoundary.d.ts",
+      "import": "./dist/ErrorBoundary.js"
+    },
+    "./ToastCenter": {
+      "types": "./dist/ToastCenter.d.ts",
+      "import": "./dist/ToastCenter.js"
+    },
     "./fixtures": {
       "types": "./dist/registers.d.ts",
       "import": "./dist/registers.js"
@@ -30,13 +58,17 @@
     "./styles.css": "./src/styles.css",
     "./registry": "./registry/patterns.registry.json",
     "./registry/patterns.registry.json": "./registry/patterns.registry.json",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./node.graph.json": "./node.graph.json"
   },
   "files": [
+    "AGENTS.md",
+    "README.md",
+    "atlas",
     "dist",
-    "src",
+    "node.graph.json",
     "registry",
-    "README.md"
+    "src"
   ],
   "peerDependencies": {
     "@gui3/charts": "0.1.0",

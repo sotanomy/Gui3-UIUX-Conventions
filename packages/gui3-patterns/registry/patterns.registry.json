@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "node": "N12",
   "package": "@gui3/patterns",
-  "version": "0.1.0-alpha.2",
-  "stage": "developer-candidate",
+  "version": "0.1.0",
+  "stage": "working-standard",
   "holds": {
     "H-1": "Tree keyboard navigation: onTreeCommand handles `focus` commands and keeps treeActiveId, so ArrowDown/Home/End move aria-activedescendant.",
     "H-2": "Scroll continuity: master and detail stay mounted for split and stacked layouts; tree and grid scrollTop are remembered and re-applied after a layout change.",
@@ -27,6 +27,48 @@
       "entry": ".",
       "subpath": "./state",
       "kind": "mechanic"
+    },
+    {
+      "name": "FilterBarLayout",
+      "entry": ".",
+      "subpath": "./FilterBarLayout",
+      "kind": "component"
+    },
+    {
+      "name": "DiffViewerShell",
+      "entry": ".",
+      "subpath": "./DiffViewerShell",
+      "kind": "component"
+    },
+    {
+      "name": "LogStreamViewer",
+      "entry": ".",
+      "subpath": "./LogStreamViewer",
+      "kind": "component"
+    },
+    {
+      "name": "SettingsShell",
+      "entry": ".",
+      "subpath": "./SettingsShell",
+      "kind": "component"
+    },
+    {
+      "name": "EmptyState",
+      "entry": ".",
+      "subpath": "./EmptyState",
+      "kind": "component"
+    },
+    {
+      "name": "ErrorBoundary",
+      "entry": ".",
+      "subpath": "./ErrorBoundary",
+      "kind": "component"
+    },
+    {
+      "name": "ToastCenter",
+      "entry": ".",
+      "subpath": "./ToastCenter",
+      "kind": "component"
     }
   ],
   "recipes": [
@@ -59,7 +101,119 @@
         },
         {
           "path": "src/styles.css",
-          "sha256": "a48a195c043bdfa841dbc8cae9e2418ddd243a53d8786b460b9524703240cd38"
+          "sha256": "cd484d4e27e6d7b3e063de7bb6d53ace96ddfce19f186d0fd1c659db34b89624"
+        }
+      ]
+    },
+    {
+      "id": "filterbarlayout",
+      "name": "FilterBarLayout recipe",
+      "component": "FilterBarLayout",
+      "title": "Copyable FilterBarLayout: copy the file into a consumer and keep the relative imports",
+      "dependencies": [
+        "@gui3/primitives",
+        "react"
+      ],
+      "files": [
+        {
+          "path": "src/FilterBarLayout.tsx",
+          "sha256": "8c26db6c53e91a6e7ac610a6ec87968f8484fb19043a3fc6a556ebf52137257e"
+        }
+      ]
+    },
+    {
+      "id": "diffviewershell",
+      "name": "DiffViewerShell recipe",
+      "component": "DiffViewerShell",
+      "title": "Copyable DiffViewerShell: copy the file into a consumer and keep the relative imports",
+      "dependencies": [
+        "@gui3/primitives",
+        "react"
+      ],
+      "files": [
+        {
+          "path": "src/DiffViewerShell.tsx",
+          "sha256": "c4f85592e4c30903589442f77f31f548b222c2958a31803c104e7e04258981d1"
+        }
+      ]
+    },
+    {
+      "id": "logstreamviewer",
+      "name": "LogStreamViewer recipe",
+      "component": "LogStreamViewer",
+      "title": "Copyable LogStreamViewer: copy the file into a consumer and keep the relative imports",
+      "dependencies": [
+        "@gui3/primitives",
+        "react"
+      ],
+      "files": [
+        {
+          "path": "src/LogStreamViewer.tsx",
+          "sha256": "2e43597b43bb0b66f4f5faa4e4e2a886ff26e67999d42b7ac90e34aaf27a78c0"
+        }
+      ]
+    },
+    {
+      "id": "settingsshell",
+      "name": "SettingsShell recipe",
+      "component": "SettingsShell",
+      "title": "Copyable SettingsShell: copy the file into a consumer and keep the relative imports",
+      "dependencies": [
+        "@gui3/primitives",
+        "react"
+      ],
+      "files": [
+        {
+          "path": "src/SettingsShell.tsx",
+          "sha256": "f67727d0bc530d288f3ceca8c695593c448f6ade3bf4c827cbcf1ec47f9b208e"
+        }
+      ]
+    },
+    {
+      "id": "emptystate",
+      "name": "EmptyState recipe",
+      "component": "EmptyState",
+      "title": "Copyable EmptyState: copy the file into a consumer and keep the relative imports",
+      "dependencies": [
+        "@gui3/primitives",
+        "react"
+      ],
+      "files": [
+        {
+          "path": "src/EmptyState.tsx",
+          "sha256": "f7dd0336a1aa9593f661711b8e285bdb645f78a603141f2340b8439fe3d36faf"
+        }
+      ]
+    },
+    {
+      "id": "errorboundary",
+      "name": "ErrorBoundary recipe",
+      "component": "ErrorBoundary",
+      "title": "Copyable ErrorBoundary: copy the file into a consumer and keep the relative imports",
+      "dependencies": [
+        "@gui3/primitives",
+        "react"
+      ],
+      "files": [
+        {
+          "path": "src/ErrorBoundary.tsx",
+          "sha256": "f1b26818c0d805f360b3f9238eaa770d0291bea0688ff7bb1115ffd63787b242"
+        }
+      ]
+    },
+    {
+      "id": "toastcenter",
+      "name": "ToastCenter recipe",
+      "component": "ToastCenter",
+      "title": "Copyable ToastCenter: copy the file into a consumer and keep the relative imports",
+      "dependencies": [
+        "@gui3/primitives",
+        "react"
+      ],
+      "files": [
+        {
+          "path": "src/ToastCenter.tsx",
+          "sha256": "00f937c96429d142d7fdbb4c28debbf48d3d92e75c92d505b5531b21f92f58f0"
         }
       ]
     }

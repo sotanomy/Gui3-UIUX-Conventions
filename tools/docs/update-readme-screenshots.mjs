@@ -1,18 +1,19 @@
 #!/usr/bin/env node
-// GUI3 v0.9.0 · 2x HiDPI, state-exercised README showcase (headless Chromium + Firefox, air-gapped).
+// GUI3 v0.10.0 · 2x HiDPI, state-exercised README showcase of the single Code-OSS workbench (headless Chromium + Firefox,
+// air-gapped).
 //
 //   npm run build:docs-and-screenshots            render every PNG, refresh docs/assets/screenshots/manifest.json
 //   node tools/docs/update-readme-screenshots.mjs --check     exit 1 when a README image is missing from the plan
-//   node tools/docs/update-readme-screenshots.mjs --only hero-masterdetail-dark-1440-chromium.png
+//   node tools/docs/update-readme-screenshots.mjs --only workbench-dark-1440-chromium.png
 //   node tools/docs/update-readme-screenshots.mjs --out .gui3-screenshots/readme   render-only check (verify:all):
 //        the committed PNGs and manifest stay untouched, so a CI run never dirties the checkout it lands from
 //
 // It builds the offline GitHub Pages bundle (tools/pages/build-pages-bundle.mjs) into a temporary directory, serves it
-// from 127.0.0.1, aborts every other request (counted: must be 0) and opens one page per shot: the @gui3/patterns
-// MasterDetail flagship (hero and the 50,000-sample telemetry plate), the React @gui3/atlas-framework Component Atlas,
-// the Workbench Reviewer and the Container Atlas. Each shot runs its state `setup` (typing an invalid register draft,
-// selecting rows, ...) BEFORE the capture, then collects GOV-COV-001 anti-stub facts (`.g3af-*` chrome geometry, chart
-// <svg>/<canvas> marks, grid cell columns, legacy placeholder text) that the manifest records next to each SHA-256.
+// from 127.0.0.1, aborts every other request (counted: must be 0) and opens one workbench deep link per shot: the
+// workbench home, the Icons Atlas, the @gui3/patterns MasterDetail (DataGrid + LineChart), the Workbench Reviewer and the
+// Forms pane at 320 px. Each shot waits for `body[data-ready]`, then collects GUI3-LAW-006 / GOV-COV-001 anti-stub facts
+// (`.g3af-*` chrome geometry, explorer package rows, icon glyph cells, chart <svg>/<canvas> marks, grid cell columns,
+// the selected editor tab, legacy placeholder text) that the manifest records next to each SHA-256.
 // 1440 px captures use deviceScaleFactor 2 (Retina); the 960 px and 320 px responsive captures use 1.
 import { createHash } from "node:crypto";
 import { createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -30,27 +31,25 @@ export const MANIFEST = join(SCREENSHOT_DIR, "manifest.json");
 export const THEMES = Object.freeze({ dark: "One Dark Pro", light: "GitHub Light Default", "hc-dark": "High Contrast Dark", "hc-light": "High Contrast Light" });
 export const GEOMETRY = Object.freeze({ titlebar: 35, activitybar: 48, explorer: 320, inspector: 280, statusbar: 22 });
 export const PLACEHOLDER_TEXT = Object.freeze(["Row 0\nRow 1\nRow 2", "Series 0\nSeries 1\nSeries 2", "Item 0\nItem 1\nItem 2"]);
-export const INVALID_REGISTER_DRAFT = "0x4000_00G0";
+export const PACKAGE_COUNT = 23;
 
-const flagship = (theme, view) => `master-detail/index.html?theme=${theme}${view ? `&view=${view}` : ""}`;
-const atlas = (component, state, theme) => `component-atlas/shell/index.html#component=${component}&state=${state}&theme=${theme}`;
+const route = (path, theme) => `${path}#theme=${theme}`;
 
-// Plates (a)–(e) of the README; `kind` selects the anti-stub expectations. `width` 1440 captures at 2x.
+// `kind` frame = full chrome geometry is asserted; responsive = narrow layouts (side bars collapse). `setup` names the
+// pane whose content is asserted. `width` 1440 captures at 2x.
 export const SHOTS = Object.freeze([
-  { file: "hero-masterdetail-dark-1440-chromium.png", plate: "hero", kind: "frame", path: flagship("dark"), theme: "dark", width: 1440, engine: "chromium", setup: "masterdetail" },
-  { file: "hero-masterdetail-light-1440-chromium.png", plate: "hero", kind: "frame", path: flagship("light"), theme: "light", width: 1440, engine: "chromium", setup: "masterdetail" },
-  { file: "hero-masterdetail-hc-dark-960-firefox.png", plate: "hero", kind: "responsive", path: flagship("hc-dark"), theme: "hc-dark", width: 960, engine: "firefox", setup: "masterdetail" },
-  { file: "reviewer-contrast-light-1440-chromium.png", plate: "reviewer", kind: "external", path: "workbench-reviewer/contrast.html", theme: "light", width: 1440, engine: "chromium" },
-  { file: "reviewer-geometry-dark-1440-firefox.png", plate: "reviewer", kind: "external", path: "workbench-reviewer/index.html", theme: "dark", width: 1440, engine: "firefox" },
-  { file: "containers-nested-activity-light-1440-chromium.png", plate: "containers", kind: "external", path: "containers/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html", theme: "light", width: 1440, engine: "chromium" },
-  { file: "containers-workbench-light-1440-firefox.png", plate: "containers", kind: "external", path: "containers/GUI3-N07-Container-Atlas.html", theme: "light", width: 1440, engine: "firefox" },
-  { file: "forms-register-editor-dark-1440-chromium.png", plate: "forms", kind: "atlas", path: atlas("hex-address-field", "invalid-draft", "dark"), theme: "dark", width: 1440, engine: "chromium", setup: "register-draft" },
-  { file: "forms-register-editor-hc-light-1440-firefox.png", plate: "forms", kind: "atlas", path: atlas("hex-address-field", "invalid-draft", "hc-light"), theme: "hc-light", width: 1440, engine: "firefox", setup: "register-draft" },
-  { file: "forms-register-editor-hc-dark-320-chromium.png", plate: "forms", kind: "responsive", path: atlas("hex-address-field", "invalid-draft", "hc-dark"), theme: "hc-dark", width: 320, engine: "chromium", setup: "register-draft" },
-  { file: "telemetry-plate-light-1440-chromium.png", plate: "telemetry", kind: "frame", path: flagship("light", "telemetry"), theme: "light", width: 1440, engine: "chromium", setup: "telemetry" },
-  { file: "telemetry-plate-hc-dark-1440-firefox.png", plate: "telemetry", kind: "frame", path: flagship("hc-dark", "telemetry"), theme: "hc-dark", width: 1440, engine: "firefox", setup: "telemetry" },
-  { file: "telemetry-grid-hc-light-960-chromium.png", plate: "telemetry", kind: "atlas-responsive", path: atlas("data-grid", "multiselected", "hc-light"), theme: "hc-light", width: 960, engine: "chromium", setup: "grid" },
-  { file: "telemetry-plate-dark-320-firefox.png", plate: "telemetry", kind: "responsive", path: flagship("dark", "telemetry"), theme: "dark", width: 320, engine: "firefox", setup: "telemetry" },
+  { file: "workbench-dark-1440-chromium.png", plate: "workbench", kind: "frame", path: route("", "dark"), theme: "dark", width: 1440, engine: "chromium", setup: "workbench", tab: "gui3-gallery" },
+  { file: "workbench-light-1440-chromium.png", plate: "workbench", kind: "frame", path: route("", "light"), theme: "light", width: 1440, engine: "chromium", setup: "workbench", tab: "gui3-gallery" },
+  { file: "workbench-hc-dark-960-firefox.png", plate: "workbench", kind: "frame", path: route("", "hc-dark"), theme: "hc-dark", width: 960, engine: "firefox", setup: "workbench", tab: "gui3-gallery" },
+  { file: "icons-atlas-dark-1440-chromium.png", plate: "icons", kind: "frame", path: route("icons-atlas/", "dark"), theme: "dark", width: 1440, engine: "chromium", setup: "icons", tab: "gui3-icons" },
+  { file: "icons-atlas-hc-light-1440-firefox.png", plate: "icons", kind: "frame", path: route("icons-atlas/", "hc-light"), theme: "hc-light", width: 1440, engine: "firefox", setup: "icons", tab: "gui3-icons" },
+  { file: "table-charts-light-1440-chromium.png", plate: "table-charts", kind: "frame", path: route("master-detail/", "light"), theme: "light", width: 1440, engine: "chromium", setup: "table-charts", tab: "gui3-patterns" },
+  { file: "table-charts-hc-dark-1440-firefox.png", plate: "table-charts", kind: "frame", path: route("charts-atlas/", "hc-dark"), theme: "hc-dark", width: 1440, engine: "firefox", setup: "charts", tab: "gui3-charts" },
+  { file: "table-charts-dark-960-chromium.png", plate: "table-charts", kind: "frame", path: route("table-atlas/", "dark"), theme: "dark", width: 960, engine: "chromium", setup: "table", tab: "gui3-table" },
+  { file: "workbench-reviewer-light-1440-chromium.png", plate: "reviewer", kind: "frame", path: route("workbench-reviewer/", "light"), theme: "light", width: 1440, engine: "chromium", setup: "reviewer", tab: "gui3-workbench-reviewer" },
+  { file: "workbench-reviewer-dark-1440-firefox.png", plate: "reviewer", kind: "frame", path: route("workbench-reviewer/", "dark"), theme: "dark", width: 1440, engine: "firefox", setup: "reviewer", tab: "gui3-workbench-reviewer" },
+  { file: "forms-hc-dark-320-chromium.png", plate: "responsive", kind: "responsive", path: route("forms-atlas/", "hc-dark"), theme: "hc-dark", width: 320, engine: "chromium", setup: "pane", tab: "gui3-forms" },
+  { file: "workbench-hc-light-320-firefox.png", plate: "responsive", kind: "responsive", path: route("icons-atlas/", "hc-light"), theme: "hc-light", width: 320, engine: "firefox", setup: "pane", tab: "gui3-icons" },
 ]);
 
 export function sha256(buffer) {
@@ -99,6 +98,11 @@ export function collectGateFacts() {
     invalidFields: document.querySelectorAll('input[aria-invalid="true"]').length,
     invalidValues: [...document.querySelectorAll('input[aria-invalid="true"]')].map(i => i.value),
     status: document.querySelector('[data-bar-item="problems"]')?.textContent?.trim() ?? null,
+    theme: document.querySelector(".g3af-frame")?.dataset.gui3Theme ?? null,
+    packages: document.querySelectorAll(".g3wb-explorer [role='treeitem'][data-pkg], .g3wb-explorer [role='treeitem']").length,
+    icons: document.querySelectorAll("[data-icon-id]").length,
+    activeTab: document.querySelector('[role="tab"][aria-selected="true"][data-tab]')?.dataset.tab ?? null,
+    iframes: document.querySelectorAll("iframe").length,
     selectedSummary: Number(/\b(\d+) selected\b/.exec(document.body.innerText)?.[1] ?? 0),
     text: document.body.innerText,
   };
@@ -109,21 +113,17 @@ export function gateViolations(shot, facts) {
   const out = [];
   for (const legacy of PLACEHOLDER_TEXT) if (facts.text.includes(legacy)) out.push("STUB-PLACEHOLDER-TEXT");
   if (/\b(?:Row|Series|Item) 0\b/.test(facts.text) && /\b(?:Row|Series|Item) 1\b/.test(facts.text)) out.push("STUB-PLACEHOLDER-TEXT");
-  if (shot.kind === "frame" || shot.kind === "atlas") {
-    if (facts.frames !== 1) out.push("STUB-NO-FRAME");
+  if (facts.frames !== 1) out.push("STUB-NO-FRAME");
+  if (facts.iframes) out.push("STUB-IFRAME");
+  if (facts.theme !== shot.theme) out.push("STUB-THEME");
+  if (facts.activeTab !== shot.tab) out.push("STUB-WRONG-PANE");
+  if (shot.kind === "frame") {
     for (const [part, px] of Object.entries(GEOMETRY)) if (facts.chrome[part] !== px) out.push(`STUB-GEOMETRY-${part}`);
-  }
-  // Below 960 px the compact DataGrid switches to its stacked card list, so grid columns are asserted from 960 px up.
-  if ((shot.setup === "masterdetail" || shot.setup === "telemetry" || shot.setup === "grid") && shot.width >= 960) {
-    if (facts.gridColumns < 3 || facts.gridcells < 6) out.push("STUB-GRID-COLUMNS");
-  }
-  if (shot.setup === "masterdetail" && facts.svgPaths < 3) out.push("STUB-CHART-PATHS");
-  if (shot.setup === "telemetry" && (facts.canvases < 1 || facts.svgPaths + facts.canvases < 2)) out.push("STUB-CHART-PATHS");
-  if ((shot.setup === "telemetry" || shot.setup === "grid") && facts.selectedRows < 2 && !(facts.selectedSummary >= 2)) out.push("STUB-MULTISELECT");
-  if (shot.setup === "register-draft") {
-    if (!facts.invalidValues.includes(INVALID_REGISTER_DRAFT)) out.push("STUB-DRAFT-RETENTION");
-    if (shot.kind === "atlas" && !/Draft problems 1\b/.test(facts.status ?? "")) out.push("STUB-DRAFT-BADGE");
-  }
+    if (facts.packages < PACKAGE_COUNT) out.push("STUB-EXPLORER");
+  } else if (facts.chrome.titlebar !== GEOMETRY.titlebar || facts.chrome.statusbar !== GEOMETRY.statusbar) out.push("STUB-GEOMETRY-responsive");
+  if (shot.setup === "icons" && facts.icons < 100) out.push("STUB-ICON-GRID");
+  if ((shot.setup === "table-charts" || shot.setup === "table") && (facts.gridColumns < 3 || facts.gridcells < 6)) out.push("STUB-GRID-COLUMNS");
+  if ((shot.setup === "table-charts" || shot.setup === "charts") && facts.svgPaths + facts.canvases < 40) out.push("STUB-CHART-PATHS");
   return [...new Set(out)];
 }
 
@@ -159,34 +159,12 @@ const settle = async page => {
   await page.waitForTimeout(250);
 };
 
-/** State setup executed BEFORE each capture. */
+/** State setup executed BEFORE each capture: the workbench is mounted, its deep-link pane open and fonts loaded. */
 export async function runSetup(page, shot) {
-  if (shot.setup === "masterdetail" || shot.setup === "telemetry") {
-    await page.waitForSelector('html[data-flagship-ready="true"]', { state: "attached", timeout: 30_000 });
-    if (shot.width >= 960) await page.waitForSelector('[role="gridcell"]', { state: "attached", timeout: 30_000 });
-    if (shot.setup === "telemetry") await page.waitForSelector("canvas", { state: "attached", timeout: 30_000 });
-    else if (shot.width >= 960) await page.waitForSelector("svg path", { state: "attached", timeout: 30_000 });
-  } else if (shot.kind === "atlas" || shot.kind === "atlas-responsive" || shot.setup === "register-draft" || shot.setup === "grid") {
-    await page.waitForSelector('html[data-atlas-ready="true"]', { state: "attached", timeout: 30_000 });
-    await page.waitForFunction(() => ![...document.querySelectorAll("[data-replay]")].some(n => n.dataset.replay === "pending"), null, { timeout: 15_000 }).catch(() => {});
-  } else {
-    await page.waitForLoadState("load");
-  }
-  if (shot.setup === "register-draft") {
-    // The 8-bit register bank's CTRL register: type an invalid address draft, leave the field, then switch to the
-    // React TSX tab and back so the capture proves the draft (and its Draft problems badge) survives a tab switch.
-    const field = page.locator('[data-part="live-preview"] #reg-ctrl');
-    await field.click();
-    await field.fill(INVALID_REGISTER_DRAFT);
-    await field.press("Tab");
-    const tsx = page.getByRole("tab", { name: /React TSX/ });
-    if (await tsx.count()) {
-      await tsx.first().click();
-      await page.getByRole("tab", { name: /Live preview/ }).first().click();
-      await page.waitForSelector('[data-part="live-preview"] #reg-ctrl');
-    }
-    await page.waitForFunction(v => [...document.querySelectorAll('input[aria-invalid="true"]')].some(i => i.value === v), INVALID_REGISTER_DRAFT, { timeout: 10_000 });
-  }
+  await page.waitForSelector('body[data-ready="true"]', { state: "attached", timeout: 30_000 });
+  await page.waitForFunction(tab => document.querySelector('[role="tab"][aria-selected="true"][data-tab]')?.dataset.tab === tab, shot.tab, { timeout: 15_000 });
+  if (shot.setup === "icons") await page.waitForSelector("[data-icon-id]", { state: "attached", timeout: 15_000 });
+  if (shot.setup === "table-charts" || shot.setup === "table") await page.waitForSelector('[role="gridcell"]', { state: "attached", timeout: 15_000 });
   await settle(page);
 }
 
@@ -226,7 +204,7 @@ async function capture(only, dir = SCREENSHOT_DIR) {
           if (!info.ok || info.width !== shot.width * scaleFor(shot)) throw new Error(`${shot.file}: invalid capture ${info.width}x${info.height}`);
           writeFileSync(join(dir, shot.file), buffer);
           const { text, ...kept } = facts;
-          gates[shot.file] = { ...kept, scale: scaleFor(shot), theme: THEMES[shot.theme], engine: engineName, browser: browser.version() };
+          gates[shot.file] = { ...kept, scale: scaleFor(shot), themeName: THEMES[shot.theme], engine: engineName, browser: browser.version() };
           console.error(`· ${engineName} ${shot.file} (${info.width}x${info.height}, ${violations.length} gate violations)`);
           await context.close();
         }

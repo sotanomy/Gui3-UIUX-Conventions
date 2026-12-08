@@ -1,0 +1,49 @@
+{
+  "schema": "gui3/coverage-rules/v1",
+  "standard": "GOV-COV-001",
+  "rules": [
+    { "id": "GUI3-LAW-001", "title": "Single Code-OSS workbench shell", "owner": "@gui3/gallery",
+      "paths": ["site/**", "tools/pages/**", "packages/gui3-gallery/workbench/**"],
+      "cases": [
+        { "id": "law001-routes-mount-frame", "kind": "positive", "command": "npm run test:pages" },
+        { "id": "law001-breakout-page", "kind": "fault", "command": "npm run verify:negative -- --fault breakout-page" } ] },
+    { "id": "GUI3-LAW-002", "title": "Uniform 23-package blueprint and DAG", "owner": "@gui3/graph",
+      "paths": ["packages/*/package.json", "packages/*/node.graph.json", "packages/gui3-graph/**", "config/package-catalog.json"],
+      "cases": [
+        { "id": "law002-validate-graph-strict", "kind": "positive", "command": "node packages/gui3-graph/scripts/validate-graph.mjs --strict" },
+        { "id": "law002-missing-node-graph", "kind": "fault", "command": "npm run verify:negative -- --fault missing-node-graph" } ] },
+    { "id": "GUI3-LAW-003", "title": "Single icon authority", "owner": "@gui3/icons",
+      "paths": ["packages/gui3-icons/**", "packages/**/*.woff2", "packages/**/*.css", "site/**"],
+      "cases": [
+        { "id": "law003-one-font", "kind": "positive", "command": "node tools/governance/check-laws.mjs --law 3" },
+        { "id": "law003-copied-font", "kind": "fault", "command": "node --test packages/gui3-design-governance/tests/governance.test.mjs" } ] },
+    { "id": "GUI3-LAW-004", "title": "Token and geometry purity", "owner": "@gui3/tokens",
+      "paths": ["packages/*/atlas/**", "packages/gui3-gallery/workbench/**", "packages/gui3-tokens/**"],
+      "cases": [
+        { "id": "law004-governed-surfaces", "kind": "positive", "command": "node tools/governance/check-laws.mjs --law 4" },
+        { "id": "law004-raw-hex", "kind": "fault", "command": "npm run verify:negative -- --fault raw-hex" },
+        { "id": "law004-raw-button", "kind": "fault", "command": "npm run verify:negative -- --fault raw-button" } ] },
+    { "id": "GUI3-LAW-005", "title": "Numeric ID 0 and Escape focus return", "owner": "@gui3/ux-core",
+      "paths": ["packages/gui3-icons/src/**", "packages/gui3-tree/src/**", "packages/*/atlas/**", "packages/gui3-gallery/workbench/**"],
+      "cases": [
+        { "id": "law005-icon-add-zero", "kind": "positive", "command": "node --test packages/gui3-icons/tests/icons.test.mjs" },
+        { "id": "law005-id-zero-drop", "kind": "fault", "command": "npm run verify:negative -- --fault id-zero-drop" } ] },
+    { "id": "GUI3-LAW-006", "title": "48-profile Playwright, axe, 256-pair contrast and visual gate", "owner": "@gui3/qa",
+      "paths": ["packages/gui3-gallery/workbench/**", "packages/gui3-workbench-reviewer/**", "tests/functional/unified-workbench.test.mjs", "docs/assets/screenshots/**"],
+      "cases": [
+        { "id": "law006-workbench-matrix", "kind": "positive", "command": "npm run verify:workbench" },
+        { "id": "law006-contrast-256", "kind": "positive", "command": "node --test packages/gui3-workbench-reviewer/tests/reviewer.test.mjs" },
+        { "id": "law006-axe-violation", "kind": "fault", "command": "npm run verify:workbench" } ] },
+    { "id": "GUI3-LAW-007", "title": "GOV-COV-001 coverage and deliberate-fault CI", "owner": "@gui3/conventions-coverage",
+      "paths": ["packages/gui3-conventions-coverage/**", "tools/governance/**"],
+      "cases": [
+        { "id": "law007-coverage-complete", "kind": "positive", "command": "node packages/gui3-conventions-coverage/bin/gui3-coverage.mjs check" },
+        { "id": "law007-unmapped-change", "kind": "fault", "command": "node --test packages/gui3-conventions-coverage/tests/coverage.test.mjs" } ] },
+    { "id": "GUI3-LAW-008", "title": "95/5 fork isolation and Drive PATCH-only sync", "owner": "@gui3/codeoss-app",
+      "paths": ["packages/gui3-codeoss-app/**", ".github/gdrive-sync.json", "tools/ops/**"],
+      "cases": [
+        { "id": "law008-seam-audit", "kind": "positive", "command": "node packages/gui3-codeoss-app/scripts/seam-audit.mjs" },
+        { "id": "law008-leaky-fork", "kind": "fault", "command": "node --test packages/gui3-codeoss-app/tests/app.test.mjs" },
+        { "id": "law008-drive-patch-only", "kind": "positive", "command": "node tools/governance/check-laws.mjs --law 8" } ] }
+  ]
+}

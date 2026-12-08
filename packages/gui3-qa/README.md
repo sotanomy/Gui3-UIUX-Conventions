@@ -28,4 +28,4 @@ npx gui3-qa report --input evidence/summary-input.json --markdown evidence/RESUL
 
 ## Licensing & Font Restriction Notice
 
-`fonts/custom-icons.woff2` is sourced from the pinned N02 Icon Atlas 6.5.1 font package (artwork baseline 6.5.0) for deterministic offline visual regression testing (`QA-REQ-003`). It includes all 1,300 codepoints (1,228 commercial-tier OSS records and 72 internal Marvell records). Keep internal artwork scoped to internal QA and authorized builds; use `@gui3/ux-core/icons/commercial` for external commercial redistribution. See `THIRD-PARTY-NOTICES.md` and `notices/`.
+Since GUI3 v0.10.0 the QA font is `@gui3/icons/fonts/custom-icons.woff2` (N02 6.5.2, GUI3-LAW-003: this package keeps no copy), used for deterministic offline visual regression testing (`QA-REQ-003`). It includes all 1,300 codepoints (1,228 commercial-tier OSS records and 72 internal Marvell records). Keep internal artwork scoped to internal QA and authorized builds; use `@gui3/ux-core/icons/commercial` for external commercial redistribution. See `THIRD-PARTY-NOTICES.md` and `notices/`.

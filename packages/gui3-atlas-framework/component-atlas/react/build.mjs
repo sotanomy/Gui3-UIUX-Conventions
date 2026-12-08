@@ -12,7 +12,7 @@ import { build } from "esbuild";
 const here = dirname(fileURLToPath(import.meta.url));
 const packages = resolve(here, "../../..");
 const tokensCss = join(packages, "gui3-tokens/dist/tokens.css");
-const iconDir = join(packages, "gui3-qa/fonts");
+const iconDir = join(packages, "gui3-icons/fonts"); // GUI3-LAW-003: the one N02 font
 export const defaultOut = resolve(here, "../shell/dist");
 const pkg = name => join(packages, name);
 const aliases = {

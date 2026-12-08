@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slot",
+    "candidate",
+    "policySha256",
+    "evidenceSha256",
+    "command",
+    "exit",
+    "expected",
+    "observed",
+    "replay"
+  ],
+  "properties": {
+    "slot": {
+      "enum": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    "candidate": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "policySha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "evidenceSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "command": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exit": {
+      "type": "integer"
+    },
+    "expected": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed": {
+      "type": "string",
+      "minLength": 1
+    },
+    "replay": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

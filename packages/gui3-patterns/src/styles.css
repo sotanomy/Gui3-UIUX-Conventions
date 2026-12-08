@@ -104,3 +104,43 @@
     background: CanvasText;
   }
 }
+
+/* v0.10.0 canonical patterns: token roles only (no raw px or colour values). */
+.gui3-pattern-filterbar { display: flex; flex-direction: column; min-inline-size: 0; block-size: 100%; }
+.gui3-pattern-filterbar__toolbar, .gui3-pattern-diff__toolbar, .gui3-pattern-log__toolbar {
+  display: flex; align-items: center; gap: var(--gui3-space-1); min-block-size: var(--gui3-toolbar-height);
+  padding-inline: var(--gui3-space-2); border-block-end: var(--gui3-border-width) solid var(--gui3-border); flex-wrap: nowrap; overflow: hidden;
+}
+.gui3-pattern-filterbar__title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gui3-pattern-filterbar__search { flex: 1 1 auto; min-inline-size: 0; }
+.gui3-pattern-filterbar__body { flex: 1 1 auto; min-block-size: 0; overflow: auto; }
+.gui3-pattern-diff__table { inline-size: 100%; border-collapse: collapse; font-family: var(--gui3-font-mono); font-size: var(--gui3-font-size-small); }
+.gui3-pattern-diff__table tr[data-kind="added"] { background: var(--gui3-selection-inactive-bg); }
+.gui3-pattern-diff__table tr[data-kind="removed"] { color: var(--gui3-muted-fg); text-decoration: line-through; }
+.gui3-pattern-diff__table tr[aria-current="true"] { outline: var(--gui3-focus-width) solid var(--gui3-focus-ring); }
+.gui3-pattern-diff__num { color: var(--gui3-muted-fg); text-align: end; padding-inline: var(--gui3-space-2); user-select: none; }
+.gui3-pattern-diff__code { white-space: pre; padding-inline: var(--gui3-space-2); }
+.gui3-pattern-log__list { list-style: none; margin: 0; padding: 0; overflow: auto; font-family: var(--gui3-font-mono); font-size: var(--gui3-font-size-small); }
+.gui3-pattern-log__list li { display: grid; grid-template-columns: max-content max-content max-content 1fr; gap: var(--gui3-space-2); line-height: var(--gui3-data-line-height); padding-inline: var(--gui3-space-2); }
+.gui3-pattern-log__list li[data-level="warning"] .gui3-pattern-log__level { color: var(--gui3-warning-fg); }
+.gui3-pattern-log__list li[data-level="error"] .gui3-pattern-log__level { color: var(--gui3-error-fg); }
+.gui3-pattern-log__count, .gui3-pattern-log__source, .gui3-pattern-toast__source { color: var(--gui3-muted-fg); }
+.gui3-pattern-settings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); grid-template-rows: auto 1fr; gap: var(--gui3-space-2); padding: var(--gui3-space-3); }
+.gui3-pattern-settings__search { grid-column: 1 / -1; }
+.gui3-pattern-settings__nav ul { list-style: none; margin: 0; padding: 0; }
+.gui3-pattern-settings__nav li { min-block-size: var(--gui3-row-height); padding-inline: var(--gui3-space-2); cursor: default; }
+.gui3-pattern-settings__nav li[aria-selected="true"] { background: var(--gui3-selection-bg); color: var(--gui3-selection-fg); }
+.gui3-pattern-settings__row { padding-block: var(--gui3-space-2); border-inline-start: var(--gui3-border-width) solid transparent; padding-inline-start: var(--gui3-space-2); }
+.gui3-pattern-settings__row[data-modified] { border-inline-start-color: var(--gui3-link-fg); }
+.gui3-pattern-settings__row p { margin: var(--gui3-space-1) 0; color: var(--gui3-muted-fg); }
+.gui3-pattern-empty { display: grid; justify-items: center; gap: var(--gui3-space-2); padding: var(--gui3-space-6); text-align: center; color: var(--gui3-muted-fg); }
+.gui3-pattern-empty__glyph { font-size: var(--gui3-activity-icon-size); }
+.gui3-pattern-error { padding: var(--gui3-space-4); border-inline-start: var(--gui3-focus-width) solid var(--gui3-error-fg); }
+.gui3-pattern-error__message { white-space: pre-wrap; user-select: text; font-family: var(--gui3-font-mono); }
+.gui3-pattern-toasts { position: absolute; inset-inline-end: var(--gui3-space-3); inset-block-end: var(--gui3-space-3); display: grid; gap: var(--gui3-space-2); z-index: var(--gui3-z-popover); }
+.gui3-pattern-toast { display: flex; align-items: center; gap: var(--gui3-space-2); padding: var(--gui3-space-2) var(--gui3-space-3);
+  background: var(--gui3-widget-bg); color: var(--gui3-widget-fg); border: var(--gui3-border-width) solid var(--gui3-widget-border);
+  border-radius: var(--gui3-radius-widget); box-shadow: var(--gui3-elevation-popover); }
+.gui3-pattern-toast[data-severity="error"] > [data-g3i] { color: var(--gui3-error-fg); }
+.gui3-pattern-toast[data-severity="warning"] > [data-g3i] { color: var(--gui3-warning-fg); }
+.gui3-pattern-toast[data-severity="success"] > [data-g3i] { color: var(--gui3-success-fg); }

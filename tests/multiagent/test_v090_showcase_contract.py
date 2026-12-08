@@ -1,4 +1,6 @@
-"""v0.9.0: the published plan, the 2x HiDPI README showcase gate and the v0.9.0 verify wiring."""
+"""v0.9.0: the published plan, the 2x HiDPI README showcase gate and the v0.9.0 verify wiring.
+
+v0.10.0 replaced the MasterDetail hero with the single-workbench showcase (12 PNGs) and gave every package an AGENTS.md."""
 import json
 import re
 import unittest
@@ -36,16 +38,16 @@ class V090ShowcaseTests(unittest.TestCase):
         manifest = read_json("docs/assets/screenshots/manifest.json")
         self.assertEqual(manifest["schema"], "gui3/readme-screenshots/v2")
         self.assertEqual(set(manifest["files"]), set(manifest["gate"]))
-        self.assertGreaterEqual(len(manifest["files"]), 14)
+        self.assertGreaterEqual(len(manifest["files"]), 12)
         for name, facts in manifest["gate"].items():
             self.assertEqual(facts["scale"], 2 if "-1440-" in name else 1, name)
         on_disk = {p.name for p in (ROOT / "docs/assets/screenshots").glob("*.png")}
         self.assertEqual(on_disk, set(manifest["files"]))
 
-    def test_readme_hero_is_the_masterdetail_workbench(self):
+    def test_readme_hero_is_the_unified_workbench(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("hero-masterdetail-dark-1440-chromium.png", readme)
-        self.assertIn("0x4000_00G0", readme)
+        self.assertIn("workbench-dark-1440-chromium.png", readme)
+        self.assertIn("table-charts-light-1440-chromium.png", readme)
         self.assertNotIn("Row 0\nRow 1\nRow 2", readme)
 
     def test_verify_all_runs_the_v090_gates(self):
@@ -62,7 +64,7 @@ class V090ShowcaseTests(unittest.TestCase):
     def test_preserved_instruction_files_exist(self):
         for path in ["AGENTS.md", *[str(p.relative_to(ROOT)) for p in (ROOT / "packages").glob("*/AGENTS.md")]]:
             self.assertTrue((ROOT / path).is_file(), path)
-        self.assertFalse((ROOT / "packages/gui3-patterns/AGENTS.md").exists())
+        self.assertTrue((ROOT / "packages/gui3-patterns/AGENTS.md").exists())
 
 
 if __name__ == "__main__":

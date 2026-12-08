@@ -1,0 +1,241 @@
+{
+  "schema_version": 2,
+  "id": "gui3-v0100-unified-workbench-23-packages-governance",
+  "goal": {
+    "id": "gui3-v0100-unified-workbench",
+    "outcome": "Ship GUI3 v0.10.0 on Project #7: one unified Code-OSS workbench at / with every package as an EditorPane tab, 23 uniform workspace packages with packed SHA-256 tarballs, and GUI3-LAW-001..008 enforced by deliberate-fault CI gates.",
+    "success": [
+      "23 packages under packages/ share the directory contract and validate-graph --strict passes.",
+      "Every Pages route mounts .gui3-root.g3af-frame with no breakout page.",
+      "npm run verify:negative catches all 5 deliberate faults.",
+      "v0.10.0 released with tarballs, catalog index and SHA256SUMS; Pages and Drive latest updated."
+    ]
+  },
+  "projects": [
+    7
+  ],
+  "project_roles": {
+    "delivery": 7,
+    "planning": 7
+  },
+  "board_profile": "lean-extendable",
+  "blueprint": "frontend-uiux",
+  "milestone": "v0.10.0 · Unified Code-OSS Workbench, Full 23-Package Monorepo Parity & Constitutional Governance",
+  "strategy": "critical-path",
+  "worker_scope": "project",
+  "parent_issue": false,
+  "delivery": {
+    "merge": "quorum-auto",
+    "release_tag": "v0.10.0"
+  },
+  "planning_schemes": [
+    "bottom-up",
+    "test-driven",
+    "contract-first",
+    "rolling-release"
+  ],
+  "preserved_paths": [
+    "AGENTS.md",
+    ".agent/CONSTITUTION.md",
+    "packages/*/AGENTS.md"
+  ],
+  "tasks": [
+    {
+      "key": "gui3-v0100-e1-constitution",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:board-steward] E1 · Constitution GUI3-LAW-001..008 in AGENTS.md and .agent/CONSTITUTION.md",
+      "stage": "plan",
+      "complexity": "M",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "AGENTS.md",
+        ".agent/CONSTITUTION.md"
+      ],
+      "depends_on": [],
+      "acceptance": "AGENTS.md and .agent/CONSTITUTION.md define GUI3-LAW-001..008, each naming the command that enforces it; tests/functional/constitution.test.mjs checks every law maps to a gate."
+    },
+    {
+      "key": "gui3-v0100-e2-dag-nodes-graph-icons",
+      "tier": "L4",
+      "task_type": "feature",
+      "title": "[role:cone-builder] E2 · @gui3/graph 1.0.0 (N00), @gui3/icons 6.5.2 (N02) and vscode-gui3-icons 6.5.2",
+      "stage": "build",
+      "complexity": "XL",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-graph/",
+        "packages/gui3-icons/",
+        "packages/vscode-gui3-icons/"
+      ],
+      "depends_on": [
+        "gui3-v0100-e1-constitution"
+      ],
+      "acceptance": "validate-graph.mjs --strict passes for N00..N16; @gui3/icons exports Gui3Icon/Icon, ICON_ID (ADD === 0), font kit and registry with 1,300 glyphs; vscode-gui3-icons contributes the product icon theme."
+    },
+    {
+      "key": "gui3-v0100-e3-gallery-bridge-codeoss",
+      "tier": "L4",
+      "task_type": "feature",
+      "title": "[role:gui3-workbench-builder] E3 · @gui3/gallery (N14), @gui3/codeoss-bridge (N15) and @gui3/codeoss-app (N16)",
+      "stage": "build",
+      "complexity": "XL",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-gallery/",
+        "packages/gui3-codeoss-bridge/",
+        "packages/gui3-codeoss-app/"
+      ],
+      "depends_on": [
+        "gui3-v0100-e2-dag-nodes-graph-icons"
+      ],
+      "acceptance": "gallery builds registry/index.registry.json across 23 packages, `gui3 add --dry-run`, llms-full.txt and DTCG export; bridge mountReactRoot returns an IDisposable and the keybinding firewall blocks host chords; codeoss-app 95/5 seam audit passes."
+    },
+    {
+      "key": "gui3-v0100-e4-companion-packages",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:cone-builder] E4 · 8 canonical patterns, workbench-reviewer 0.4.3, conventions-coverage and design-governance packages; icon dedup",
+      "stage": "build",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-patterns/",
+        "packages/gui3-workbench-reviewer/",
+        "packages/gui3-conventions-coverage/",
+        "packages/gui3-design-governance/",
+        "packages/gui3-ux-core/",
+        "packages/gui3-qa/"
+      ],
+      "depends_on": [
+        "gui3-v0100-e2-dag-nodes-graph-icons"
+      ],
+      "acceptance": "@gui3/patterns exports all 8 patterns; reviewer, coverage and governance packages run their CLIs; ux-core and qa ship no copied .woff2 and depend on @gui3/icons."
+    },
+    {
+      "key": "gui3-v0100-e5-uniform-package-contract",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:board-steward] E5 · Uniform 23-package directory contract, packed .tgz SHA-256 in the catalog",
+      "stage": "build",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "config/package-catalog.json",
+        "tools/repository/",
+        "packages/*/AGENTS.md",
+        "packages/*/atlas/pane.tsx",
+        "packages/*/node.graph.json"
+      ],
+      "depends_on": [
+        "gui3-v0100-e3-gallery-bridge-codeoss",
+        "gui3-v0100-e4-companion-packages"
+      ],
+      "acceptance": "npm run packages lists 23 packages; tools/repository/package-contract check passes for every package; no packageSha256 is null."
+    },
+    {
+      "key": "gui3-v0100-e6-unified-workbench",
+      "tier": "L4",
+      "task_type": "feature",
+      "title": "[role:gui3-workbench-builder] E6 · One unified React 19 Code-OSS workbench at / with deep-link routing and no breakout pages",
+      "stage": "build",
+      "complexity": "XL",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-gallery/workbench/",
+        "site/",
+        "tools/pages/",
+        "tests/functional/github-pages-bundle.test.mjs"
+      ],
+      "depends_on": [
+        "gui3-v0100-e5-uniform-package-contract"
+      ],
+      "acceptance": "Every built Pages route mounts .gui3-root.g3af-frame; no card-grid page or nested iframe ships; deep links open their tab and explorer node."
+    },
+    {
+      "key": "gui3-v0100-e7-gates-and-release",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:release-captain] E7 · verify:negative, Playwright + axe across deep links, README screenshots and v0.10.0 release",
+      "stage": "release",
+      "complexity": "L",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "tools/governance/",
+        "tests/functional/",
+        "README.md",
+        "docs/assets/screenshots/",
+        "receipts/",
+        "CHANGELOG.md",
+        "package.json"
+      ],
+      "depends_on": [
+        "gui3-v0100-e6-unified-workbench"
+      ],
+      "acceptance": "npm run verify:negative proves the 5 deliberate faults are caught; verify:all passes; v0.10.0 is released with 23 tarballs, catalog index and SHA256SUMS; Pages and Drive latest move to v0.10.0."
+    }
+  ]
+}

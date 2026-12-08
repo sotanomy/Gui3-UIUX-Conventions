@@ -7,7 +7,7 @@
    - Verifies `prefers-reduced-motion: reduce` (`0ms` motion tokens) and `forced-colors: active` media overrides.
    - Audits `>= 4.5:1` text contrast, `>= 3.0:1` indicator/focus-ring contrast, accessible names, and ARIA role ownership.
    - Measures `0px` header displacement during popover/combobox/dropdown opening and Escape dismissal, `320×40px` single-row compact ribbon geometry, and `736/735px` + `531/530px` toolbar reflow.
-   - Compares Light+ and Dark+ screenshots rendered with offline local `.woff2` fonts against deterministic baselines (`< 0.1%` total image area drift).
+   - Compares Light+ and Dark+ screenshots rendered with the offline `@gui3/icons` `.woff2` font against deterministic baselines (`< 0.1%` total image area drift).
 
 2. **Code-OSS Host Mode (`@gui3/qa/host` — `ui.inspect` & `engine.execute`)**:
    - Registers `ui.inspect` and `engine.execute` on a Code-OSS `ICommandService` (or deterministic browser/multi-window bridge).

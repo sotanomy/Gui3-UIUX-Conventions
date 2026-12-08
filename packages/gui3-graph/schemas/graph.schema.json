@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GUI3 package graph (graph.json) \u00b7 @gui3/graph 1.0.0",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "codeOss",
+    "nodes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gui3/graph/v1"
+    },
+    "version": {
+      "type": "string"
+    },
+    "codeOss": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 23,
+      "items": {
+        "allOf": [
+          {
+            "$ref": "node.graph.schema.json"
+          },
+          {
+            "type": "object",
+            "required": [
+              "directory"
+            ],
+            "properties": {
+              "directory": {
+                "type": "string",
+                "pattern": "^packages/[a-z0-9-]+$"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

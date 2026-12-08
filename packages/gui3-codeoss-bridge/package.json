@@ -1,0 +1,32 @@
+{
+  "name": "@gui3/codeoss-bridge",
+  "version": "0.1.0",
+  "description": "GUI3 N15 Code-OSS bridge: mountReactRoot(): IDisposable, use*Service hooks, IContextKeyService keybinding firewall, ViewPane/EditorPane/AuxiliaryWindow adapters, .gui3-root CSS scoper and a web mock Code-OSS host",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./mock-host": { "types": "./dist/mock-host.d.ts", "import": "./dist/mock-host.js" },
+    "./scope-css": { "types": "./dist/scope-css.d.ts", "import": "./dist/scope-css.js" },
+    "./node.graph.json": "./node.graph.json",
+    "./registry": "./registry/codeoss-bridge.registry.json",
+    "./registry/codeoss-bridge.registry.json": "./registry/codeoss-bridge.registry.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "src", "registry", "atlas", "node.graph.json", "README.md", "AGENTS.md"],
+  "peerDependencies": {
+    "@gui3/icons": "6.5.2",
+    "@gui3/tokens": "^0.4.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": { "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "typescript": ">=5.9.0 <8" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "license": "MIT"
+}

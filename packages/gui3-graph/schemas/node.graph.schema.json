@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GUI3 node manifest (node.graph.json) \u00b7 @gui3/graph 1.0.0",
+  "type": "object",
+  "required": [
+    "id",
+    "repo",
+    "package",
+    "group",
+    "gates",
+    "deliveryIndependent",
+    "links",
+    "registry"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(?:N(?:0[0-9]|1[0-6])|C0[1-9])$"
+    },
+    "repo": {
+      "type": "string"
+    },
+    "package": {
+      "type": "string"
+    },
+    "publishes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "group": {
+      "type": "string"
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "deliveryIndependent": {
+      "type": "boolean"
+    },
+    "links": {
+      "type": "object",
+      "required": [
+        "runtime",
+        "peer",
+        "dev"
+      ],
+      "properties": {
+        "runtime": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^N[0-9]{2}$"
+          }
+        },
+        "peer": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^N[0-9]{2}$"
+          }
+        },
+        "dev": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^N[0-9]{2}$"
+          }
+        }
+      }
+    },
+    "registry": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

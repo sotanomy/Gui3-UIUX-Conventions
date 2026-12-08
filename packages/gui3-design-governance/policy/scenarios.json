@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "N07.WORKSPACE",
+      "asset": "assets/n07/atlas.html",
+      "steps": [
+        {
+          "op": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Sidebar width"
+          },
+          "value": "320"
+        },
+        {
+          "op": "focus",
+          "target": {
+            "role": "button",
+            "name": "Search"
+          }
+        },
+        {
+          "op": "press",
+          "target": {
+            "role": "button",
+            "name": "Search"
+          },
+          "key": "Enter"
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Analysis"
+          }
+        },
+        {
+          "op": "click",
+          "target": {
+            "role": "button",
+            "name": "Workspace"
+          }
+        },
+        {
+          "op": "checkAttribute",
+          "target": {
+            "role": "button",
+            "name": "Search"
+          },
+          "attribute": "aria-pressed",
+          "value": "true",
+          "fact": "restoredSearch"
+        },
+        {
+          "op": "focus",
+          "target": {
+            "role": "button",
+            "name": "Choose Workspace view"
+          }
+        },
+        {
+          "op": "press",
+          "target": {
+            "role": "button",
+            "name": "Choose Workspace view"
+          },
+          "key": "Enter"
+        },
+        {
+          "op": "wait",
+          "target": {
+            "role": "dialog"
+          },
+          "state": "visible"
+        },
+        {
+          "op": "key",
+          "key": "Escape"
+        },
+        {
+          "op": "wait",
+          "target": {
+            "role": "dialog"
+          },
+          "state": "hidden"
+        },
+        {
+          "op": "checkFocus",
+          "target": {
+            "role": "button",
+            "name": "Choose Workspace view"
+          },
+          "fact": "focusReturned"
+        }
+      ]
+    },
+    {
+      "id": "STARTER.REGISTER",
+      "asset": "assets/starter/preview/index.html",
+      "steps": [
+        {
+          "op": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Register"
+          },
+          "value": "0"
+        },
+        {
+          "op": "focus",
+          "target": {
+            "role": "button",
+            "name": "Inspect selected register"
+          }
+        },
+        {
+          "op": "press",
+          "target": {
+            "role": "button",
+            "name": "Inspect selected register"
+          },
+          "key": "Enter"
+        },
+        {
+          "op": "checkVisible",
+          "target": {
+            "text": "Last inspected register: 0"
+          },
+          "fact": "inspectedZero"
+        }
+      ]
+    }
+  ]
+}

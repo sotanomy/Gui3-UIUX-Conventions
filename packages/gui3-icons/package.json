@@ -1,0 +1,53 @@
+{
+  "name": "@gui3/icons",
+  "version": "6.5.2",
+  "description": "GUI3 N02 single icon authority: 1,300 Codicon-harmonized 16x16 glyphs (1,228 commercial OSS + 72 authorized Marvell U+F600-U+F647), custom-icons font kit, <Gui3Icon />, <Icon />, branded u32 ICON_ID table and SVG paths",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "sideEffects": ["**/*.css"],
+  "engines": { "node": ">=20" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./meta": { "types": "./dist/meta.d.ts", "import": "./dist/meta.js" },
+    "./svg": { "types": "./dist/svg.d.ts", "import": "./dist/svg.js" },
+    "./icon-ids": { "types": "./dist/catalog/icon-ids.d.ts", "import": "./dist/catalog/icon-ids.js" },
+    "./font": "./fonts/custom-icons.css",
+    "./fonts": "./fonts/custom-icons.css",
+    "./fonts/custom-icons.css": "./fonts/custom-icons.css",
+    "./fonts/custom-icons.woff2": "./fonts/custom-icons.woff2",
+    "./fonts/custom-icons.ttf": "./fonts/custom-icons.ttf",
+    "./icon.css": "./src/components/icon.css",
+    "./iconify-atlas.json": "./src/catalog/iconify-atlas.json",
+    "./glyphs.json": "./src/catalog/glyphs.json",
+    "./tokens/gui3-icon-tokens.dtcg.json": "./tokens/gui3-icon-tokens.dtcg.json",
+    "./sbom/gui3-icon-atlas-v6.5.0.spdx.json": "./sbom/gui3-icon-atlas-v6.5.0.spdx.json",
+    "./rust/gui3_icon.rs": "./rust/gui3_icon.rs",
+    "./node.graph.json": "./node.graph.json",
+    "./registry": "./registry/icons.registry.json",
+    "./registry/icons.registry.json": "./registry/icons.registry.json",
+    "./package.json": "./package.json"
+  },
+  "gui3": {
+    "node": "N02",
+    "aliases": {
+      "@gui3/icons-meta": "@gui3/icons/meta",
+      "@gui3/icons-font": "@gui3/icons/font",
+      "@gui3/icons-svg": "@gui3/icons/svg",
+      "@gui3/fonts": "@gui3/icons/fonts"
+    }
+  },
+  "files": ["dist", "src", "fonts", "tokens", "sbom", "rust", "schemas", "specimens", "registry", "licenses", "atlas", "node.graph.json", "README.md", "AGENTS.md", "THIRD-PARTY-NOTICES.md"],
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": ">=5.9.0 <8"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "license": "SEE LICENSE IN THIRD-PARTY-NOTICES.md"
+}

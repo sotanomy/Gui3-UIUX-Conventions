@@ -7,7 +7,11 @@ anything unless both builds are bit-identical (SHA-256):
     Gui3-UIUX-Conventions-vX.Y.Z.RELEASE-INFO.txt    tag, ref, sizes and digests
     package-catalog-index-vX.Y.Z.json                config/package-catalog.json packages + Component Atlas contracts
     packs/action-pack-polyglot-zero-block-sidecar-vX.Y.Z.zip   the six sidecar workflows and their script
-    SHA256SUMS-vX.Y.Z.txt                            digests of the four files above
+    <package>-<version>.tgz                          one deterministic npm tarball per workspace package (23)
+    SHA256SUMS-vX.Y.Z.txt                            digests of every file above
+
+The catalog index lists each package with `tarball` and `tarballSha256` (the .tgz asset beside it) and the recorded
+`packageSha256`, which is never null.
 """
 from __future__ import annotations
 
@@ -22,6 +26,8 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+
+from tools.build.packages import pack_all
 
 ROOT = Path(__file__).resolve().parents[2]
 PREFIX = "Gui3-UIUX-Conventions"
@@ -72,8 +78,9 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def catalog_index(ref: str, tag: str) -> bytes:
+def catalog_index(ref: str, tag: str, packs: list[dict] | None = None) -> bytes:
     catalog = json.loads(blob(ref, "config/package-catalog.json"))
+    by_name = {p["name"]: p for p in packs or []}
     contracts = []
     for path in CONTRACTS:
         try:
@@ -88,7 +95,10 @@ def catalog_index(ref: str, tag: str) -> bytes:
         "schema": "gui3/package-catalog-index/v1", "tag": tag, "ref": ref, "baseline": catalog.get("baseline"),
         "packages": [{"name": p["name"], "version": p["version"], "directory": p["directory"],
                       "status": p.get("status"), "publicExports": p.get("publicExports", []),
-                      "packageSha256": p.get("packageSha256")} for p in catalog["packages"]],
+                      "packageSha256": p.get("packageSha256") or by_name.get(p["name"], {}).get("sha256"),
+                      **({"tarball": by_name[p["name"]]["file"], "tarballSha256": by_name[p["name"]]["sha256"],
+                          "tarSha256": by_name[p["name"]]["tarSha256"], "tarballFiles": by_name[p["name"]]["files"]}
+                         if p["name"] in by_name else {})} for p in catalog["packages"]],
         "compatibility": catalog.get("compatibility", []),
         "componentAtlas": {"contracts": contracts,
                            "components": sum(len(c["components"]) for c in contracts),
@@ -106,8 +116,10 @@ def build(ref: str, version: str) -> dict[str, bytes]:
     if missing:
         raise SystemExit(f"action pack inputs are not tracked at {ref}: {missing}")
     pack = zip_bytes([(f"action-pack-{PACK_ID}/{p}", mode, blob(ref, p)) for p, mode in files if p in PACK_PATHS])
-    catalog = catalog_index(ref, tag)
+    packs = pack_all(ref) if any(path == "tools/build/packages.py" for path in have) else []
+    catalog = catalog_index(ref, tag, packs)
     assets = {
+        **{p["file"]: p["data"] for p in packs},
         f"{PREFIX}-{tag}.zip": core,
         f"package-catalog-index-{tag}.json": catalog,
         f"packs/action-pack-{PACK_ID}-{tag}.zip": pack,

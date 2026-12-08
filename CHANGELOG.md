@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.10.0 · Unified Code-OSS Workbench, Full 23-Package Monorepo Parity & Constitutional Governance
+
+Plan: [`plans/v0.10.0-gui3-unified-workbench-23-packages-governance.plan.json`](plans/v0.10.0-gui3-unified-workbench-23-packages-governance.plan.json) on Personal GitHub Project #7 (blueprint `frontend-uiux`, milestone v0.10.0, Issues #181 to #187). Code-OSS 1.140.0 baseline, github-multiagent v0.16.1 conventions.
+
+### 23 packages, one blueprint (#182, #183, #184, #185)
+- New workspace packages: `@gui3/graph` 1.0.0 (N00), `@gui3/icons` 6.5.2 (N02), `vscode-gui3-icons` 6.5.2, `@gui3/gallery` 0.1.0 (N14: federated `registry/index.registry.json`, `npx gui3 add <item> --dry-run`, MCP server, `llms-full.txt`, Figma DTCG export), `@gui3/codeoss-bridge` 0.1.0 (N15), `@gui3/codeoss-app` 0.1.0 (N16, 95/5 seam audit), `@gui3/workbench-reviewer` 0.4.3, `@gui3/conventions-coverage` 0.1.0 (GOV-COV-001 runner and incremental diff checker) and `@gui3/design-governance` 0.1.0 (6-layer verifier, 48-profile matrix, suppression debt).
+- `@gui3/patterns` 0.1.0 completes all 8 canonical patterns (FilterBarLayout, MasterDetail, DiffViewerShell, LogStreamViewer, SettingsShell, EmptyState, ErrorBoundary, ToastCenter).
+- `@gui3/ux-core` and `@gui3/qa` drop their copied icon fonts and depend on `@gui3/icons`.
+- Every package has `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `atlas/pane.tsx`, `AGENTS.md` and `README.md`. `python3 -m tools.build.packages` packs a deterministic `.tgz` per package from Git blobs; `config/package-catalog.json` records `packedSha256`, and release assets include all 23 tarballs.
+
+### One workbench on GitHub Pages (#186)
+- `packages/gui3-gallery/workbench/` is the single React 19 Code-OSS workbench: 35 px title bar with the `Ctrl+Shift+P` / `F1` Command Palette and 48-profile switcher, N07 two-level Activity Bar with selection memory, 320 px `@gui3/tree` Explorer of all 23 packages (ID 0 safe), editor tabs and breadcrumbs over each package's `atlas/pane.tsx`, resizable Problems / Coverage / Graph / Tarballs panel, 280 px Convention Atlas aux bar with `npx gui3 add` and TSX copy, and 22 px status bar.
+- The v0.9.0 card-grid landing page, `i.ic-*` pseudo-icons, the 10 breakout wrapper pages and iframe nesting are gone. All 19 routes, including the v0.9.0 atlas URLs, open the same workbench on a package tab.
+- `tests/functional/unified-workbench.test.mjs` checks all 48 profiles (geometry + axe, 0 violations) in Chromium and 4 themes in Firefox, deep links, Command Palette, ID 0, selection memory, the 320 px layout and a < 0.1% visual round trip. `npm run test:pages` now also fails on breakout pages.
+
+### Constitution and negative verification (#181, #187)
+- `.agent/CONSTITUTION.md` defines GUI3-LAW-001..008; `npm run verify:laws` (`tools/governance/check-laws.mjs`) checks each law.
+- `npm run verify:negative` injects raw hex, a raw `<button>`, an ID 0 drop, a missing `node.graph.json` and a breakout page without `.g3af-frame`, and fails unless each is caught.
+
+### README showcase (#187)
+- 12 new PNGs of the workbench (GitHub Light Default and One Dark Pro heroes, Icons Atlas, Table + Charts, Workbench Reviewer, 320 px) in both engines and all four themes, gated by `tests/functional/readme-screenshots-freshness.test.mjs`.
+
 ## v0.9.0 · Authentic @gui3/atlas-framework React Workbench, 10-Atlas Offline Portal, Hold Graduation & 2x HiDPI README Showcase
 
 Plan: [`plans/v0.9.0-gui3-authentic-atlas-portal-and-readme-showcase.plan.json`](plans/v0.9.0-gui3-authentic-atlas-portal-and-readme-showcase.plan.json) on Personal GitHub Project #7 (blueprint `frontend-uiux`, milestone v0.9.0, Issues #177 to #180), executed as a 2-wave critical-path DAG with disjoint Wave-1 write cones. `AGENTS.md`, `.agent/CONSTITUTION.md` and every `packages/*/AGENTS.md` are unchanged.

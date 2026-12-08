@@ -1,0 +1,22 @@
+{
+  "name": "@gui3/conventions-coverage",
+  "version": "0.1.0",
+  "description": "GOV-COV-001 rule-to-case coverage runner and incremental diff checker for the GUI3 constitution (GUI3-LAW-001..008)",
+  "type": "module",
+  "types": "./src/index.d.ts",
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "bin": { "gui3-coverage": "./bin/gui3-coverage.mjs" },
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "import": "./src/index.js" },
+    "./rules.json": "./src/rules.json",
+    "./reference/r5-cases.json": "./reference/r5-cases.json",
+    "./node.graph.json": "./node.graph.json",
+    "./registry": "./registry/conventions-coverage.registry.json",
+    "./registry/conventions-coverage.registry.json": "./registry/conventions-coverage.registry.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["src", "bin", "reference", "registry", "atlas", "node.graph.json", "README.md", "AGENTS.md"],
+  "scripts": { "test": "node --test tests/*.test.mjs", "coverage": "node bin/gui3-coverage.mjs check" },
+  "license": "MIT"
+}

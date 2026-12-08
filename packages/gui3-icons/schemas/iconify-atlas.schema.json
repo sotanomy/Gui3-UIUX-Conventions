@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gui3.dev/schemas/v6.5.0/iconify-atlas.schema.json",
+  "title": "GUI3 App Icon Atlas v6.5.0 IconifyJSON Schema",
+  "type": "object",
+  "required": [
+    "prefix",
+    "info",
+    "width",
+    "height",
+    "icons",
+    "aliases"
+  ],
+  "properties": {
+    "prefix": {
+      "const": "atlas-codicon"
+    },
+    "width": {
+      "const": 1200
+    },
+    "height": {
+      "const": 1200
+    },
+    "info": {
+      "type": "object",
+      "required": [
+        "name",
+        "total",
+        "version",
+        "license"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer",
+          "const": 1212
+        },
+        "version": {
+          "const": "6.2.0"
+        },
+        "license": {
+          "type": "object"
+        }
+      }
+    },
+    "icons": {
+      "type": "object",
+      "minProperties": 1211,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "body"
+        ],
+        "properties": {
+          "body": {
+            "type": "string",
+            "minLength": 1
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "aliases": {
+      "type": "object"
+    }
+  }
+}

@@ -29,8 +29,9 @@ const tail = (text, lines = 12) => String(text ?? '').trim().split('\n').slice(-
 
 // Build order: each package after the GUI3 packages it imports.
 export const BUILD_ORDER = Object.freeze([
-  'tokens', 'ux-core', 'standards', 'lint', 'primitives', 'containers', 'forms', 'tree', 'qa',
-  'atlas-framework', 'echarts-offline-bridge', 'charts', 'table', 'patterns',
+  'graph', 'tokens', 'icons', 'ux-core', 'standards', 'lint', 'primitives', 'containers', 'forms', 'tree', 'qa',
+  'atlas-framework', 'echarts-offline-bridge', 'charts', 'table', 'patterns', 'codeoss-bridge', 'codeoss-app',
+  'workbench-reviewer', 'conventions-coverage', 'design-governance', 'gallery',
 ]);
 
 export function listWorkspaces(root = repoRoot) {

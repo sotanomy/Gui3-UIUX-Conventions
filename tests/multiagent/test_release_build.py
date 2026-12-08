@@ -29,14 +29,18 @@ class ReleaseBuildTest(unittest.TestCase):
         self.assertEqual(res.returncode, 0, res.stderr)
         return json.loads(res.stdout)
 
-    def test_five_assets_twice_bit_identical(self):
+    def test_core_assets_and_tarballs_twice_bit_identical(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             first, second = self.build(a), self.build(b)
             self.assertEqual(first["assets"], second["assets"])
-            self.assertEqual(sorted(first["assets"]), [
+            core = [name for name in sorted(first["assets"]) if not name.endswith(".tgz")]
+            self.assertEqual(core, [
                 "Gui3-UIUX-Conventions-v0.6.0.RELEASE-INFO.txt", "Gui3-UIUX-Conventions-v0.6.0.zip",
                 "SHA256SUMS-v0.6.0.txt", "package-catalog-index-v0.6.0.json",
                 "packs/action-pack-polyglot-zero-block-sidecar-v0.6.0.zip"])
+            # v0.10.0 (GUI3-LAW-002): one deterministic npm tarball per workspace package is attached as well.
+            tarballs = [name for name in first["assets"] if name.endswith(".tgz")]
+            self.assertEqual(len(tarballs), len([p for p in (ROOT / "packages").iterdir() if (p / "package.json").is_file()]))
             sums = (Path(a) / "SHA256SUMS-v0.6.0.txt").read_text().splitlines()
             listed = dict(reversed(line.split("  ")) for line in sums)
             for name, digest in first["assets"].items():

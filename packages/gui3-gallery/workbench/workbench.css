@@ -1,0 +1,130 @@
+/* GUI3 unified workbench chrome. Token roles only (GUI3-LAW-004): every colour is a --gui3-* role and every
+   size is a geometry token, so the 48 profiles (theme x density x activity bar x tabs) restyle it without overrides. */
+.g3wb-skip { position: absolute; inset-inline-start: 0; top: 0; transform: translateY(-200%); z-index: 100; padding: var(--gui3-space-2) var(--gui3-space-4); background: var(--gui3-widget-bg); color: var(--gui3-link-fg); border: var(--gui3-border-width) solid var(--gui3-widget-border); }
+.g3wb-skip:focus { transform: none; }
+.g3wb code, .g3wb pre { font-family: var(--gui3-font-mono); font-size: var(--gui3-font-size-small); }
+.g3wb .gui3-button { min-height: 0; }
+
+/* Title bar (35px) */
+.g3wb .g3af-titlebar { padding: 0; border-bottom: var(--gui3-border-width) solid var(--gui3-border); overflow: hidden; }
+.g3wb-titlebar { display: flex; align-items: center; gap: var(--gui3-space-3); height: 100%; padding-inline: var(--gui3-space-3); min-width: 0; }
+.g3wb-product { display: inline-grid; place-items: center; color: var(--gui3-link-fg); }
+.g3wb-window-title { font-weight: 400; color: var(--gui3-title-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.g3wb .g3wb-bar-item { display: inline-flex; align-items: center; gap: var(--gui3-space-3); height: var(--gui3-action-target-size); padding: 0 var(--gui3-space-3); border: 0; border-radius: var(--gui3-radius-control); background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
+.g3wb .g3wb-bar-item:hover { background: var(--gui3-hover-bg); }
+.g3wb .g3wb-bar-item[aria-pressed="true"] { background: var(--gui3-selection-inactive-bg); color: var(--gui3-selection-inactive-fg); }
+.g3wb .g3wb-palette-trigger { flex: 1 1 auto; max-width: calc(2 * var(--gui3-sidebar-width)); justify-content: center; border: var(--gui3-border-width) solid var(--gui3-input-border); background: var(--gui3-input-bg); color: var(--gui3-muted-fg); overflow: hidden; }
+.g3wb .g3wb-palette-trigger span { overflow: hidden; text-overflow: ellipsis; }
+.g3wb-profile, .g3wb-toggles { display: flex; align-items: center; gap: var(--gui3-space-2); flex: none; }
+.g3wb-profile select { height: var(--gui3-action-target-size); max-width: calc(var(--gui3-sidebar-width) / 2); }
+
+/* Activity bar: outer glyph rail (48px / 36px from the profile) */
+.g3wb .g3af-activitybar { border-inline-end: var(--gui3-border-width) solid var(--gui3-border); }
+.g3wb-rail [role="toolbar"] { display: flex; flex-direction: column; }
+.g3wb .g3wb-rail-item { display: grid; place-items: center; width: var(--gui3-activity-bar-width); height: var(--gui3-activity-bar-width); padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--gui3-activity-inactive-fg); cursor: pointer; }
+.g3wb .g3wb-rail-item:hover, .g3wb .g3wb-rail-item[aria-pressed="true"] { color: var(--gui3-activity-fg); }
+.g3wb .g3wb-rail-item[aria-pressed="true"] { box-shadow: inset var(--gui3-focus-width) 0 var(--gui3-activity-active-border); }
+
+/* Primary side bar (320px): N07 inner view chooser + panel */
+.g3wb .g3af-explorer { display: flex; flex-direction: column; min-height: 0; border-inline-end: var(--gui3-border-width) solid var(--gui3-border); }
+.g3wb .g3af-explorer .gui3-nested-activity { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.g3wb .g3af-explorer .gui3-nested-sidebar { flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100%; }
+.g3wb .g3af-explorer .gui3-nested-panel { flex: 1; min-height: 0; overflow: auto; }
+.g3wb-explorer, .g3wb-search, .g3wb-outline, .g3wb-pad { padding: var(--gui3-space-2) 0; }
+.g3wb-search { display: flex; flex-direction: column; gap: var(--gui3-space-3); padding-inline: var(--gui3-space-4); }
+.g3wb-search ul, .g3wb-outline, .g3wb-dag, .g3wb-problems, .g3wb-items, .g3wb-names, .g3wb-states { list-style: none; margin: 0; padding: 0; }
+.g3wb .g3wb-hit { display: flex; align-items: center; gap: var(--gui3-space-3); width: 100%; height: var(--gui3-row-height); padding: 0 var(--gui3-space-3); border: 0; background: transparent; color: inherit; text-align: start; cursor: pointer; }
+.g3wb .g3wb-hit:hover { background: var(--gui3-hover-bg); }
+.g3wb-outline li, .g3wb-dag li, .g3wb-problems li { display: flex; align-items: center; gap: var(--gui3-space-3); min-height: var(--gui3-row-height); padding-inline: var(--gui3-space-4); }
+.g3wb-pad { padding-inline: var(--gui3-space-4); }
+
+/* Editor group: tabs (35px / 22px / wrapped), breadcrumbs, canvas, resizable panel */
+.g3wb .g3af-editor { overflow: hidden; }
+.g3wb-editor { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.g3wb-tabs { display: flex; flex: none; overflow-x: auto; background: var(--gui3-tab-inactive-bg); border-bottom: var(--gui3-border-width) solid var(--gui3-border); scrollbar-width: thin; }
+.g3wb-tabs[data-tabs="wrapped"] { flex-wrap: wrap; overflow-x: visible; }
+.g3wb-tab { display: flex; align-items: center; flex: none; height: var(--gui3-tab-height); background: var(--gui3-tab-inactive-bg); color: var(--gui3-tab-inactive-fg); border-inline-end: var(--gui3-border-width) solid var(--gui3-border); }
+.g3wb-tab[data-active="true"] { background: var(--gui3-tab-active-bg); color: var(--gui3-tab-active-fg); box-shadow: inset 0 calc(-1 * var(--gui3-border-width)) var(--gui3-tab-active-bg), inset 0 var(--gui3-border-width) var(--gui3-focus-ring); }
+.g3wb .g3wb-tab-label { display: inline-flex; align-items: center; gap: var(--gui3-space-3); height: 100%; padding: 0 var(--gui3-space-2) 0 var(--gui3-space-5); border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
+.g3wb-tab-close { display: inline-grid; place-items: center; width: var(--gui3-action-target-size); height: var(--gui3-action-target-size); margin-inline-end: var(--gui3-space-2); border-radius: var(--gui3-radius-control); cursor: pointer; opacity: 0; }
+.g3wb-tab:hover .g3wb-tab-close, .g3wb-tab[data-active="true"] .g3wb-tab-close { opacity: 1; }
+.g3wb-tab-close:hover { background: var(--gui3-hover-bg); }
+.g3wb-breadcrumbs { display: flex; align-items: center; gap: var(--gui3-space-2); flex: none; height: var(--gui3-row-height); padding-inline: var(--gui3-space-5); color: var(--gui3-muted-fg); font-size: var(--gui3-font-size-small); white-space: nowrap; overflow: hidden; }
+.g3wb-editor-split { display: grid; flex: 1; min-height: 0; }
+.g3wb-canvas { min-height: 0; overflow: auto; padding: var(--gui3-space-6) var(--gui3-space-8); }
+.g3wb-sash { height: var(--gui3-space-2); cursor: row-resize; background: var(--gui3-border); }
+.g3wb-sash:hover, .g3wb-sash:focus-visible { background: var(--gui3-focus-ring); }
+.g3wb-panel { display: flex; flex-direction: column; min-height: 0; background: var(--gui3-editor-bg); }
+.g3wb-panel-tabs { display: flex; gap: var(--gui3-space-2); flex: none; height: var(--gui3-pane-header-height); padding-inline: var(--gui3-space-4); align-items: center; }
+.g3wb .g3wb-panel-tab { height: 100%; padding: 0 var(--gui3-space-3); border: 0; border-radius: 0; background: transparent; color: var(--gui3-muted-fg); text-transform: uppercase; font-size: var(--gui3-font-size-small); cursor: pointer; }
+.g3wb .g3wb-panel-tab[aria-selected="true"] { color: var(--gui3-editor-fg); box-shadow: inset 0 calc(-1 * var(--gui3-border-width)) var(--gui3-focus-ring); }
+.g3wb-panel-body { flex: 1; min-height: 0; overflow: auto; padding: var(--gui3-space-2) var(--gui3-space-4); }
+.g3wb-hash { word-break: break-all; }
+
+/* Auxiliary bar (280px) */
+.g3wb .g3af-inspector { border-inline-start: var(--gui3-border-width) solid var(--gui3-border); }
+.g3wb-aux { padding: 0 var(--gui3-space-5) var(--gui3-space-6); display: flex; flex-direction: column; gap: var(--gui3-space-3); }
+.g3wb-view-title { margin: 0; height: var(--gui3-pane-header-height); display: flex; align-items: center; font-size: var(--gui3-font-size-small); font-weight: 600; text-transform: uppercase; }
+.g3wb-h2 { font-size: var(--gui3-font-size); font-weight: 600; margin: var(--gui3-space-6) 0 var(--gui3-space-3); }
+.g3wb-h3 { font-size: var(--gui3-font-size-small); font-weight: 600; text-transform: uppercase; color: var(--gui3-muted-fg); margin: var(--gui3-space-4) 0 0; }
+.g3wb-states li { min-height: var(--gui3-row-height); display: flex; align-items: center; }
+.g3wb-focus { margin: 0; font-family: var(--gui3-font-mono); font-size: var(--gui3-font-size-small); overflow-wrap: anywhere; }
+
+/* Status bar (22px) */
+.g3wb .g3af-statusbar { padding: 0; }
+.g3wb-statusbar { display: flex; align-items: center; gap: var(--gui3-space-5); height: 100%; padding-inline: var(--gui3-space-4); font-size: var(--gui3-font-size-status); white-space: nowrap; overflow: hidden; }
+.g3wb-statusbar span { display: inline-flex; align-items: center; gap: var(--gui3-space-2); }
+.g3wb .g3wb-status-item { display: inline-flex; align-items: center; gap: var(--gui3-space-2); height: 100%; padding: 0 var(--gui3-space-2); border: 0; border-radius: 0; background: transparent; color: inherit; font-size: inherit; cursor: pointer; }
+.g3wb .g3wb-status-item:hover { background: var(--gui3-hover-bg); }
+.g3wb-status-grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* Shared pane building blocks (packages/<dir>/atlas/pane.tsx) */
+.g3wb-pane { display: flex; flex-direction: column; gap: var(--gui3-space-4); max-width: 100%; min-width: 0; }
+.g3wb-canvas > *, .g3wb-pane > * { min-width: 0; max-width: 100%; }
+.g3wb .g3wb-chip { white-space: normal; text-align: start; }
+.g3wb-aux .gui3-button { flex: none; align-self: flex-start; }
+.g3wb-lede { margin: 0; color: var(--gui3-muted-fg); }
+.g3wb-muted { color: var(--gui3-muted-fg); }
+.g3wb .g3wb-row, .g3wb .g3wb-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gui3-space-3); }
+.g3wb .g3wb-chip[aria-pressed="true"] { background: var(--gui3-selection-bg); color: var(--gui3-selection-fg); border-color: var(--gui3-focus-ring); }
+.g3wb-stage { padding: var(--gui3-space-5); border: var(--gui3-border-width) solid var(--gui3-border); border-radius: var(--gui3-radius-widget); min-width: 0; overflow: auto; }
+.g3wb-facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--gui3-space-2) var(--gui3-space-5); margin: 0; }
+.g3wb-facts dt { color: var(--gui3-muted-fg); }
+.g3wb-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.g3wb-table { border-collapse: collapse; width: 100%; }
+.g3wb-table th, .g3wb-table td { text-align: start; padding: 0 var(--gui3-space-4); height: var(--gui3-table-row-height); border-bottom: var(--gui3-border-width) solid var(--gui3-border); vertical-align: middle; }
+.g3wb-table th { color: var(--gui3-muted-fg); font-weight: 600; height: var(--gui3-table-header-height); }
+.g3wb-token-map { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--gui3-space-2); }
+.g3wb-token-map li { display: flex; flex-direction: column; min-width: 0; }
+.g3wb-token-map code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g3wb-swatch { display: inline-block; width: var(--gui3-icon-size); height: var(--gui3-icon-size); margin-inline-end: var(--gui3-space-3); border: var(--gui3-border-width) solid var(--gui3-border); vertical-align: middle; }
+.g3wb-code { margin: 0; padding: var(--gui3-space-4); background: var(--gui3-widget-bg); border: var(--gui3-border-width) solid var(--gui3-border); border-radius: var(--gui3-radius-widget); overflow: auto; white-space: pre-wrap; }
+.g3wb-layers { display: flex; flex-direction: column; gap: var(--gui3-space-3); }
+.g3wb-layer { display: flex; flex-wrap: wrap; gap: var(--gui3-space-2); align-items: center; }
+.g3wb-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--gui3-toolbar-height) + var(--gui3-space-2)), 1fr)); gap: var(--gui3-space-2); }
+.g3wb .g3wb-icon-cell { height: calc(var(--gui3-toolbar-height) + var(--gui3-space-2)); padding: 0; justify-content: center; }
+.g3wb .g3wb-icon-cell[aria-pressed="true"] { background: var(--gui3-selection-bg); color: var(--gui3-selection-fg); outline: var(--gui3-focus-width) solid var(--gui3-focus-ring); outline-offset: -2px; }
+.g3wb-log { margin: 0; padding-inline-start: var(--gui3-space-8); min-height: var(--gui3-row-height); }
+.g3wb-names { columns: 3 calc(var(--gui3-sidebar-width) / 2); }
+.g3wb-names li { min-height: var(--gui3-row-height); display: flex; align-items: center; gap: var(--gui3-space-3); }
+.g3wb-items li { display: flex; align-items: center; gap: var(--gui3-space-3); min-height: var(--gui3-table-row-height); flex-wrap: wrap; }
+.g3wb-details summary { cursor: pointer; min-height: var(--gui3-row-height); }
+.g3wb-snippet { width: 100%; font-family: var(--gui3-font-mono); }
+.g3wb-chart { min-height: calc(6 * var(--gui3-toolbar-height)); max-width: 100%; overflow: auto; }
+.g3wb-empty { color: var(--gui3-muted-fg); }
+
+/* Narrow panes: 735 / 530 / 320 breakpoints. Side bars overlay the editor; the title bar sheds the profile controls. */
+@media (max-width: 735px) {
+  .g3wb .g3af-body { grid-template-columns: var(--gui3-activity-bar-width) 0 minmax(0, 1fr) 0; }
+  .g3wb .g3af-explorer, .g3wb .g3af-inspector { position: absolute; top: 0; bottom: 0; z-index: var(--gui3-z-popover); box-shadow: var(--gui3-elevation-popover); }
+  .g3wb .g3af-explorer { inset-inline-start: var(--gui3-activity-bar-width); width: min(var(--gui3-sidebar-width), calc(100% - var(--gui3-activity-bar-width))); }
+  .g3wb .g3af-inspector { inset-inline-end: 0; width: min(var(--gui3-inspector-width), 100%); }
+  .g3wb .g3wb-profile select:not(:first-child), .g3wb .g3wb-profile [data-part="profile-index"] { display: none; }
+  .g3wb-canvas { padding: var(--gui3-space-4); }
+}
+@media (max-width: 530px) {
+  .g3wb-profile, .g3wb-window-title, .g3wb .g3wb-palette-trigger span, .g3wb .g3wb-palette-trigger kbd { display: none; }
+  .g3wb .g3wb-palette-trigger { flex: 0 0 auto; }
+  .g3wb-titlebar { justify-content: space-between; }
+  .g3wb-statusbar > :nth-child(n + 4) { display: none; }
+}

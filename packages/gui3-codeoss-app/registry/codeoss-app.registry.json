@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "node": "N16",
+  "package": "@gui3/codeoss-app",
+  "version": "0.1.0",
+  "codeOss": "1.140.0",
+  "stage": "developer-candidate",
+  "contributionRoot": "src/vs/workbench/contrib/gui3/",
+  "entries": [
+    { "name": "registerGui3Contribution", "entry": ".", "kind": "mechanic" },
+    { "name": "Gui3EditorInput", "entry": ".", "kind": "editor-input" },
+    { "name": "GUI3_CONFIGURATION", "entry": ".", "kind": "configuration" },
+    { "name": "seam-audit", "entry": "./seam-audit", "kind": "cli", "command": "node packages/gui3-codeoss-app/scripts/seam-audit.mjs" }
+  ]
+}

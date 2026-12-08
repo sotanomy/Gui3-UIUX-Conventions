@@ -26,7 +26,7 @@ const paths = records => '{\n' + records.map(g => '  ' + JSON.stringify(g.n) + '
 const union = names => names.map(name => '  | ' + JSON.stringify(name)).join('\n');
 const save = (file, contents) => writeFile(join(root, file), contents);
 await save('src/icon-data/workbench-paths.js', comment + 'export const workbenchPaths = ' + paths(glyphs.filter(g => commands.includes(g.n))) + ';\n');
-await save('src/icon-data/commercial-paths.js', comment + 'export const commercialPaths = ' + paths(publicGlyphs) + ';\n');
+// commercial-paths.js derives from @gui3/icons/svg since GUI3 v0.10.0 (GUI3-LAW-003); it is no longer generated here.
 await save('src/icon-data/names.js', comment + 'export const atlasNames = [\n' + glyphs.map(g => '  ' + JSON.stringify(g.n)).join(',\n') + '\n];\n');
 await save('src/icon-data/names.d.ts', comment +
   'export type IconName =\n' + union(glyphs.map(g => g.n)) + ';\n' +

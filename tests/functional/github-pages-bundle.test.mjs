@@ -1,16 +1,17 @@
-// GUI3 v0.9.0 · GitHub Pages bundle: build `_site/` into a temp dir, serve it offline from a GitHub Pages-style sub-path and
+// GUI3 v0.10.0 · GitHub Pages bundle: build `_site/` into a temp dir, serve it offline from a GitHub Pages-style sub-path and
 // crawl every route and every local html link in headless Chromium and Firefox: 0 HTTP 404s, 0 external requests,
-// 0 console errors, 0 page errors. GOV-COV-001: the same checkers must flag deliberate faults (CDN link, dead link, external request).
+// 0 console errors, 0 page errors. GUI3-LAW-001: every page is the single workbench (no card grids, breakout pages or
+// iframes). GOV-COV-001: the same checkers must flag deliberate faults (CDN link, dead link, external request, breakout page).
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { extname, join, normalize, sep } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { ATLASES, ROUTES, auditBundle, buildPages, findDeadLocalLinks, findForbiddenHosts, findLoadTimeExternalRefs } from "../../tools/pages/build-pages-bundle.mjs";
+import { LEGACY_ROUTES, ROUTES, auditBundle, buildPages, findBreakoutPages, findDeadLocalLinks, findForbiddenHosts, findLoadTimeExternalRefs } from "../../tools/pages/build-pages-bundle.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const require = createRequire(join(root, "package.json"));
@@ -82,36 +83,34 @@ async function visit(context, url, allowed, prepare) {
   }
 }
 
-test("bundle shape: .nojekyll, the ten Atlas routes, receipts, portal data", () => {
+test("bundle shape: .nojekyll, one workbench build, every deep link (incl. the v0.9.0 atlas routes) mounts it", () => {
   assert.ok(existsSync(join(out, ".nojekyll")));
-  assert.equal(ATLASES.length, 10);
-  for (const r of ROUTES) assert.ok(existsSync(join(out, r.entry)), `missing ${r.entry}`);
-  for (const route of ["component-atlas", "workbench-reviewer", "containers", "forms-atlas", "table-atlas", "charts-atlas", "tree-atlas", "primitives-atlas", "tokens-atlas", "qa-conformance"]) {
-    assert.ok(ROUTES.some(r => r.route === route + "/"), `route /${route}/ is not declared`);
-    assert.ok(statSync(join(out, route, "index.html")).size > 500, `/${route}/ landing is empty`);
+  for (const f of ["workbench/workbench.js", "workbench/workbench.css", "workbench/custom-icons.woff2", "data/bundle.json", "data/index.registry.json", "llms-full.txt"]) {
+    assert.ok(existsSync(join(out, f)) && statSync(join(out, f)).size > 0, `missing ${f}`);
   }
-  for (const a of ATLASES) for (const [src, , name = src.split("/").pop()] of a.files ?? []) assert.ok(existsSync(join(out, a.route, name)), `missing atlas file ${src}`);
-  assert.ok(existsSync(join(out, "containers/START-HERE.html")));
-  assert.ok(existsSync(join(out, "assets/custom-icons.woff2")), "AtlasCustomIcons font missing");
-  assert.ok(existsSync(join(out, "qa-conformance/receipts")));
-  const atlas = JSON.parse(readFileSync(join(out, "data/atlas.json"), "utf8"));
-  assert.equal(atlas.records.length, 16);
-  assert.equal(atlas.records.reduce((n, r) => n + r.states.length, 0), 50);
-  const portal = readFileSync(join(out, "index.html"), "utf8");
-  assert.ok(!portal.includes("@@") && portal.includes("--_g-editor-bg"), "portal placeholders were not inlined");
-  assert.ok(!readFileSync(join(out, "component-atlas/shell/main.mjs"), "utf8").includes('"/pkg-src/'), "absolute /pkg-src/ import left in the Component Atlas");
+  for (const route of LEGACY_ROUTES) assert.ok(ROUTES.some(r => r.route === route), `route /${route} is not declared`);
+  for (const r of ROUTES) {
+    const html = readFileSync(join(out, r.entry), "utf8");
+    assert.match(html, /<div id="gui3-workbench" class="gui3-root g3af-frame" data-route="[^"]*"/, `/${r.route} mounts the workbench`);
+    assert.ok(html.includes(`data-route="${r.route}"`), `/${r.route} data-route`);
+    assert.ok(!/<iframe|class="cards"|max-width:\s*960px|@@/i.test(html), `/${r.route} is a breakout page or has placeholders`);
+  }
+  const manifest = JSON.parse(readFileSync(join(out, "data/bundle.json"), "utf8"));
+  assert.equal(manifest.shell, "single-workbench");
+  assert.equal(manifest.routes.length, ROUTES.length);
+  const html = [...walkFiles(out)].filter(f => f.endsWith(".html"));
+  assert.equal(html.length, ROUTES.length, "the only HTML pages are the workbench routes");
 });
+
+function* walkFiles(dir) {
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) yield* walkFiles(full); else yield full;
+  }
+}
 
 test("bundle audit: no forbidden CDN host, no external load-time reference, no dead local link", () => {
-  assert.deepEqual(auditBundle(out), { forbidden: [], external: [], dead: [] });
-});
-
-test("repository blob links were rewritten to local routes", () => {
-  const bad = [];
-  for (const f of ["containers/START-HERE.html", "table-atlas/index.html", "workbench-reviewer/index.html"]) {
-    for (const m of readFileSync(join(out, f), "utf8").matchAll(/href="(https:\/\/github\.com\/[^"]*\/blob\/main\/[^"]*\.html)"/g)) bad.push(`${f}: ${m[1]}`);
-  }
-  assert.deepEqual(bad, []);
+  assert.deepEqual(auditBundle(out), { forbidden: [], external: [], dead: [], breakout: [] });
 });
 
 test("GOV-COV-001 deliberate faults: the audit checkers flag a CDN link, a web font, an @import, a dead link and pass a clean page", () => {
@@ -136,35 +135,37 @@ test("GOV-COV-001 deliberate faults: the audit checkers flag a CDN link, a web f
   writeFileSync(join(dir, "fonts.html"), faults["font.html"]);
   const audit = auditBundle(dir);
   assert.ok(audit.forbidden.length === 1 && audit.external.length === 1 && audit.dead.length === 2);
+  // GUI3-LAW-001: a v0.9.0-style card-grid wrapper page and an iframe workbench are breakout pages.
+  writeFileSync(join(dir, "sub/cards.html"), '<main style="max-width: 960px"><ul class="cards"><li>Atlas</li></ul></main>');
+  writeFileSync(join(dir, "sub/frame.html"), '<div class="gui3-root g3af-frame"><iframe src="../index.html"></iframe></div>');
+  const breakout = findBreakoutPages(dir).join("\n");
+  assert.match(breakout, /sub\/cards.html: page does not mount/);
+  assert.match(breakout, /sub\/cards.html: standalone card-grid page/);
+  assert.match(breakout, /sub\/frame.html: page nests an <iframe>/);
 });
 
 for (const engineName of ENGINES) {
-  test(`${engineName}: portal journeys work offline in all four themes`, { timeout: 120_000 }, async () => {
+  test(`${engineName}: the workbench works offline from the sub-path in all four themes`, { timeout: 120_000 }, async () => {
     const browser = await require("playwright")[engineName].launch();
     try {
       const { context, external } = await instrumentedContext(browser, origin);
       const { errors } = await visit(context, origin + BASE, origin, async page => {
         await page.waitForSelector('body[data-ready="true"]');
-        assert.equal(await page.locator("#atlas-list a").count(), 10, "explorer lists the 10 atlases");
-        assert.equal(await page.locator("#component-list a").count(), 16, "explorer lists the 16 Component Atlas components");
+        assert.equal(await page.locator(".gui3-root.g3af-frame").count(), 1, "one live frame");
+        assert.equal(await page.locator(".g3wb-explorer [role='treeitem']").count() >= 23, true, "explorer lists the 23 packages");
         for (const [id, name] of [["dark", "One Dark Pro"], ["light", "GitHub Light Default"], ["hc-dark", "High Contrast Dark"], ["hc-light", "High Contrast Light"]]) {
-          await page.getByRole("radio", { name }).click();
-          assert.equal(await page.evaluate(() => document.body.dataset.gui3Theme), id);
+          await page.getByRole("combobox", { name: "Color theme" }).selectOption(id);
+          assert.equal(await page.evaluate(() => document.querySelector(".g3af-frame").dataset.gui3Theme), id, name);
         }
-        await page.locator('#atlas-list a[data-route="forms-atlas/"]').click();
-        await page.waitForFunction(() => document.getElementById("frame").src.endsWith("/forms-atlas/"));
-        await page.frameLocator("#frame").locator("h1").waitFor();
-        assert.match(page.url(), /#open=forms-atlas%2F/);
-        assert.equal(await page.getByRole("tab", { selected: true }).textContent(), "Forms Atlas");
+        await page.locator(".g3wb-explorer").getByText("Forms", { exact: true }).click();
+        assert.equal(await page.getByRole("tab", { selected: true }).first().getAttribute("data-tab"), "gui3-forms");
+        assert.match(page.url(), /#pkg=gui3-forms/);
         await page.keyboard.press("Control+b");
-        assert.equal(await page.evaluate(() => document.body.dataset.sidebar), "hidden");
-        const icon = await page.evaluate(() => document.fonts.check('16px AtlasCustomIcons'));
-        assert.ok(icon, "AtlasCustomIcons font is not loaded");
-        await page.getByRole("tab", { name: "Welcome" }).click();
-        await page.locator("#welcome").waitFor();
+        assert.equal(await page.evaluate(() => document.querySelector(".g3af-body").dataset.explorer), "false");
+        assert.ok(await page.evaluate(() => document.fonts.check("16px codicon")), "the @gui3/icons font is not loaded");
       });
-      assert.deepEqual(errors, [], `${engineName} portal`);
-      assert.deepEqual([...external], [], `${engineName}: external requests from the portal`);
+      assert.deepEqual(errors, [], `${engineName} workbench`);
+      assert.deepEqual([...external], [], `${engineName}: external requests from the workbench`);
     } finally { await browser.close(); }
   });
 
@@ -172,7 +173,7 @@ for (const engineName of ENGINES) {
     const browser = await require("playwright")[engineName].launch();
     try {
       const { context, external } = await instrumentedContext(browser, origin);
-      const queue = [...ROUTES.map(r => origin + BASE + r.route), origin + BASE + "component-atlas/shell/index.html#component=hex-address-field&state=invalid-draft&theme=hc-dark"];
+      const queue = ROUTES.map(r => origin + BASE + r.route);
       const seen = new Set(), others = new Set(), failures = [];
       while (queue.length && seen.size < MAX_CRAWLED) {
         const url = queue.shift();
@@ -192,7 +193,7 @@ for (const engineName of ENGINES) {
       }
       assert.deepEqual(failures, [], `${engineName}: errors while crawling`);
       assert.deepEqual([...external], [], `${engineName}: external requests attempted`);
-      assert.ok(seen.size >= ROUTES.length + 14, `${engineName}: only ${seen.size} pages crawled`);
+      assert.ok(seen.size >= ROUTES.length, `${engineName}: only ${seen.size} pages crawled`);
       assert.ok(queue.length === 0, `${engineName}: crawl cap ${MAX_CRAWLED} reached with ${queue.length} pages left`);
     } finally { await browser.close(); }
   });
