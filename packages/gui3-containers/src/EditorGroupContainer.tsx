@@ -22,7 +22,8 @@ export interface EditorGroupContainerProps {
 
 /**
  * N07 EditorGroupContainer: one editor group (tab strip + editor pane) supporting split, pin,
- * dirty indicators and an empty state. Ctrl/Cmd+W closes, Arrow/Home/End rove, Delete closes the focused tab.
+ * dirty indicators and an empty state. Ctrl/Cmd+W or Delete closes the focused tab, Shift+Enter toggles its pin, Arrow/Home/End rove.
+ * The per-tab pin/close buttons are pointer shortcuts (aria-hidden, out of the tab order) so the tablist owns only tabs.
  */
 export function EditorGroupContainer({label = 'Editor group', tabs, activeId, onActivate, onClose, onTogglePin, onSplit,
   renderEditor, emptyState, className, style}: EditorGroupContainerProps) {
@@ -51,6 +52,11 @@ export function EditorGroupContainer({label = 'Editor group', tabs, activeId, on
     const index = buttons.indexOf(event.target as HTMLButtonElement);
     if (index < 0) return;
     const tab = ordered[index];
+    if (event.key === 'Enter' && event.shiftKey && onTogglePin) {
+      event.preventDefault();
+      onTogglePin(tab.id);
+      return;
+    }
     if (event.key === 'Delete' || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'w')) {
       event.preventDefault();
       close(tab, strip);
@@ -70,16 +76,16 @@ export function EditorGroupContainer({label = 'Editor group', tabs, activeId, on
         {ordered.map(tab => {
           const selected = tab === active;
           const state = [tab.dirty ? 'modified' : '', tab.pinned ? 'pinned' : ''].filter(Boolean).join(', ');
-          return <div className="g3-editor-tab" key={idKey(tab.id)} data-selected={selected} data-dirty={!!tab.dirty} data-pinned={!!tab.pinned}>
+          return <div className="g3-editor-tab" role="presentation" key={idKey(tab.id)} data-selected={selected} data-dirty={!!tab.dirty} data-pinned={!!tab.pinned}>
             <Button role="tab" className="g3-editor-tab-label" id={tabId(tab)} data-editor-tab={idKey(tab.id)}
               aria-selected={selected} aria-controls={paneId} tabIndex={selected ? 0 : -1}
               aria-description={state || undefined} title={tab.description ?? tab.label}
               onCommand={() => onActivate(tab.id)}>{tab.label}</Button>
             {tab.dirty && <span className="g3-editor-tab-dirty" aria-hidden="true"/>}
-            {onTogglePin && <Button className="g3-editor-tab-action" tabIndex={-1} aria-pressed={!!tab.pinned}
+            {onTogglePin && <Button className="g3-editor-tab-action" tabIndex={-1} aria-hidden="true" aria-pressed={!!tab.pinned}
               aria-label={(tab.pinned ? 'Unpin ' : 'Pin ') + tab.label} title={tab.pinned ? 'Unpin' : 'Pin'}
               onCommand={() => onTogglePin(tab.id)}><span aria-hidden="true">{tab.pinned ? '⚲' : '⚬'}</span></Button>}
-            {onClose && !tab.pinned && <Button className="g3-editor-tab-action" tabIndex={-1}
+            {onClose && !tab.pinned && <Button className="g3-editor-tab-action" tabIndex={-1} aria-hidden="true"
               aria-label={'Close ' + tab.label} title="Close (Ctrl+W)"
               onCommand={() => close(tab)}><span aria-hidden="true">×</span></Button>}
           </div>;

@@ -18,7 +18,7 @@ export interface WorkbenchShellProps {
   /** Fixed layout for hosts and tests; otherwise measured from the shell's own width. */
   readonly layout?: ShellLayout;
   readonly onLayoutChange?: (layout: ShellLayout) => void;
-  /** Called on Escape while a compact overlay sidebar owns focus. */
+  /** Called on Escape inside the shell while the compact overlay side bar is open; focus returns to its opener. */
   readonly onDismissSidebar?: () => void;
   readonly className?: string;
   readonly style?: CSSProperties;
@@ -29,7 +29,8 @@ const partSelector = '[data-workbench-part]';
 /**
  * N07 WorkbenchShell: Title + Activity + Primary/Secondary sidebars + Editor + Panel + Status slots.
  * The shell owns slot geometry and the responsive collapse at 320 / 960 / 1440 CSS px; parts own their content.
- * F6 / Shift+F6 cycle focus between visible parts, matching the workbench part navigation convention.
+ * F6 / Shift+F6 cycle focus between visible parts, matching the workbench part navigation convention. The scrollable
+ * side bars are keyboard-focusable regions (tab stop) so their overflow stays reachable without a pointer.
  */
 export function WorkbenchShell({label, titleBar, activityBar, primarySidebar, secondarySidebar, editor, panel, statusBar,
   primarySidebarVisible = true, secondarySidebarVisible = false, panelVisible = true, layout, onLayoutChange,
@@ -72,8 +73,9 @@ export function WorkbenchShell({label, titleBar, activityBar, primarySidebar, se
   }, [overlay]);
 
   function cycle(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === 'Escape' && overlay && onDismissSidebar &&
-      (event.target as HTMLElement).closest('[data-workbench-part="primary"]')) {
+    // Escape inside the shell's own DOM (not a portaled overlay such as a menu or picker) closes the overlay side bar.
+    if (event.key === 'Escape' && overlay && onDismissSidebar && !event.defaultPrevented &&
+      event.currentTarget.contains(event.target as Node)) {
       event.preventDefault();
       onDismissSidebar();
       const target = opener.current;
@@ -98,10 +100,10 @@ export function WorkbenchShell({label, titleBar, activityBar, primarySidebar, se
     data-panel={parts.panel} onKeyDown={cycle}>
     {titleBar != null && <div className="g3-workbench-title" data-workbench-part="title" tabIndex={-1}>{titleBar}</div>}
     {activityBar != null && <div className="g3-workbench-activity" data-workbench-part="activity" tabIndex={-1}>{activityBar}</div>}
-    {primarySidebar != null && <div className="g3-workbench-primary" data-workbench-part="primary" tabIndex={-1}
+    {primarySidebar != null && <div className="g3-workbench-primary" data-workbench-part="primary" tabIndex={0}
       role="complementary" aria-label="Primary side bar" hidden={!parts.primary && !overlay}>{primarySidebar}</div>}
     <div className="g3-workbench-editor" data-workbench-part="editor" tabIndex={-1} role="main">{editor}</div>
-    {secondarySidebar != null && <div className="g3-workbench-secondary" data-workbench-part="secondary" tabIndex={-1}
+    {secondarySidebar != null && <div className="g3-workbench-secondary" data-workbench-part="secondary" tabIndex={0}
       role="complementary" aria-label="Secondary side bar" hidden={!parts.secondary}>{secondarySidebar}</div>}
     {panel != null && <div className="g3-workbench-panel" data-workbench-part="panel" tabIndex={-1}
       hidden={!parts.panel}>{panel}</div>}

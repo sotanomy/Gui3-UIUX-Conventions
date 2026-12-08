@@ -1,6 +1,6 @@
 # GUI3 UI/UX Conventions · llms-full.txt (gallery 0.1.0)
 
-23 packages, 218 registry items.
+23 packages, 226 registry items.
 
 ## @gui3/atlas-framework 0.1.0-alpha.1 (C01)
 
@@ -120,24 +120,24 @@ Themed high-density **Apache ECharts (`echarts`)** React wrappers for the GUI3 e
 - Heatmap (component): import { Heatmap } from "@gui3/charts/Heatmap";
 - Sparkline (component): import { Sparkline } from "@gui3/charts/Sparkline";
 
-## @gui3/containers 0.1.0 (N07)
+## @gui3/containers 0.2.0 (N07)
 
 GUI3 feature-owned frames, tabbed panes, previews, dialogs and command surfaces
 
 ### README.md
 
-# GUI3 Containers 0.1.0
+# GUI3 Containers 0.2.0
 
 N07 supplies the frame, pane layout, grouped content and overlay surfaces inside a GUI3 workbench. The consuming feature owns the selected subject, its data and its commands. The host supplies the available space, theme and density.
 
-Version 0.1.0 ships the standalone React workbench package, including independent `CollapsibleSection` disclosures and `NestedActivityBar`. Alpha.3 added eight containers to the three available in alpha.2; shared workbenches combining Charts, Tree, Table or Forms continue to use `0.1.0-alpha.3`. Existing sidebar, sash and toolbar consumers can keep their imports and callbacks.
+Version 0.2.0 adds the eight Tier-1 Core Workbench containers (`WorkbenchShell`, `TitleBar`, `StatusBar`, `ActivityBar`, `DockPanel`, `EditorGroupContainer`, `ContextMenu`/`MenuBar` and `QuickPick`), for 21 registered runtime containers. Version 0.1.0 shipped the standalone React workbench package, including independent `CollapsibleSection` disclosures and `NestedActivityBar`. Alpha.3 added eight containers to the three available in alpha.2; shared workbenches combining Charts, Tree, Table or Forms continue to use `0.1.0-alpha.3`. Existing sidebar, sash and toolbar consumers can keep their imports and callbacks.
 
 ## Install and use
 
 Download the four tarballs first. Install them together in a React application so npm can resolve the private package graph.
 
 ```sh
-npm install ./gui3-tokens-0.4.0.tgz ./gui3-ux-core-0.1.0.tgz ./gui3-primitives-0.1.0-alpha.2.tgz ./gui3-containers-0.1.0.tgz react@19 react-dom@19
+npm install ./gui3-tokens-0.4.0.tgz ./gui3-ux-core-0.1.0.tgz ./gui3-primitives-0.1.0-alpha.2.tgz ./gui3-containers-0.2.0.tgz react@19 react-dom@19
 ```
 
 ```tsx
@@ -202,9 +202,7 @@ Set `--gui3-sidebar-width` on the host to size the sidebar when an editor slot i
 
 The first slot occupies the logical inline-start edge. The separator points to that pane through `aria-controls`, announces its current width in CSS pixels and accepts pointer, touch and keyboard input. Left and Right arrows move 8 px. Shift increases the step to 32 px. Home and End select the current bounds. In a right-to-left workbench the arrows still move the sash in the direction pressed. Escape or loss of pointer capture cancels a drag. The parent retains selection and inspector state while the layout changes.
 
-Set `defaultSize` for an uncontrolled pane. An optional, workspace-specific `storageKey` remembers the last committed size in the owning window's local storage. Restricted storage falls back to memory. The N03 sidebar width and minimum supply the defaults. Set `minSecondarySize` to reserve space for the content. If both requested minimums exceed the available width, the primary pane yields. The requested width returns when the host grows again.
-
-Set `size` and handle `onCommand={({size}) => se
+Set `defaultSize` for an uncontrolled pane. An optional, workspace-specific `storageKey` remembers the last committed size in the owning window's local storage. Restricted storage falls back to memory. The N03 sidebar width and minimum supply the defaults. S
 
 ### AGENTS.md
 
@@ -232,6 +230,14 @@ N07 owns the layout and sizing of a feature's child slots, including its sidebar
 - PreviewModal (component): import { PreviewModal } from "@gui3/containers";
 - CommandPalette (component): import { CommandPalette } from "@gui3/containers";
 - NestedActivityBar (component): import { NestedActivityBar } from "@gui3/containers";
+- WorkbenchShell (component): import { WorkbenchShell } from "@gui3/containers";
+- TitleBar (component): import { TitleBar } from "@gui3/containers";
+- StatusBar (component): import { StatusBar } from "@gui3/containers";
+- ActivityBar (component): import { ActivityBar } from "@gui3/containers";
+- DockPanel (component): import { DockPanel } from "@gui3/containers";
+- EditorGroupContainer (component): import { EditorGroupContainer } from "@gui3/containers";
+- ContextMenu (component): import { ContextMenu } from "@gui3/containers";
+- QuickPick (component): import { QuickPick } from "@gui3/containers";
 
 ## @gui3/conventions-coverage 0.1.0 (C05)
 

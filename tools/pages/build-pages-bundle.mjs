@@ -36,7 +36,10 @@ function leafInput(l) {
   const [first] = JSON.parse(readFileSync(join(repoRoot, l.src), "utf8")).documents;
   return { title: first.label, kind: "doc", item: sovereign(`${itemId("workbench-reviewer/guides")}-${first.id}`) };
 }
+/** Deep links that open a generated editor input instead of their package editor (v0.11.0: the UI-UX Containers directory). */
+export const DIRECTORY_INPUTS = Object.freeze({ "uiux-containers/": { title: "GUI3 UI-UX Containers", kind: "uiux", item: "uiux-containers" } });
 const DIR_ROUTES = Object.entries(DEEP_LINKS).map(([route, dir]) => {
+  if (DIRECTORY_INPUTS[route]) return { route, entry: route + "index.html", package: dir, ...DIRECTORY_INPUTS[route] };
   const leaf = leafAt(route + "index.html");
   return leaf ? { route, entry: route + "index.html", package: dir, title: leaf.title, kind: leaf.kind, item: itemId(leaf.route) }
     : { route, entry: route + "index.html", package: dir, title: PACKAGES.find(p => p.dir === dir).title, kind: "package" };
@@ -196,11 +199,27 @@ async function buildContent(out) {
   const md = readRepo("latest-standard/00.-gui3-latest-standard-release-index.md");
   add({ id: "standards-latest-index", kind: "doc", pkg: "gui3-standards", title: "Latest Standard release index", href: "standards/?open=standards-latest-index" },
     { ...finishDoc(markdownToHtml(md, mdLink), "GUI3 Latest Standard release index"), source: "latest-standard/00.-gui3-latest-standard-release-index.md" });
+  // /uiux-containers/: the GUI3-UIUX-Containers directory (v0.11.0), an editor input backed by data/uiux-containers.json.
+  const dirInput = DIRECTORY_INPUTS["uiux-containers/"];
+  index.push({ id: dirInput.item, kind: dirInput.kind, pkg: "gui3-containers", title: dirInput.title, href: "uiux-containers/" });
+  writeJson(join(out, "data/uiux-containers.json"), uiuxContainersData());
   const catalog = JSON.parse(readRepo("config/package-catalog.json"));
   const rows = catalog.packages.map(p => `<tr><td><code>${esc(p.name)}</code></td><td>${esc(p.version)}</td><td>${esc(p.status ?? "")}</td><td>${(p.publicExports ?? []).map(e => `<code>${esc(e)}</code>`).join(" ")}</td><td><code class="g3doc-hash">${esc(p.packedSha256 ?? "—")}</code></td><td><code class="g3doc-hash">${esc(p.packageSha256 ?? "—")}</code></td></tr>`).join("");
   add({ id: "standards-package-records", kind: "doc", pkg: "gui3-standards", title: "Package records and tarball SHA-256", href: "standards/?open=standards-package-records" },
     { ...finishDoc(`<h1>Package records</h1><p>${catalog.packages.length} workspace packages from <code>config/package-catalog.json</code>: version, status, public exports and the SHA-256 of each reproducible packed tarball (<code>npm run pack:packages</code>). Tarballs are attached to each GitHub release.</p><h2>Records</h2><table><thead><tr><th scope="col">Package</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Exports</th><th scope="col">Packed .tgz SHA-256</th><th scope="col">Source SHA-256</th></tr></thead><tbody>${rows}</tbody></table>`, "Package records"), source: "config/package-catalog.json" });
   return index;
+}
+
+/** data/uiux-containers.json: GUI3-UIUX-Containers/containers-index.json in its LAW-009 deployed form. The upstream
+ * collection key `codeoss` becomes `workbench` (label "Code-OSS"); entry IDs are scrubbed with the rest of the bundle. */
+export function uiuxContainersData() {
+  const index = JSON.parse(readRepo("GUI3-UIUX-Containers/containers-index.json"));
+  const key = id => (id === "codeoss" ? "workbench" : id);
+  const titles = { codeoss: "Code-OSS", design: "Design", trace: "Trace", communication: "Communication", engineering: "Engineering", artcraft: "ArtCraft", templates: "Templates" };
+  const collections = Object.entries(index.summary.collections).map(([id, c]) => ({ id: key(id), title: titles[id] ?? id, ...c }));
+  const { collections: _drop, ...summary } = index.summary;
+  return JSON.parse(sovereign(JSON.stringify({ schema: "gui3/pages-uiux-containers/v1", summary, collections, shells: index.shells,
+    entries: index.entries.map(e => ({ ...e, collection: key(e.collection), authoredStateIds: undefined })), chipGw: index.chipGw })));
 }
 
 // Bundle-time fixes for strings inside third-party specimen scripts and markup: [item id, text, replacement, why].
