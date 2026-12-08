@@ -106,6 +106,7 @@ async function inspect(page) {
       frames: document.querySelectorAll(".gui3-root.g3af-frame").length,
       cards: document.querySelectorAll("ul.cards").length + hosts.reduce((n, h) => n + (h.shadowRoot?.querySelectorAll("ul.cards").length ?? 0), 0),
       iframes: document.querySelectorAll("iframe").length,
+      frameOverflow: Math.max(0, document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth),
       nestedFrames: document.querySelectorAll("iframe#frame").length + hosts.reduce((n, h) => n + (h.shadowRoot?.querySelectorAll("iframe#frame").length ?? 0), 0),
       specimenIframes: hosts.reduce((n, h) => n + (h.shadowRoot?.querySelectorAll("iframe").length ?? 0), 0),
       fontCheck: document.fonts.check('16px "custom-icons"'),
@@ -148,6 +149,7 @@ for (const engineName of ENGINES) {
         await page.evaluate(() => document.fonts.ready);
         const f = await inspect(page);
         if (f.frames !== 1) problems.push(`${f.frames} .gui3-root.g3af-frame`);
+        if (f.frameOverflow > 1) problems.push(`the workbench frame overflows the viewport by ${f.frameOverflow}px`);
         if (f.cards || f.iframes || f.nestedFrames) problems.push(`breakout: cards ${f.cards}, iframes ${f.iframes}, nested frames ${f.nestedFrames}`);
         if (!f.fontCheck || !f.fontLoaded) problems.push("custom-icons font not loaded");
         if (f.privateLinks) problems.push(`${f.privateLinks} private repository link(s)`);

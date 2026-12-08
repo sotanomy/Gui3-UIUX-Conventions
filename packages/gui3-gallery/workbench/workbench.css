@@ -167,3 +167,5 @@
 .g3sp-slot { flex: 1; min-height: 0; }
 .g3sp-host { height: 100%; }
 html, body { overflow: hidden; }
+/* Symbol sprites that specimen scripts attach to the real document body take no layout space. */
+body > svg { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }

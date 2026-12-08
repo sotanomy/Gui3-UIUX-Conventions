@@ -43,11 +43,11 @@ export const SHOTS = Object.freeze([
   { file: "workbench-hc-dark-960-firefox.png", plate: "workbench", kind: "frame", path: route("", "hc-dark"), theme: "hc-dark", width: 960, engine: "firefox", setup: "workbench", tab: "gui3-gallery" },
   { file: "icons-atlas-dark-1440-chromium.png", plate: "icons", kind: "frame", path: route("icons-atlas/", "dark"), theme: "dark", width: 1440, engine: "chromium", setup: "icons", tab: "gui3-icons" },
   { file: "icons-atlas-hc-light-1440-firefox.png", plate: "icons", kind: "frame", path: route("icons-atlas/", "hc-light"), theme: "hc-light", width: 1440, engine: "firefox", setup: "icons", tab: "gui3-icons" },
-  { file: "table-charts-light-1440-chromium.png", plate: "table-charts", kind: "frame", path: route("master-detail/", "light"), theme: "light", width: 1440, engine: "chromium", setup: "table-charts", tab: "gui3-patterns" },
+  { file: "table-charts-light-1440-chromium.png", plate: "table-charts", kind: "frame", path: route("master-detail/", "light"), theme: "light", width: 1440, engine: "chromium", setup: "table-charts", tab: "item:master-detail-index" },
   { file: "table-charts-hc-dark-1440-firefox.png", plate: "table-charts", kind: "frame", path: route("charts-atlas/", "hc-dark"), theme: "hc-dark", width: 1440, engine: "firefox", setup: "charts", tab: "gui3-charts" },
   { file: "table-charts-dark-960-chromium.png", plate: "table-charts", kind: "frame", path: route("table-atlas/", "dark"), theme: "dark", width: 960, engine: "chromium", setup: "table", tab: "gui3-table" },
-  { file: "workbench-reviewer-light-1440-chromium.png", plate: "reviewer", kind: "frame", path: route("workbench-reviewer/", "light"), theme: "light", width: 1440, engine: "chromium", setup: "reviewer", tab: "gui3-workbench-reviewer" },
-  { file: "workbench-reviewer-dark-1440-firefox.png", plate: "reviewer", kind: "frame", path: route("workbench-reviewer/", "dark"), theme: "dark", width: 1440, engine: "firefox", setup: "reviewer", tab: "gui3-workbench-reviewer" },
+  { file: "workbench-reviewer-light-1440-chromium.png", plate: "reviewer", kind: "frame", path: route("workbench-reviewer/", "light"), theme: "light", width: 1440, engine: "chromium", setup: "reviewer", tab: "item:workbench-reviewer-index" },
+  { file: "workbench-reviewer-dark-1440-firefox.png", plate: "reviewer", kind: "frame", path: route("workbench-reviewer/", "dark"), theme: "dark", width: 1440, engine: "firefox", setup: "reviewer", tab: "item:workbench-reviewer-index" },
   { file: "forms-hc-dark-320-chromium.png", plate: "responsive", kind: "responsive", path: route("forms-atlas/", "hc-dark"), theme: "hc-dark", width: 320, engine: "chromium", setup: "pane", tab: "gui3-forms" },
   { file: "workbench-hc-light-320-firefox.png", plate: "responsive", kind: "responsive", path: route("icons-atlas/", "hc-light"), theme: "hc-light", width: 320, engine: "firefox", setup: "pane", tab: "gui3-icons" },
 ]);
@@ -84,17 +84,23 @@ export function collectGateFacts() {
     const r = document.querySelector(`.g3af-${name}`)?.getBoundingClientRect();
     return r && r.width > 0 && r.height > 0 ? { width: Math.round(r.width), height: Math.round(r.height) } : null;
   };
-  const cells = [...document.querySelectorAll('[role="gridcell"]')];
+  // Specimen editor inputs render in an open shadow root; content facts look inside it.
+  const deep = selector => {
+    const out = [...document.querySelectorAll(selector)];
+    for (const host of document.querySelectorAll(".g3sp-host")) if (host.shadowRoot) out.push(...host.shadowRoot.querySelectorAll(selector));
+    return out;
+  };
+  const cells = deep('[role="gridcell"]');
   const columns = new Set(cells.map(c => c.dataset.columnId ?? c.getAttribute("aria-colindex") ?? String(c.cellIndex)).filter(Boolean));
   return {
     frames: document.querySelectorAll(".g3af-frame").length,
     chrome: { titlebar: size("titlebar")?.height ?? null, activitybar: size("activitybar")?.width ?? null, explorer: size("explorer")?.width ?? null,
       inspector: size("inspector")?.width ?? null, statusbar: size("statusbar")?.height ?? null },
-    svgPaths: [...document.querySelectorAll("svg path")].filter(p => (p.getAttribute("d") ?? "").length > 8).length,
-    canvases: [...document.querySelectorAll("canvas")].filter(c => c.width > 0 && c.height > 0).length,
+    svgPaths: deep("svg path").filter(p => (p.getAttribute("d") ?? "").length > 8).length,
+    canvases: deep("canvas").filter(c => c.width > 0 && c.height > 0).length,
     gridcells: cells.length,
     gridColumns: columns.size,
-    selectedRows: document.querySelectorAll('[aria-selected="true"][data-row-id], tr[aria-selected="true"]').length,
+    selectedRows: deep('[aria-selected="true"][data-row-id], tr[aria-selected="true"]').length,
     invalidFields: document.querySelectorAll('input[aria-invalid="true"]').length,
     invalidValues: [...document.querySelectorAll('input[aria-invalid="true"]')].map(i => i.value),
     status: document.querySelector('[data-bar-item="problems"]')?.textContent?.trim() ?? null,
