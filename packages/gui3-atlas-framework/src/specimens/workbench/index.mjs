@@ -1,7 +1,7 @@
 // GUI3 v0.6.0 · Iteration 0018 Component Atlas · Cone B (Workbench specimens).
 //
 // Eight live VS Code Workbench specimens over public exports of @gui3/primitives 0.1.0-alpha.2 and the standalone
-// @gui3/containers 0.1.0-alpha.5. Each specimen carries copyable TSX, compact Code-OSS geometry, its Codicons, the
+// @gui3/containers 0.2.0. Each specimen carries copyable TSX, compact Code-OSS geometry, its Codicons, the
 // `--vscode-*` tokens it paints with, and one deterministic script per addressable state. Scripts drive the behavior
 // models in component-atlas/workbench, which mirror the cited package source.
 //
@@ -14,7 +14,7 @@ import {
 } from "../../../component-atlas/workbench/models-more.mjs";
 
 export const CONE = "gui3-01-workbench-specimens-and-contract-leaf";
-export const PACKAGE_VERSIONS = Object.freeze({ "@gui3/primitives": "0.1.0-alpha.2", "@gui3/containers": "0.1.0-alpha.5" });
+export const PACKAGE_VERSIONS = Object.freeze({ "@gui3/primitives": "0.1.0-alpha.2", "@gui3/containers": "0.2.0" });
 
 const languages = [
   { value: "ts", label: "TypeScript" }, { value: "js", label: "JavaScript" },
