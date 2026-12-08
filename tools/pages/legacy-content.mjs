@@ -15,8 +15,9 @@ import { basename, dirname, join, posix } from "node:path";
 const L = "latest-standard/";
 const R = "references/workbench-reviewer/";
 
-/** The 22 legacy `.html` leaf URLs (GUI3-LAW-010), each now an editor input of the workbench. */
-export const LEAVES = Object.freeze([
+/** Every legacy `.html` leaf URL, each now an editor input of the workbench. `extra` marks pages that other pages
+ * link to but that are not among the 22 canonical GUI3-LAW-010 leaves. */
+export const ALL_LEAVES = Object.freeze([
   // Prose and review pages -> Gui3DocEditorPane
   { route: "table-atlas/compact-table-design.html", kind: "doc", pkg: "gui3-table", title: "Compact table design", src: "packages/gui3-table/gui3-table-atlas/review/compact-table-design.html" },
   { route: "table-atlas/foundation-engineering-review.html", kind: "doc", pkg: "gui3-table", title: "Foundation engineering review", src: "packages/gui3-table/gui3-table-atlas/review/foundation-engineering-review.html" },
@@ -27,6 +28,8 @@ export const LEAVES = Object.freeze([
   { route: "workbench-reviewer/index.html", kind: "specimen", pkg: "gui3-workbench-reviewer", title: "Workbench Reviewer 0.4.3", src: R + "index.html" },
   { route: "workbench-reviewer/tokens.html", kind: "specimen", pkg: "gui3-workbench-reviewer", title: "Reviewer · Live token table", src: R + "tokens.html" },
   { route: "workbench-reviewer/contrast.html", kind: "specimen", pkg: "gui3-workbench-reviewer", title: "Reviewer · Contrast inspector", src: R + "contrast.html" },
+  { route: "workbench-reviewer/checks.html", kind: "specimen", pkg: "gui3-workbench-reviewer", title: "Reviewer · Checks", src: R + "checks.html", extra: true },
+  { route: "workbench-reviewer/icons.html", kind: "specimen", pkg: "gui3-workbench-reviewer", title: "Reviewer · Icons", src: R + "icons.html", extra: true },
   { route: "component-atlas/shell/index.html", kind: "package", pkg: "gui3-atlas-framework", title: "Component Atlas" },
   { route: "containers/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html", kind: "specimen", pkg: "gui3-containers", title: "N07 Nested Activity Bar Atlas 0.1.0-alpha.5", src: L + "gui3-containers/0.1.0-alpha.5/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html" },
   { route: "containers/GUI3-N07-Container-Atlas.html", kind: "specimen", pkg: "gui3-containers", title: "N07 Container Atlas", src: L + "gui3-containers/GUI3-N07-Container-Atlas.html" },
@@ -45,11 +48,15 @@ export const LEAVES = Object.freeze([
   { route: "master-detail/index.html", kind: "specimen", pkg: "gui3-patterns", title: "MasterDetail flagship", build: "packages/gui3-patterns/flagship/build.mjs#buildMasterDetailFlagship" },
 ]);
 
+/** The 22 canonical legacy `.html` leaves (GUI3-LAW-010). */
+export const LEAVES = Object.freeze(ALL_LEAVES.filter(l => !l.extra));
+
 /** Raw JSON files served at their legacy URLs and opened in Gui3ReceiptEditorPane. */
 export function receiptSources(repoRoot) {
   const out = [
     { path: "containers/containers.registry.json", pkg: "gui3-containers", title: "containers.registry.json", src: "development/gui3-containers/containers.registry.json" },
     { path: "table-atlas/states.json", pkg: "gui3-table", title: "states.json", src: "packages/gui3-table/gui3-table-atlas/review/states.json" },
+    { path: "workbench-reviewer/registry.json", pkg: "gui3-workbench-reviewer", title: "Reviewer token registry.json", src: R + "registry.json" },
   ];
   for (const f of readdirSync(join(repoRoot, "receipts")).filter(f => f.endsWith(".json")).sort()) {
     out.push({ path: `qa-conformance/receipts/${f}`, pkg: "gui3-qa", title: f, src: `receipts/${f}` });
@@ -79,6 +86,12 @@ export const PRIVATE_LINK = /https:\/\/github\.com\/duongtu-codex\/Gui3-UIUX-Con
 export function unlinkPrivate(html) {
   return html.replace(/<a\b[^>]*\bhref="https:\/\/github\.com\/duongtu-codex\/Gui3-UIUX-Conventions\/(?:blob|tree)\/[^"]*"[^>]*>([\s\S]*?)<\/a>/gi, '<span class="g3doc-offline" title="Repository file (offline copy in the workbench)">$1</span>')
     .replace(PRIVATE_LINK, m => m.replace(/^https:\/\/github\.com\/duongtu-codex\/Gui3-UIUX-Conventions\/(?:blob|tree)\/[^/]+\//i, "repo:"));
+}
+
+/** Outbound links whose URL spells an upstream product name (GUI3-LAW-009) keep their text; the reference is listed in
+ * THIRD-PARTY-NOTICES.md. */
+export function unlinkUpstream(html) {
+  return html.replace(/<a\b[^>]*\bhref="[^"]*(?:codeoss|vscode)[^"]*"[^>]*>([\s\S]*?)<\/a>/gi, '<span class="g3doc-offline" title="Upstream reference (see THIRD-PARTY-NOTICES.md)">$1</span>');
 }
 
 const esc = text => String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -182,7 +195,7 @@ export function extractSpecimen(repoRoot, srcRel, html) {
     title, htmlAttrs, bodyAttrs,
     css: scoped.map(s => s.css).join("\n"),
     fonts: scoped.flatMap(s => s.fonts).join("\n"),
-    html: unlinkPrivate(markup.trim()),
+    html: unlinkUpstream(unlinkPrivate(markup.trim())),
     scripts: [...now, ...later],
   };
 }
@@ -203,7 +216,7 @@ export function extractDoc(html, { title, repoRoot, srcRel, route } = {}) {
     assets.push([file, target]);
     return `src="{{gui3-base}}${target}"`;
   });
-  return { ...finishDoc(unlinkPrivate(article), title ?? textOf(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "")), assets };
+  return { ...finishDoc(unlinkUpstream(unlinkPrivate(article)), title ?? textOf(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "")), assets };
 }
 
 /** Give every h1..h3 a stable id and collect the outline the Inspector shows as its TOC. */

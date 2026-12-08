@@ -175,8 +175,9 @@ export function App() {
       const keys = new URLSearchParams(window.location.hash.slice(1));
       const next = parseHash(window.location.hash);
       if (next.pkg !== null) openPackage(next.pkg);
-      // Only axes named in the hash change: a specimen that writes its own hash state must not reset the profile.
-      setProfile(p => { const out = { ...p }; for (const axis of Object.keys(PROFILE_AXES) as (keyof Profile)[]) if (keys.has(axis)) (out as Record<string, string>)[axis] = next.profile[axis]; return out; });
+      // A hash that names any profile axis is the whole profile (v0.10.0 contract); a hash that names none, such as a
+      // specimen's own `#container=` state, leaves the persisted profile alone.
+      if (Object.keys(PROFILE_AXES).some(axis => keys.has(axis))) setProfile(next.profile);
     };
     const onKey = (event: KeyboardEvent) => {
       const key = event.key.toLowerCase();

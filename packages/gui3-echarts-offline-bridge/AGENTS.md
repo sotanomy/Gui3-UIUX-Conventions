@@ -1,6 +1,6 @@
 # C02 ECharts Offline Bridge development
 
-Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..008) first. This package owns air-gapped Apache ECharts 5.6.1 runtime (canvas and SVG).
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns air-gapped Apache ECharts 5.6.1 runtime (canvas and SVG).
 
 This is a vendored runtime: never fetch from a CDN and keep the `init/getInstanceByDom/use` surface that `@gui3/charts` and the browser bundles alias `echarts` to. `src/index.js` re-exports the root module for the uniform package blueprint.
 

@@ -24,15 +24,26 @@ const workbenchDir = join(repoRoot, "packages/gui3-gallery/workbench");
 const { DEEP_LINKS, PACKAGES } = await import(pathToFileURL(join(workbenchDir, "routes.mjs")).href);
 const { breakoutPage } = await import(pathToFileURL(join(repoRoot, "packages/gui3-design-governance/src/rules.js")).href);
 const content = await import(pathToFileURL(join(repoRoot, "tools/pages/legacy-content.mjs")).href);
-const { LEAVES, countLeaks, extractDoc, extractSpecimen, finishDoc, itemId, markdownToHtml, receiptSources, sovereign, unlinkPrivate, PRIVATE_LINK } = content;
+const { ALL_LEAVES, LEAVES, countLeaks, unlinkUpstream, extractDoc, extractSpecimen, finishDoc, itemId, markdownToHtml, receiptSources, sovereign, unlinkPrivate, PRIVATE_LINK } = content;
 
 /** Every deep link (package editor) and every legacy `.html` leaf (editor input). "" is the workbench root. */
-const DIR_ROUTES = Object.entries(DEEP_LINKS).map(([route, dir]) => ({
-  route, entry: route + "index.html", package: dir, title: PACKAGES.find(p => p.dir === dir).title, kind: "package",
-}));
+// A directory whose index.html is itself a legacy leaf (workbench-reviewer/, master-detail/) opens that leaf's editor input.
+const leafAt = entry => ALL_LEAVES.find(l => l.route === entry && l.kind !== "package");
+/** The editor input a leaf URL opens: the guides page opens its first document. */
+function leafInput(l) {
+  if (l.kind === "package") return { title: l.title, kind: l.kind };
+  if (l.kind !== "guides") return { title: l.title, kind: l.kind, item: itemId(l.route) };
+  const [first] = JSON.parse(readFileSync(join(repoRoot, l.src), "utf8")).documents;
+  return { title: first.label, kind: "doc", item: sovereign(`${itemId("workbench-reviewer/guides")}-${first.id}`) };
+}
+const DIR_ROUTES = Object.entries(DEEP_LINKS).map(([route, dir]) => {
+  const leaf = leafAt(route + "index.html");
+  return leaf ? { route, entry: route + "index.html", package: dir, title: leaf.title, kind: leaf.kind, item: itemId(leaf.route) }
+    : { route, entry: route + "index.html", package: dir, title: PACKAGES.find(p => p.dir === dir).title, kind: "package" };
+});
 export const ROUTES = Object.freeze([
   ...DIR_ROUTES,
-  ...LEAVES.filter(l => !DIR_ROUTES.some(d => d.entry === l.route)).map(l => ({ route: l.route, entry: l.route, package: l.pkg, title: l.title, kind: l.kind })),
+  ...ALL_LEAVES.filter(l => !DIR_ROUTES.some(d => d.entry === l.route)).map(l => ({ route: l.route, entry: l.route, package: l.pkg, ...leafInput(l) })),
 ]);
 /** GUI3-LAW-010: the 38 canonical URLs (root, 15 domain sub-directories, 22 legacy `.html` leaves) the crawler must serve. */
 export const CANONICAL_ROUTES = Object.freeze(["",
@@ -131,14 +142,14 @@ async function buildContent(out) {
     index.push(item);
     if (body) writeJson(join(out, "content", item.id + ".json"), { id: item.id, kind: item.kind, title: item.title, ...body });
   };
-  for (const leaf of LEAVES) {
+  for (const leaf of ALL_LEAVES) {
     const id = itemId(leaf.route);
     if (leaf.kind === "package") { index.push({ id, kind: "package", pkg: leaf.pkg, title: leaf.title, href: leaf.route }); continue; }
     if (leaf.kind === "guides") {
       const data = JSON.parse(readRepo(leaf.src));
       data.documents.forEach((doc, at) => {
         const href = at === 0 ? leaf.route : `${leaf.route}?doc=${encodeURIComponent(doc.id)}`;
-        const html = doc.html.replace(/href="guides\.html\?doc=([^"#]+)(#[^"]*)?"/g, (m, d, h) => `href="${leaf.route}?doc=${d}${h ?? ""}" data-g3-open="${itemId("workbench-reviewer/guides")}-${d}"`);
+        const html = unlinkUpstream(doc.html);
         add({ id: sovereign(`${itemId("workbench-reviewer/guides")}-${doc.id}`), kind: "doc", pkg: leaf.pkg, title: doc.label, href, group: "Reviewer guides" },
           { ...finishDoc(unlinkPrivate(html), doc.title), source: doc.source });
       });
@@ -176,7 +187,7 @@ async function buildContent(out) {
     index.push({ id: itemId(r.path), kind: "receipt", pkg: r.pkg, title: r.title, href: `${dir}?open=${itemId(r.path)}`, raw: r.path });
   }
   // /standards/: the Latest Standard release index and the package records, offline (no private github.com links).
-  const routesByRepo = new Map(LEAVES.filter(l => l.src).map(l => [l.src, l.route]));
+  const routesByRepo = new Map(ALL_LEAVES.filter(l => l.src).map(l => [l.src, l.route]));
   const mdLink = href => {
     if (/^https?:/i.test(href)) return PRIVATE_LINK.test(href) ? (PRIVATE_LINK.lastIndex = 0, null) : href;
     const target = posix.normalize(posix.join("latest-standard", href.split("#")[0]));
@@ -190,6 +201,48 @@ async function buildContent(out) {
   add({ id: "standards-package-records", kind: "doc", pkg: "gui3-standards", title: "Package records and tarball SHA-256", href: "standards/?open=standards-package-records" },
     { ...finishDoc(`<h1>Package records</h1><p>${catalog.packages.length} workspace packages from <code>config/package-catalog.json</code>: version, status, public exports and the SHA-256 of each reproducible packed tarball (<code>npm run pack:packages</code>). Tarballs are attached to each GitHub release.</p><h2>Records</h2><table><thead><tr><th scope="col">Package</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Exports</th><th scope="col">Packed .tgz SHA-256</th><th scope="col">Source SHA-256</th></tr></thead><tbody>${rows}</tbody></table>`, "Package records"), source: "config/package-catalog.json" });
   return index;
+}
+
+// Bundle-time fixes for strings inside third-party specimen scripts and markup: [item id, text, replacement, why].
+export const SPECIMEN_PATCHES = Object.freeze([
+  ["containers-gui3-n07-container-atlas", "gui3-atlas-framework.html", "../component-atlas/", "the sibling Atlas Framework page is the Component Atlas editor"],
+  ["containers-gui3-n07-container-atlas", "gui3-containers-0.1.0-alpha.3.tgz", "../standards/?open=standards-package-records", "the alpha.3 tarball is not shipped; the package records list the released tarballs"],
+  ["workbench-reviewer-icons", "'atlas-workbench.html' + fragment", "'../icons-atlas/' + fragment", "the full icon workbench is the @gui3/icons atlas route"],
+  ["workbench-reviewer-icons", 'href="atlas-workbench.html"', 'href="../icons-atlas/"', "the full icon workbench is the @gui3/icons atlas route"],
+  ["containers-n07-keyboard-review", "gui3-containers-0.1.0-alpha.3.tgz", "../standards/?open=standards-package-records", "the alpha.3 tarball is not shipped"],
+]);
+
+/** Point every local link of a doc or specimen at something the bundle serves: a file, an editor input or a package
+ * route. Tarballs and archives go to the package records, other missing pages to the release index (docs unlink them). */
+function resolveContentLinks(out, index) {
+  const hrefs = new Set(index.map(i => i.href.split("?")[0]));
+  const served = (target) => {
+    const onDisk = join(out, ...target.split("/"));
+    return hrefs.has(target) || target in DEEP_LINKS || (existsSync(onDisk) && (statSync(onDisk).isFile() || existsSync(join(onDisk, "index.html"))));
+  };
+  for (const item of index) {
+    if (item.kind !== "doc" && item.kind !== "specimen") continue;
+    const file = join(out, "content", item.id + ".json");
+    const body = JSON.parse(readFileSync(file, "utf8"));
+    for (const [id, from, to, why] of SPECIMEN_PATCHES) if (id === item.id) {
+      const before = [body.html, ...(body.scripts ?? []).map(script => script.code)].join("\n");
+      if (!before.includes(from)) throw new Error(`specimen patch no longer matches ${id}: ${why}`);
+      body.html = body.html.replaceAll(from, to);
+      for (const script of body.scripts ?? []) script.code = script.code.replaceAll(from, to);
+    }
+    const dir = posix.dirname(item.href.split("?")[0]);
+    body.html = body.html.replace(/<a\b([^>]*?)\bhref="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/gi, (whole, pre, ref, post, text) => {
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\{\{|\$\{)/i.test(ref) || ref === "") return whole;
+      const path = ref.split("#")[0].split("?")[0];
+      if (!path) return whole;
+      const target = posix.normalize(posix.join(dir === "." ? "" : dir, decodeURIComponent(path)));
+      if (!target.startsWith("..") && served(target.replace(/^\.\/?/, ""))) return whole;
+      const fallback = /\.(?:tgz|zip|tar\.gz)$/i.test(path) ? "standards/?open=standards-package-records" : "standards/?open=standards-latest-index";
+      if (item.kind === "doc") return `<span class="g3doc-offline" title="Not part of the offline bundle: ${esc(ref)}">${text}</span>`;
+      return `<a${pre}href="{{gui3-base}}${fallback}"${post}>${text}</a>`;
+    });
+    writeFileSync(file, JSON.stringify(body) + "\n");
+  }
 }
 
 /** /data/atlas.json (Component Atlas records) and /data/packages.json (every @gui3/* package with version and SHA-256). */
@@ -246,6 +299,7 @@ export async function buildPages(out = join(repoRoot, "_site")) {
   const template = readFileSync(join(repoRoot, "site/index.html"), "utf8");
   const index = await buildContent(out);
   await buildData(out);
+  resolveContentLinks(out, index);
   writeFileSync(join(out, "content/index.json"), JSON.stringify(index, null, 2) + "\n");
   for (const r of ROUTES) {
     mkdirSync(join(out, r.entry, ".."), { recursive: true });

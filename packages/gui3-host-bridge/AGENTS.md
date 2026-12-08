@@ -1,6 +1,6 @@
 # N15 Code-OSS Bridge development
 
-Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..008) first. This package owns the React-in-Code-OSS host seam: `mountReactRoot(): IDisposable`, service hooks, keybinding firewall and pane adapters.
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns the React-in-Code-OSS host seam: `mountReactRoot(): IDisposable`, service hooks, keybinding firewall and pane adapters.
 
 Only this package may import Code-OSS service shapes; panes reach the host through `useService`/`useCommandService`/`useThemeService`/`useStorageService`. Every mount returns an IDisposable that unmounts the root and removes listeners. Width classes follow the 735/530/320 breakpoints.
 

@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.10.1 · Full-Tree GitHub Pages Workbench Unification: Root + All Sub-Pages, Sub-Path Asset Safety & Sovereign @gui3/* Polish
+
+Plan: [`plans/v0.10.1-gui3-full-tree-pages-workbench.plan.json`](plans/v0.10.1-gui3-full-tree-pages-workbench.plan.json) on Personal GitHub Project #7 (blueprint `frontend-uiux`, milestone v0.10.1, Issues #188 to #191). Builds on v0.10.0 (4ce7dc7).
+
+### Every legacy sub-page inside the one workbench (#189)
+- The 22 legacy `.html` leaves that v0.10.0 dropped (they returned 404) are back at their exact URLs, each booting the single `@gui3/workbench` with its package folder expanded and the leaf open as an editor tab.
+- `Gui3DocEditorPane`: the table review pages, `containers/START-HERE.html`, the 14 reviewer guides (`workbench-reviewer/guides.html?doc=…`), the Latest Standard release index and the package records render as token-only articles (all four themes, no `#fff`/`#24292f`) with a clickable outline in the 280 px Inspector.
+- `Gui3SpecimenEditorPane`: the 13 standalone atlases, the MasterDetail flagship and the Workbench Reviewer index, tokens and contrast apps run inside the editor in a shadow root with their own scoped CSS and scripts (document facade, viewport units mapped to the pane). The ECharts Offline Bridge launcher's two gzip payloads ship as two specimens, so no page contains an iframe.
+- `Gui3ReceiptEditorPane`: `/qa-conformance/receipts/*.json`, `/containers/containers.registry.json`, `/table-atlas/states.json` stay served raw and open as a filterable record grid with an engine summary and the raw JSON.
+- `history.pushState` gives every tab its own Pages URL (Back/Forward walk tabs without reloads); `localStorage` `gui3.workbench.uiState.v1` keeps open tabs, theme, density, 48/36 px rail, 35/22 px/wrapped tabs, side bars and panel height across every route.
+- `/standards/` no longer links to the private repository: the release index, package records, exports and packed tarball SHA-256s are offline editor tabs. `/data/atlas.json` and `/data/packages.json` (23 `@gui3/*` packages with versions and SHA-256s) are back.
+- `component-atlas/shell/boot.mjs` and `main.mjs` use base-path-relative `../tokens.css` and `../pkg-src/` URLs.
+
+### Domain routes (#190)
+- `/graph-atlas/` and `/governance-atlas/` join `/icons-atlas/` and `/patterns-atlas/`; `/codeoss/` becomes `/host-workbench/`. `/graph/` and `/governance/` stay as aliases.
+
+### Sovereign names and GUI3-LAW-009/010 (#188, #191)
+- `@gui3/codeoss-bridge` → `@gui3/host-bridge` (N15), `@gui3/codeoss-app` → `@gui3/workbench` (N16), `vscode-gui3-icons` → `@gui3/product-icons` (C03); graph group `codeoss` → `host`, `graph.json` `codeOss` → `upstreamBaseline`; the `codeoss-compact-40px-toolbar` icon specimen and the standards `codeoss-baseline.md` doc are renamed.
+- The Pages build scrubs every deployed text file (`--vscode-*` → `--gui3-host-*`, `codeoss.*` → `gui3.*`) and fails on any remaining `codeoss`/`vscode` spelling or private `blob|tree` link.
+- `.agent/CONSTITUTION.md` adds GUI3-LAW-009 (sovereign namespace) and GUI3-LAW-010 (38-route sub-path crawler); `check-laws` checks both, GOV-COV-001 maps both, and `verify:negative` adds `leaked-namespace`, `private-link` and `root-absolute-asset` faults.
+- `npm run verify:pages-full-tree` serves `_site/` at `/Gui3-UIUX-Conventions/` and crawls all 38 canonical URLs plus aliases in Chromium and Firefox: HTTP 200, 0 failed requests, one `.gui3-root.g3af-frame`, `custom-icons` loaded, 0 `ul.cards`/iframes/private links/leaks, axe WCAG 2.1 A/AA on the chrome, doc and receipt panes, 320 px, and the cross-route state journey.
+
+### Known limits
+- Specimen atlases keep their own internal theme switchers; the workbench theme restyles the chrome, docs and receipts. A second standalone specimen opens with a page load (its scripts need a fresh document); tabs and profile carry over through `gui3.workbench.uiState.v1`.
+- Vendored upstream source kits under `packages/gui3-containers/gui3-ui-container-atlas/` and `packages/gui3-table/gui3-table-atlas/` keep their internal file names; they are never deployed as-is.
+
 ## v0.10.0 · Unified Code-OSS Workbench, Full 23-Package Monorepo Parity & Constitutional Governance
 
 Plan: [`plans/v0.10.0-gui3-unified-workbench-23-packages-governance.plan.json`](plans/v0.10.0-gui3-unified-workbench-23-packages-governance.plan.json) on Personal GitHub Project #7 (blueprint `frontend-uiux`, milestone v0.10.0, Issues #181 to #187). Code-OSS 1.140.0 baseline, github-multiagent v0.16.1 conventions.

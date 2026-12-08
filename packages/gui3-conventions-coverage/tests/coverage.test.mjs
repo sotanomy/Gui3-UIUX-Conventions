@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { RULES, checkCoverage, globToRegExp, incrementalCheck } from '../src/index.js';
 
-test('all eight GUI3 laws have a positive and a deliberate-fault case', () => {
-  assert.deepEqual(RULES.rules.map(r => r.id), Array.from({ length: 8 }, (_, i) => `GUI3-LAW-00${i + 1}`));
+test('all ten GUI3 laws have a positive and a deliberate-fault case', () => {
+  assert.deepEqual(RULES.rules.map(r => r.id), Array.from({ length: 10 }, (_, i) => `GUI3-LAW-${String(i + 1).padStart(3, '0')}`));
   assert.deepEqual(checkCoverage(), []);
 });
 

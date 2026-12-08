@@ -1,6 +1,6 @@
-# GUI3 Constitution (v0.10.0)
+# GUI3 Constitution (v0.10.1)
 
-These eight laws bind every human and agent change to this repository. Each law names the gate that enforces it in CI.
+These ten laws bind every human and agent change to this repository. Each law names the gate that enforces it in CI.
 `packages/gui3-conventions-coverage/src/rules.json` maps every law to at least one positive case and one deliberate-fault
 case (GOV-COV-001), and `npm run verify:negative` proves the gates still catch the faults. A change that cannot satisfy a
 law is a HOLD: stop and record it in the slot output instead of weakening the gate.
@@ -66,3 +66,27 @@ The Code-OSS fork keeps at least 95% of its diff in `src/vs/workbench/contrib/gu
 existing `releases/latest` slot files in place (PATCH, zero POST/create calls) through the hub workflow
 `fleet-control-and-drive-sync.yml`, and the Live Wave Ledger and Reconciliation Sheet are updated for each release.
 Gate: `node packages/gui3-workbench/scripts/seam-audit.mjs`, `node tools/governance/check-laws.mjs --law 8`.
+
+## GUI3-LAW-009 · Sovereign `@gui3/*` namespace
+
+Package names, package directory slugs, governed file names, `graph.json` keys, nodes and groups, `config/package-catalog.json`
+and everything under `site/` use GUI3 names only: zero `/(codeoss|vscode)/i` matches. N15 and N16 are `@gui3/host-bridge`
+and `@gui3/workbench`; the product icon theme is `@gui3/product-icons`. Upstream attribution lives only in
+`THIRD-PARTY-NOTICES.md` and `sbom/*.spdx.json`. The deployed Pages bundle is scrubbed at build time (CSS custom
+properties `--vscode-*` become `--gui3-host-*`, `codeoss.*` command ids become `gui3.*`) and the build fails on any
+remaining match. Vendored upstream atlas source kits listed in `tools/governance/sovereign-names.mjs` keep their internal
+file names and are never deployed as-is.
+Gate: `node tools/governance/check-laws.mjs --law 9`, `npm run build:pages`, `npm run verify:negative -- --fault leaked-namespace`.
+
+## GUI3-LAW-010 · Full-tree Pages: 38 routes, one workbench, sub-path safe
+
+The site is served from `https://<owner>.github.io/Gui3-UIUX-Conventions/`, so every asset URL is relative (never
+`/tokens.css` or `/pkg-src/`). All 38 canonical URLs (root, 15 domain sub-directories and the 22 legacy `.html` leaves)
+return HTTP 200 and boot the single workbench: prose pages open in `Gui3DocEditorPane` (token-styled, outline TOC in the
+280px Inspector), standalone atlases and reviewer apps in `Gui3SpecimenEditorPane` (a shadow root inside the editor, no
+iframe), raw JSON receipts stay served and open in `Gui3ReceiptEditorPane`. The rendered DOM has no `ul.cards`, no
+iframe, no private `github.com/<owner>/Gui3-UIUX-Conventions/blob|tree/` link and no `codeoss`/`vscode` spelling, and the
+`custom-icons` face is loaded. `history.pushState` and `localStorage` key `gui3.workbench.uiState.v1` keep open tabs,
+theme, density, activity bar size, tab mode and side bars across routes.
+Gate: `npm run verify:pages-full-tree` (Chromium and Firefox, axe WCAG 2.1 A/AA, 320px), `npm run verify:negative -- --fault private-link`
+and `-- --fault root-absolute-asset`.

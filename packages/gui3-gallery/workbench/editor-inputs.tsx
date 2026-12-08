@@ -231,7 +231,7 @@ function mountSpecimen(id: string, content: SpecimenContent): HTMLElement {
   htmlEl.classList.add("g3sp-html");
   headEl.className = "g3sp-head";
   bodyEl.classList.add("g3sp-body");
-  bodyEl.innerHTML = content.html;
+  bodyEl.innerHTML = content.html.replaceAll("{{gui3-base}}", BASE_URL);
   htmlEl.append(headEl, bodyEl);
   root.append(style, htmlEl);
   if (content.fonts && !document.querySelector(`style[data-g3sp-fonts="${id}"]`)) {
