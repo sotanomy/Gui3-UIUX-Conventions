@@ -29,7 +29,7 @@ concurrency:
 jobs:
   scout:
     name: "Graphify .sv + .py + .ts and write MISSION_CTX.md (<= 8 KB) + cones.json"
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     env:
       POOL_ORDER: 'gemini,openai,claude,copilot'
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

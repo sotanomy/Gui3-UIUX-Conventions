@@ -17,7 +17,7 @@ concurrency:
 jobs:
   sync:
     if: github.ref == 'refs/heads/main' && github.event.repository.private
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
         with:

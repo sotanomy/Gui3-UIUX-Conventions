@@ -28,7 +28,7 @@ concurrency:
 jobs:
   build:
     name: "Build & verify _site/"
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 45
     steps:
       - name: "Checkout repository"
@@ -64,7 +64,11 @@ jobs:
         run: |
           set -euo pipefail
           if [ -f package.json ] && node -e "process.exit(require('./package.json').scripts?.['test:pages'] ? 0 : 1)"; then
-            npx playwright install --with-deps chromium firefox
+            if [ "${RUNNER_ENVIRONMENT:-github-hosted}" = "github-hosted" ]; then
+              npx playwright install --with-deps chromium firefox
+            else
+              npx playwright install chromium firefox  # self-hosted: no sudo apt
+            fi
             npm run test:pages
           else
             echo "No test:pages script; bundle shape checked only."
@@ -96,7 +100,7 @@ jobs:
   deploy:
     name: "Deploy to GitHub Pages"
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

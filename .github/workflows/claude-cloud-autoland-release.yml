@@ -61,7 +61,7 @@ jobs:
   autoland-cloud-branch:
     name: "Rebase, Test & Land Cloud Agent Branch"
     if: ${{ (github.event_name == 'push' && github.ref_name != 'main') || (github.event_name == 'workflow_dispatch' && inputs.source_branch != '') }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     outputs:
       landed: ${{ steps.land.outputs.landed }}
       landed_sha: ${{ steps.land.outputs.landed_sha }}
@@ -261,7 +261,11 @@ jobs:
             fi
             # v0.7.0 gates drive real headless Chromium and Firefox (verify:dom-journeys, verify:playwright-two-engine).
             if grep -q '"verify:playwright-two-engine"' package.json; then
-              npx playwright install --with-deps chromium firefox
+              if [ "${RUNNER_ENVIRONMENT:-github-hosted}" = "github-hosted" ]; then
+                npx playwright install --with-deps chromium firefox
+              else
+                npx playwright install chromium firefox  # self-hosted: no sudo apt
+              fi
             fi
             npm run check --if-present
             npm run verify:all -- --base origin/main
@@ -319,7 +323,7 @@ jobs:
   automerge-on-verify-green:
     name: "Instant Squash-Merge on Verify plugin Green (or Mobile Failure Alert)"
     if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     outputs:
       merged: ${{ steps.merge.outputs.merged }}
       merged_sha: ${{ steps.merge.outputs.merged_sha }}
@@ -436,7 +440,7 @@ jobs:
     name: "Cut Reproducible GitHub Release, Close Project #7 & Sync Drive"
     needs: [autoland-cloud-branch, automerge-on-verify-green]
     if: ${{ !cancelled() && ((github.event_name == 'push' && github.ref_name == 'main') || github.event_name == 'workflow_dispatch' || needs.autoland-cloud-branch.outputs.landed == 'true' || needs.automerge-on-verify-green.outputs.merged == 'true') }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     outputs:
       released: ${{ steps.detect.outputs.should_release }}
       tag: ${{ steps.detect.outputs.tag }}
@@ -775,7 +779,7 @@ jobs:
     name: "Dispatch Issue Screenshot Scorecards & Notify the Central Secret Hub"
     needs: [autorelease-main]
     if: ${{ !cancelled() && (github.event_name == 'release' || needs.autorelease-main.outputs.released == 'true') }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: "Resolve the released tag"
         id: tag

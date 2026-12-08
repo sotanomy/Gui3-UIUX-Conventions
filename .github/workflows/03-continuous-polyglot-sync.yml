@@ -22,7 +22,7 @@ jobs:
   sync:
     name: "AST graph, CROSS_LANG_MAP.md, HARDWARE_SPECS/ and lockfile-only STACK_DOCS/"
     if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: "Checkout repository"
         uses: actions/checkout@v4
