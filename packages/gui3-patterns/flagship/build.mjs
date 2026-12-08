@@ -3,7 +3,7 @@
 //   node packages/gui3-patterns/flagship/build.mjs [--out DIR]     default DIR: packages/gui3-patterns/flagship/dist
 //   import { buildMasterDetailFlagship } from './build.mjs'; await buildMasterDetailFlagship({ outDir })
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { build } from 'esbuild';
@@ -18,6 +18,16 @@ export function gui3SourcePlugin(root = packagesDir, { echarts = join(root, 'gui
     name: 'gui3-workspace-source',
     setup(b) {
       b.onResolve({ filter: /^echarts$/ }, () => ({ path: echarts }));
+      // esbuild takes a file's CommonJS interop mode from how it was first resolved: a plugin path carries no
+      // package.json "type", a relative import does. ux-core's Icon.js is reached both ways (`@gui3/ux-core/icons` and
+      // `./Icon.js`), so its `__toESM(react)` flag depended on scheduling and two builds differed by one byte. Resolving
+      // relative imports inside the workspace packages through this plugin too gives every workspace file one mode.
+      b.onResolve({ filter: /^\.\.?\// }, async args => {
+        if (args.pluginData?.gui3Relative || !args.importer.startsWith(root + sep)) return undefined;
+        const hit = await b.resolve(args.path, { kind: args.kind, resolveDir: args.resolveDir, importer: args.importer, pluginData: { gui3Relative: true } });
+        if (hit.errors.length || !hit.path.startsWith(root + sep) || hit.path.includes(sep + 'node_modules' + sep)) return hit.errors.length ? { errors: hit.errors } : undefined;
+        return { path: hit.path, sideEffects: hit.sideEffects };
+      });
       b.onResolve({ filter: /^@gui3\/[a-z0-9-]+(\/.*)?$/ }, args => {
         const [, name, sub = ''] = args.path.match(/^@gui3\/([a-z0-9-]+)(\/.*)?$/);
         const dir = join(root, 'gui3-' + name);
