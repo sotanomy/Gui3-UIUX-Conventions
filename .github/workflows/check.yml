@@ -12,7 +12,8 @@ permissions:
 jobs:
   check:
     name: Source checks on ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    # GH_MULTIAGENT_RUNNER=self-hosted runs both entries on the owner's runner; check names stay stable.
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -31,7 +32,7 @@ jobs:
 
   build:
     name: Build and pack Tokens
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -153,7 +154,7 @@ jobs:
 
   containers-release:
     name: Containers release tooling (npm ${{ matrix.npm }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -172,7 +173,7 @@ jobs:
 
   tooling:
     name: Release verifier and index tests
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
         with:

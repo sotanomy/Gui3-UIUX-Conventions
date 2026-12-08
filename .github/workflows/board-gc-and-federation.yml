@@ -25,7 +25,7 @@ concurrency:
 jobs:
   gc-and-federation:
     name: "View GC (lean-extendable) & shard rollover report for Project #7"
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: "Checkout repository"
         uses: actions/checkout@v4

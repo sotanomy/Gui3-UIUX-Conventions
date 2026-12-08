@@ -37,7 +37,7 @@ concurrency:
 jobs:
   cone:
     name: "Fenced cone worker"
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     env:
       POOL_ORDER: 'gemini,openai,claude,copilot'
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

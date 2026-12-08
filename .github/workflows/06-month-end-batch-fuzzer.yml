@@ -20,7 +20,7 @@ concurrency:
 jobs:
   fuzz:
     name: "Boundary stimulus pack in fuzz-fixtures/"
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     env:
       POOL_ORDER: 'gemini,openai,claude,copilot'
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

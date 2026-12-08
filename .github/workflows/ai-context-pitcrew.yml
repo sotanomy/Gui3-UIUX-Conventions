@@ -24,7 +24,7 @@ concurrency:
 jobs:
   snapshot:
     name: "Refresh origin/ai-context knowledge (Project #7)"
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: "Checkout repository"
         uses: actions/checkout@v4

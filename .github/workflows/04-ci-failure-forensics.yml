@@ -21,7 +21,7 @@ jobs:
   forensics:
     name: "Slice the failed log into a 5-line LAST_CI_FAILURE.md"
     if: github.event.workflow_run.conclusion == 'failure'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: "Checkout repository"
         uses: actions/checkout@v4
