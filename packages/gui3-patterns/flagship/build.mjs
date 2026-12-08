@@ -41,6 +41,7 @@ function ensureTokensCss() {
 export async function buildMasterDetailFlagship({ outDir = join(here, 'dist') } = {}) {
   ensureTokensCss();
   const result = await build({
+    absWorkingDir: resolve(packagesDir, '..'), // cwd-independent output: the CLI and an import from any directory emit identical bytes
     entryPoints: [join(here, 'main.tsx')],
     bundle: true,
     write: false,
