@@ -16,11 +16,11 @@ import P11 from "../../gui3-table/atlas/pane.tsx";
 import P12 from "../../gui3-charts/atlas/pane.tsx";
 import P13 from "../../gui3-patterns/atlas/pane.tsx";
 import P14 from "../../gui3-qa/atlas/pane.tsx";
-import P15 from "../../gui3-codeoss-bridge/atlas/pane.tsx";
-import P16 from "../../gui3-codeoss-app/atlas/pane.tsx";
+import P15 from "../../gui3-host-bridge/atlas/pane.tsx";
+import P16 from "../../gui3-workbench/atlas/pane.tsx";
 import P17 from "../../gui3-atlas-framework/atlas/pane.tsx";
 import P18 from "../../gui3-echarts-offline-bridge/atlas/pane.tsx";
-import P19 from "../../vscode-gui3-icons/atlas/pane.tsx";
+import P19 from "../../gui3-product-icons/atlas/pane.tsx";
 import P20 from "../../gui3-workbench-reviewer/atlas/pane.tsx";
 import P21 from "../../gui3-conventions-coverage/atlas/pane.tsx";
 import P22 from "../../gui3-design-governance/atlas/pane.tsx";
@@ -41,11 +41,11 @@ export const PANES: Record<string, ComponentType<{ theme?: string }>> = {
   "gui3-charts": P12,
   "gui3-patterns": P13,
   "gui3-qa": P14,
-  "gui3-codeoss-bridge": P15,
-  "gui3-codeoss-app": P16,
+  "gui3-host-bridge": P15,
+  "gui3-workbench": P16,
   "gui3-atlas-framework": P17,
   "gui3-echarts-offline-bridge": P18,
-  "vscode-gui3-icons": P19,
+  "gui3-product-icons": P19,
   "gui3-workbench-reviewer": P20,
   "gui3-conventions-coverage": P21,
   "gui3-design-governance": P22,

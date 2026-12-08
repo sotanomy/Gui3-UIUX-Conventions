@@ -11,7 +11,7 @@ const manifests = g => new Map(g.nodes.map(n => { const { directory, ...m } = n;
 test('graph.json has 17 DAG nodes and 6 companions, 23 packages in all', () => {
   assert.equal(graph.nodes.length, 23);
   assert.equal(graph.nodes.filter(n => n.id.startsWith('N')).length, 17);
-  assert.equal(graph.codeOss, '1.140.0');
+  assert.equal(graph.upstreamBaseline, '1.140.0');
   assert.deepEqual(validateGraph(graph, manifests(graph), { strict: true }), []);
 });
 

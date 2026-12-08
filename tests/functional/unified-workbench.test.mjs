@@ -130,7 +130,7 @@ for (const engine of ENGINES) {
         const state = await page.evaluate(() => ({ active: window.gui3Workbench.state().active, tab: document.querySelector('[role="tab"][aria-selected="true"][data-tab]')?.dataset.tab,
           frames: document.querySelectorAll(".gui3-root.g3af-frame").length, iframes: document.querySelectorAll("iframe").length,
           selected: document.querySelector('.g3wb-explorer [aria-selected="true"]')?.textContent?.trim() }));
-        assert.deepEqual({ active: state.active, tab: state.tab, frames: state.frames, iframes: state.iframes }, { active: r.package, tab: r.package, frames: 1, iframes: 0 }, `/${r.route}`);
+        assert.deepEqual({ active: state.active, tab: state.tab, frames: state.frames, iframes: state.iframes }, { active: r.item ? `item:${r.item}` : r.package, tab: r.item ? `item:${r.item}` : r.package, frames: 1, iframes: 0 }, `/${r.route}`);
         assert.ok(state.selected?.includes(r.title), `/${r.route}: explorer preselects ${r.title} (got ${state.selected})`);
         assert.deepEqual(errors, [], `/${r.route} errors`);
         assert.deepEqual(external, [], `/${r.route} external requests`);

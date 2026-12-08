@@ -3,7 +3,7 @@ const RULES = [
   ["gui3/valid-icon", "ESLint", "Icon names must exist in the @gui3/icons catalog."],
   ["gui3/primitive-button", "ESLint", "Use @gui3/primitives controls instead of raw button elements."],
   ["gui3/owner-document-portal", "ESLint", "Portals render into the owner document of their trigger."],
-  ["gui3/public-host-imports", "ESLint", "Import Code-OSS host services only through @gui3/codeoss-bridge."],
+  ["gui3/public-host-imports", "ESLint", "Import Code-OSS host services only through @gui3/host-bridge."],
   ["gui3/tokens", "Stylelint", "Colours and geometry come from --gui3-* token roles."],
 ] as const;
 export default function LintPane() {

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // GUI3-LAW-007 · `npm run verify:negative`: plant each deliberate fault in a scratch workspace and prove the real gate
 // catches it, and prove the real repository is clean for the same rules. Exit 1 when a fault slips through.
-//   node tools/governance/verify-negative.mjs [--fault raw-hex|raw-button|id-zero-drop|missing-node-graph|breakout-page] [--json]
+//   node tools/governance/verify-negative.mjs [--fault raw-hex|raw-button|id-zero-drop|missing-node-graph|breakout-page|
+//     leaked-namespace|private-link|root-absolute-asset] [--json]
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -11,7 +12,8 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 const load = rel => import(pathToFileURL(join(root, rel)).href);
 const { verifyWorkspace } = await load("packages/gui3-design-governance/src/verify.js");
 const { checkWorkspace } = await load("packages/gui3-graph/scripts/validate-graph.mjs");
-const { findBreakoutPages } = await load("tools/pages/build-pages-bundle.mjs");
+const { findBreakoutPages, auditSovereignty } = await load("tools/pages/build-pages-bundle.mjs");
+const { findNamespaceLeaks } = await load("tools/governance/sovereign-names.mjs");
 
 const lt = "<";
 const PANE = "packages/gui3-fault/atlas/pane.tsx";
@@ -49,6 +51,18 @@ export const FAULTS = {
     plant: dir => write(dir, "site/forms-atlas/index.html", "<!doctype html><title>Forms Atlas</title><style>main{max-width:960px}</style><main><ul class=\"cards\"><li><a href=\"x.html\">Forms</a></li></ul></main>\n"),
     caught: dir => findBreakoutPages(join(dir, "site")).some(p => p.startsWith("forms-atlas/index.html")) && governRules(dir).some(r => r.startsWith("GUI3-LAW-001/breakout site/forms-atlas")),
     clean: () => findBreakoutPages(join(root, "site")).length === 0 },
+  "leaked-namespace": { law: "GUI3-LAW-009", rule: "sovereign @gui3/* namespace",
+    plant: dir => write(dir, "packages/gui3-fault-bridge/package.json", JSON.stringify({ name: "@gui3/codeoss-fault-bridge", version: "0.0.0" })),
+    caught: dir => findNamespaceLeaks(dir).some(p => p.includes("codeoss-fault-bridge")),
+    clean: () => findNamespaceLeaks(root).length === 0 },
+  "private-link": { law: "GUI3-LAW-010", rule: "no private github.com blob|tree link on Pages",
+    plant: dir => write(dir, "site/standards/index.html", '<div class="gui3-root g3af-frame"><a href="https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/main/README.md">README</a></div>'),
+    caught: dir => auditSovereignty(join(dir, "site")).privateLinks.length === 1,
+    clean: () => auditSovereignty(join(root, "site")).privateLinks.length === 0 },
+  "root-absolute-asset": { law: "GUI3-LAW-010", rule: "base-path-safe asset URLs",
+    plant: dir => write(dir, "boot.mjs", 'export const sheet = { href: "/tokens.css" };\n'),
+    caught: dir => /["'`]\/(?:tokens\.css|pkg-src\/)/.test(readFileSync(join(dir, "boot.mjs"), "utf8")),
+    clean: () => !/["'`]\/(?:tokens\.css|pkg-src\/)/.test(readFileSync(join(root, "packages/gui3-atlas-framework/component-atlas/shell/boot.mjs"), "utf8")) },
 };
 
 export function runFault(name) {

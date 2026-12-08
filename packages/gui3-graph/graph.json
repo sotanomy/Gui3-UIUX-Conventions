@@ -1,7 +1,7 @@
 {
   "schema": "gui3/graph/v1",
   "version": "1.0.0",
-  "codeOss": "1.140.0",
+  "upstreamBaseline": "1.140.0",
   "nodes": [
     {
       "id": "N00",
@@ -348,9 +348,9 @@
     },
     {
       "id": "N15",
-      "repo": "gui3-codeoss-bridge",
-      "package": "@gui3/codeoss-bridge",
-      "group": "codeoss",
+      "repo": "gui3-host-bridge",
+      "package": "@gui3/host-bridge",
+      "group": "host",
       "gates": [
         "M0.5",
         "M3",
@@ -371,14 +371,14 @@
           "N13"
         ]
       },
-      "registry": "./registry/codeoss-bridge.registry.json",
-      "directory": "packages/gui3-codeoss-bridge"
+      "registry": "./registry/host-bridge.registry.json",
+      "directory": "packages/gui3-host-bridge"
     },
     {
       "id": "N16",
-      "repo": "gui3-codeoss-app",
-      "package": "@gui3/codeoss-app",
-      "group": "codeoss",
+      "repo": "gui3-workbench",
+      "package": "@gui3/workbench",
+      "group": "host",
       "gates": [
         "M0.5",
         "M8"
@@ -398,8 +398,8 @@
           "N13"
         ]
       },
-      "registry": "./registry/codeoss-app.registry.json",
-      "directory": "packages/gui3-codeoss-app"
+      "registry": "./registry/workbench.registry.json",
+      "directory": "packages/gui3-workbench"
     },
     {
       "id": "C01",
@@ -445,8 +445,8 @@
     },
     {
       "id": "C03",
-      "repo": "vscode-gui3-icons",
-      "package": "vscode-gui3-icons",
+      "repo": "@gui3/product-icons",
+      "package": "@gui3/product-icons",
       "group": "companion",
       "gates": [
         "M10"
@@ -459,8 +459,8 @@
         "peer": [],
         "dev": []
       },
-      "registry": "./registry/vscode-gui3-icons.registry.json",
-      "directory": "packages/vscode-gui3-icons"
+      "registry": "./registry/product-icons.registry.json",
+      "directory": "packages/gui3-product-icons"
     },
     {
       "id": "C04",

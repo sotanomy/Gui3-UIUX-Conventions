@@ -8,7 +8,7 @@ The v6.5.0 source archive ships canonical glyphs and Code-OSS slot fixtures. Its
 | Editor tab | 16 px | Place before the document name | Same fixture |
 | Tab close / compact slot | 12 px | Select the optical compact variant where available, e.g. `close-compact`. Give the close action its own pointer target. | Same fixture and its `states.ts` |
 | Status Bar | 14 px | Pair with the status text and share its foreground | `src/templates/slot-density-inspector/parts.ts`, `slot-status` |
-| Toolbar | 16 px | 28 px control in a 40 px row, divider included | `gui3.icon.grid.toolbarRow` and `src/templates/codeoss-compact-40px-toolbar/metadata.ts` |
+| Toolbar | 16 px | 28 px control in a 40 px row, divider included | `gui3.icon.grid.toolbarRow` and `src/templates/gui3-compact-40px-toolbar/metadata.ts` |
 | Compact table row | 16 px for an action | 32 px single-line row. Wrapped content can grow. | [Compact React Table requirements v2.6.0](https://docs.google.com/document/d/1PN2JlOsr0F4xyDGY7mmkHZqWnD1HzqHdr7IVgz7ec7A/edit?usp=drivesdk) |
 
 The canonical drawing grid is 16 × 16. The atlas's converted Iconify collection exposes those glyphs with a 1200 × 1200 viewBox. Use the supplied viewBox and path intact. Its one-pixel master stroke corresponds to 75 font units. The typed component also accepts 20, 28 and 36 px for other contexts. These values do not define additional default workbench slot sizes.
@@ -33,7 +33,7 @@ The atlas places its summary/download view and chip-engineering view in separate
 | --- | --- |
 | Canonical glyph 16 px, compact glyph 12 px, resting toolbar 40 px | `gui3.icon.grid.standard`, `gui3.icon.grid.compact`, `gui3.icon.grid.toolbarRow` in `tokens/gui3-icon-tokens.dtcg.json` |
 | Activity glyph 24 px on 48 px rail, status glyph 14 px | `slot-activity` and `slot-status` in `src/templates/slot-density-inspector/parts.ts` |
-| Toolbar controls 28 px, filter header shift 0 px | `src/templates/codeoss-compact-40px-toolbar/metadata.ts`; the compact search and sort placements also appear in `parts.ts` |
+| Toolbar controls 28 px, filter header shift 0 px | `src/templates/gui3-compact-40px-toolbar/metadata.ts`; the compact search and sort placements also appear in `parts.ts` |
 | Icon font family | `gui3.icon.fontFamily.$value` declares `["AtlasCustomIcons","codicon"]`. N03 exposes the family as `--gui3-font-icon`. The consuming view must load N02’s matching font before rendering a PUA character. |
 
 For a font glyph, read the actual character in `gui3.icon.glyph[slug].$value` or the explicit `$extensions.gui3.codepointHex`. Earlier normalized values such as `"0xF6D0"` have become one-character PUA strings. The optical field is now called `opticalInkDensity`. N01 verifies the new schema against the pinned archive and rejects the old source version.

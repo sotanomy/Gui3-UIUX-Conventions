@@ -45,7 +45,7 @@ export function expectedSourceVersion(entry) {
 
 export function inspectPackage(root, entry) {
   // Scoped packages live at packages/gui3-<name>; the one unscoped companion (the VS Code extension
-  // vscode-gui3-icons) lives at packages/<name>.
+  // @gui3/product-icons) lives at packages/<name>.
   const scoped = /^@gui3\/[a-z0-9-]+$/.test(entry.name);
   const expectedPath = scoped ? 'packages/gui3-' + entry.name.replace(/^@gui3\//, '') : 'packages/' + entry.name;
   if (!(scoped || /^[a-z0-9-]*gui3[a-z0-9-]*$/.test(entry.name)) || entry.directory !== expectedPath) {

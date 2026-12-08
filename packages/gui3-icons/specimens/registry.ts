@@ -1,7 +1,7 @@
 import type { Gui3Template } from "./types";
 import { template as chipRegisterDbInspector } from "./chip-register-db-inspector";
 import { template as gui3KnowledgeVault } from "./gui3-knowledge-vault";
-import { template as codeossCompact40pxToolbar } from "./codeoss-compact-40px-toolbar";
+import { template as codeossCompact40pxToolbar } from "./gui3-compact-40px-toolbar";
 import { template as marvellOdspLinkConsole } from "./marvell-odsp-link-console";
 import { template as marvellOsfpLaneDiag } from "./marvell-osfp-lane-diag";
 import { template as codiconActionToolbar } from "./codicon-action-toolbar";

@@ -6,7 +6,7 @@ const pkg = new URL("../", import.meta.url);
 const FILES = ["fonts/custom-icons.woff2", "fonts/custom-icons.ttf", "fonts/custom-icons.css", "src/catalog/iconify-atlas.json", "src/catalog/glyphs.json",
   "tokens/gui3-icon-tokens.dtcg.json", "sbom/gui3-icon-atlas-v6.5.0.spdx.json", "rust/gui3_icon.rs"];
 const glyphs = JSON.parse(readFileSync(new URL("src/catalog/glyphs.json", pkg), "utf8"));
-const specimens = ["chip-register-db-inspector", "codeoss-compact-40px-toolbar", "codicon-action-toolbar", "gui3-knowledge-vault", "ime-quickpick-palette",
+const specimens = ["chip-register-db-inspector", "gui3-compact-40px-toolbar", "codicon-action-toolbar", "gui3-knowledge-vault", "ime-quickpick-palette",
   "line-fill-dock-tabs", "marvell-odsp-link-console", "marvell-osfp-lane-diag", "slot-density-inspector", "tree-disclosure-row"];
 const registry = {
   schemaVersion: 1, node: "N02", package: "@gui3/icons", version: "6.5.2", stage: "standard",

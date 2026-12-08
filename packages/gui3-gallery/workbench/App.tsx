@@ -11,16 +11,42 @@ import { Gui3Icon, glyphs, iconIdOf } from "@gui3/icons";
 import { DEEP_LINKS, PACKAGES, PROFILE_AXES, THEMES, formatHash, parseHash, profileIndex, type Profile, type WorkbenchPackage } from "./routes.mjs";
 import { ErrorBoundary } from "@gui3/patterns";
 import { PANES } from "./panes";
+import { BASE_URL, CONTENT_INDEX, Gui3DocEditorPane, Gui3ReceiptEditorPane, Gui3SpecimenEditorPane, currentHref, isItemKey, itemForHref, itemKey, itemOf, runningSpecimen, type ContentItem, type OutlineEntry } from "./editor-inputs";
 import DATA from "gui3:workbench-data";
 
 const pkgIndex = (dir: string) => PACKAGES.findIndex(p => p.dir === dir);
 const GROUPS = [...new Set(PACKAGES.map(p => p.group))];
 const GROUP_BASE = 1000;
-/** Explorer nodes: packages keep IDs 0..22 (ID 0 is @gui3/gallery, a real node); groups use 1000+. */
+const ITEM_BASE = 2000;
+const SUBGROUP_BASE = 5000;
+const SUBGROUPS = [...new Set(CONTENT_INDEX.filter(i => i.group !== undefined).map(i => `${i.pkg}|${i.group}`))];
+const KIND_LABEL: Record<string, string> = { doc: "doc", specimen: "specimen", receipt: "receipt", package: "editor" };
+/** Explorer nodes: packages keep IDs 0..22 (ID 0 is @gui3/gallery, a real node); groups use 1000+, editor inputs
+ * (legacy sub-pages, docs and receipts) 2000+ under their package folder, sub-folders 5000+. */
 const TREE_NODES: TreeNode[] = [
   ...GROUPS.map((g, at) => ({ id: GROUP_BASE + at, parentId: null, label: g })),
   ...PACKAGES.map((p, at) => ({ id: at, parentId: GROUP_BASE + GROUPS.indexOf(p.group), label: p.title, description: `${p.node} · ${p.name}` })),
+  ...SUBGROUPS.map((key, at) => ({ id: SUBGROUP_BASE + at, parentId: pkgIndex(key.split("|")[0]), label: key.split("|")[1] })),
+  ...CONTENT_INDEX.map((item, at) => ({ id: ITEM_BASE + at, parentId: item.group !== undefined ? SUBGROUP_BASE + SUBGROUPS.indexOf(`${item.pkg}|${item.group}`) : pkgIndex(item.pkg),
+    label: item.title, description: KIND_LABEL[item.kind] ?? item.kind })),
 ];
+const STORAGE_KEY = "gui3.workbench.uiState.v1";
+interface StoredState { open?: string[]; profile?: Partial<Profile>; expanded?: number[]; sidebar?: boolean; aux?: boolean; panel?: boolean; panelSize?: number }
+const stored: StoredState = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}") as StoredState; } catch { return {}; } })();
+const validKey = (key: unknown): key is string => typeof key === "string" && (isItemKey(key) ? itemOf(key) !== undefined : pkgIndex(key) >= 0);
+/** The package and item a tab key belongs to. */
+const pkgOfKey = (key: string) => (isItemKey(key) ? itemOf(key)?.pkg ?? "gui3-gallery" : key);
+/** Preferred Pages URL (bundle-relative) of a package: its first canonical deep link. */
+const PKG_HREF: Record<string, string> = {};
+for (const [route, dir] of Object.entries(DEEP_LINKS)) if (!(dir in PKG_HREF)) PKG_HREF[dir] = route;
+const hrefOfKey = (key: string) => (isItemKey(key) ? itemOf(key)?.href ?? "" : PKG_HREF[key] ?? "");
+/** Tab key opened by a bundle-relative href: a content item, else a package deep link, else null. */
+function keyForHref(href: string): string | null {
+  const item = itemForHref(href);
+  if (item) return item.kind === "package" ? item.pkg : itemKey(item.id);
+  const path = href.split("?")[0];
+  return path in DEEP_LINKS ? DEEP_LINKS[path] : null;
+}
 const PANEL_TABS = ["Problems", "Coverage", "Graph", "Tarballs"] as const;
 
 function Glyph({ slug, size = 16 }: { slug: string; size?: 12 | 14 | 16 | 20 | 24 }) {
@@ -28,10 +54,11 @@ function Glyph({ slug, size = 16 }: { slug: string; size?: 12 | 14 | 16 | 20 | 2
   return id === null ? null : <Gui3Icon iconId={id} sizePx={size} />;
 }
 
+/** The tab this page opens: its location (path + ?doc/?open), then its data-route, else the gallery. */
 function routeTarget(): string {
   const host = document.getElementById("gui3-workbench");
   const route = host?.dataset.route ?? "";
-  return DEEP_LINKS[route] ?? "gui3-gallery";
+  return keyForHref(currentHref()) ?? keyForHref(route) ?? DEEP_LINKS[route] ?? "gui3-gallery";
 }
 
 function describe(el: Element | null): string {
@@ -44,16 +71,34 @@ function describe(el: Element | null): string {
 export function App() {
   const initial = useMemo(() => parseHash(window.location.hash), []);
   const first = initial.pkg ?? routeTarget();
-  const [profile, setProfile] = useState<Profile>(initial.profile);
-  const [open, setOpen] = useState<string[]>(first === "gui3-gallery" ? [first] : ["gui3-gallery", first]);
+  const firstPkg = pkgOfKey(first);
+  // gui3.workbench.uiState.v1: tabs, profile, density, rail, tab mode and sidebar survive every route change and reload;
+  // profile keys named in the URL hash win over the stored ones.
+  const [profile, setProfile] = useState<Profile>(() => {
+    const hashKeys = new URLSearchParams(window.location.hash.slice(1));
+    const out = { ...initial.profile };
+    for (const axis of Object.keys(PROFILE_AXES) as (keyof Profile)[]) {
+      const value = stored.profile?.[axis];
+      if (!hashKeys.has(axis) && typeof value === "string" && (PROFILE_AXES[axis] as readonly string[]).includes(value)) (out as Record<string, string>)[axis] = value;
+    }
+    return out;
+  });
+  const [open, setOpen] = useState<string[]>(() => {
+    const list = ["gui3-gallery", ...(stored.open ?? []).filter(validKey)];
+    for (const key of [firstPkg, first]) if (!list.includes(key)) list.push(key);
+    return [...new Set(list)];
+  });
   const [active, setActive] = useState<string>(first);
-  const [expanded, setExpanded] = useState<number[]>(TREE_NODES.filter(n => n.id >= GROUP_BASE).map(n => n.id));
+  const [expanded, setExpanded] = useState<number[]>(() => [...new Set([...(stored.expanded ?? TREE_NODES.filter(n => n.id >= GROUP_BASE && n.id < ITEM_BASE).map(n => n.id)),
+    GROUP_BASE + GROUPS.indexOf(PACKAGES[pkgIndex(firstPkg)].group), pkgIndex(firstPkg),
+    ...SUBGROUPS.map((k, at) => (k.startsWith(`${firstPkg}|`) ? SUBGROUP_BASE + at : -1)).filter(n => n >= 0)])]);
   const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 735px)").matches);
-  const [sidebar, setSidebar] = useState(() => !window.matchMedia("(max-width: 530px)").matches);
-  const [aux, setAux] = useState(() => !window.matchMedia("(max-width: 735px)").matches);
-  const [panel, setPanel] = useState(() => !window.matchMedia("(max-width: 530px)").matches);
+  const [sidebar, setSidebar] = useState(() => !window.matchMedia("(max-width: 530px)").matches && stored.sidebar !== false);
+  const [aux, setAux] = useState(() => !window.matchMedia("(max-width: 735px)").matches && stored.aux !== false);
+  const [panel, setPanel] = useState(() => !window.matchMedia("(max-width: 530px)").matches && stored.panel !== false);
   const [panelTab, setPanelTab] = useState<(typeof PANEL_TABS)[number]>("Problems");
-  const [panelSize, setPanelSize] = useState(180);
+  const [panelSize, setPanelSize] = useState(() => (typeof stored.panelSize === "number" ? Math.max(80, Math.min(480, stored.panelSize)) : 180));
+  const [outline, setOutline] = useState<OutlineEntry[]>([]);
   const [palette, setPalette] = useState(false);
   const [focus, setFocus] = useState("none");
   const [query, setQuery] = useState("");
@@ -62,13 +107,19 @@ export function App() {
   const railRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const editorRef = useRef<HTMLElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const pkg = PACKAGES[pkgIndex(active)] as WorkbenchPackage;
-  const activeId = pkgIndex(active);
+  const activeItem = itemOf(active);
+  const pkg = PACKAGES[pkgIndex(pkgOfKey(active))] as WorkbenchPackage;
+  const activeId = activeItem ? ITEM_BASE + CONTENT_INDEX.indexOf(activeItem) : pkgIndex(active);
 
   const openPackage = useCallback((dir: string) => {
     setOpen(list => (list.includes(dir) ? list : [...list, dir]));
     setActive(dir);
   }, []);
+  const openKey = openPackage;
+  /** Open a bundle-relative href inside the workbench; false when it names nothing the workbench can open. */
+  const openHref = useCallback((href: string) => { const key = keyForHref(href); if (key === null) return false; openKey(key); return true; }, [openKey]);
+  /** A second standalone specimen needs its own document: navigate (state is in localStorage, so tabs and profile survive). */
+  const navigateTo = useCallback((item: ContentItem) => { window.location.assign(new URL(item.href, BASE_URL).href + window.location.hash); }, []);
   const closeTab = useCallback((dir: string) => {
     setOpen(list => {
       const next = list.filter(d => d !== dir);
@@ -86,16 +137,48 @@ export function App() {
     frame.dataset.gui3Tabs = profile.tabs;
     document.body.dataset.gui3Theme = profile.theme;
   }, [profile]);
+  // history.pushState: each tab has a real Pages URL (deep link or legacy leaf), so switching tabs moves the address
+  // without a page load and Back/Forward walk the tabs; the profile stays in the hash.
+  const pushed = useRef(false);
   useEffect(() => {
-    const hash = formatHash(active === "gui3-gallery" && !window.location.hash ? null : active, profile);
-    if (hash !== window.location.hash && (hash || window.location.hash)) history.replaceState(null, "", hash || window.location.pathname + window.location.search);
-    document.title = `${pkg.title} · GUI3 Workbench`;
-  }, [active, profile, pkg.title]);
+    const isPkg = !isItemKey(active);
+    const hash = formatHash(isPkg && !(active === "gui3-gallery" && !window.location.hash) ? active : null, profile);
+    const target = new URL(hrefOfKey(active), BASE_URL);
+    const samePath = currentHref() === (hrefOfKey(active).replace(/(^|\/)index\.html$/, "$1"));
+    const url = (samePath ? window.location.pathname + window.location.search : target.pathname + target.search) + hash;
+    if (url !== window.location.pathname + window.location.search + window.location.hash) {
+      if (!samePath && pushed.current) history.pushState({ key: active }, "", url); else history.replaceState({ key: active }, "", url);
+    }
+    pushed.current = true;
+    document.title = `${activeItem?.title ?? pkg.title} · GUI3 Workbench`;
+  }, [active, activeItem, profile, pkg.title]);
+  useEffect(() => {
+    const save = { open, profile, expanded, sidebar, aux, panel, panelSize } satisfies StoredState;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(save)); } catch { /* storage may be unavailable (private mode) */ }
+  }, [open, profile, expanded, sidebar, aux, panel, panelSize]);
+  // A specimen may scroll its target into view; the workbench window itself never scrolls (the chrome stays put).
+  useEffect(() => {
+    const pin = () => { if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0); };
+    window.addEventListener("scroll", pin, { passive: true });
+    return () => window.removeEventListener("scroll", pin);
+  }, []);
+  useEffect(() => {
+    const onPop = () => { const key = keyForHref(currentHref()); if (key !== null) openKey(key); };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [openKey]);
   useEffect(() => {
     const onFocus = () => setFocus(describe(document.activeElement));
     const media = window.matchMedia("(max-width: 735px)");
     const onMedia = () => { setNarrow(media.matches); setAux(!media.matches); };
-    const onHash = () => { const next = parseHash(window.location.hash); if (next.pkg !== null) openPackage(next.pkg); setProfile(next.profile); };
+    const onHash = () => {
+      const keys = new URLSearchParams(window.location.hash.slice(1));
+      const next = parseHash(window.location.hash);
+      if (next.pkg !== null) openPackage(next.pkg);
+      // A hash that names any profile axis is the whole profile (v0.10.0 contract); a hash that names none, such as a
+      // specimen's own `#container=` state, leaves the persisted profile alone.
+      if (Object.keys(PROFILE_AXES).some(axis => keys.has(axis))) setProfile(next.profile);
+    };
     const onKey = (event: KeyboardEvent) => {
       const key = event.key.toLowerCase();
       if (event.key === "F1" || ((event.ctrlKey || event.metaKey) && event.shiftKey && key === "p")) { event.preventDefault(); showPalette(); }
@@ -109,15 +192,16 @@ export function App() {
     window.addEventListener("hashchange", onHash);
     return () => { document.removeEventListener("focusin", onFocus); document.removeEventListener("keydown", onKey); media.removeEventListener("change", onMedia); window.removeEventListener("hashchange", onHash); };
   }, [openPackage, showPalette]);
-  const latest = useRef({ active, profile, open });
-  latest.current = { active, profile, open };
+  const latest = useRef({ active, profile, open, sidebar });
+  latest.current = { active, profile, open, sidebar };
   useEffect(() => {
-    Object.assign(window, { gui3Workbench: { state: () => ({ ...latest.current, profileIndex: profileIndex(latest.current.profile) }), open: openPackage, setProfile, packages: PACKAGES } });
+    Object.assign(window, { gui3Workbench: { state: () => ({ ...latest.current, profileIndex: profileIndex(latest.current.profile), specimen: runningSpecimen() }), open: openPackage, openHref, setProfile, packages: PACKAGES, items: CONTENT_INDEX } });
     document.body.dataset.ready = "true";
-  }, [openPackage]);
+  }, [openPackage, openHref]);
 
   const commands = useMemo(() => [
     ...PACKAGES.map(p => ({ id: `open.${p.dir}`, label: `Open ${p.title} (${p.name})`, keywords: [p.node, p.group], run: () => openPackage(p.dir) })),
+    ...CONTENT_INDEX.filter(i => i.kind !== "package").map(i => ({ id: `item.${i.id}`, label: `Open ${i.title} (${i.kind})`, keywords: [i.pkg, i.href], run: () => openKey(itemKey(i.id)) })),
     { id: "view.sidebar", label: "View: Toggle Primary Side Bar", keywords: ["Ctrl+B"], run: () => setSidebar(v => !v) },
     { id: "view.panel", label: "View: Toggle Panel", keywords: ["Ctrl+J"], run: () => setPanel(v => !v) },
     { id: "view.aux", label: "View: Toggle Secondary Side Bar", keywords: ["Ctrl+Alt+B"], run: () => setAux(v => !v) },
@@ -185,6 +269,10 @@ export function App() {
   const treeCommand = (command: TreeCommand) => {
     if (command.type === "expand") setExpanded(list => (command.expanded ? [...list, command.id] : list.filter(n => n !== command.id)));
     else if ((command.type === "select" || command.type === "activate") && command.id >= 0 && command.id < PACKAGES.length) openPackage(PACKAGES[command.id].dir);
+    else if ((command.type === "select" || command.type === "activate") && command.id >= ITEM_BASE && command.id < ITEM_BASE + CONTENT_INDEX.length) {
+      const item = CONTENT_INDEX[command.id - ITEM_BASE];
+      openKey(item.kind === "package" ? item.pkg : itemKey(item.id));
+    }
   };
   const renderView = (group: { id: string }, view: { id: string } | undefined): ReactNode => {
     const v = view?.id;
@@ -248,21 +336,30 @@ export function App() {
     <section ref={editorRef} id="gui3-editor" aria-label="Editor group" className="g3wb-editor" inert={narrow && (sidebar || aux) ? true : undefined}>
       <div role="tablist" aria-label="Open editors" className="g3wb-tabs" data-tabs={profile.tabs}>
         {open.map((dir, at) => {
-          const p = PACKAGES[pkgIndex(dir)];
+          const item = itemOf(dir);
+          const p = PACKAGES[pkgIndex(pkgOfKey(dir))];
+          const label = item?.title ?? p.title;
+          const slug = item ? ({ doc: "book", specimen: "preview", receipt: "json" } as Record<string, string>)[item.kind] ?? "file" : p.icon;
+          const tabId = `tab-${dir.replace(/[^\w-]/g, "-")}`;
           return (
-            <div key={dir} className="g3wb-tab" data-active={dir === active}>
-              <Button ref={el => { tabRefs.current[at] = el; }} role="tab" id={`tab-${dir}`} aria-selected={dir === active} aria-controls="gui3-editor-pane" tabIndex={dir === active ? 0 : -1}
-                data-tab={dir} className="g3wb-tab-label" onKeyDown={event => tabKeys(event, at)} onCommand={() => setActive(dir)}><Glyph slug={p.icon} /> {p.title}</Button>
-              {/* Pointer affordance only; keyboard users close the focused tab with Delete (Code-OSS keeps tab close out of the tab order too). */}
-              <span className="g3wb-tab-close" aria-hidden="true" title={`Close ${p.title}`} data-close={dir} onClick={() => closeTab(dir)}><Glyph slug="close" size={14} /></span>
+            <div key={dir} className="g3wb-tab" data-active={dir === active} data-kind={item?.kind ?? "package"}>
+              <Button ref={el => { tabRefs.current[at] = el; }} role="tab" id={tabId} aria-selected={dir === active} aria-controls="gui3-editor-pane" tabIndex={dir === active ? 0 : -1}
+                data-tab={dir} className="g3wb-tab-label" onKeyDown={event => tabKeys(event, at)} onCommand={() => setActive(dir)}><Glyph slug={slug} /> {label}</Button>
+              {/* Pointer affordance only; keyboard users close the focused tab with Delete (the desktop shell keeps tab close out of the tab order too). */}
+              <span className="g3wb-tab-close" aria-hidden="true" title={`Close ${label}`} data-close={dir} onClick={() => closeTab(dir)}><Glyph slug="close" size={14} /></span>
             </div>
           );
         })}
       </div>
-      <nav aria-label="Breadcrumbs" className="g3wb-breadcrumbs"><span>GUI3</span><Glyph slug="chevron-right" size={14} /><span>{pkg.group}</span><Glyph slug="chevron-right" size={14} /><span>{pkg.node} · {pkg.name}</span><Glyph slug="chevron-right" size={14} /><span>atlas/pane.tsx</span></nav>
+      <nav aria-label="Breadcrumbs" className="g3wb-breadcrumbs"><span>GUI3</span><Glyph slug="chevron-right" size={14} /><span>{pkg.group}</span><Glyph slug="chevron-right" size={14} /><span>{pkg.node} · {pkg.name}</span><Glyph slug="chevron-right" size={14} /><span>{activeItem ? activeItem.href : "atlas/pane.tsx"}</span></nav>
       <div className="g3wb-editor-split" style={{ gridTemplateRows: panel ? `minmax(0, 1fr) auto ${panelSize}px` : "minmax(0, 1fr)" }}>
-        <div role="tabpanel" id="gui3-editor-pane" aria-labelledby={`tab-${active}`} className="g3wb-canvas" data-package={active} tabIndex={-1}>
-          <ErrorBoundary key={active} region={`${pkg.title} editor`} onError={error => console.error(`[gui3] ${pkg.name} pane: ${error.message}`)}>{createElement(PANES[active], { theme: profile.theme })}</ErrorBoundary>
+        <div role="tabpanel" id="gui3-editor-pane" aria-labelledby={`tab-${active.replace(/[^\w-]/g, "-")}`} className="g3wb-canvas" data-package={pkg.dir} data-item={activeItem?.id} data-kind={activeItem?.kind ?? "package"} tabIndex={0}>
+          <ErrorBoundary key={active} region={`${activeItem?.title ?? pkg.title} editor`} onError={error => console.error(`[gui3] ${pkg.name} pane: ${error.message}`)}>
+            {activeItem === undefined ? createElement(PANES[active], { theme: profile.theme })
+              : activeItem.kind === "doc" ? <Gui3DocEditorPane item={activeItem} onOutline={setOutline} openHref={openHref} />
+              : activeItem.kind === "receipt" ? <Gui3ReceiptEditorPane item={activeItem} />
+              : <Gui3SpecimenEditorPane item={activeItem} onNavigate={navigateTo} />}
+          </ErrorBoundary>
         </div>
         {panel && <>
           <div role="separator" aria-orientation="horizontal" aria-label="Resize panel" aria-valuenow={panelSize} aria-valuemin={80} aria-valuemax={480} tabIndex={0} className="g3wb-sash" onPointerDown={startResize}
@@ -281,7 +378,17 @@ export function App() {
   const items = DATA.items.filter(i => i.package === pkg.name);
   const firstItem = items.find(i => i.kind === "component") ?? items[0];
   const inspector = (
-    <aside aria-label="Secondary side bar" className="g3wb-aux" onKeyDownCapture={event => { if (event.key === "Escape" && narrow) { setAux(false); editorRef.current?.focus(); } }}>
+    <aside aria-label="Secondary side bar" className="g3wb-aux" tabIndex={0} onKeyDownCapture={event => { if (event.key === "Escape" && narrow) { setAux(false); editorRef.current?.focus(); } }}>
+      {activeItem?.kind === "doc" && <>
+        <h2 className="g3wb-view-title">Outline</h2>
+        <nav aria-label="Document outline" className="g3wb-toc" data-part="doc-outline">
+          <ol>{outline.map(o => <li key={o.id} data-level={o.level}><Button className="g3wb-toc-item" onCommand={() => document.getElementById(o.id)?.scrollIntoView({ block: "start" })}>{o.text}</Button></li>)}</ol>
+        </nav>
+      </>}
+      {activeItem !== undefined && activeItem.kind !== "doc" && <>
+        <h2 className="g3wb-view-title">{activeItem.kind === "receipt" ? "Receipt" : "Specimen"}</h2>
+        <dl className="g3wb-facts"><dt>Title</dt><dd>{activeItem.title}</dd><dt>URL</dt><dd><code>/{activeItem.raw ?? activeItem.href}</code></dd><dt>Kind</dt><dd>{activeItem.kind}</dd></dl>
+      </>}
       <h2 className="g3wb-view-title">Convention Atlas</h2>
       <dl className="g3wb-facts"><dt>Package</dt><dd><code>{pkg.name}</code></dd><dt>Node</dt><dd>{pkg.node}</dd><dt>Version</dt><dd>{DATA.tarballs.find(t => t.name === pkg.name)?.version ?? "—"}</dd><dt>Registry items</dt><dd>{items.length}</dd></dl>
       <h3 className="g3wb-h3">States</h3>
@@ -292,7 +399,7 @@ export function App() {
       <ul className="g3wb-token-map">{DATA.tokens.filter(t => t.host.length).slice(0, 8).map(t => <li key={t.css}><code>{t.css}</code><code className="g3wb-muted">↔ {t.host[0]}</code></li>)}</ul>
       {firstItem !== undefined && <>
         <h3 className="g3wb-h3">Use it</h3>
-        <pre className="g3wb-code">{`npx gui3 add ${firstItem.name}\n${firstItem.import}`}</pre>
+        <pre className="g3wb-code" tabIndex={0} aria-label="Install and import">{`npx gui3 add ${firstItem.name}\n${firstItem.import}`}</pre>
         <CopyButton text={`npx gui3 add ${firstItem.name}`}>Copy add command</CopyButton>
         <CopyButton text={firstItem.import}>Copy TSX import</CopyButton>
       </>}
@@ -305,7 +412,7 @@ export function App() {
       <Button className="g3wb-status-item" aria-label={`Problems: ${DATA.problems.length}`} onCommand={() => { setPanel(true); setPanelTab("Problems"); }}><Glyph slug={DATA.problems.length ? "warning" : "pass"} size={14} /> {DATA.problems.length}</Button>
       <span className="g3wb-status-grow">{pkg.node} · {pkg.name}</span>
       <span data-part="status-profile">{THEMES.find(t => t[0] === profile.theme)?.[1]} · {profile.density} · {profile.activity === "compact" ? "36px" : "48px"} · tabs {profile.tabs}</span>
-      <span>Code-OSS {DATA.codeOss}</span>
+      <span>{activeItem ? `${activeItem.kind} · ${activeItem.title}` : `baseline ${DATA.upstreamBaseline}`}</span>
     </div>
   );
 
@@ -314,6 +421,7 @@ export function App() {
       <a className="g3wb-skip" href="#gui3-editor-pane">Skip to editor</a>
       <AtlasFrame className="g3af-catalog g3wb" theme={profile.theme} density={profile.density} titlebar={titlebar} activitybar={activitybar} explorer={explorer}
         editor={editor} inspector={inspector} statusbar={statusbar} explorerOpen={sidebar} inspectorOpen={aux}>
+        <div id="g3sp-parking" hidden />
         {palette && <CommandPalette open title="Command Palette" triggerRef={opener as never} returnFocusRef={opener as never} onClose={() => setPalette(false)} commands={commands} />}
       </AtlasFrame>
     </>

@@ -50,7 +50,7 @@ GUI3 is a VS Code–style workbench component library and a set of UI/UX convent
 
 ## One workbench on GitHub Pages
 
-GitHub Pages serves one React 19 Code-OSS workbench. There are no separate atlas pages, card grids or iframes: every route below is the same workbench opened on a package's editor tab, and `#pkg=&theme=&density=&activity=&tabs=` selects any of the 48 profiles (4 themes × 2 densities × 2 Activity Bar sizes × 3 tab modes).
+GitHub Pages serves one React 19 `@gui3/workbench` SPA. There are no separate atlas pages, card grids or iframes: every route below, and every legacy `.html` sub-page, is the same workbench opened on an editor tab, and `#theme=&density=&activity=&tabs=` selects any of the 48 profiles (4 themes × 2 densities × 2 Activity Bar sizes × 3 tab modes). Tabs, profile and side bars persist across routes (`history.pushState` + `localStorage` `gui3.workbench.uiState.v1`).
 
 | Route | Opens | Package |
 | :--- | :--- | :--- |
@@ -69,12 +69,14 @@ GitHub Pages serves one React 19 Code-OSS workbench. There are no separate atlas
 | [`/tokens-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/tokens-atlas/) | N03 tokens | `@gui3/tokens` |
 | [`/qa-conformance/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/qa-conformance/) | N13 QA conformance | `@gui3/qa` |
 | [`/standards/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/standards/) | N01 standards and geometry | `@gui3/standards` |
-| [`/graph/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/graph/) | N00 DAG | `@gui3/graph` |
-| [`/governance/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/governance/) | 6-layer design governance | `@gui3/design-governance` |
+| [`/graph-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/graph-atlas/) | N00 DAG (alias `/graph/`) | `@gui3/graph` |
+| [`/governance-atlas/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/governance-atlas/) | GUI3-LAW rule-to-case matrix and 6-layer governance (alias `/governance/`) | `@gui3/design-governance` |
 | [`/coverage/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/coverage/) | GOV-COV-001 rule coverage | `@gui3/conventions-coverage` |
-| [`/codeoss/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/codeoss/) | N16 Code-OSS contribution and 95/5 audit | `@gui3/codeoss-app` |
+| [`/host-workbench/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/host-workbench/) | N16 host contribution and 95/5 audit | `@gui3/workbench` |
 
-`npm run build:pages` builds the workbench and these routes into `_site/` (ignored by Git) with zero CDN or web-font references. `npm run test:pages` crawls every route in Chromium and Firefox for 0 HTTP 404s, 0 external requests and 0 console errors and fails on any breakout page; `npm run verify:workbench` checks all 48 profiles (geometry + axe), deep links, the Command Palette, ID 0 selection and the 320 px layout. `.github/workflows/08-deploy-github-pages.yml` deploys on every push to `main` and every release.
+The 22 legacy `.html` leaves keep their URLs and open inside the same workbench: prose and review pages (`/table-atlas/compact-table-design.html`, `/table-atlas/foundation-engineering-review.html`, `/table-atlas/table-feature-coverage.html`, `/containers/START-HERE.html`, `/workbench-reviewer/guides.html?doc=…`) in a token-styled **Doc** editor with an outline in the Inspector; the standalone atlases (N03, N06 ×2, N07 ×3, N08, N09, N10, N11 ×2, N13, the MasterDetail flagship and the Workbench Reviewer index, tokens and contrast apps) in a **Specimen** editor (their own markup, styles and scripts in a shadow root inside the editor, no iframe); raw JSON receipts (`/qa-conformance/receipts/*.json`, `/containers/containers.registry.json`, `/table-atlas/states.json`, `/data/*.json`) stay served for tooling and open in a **Receipt** editor. `/standards/` carries the Latest Standard release index and the package records with packed tarball SHA-256s offline.
+
+`npm run build:pages` builds the workbench and these routes into `_site/` (ignored by Git) with zero CDN or web-font references, zero `codeoss`/`vscode` spellings (GUI3-LAW-009) and zero private repository links. `npm run verify:pages-full-tree` (GUI3-LAW-010) serves the bundle at `/Gui3-UIUX-Conventions/` and crawls all 38 canonical URLs plus the aliases in Chromium and Firefox with axe, a 320 px check and the cross-route state journey. `npm run test:pages` crawls every route in Chromium and Firefox for 0 HTTP 404s, 0 external requests and 0 console errors and fails on any breakout page; `npm run verify:workbench` checks all 48 profiles (geometry + axe), deep links, the Command Palette, ID 0 selection and the 320 px layout. `.github/workflows/08-deploy-github-pages.yml` deploys on every push to `main` and every release.
 
 ## Quickstart
 
@@ -135,10 +137,10 @@ npm run verify:all
 | `@gui3/patterns` | `0.1.0` | Selected working alpha | The 8 canonical patterns: `FilterBarLayout`, `MasterDetail`, `DiffViewerShell`, `LogStreamViewer`, `SettingsShell`, `EmptyState`, `ErrorBoundary`, `ToastCenter` |
 | `@gui3/graph` | `1.0.0` | Developer candidate | N00 package DAG (`graph.json`, schemas, `validate-graph.mjs`, `gui3-link`) |
 | `@gui3/icons` | `6.5.2` | Developer candidate | The single icon authority: 1,300 glyphs, `custom-icons.woff2`, `<Gui3Icon />`, u32 `ICON_ID` |
-| `vscode-gui3-icons` | `6.5.2` | Developer candidate | Code-OSS `contributes.icons` and product icon theme |
+| `@gui3/product-icons` | `6.5.2` | Developer candidate | Product icon theme and `contributes.icons` for the desktop host |
 | `@gui3/gallery` | `0.1.0` | Developer candidate | Federated registry, `npx gui3 add`, MCP server, `llms-full.txt`, DTCG export and the Pages workbench |
-| `@gui3/codeoss-bridge` | `0.1.0` | Developer candidate | `mountReactRoot`, service hooks, keybinding firewall, ViewPane/EditorPane adapters |
-| `@gui3/codeoss-app` | `0.1.0` | Developer candidate | `contrib/gui3` harness, 48-profile matrix and the 95/5 core-seam audit |
+| `@gui3/host-bridge` | `0.1.0` | Developer candidate | `mountReactRoot`, service hooks, keybinding firewall, ViewPane/EditorPane adapters |
+| `@gui3/workbench` | `0.1.0` | Developer candidate | `contrib/gui3` harness, 48-profile matrix and the 95/5 core-seam audit |
 | `@gui3/workbench-reviewer` | `0.4.3` | Developer candidate | Geometry, 256-pair contrast, token and guide review pane |
 | `@gui3/conventions-coverage` | `0.1.0` | Developer candidate | GOV-COV-001 rule-to-case coverage and incremental diff checker |
 | `@gui3/design-governance` | `0.1.0` | Developer candidate | 6-layer governance verifier and suppression-debt gate |

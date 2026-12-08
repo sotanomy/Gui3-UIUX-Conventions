@@ -1,6 +1,6 @@
 # N02 Icons development
 
-Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..008) first. This package owns the single icon authority: 1,300 glyphs, the custom-icons font kit and React components.
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns the single icon authority: 1,300 glyphs, the custom-icons font kit and React components.
 
 GUI3-LAW-003: this is the only package that may ship an icon font (`fonts/`). Other packages derive vectors from `@gui3/icons/svg` and metadata from `@gui3/icons/meta`. `ICON_ID.ADD === 0`: never test an icon ID for truthiness. Regenerate `registry/icons.registry.json` with `node scripts/write-registry.mjs` after catalog changes.
 

@@ -1,0 +1,159 @@
+{
+  "schema_version": 2,
+  "id": "gui3-v0101-full-tree-pages-workbench",
+  "goal": {
+    "id": "gui3-v0101-full-tree-pages",
+    "outcome": "Ship GUI3 v0.10.1 on Project #7: every GitHub Pages route (root, 15 domain sub-directories, 22 legacy .html leaves) boots the one @gui3/workbench with zero card grids, raw white pages, iframes, private GitHub links, sub-path 404s and codeoss/vscode names.",
+    "success": [
+      "All 38 canonical URLs pass GUI3-LAW-010 in Chromium and Firefox from the /Gui3-UIUX-Conventions/ sub-path (npm run verify:pages-full-tree).",
+      "GUI3-LAW-009: 0 codeoss/vscode spellings in package names, slugs, graph, catalog, site/ and the deployed bundle; verify:negative catches the deliberate faults.",
+      "receipts/playwright-two-engine-v0.10.1.json, receipts/token-contrast-v0.10.1.json and receipts/pages-full-tree-v0.10.1.json exist; v0.10.1 is released and Pages redeployed."
+    ]
+  },
+  "projects": [
+    7
+  ],
+  "project_roles": {
+    "delivery": 7,
+    "planning": 7
+  },
+  "board_profile": "lean-extendable",
+  "blueprint": "frontend-uiux",
+  "milestone": "v0.10.1 \u00b7 Full-Tree GitHub Pages Workbench Unification: Root + All Sub-Pages, Sub-Path Asset Safety & Sovereign @gui3/* Polish",
+  "strategy": "critical-path",
+  "worker_scope": "project",
+  "parent_issue": false,
+  "delivery": {
+    "merge": "quorum-auto",
+    "release_tag": "v0.10.1"
+  },
+  "planning_schemes": [
+    "contract-first",
+    "gui3-paired-atlas",
+    "release-readiness"
+  ],
+  "preserved_paths": [
+    "packages/*/AGENTS.md"
+  ],
+  "tasks": [
+    {
+      "key": "gui3-v0101-f1-laws-and-sovereign-names",
+      "issue": 188,
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:board-steward] F1 \u00b7 GUI3-LAW-001..010 constitution, sovereign renames and verify:negative",
+      "stage": "build",
+      "complexity": "M",
+      "paths": [
+        ".agent/CONSTITUTION.md",
+        "AGENTS.md",
+        "tools/governance/",
+        "packages/gui3-host-bridge/",
+        "packages/gui3-workbench/",
+        "packages/gui3-product-icons/",
+        "packages/gui3-graph/",
+        "packages/gui3-conventions-coverage/src/rules.json",
+        "config/package-catalog.json"
+      ],
+      "depends_on": [],
+      "acceptance": "node tools/governance/check-laws.mjs passes LAW-001..010; npm run verify:negative catches leaked-namespace, private-link and root-absolute-asset.",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ]
+    },
+    {
+      "key": "gui3-v0101-f2-full-tree-workbench",
+      "issue": 189,
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:gui3-workbench-builder] F2 \u00b7 One @gui3/workbench shell on every Pages route (Doc, Specimen and Receipt editor panes)",
+      "stage": "build",
+      "complexity": "L",
+      "paths": [
+        "packages/gui3-gallery/workbench/",
+        "tools/pages/",
+        "site/index.html",
+        "packages/gui3-atlas-framework/component-atlas/shell/"
+      ],
+      "depends_on": [
+        "gui3-v0101-f1-laws-and-sovereign-names"
+      ],
+      "acceptance": "npm run build:pages emits all 41 routes with 0 leaks and 0 private links; every leaf opens its Doc/Specimen/Receipt editor without console errors in both engines.",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ]
+    },
+    {
+      "key": "gui3-v0101-f3-domain-routes",
+      "issue": 190,
+      "tier": "L2",
+      "task_type": "feature",
+      "title": "[role:cone-builder] F3 \u00b7 Domain routes /icons-atlas/, /patterns-atlas/, /graph-atlas/ and /governance-atlas/",
+      "stage": "build",
+      "complexity": "S",
+      "paths": [
+        "packages/gui3-gallery/workbench/routes.mjs"
+      ],
+      "depends_on": [
+        "gui3-v0101-f2-full-tree-workbench"
+      ],
+      "acceptance": "The four routes return HTTP 200 inside the workbench and are part of the 38 canonical URLs.",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ]
+    },
+    {
+      "key": "gui3-v0101-f4-crawler-and-release",
+      "issue": 191,
+      "tier": "L3",
+      "task_type": "readiness",
+      "title": "[role:release-captain] F4 \u00b7 GUI3-LAW-010 38-route sub-path two-engine crawler, receipts, README screenshots and release",
+      "stage": "release",
+      "complexity": "L",
+      "paths": [
+        "tests/functional/pages-full-tree-crawler.test.mjs",
+        "receipts/",
+        "docs/assets/screenshots/",
+        "README.md",
+        "CHANGELOG.md",
+        "package.json"
+      ],
+      "depends_on": [
+        "gui3-v0101-f2-full-tree-workbench",
+        "gui3-v0101-f3-domain-routes"
+      ],
+      "acceptance": "npm run verify:pages-full-tree passes in Chromium and Firefox; receipts for v0.10.1 committed; v0.10.1 released; live Pages routes verified.",
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ]
+    }
+  ]
+}

@@ -17,16 +17,39 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { extname, join, posix, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { gunzipSync } from "node:zlib";
 
 const repoRoot = fileURLToPath(new URL("../../", import.meta.url));
 const workbenchDir = join(repoRoot, "packages/gui3-gallery/workbench");
 const { DEEP_LINKS, PACKAGES } = await import(pathToFileURL(join(workbenchDir, "routes.mjs")).href);
 const { breakoutPage } = await import(pathToFileURL(join(repoRoot, "packages/gui3-design-governance/src/rules.js")).href);
+const content = await import(pathToFileURL(join(repoRoot, "tools/pages/legacy-content.mjs")).href);
+const { ALL_LEAVES, LEAVES, countLeaks, unlinkUpstream, extractDoc, extractSpecimen, finishDoc, itemId, markdownToHtml, receiptSources, sovereign, unlinkPrivate, PRIVATE_LINK } = content;
 
-/** Every deep link and the package editor it opens. "" is the workbench root. */
-export const ROUTES = Object.freeze(Object.entries(DEEP_LINKS).map(([route, dir]) => ({
-  route, entry: route + "index.html", package: dir, title: PACKAGES.find(p => p.dir === dir).title,
-})));
+/** Every deep link (package editor) and every legacy `.html` leaf (editor input). "" is the workbench root. */
+// A directory whose index.html is itself a legacy leaf (workbench-reviewer/, master-detail/) opens that leaf's editor input.
+const leafAt = entry => ALL_LEAVES.find(l => l.route === entry && l.kind !== "package");
+/** The editor input a leaf URL opens: the guides page opens its first document. */
+function leafInput(l) {
+  if (l.kind === "package") return { title: l.title, kind: l.kind };
+  if (l.kind !== "guides") return { title: l.title, kind: l.kind, item: itemId(l.route) };
+  const [first] = JSON.parse(readFileSync(join(repoRoot, l.src), "utf8")).documents;
+  return { title: first.label, kind: "doc", item: sovereign(`${itemId("workbench-reviewer/guides")}-${first.id}`) };
+}
+const DIR_ROUTES = Object.entries(DEEP_LINKS).map(([route, dir]) => {
+  const leaf = leafAt(route + "index.html");
+  return leaf ? { route, entry: route + "index.html", package: dir, title: leaf.title, kind: leaf.kind, item: itemId(leaf.route) }
+    : { route, entry: route + "index.html", package: dir, title: PACKAGES.find(p => p.dir === dir).title, kind: "package" };
+});
+export const ROUTES = Object.freeze([
+  ...DIR_ROUTES,
+  ...ALL_LEAVES.filter(l => !DIR_ROUTES.some(d => d.entry === l.route)).map(l => ({ route: l.route, entry: l.route, package: l.pkg, ...leafInput(l) })),
+]);
+/** GUI3-LAW-010: the 38 canonical URLs (root, 15 domain sub-directories, 22 legacy `.html` leaves) the crawler must serve. */
+export const CANONICAL_ROUTES = Object.freeze(["",
+  "component-atlas/", "containers/", "forms-atlas/", "table-atlas/", "charts-atlas/", "tree-atlas/", "primitives-atlas/", "tokens-atlas/",
+  "qa-conformance/", "standards/", "icons-atlas/", "patterns-atlas/", "graph-atlas/", "governance-atlas/", "workbench-reviewer/",
+  ...LEAVES.map(l => l.route)]);
 /** The v0.9.0 atlas routes that must still resolve (now into the single workbench). */
 export const LEGACY_ROUTES = Object.freeze(["component-atlas/", "workbench-reviewer/", "containers/", "forms-atlas/", "table-atlas/", "charts-atlas/",
   "tree-atlas/", "primitives-atlas/", "tokens-atlas/", "qa-conformance/", "standards/", "master-detail/"]);
@@ -101,11 +124,169 @@ export function auditBundle(root) {
 
 const esc = text => String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-/** site/index.html with this route's relative asset base, data-route and title filled in. */
-export function routePage(template, route, title) {
-  const depth = route.split("/").filter(Boolean).length;
+/** site/index.html with this route's relative asset base, data-route, title and the content index filled in. */
+export function routePage(template, route, title, index = []) {
+  const depth = route.split("/").length - 1;
   const base = depth ? "../".repeat(depth) : "./";
-  return template.replaceAll("@@BASE@@", base).replaceAll("@@ROUTE@@", esc(route)).replaceAll("@@TITLE@@", esc(title));
+  return template.replaceAll("@@BASE@@", base).replaceAll("@@ROUTE@@", esc(route)).replaceAll("@@TITLE@@", esc(title))
+    .replace("@@CONTENT_INDEX@@", () => JSON.stringify(index).replace(/</g, "\\u003c"));
+}
+
+const writeJson = (file, value) => { mkdirSync(join(file, ".."), { recursive: true }); writeFileSync(file, JSON.stringify(value) + "\n"); };
+const readRepo = rel => readFileSync(join(repoRoot, rel), "utf8");
+
+/** Build every editor input (docs, specimens, receipts, standards records) into `content/` and return the explorer index. */
+async function buildContent(out) {
+  const index = [];
+  const add = (item, body) => {
+    index.push(item);
+    if (body) writeJson(join(out, "content", item.id + ".json"), { id: item.id, kind: item.kind, title: item.title, ...body });
+  };
+  for (const leaf of ALL_LEAVES) {
+    const id = itemId(leaf.route);
+    if (leaf.kind === "package") { index.push({ id, kind: "package", pkg: leaf.pkg, title: leaf.title, href: leaf.route }); continue; }
+    if (leaf.kind === "guides") {
+      const data = JSON.parse(readRepo(leaf.src));
+      data.documents.forEach((doc, at) => {
+        const href = at === 0 ? leaf.route : `${leaf.route}?doc=${encodeURIComponent(doc.id)}`;
+        const html = unlinkUpstream(doc.html);
+        add({ id: sovereign(`${itemId("workbench-reviewer/guides")}-${doc.id}`), kind: "doc", pkg: leaf.pkg, title: doc.label, href, group: "Reviewer guides" },
+          { ...finishDoc(unlinkPrivate(html), doc.title), source: doc.source });
+      });
+      continue;
+    }
+    let html, srcRel = leaf.src;
+    if (leaf.build) {
+      const [rel, fn] = leaf.build.split("#");
+      const tmp = join(out, ".build-" + id);
+      const mod = await import(pathToFileURL(join(repoRoot, rel)).href);
+      await mod[fn]({ outDir: tmp });
+      html = readFileSync(join(tmp, "index.html"), "utf8");
+      rmSync(tmp, { recursive: true, force: true });
+      srcRel = rel;
+    } else html = readRepo(leaf.src);
+    if (leaf.payloads) {
+      const payloads = JSON.parse(/<script type="application\/json" id="payloads">([\s\S]*?)<\/script>/.exec(html)[1]);
+      Object.entries(leaf.payloads).forEach(([key, title], at) => {
+        const doc = gunzipSync(Buffer.from(payloads[key], "base64")).toString("utf8");
+        const item = { id: at === 0 ? id : `${id}-${key}`, kind: "specimen", pkg: leaf.pkg, title: at === 0 ? leaf.title : title, href: at === 0 ? leaf.route : `${leaf.route}?view=${key}` };
+        add(item, { ...extractSpecimen(repoRoot, srcRel, doc), source: `${srcRel} (payload ${key})` });
+      });
+      continue;
+    }
+    const item = { id, kind: leaf.kind, pkg: leaf.pkg, title: leaf.title, href: leaf.route };
+    if (leaf.kind === "doc") {
+      const { assets, ...doc } = extractDoc(html, { title: leaf.title, repoRoot, srcRel, route: leaf.route });
+      for (const [file, target] of assets) { mkdirSync(join(out, target, ".."), { recursive: true }); copyFileSync(file, join(out, target)); }
+      add(item, { ...doc, source: leaf.src });
+    } else add(item, { ...extractSpecimen(repoRoot, srcRel, html), source: srcRel });
+  }
+  for (const r of receiptSources(repoRoot)) {
+    copyFileSync(join(repoRoot, r.src), (mkdirSync(join(out, r.path, ".."), { recursive: true }), join(out, r.path)));
+    const dir = r.path.split("/")[0] + "/";
+    index.push({ id: itemId(r.path), kind: "receipt", pkg: r.pkg, title: r.title, href: `${dir}?open=${itemId(r.path)}`, raw: r.path });
+  }
+  // /standards/: the Latest Standard release index and the package records, offline (no private github.com links).
+  const routesByRepo = new Map(ALL_LEAVES.filter(l => l.src).map(l => [l.src, l.route]));
+  const mdLink = href => {
+    if (/^https?:/i.test(href)) return PRIVATE_LINK.test(href) ? (PRIVATE_LINK.lastIndex = 0, null) : href;
+    const target = posix.normalize(posix.join("latest-standard", href.split("#")[0]));
+    return routesByRepo.get(target) ?? null;
+  };
+  const md = readRepo("latest-standard/00.-gui3-latest-standard-release-index.md");
+  add({ id: "standards-latest-index", kind: "doc", pkg: "gui3-standards", title: "Latest Standard release index", href: "standards/?open=standards-latest-index" },
+    { ...finishDoc(markdownToHtml(md, mdLink), "GUI3 Latest Standard release index"), source: "latest-standard/00.-gui3-latest-standard-release-index.md" });
+  const catalog = JSON.parse(readRepo("config/package-catalog.json"));
+  const rows = catalog.packages.map(p => `<tr><td><code>${esc(p.name)}</code></td><td>${esc(p.version)}</td><td>${esc(p.status ?? "")}</td><td>${(p.publicExports ?? []).map(e => `<code>${esc(e)}</code>`).join(" ")}</td><td><code class="g3doc-hash">${esc(p.packedSha256 ?? "—")}</code></td><td><code class="g3doc-hash">${esc(p.packageSha256 ?? "—")}</code></td></tr>`).join("");
+  add({ id: "standards-package-records", kind: "doc", pkg: "gui3-standards", title: "Package records and tarball SHA-256", href: "standards/?open=standards-package-records" },
+    { ...finishDoc(`<h1>Package records</h1><p>${catalog.packages.length} workspace packages from <code>config/package-catalog.json</code>: version, status, public exports and the SHA-256 of each reproducible packed tarball (<code>npm run pack:packages</code>). Tarballs are attached to each GitHub release.</p><h2>Records</h2><table><thead><tr><th scope="col">Package</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Exports</th><th scope="col">Packed .tgz SHA-256</th><th scope="col">Source SHA-256</th></tr></thead><tbody>${rows}</tbody></table>`, "Package records"), source: "config/package-catalog.json" });
+  return index;
+}
+
+// Bundle-time fixes for strings inside third-party specimen scripts and markup: [item id, text, replacement, why].
+export const SPECIMEN_PATCHES = Object.freeze([
+  ["containers-gui3-n07-container-atlas", "gui3-atlas-framework.html", "../component-atlas/", "the sibling Atlas Framework page is the Component Atlas editor"],
+  ["containers-gui3-n07-container-atlas", "gui3-containers-0.1.0-alpha.3.tgz", "../standards/?open=standards-package-records", "the alpha.3 tarball is not shipped; the package records list the released tarballs"],
+  ["workbench-reviewer-icons", "'atlas-workbench.html' + fragment", "'../icons-atlas/' + fragment", "the full icon workbench is the @gui3/icons atlas route"],
+  ["workbench-reviewer-icons", 'href="atlas-workbench.html"', 'href="../icons-atlas/"', "the full icon workbench is the @gui3/icons atlas route"],
+  ["containers-n07-keyboard-review", "gui3-containers-0.1.0-alpha.3.tgz", "../standards/?open=standards-package-records", "the alpha.3 tarball is not shipped"],
+]);
+
+/** Point every local link of a doc or specimen at something the bundle serves: a file, an editor input or a package
+ * route. Tarballs and archives go to the package records, other missing pages to the release index (docs unlink them). */
+function resolveContentLinks(out, index) {
+  const hrefs = new Set(index.map(i => i.href.split("?")[0]));
+  const served = (target) => {
+    const onDisk = join(out, ...target.split("/"));
+    return hrefs.has(target) || target in DEEP_LINKS || (existsSync(onDisk) && (statSync(onDisk).isFile() || existsSync(join(onDisk, "index.html"))));
+  };
+  for (const item of index) {
+    if (item.kind !== "doc" && item.kind !== "specimen") continue;
+    const file = join(out, "content", item.id + ".json");
+    const body = JSON.parse(readFileSync(file, "utf8"));
+    for (const [id, from, to, why] of SPECIMEN_PATCHES) if (id === item.id) {
+      const before = [body.html, ...(body.scripts ?? []).map(script => script.code)].join("\n");
+      if (!before.includes(from)) throw new Error(`specimen patch no longer matches ${id}: ${why}`);
+      body.html = body.html.replaceAll(from, to);
+      for (const script of body.scripts ?? []) script.code = script.code.replaceAll(from, to);
+    }
+    const dir = posix.dirname(item.href.split("?")[0]);
+    body.html = body.html.replace(/<a\b([^>]*?)\bhref="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/gi, (whole, pre, ref, post, text) => {
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\{\{|\$\{)/i.test(ref) || ref === "") return whole;
+      const path = ref.split("#")[0].split("?")[0];
+      if (!path) return whole;
+      const target = posix.normalize(posix.join(dir === "." ? "" : dir, decodeURIComponent(path)));
+      if (!target.startsWith("..") && served(target.replace(/^\.\/?/, ""))) return whole;
+      const fallback = /\.(?:tgz|zip|tar\.gz)$/i.test(path) ? "standards/?open=standards-package-records" : "standards/?open=standards-latest-index";
+      if (item.kind === "doc") return `<span class="g3doc-offline" title="Not part of the offline bundle: ${esc(ref)}">${text}</span>`;
+      return `<a${pre}href="{{gui3-base}}${fallback}"${post}>${text}</a>`;
+    });
+    writeFileSync(file, JSON.stringify(body) + "\n");
+  }
+}
+
+/** /data/atlas.json (Component Atlas records) and /data/packages.json (every @gui3/* package with version and SHA-256). */
+async function buildData(out) {
+  const registry = join(repoRoot, "packages/gui3-atlas-framework/component-atlas/shell/registry.mjs");
+  if (existsSync(registry)) {
+    const { records } = await import(pathToFileURL(registry).href);
+    writeFileSync(join(out, "data/atlas.json"), JSON.stringify({ schema: "gui3/pages-atlas/v1", records: records.map(r => ({ id: r.id, title: r.title, package: r.package,
+      version: r.version, exportName: r.exportName, region: r.region, source: r.source, tsx: r.tsx, states: r.states.map(s => ({ id: s.id, action: s.action, expected: s.expected })) })) }, null, 2) + "\n");
+  }
+  const catalog = JSON.parse(readRepo("config/package-catalog.json"));
+  writeFileSync(join(out, "data/packages.json"), JSON.stringify({ schema: "gui3/pages-packages/v2", packages: catalog.packages.map(p => ({ name: p.name, version: p.version,
+    status: p.status, directory: p.directory, packedSha256: p.packedSha256 ?? null, packageSha256: p.packageSha256 ?? null })) }, null, 2) + "\n");
+}
+
+/** GUI3-LAW-009: scrub every text file of the bundle and return what is left (must be nothing). */
+export function scrubBundle(root) {
+  const left = [];
+  for (const file of walk(root)) {
+    if (!/\.(html|css|js|mjs|json|txt|svg)$/.test(file)) continue;
+    const text = readFileSync(file, "utf8");
+    const next = sovereign(text);
+    if (next !== text) writeFileSync(file, next);
+    const rel = relative(root, file).split(sep).join("/");
+    if (countLeaks(rel) || countLeaks(next)) left.push(rel);
+  }
+  return left;
+}
+
+/** GUI3-LAW-009/010 audit over a built bundle: leaked names and private repository links. */
+export function auditSovereignty(root) {
+  const leaks = [], privateLinks = [];
+  for (const file of walk(root)) {
+    const rel = relative(root, file).split(sep).join("/");
+    if (countLeaks(rel)) leaks.push(`${rel}: file name`);
+    if (!/\.(html|css|js|mjs|json|txt|svg)$/.test(file)) continue;
+    const text = readFileSync(file, "utf8");
+    const n = countLeaks(text);
+    if (n) leaks.push(`${rel}: ${n} codeoss/vscode occurrence(s)`);
+    if (/\.(html|json)$/.test(file) && rel.startsWith("content/") || file.endsWith(".html")) {
+      for (const m of text.matchAll(/href=\\?"https:\/\/github\.com\/duongtu-codex\/Gui3-UIUX-Conventions\/(?:blob|tree)\/[^"\\]*/gi)) privateLinks.push(`${rel}: ${m[0].slice(6, 120)}`);
+    }
+  }
+  return { leaks, privateLinks };
 }
 
 export async function buildPages(out = join(repoRoot, "_site")) {
@@ -116,21 +297,28 @@ export async function buildPages(out = join(repoRoot, "_site")) {
   const { buildGalleryWorkbench } = await import(pathToFileURL(join(workbenchDir, "build.mjs")).href);
   await buildGalleryWorkbench({ outDir: join(out, "workbench") });
   const template = readFileSync(join(repoRoot, "site/index.html"), "utf8");
+  const index = await buildContent(out);
+  await buildData(out);
+  resolveContentLinks(out, index);
+  writeFileSync(join(out, "content/index.json"), JSON.stringify(index, null, 2) + "\n");
   for (const r of ROUTES) {
-    mkdirSync(join(out, r.route), { recursive: true });
-    writeFileSync(join(out, r.entry), routePage(template, r.route, r.title));
+    mkdirSync(join(out, r.entry, ".."), { recursive: true });
+    writeFileSync(join(out, r.entry), routePage(template, r.route, r.title, index));
   }
   const gallery = join(repoRoot, "packages/gui3-gallery");
   copyFileSync(join(gallery, "registry/index.registry.json"), join(out, "data/index.registry.json"));
   copyFileSync(join(gallery, "llms-full.txt"), join(out, "llms-full.txt"));
   for (const f of readdirSync(join(repoRoot, "receipts")).filter(f => f.endsWith(".json")).sort()) cpSync(join(repoRoot, "receipts", f), join(out, "data/receipts", f));
+  const leftover = scrubBundle(out);
   const audit = auditBundle(out);
-  const problems = [...audit.dead.map(d => `dead local link ${d}`), ...audit.forbidden.map(d => `forbidden CDN host ${d}`),
+  const sovereignty = auditSovereignty(out);
+  const problems = [...leftover.map(f => `GUI3-LAW-009 codeoss/vscode left in ${f}`), ...sovereignty.privateLinks.map(d => `GUI3-LAW-010 private repository link ${d}`),...audit.dead.map(d => `dead local link ${d}`), ...audit.forbidden.map(d => `forbidden CDN host ${d}`),
     ...audit.external.map(d => `external load-time reference ${d}`), ...audit.breakout.map(d => `GUI3-LAW-001 breakout page ${d}`)];
   if (problems.length) throw new Error(`Pages bundle has ${problems.length} problem(s):\n${problems.slice(0, 30).join("\n")}`);
   const files = [...walk(out)];
   const manifest = { schema: "gui3/pages-bundle/v2", version: JSON.parse(readFileSync(join(repoRoot, "package.json"), "utf8")).version,
-    shell: "single-workbench", routes: ROUTES.map(r => ({ route: "/" + r.route, package: r.package })), files: files.length + 1 };
+    shell: "single-workbench", routes: ROUTES.map(r => ({ route: "/" + r.route, package: r.package, kind: r.kind })),
+    canonical: CANONICAL_ROUTES.map(r => "/" + r), items: index.length, files: files.length + 1 };
   writeFileSync(join(out, "data/bundle.json"), JSON.stringify(manifest, null, 2) + "\n");
   return { out, ...manifest };
 }

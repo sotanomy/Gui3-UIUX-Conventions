@@ -39,11 +39,22 @@
       "cases": [
         { "id": "law007-coverage-complete", "kind": "positive", "command": "node packages/gui3-conventions-coverage/bin/gui3-coverage.mjs check" },
         { "id": "law007-unmapped-change", "kind": "fault", "command": "node --test packages/gui3-conventions-coverage/tests/coverage.test.mjs" } ] },
-    { "id": "GUI3-LAW-008", "title": "95/5 fork isolation and Drive PATCH-only sync", "owner": "@gui3/codeoss-app",
-      "paths": ["packages/gui3-codeoss-app/**", ".github/gdrive-sync.json", "tools/ops/**"],
+    { "id": "GUI3-LAW-008", "title": "95/5 fork isolation and Drive PATCH-only sync", "owner": "@gui3/workbench",
+      "paths": ["packages/gui3-workbench/**", ".github/gdrive-sync.json", "tools/ops/**"],
       "cases": [
-        { "id": "law008-seam-audit", "kind": "positive", "command": "node packages/gui3-codeoss-app/scripts/seam-audit.mjs" },
-        { "id": "law008-leaky-fork", "kind": "fault", "command": "node --test packages/gui3-codeoss-app/tests/app.test.mjs" },
-        { "id": "law008-drive-patch-only", "kind": "positive", "command": "node tools/governance/check-laws.mjs --law 8" } ] }
+        { "id": "law008-seam-audit", "kind": "positive", "command": "node packages/gui3-workbench/scripts/seam-audit.mjs" },
+        { "id": "law008-leaky-fork", "kind": "fault", "command": "node --test packages/gui3-workbench/tests/app.test.mjs" },
+        { "id": "law008-drive-patch-only", "kind": "positive", "command": "node tools/governance/check-laws.mjs --law 8" } ] },
+    { "id": "GUI3-LAW-009", "title": "Sovereign @gui3/* namespace purity", "owner": "@gui3/design-governance",
+      "paths": ["packages/*/package.json", "packages/*/node.graph.json", "packages/gui3-graph/graph.json", "config/package-catalog.json", "tools/governance/sovereign-names.mjs"],
+      "cases": [
+        { "id": "law009-namespace-clean", "kind": "positive", "command": "node tools/governance/check-laws.mjs --law 9" },
+        { "id": "law009-leaked-namespace", "kind": "fault", "command": "npm run verify:negative -- --fault leaked-namespace" } ] },
+    { "id": "GUI3-LAW-010", "title": "38-route sub-path full-tree Pages crawler", "owner": "@gui3/gallery",
+      "paths": ["tools/pages/**", "tests/functional/pages-full-tree-crawler.test.mjs", "packages/gui3-gallery/workbench/editor-inputs.tsx"],
+      "cases": [
+        { "id": "law010-full-tree-crawl", "kind": "positive", "command": "npm run verify:pages-full-tree" },
+        { "id": "law010-private-link", "kind": "fault", "command": "npm run verify:negative -- --fault private-link" },
+        { "id": "law010-root-absolute-asset", "kind": "fault", "command": "npm run verify:negative -- --fault root-absolute-asset" } ] }
   ]
 }

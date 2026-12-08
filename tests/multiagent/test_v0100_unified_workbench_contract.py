@@ -29,8 +29,8 @@ class V0100Tests(unittest.TestCase):
     def test_catalog_lists_23_packages(self):
         names = {p["name"] for p in read_json("config/package-catalog.json")["packages"]}
         self.assertEqual(len(names), 23)
-        for name in ("@gui3/graph", "@gui3/icons", "vscode-gui3-icons", "@gui3/gallery", "@gui3/codeoss-bridge",
-                     "@gui3/codeoss-app", "@gui3/workbench-reviewer", "@gui3/conventions-coverage", "@gui3/design-governance"):
+        for name in ("@gui3/graph", "@gui3/icons", "@gui3/product-icons", "@gui3/gallery", "@gui3/host-bridge",
+                     "@gui3/workbench", "@gui3/workbench-reviewer", "@gui3/conventions-coverage", "@gui3/design-governance"):
             self.assertIn(name, names)
 
     def test_site_is_one_workbench_without_breakout_markup(self):

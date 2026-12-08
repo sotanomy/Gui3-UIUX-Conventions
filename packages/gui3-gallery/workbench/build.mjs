@@ -55,7 +55,7 @@ export async function workbenchData() {
   const index = federateRegistries(repoRoot);
   const problems = verifyWorkspace(repoRoot).findings.map(({ layer, rule, path, line, message }) => ({ layer, rule, path, line, message }));
   return {
-    version: readJson(join(repoRoot, "package.json")).version, codeOss: graph.codeOss,
+    version: readJson(join(repoRoot, "package.json")).version, upstreamBaseline: graph.upstreamBaseline,
     tokens: tokens.map(t => ({ css: t.css, host: t.host ?? [] })),
     items: index.items.map(({ id, name, package: pkg, kind, import: imp2 }) => ({ id, name, package: pkg, kind, import: imp2 })),
     rules: RULES.rules.map(r => ({ id: r.id, title: r.title, owner: r.owner, cases: r.cases.length, positive: r.cases.filter(c => c.kind === "positive").length, fault: r.cases.filter(c => c.kind === "fault").length })),
@@ -70,8 +70,8 @@ export async function workbenchData() {
 function iconCss() {
   const glyphs = readJson(join(packages, "gui3-icons/src/catalog/glyphs.json"));
   const rules = glyphs.map(g => `.codicon-${g.n}::before,[data-g3i="${g.n}"]::before{content:"\\${g.h.slice(2).toLowerCase()}"}`);
-  return `@font-face{font-family:"codicon";font-display:block;src:url(custom-icons.woff2) format("woff2")}\n@font-face{font-family:"AtlasCustomIcons";font-display:block;src:url(custom-icons.woff2) format("woff2")}\n` +
-    `.codicon,[data-g3i]{font-family:"codicon";font-style:normal;font-weight:normal;line-height:1;display:inline-block;speak:never;-webkit-font-smoothing:antialiased;text-decoration:none}\n${rules.join("\n")}\n`;
+  return `@font-face{font-family:"custom-icons";font-display:block;src:url(custom-icons.woff2) format("woff2")}\n@font-face{font-family:"codicon";font-display:block;src:url(custom-icons.woff2) format("woff2")}\n@font-face{font-family:"AtlasCustomIcons";font-display:block;src:url(custom-icons.woff2) format("woff2")}\n` +
+    `.codicon,[data-g3i]{font-family:"custom-icons","codicon";font-style:normal;font-weight:normal;line-height:1;display:inline-block;speak:never;-webkit-font-smoothing:antialiased;text-decoration:none}\n${rules.join("\n")}\n`;
 }
 
 export async function buildGalleryWorkbench({ outDir = defaultOut } = {}) {

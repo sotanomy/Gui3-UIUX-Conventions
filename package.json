@@ -1,7 +1,7 @@
 {
   "name": "gui3-uiux-conventions",
   "private": true,
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "Developer commands for the GUI3 package source repository",
   "engines": {
     "node": ">=22.13.0"
@@ -16,7 +16,7 @@
     "package": "node tools/repository/package-workflow.mjs package",
     "verify:atlas": "npm --prefix packages/gui3-atlas-framework run test:atlas && node packages/gui3-atlas-framework/src/specimens/engineering/gov-cov-001.mjs",
     "verify:multiagent": "node tools/repository/run-python.mjs tests/multiagent/run_all.py",
-    "verify:all": "node tools/repository/package-workflow.mjs check && npm test && npm run verify:release:test && npm run verify:graph && npm run verify:gallery && npm run verify:negative && npm run verify:laws && npm run pack:packages -- --check && npm run verify:atlas && npm run verify:multiagent && npm run verify:functional && npm run verify:dom-journeys && npm run verify:playwright-two-engine && npm run verify:v090-gates && npm run verify:readme-screenshots && npm run build:pages && npm run test:pages && npm run verify:workbench",
+    "verify:all": "node tools/repository/package-workflow.mjs check && npm test && npm run verify:release:test && npm run verify:graph && npm run verify:gallery && npm run verify:negative && npm run verify:laws && npm run pack:packages -- --check && npm run verify:atlas && npm run verify:multiagent && npm run verify:functional && npm run verify:dom-journeys && npm run verify:playwright-two-engine && npm run verify:v090-gates && npm run verify:readme-screenshots && npm run build:pages && npm run test:pages && npm run verify:workbench && npm run verify:pages-full-tree",
     "verify:functional": "node --test tests/functional/consumer-tarball-smoke.test.mjs tests/functional/full-monorepo-functional.test.mjs",
     "verify:dom-journeys": "node --test packages/gui3-atlas-framework/tests/interactive-dom-journeys.test.mjs",
     "verify:playwright-two-engine": "node tools/qa/run-two-engine-uiux-and-screenshots.mjs --verify",
@@ -29,6 +29,7 @@
     "verify:negative": "node tools/governance/verify-negative.mjs",
     "verify:laws": "node tools/governance/check-laws.mjs && node packages/gui3-design-governance/bin/gui3-govern.mjs run && node packages/gui3-conventions-coverage/bin/gui3-coverage.mjs check",
     "verify:workbench": "node --test tests/functional/unified-workbench.test.mjs",
+    "verify:pages-full-tree": "node --test tests/functional/pages-full-tree-crawler.test.mjs",
     "verify:gallery": "node packages/gui3-tokens/scripts/build.mjs && node packages/gui3-gallery/scripts/build-registry.mjs --check && node packages/gui3-icons/scripts/write-registry.mjs --check",
     "pack:packages": "python3 -m tools.build.packages",
     "build:workbench": "node packages/gui3-gallery/workbench/build.mjs"

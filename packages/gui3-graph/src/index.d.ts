@@ -4,7 +4,7 @@ export interface NodeManifest {
   deliveryIndependent: boolean; links: Record<LinkKind, string[]>; registry: string | null;
 }
 export interface GraphNode extends NodeManifest { directory: string; title?: string; version?: string }
-export interface Graph { schema: 'gui3/graph/v1'; version: string; codeOss: string; nodes: GraphNode[] }
+export interface Graph { schema: 'gui3/graph/v1'; version: string; upstreamBaseline: string; nodes: GraphNode[] }
 export declare const NODE_ID: RegExp;
 export declare const LINK_KINDS: readonly LinkKind[];
 export declare const GROUPS: readonly string[];

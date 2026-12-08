@@ -25,26 +25,6 @@
       "description": "Themed high-density Apache ECharts wrappers (LineChart, BarChart, AreaChart, ScatterChart, Heatmap, Sparkline) for the GUI3 engineering workbench"
     },
     {
-      "name": "@gui3/codeoss-app",
-      "version": "0.1.0",
-      "directory": "packages/gui3-codeoss-app",
-      "node": "N16",
-      "group": "codeoss",
-      "registry": "packages/gui3-codeoss-app/registry/codeoss-app.registry.json",
-      "exports": 7,
-      "description": "GUI3 N16 Code-OSS 1.140.0 fork contribution: src/vs/workbench/contrib/gui3/ harness (view container, explorer view, EditorPane, commands) and the 95/5 core-seam diff auditor"
-    },
-    {
-      "name": "@gui3/codeoss-bridge",
-      "version": "0.1.0",
-      "directory": "packages/gui3-codeoss-bridge",
-      "node": "N15",
-      "group": "codeoss",
-      "registry": "packages/gui3-codeoss-bridge/registry/codeoss-bridge.registry.json",
-      "exports": 7,
-      "description": "GUI3 N15 Code-OSS bridge: mountReactRoot(): IDisposable, use*Service hooks, IContextKeyService keybinding firewall, ViewPane/EditorPane/AuxiliaryWindow adapters, .gui3-root CSS scoper and a web mock Code-OSS host"
-    },
-    {
       "name": "@gui3/containers",
       "version": "0.1.0",
       "directory": "packages/gui3-containers",
@@ -115,6 +95,16 @@
       "description": "GUI3 N00 package DAG: graph.json over N00-N16 and companion packages, JSON schemas, validate-graph --strict and the gui3-link CLI"
     },
     {
+      "name": "@gui3/host-bridge",
+      "version": "0.1.0",
+      "directory": "packages/gui3-host-bridge",
+      "node": "N15",
+      "group": "host",
+      "registry": "packages/gui3-host-bridge/registry/host-bridge.registry.json",
+      "exports": 7,
+      "description": "GUI3 N15 Code-OSS bridge: mountReactRoot(): IDisposable, use*Service hooks, IContextKeyService keybinding firewall, ViewPane/EditorPane/AuxiliaryWindow adapters, .gui3-root CSS scoper and a web mock Code-OSS host"
+    },
+    {
       "name": "@gui3/icons",
       "version": "6.5.2",
       "directory": "packages/gui3-icons",
@@ -153,6 +143,16 @@
       "registry": "packages/gui3-primitives/registry/primitives.registry.json",
       "exports": 23,
       "description": "GUI3 accessible, host-themed atomic controls for workbench surfaces"
+    },
+    {
+      "name": "@gui3/product-icons",
+      "version": "6.5.2",
+      "directory": "packages/gui3-product-icons",
+      "node": "C03",
+      "group": "companion",
+      "registry": "packages/gui3-product-icons/registry/product-icons.registry.json",
+      "exports": 5,
+      "description": "Code-OSS product icon theme and contributes.icons for the GUI3 N02 icon atlas; the font comes from @gui3/icons at build time (GUI3-LAW-003)."
     },
     {
       "name": "@gui3/qa",
@@ -215,6 +215,16 @@
       "description": "Headless input, overlay and focus mechanics for GUI3 workbenches"
     },
     {
+      "name": "@gui3/workbench",
+      "version": "0.1.0",
+      "directory": "packages/gui3-workbench",
+      "node": "N16",
+      "group": "host",
+      "registry": "packages/gui3-workbench/registry/workbench.registry.json",
+      "exports": 7,
+      "description": "GUI3 N16 Code-OSS 1.140.0 fork contribution: src/vs/workbench/contrib/gui3/ harness (view container, explorer view, EditorPane, commands) and the 95/5 core-seam diff auditor"
+    },
+    {
       "name": "@gui3/workbench-reviewer",
       "version": "0.4.3",
       "directory": "packages/gui3-workbench-reviewer",
@@ -223,16 +233,6 @@
       "registry": "packages/gui3-workbench-reviewer/registry/workbench-reviewer.registry.json",
       "exports": 9,
       "description": "GUI3 Workbench Reviewer 0.4.3 as a package: mountable EditorPane review suite (geometry contract, 256-pair WCAG contrast matrix over N03 tokens, --gui3-*/--vscode-* token map, reference guides)"
-    },
-    {
-      "name": "vscode-gui3-icons",
-      "version": "6.5.2",
-      "directory": "packages/vscode-gui3-icons",
-      "node": "C03",
-      "group": "companion",
-      "registry": "packages/vscode-gui3-icons/registry/vscode-gui3-icons.registry.json",
-      "exports": 5,
-      "description": "Code-OSS product icon theme and contributes.icons for the GUI3 N02 icon atlas; the font comes from @gui3/icons at build time (GUI3-LAW-003)."
     }
   ],
   "items": [
@@ -307,141 +307,6 @@
       "kind": "component",
       "import": "import { Sparkline } from \"@gui3/charts/Sparkline\";",
       "source": "packages/gui3-charts/src/Sparkline.tsx"
-    },
-    {
-      "id": "@gui3/codeoss-app/registerGui3Contribution",
-      "name": "registerGui3Contribution",
-      "package": "@gui3/codeoss-app",
-      "version": "0.1.0",
-      "kind": "mechanic",
-      "import": "import { registerGui3Contribution } from \"@gui3/codeoss-app\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-app/Gui3EditorInput",
-      "name": "Gui3EditorInput",
-      "package": "@gui3/codeoss-app",
-      "version": "0.1.0",
-      "kind": "editor-input",
-      "import": "import { Gui3EditorInput } from \"@gui3/codeoss-app\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-app/GUI3_CONFIGURATION",
-      "name": "GUI3_CONFIGURATION",
-      "package": "@gui3/codeoss-app",
-      "version": "0.1.0",
-      "kind": "configuration",
-      "import": "import { GUI3_CONFIGURATION } from \"@gui3/codeoss-app\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-app/seam-audit",
-      "name": "seam-audit",
-      "package": "@gui3/codeoss-app",
-      "version": "0.1.0",
-      "kind": "cli",
-      "import": "import { … } from \"@gui3/codeoss-app/seam-audit\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-bridge/mountReactRoot",
-      "name": "mountReactRoot",
-      "package": "@gui3/codeoss-bridge",
-      "version": "0.1.0",
-      "kind": "mechanic",
-      "import": "import { mountReactRoot } from \"@gui3/codeoss-bridge\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-bridge/useService",
-      "name": "useService",
-      "package": "@gui3/codeoss-bridge",
-      "version": "0.1.0",
-      "kind": "hook",
-      "import": "import { useService } from \"@gui3/codeoss-bridge\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-bridge/useCommandService",
-      "name": "useCommandService",
-      "package": "@gui3/codeoss-bridge",
-      "version": "0.1.0",
-      "kind": "hook",
-      "import": "import { useCommandService } from \"@gui3/codeoss-bridge\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-bridge/useThemeService",
-      "name": "useThemeService",
-      "package": "@gui3/codeoss-bridge",
-      "version": "0.1.0",
-      "kind": "hook",
-      "import": "import { useThemeService } from \"@gui3/codeoss-bridge\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-bridge/useStorageService",
-      "name": "useStorageService",
-      "package": "@gui3/codeoss-bridge",
-      "version": "0.1.0",
-      "kind": "hook",
-      "import": "import { useStorageService } from \"@gui3/codeoss-bridge\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-bridge/installKeybindingFirewall",
-      "name": "installKeybindingFirewall",
-      "package": "@gui3/codeoss-bridge",
-      "version": "0.1.0",
-      "kind": "mechanic",
-      "import": "import { installKeybindingFirewall } from \"@gui3/codeoss-bridge\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-bridge/ViewPaneAdapter",
-      "name": "ViewPaneAdapter",
-      "package": "@gui3/codeoss-bridge",
-      "version": "0.1.0",
-      "kind": "adapter",
-      "import": "import { ViewPaneAdapter } from \"@gui3/codeoss-bridge\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-bridge/EditorPaneAdapter",
-      "name": "EditorPaneAdapter",
-      "package": "@gui3/codeoss-bridge",
-      "version": "0.1.0",
-      "kind": "adapter",
-      "import": "import { EditorPaneAdapter } from \"@gui3/codeoss-bridge\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-bridge/AuxiliaryWindowAdapter",
-      "name": "AuxiliaryWindowAdapter",
-      "package": "@gui3/codeoss-bridge",
-      "version": "0.1.0",
-      "kind": "adapter",
-      "import": "import { AuxiliaryWindowAdapter } from \"@gui3/codeoss-bridge\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-bridge/scopeCss",
-      "name": "scopeCss",
-      "package": "@gui3/codeoss-bridge",
-      "version": "0.1.0",
-      "kind": "mechanic",
-      "import": "import { scopeCss } from \"@gui3/codeoss-bridge/scope-css\";",
-      "source": null
-    },
-    {
-      "id": "@gui3/codeoss-bridge/createMockHost",
-      "name": "createMockHost",
-      "package": "@gui3/codeoss-bridge",
-      "version": "0.1.0",
-      "kind": "fixture",
-      "import": "import { createMockHost } from \"@gui3/codeoss-bridge/mock-host\";",
-      "source": null
     },
     {
       "id": "@gui3/containers/SidebarViewFrame",
@@ -750,6 +615,105 @@
       "source": null
     },
     {
+      "id": "@gui3/host-bridge/mountReactRoot",
+      "name": "mountReactRoot",
+      "package": "@gui3/host-bridge",
+      "version": "0.1.0",
+      "kind": "mechanic",
+      "import": "import { mountReactRoot } from \"@gui3/host-bridge\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/host-bridge/useService",
+      "name": "useService",
+      "package": "@gui3/host-bridge",
+      "version": "0.1.0",
+      "kind": "hook",
+      "import": "import { useService } from \"@gui3/host-bridge\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/host-bridge/useCommandService",
+      "name": "useCommandService",
+      "package": "@gui3/host-bridge",
+      "version": "0.1.0",
+      "kind": "hook",
+      "import": "import { useCommandService } from \"@gui3/host-bridge\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/host-bridge/useThemeService",
+      "name": "useThemeService",
+      "package": "@gui3/host-bridge",
+      "version": "0.1.0",
+      "kind": "hook",
+      "import": "import { useThemeService } from \"@gui3/host-bridge\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/host-bridge/useStorageService",
+      "name": "useStorageService",
+      "package": "@gui3/host-bridge",
+      "version": "0.1.0",
+      "kind": "hook",
+      "import": "import { useStorageService } from \"@gui3/host-bridge\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/host-bridge/installKeybindingFirewall",
+      "name": "installKeybindingFirewall",
+      "package": "@gui3/host-bridge",
+      "version": "0.1.0",
+      "kind": "mechanic",
+      "import": "import { installKeybindingFirewall } from \"@gui3/host-bridge\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/host-bridge/ViewPaneAdapter",
+      "name": "ViewPaneAdapter",
+      "package": "@gui3/host-bridge",
+      "version": "0.1.0",
+      "kind": "adapter",
+      "import": "import { ViewPaneAdapter } from \"@gui3/host-bridge\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/host-bridge/EditorPaneAdapter",
+      "name": "EditorPaneAdapter",
+      "package": "@gui3/host-bridge",
+      "version": "0.1.0",
+      "kind": "adapter",
+      "import": "import { EditorPaneAdapter } from \"@gui3/host-bridge\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/host-bridge/AuxiliaryWindowAdapter",
+      "name": "AuxiliaryWindowAdapter",
+      "package": "@gui3/host-bridge",
+      "version": "0.1.0",
+      "kind": "adapter",
+      "import": "import { AuxiliaryWindowAdapter } from \"@gui3/host-bridge\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/host-bridge/scopeCss",
+      "name": "scopeCss",
+      "package": "@gui3/host-bridge",
+      "version": "0.1.0",
+      "kind": "mechanic",
+      "import": "import { scopeCss } from \"@gui3/host-bridge/scope-css\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/host-bridge/createMockHost",
+      "name": "createMockHost",
+      "package": "@gui3/host-bridge",
+      "version": "0.1.0",
+      "kind": "fixture",
+      "import": "import { createMockHost } from \"@gui3/host-bridge/mock-host\";",
+      "source": null
+    },
+    {
       "id": "@gui3/icons/Gui3Icon",
       "name": "Gui3Icon",
       "package": "@gui3/icons",
@@ -1036,6 +1000,33 @@
       "kind": "component",
       "import": "import { Popover } from \"@gui3/primitives/Popover\";",
       "source": "packages/gui3-primitives/src/Popover.tsx"
+    },
+    {
+      "id": "@gui3/product-icons/gui3-product-icons",
+      "name": "gui3-product-icons",
+      "package": "@gui3/product-icons",
+      "version": "6.5.2",
+      "kind": "product-icon-theme",
+      "import": "import { … } from \"@gui3/product-icons/product-icon-theme.json\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/product-icons/contributes.icons",
+      "name": "contributes.icons",
+      "package": "@gui3/product-icons",
+      "version": "6.5.2",
+      "kind": "codeoss-contribution",
+      "import": "import { … } from \"@gui3/product-icons/package.json\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/product-icons/gui3-product-icons-commercial",
+      "name": "gui3-product-icons-commercial",
+      "package": "@gui3/product-icons",
+      "version": "6.5.2",
+      "kind": "codeoss-contribution",
+      "import": "import { … } from \"@gui3/product-icons/icons-commercial.json\";",
+      "source": null
     },
     {
       "id": "@gui3/table/DataGrid",
@@ -2145,6 +2136,42 @@
       "source": null
     },
     {
+      "id": "@gui3/workbench/registerGui3Contribution",
+      "name": "registerGui3Contribution",
+      "package": "@gui3/workbench",
+      "version": "0.1.0",
+      "kind": "mechanic",
+      "import": "import { registerGui3Contribution } from \"@gui3/workbench\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/workbench/Gui3EditorInput",
+      "name": "Gui3EditorInput",
+      "package": "@gui3/workbench",
+      "version": "0.1.0",
+      "kind": "editor-input",
+      "import": "import { Gui3EditorInput } from \"@gui3/workbench\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/workbench/GUI3_CONFIGURATION",
+      "name": "GUI3_CONFIGURATION",
+      "package": "@gui3/workbench",
+      "version": "0.1.0",
+      "kind": "configuration",
+      "import": "import { GUI3_CONFIGURATION } from \"@gui3/workbench\";",
+      "source": null
+    },
+    {
+      "id": "@gui3/workbench/seam-audit",
+      "name": "seam-audit",
+      "package": "@gui3/workbench",
+      "version": "0.1.0",
+      "kind": "cli",
+      "import": "import { … } from \"@gui3/workbench/seam-audit\";",
+      "source": null
+    },
+    {
       "id": "@gui3/workbench-reviewer/WorkbenchReviewerPane",
       "name": "WorkbenchReviewerPane",
       "package": "@gui3/workbench-reviewer",
@@ -2169,33 +2196,6 @@
       "version": "0.4.3",
       "kind": "mechanic",
       "import": "import { checkGeometry } from \"@gui3/workbench-reviewer/geometry\";",
-      "source": null
-    },
-    {
-      "id": "vscode-gui3-icons/gui3-product-icons",
-      "name": "gui3-product-icons",
-      "package": "vscode-gui3-icons",
-      "version": "6.5.2",
-      "kind": "product-icon-theme",
-      "import": "import { … } from \"vscode-gui3-icons/vscode-product-icon-theme.json\";",
-      "source": null
-    },
-    {
-      "id": "vscode-gui3-icons/contributes.icons",
-      "name": "contributes.icons",
-      "package": "vscode-gui3-icons",
-      "version": "6.5.2",
-      "kind": "codeoss-contribution",
-      "import": "import { … } from \"vscode-gui3-icons/package.json\";",
-      "source": null
-    },
-    {
-      "id": "vscode-gui3-icons/vscode-gui3-icons-commercial",
-      "name": "vscode-gui3-icons-commercial",
-      "package": "vscode-gui3-icons",
-      "version": "6.5.2",
-      "kind": "codeoss-contribution",
-      "import": "import { … } from \"vscode-gui3-icons/vscode-icons-commercial.json\";",
       "source": null
     }
   ],
