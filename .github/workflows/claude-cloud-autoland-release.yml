@@ -233,6 +233,13 @@ jobs:
               python3 "$ENFORCER" --verify-branch --workspace . --base origin/main --head HEAD
           fi
 
+      - name: "Epic progress: verification started"
+        if: steps.prep.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
+        run: bash tools/ops/epic-progress.sh "verification suite started on the runner"
+
       - name: "Run Polyglot Verification Suite (Python unittest + Contract + Node 24)"
         if: steps.prep.outputs.skip != 'true'
         run: |
@@ -273,6 +280,13 @@ jobs:
             # Verification rewrites receipts/ and writes screenshots; land exactly the committed branch.
             git checkout -- . && git clean -fdq -- receipts .gui3-screenshots 2>/dev/null || true
           fi
+
+      - name: "Epic progress: verification passed"
+        if: steps.prep.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
+        run: bash tools/ops/epic-progress.sh "verification suite passed, landing on main"
 
       - name: "Synchronously Land Verified Branch onto main"
         id: land
@@ -534,6 +548,13 @@ jobs:
             PYTHONPATH="plugins/github-multiagent/skills/github-projects/scripts${PYTHONPATH:+:$PYTHONPATH}" python3 -m gh_multiagent doctor --strict --workspace .
           fi
 
+      - name: "Epic progress: building release"
+        if: steps.detect.outputs.should_release == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
+        run: bash tools/ops/epic-progress.sh "landed on main, building the reproducible release bundle"
+
       - name: "Build & Verify 2x Bit-Identical Reproducible Bundle (.zip + RELEASE-INFO.txt)"
         id: bundle
         if: steps.detect.outputs.should_release == 'true'
@@ -703,6 +724,13 @@ jobs:
               --title "$TAG" \
               --generate-notes
           fi
+
+      - name: "Epic progress: released"
+        if: steps.detect.outputs.should_release == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
+        run: bash tools/ops/epic-progress.sh "GitHub release ${{ steps.detect.outputs.tag }} published"
 
       - name: "Clean Project #7 Views (lean-extendable 4-view profile)"
         if: steps.detect.outputs.should_release == 'true'

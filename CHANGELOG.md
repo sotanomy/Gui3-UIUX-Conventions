@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.13.3 · Workflow stage progress comments on the release epic
+
+Plan: [`plans/v0.13.3-workflow-progress-comments.plan.json`](plans/v0.13.3-workflow-progress-comments.plan.json) on Personal GitHub Project #7 (milestone 21, epic #224, sub-issues #225 and #226).
+
+- **Long-running work reports to GitHub.** `claude-cloud-autoland-release.yml` now comments on the release epic (the `(Epic)` issue of the milestone titled `vX.Y.Z ·`) when verification starts, when it passes, when the release bundle is being built and when the release is published, through the best-effort `tools/ops/epic-progress.sh` (`continue-on-error`, never fails a release). The Pages deploy and the central hub Drive sync are generated from the plugin repo and report from there.
+
 ## v0.13.2 · Parallel verify on the laptop runners
 
 Plan: [`plans/v0.13.2-parallel-verify.plan.json`](plans/v0.13.2-parallel-verify.plan.json) on Personal GitHub Project #7.

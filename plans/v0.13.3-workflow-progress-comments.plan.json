@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "id": "gui3-v0133-workflow-progress-comments",
+  "goal": {
+    "id": "gui3-v0133-progress",
+    "outcome": "Ship GUI3 v0.13.3: the long-running autoland/release workflow posts stage progress (verification started and passed, building release, released) to the release epic issue, so long work is visible on GitHub (Tu's standing rule).",
+    "success": [
+      "tools/ops/epic-progress.sh posts best-effort stage comments on the milestone's (Epic) issue",
+      "claude-cloud-autoland-release.yml calls it at verification start, verification pass, release build and release published",
+      "v0.13.3 released with fresh two-engine receipts"
+    ]
+  },
+  "projects": [
+    7
+  ],
+  "project_roles": {
+    "delivery": 7,
+    "planning": 7
+  },
+  "board_profile": "lean-extendable",
+  "blueprint": "frontend-uiux",
+  "milestone": "v0.13.3 · Workflow stage progress comments on the release epic",
+  "strategy": "critical-path",
+  "worker_scope": "project",
+  "parent_issue": true,
+  "delivery": {
+    "merge": "quorum-auto",
+    "release_tag": "v0.13.3"
+  },
+  "planning_schemes": [
+    "top-down",
+    "bottom-up"
+  ],
+  "preserved_paths": [
+    "AGENTS.md",
+    ".agent/CONSTITUTION.md",
+    "packages/*/AGENTS.md",
+    "compatibility/gui3-containers-0.1.0-alpha.3/"
+  ],
+  "tasks": [
+    {
+      "key": "gui3-v0133-epic-progress-steps",
+      "tier": "L3",
+      "task_type": "defect",
+      "title": "[role:gui3-workbench-builder] Unit 1 · Autoland workflow posts stage progress to the release epic",
+      "stage": "build",
+      "complexity": "S",
+      "wave": 0,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "tools/ops/epic-progress.sh",
+        ".github/workflows/claude-cloud-autoland-release.yml"
+      ],
+      "depends_on": [],
+      "acceptance": "Four best-effort steps (continue-on-error) comment on the milestone epic: verification started, passed, building release, released; tests/multiagent passes."
+    },
+    {
+      "key": "gui3-v0133-release",
+      "tier": "L3",
+      "task_type": "defect",
+      "title": "[role:release-captain] Unit 2 · v0.13.3 receipts, CHANGELOG, version bump and release",
+      "stage": "release",
+      "complexity": "S",
+      "wave": 1,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "package.json",
+        "CHANGELOG.md",
+        "receipts/"
+      ],
+      "depends_on": [
+        "gui3-v0133-epic-progress-steps"
+      ],
+      "acceptance": "package.json 0.13.3, fresh Chromium and Firefox receipts, autoland releases v0.13.3."
+    }
+  ]
+}
