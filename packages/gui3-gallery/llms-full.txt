@@ -130,7 +130,7 @@ GUI3 feature-owned frames, tabbed panes, previews, dialogs and command surfaces
 
 N07 supplies the frame, pane layout, grouped content and overlay surfaces inside a GUI3 workbench. The consuming feature owns the selected subject, its data and its commands. The host supplies the available space, theme and density.
 
-Version 0.2.0 adds the eight Tier-1 Core Workbench containers (`WorkbenchShell`, `TitleBar`, `StatusBar`, `ActivityBar`, `DockPanel`, `EditorGroupContainer`, `ContextMenu`/`MenuBar` and `QuickPick`), for 21 registered runtime containers. Version 0.1.0 shipped the standalone React workbench package, including independent `CollapsibleSection` disclosures and `NestedActivityBar`. Alpha.3 added eight containers to the three available in alpha.2; shared workbenches combining Charts, Tree, Table or Forms continue to use `0.1.0-alpha.3`. Existing sidebar, sash and toolbar consumers can keep their imports and callbacks.
+Version 0.13.0 adds eight Tier-2 specialized workspace frames (29 registered runtime containers). Version 0.2.0 added the eight Tier-1 Core Workbench containers (`WorkbenchShell`, `TitleBar`, `StatusBar`, `ActivityBar`, `DockPanel`, `EditorGroupContainer`, `ContextMenu`/`MenuBar` and `QuickPick`), for 21 registered runtime containers. Version 0.1.0 shipped the standalone React workbench package, including independent `CollapsibleSection` disclosures and `NestedActivityBar`. Alpha.3 added eight containers to the three available in alpha.2; shared workbenches combining Charts, Tree, Table or Forms continue to use `0.1.0-alpha.3`. Existing sidebar, sash and toolbar consumers can keep their imports and callbacks.
 
 ## Install and use
 
@@ -202,7 +202,7 @@ Set `--gui3-sidebar-width` on the host to size the sidebar when an editor slot i
 
 The first slot occupies the logical inline-start edge. The separator points to that pane through `aria-controls`, announces its current width in CSS pixels and accepts pointer, touch and keyboard input. Left and Right arrows move 8 px. Shift increases the step to 32 px. Home and End select the current bounds. In a right-to-left workbench the arrows still move the sash in the direction pressed. Escape or loss of pointer capture cancels a drag. The parent retains selection and inspector state while the layout changes.
 
-Set `defaultSize` for an uncontrolled pane. An optional, workspace-specific `storageKey` remembers the last committed size in the owning window's local storage. Restricted storage falls back to memory. The N03 sidebar width and minimum supply the defaults. S
+Set `defaultSize` for an uncontrolled pane. An optional, workspace-specific `storageKey` remembers the last committed size in the owning window's local storage
 
 ### AGENTS.md
 
