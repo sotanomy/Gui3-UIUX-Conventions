@@ -119,7 +119,7 @@ test('A5 · retired list exists and inherited results name their source revision
   assert.ok(Array.isArray(coverage.retired));
   const [inherited] = coverage.inherited;
   assert.equal(inherited.revision, 'd436cd993b93df8c5ffd2c129410d8165bbd7369');
-  assert.equal(inherited.sha256, sha('control/iterations/0018/GUI3-Iteration-0018-Four-Executor-Prompts.md'), '0018 prompts changed since the inherited revision');
+  assert.equal(inherited.sha256, sha('archive/control/iterations/0018/GUI3-Iteration-0018-Four-Executor-Prompts.md'), '0018 prompts changed since the inherited revision');
   assert.deepEqual(inherited.states, records.flatMap(record => record.states.map(state => `${record.id}:${state.id}`)));
 });
 

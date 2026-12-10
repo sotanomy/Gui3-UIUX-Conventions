@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* UXB-SHL-001 & UXB-SHL-002: Shell container is an application region anchored on Body 1 (13px) */
+.monaco-workbench {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", system-ui, "Ubuntu", "Droid Sans", sans-serif;
+  font-size: var(--gui3-wb-fontSize-body1, 13px);
+  line-height: 1.4em;
+  color: var(--gui3-wb-foreground);
+  background-color: var(--gui3-wb-modernUI-shellBackground, var(--gui3-wb-titleBar-activeBackground));
+  box-sizing: border-box;
+  user-select: none;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  --gui3-wb-shadow-sm: 0 0 4px rgba(0, 0, 0, 0.08);
+  --gui3-wb-shadow-md: 0 0 6px rgba(0, 0, 0, 0.08);
+  --gui3-wb-shadow-lg: 0 0 12px rgba(0, 0, 0, 0.14);
+  --gui3-wb-shadow-xl: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.monaco-workbench.windows {
+  font-family: "Segoe WPC", "Segoe UI", system-ui, sans-serif;
+}
+
+.monaco-workbench.mac {
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+.monaco-workbench.linux {
+  font-family: system-ui, "Ubuntu", "Droid Sans", sans-serif;
+}
+
+.monaco-workbench.modern-ui {
+  --gui3-wb-shadow-active-tab: 0 0 0 0 transparent;
+  --gui3-wb-shadow-depth-x: 0 0 0 0 transparent;
+  --gui3-wb-shadow-depth-y: 0 0 0 0 transparent;
+  --gui3-wb-shadow-sm: 0 0 0 0 transparent;
+}
+
+.monaco-workbench .monaco-monospace {
+  font-family: "SF Mono", Menlo, Monaco, "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+
+/* Desktop Title Bar Window Controls (`titlebarpart.css` lines 250..325): 138px (3 x 46px) on Win/Linux, 70px on macOS */
+.window-controls-container {
+  display: flex;
+  flex-shrink: 0;
+  height: 100%;
+  align-items: center;
+  z-index: 40;
+}
+
+.window-controls-container.win-linux {
+  width: 138px;
+}
+
+.window-controls-container.mac-traffic {
+  width: 70px;
+  padding-left: 12px;
+  gap: 8px;
+}
+
+.window-controls-container > .window-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 46px;
+  height: 100%;
+  color: var(--gui3-wb-titleBar-activeForeground);
+  transition: background-color 0.08s ease, color 0.08s ease;
+}
+
+.monaco-workbench.vs-dark .window-controls-container > .window-icon:hover,
+.monaco-workbench.hc-black .window-controls-container > .window-icon:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.monaco-workbench.vs .window-controls-container > .window-icon:hover,
+.monaco-workbench.hc-light .window-controls-container > .window-icon:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.window-controls-container > .window-icon.window-close:hover {
+  background-color: rgba(232, 17, 35, 0.9) !important;
+  color: #ffffff !important;
+}
+
+/* VS Code 1.150.0 `modernUI/browser/media/frostedGlass.css`: 92% color-mix + 12px backdrop blur */
+@supports (backdrop-filter: blur(12px)) and (background-color: color-mix(in srgb, black 92%, transparent)) {
+  .monaco-workbench.modern-ui-frosted-glass:not(.hc-black):not(.hc-light) .vsc-frosted-overlay {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .monaco-workbench.modern-ui-frosted-glass:not(.hc-black):not(.hc-light) .vsc-frosted-quickinput {
+    background-color: color-mix(in srgb, var(--gui3-wb-quickInput-background) 92%, transparent) !important;
+  }
+  .monaco-workbench.modern-ui-frosted-glass:not(.hc-black):not(.hc-light) .vsc-frosted-menu {
+    background-color: color-mix(in srgb, var(--gui3-wb-menu-background) 92%, transparent) !important;
+  }
+  .monaco-workbench.modern-ui-frosted-glass:not(.hc-black):not(.hc-light) .vsc-frosted-notifications {
+    background-color: color-mix(in srgb, var(--gui3-wb-notifications-background) 92%, transparent) !important;
+  }
+  .monaco-workbench.modern-ui-frosted-glass:not(.hc-black):not(.hc-light) .vsc-frosted-dialog {
+    background-color: color-mix(in srgb, var(--gui3-wb-editorWidget-background) 92%, transparent) !important;
+  }
+}
+
+/* UXB-SCR-001 & modernUI.contribution.ts: MODERN_UI_SCROLLBAR_SIZE = 8px with 4px rounded sliders */
+.monaco-workbench ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.monaco-workbench ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.monaco-workbench ::-webkit-scrollbar-thumb {
+  background: var(--gui3-wb-scrollbarSlider-background);
+  border-radius: var(--gui3-wb-cornerRadius-small, 4px);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+.monaco-workbench ::-webkit-scrollbar-thumb:hover {
+  background: var(--gui3-wb-scrollbarSlider-hoverBackground);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+.monaco-workbench ::-webkit-scrollbar-thumb:active {
+  background: var(--gui3-wb-scrollbarSlider-activeBackground);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+.monaco-workbench ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* UXB-SHL-001: Root LayoutClasses driving CSS part visibility */
+.monaco-workbench.nosidebar .part.sidebar {
+  display: none !important;
+}
+.monaco-workbench.nomaineditorarea .part.editor {
+  display: none !important;
+}
+.monaco-workbench.nopanel .part.panel {
+  display: none !important;
+}
+.monaco-workbench.noauxiliarybar .part.auxiliarybar {
+  display: none !important;
+}
+.monaco-workbench.noactivitybar .part.activitybar {
+  display: none !important;
+}
+.monaco-workbench.nostatusbar .part.statusbar {
+  display: none !important;
+}
+
+/* UXB-SPL-001 & modernUI/sashHandles.css: Inter-panel Sash with persistent 3-dot grip in floating mode */
+.monaco-sash {
+  position: relative;
+  z-index: 35;
+  flex-shrink: 0;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.1s ease-out;
+}
+
+.monaco-sash.hover::before,
+.monaco-sash.active::before {
+  content: '';
+  position: absolute;
+  background-color: var(--gui3-wb-sash-hoverBorder);
+  border-radius: var(--gui3-wb-cornerRadius-xSmall, 2px);
+}
+
+.monaco-sash.vertical {
+  min-width: 4px;
+  cursor: ew-resize;
+}
+
+.monaco-sash.vertical.hover::before,
+.monaco-sash.vertical.active::before {
+  top: 2px;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+}
+
+.monaco-sash.horizontal {
+  min-height: 4px;
+  cursor: ns-resize;
+}
+
+.monaco-sash.horizontal.hover::before,
+.monaco-sash.horizontal.active::before {
+  left: 2px;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 2px;
+}
+
+.monaco-sash .sash-gripper {
+  opacity: 0.85;
+  transition: opacity 0.15s ease-out;
+  pointer-events: none;
+}
+
+.monaco-sash.hover .sash-gripper,
+.monaco-sash.active .sash-gripper,
+.monaco-workbench.modern-ui-compact .monaco-sash .sash-gripper {
+  opacity: 0;
+}
+
+/* modernUI/keyboardFocusOnly.css */
+.modern-ui :is(.part.sidebar, .part.panel, .part.auxiliarybar, .part.statusbar):focus:not(:focus-visible),
+.modern-ui :is(.part.sidebar, .part.panel, .part.auxiliarybar, .part.statusbar) :focus:not(:focus-visible) {
+  outline-color: transparent !important;
+}
+
+/* UXB-FOC-001: F6 Part Focus Ring highlight */
+.monaco-part-focused {
+  box-shadow: inset 0 0 0 1px var(--gui3-wb-focusBorder);
+}
+
+.monaco-focus-outline:focus-visible {
+  outline: 1px solid var(--gui3-wb-focusBorder);
+  outline-offset: -1px;
+}
+
+/* UXB-A11Y-001: Hidden ARIA live regions at off-screen offset -999em */
+.monaco-aria-container {
+  position: absolute;
+  left: -999em;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

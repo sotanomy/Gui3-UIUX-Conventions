@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// GOV-COV-001 gate for GUI3-UIUX-Containers (v0.11.0).
+// GOV-COV-001 gate for catalogs/uiux-containers (v0.11.0).
 //   node gov-cov-001-uiux-containers.mjs [--json]                 positive run: exit 0 when the catalog is complete and fresh
 //   node gov-cov-001-uiux-containers.mjs --fault FILE [--json]     apply a deliberate fault to the inputs; must exit non-zero
 // A fault module exports `apply(inputs)` and may return `{current: {relativePath: content}}` to replace generated output.

@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.14.0 · Clean 10-Directory Monorepo Restructure & 20 Separated Atlas-Gui3-* Demos on `workbench-1150`
+
+Plan: [`plans/v0.14.0-clean-monorepo-directory-restructure.plan.json`](plans/v0.14.0-clean-monorepo-directory-restructure.plan.json) on Personal GitHub Project #7 (milestone 22, epic #228, sub-issues #229 to #232). Built from the Carbon Track 06 source kit and Milestone 06-v0.14.0 atlas bundles on top of v0.13.3 (55f02dc).
+
+- **24 root directories become 10** (`archive`, `atlases`, `catalogs`, `config`, `docs`, `packages`, `plans`, `receipts`, `tests`, `tools`; dot-dirs `.agent .claude .codex .devcontainer .github`). `node tools/repository/restructure-v0140.mjs --apply` did the moves with `git mv`: `GUI3-UIUX-Containers/` to `catalogs/uiux-containers/`, `plans-specs/` to `docs/specs/`, `scripts/` to `tools/rag/`, `agents prompts skills` to `tools/workflows/`, loose `tests/test_*.py` to `tests/tooling/`, the r1 to r5 directories to `archive/`, `site/` to `atlases/site/`, and the duplicate `.agents/` and `proof-of-concepts-tracks/` were deleted. `npm run verify:layout` (the `--check` plus `tests/functional/repository-layout.test.mjs`) now runs inside `verify:laws`, `npm test` and `verify:all:parallel`.
+- **`@gui3/atlas-framework/workbench-1150`**: the 93 sovereign-scrubbed Track 02 VS Code 1.150.0 Desktop and Web Workbench modules under `--gui3-wb-*` tokens (0 `--vscode-*` leaks, one icon font authority in `@gui3/icons`); `core/` refreshed.
+- **20 separated atlases** (`atlases/apps/*` to `atlases/dist/Atlas-Gui3-*.html`, zero CDN, one `#gui3-workbench.gui3-root.g3af-frame` each): Suite Directory at `/`, Workbench-1150 Base, one studio per package group (icons, product-icons, table, ui-containers, primitives, charts, tree, forms, patterns, tokens, ux-core, graph, host-bridge, reviewer, qa-lint, governance-qa) and the RTL Waveform and 448G PAM6 SERDES Eye studios. They are not merged into one demo; Pages serves 19 `/atlases/<slug>/` routes plus `/` and `/legacy-workbench/`. `tests/qa/separated-atlases-playwright.test.mjs` covers all of them in Chromium and Firefox.
+- Root `package.json` is 0.14.0; the 23 `@gui3/*` packages stay at their v0.13.0 wave versions.
+
 ## v0.13.3 · Workflow stage progress comments on the release epic
 
 Plan: [`plans/v0.13.3-workflow-progress-comments.plan.json`](plans/v0.13.3-workflow-progress-comments.plan.json) on Personal GitHub Project #7 (milestone 21, epic #224, sub-issues #225 and #226).

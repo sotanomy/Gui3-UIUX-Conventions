@@ -51,7 +51,7 @@ def restore_archive(record, files, directory):
         for role, entry in files.items():
             name = entry["filename"]
             if role == "checksumReceipt":
-                shutil.copyfile(ROOT / "latest-standard/releases" / name, directory / name)
+                shutil.copyfile(ROOT / "archive/latest-standard/releases" / name, directory / name)
             else:
                 with (directory / name).open("xb") as out:
                     subprocess.run([*git, "cat-file", "blob", f"{sha}:archives/{name}"], stdout=out, check=True)

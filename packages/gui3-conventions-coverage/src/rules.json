@@ -3,7 +3,7 @@
   "standard": "GOV-COV-001",
   "rules": [
     { "id": "GUI3-LAW-001", "title": "Single Code-OSS workbench shell", "owner": "@gui3/gallery",
-      "paths": ["site/**", "tools/pages/**", "packages/gui3-gallery/workbench/**"],
+      "paths": ["atlases/**", "tools/pages/**", "packages/gui3-gallery/workbench/**"],
       "cases": [
         { "id": "law001-routes-mount-frame", "kind": "positive", "command": "npm run test:pages" },
         { "id": "law001-breakout-page", "kind": "fault", "command": "npm run verify:negative -- --fault breakout-page" } ] },
@@ -13,7 +13,7 @@
         { "id": "law002-validate-graph-strict", "kind": "positive", "command": "node packages/gui3-graph/scripts/validate-graph.mjs --strict" },
         { "id": "law002-missing-node-graph", "kind": "fault", "command": "npm run verify:negative -- --fault missing-node-graph" } ] },
     { "id": "GUI3-LAW-003", "title": "Single icon authority", "owner": "@gui3/icons",
-      "paths": ["packages/gui3-icons/**", "packages/**/*.woff2", "packages/**/*.css", "site/**"],
+      "paths": ["packages/gui3-icons/**", "packages/**/*.woff2", "packages/**/*.css", "atlases/**"],
       "cases": [
         { "id": "law003-one-font", "kind": "positive", "command": "node tools/governance/check-laws.mjs --law 3" },
         { "id": "law003-copied-font", "kind": "fault", "command": "node --test packages/gui3-design-governance/tests/governance.test.mjs" } ] },

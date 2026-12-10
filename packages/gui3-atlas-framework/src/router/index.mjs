@@ -11,8 +11,8 @@ import { engineeringSpecimens } from "../specimens/engineering/index.mjs";
 export { parseRoute, formatRoute, idKey, THEMES, THEME_CLASS };
 
 const PAIRED_ROOTS = {
-  latestStandard: "latest-standard/gui3-plans-specs/",
-  dev: "dev/",
+  latestStandard: "archive/latest-standard/gui3-plans-specs/",
+  dev: "archive/dev/",
 };
 
 /** Paired `Latest Standard` / `Dev` metadata for a package, as repository-relative directories. */

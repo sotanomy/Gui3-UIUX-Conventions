@@ -42,7 +42,7 @@ export function governedFiles(root) {
     if (existsSync(join(root, 'packages', name, 'atlas', 'pane.tsx'))) files.push(`packages/${name}/atlas/pane.tsx`);
   }
   for (const f of walk(join(root, 'packages', 'gui3-gallery', 'workbench'))) files.push(`packages/gui3-gallery/workbench/${f}`);
-  for (const f of walk(join(root, 'site'))) files.push(`site/${f}`);
+  for (const f of walk(join(root, 'atlases', 'site'))) files.push(`atlases/site/${f}`);
   return files;
 }
 
@@ -69,7 +69,7 @@ export function verifyWorkspace(root, { debt = null, constitution = '.agent/CONS
     findings.push(...suppressions(rel, text).filter(f => !(debt?.exceptions ?? []).some(e => e.path === f.path)).map(f => ({ layer: 6, ...f })));
   }
   // Layer 3: one icon font in packages/ and site/
-  for (const top of ['packages', 'site']) for (const f of walk(join(root, top))) findings.push(...copiedFont(`${top}/${f}`).map(x => ({ layer: 3, ...x })));
+  for (const top of ['packages', 'atlases/site']) for (const f of walk(join(root, top))) findings.push(...copiedFont(`${top}/${f}`).map(x => ({ layer: 3, ...x })));
   // Layer 3: uniform package blueprint
   for (const name of existsSync(join(root, 'packages')) ? readdirSync(join(root, 'packages')).sort() : []) {
     const dir = join(root, 'packages', name);

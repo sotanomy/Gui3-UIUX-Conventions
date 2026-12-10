@@ -1,18 +1,18 @@
 # Contributing
 
-Use [Ideas](ideas/) for proposals, [Dev](dev/) for candidate builds and evidence, and [Control](control/) to record a selection. Consumers find selected versions in [Latest Standard](latest-standard/).
+Use [Ideas](archive/ideas/) for proposals, [Dev](archive/dev/) for candidate builds and evidence, and [Control](archive/control/) to record a selection. Consumers find selected versions in [Latest Standard](archive/latest-standard/).
 
 ## Start or join an agent change
 
-Find the numbered folder for your objective on `main`. A new iteration starts with a plan-only commit, followed by one prompt and a pending output file for each active slot. Merge this planning PR before execution and give the executors links to their files at that merge SHA. [Iteration directory](control/iterations/) · [Planning skill and templates](skills/gui3-plan-and-dispatch/SKILL.md)
+Find the numbered folder for your objective on `main`. A new iteration starts with a plan-only commit, followed by one prompt and a pending output file for each active slot. Merge this planning PR before execution and give the executors links to their files at that merge SHA. [Iteration directory](archive/control/iterations/) · [Planning skill and templates](tools/workflows/skills/gui3-plan-and-dispatch/SKILL.md)
 
-In the work PR, include the completed `control/iterations/NNNN/outputs/SS.md` (or `control/iterations/NNNN/<follow-up>/outputs/SS.md`) with the implementation it describes. Record what the executor delivered, how it was checked and what remains. Link the assigned [`agent-task` Issue](.github/ISSUE_TEMPLATE/agent-task.yml) or [`proposal` Issue](.github/ISSUE_TEMPLATE/proposal.yml) with `Closes #N` (or `Refs #N` while work remains), verify the PR checks on the exact head commit, and merge with `--match-head-commit`. An independent slot may merge its own output earlier. The resulting files are readable on `main` and searchable after its automatic sync. [Repository agent instructions](AGENTS.md) · [GitHub work tracking and review](docs/github-work-tracking.md)
+In the work PR, include the completed `archive/control/iterations/NNNN/outputs/SS.md` (or `archive/control/iterations/NNNN/<follow-up>/outputs/SS.md`) with the implementation it describes. Record what the executor delivered, how it was checked and what remains. Link the assigned [`agent-task` Issue](.github/ISSUE_TEMPLATE/agent-task.yml) or [`proposal` Issue](.github/ISSUE_TEMPLATE/proposal.yml) with `Closes #N` (or `Refs #N` while work remains), verify the PR checks on the exact head commit, and merge with `--match-head-commit`. An independent slot may merge its own output earlier. The resulting files are readable on `main` and searchable after its automatic sync. [Repository agent instructions](AGENTS.md) · [GitHub work tracking and review](docs/github-work-tracking.md)
 
 Run `python3 -m unittest discover -s tests -p test_iteration_records.py` to check the directory index and paired slot files before publishing. GitHub runs the same check in the repository test suite.
 
 ## Choose the package
 
-Run `npm run packages` and open the manifest under `packages/gui3-*/`. For the owning specification, look under `plans-specs/`. A separately versioned reference Atlas can define an interaction without being the implementation deployed by the package. Check the selected version in [the catalog](config/package-catalog.json).
+Run `npm run packages` and open the manifest under `packages/gui3-*/`. For the owning specification, look under `docs/specs/`. A separately versioned reference Atlas can define an interaction without being the implementation deployed by the package. Check the selected version in [the catalog](config/package-catalog.json).
 
 Keep changes to the relevant source, its test and its demo. For UI work, exercise the keyboard path and focus return in the host that the package supports. Record the affected view and package version when updating release evidence.
 

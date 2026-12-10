@@ -1,0 +1,179 @@
+{
+  "schema_version": 2,
+  "id": "gui3-v0140-clean-monorepo-directory-restructure",
+  "goal": {
+    "id": "gui3-v0140-restructure",
+    "outcome": "Ship GUI3 v0.14.0 on Personal GitHub Project #7: consolidate 24 organic root directories into 10 canonical lowercase monorepo domains (archive, atlases, catalogs, config, docs, packages, plans, receipts, tests, tools) enforced by npm run verify:layout, upgrade @gui3/atlas-framework directly onto the Track 02 (1f2gkXffSaDUi_PMiEWggl4cOE9dywvY1) VS Code 1.150.0 Desktop & Web Workbench base (packages/gui3-atlas-framework/workbench-1150/), and publish 20 separated standalone zero-CDN Atlas-Gui3-* demos (19 routed under /atlases/ plus the / Suite Directory) under top-level atlases/ without merging demos into a monolith.",
+    "success": [
+      "Visible root directories shrink from 24 to 10 canonical lowercase domains (archive, atlases, catalogs, config, docs, packages, plans, receipts, tests, tools) enforced permanently in CI via npm run verify:layout.",
+      "@gui3/atlas-framework exports ./workbench-1150 built directly from Track 02 (02-poc-vscode-1150-desktop-workbench-react-vite) with TitlebarPart, DesktopWindowControls, AgentsDesktopWorkbench, AuxiliaryEditorWindowsHost, frosted Ctrl+K QuickInputHost, 8 official 1.150.0 themes, 583 behaviors, and 919 mechanics under sovereign --gui3-wb-* tokens.",
+      "All 20 Atlas-Gui3-* demos remain independent, separated Vite/React apps and standalone zero-CDN HTML bundles (/ Suite Directory plus 19 /atlases/<slug>/ routes covering all 23 @gui3/* packages and the RTL Waveform and 448G PAM6 SERDES Eye studios) - never merged into an all-in-one monolith demo.",
+      "All 10 GUI3-LAW gates, GOV-COV-001 negative faults, two-engine Chromium + Firefox Playwright/axe WCAG 2.2 AA QA (0 violations), 2x bit-identical v0.14.0 release, live GitHub Pages, and Drive PATCH sync succeed."
+    ]
+  },
+  "projects": [
+    7
+  ],
+  "project_roles": {
+    "delivery": 7,
+    "planning": 7
+  },
+  "board_profile": "lean-extendable",
+  "blueprint": "frontend-uiux",
+  "milestone": "v0.14.0 · Clean 10-Directory Monorepo Restructure & Track 02 1.150.0 Separated Atlases",
+  "strategy": "critical-path",
+  "worker_scope": "project",
+  "parent_issue": true,
+  "delivery": {
+    "merge": "quorum-auto",
+    "release_tag": "v0.14.0"
+  },
+  "planning_schemes": [
+    "bottom-up",
+    "incremental-migration",
+    "gov-cov-001-gate"
+  ],
+  "preserved_paths": [
+    "AGENTS.md",
+    ".agent/CONSTITUTION.md",
+    "packages/*/AGENTS.md",
+    "archive/compatibility/gui3-containers-0.1.0-alpha.3/"
+  ],
+  "tasks": [
+    {
+      "key": "gui3-v0140-unit-1-promote-atlases-and-catalogs",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:gui3-workbench-builder] Unit 1 · Promote Track 02 1.150.0 Workbench into @gui3/atlas-framework/workbench-1150, build 20 separated Atlas-Gui3-* demos in top-level atlases/, & migrate catalogs/uiux-containers/",
+      "stage": "build",
+      "complexity": "L",
+      "wave": 0,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "packages/gui3-atlas-framework/",
+        "atlases/",
+        "catalogs/",
+        "tools/pages/",
+        "tools/containers/",
+        "tools/build/__main__.py",
+        "packages/gui3-gallery/workbench/uiux-containers.tsx"
+      ],
+      "depends_on": [],
+      "acceptance": "Install sovereign-scrubbed Track 02 VS Code 1.150.0 Desktop & Web Workbench modules into packages/gui3-atlas-framework/workbench-1150/ (@gui3/atlas-framework/workbench-1150), keep all 20 Atlas-Gui3-* demos as separated standalone apps in top-level atlases/{apps,dist,scripts,site} (Suite Directory, Workbench-1150 Base, 17 package studios, RTL Waveform and SERDES Eye studios - zero merged monolith), remove superseded proof-of-concepts-tracks/, and git mv GUI3-UIUX-Containers/ to lowercase catalogs/uiux-containers/. Gate: `node --test tests/functional/uiux-containers-catalog.test.mjs`.",
+      "test_command": "node --test tests/functional/uiux-containers-catalog.test.mjs"
+    },
+    {
+      "key": "gui3-v0140-unit-2-consolidate-tools-docs-tests-archive",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:cone-builder] Unit 2 · Consolidate tools/{rag,workflows}, docs/specs, tests/tooling & archive/ heritage quarantine",
+      "stage": "build",
+      "complexity": "L",
+      "wave": 1,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "archive/",
+        "docs/",
+        "tools/rag/",
+        "tools/workflows/",
+        "tools/repository/",
+        "tests/tooling/",
+        "config/",
+        ".gitignore",
+        ".ragignore",
+        ".github/workflows/search-rag.yml",
+        ".github/workflows/sync-rag.yml"
+      ],
+      "depends_on": [
+        "gui3-v0140-unit-1-promote-atlases-and-catalogs"
+      ],
+      "acceptance": "Move scripts/ -> tools/rag/, {agents,prompts,skills}/ -> tools/workflows/, plans-specs/ -> docs/specs/, loose tests/test_*.py -> tests/tooling/, and {atlas/decision-r1,compatibility,control,dev,development,ideas,latest-standard,references,source-kits,plans/container-consistency} -> archive/. Update .gitignore (!atlases/dist/**), .ragignore, RAG workflows, and package-workflow.mjs; pass all 226 Python unit tests and 12 verify-release tests. Gate: `python3 -m unittest discover -s tools/repository/container-release -p 'test_*.py'`.",
+      "test_command": "python3 -m unittest discover -s tools/repository/container-release -p 'test_*.py'"
+    },
+    {
+      "key": "gui3-v0140-unit-3-layout-governance-and-laws",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:cone-builder] Unit 3 · Enforce 10-directory root layout gate (verify:layout), update GOV-COV-001 globs & repack 23 catalog digests",
+      "stage": "build",
+      "complexity": "M",
+      "wave": 2,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "tools/governance/",
+        "packages/gui3-design-governance/",
+        "packages/gui3-conventions-coverage/",
+        "tests/functional/repository-layout.test.mjs",
+        "tests/functional/github-pages-bundle.test.mjs",
+        "tests/functional/uiux-containers-catalog.test.mjs",
+        "tests/multiagent/test_v0100_unified_workbench_contract.py",
+        ".agent/CONSTITUTION.md",
+        "AGENTS.md",
+        "CONTRIBUTING.md"
+      ],
+      "depends_on": [
+        "gui3-v0140-unit-2-consolidate-tools-docs-tests-archive"
+      ],
+      "acceptance": "Wire npm run verify:layout (node tools/repository/restructure-v0140.mjs --check && node --test tests/functional/repository-layout.test.mjs) into verify:laws and verify:all:parallel. Update GUI3-LAW-001/003/007 globs to atlases/**, run python3 -m tools.build.packages --write-catalog, and pass GUI3-LAW-001..010 + verify:negative (8/8 faults caught). Gate: `node --test tests/functional/repository-layout.test.mjs`.",
+      "test_command": "node --test tests/functional/repository-layout.test.mjs"
+    },
+    {
+      "key": "gui3-v0140-unit-4-release-pages-and-drive-sync",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:release-captain] Unit 4 · Two-engine QA, README & repository-layout.md refresh, 2x bit-identical v0.14.0 release & Drive PATCH sync",
+      "stage": "release",
+      "complexity": "M",
+      "wave": 3,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "README.md",
+        "CHANGELOG.md",
+        "package.json",
+        "plans/",
+        "receipts/"
+      ],
+      "depends_on": [
+        "gui3-v0140-unit-3-layout-governance-and-laws"
+      ],
+      "acceptance": "Update README.md and docs/repository-layout.md with the v0.14.0 10-directory monorepo map, run full verify:all:parallel (Chromium + Firefox Playwright/axe QA across /, /atlases/*, and /legacy-workbench/), verify 2x bit-identical v0.14.0 release bundle, verify live GitHub Pages HTTP 200, PATCH Google Drive releases/latest + 00b Live Wave Ledger, and close Project #7 Epic + Sub-Issues to Done. Gate: `python3 -m unittest discover -s tests/multiagent -p 'test_*.py'`.",
+      "test_command": "python3 -m unittest discover -s tests/multiagent -p 'test_*.py'"
+    }
+  ]
+}

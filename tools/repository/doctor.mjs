@@ -629,7 +629,7 @@ function checkSearchBindings({ env = process.env, ghCheck } = {}) {
   }
 
   const hostedNote = ghCheck?.capable
-    ? 'scripts/rag_search.py can use hosted GitHub search via authenticated gh'
+    ? 'tools/rag/rag_search.py can use hosted GitHub search via authenticated gh'
     : 'offline work is unaffected';
   return {
     id: 'search-bindings',

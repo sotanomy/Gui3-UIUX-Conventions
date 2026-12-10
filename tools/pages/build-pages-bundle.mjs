@@ -193,12 +193,12 @@ async function buildContent(out) {
   const routesByRepo = new Map(ALL_LEAVES.filter(l => l.src).map(l => [l.src, l.route]));
   const mdLink = href => {
     if (/^https?:/i.test(href)) return PRIVATE_LINK.test(href) ? (PRIVATE_LINK.lastIndex = 0, null) : href;
-    const target = posix.normalize(posix.join("latest-standard", href.split("#")[0]));
+    const target = posix.normalize(posix.join("archive/latest-standard", href.split("#")[0]));
     return routesByRepo.get(target) ?? null;
   };
-  const md = readRepo("latest-standard/00.-gui3-latest-standard-release-index.md");
+  const md = readRepo("archive/latest-standard/00.-gui3-latest-standard-release-index.md");
   add({ id: "standards-latest-index", kind: "doc", pkg: "gui3-standards", title: "Latest Standard release index", href: "standards/?open=standards-latest-index" },
-    { ...finishDoc(markdownToHtml(md, mdLink), "GUI3 Latest Standard release index"), source: "latest-standard/00.-gui3-latest-standard-release-index.md" });
+    { ...finishDoc(markdownToHtml(md, mdLink), "GUI3 Latest Standard release index"), source: "archive/latest-standard/00.-gui3-latest-standard-release-index.md" });
   // /uiux-containers/: the GUI3-UIUX-Containers directory (v0.11.0), an editor input backed by data/uiux-containers.json.
   const dirInput = DIRECTORY_INPUTS["uiux-containers/"];
   index.push({ id: dirInput.item, kind: dirInput.kind, pkg: "gui3-containers", title: dirInput.title, href: "uiux-containers/" });
@@ -213,7 +213,7 @@ async function buildContent(out) {
 /** data/uiux-containers.json: GUI3-UIUX-Containers/containers-index.json in its LAW-009 deployed form. The upstream
  * collection key `codeoss` becomes `workbench` (label "Code-OSS"); entry IDs are scrubbed with the rest of the bundle. */
 export function uiuxContainersData() {
-  const index = JSON.parse(readRepo("GUI3-UIUX-Containers/containers-index.json"));
+  const index = JSON.parse(readRepo("catalogs/uiux-containers/containers-index.json"));
   const key = id => (id === "codeoss" ? "workbench" : id);
   const titles = { codeoss: "Code-OSS", design: "Design", trace: "Trace", communication: "Communication", engineering: "Engineering", artcraft: "ArtCraft", templates: "Templates" };
   const collections = Object.entries(index.summary.collections).map(([id, c]) => ({ id: key(id), title: titles[id] ?? id, ...c }));
@@ -312,17 +312,30 @@ export function auditSovereignty(root) {
  * the verified Track 05 builds (each is one zero-CDN VS Code 1.150.0-style workbench, GUI3-LAW-001: #gui3-workbench.gui3-root.g3af-frame).
  * The previous root reviewer workbench (all 66 reviewer docs) moves to /legacy-workbench/. */
 export const SEPARATED_ATLASES = Object.freeze([
-  { slug: "icons", file: "Atlas-01-Icons-and-Product-Icons.html", title: "Icons & Product-Icons" },
-  { slug: "table", file: "Atlas-02-Table-and-CSR-RegMap.html", title: "Table & CSR RegMap" },
-  { slug: "ui-containers", file: "Atlas-03-UI-Containers-727-and-Workbench.html", title: "727 UI-Containers & Workbench" },
-  { slug: "primitives-forms", file: "Atlas-04-Primitives-and-Forms.html", title: "Primitives & Forms" },
-  { slug: "charts", file: "Atlas-05-Charts-and-Telemetry.html", title: "Charts & Telemetry" },
-  { slug: "tree-patterns-graph", file: "Atlas-06-Tree-Patterns-Graph-and-Governance.html", title: "Tree, Patterns, Graph & Governance" },
+  { slug: "workbench-1150", file: "Atlas-Gui3-Workbench-1150-Base.html", title: "Workbench 1.150.0 Base" },
+  { slug: "icons", file: "Atlas-Gui3-Icons.html", title: "Icons" },
+  { slug: "product-icons", file: "Atlas-Gui3-Product-Icons.html", title: "Product Icons" },
+  { slug: "table", file: "Atlas-Gui3-Table.html", title: "Table" },
+  { slug: "ui-containers", file: "Atlas-Gui3-UI-Containers.html", title: "UI Containers" },
+  { slug: "primitives", file: "Atlas-Gui3-Primitives.html", title: "Primitives" },
+  { slug: "charts", file: "Atlas-Gui3-Charts.html", title: "Charts" },
+  { slug: "tree", file: "Atlas-Gui3-Tree.html", title: "Tree" },
+  { slug: "forms", file: "Atlas-Gui3-Forms.html", title: "Forms" },
+  { slug: "patterns", file: "Atlas-Gui3-Patterns.html", title: "Patterns" },
+  { slug: "tokens", file: "Atlas-Gui3-Tokens.html", title: "Tokens" },
+  { slug: "ux-core", file: "Atlas-Gui3-UX-Core.html", title: "UX Core" },
+  { slug: "graph", file: "Atlas-Gui3-Graph.html", title: "Graph" },
+  { slug: "host-bridge", file: "Atlas-Gui3-Host-Bridge.html", title: "Host Bridge" },
+  { slug: "reviewer", file: "Atlas-Gui3-Workbench-Reviewer.html", title: "Reviewer" },
+  { slug: "qa-lint", file: "Atlas-Gui3-QA-and-Lint.html", title: "QA & Lint" },
+  { slug: "governance-qa", file: "Atlas-Gui3-Governance-and-Laws.html", title: "Governance & Laws" },
+  { slug: "rtl-waveforms", file: "Atlas-Gui3-RTL-Waveform-Studio.html", title: "RTL Waveforms" },
+  { slug: "serdes-eye", file: "Atlas-Gui3-SERDES-Eye-Analyzer.html", title: "SERDES Eye" },
 ]);
-export const ATLAS_SOURCE_DIR = "proof-of-concepts-tracks/05-poc-gui3-v0130-whole-repo-enhancement-pack/dist";
+export const ATLAS_SOURCE_DIR = "atlases/dist";
 /** The legacy root: the same single workbench, route "", with its assets one level up (the page now lives at /legacy-workbench/). */
 const LEGACY_ROOT = "legacy-workbench/";
-const SUITE_BAR = (prefix) => `<div data-v0130-bridge="1" style="height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#181818;color:#e6edf3;font:600 11px/1 system-ui,sans-serif;border-bottom:1px solid #30363d"><span>GUI3 v0.13.0 SUITE (1.150.0 Core):</span><a href="${prefix}" style="color:#58a6ff">Suite Hub</a>${SEPARATED_ATLASES.map(a => `<a href="${prefix}atlases/${a.slug}/" style="color:#58a6ff">${esc(a.title)}</a>`).join("")}</div>`;
+const SUITE_BAR = (prefix) => `<div data-v0130-bridge="1" style="height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#181818;color:#e6edf3;font:600 11px/1 system-ui,sans-serif;border-bottom:1px solid #30363d"><span>GUI3 v0.14.0 SUITE (1.150.0 Core):</span><a href="${prefix}" style="color:#58a6ff">Suite Hub</a>${SEPARATED_ATLASES.map(a => `<a href="${prefix}atlases/${a.slug}/" style="color:#58a6ff">${esc(a.title)}</a>`).join("")}</div>`;
 function buildSeparatedAtlases(out, template, index) {
   const src = join(repoRoot, ATLAS_SOURCE_DIR);
   // 1. archive the legacy root workbench, then 2. install the hub at / and the atlases (the hub is also the /atlases/ index).
@@ -348,7 +361,7 @@ export async function buildPages(out = join(repoRoot, "_site")) {
   writeFileSync(join(out, ".nojekyll"), "");
   const { buildGalleryWorkbench } = await import(pathToFileURL(join(workbenchDir, "build.mjs")).href);
   await buildGalleryWorkbench({ outDir: join(out, "workbench") });
-  const template = readFileSync(join(repoRoot, "site/index.html"), "utf8");
+  const template = readFileSync(join(repoRoot, "atlases/site/index.html"), "utf8");
   const index = await buildContent(out);
   await buildData(out);
   resolveContentLinks(out, index);

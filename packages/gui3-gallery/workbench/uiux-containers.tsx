@@ -1,5 +1,5 @@
 // v0.11.0 (v0.13.0: 727 adopted UIC-* containers, 29/29 shells) · GUI3 UI-UX Containers directory (/uiux-containers/): an editor input of the single workbench (GUI3-LAW-001)
-// backed by data/uiux-containers.json (built from GUI3-UIUX-Containers/containers-index.json). Collection tabs, pattern
+// backed by data/uiux-containers.json (built from catalogs/uiux-containers/containers-index.json). Collection tabs, pattern
 // and status filters, a keyboard listbox of every container, `#container=<id>` hash persistence and a live Tier-1
 // playground that composes the real @gui3/containers@0.13.0 WorkbenchShell, TitleBar, ActivityBar, EditorGroupContainer,
 // DockPanel, StatusBar, ContextMenu/MenuBar and QuickPick.

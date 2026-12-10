@@ -81,11 +81,11 @@ def sha256(data: bytes) -> str:
 def uiux_containers(ref: str) -> dict:
     """v0.11.0+: the GUI3-UIUX-Containers summary (absent before the catalog existed)."""
     try:
-        summary = json.loads(blob(ref, "GUI3-UIUX-Containers/containers-index.json"))["summary"]
+        summary = json.loads(blob(ref, "catalogs/uiux-containers/containers-index.json"))["summary"]
     except subprocess.CalledProcessError:
         return {}
     return {"uiuxContainers": {
-        "catalog": "GUI3-UIUX-Containers/containers-index.json", "package": summary["package"],
+        "catalog": "catalogs/uiux-containers/containers-index.json", "package": summary["package"],
         "compatibility": summary["compatibility"], "n07Implemented": summary["n07Implemented"],
         "tier2PlannedV0120": summary["tier2PlannedV0120"], "canonicalShells": summary["canonicalShells"],
         "catalogTotal": summary["catalogTotal"], "referenceContainers": summary["referenceContainers"],

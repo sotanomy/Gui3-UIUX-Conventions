@@ -34,7 +34,7 @@ class V0100Tests(unittest.TestCase):
             self.assertIn(name, names)
 
     def test_site_is_one_workbench_without_breakout_markup(self):
-        html = (ROOT / "site/index.html").read_text(encoding="utf-8")
+        html = (ROOT / "atlases/site/index.html").read_text(encoding="utf-8")
         self.assertIn('class="gui3-root g3af-frame"', html)
         for banned in ('class="cards"', "<iframe", 'class="ic-', "max-width: 960px"):
             self.assertNotIn(banned, html)

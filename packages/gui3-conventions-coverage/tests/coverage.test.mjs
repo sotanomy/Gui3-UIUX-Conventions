@@ -18,7 +18,7 @@ test('fault: a rule without a fault case is reported', () => {
 test('globs: * is one segment, ** any depth', () => {
   assert.ok(globToRegExp('packages/*/node.graph.json').test('packages/gui3-tree/node.graph.json'));
   assert.ok(!globToRegExp('packages/*/node.graph.json').test('packages/a/b/node.graph.json'));
-  assert.ok(globToRegExp('site/**').test('site/index.html'));
+  assert.ok(globToRegExp('atlases/**').test('atlases/site/index.html'));
   assert.ok(globToRegExp('packages/**/*.woff2').test('packages/gui3-qa/fonts/x.woff2'));
 });
 
