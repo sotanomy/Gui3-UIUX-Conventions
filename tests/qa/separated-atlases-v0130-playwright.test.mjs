@@ -1,8 +1,8 @@
-// v0.12.0 · Separated Domain Atlases + Suite Hub (Track 04 promotion) in the Pages bundle, served at the GitHub Pages sub-path.
-// Per route (hub + 6 atlases) in Chromium and Firefox at 320/960/1440 CSS px: HTTP 200, 0 external requests, 0 console/page errors,
-// one .gui3-root.g3af-frame, no horizontal overflow, capture-phase Ctrl+K opens the Quick Open dialog (Escape closes it) and
-// axe WCAG 2.2 A/AA stays inside config/separated-atlases-axe-baseline.json (a ratchet over the known Carbon-source limitations:
-// it may only shrink). GUI3_WRITE_BASELINE=1 rewrites the baseline; GUI3_WRITE_RECEIPT=1 writes receipts/separated-atlases-v<version>.json.
+// v0.13.0 · Suite Hub at / + 6 separated Domain Atlases (Track 05 promotion) in the Pages bundle, served at the GitHub Pages sub-path.
+// Per route (/ and /atlases/*) in Chromium and Firefox at 320/960/1440 CSS px: HTTP 200, 0 external requests, 0 console/page errors,
+// one #gui3-workbench.gui3-root.g3af-frame (data-gui3-version 0.13.0), no horizontal overflow, capture-phase Ctrl+K opens the Quick Open
+// dialog (Escape closes it) and axe WCAG 2.2 A/AA reports ZERO violations (no ratchet). /legacy-workbench/ must still mount the reviewer workbench.
+// GUI3_WRITE_RECEIPT=1 writes receipts/separated-atlases-v<version>.json.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -21,12 +21,10 @@ const BASE = "/Gui3-UIUX-Conventions/";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".txt": "text/plain", ".svg": "image/svg+xml", ".png": "image/png" };
 const ENGINES = (process.env.GUI3_ATLAS_ENGINES || "chromium,firefox").split(",").map(s => s.trim()).filter(Boolean);
 const VERSION = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
-const BASELINE_FILE = join(root, "config/separated-atlases-axe-baseline.json");
-const ROUTES = [{ route: "atlases/", name: "hub" }, ...SEPARATED_ATLASES.map(a => ({ route: `atlases/${a.slug}/`, name: a.slug }))];
+const ROUTES = [{ route: "", name: "hub" }, { route: "atlases/", name: "atlases-index" }, ...SEPARATED_ATLASES.map(a => ({ route: `atlases/${a.slug}/`, name: a.slug }))];
 const WIDTHS = [320, 960, 1440];
 
 let tmp, out, server, origin;
-const found = {}; // name -> Set of "rule" ids seen across engines/widths
 const receipt = {};
 
 before(async () => {
@@ -51,14 +49,25 @@ before(async () => {
 after(async () => {
   await new Promise(done => server?.close(done));
   if (tmp) rmSync(tmp, { recursive: true, force: true });
-  const names = Object.fromEntries(Object.entries(found).map(([k, v]) => [k, [...v].sort()]));
-  if (process.env.GUI3_WRITE_BASELINE === "1") writeFileSync(BASELINE_FILE, JSON.stringify({ schema: "gui3/separated-atlases-axe-baseline/v1", note: "Known axe WCAG 2.2 A/AA rules per route in the verified Carbon v0.12.0-rc1 builds; the test fails on any rule not listed. Shrink only.", routes: names }, null, 2) + "\n");
   if (process.env.GUI3_WRITE_RECEIPT === "1" && Object.keys(receipt).length)
-    writeFileSync(join(root, `receipts/separated-atlases-v${VERSION}.json`), JSON.stringify({ schema: "gui3/separated-atlases-receipt/v1", release: `v${VERSION}`, mount: BASE, widths: WIDTHS, engines: receipt, axe_known_rules: names }, null, 2) + "\n");
+    writeFileSync(join(root, `receipts/separated-atlases-v${VERSION}.json`), JSON.stringify({ schema: "gui3/separated-atlases-receipt/v2", release: `v${VERSION}`, mount: BASE, widths: WIDTHS, axe_violations_allowed: 0, engines: receipt }, null, 2) + "\n");
+});
+
+test("primary / is the v0.13.0 Suite Hub; the legacy reviewer workbench and its 66 docs live at /legacy-workbench/", () => {
+  const hub = readFileSync(join(out, "index.html"), "utf8");
+  assert.ok(hub.includes('data-gui3-version="0.13.0"'));
+  assert.ok(hub.includes('id="gui3-workbench" class="gui3-root g3af-frame"'));
+  assert.ok(!hub.includes("--vscode-"), "GUI3-LAW-009: no --vscode- variables");
+  for (const slug of ["icons", "table", "ui-containers", "primitives-forms", "charts", "tree-patterns-graph"]) assert.ok(hub.includes(`atlases/${slug}/`), `hub links to /atlases/${slug}/`);
+  const legacy = readFileSync(join(out, "legacy-workbench/index.html"), "utf8");
+  assert.ok(legacy.includes('id="gui3-workbench" class="gui3-root g3af-frame"') && legacy.includes('src="../workbench/workbench.js"'));
+  assert.ok(existsSync(join(out, "workbench-reviewer/index.html")));
+  const index = JSON.parse(readFileSync(join(out, "content/index.json"), "utf8"));
+  assert.ok(index.length >= 66, `${index.length} reviewer content items (the 66 legacy docs, specimens and receipts)`);
 });
 
 for (const engine of ENGINES) {
-  test(`Separated atlases (${engine}): hub + 6 atlases offline, Ctrl+K quick open, axe ratchet`, { timeout: 300000 }, async () => {
+  test(`Suite Hub + 6 atlases (${engine}): offline, Ctrl+K quick open, 0 axe violations`, { timeout: 300000 }, async () => {
     const browser = await playwright[engine].launch();
     const rows = [];
     try {
@@ -82,8 +91,7 @@ for (const engine of ENGINES) {
           try { await page.waitForSelector('[role="dialog"][aria-modal="true"]', { state: "detached", timeout: 3000 }); } catch { problems.push("Escape did not close Quick Open"); }
           await page.addScriptTag({ content: AXE });
           const rules = await page.evaluate(() => axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }).then(r => r.violations.map(v => v.id)));
-          (found[name] ??= new Set());
-          rules.forEach(r => found[name].add(r));
+          rules.forEach(r => problems.push(`axe violation ${r}`));
           rows.push({ route: "/" + route, width, problems, axe_rules: rules });
           await page.close();
         }
@@ -92,9 +100,5 @@ for (const engine of ENGINES) {
     receipt[engine] = { browser_version: playwright[engine].name(), checks: rows.length, passed: rows.filter(r => !r.problems.length).length, rows };
     const failed = rows.filter(r => r.problems.length);
     assert.deepEqual(failed, [], JSON.stringify(failed.slice(0, 3)));
-    if (process.env.GUI3_WRITE_BASELINE !== "1") {
-      const base = JSON.parse(readFileSync(BASELINE_FILE, "utf8")).routes;
-      for (const r of rows) for (const rule of r.axe_rules) assert.ok((base[ROUTES.find(x => "/" + x.route === r.route).name] ?? []).includes(rule), `${r.route} @${r.width}: new axe rule ${rule}`);
-    }
   });
 }

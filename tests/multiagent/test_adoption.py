@@ -53,9 +53,9 @@ class AdoptionTest(unittest.TestCase):
     def test_baseline_package_versions_are_preserved(self):
         catalog = read_json("config/package-catalog.json")
         versions = {p["name"]: p["version"] for p in catalog["packages"]}
-        self.assertEqual(versions["@gui3/containers"], "0.2.0")  # v0.11.0: Tier-1 Core Workbench containers; shared hosts stay alpha.3
-        self.assertEqual(versions["@gui3/echarts-offline-bridge"], "5.6.1")
-        self.assertEqual(versions["@gui3/atlas-framework"], "0.1.0-alpha.1")
+        self.assertEqual(versions["@gui3/containers"], "0.13.0")  # v0.13.0 wave; shared hosts stay alpha.3
+        self.assertEqual(versions["@gui3/echarts-offline-bridge"], "5.6.2")
+        self.assertEqual(versions["@gui3/atlas-framework"], "0.13.0")
         host = next(c for c in catalog["compatibility"] if c["name"] == "@gui3/containers")
         self.assertEqual(host["version"], "0.1.0-alpha.3")
         self.assertEqual(sorted(host["usedBy"]), ["@gui3/charts", "@gui3/forms", "@gui3/table", "@gui3/tree"])

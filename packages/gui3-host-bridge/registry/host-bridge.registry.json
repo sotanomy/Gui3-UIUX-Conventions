@@ -2,20 +2,67 @@
   "schemaVersion": 1,
   "node": "N15",
   "package": "@gui3/host-bridge",
-  "version": "0.1.0",
+  "version": "0.13.0",
   "upstreamBaseline": "1.140.0",
   "stage": "developer-candidate",
   "entries": [
-    { "name": "mountReactRoot", "entry": ".", "kind": "mechanic", "returns": "IDisposable" },
-    { "name": "useService", "entry": ".", "kind": "hook" },
-    { "name": "useCommandService", "entry": ".", "kind": "hook" },
-    { "name": "useThemeService", "entry": ".", "kind": "hook" },
-    { "name": "useStorageService", "entry": ".", "kind": "hook" },
-    { "name": "installKeybindingFirewall", "entry": ".", "kind": "mechanic", "contextKey": "gui3.focus" },
-    { "name": "ViewPaneAdapter", "entry": ".", "kind": "adapter" },
-    { "name": "EditorPaneAdapter", "entry": ".", "kind": "adapter" },
-    { "name": "AuxiliaryWindowAdapter", "entry": ".", "kind": "adapter" },
-    { "name": "scopeCss", "entry": "./scope-css", "kind": "mechanic", "scope": ".gui3-root" },
-    { "name": "createMockHost", "entry": "./mock-host", "kind": "fixture" }
+    {
+      "name": "mountReactRoot",
+      "entry": ".",
+      "kind": "mechanic",
+      "returns": "IDisposable"
+    },
+    {
+      "name": "useService",
+      "entry": ".",
+      "kind": "hook"
+    },
+    {
+      "name": "useCommandService",
+      "entry": ".",
+      "kind": "hook"
+    },
+    {
+      "name": "useThemeService",
+      "entry": ".",
+      "kind": "hook"
+    },
+    {
+      "name": "useStorageService",
+      "entry": ".",
+      "kind": "hook"
+    },
+    {
+      "name": "installKeybindingFirewall",
+      "entry": ".",
+      "kind": "mechanic",
+      "contextKey": "gui3.focus"
+    },
+    {
+      "name": "ViewPaneAdapter",
+      "entry": ".",
+      "kind": "adapter"
+    },
+    {
+      "name": "EditorPaneAdapter",
+      "entry": ".",
+      "kind": "adapter"
+    },
+    {
+      "name": "AuxiliaryWindowAdapter",
+      "entry": ".",
+      "kind": "adapter"
+    },
+    {
+      "name": "scopeCss",
+      "entry": "./scope-css",
+      "kind": "mechanic",
+      "scope": ".gui3-root"
+    },
+    {
+      "name": "createMockHost",
+      "entry": "./mock-host",
+      "kind": "fixture"
+    }
   ]
 }

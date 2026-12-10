@@ -1,0 +1,580 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gui3-wb-scrollbarSlider-background, rgba(121, 121, 121, 0.4)) transparent;
+}
+
+/* VS Code 1.150.0 Workbench Root + GUI3 Sovereign Token Aliasing (GUI3-LAW-009) */
+.monaco-workbench.gui3-root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", system-ui, "Ubuntu", "Droid Sans", sans-serif;
+  font-size: var(--gui3-wb-fontSize-body1, 13px);
+  line-height: 1.4;
+  color: var(--gui3-wb-foreground);
+  background-color: var(--gui3-wb-modernUI-shellBackground, var(--gui3-wb-titleBar-activeBackground));
+
+  /* Sovereign @gui3/tokens mapped strictly to VS Code 1.150.0 CSS variables */
+  --gui3-icon-size: 16px;
+  --gui3-icon-compact-size: 12px;
+  --gui3-icon-status-size: 14px;
+  --gui3-activity-icon-size: 24px;
+  --gui3-action-target-size: 24px;
+  --gui3-space-1: 2px;
+  --gui3-space-2: 4px;
+  --gui3-space-3: 8px;
+  --gui3-radius-control: 4px;
+  --gui3-focus-width: 1px;
+  --gui3-focus-ring: var(--gui3-wb-focusBorder, #005fb8);
+  --gui3-link-fg: var(--gui3-wb-textLink-foreground, #3794ff);
+  --gui3-muted-fg: var(--gui3-wb-descriptionForeground, #8b949e);
+  --gui3-success-fg: var(--gui3-wb-testing-iconPassed, #73c991);
+  --gui3-warning-fg: var(--gui3-wb-problemsWarningIcon-foreground, #cca700);
+  --gui3-marvell-fg: #e63946;
+  --gui3-hover-bg: var(--gui3-wb-toolbar-hoverBackground, rgba(90, 93, 94, 0.31));
+  --gui3-hover-fg: var(--gui3-wb-foreground);
+  --gui3-disabled-fg: var(--gui3-wb-disabledForeground, rgba(139, 148, 158, 0.5));
+}
+
+.monaco-workbench.windows {
+  font-family: "Segoe WPC", "Segoe UI", system-ui, sans-serif;
+}
+.monaco-workbench.mac {
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+.monaco-workbench.linux {
+  font-family: system-ui, "Ubuntu", "Droid Sans", sans-serif;
+}
+
+.monaco-monospace {
+  font-family: "SF Mono", Menlo, Monaco, "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+
+/* Authentic VS Code 1.150.0 Scrollbars (Vertical & Horizontal: 8px floating rounded / 10px compact classic) */
+.monaco-workbench * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gui3-wb-scrollbarSlider-background, rgba(121, 121, 121, 0.4)) transparent;
+}
+.monaco-workbench ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+}
+.monaco-workbench.modern-ui-compact ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.monaco-workbench ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.monaco-workbench ::-webkit-scrollbar-thumb {
+  background-color: var(--gui3-wb-scrollbarSlider-background, rgba(121, 121, 121, 0.4));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.monaco-workbench.modern-ui-compact ::-webkit-scrollbar-thumb {
+  border-radius: 0;
+  border: 0;
+  background-clip: border-box;
+}
+.monaco-workbench ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--gui3-wb-scrollbarSlider-hoverBackground, rgba(100, 100, 100, 0.7));
+}
+.monaco-workbench ::-webkit-scrollbar-thumb:active {
+  background-color: var(--gui3-wb-scrollbarSlider-activeBackground, rgba(191, 191, 191, 0.4));
+}
+.monaco-workbench ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* @gui3/icons@6.5.2 Canonical Glyph Rules */
+.codicon,
+.gui3-icon {
+  font-family: "AtlasCustomIcons", "codicon";
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1em;
+  block-size: 1em;
+  flex: none;
+  font-size: var(--gui3-icon-px, var(--atlas-slot-size, var(--gui3-icon-size, 16px)));
+  line-height: 1;
+  vertical-align: middle;
+}
+.gui3-icon[data-gui3-icon-slot="standard"] { --atlas-slot-size: var(--gui3-icon-size, 16px); }
+.gui3-icon[data-gui3-icon-slot="compact"] { --atlas-slot-size: var(--gui3-icon-compact-size, 12px); }
+.gui3-icon[data-gui3-icon-slot="status"] { --atlas-slot-size: var(--gui3-icon-status-size, 14px); }
+.gui3-icon[data-gui3-icon-slot="activity"] { --atlas-slot-size: var(--gui3-activity-icon-size, 24px); }
+.gui3-tone-accent { color: var(--gui3-link-fg); }
+.gui3-tone-marvell { color: var(--gui3-marvell-fg); }
+.gui3-tone-muted { color: var(--gui3-muted-fg); }
+.gui3-tone-success { color: var(--gui3-success-fg); }
+.gui3-tone-warning { color: var(--gui3-warning-fg); }
+.codicon-modifier-spin { animation: gui3-icon-spin 1.5s linear infinite; }
+@keyframes gui3-icon-spin { to { transform: rotate(1turn); } }
+
+.gui3-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.gui3-icon-btn:hover:enabled {
+  background: var(--gui3-hover-bg);
+  color: var(--gui3-hover-fg);
+}
+.gui3-icon-btn:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 1px solid var(--gui3-wb-focusBorder, #005fb8);
+  outline-offset: -1px;
+}
+
+/* Title Bar & Window Controls (1.150.0 exact geometry: 38px floating / 35px compact, 138px Win/Linux, 70px macOS) */
+.wb-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: 0;
+  background-color: var(--gui3-wb-titleBar-activeBackground);
+  color: var(--gui3-wb-titleBar-activeForeground);
+  border-bottom: 1px solid var(--gui3-wb-titleBar-border, transparent);
+  z-index: 30;
+}
+.window-controls-win {
+  display: flex;
+  width: 138px;
+  height: 100%;
+  flex-shrink: 0;
+}
+.window-control-win-btn {
+  width: 46px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.window-control-win-btn:hover {
+  background: rgba(128, 128, 128, 0.2);
+}
+.window-control-win-btn.close:hover {
+  background: #e81123;
+  color: #ffffff;
+}
+.window-controls-mac {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 70px;
+  padding-left: 12px;
+  flex-shrink: 0;
+}
+.mac-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  padding: 0;
+  cursor: pointer;
+}
+
+.wb-command-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 240px;
+  max-width: 520px;
+  width: 38vw;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--gui3-wb-commandCenter-border, rgba(128, 128, 128, 0.28));
+  background: var(--gui3-wb-commandCenter-background, rgba(128, 128, 128, 0.12));
+  color: var(--gui3-wb-commandCenter-foreground, var(--gui3-wb-titleBar-activeForeground));
+  font-size: 12px;
+  cursor: pointer;
+}
+.wb-command-center:hover {
+  background: var(--gui3-wb-commandCenter-activeBackground, rgba(128, 128, 128, 0.2));
+  border-color: var(--gui3-wb-commandCenter-activeBorder, var(--gui3-wb-focusBorder));
+}
+
+/* Main Workbench Grid: Floating 2026 Cards (8px radius, 4px spacing) vs Compact Classic (0px seam) */
+.wb-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  padding: var(--wb-outer-pad, 0 4px 4px 4px);
+  gap: 0;
+}
+.wb-card {
+  border-radius: var(--wb-card-radius, 8px);
+  border: 1px solid var(--wb-card-border, rgba(128, 128, 128, 0.18));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.monaco-workbench.modern-ui-compact .wb-body {
+  --wb-outer-pad: 0;
+}
+.monaco-workbench.modern-ui-compact .wb-card {
+  border-radius: 0;
+}
+
+/* Activity Bar Rail (48px) */
+.wb-activitybar {
+  width: 48px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  background: var(--gui3-wb-modernActivityBar-background, var(--gui3-wb-activityBar-background));
+  color: var(--gui3-wb-activityBar-foreground);
+}
+.wb-act-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--gui3-wb-activityBar-inactiveForeground, rgba(204, 204, 204, 0.6));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.wb-act-btn:hover {
+  color: var(--gui3-wb-activityBar-foreground);
+  background: var(--gui3-wb-modernActivityBarItem-hoverBackground, rgba(128, 128, 128, 0.15));
+}
+.wb-act-btn.active {
+  color: var(--gui3-wb-modernActivityBarItem-activeForeground, var(--gui3-wb-activityBar-foreground));
+  background: var(--gui3-wb-modernActivityBarItem-activeBackground, rgba(128, 128, 128, 0.18));
+}
+.wb-act-btn.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--gui3-wb-activityBar-activeBorder, var(--gui3-wb-focusBorder, #005fb8));
+}
+.wb-act-badge {
+  position: absolute;
+  right: 2px;
+  bottom: 3px;
+  min-width: 15px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  background: var(--gui3-wb-activityBarBadge-background, #005fb8);
+  color: var(--gui3-wb-activityBarBadge-foreground, #ffffff);
+}
+
+/* Resizable Sashes */
+.wb-sash-v {
+  width: 5px;
+  flex-shrink: 0;
+  cursor: col-resize;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wb-sash-v:hover::after,
+.wb-sash-v.dragging::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--gui3-wb-sash-hoverBorder, #005fb8);
+}
+.wb-sash-h {
+  height: 5px;
+  flex-shrink: 0;
+  cursor: row-resize;
+  position: relative;
+}
+.wb-sash-h:hover::after,
+.wb-sash-h.dragging::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gui3-wb-sash-hoverBorder, #005fb8);
+}
+
+/* VS Code Primary Side Bar & Collapsible Tree Behavior */
+.wb-sidebar {
+  background: var(--gui3-wb-sideBar-background);
+  color: var(--gui3-wb-sideBar-foreground);
+}
+.wb-tree-group-header {
+  width: 100%;
+  height: 24px;
+  padding: 0 8px 0 4px;
+  border: 0;
+  background: var(--gui3-wb-sideBarSectionHeader-background, transparent);
+  color: var(--gui3-wb-sideBarSectionHeader-foreground, var(--gui3-wb-sideBar-foreground));
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  text-align: left;
+}
+.wb-tree-group-header:hover {
+  background: var(--gui3-wb-list-hoverBackground);
+}
+.wb-twistie {
+  transition: transform 0.12s ease;
+}
+.wb-twistie.expanded {
+  transform: rotate(90deg);
+}
+.wb-tree-item {
+  width: 100%;
+  height: 24px;
+  padding: 0 8px 0 20px;
+  border: 0;
+  background: transparent;
+  color: var(--gui3-wb-sideBar-foreground);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+}
+.wb-tree-item::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--gui3-wb-tree-indentGuidesStroke, rgba(128, 128, 128, 0.22));
+}
+.wb-tree-item:hover {
+  background: var(--gui3-wb-list-hoverBackground);
+  color: var(--gui3-wb-list-hoverForeground, inherit);
+}
+.wb-tree-item.selected {
+  background: var(--gui3-wb-list-activeSelectionBackground, rgba(0, 120, 212, 0.24));
+  color: var(--gui3-wb-list-activeSelectionForeground, var(--gui3-wb-foreground));
+  font-weight: 500;
+}
+
+/* Connected 7px-Shoulder Editor Tabs (1.150.0 modernTabs) */
+.wb-tabs-strip {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 36px;
+  padding: 4px 6px 0 6px;
+  background: var(--gui3-wb-editorGroupHeader-connectedTabsBackground, var(--gui3-wb-editorGroupHeader-tabsBackground));
+  border-bottom: 1px solid var(--gui3-wb-editorGroupHeader-tabsBorder, rgba(128, 128, 128, 0.18));
+  overflow-x: auto;
+}
+.wb-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 31px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px 7px 0 0;
+  background: transparent;
+  color: var(--gui3-wb-tab-inactiveForeground, var(--gui3-wb-descriptionForeground));
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.wb-tab:hover {
+  background: var(--gui3-wb-modernEditorTab-hoverBackground, var(--gui3-wb-tab-hoverBackground, rgba(128, 128, 128, 0.12)));
+  color: var(--gui3-wb-tab-activeForeground, var(--gui3-wb-foreground));
+}
+.wb-tab.active {
+  background: var(--gui3-wb-modernEditorTab-activeBackground, var(--gui3-wb-editor-background));
+  color: var(--gui3-wb-modernEditorTab-activeForeground, var(--gui3-wb-tab-activeForeground, var(--gui3-wb-foreground)));
+  font-weight: 500;
+  box-shadow: 0 -1px 0 0 var(--gui3-wb-tab-activeBorderTop, var(--gui3-wb-focusBorder, transparent)) inset;
+}
+.monaco-workbench.modern-ui-compact .wb-tab {
+  border-radius: 0;
+  height: 35px;
+}
+
+/* Icon Grid Cards */
+.icon-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 6px;
+}
+.icon-card-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 78px;
+  padding: 10px 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  background: color-mix(in srgb, var(--gui3-wb-editor-background) 92%, var(--gui3-wb-foreground) 4%);
+  color: var(--gui3-wb-editor-foreground);
+  cursor: pointer;
+  transition: border-color 0.1s ease, background-color 0.1s ease;
+}
+.icon-card-btn:hover {
+  border-color: var(--gui3-wb-focusBorder, #005fb8);
+  background: var(--gui3-wb-list-hoverBackground);
+}
+.icon-card-btn.selected {
+  border-color: var(--gui3-wb-focusBorder, #005fb8);
+  background: color-mix(in srgb, var(--gui3-wb-focusBorder, #005fb8) 16%, var(--gui3-wb-editor-background));
+  box-shadow: 0 0 0 1px var(--gui3-wb-focusBorder, #005fb8) inset;
+}
+.icon-card-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(128, 128, 128, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 128, 128, 0.13) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* Fixtures Lab & data-part Blueprint Inspection Rings */
+.fixture-stage-box {
+  border-radius: 6px;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  background: color-mix(in srgb, var(--gui3-wb-editor-background) 94%, var(--gui3-wb-sideBar-background));
+  padding: 12px;
+}
+.inspect-parts-mode [data-part] {
+  outline: 1px dashed var(--gui3-wb-focusBorder, #3794ff) !important;
+  outline-offset: 2px;
+  position: relative;
+  cursor: crosshair !important;
+}
+.inspect-parts-mode [data-part].part-focused {
+  outline: 2px solid #f59e0b !important;
+  background: rgba(245, 158, 11, 0.14) !important;
+}
+
+/* 1.150.0 Frosted Glass Quick Open Overlay (Ctrl+K / Cmd+K / Ctrl+P / F1 / /) */
+.wb-quickopen-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 42px;
+}
+.wb-quickopen-modal {
+  width: min(660px, 94vw);
+  max-height: min(540px, 82vh);
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  border: 1px solid var(--gui3-wb-widget-border, rgba(128, 128, 128, 0.35));
+  background: color-mix(in srgb, var(--gui3-wb-quickInput-background, var(--gui3-wb-editorWidget-background)) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--gui3-wb-quickInput-foreground, var(--gui3-wb-foreground));
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+}
+
+/* Status Bar (22px) */
+.wb-statusbar {
+  height: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-size: 11.5px;
+  background: var(--gui3-wb-statusBar-background);
+  color: var(--gui3-wb-statusBar-foreground);
+  border-top: 1px solid var(--gui3-wb-statusBar-border, transparent);
+}
+.wb-status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.wb-status-item:hover {
+  background: var(--gui3-wb-statusBarItem-hoverBackground, rgba(255, 255, 255, 0.12));
+}

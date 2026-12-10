@@ -8,7 +8,7 @@ const glyphs = (() => { try { return read("../gui3-icons/src/catalog/glyphs.json
 
 test("manifest contributes 1,300 icons from dist/custom-icons.woff2 and a product icon theme", () => {
   const pkg = read("package.json");
-  assert.equal(pkg.version, "6.5.2");
+  assert.equal(pkg.version, "6.6.0");
   const icons = Object.entries(pkg.contributes.icons);
   assert.equal(icons.length, 1300);
   assert.ok(icons.every(([, v]) => v.default.fontPath === "./dist/custom-icons.woff2"));

@@ -219,7 +219,7 @@ export function uiuxContainersData() {
   const collections = Object.entries(index.summary.collections).map(([id, c]) => ({ id: key(id), title: titles[id] ?? id, ...c }));
   const { collections: _drop, ...summary } = index.summary;
   return JSON.parse(sovereign(JSON.stringify({ schema: "gui3/pages-uiux-containers/v1", summary, collections, shells: index.shells,
-    entries: index.entries.map(e => ({ ...e, collection: key(e.collection), authoredStateIds: undefined })), chipGw: index.chipGw })));
+    entries: index.entries.map(e => ({ ...e, collection: key(e.collection), authoredStateIds: undefined })), containers: index.containers, chipGw: index.chipGw })));
 }
 
 // Bundle-time fixes for strings inside third-party specimen scripts and markup: [item id, text, replacement, why].
@@ -308,8 +308,9 @@ export function auditSovereignty(root) {
   return { leaks, privateLinks };
 }
 
-/** v0.12.0: the six separated Domain Atlases + Suite Hub, promoted from the verified Track 04 builds into /atlases/ (each is one
- * zero-CDN VS Code 1.150.0-style workbench, GUI3-LAW-001). The hub gets real relative links; the root div carries .gui3-root.g3af-frame. */
+/** v0.13.0: the Atlas-00 Suite Hub is the primary `/` and the six separated Domain Atlases live at /atlases/<slug>/, all promoted from
+ * the verified Track 05 builds (each is one zero-CDN VS Code 1.150.0-style workbench, GUI3-LAW-001: #gui3-workbench.gui3-root.g3af-frame).
+ * The previous root reviewer workbench (all 66 reviewer docs) moves to /legacy-workbench/. */
 export const SEPARATED_ATLASES = Object.freeze([
   { slug: "icons", file: "Atlas-01-Icons-and-Product-Icons.html", title: "Icons & Product-Icons" },
   { slug: "table", file: "Atlas-02-Table-and-CSR-RegMap.html", title: "Table & CSR RegMap" },
@@ -318,19 +319,26 @@ export const SEPARATED_ATLASES = Object.freeze([
   { slug: "charts", file: "Atlas-05-Charts-and-Telemetry.html", title: "Charts & Telemetry" },
   { slug: "tree-patterns-graph", file: "Atlas-06-Tree-Patterns-Graph-and-Governance.html", title: "Tree, Patterns, Graph & Governance" },
 ]);
-export const ATLAS_SOURCE_DIR = "proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/dist";
-function buildSeparatedAtlases(out) {
+export const ATLAS_SOURCE_DIR = "proof-of-concepts-tracks/05-poc-gui3-v0130-whole-repo-enhancement-pack/dist";
+/** The legacy root: the same single workbench, route "", with its assets one level up (the page now lives at /legacy-workbench/). */
+const LEGACY_ROOT = "legacy-workbench/";
+const SUITE_BAR = (prefix) => `<div data-v0130-bridge="1" style="height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#181818;color:#e6edf3;font:600 11px/1 system-ui,sans-serif;border-bottom:1px solid #30363d"><span>GUI3 v0.13.0 SUITE (1.150.0 Core):</span><a href="${prefix}" style="color:#58a6ff">Suite Hub</a>${SEPARATED_ATLASES.map(a => `<a href="${prefix}atlases/${a.slug}/" style="color:#58a6ff">${esc(a.title)}</a>`).join("")}</div>`;
+function buildSeparatedAtlases(out, template, index) {
   const src = join(repoRoot, ATLAS_SOURCE_DIR);
+  // 1. archive the legacy root workbench, then 2. install the hub at / and the atlases (the hub is also the /atlases/ index).
+  mkdirSync(join(out, LEGACY_ROOT), { recursive: true });
+  writeFileSync(join(out, LEGACY_ROOT, "index.html"), routePage(template.replaceAll("@@BASE@@", "../"), "", "GUI3 Legacy Reviewer Workbench", index).replace(/<body>/, `<body><style>#gui3-workbench,.g3af-frame{height:calc(100dvh - 27px)!important;min-height:0!important}</style>${SUITE_BAR("../")}`));
   const frame = html => {
-    if (!html.includes('<div id="root"></div>')) throw new Error("separated atlas has no empty #root mount");
-    return html.replace('<div id="root"></div>', '<div id="root" class="gui3-root g3af-frame"></div>');
+    if (!html.includes('id="gui3-workbench" class="gui3-root g3af-frame"')) throw new Error("promoted atlas does not mount #gui3-workbench.gui3-root.g3af-frame");
+    return html;
   };
-  const nav = `<nav aria-label="Domain atlases" style="position:absolute;left:-9999px"><ul>${SEPARATED_ATLASES.map(a => `<li><a href="${a.slug}/">${esc(a.title)}</a></li>`).join("")}</ul></nav>`;
+  writeFileSync(join(out, "index.html"), frame(readFileSync(join(src, "index.html"), "utf8")));
+  mkdirSync(join(out, "atlases"), { recursive: true });
+  writeFileSync(join(out, "atlases/index.html"), frame(readFileSync(join(src, "index.html"), "utf8")));
   for (const a of SEPARATED_ATLASES) {
     mkdirSync(join(out, "atlases", a.slug), { recursive: true });
     writeFileSync(join(out, "atlases", a.slug, "index.html"), frame(readFileSync(join(src, a.file), "utf8")));
   }
-  writeFileSync(join(out, "atlases/index.html"), frame(readFileSync(join(src, "index.html"), "utf8")).replace("<body>", `<body>${nav}`));
 }
 
 export async function buildPages(out = join(repoRoot, "_site")) {
@@ -353,7 +361,7 @@ export async function buildPages(out = join(repoRoot, "_site")) {
   copyFileSync(join(gallery, "registry/index.registry.json"), join(out, "data/index.registry.json"));
   copyFileSync(join(gallery, "llms-full.txt"), join(out, "llms-full.txt"));
   for (const f of readdirSync(join(repoRoot, "receipts")).filter(f => f.endsWith(".json")).sort()) cpSync(join(repoRoot, "receipts", f), join(out, "data/receipts", f));
-  buildSeparatedAtlases(out);
+  buildSeparatedAtlases(out, template, index);
   const leftover = scrubBundle(out);
   const audit = auditBundle(out);
   const sovereignty = auditSovereignty(out);

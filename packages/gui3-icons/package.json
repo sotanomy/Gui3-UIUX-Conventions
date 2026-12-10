@@ -1,16 +1,32 @@
 {
   "name": "@gui3/icons",
-  "version": "6.5.2",
+  "version": "6.6.0",
   "description": "GUI3 N02 single icon authority: 1,300 Codicon-harmonized 16x16 glyphs (1,228 commercial OSS + 72 authorized Marvell U+F600-U+F647), custom-icons font kit, <Gui3Icon />, <Icon />, branded u32 ICON_ID table and SVG paths",
   "type": "module",
   "types": "./dist/index.d.ts",
-  "sideEffects": ["**/*.css"],
-  "engines": { "node": ">=20" },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
-    "./meta": { "types": "./dist/meta.d.ts", "import": "./dist/meta.js" },
-    "./svg": { "types": "./dist/svg.d.ts", "import": "./dist/svg.js" },
-    "./icon-ids": { "types": "./dist/catalog/icon-ids.d.ts", "import": "./dist/catalog/icon-ids.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./meta": {
+      "types": "./dist/meta.d.ts",
+      "import": "./dist/meta.js"
+    },
+    "./svg": {
+      "types": "./dist/svg.d.ts",
+      "import": "./dist/svg.js"
+    },
+    "./icon-ids": {
+      "types": "./dist/catalog/icon-ids.d.ts",
+      "import": "./dist/catalog/icon-ids.js"
+    },
     "./font": "./fonts/custom-icons.css",
     "./fonts": "./fonts/custom-icons.css",
     "./fonts/custom-icons.css": "./fonts/custom-icons.css",
@@ -36,7 +52,23 @@
       "@gui3/fonts": "@gui3/icons/fonts"
     }
   },
-  "files": ["dist", "src", "fonts", "tokens", "sbom", "rust", "schemas", "specimens", "registry", "licenses", "atlas", "node.graph.json", "README.md", "AGENTS.md", "THIRD-PARTY-NOTICES.md"],
+  "files": [
+    "dist",
+    "src",
+    "fonts",
+    "tokens",
+    "sbom",
+    "rust",
+    "schemas",
+    "specimens",
+    "registry",
+    "licenses",
+    "atlas",
+    "node.graph.json",
+    "README.md",
+    "AGENTS.md",
+    "THIRD-PARTY-NOTICES.md"
+  ],
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0"
   },

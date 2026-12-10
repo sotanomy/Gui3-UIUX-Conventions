@@ -24,35 +24,43 @@ test('generated GUI3-UIUX-Containers/ is fresh and passes every catalog rule', (
   assert.deepEqual(result.stale, []);
 });
 
-test('21/21 N07 runtime containers reconcile with the registry and public exports', () => {
+test('29/29 N07 runtime containers reconcile with the registry and public exports', () => {
   const registry = json('packages/gui3-containers/registry/containers.registry.json');
   const runtime = json('GUI3-UIUX-Containers/n07-runtime-containers.json');
-  assert.equal(registry.version, '0.2.0');
-  assert.equal(registry.entries.length, 21);
+  assert.equal(registry.version, '0.13.0');
+  assert.equal(registry.entries.length, 29);
   assert.deepEqual(runtime.containers.map(c => c.name), registry.entries.map(e => e.name));
   assert.deepEqual(registry.entries.filter(e => e.tier === 'tier-1-core-workbench').map(e => e.name), TIER1);
+  assert.deepEqual(registry.entries.filter(e => e.tier === 'tier-2-specialized-workspace-frame').map(e => e.name), TIER2);
   const exported = new Set(readExports(root));
   for (const name of registry.entries.flatMap(e => [e.name, ...(e.members ?? [])])) assert.ok(exported.has(name), name);
-  assert.equal(json('packages/gui3-containers/package.json').version, '0.2.0');
+  assert.equal(json('packages/gui3-containers/package.json').version, '0.13.0');
 });
 
-test('29/29 canonical shells cover all 20 structural patterns and the Tier-2 roadmap', () => {
+test('29/29 canonical shells are implemented and cover all 20 structural patterns, Tier-2 included', () => {
   const index = json('GUI3-UIUX-Containers/containers-index.json');
   assert.equal(index.shells.length, 29);
   assert.equal(new Set(index.shells.map(s => s.name)).size, 29);
-  assert.deepEqual(json('GUI3-UIUX-Containers/tier2-v0120-roadmap.json').frames.map(f => f.name), TIER2);
-  assert.ok(index.shells.filter(s => s.status === 'planned-v0.12.0').every(s => TIER2.includes(s.name)));
+  assert.deepEqual(json('GUI3-UIUX-Containers/tier2-shells.json').frames.map(f => f.name), TIER2);
+  assert.ok(index.shells.every(s => s.status === 'implemented'));
+  assert.equal(index.summary.n07Implemented, 29);
+  assert.equal(index.summary.tier2PlannedV0120, 0);
   assert.equal(PATTERNS.length, 20);
   for (const pattern of PATTERNS) assert.ok(index.shells.some(s => s.patterns.includes(pattern)), 'pattern ' + pattern);
   const shellIds = new Set(index.shells.map(s => s.id));
   for (const entry of index.entries) assert.ok(shellIds.has(entry.shell), entry.id + ' -> ' + entry.shell);
 });
 
-test('213/213 catalog entries: 7 collections, 10 live labs, 915 authored states, 54 Chip-GW mappings, 0 duplicate IDs', () => {
+test('727 adopted UIC-* containers (7 tiers, 32 domains, 0 orphans) and the 213 atlas entries: 7 collections, 10 live labs, 915 authored states, 54 Chip-GW mappings, 0 duplicate IDs', () => {
   const index = json('GUI3-UIUX-Containers/containers-index.json');
   assert.deepEqual(validateSchema(index), []);
   assert.deepEqual(validateSchema(index, json('GUI3-UIUX-Containers/schemas/uiux-containers.schema.json')), []);
-  assert.equal(index.entries.length, EXPECTED.catalogTotal);
+  assert.equal(index.containers.length, 727);
+  assert.deepEqual(index.summary.tiers, EXPECTED.tiers);
+  assert.equal(index.summary.domains, 32);
+  assert.equal(index.summary.orphans, 0);
+  assert.equal(new Set(index.containers.map(c => c.id)).size, 727);
+  assert.equal(index.entries.length, EXPECTED.atlasEntries);
   assert.equal(index.entries.filter(e => e.kind === 'reference').length, 203);
   assert.equal(index.entries.filter(e => e.kind === 'live-lab').length, 10);
   assert.equal(index.entries.reduce((sum, e) => sum + e.states, 0), 915);
@@ -69,9 +77,9 @@ test('213/213 catalog entries: 7 collections, 10 live labs, 915 authored states,
   for (const entry of index.entries) assert.ok(readme.includes('`' + entry.route + '`'), 'README route ' + entry.id);
 });
 
-test('standalone consumers get 0.2.0 while shared Charts/Tree/Table/Forms hosts keep the untouched alpha.3', () => {
+test('standalone consumers get 0.13.0 while shared Charts/Tree/Table/Forms hosts keep the untouched alpha.3', () => {
   const catalog = json('config/package-catalog.json');
-  assert.equal(catalog.packages.find(p => p.name === '@gui3/containers').version, '0.2.0');
+  assert.equal(catalog.packages.find(p => p.name === '@gui3/containers').version, '0.13.0');
   const compat = catalog.compatibility.find(p => p.name === '@gui3/containers');
   assert.equal(compat.version, '0.1.0-alpha.3');
   assert.deepEqual([...compat.usedBy].sort(), ['@gui3/charts', '@gui3/forms', '@gui3/table', '@gui3/tree']);
@@ -92,8 +100,8 @@ test('GOV-COV-001 positive run passes and every deliberate fault exits non-zero'
   const positive = spawnSync(process.execPath, [gate, '--json'], {encoding: 'utf8'});
   assert.equal(positive.status, 0, positive.stdout + positive.stderr);
   const faults = readdirSync(faultDir).filter(file => file.endsWith('.mjs')).sort();
-  assert.deepEqual(faults, ['duplicate-container-id.mjs', 'missing-container-id.mjs', 'n07-registry-drift.mjs',
-    'omitted-n07-export.mjs', 'stale-readme.mjs', 'unmapped-pattern.mjs']);
+  assert.deepEqual(faults, ['duplicate-container-id.mjs', 'duplicate-uic-id.mjs', 'missing-container-id.mjs', 'n07-registry-drift.mjs',
+    'omitted-n07-export.mjs', 'orphan-uic-container.mjs', 'stale-readme.mjs', 'unmapped-pattern.mjs']);
   for (const file of faults) {
     const result = spawnSync(process.execPath, [gate, '--fault', join(faultDir, file), '--json'], {encoding: 'utf8'});
     assert.notEqual(result.status, 0, file + ' must fail');
@@ -103,7 +111,7 @@ test('GOV-COV-001 positive run passes and every deliberate fault exits non-zero'
 
 test('the loaded inputs are not mutated by a fault run in the same process', () => {
   const inputs = loadInputs(root);
-  inputs.catalog.pop();
-  assert.ok(run({root, inputs, check: true}).problems.some(p => p.startsWith('catalog entries')));
+  inputs.adopted.containers.pop();
+  assert.ok(run({root, inputs, check: true}).problems.some(p => p.startsWith('adopted UIC-* containers')));
   assert.deepEqual(run({root, check: true}).problems, []);
 });

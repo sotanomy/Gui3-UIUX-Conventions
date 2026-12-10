@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.13.0 · Whole-Repo 1.150.0 Promotion: Suite Hub at `/`, 23 Package Bumps, 727 Containers & Zero-Ratchet QA
+
+Plan: [`plans/v0.13.0-whole-repo-1150-pages-readme-packages.plan.json`](plans/v0.13.0-whole-repo-1150-pages-readme-packages.plan.json) on Personal GitHub Project #7 (milestone 19, epic #208, sub-issues #209 to #213). Fixes the v0.12.0 confinement: the primary Pages root, README and packages now advance.
+
+- **Pages `/` is the v0.13.0 Suite Hub** (`#gui3-workbench.gui3-root.g3af-frame`, VS Code 1.150.0-style core under sovereign `--gui3-wb-*` tokens). The former root reviewer workbench, with all 66 reviewer docs and the 38 GUI3-LAW-010 routes, moves to `/legacy-workbench/`; the six separated atlases stay at `/atlases/*` with the 26 px CrossAtlasBar and `resolveAtlasHref()`. `npm run build:pages` does the promotion from the Track 05 builds under `proof-of-concepts-tracks/05-poc-gui3-v0130-whole-repo-enhancement-pack/`.
+- **1.150.0 core promoted** into `@gui3/atlas-framework@0.13.0` (`./core`, `./core/*`: AtlasWorkbenchShell, atlasNavigation, 8 sovereign themes, 36 size tokens, workbench mechanics, capture-phase Ctrl+K). Identifiers were renamed `WB_*`/`HOST_*` (GUI3-LAW-009); the icon font stays in `@gui3/icons` (GUI3-LAW-003).
+- **All 23 `@gui3/*` packages bumped** (`tools/repository/bump-packages-v0130.mjs`: 0.13.0 / 6.6.0 / 5.6.2 / 1.1.0 / 0.5.0), registry identities, lockfile roots and `@gui3/*` peer ranges widened; `compatibility/gui3-containers-0.1.0-alpha.3` untouched.
+- **`@gui3/containers@0.13.0`: 29/29 N07 shells implemented.** The eight Tier-2 frames (BreadcrumbsBar, FloatingPalette, FindWidget, NotificationCenter, CanvasViewportFrame, TimelineViewportFrame, TerminalOutputFrame, ConversationThreadFrame) are real React components. `GUI3-UIUX-Containers/` now catalogs all 727 adopted `UIC-*` containers (4+9+204+129+230+133+18, 32 domains, 0 orphans; `tier2PlannedV0120: 0`) next to the 213 atlas entries; GOV-COV-001 gained duplicate-UIC and orphan-UIC faults. `tier2-v0120-roadmap.json` became `tier2-shells.json`.
+- **README rewritten** with 9 Retina 1440x900 `v0130-*.png` captures (`tools/docs/update-v0130-screenshots.mjs --verify`); the earlier reviewer captures are kept as a legacy section.
+- **Zero-ratchet QA**: `tests/qa/separated-atlases-v0130-playwright.test.mjs` (Chromium + Firefox, 320/960/1440, `/` and `/atlases/*`) allows 0 axe violations; the v0.12.0 axe baseline was deleted.
+
 ## v0.12.0 · Separated Multi-Atlas Suite on the VS Code 1.150.0 Core
 
 Plan: [`plans/v0.12.0-separated-atlases-1150-core.plan.json`](plans/v0.12.0-separated-atlases-1150-core.plan.json) on Personal GitHub Project #7 (milestone 18, epic #200, sub-issues #201 to #206). Builds on v0.11.0 (23acecd).

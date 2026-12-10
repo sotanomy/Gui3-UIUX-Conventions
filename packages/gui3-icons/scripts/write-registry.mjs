@@ -9,7 +9,7 @@ const glyphs = JSON.parse(readFileSync(new URL("src/catalog/glyphs.json", pkg), 
 const specimens = ["chip-register-db-inspector", "gui3-compact-40px-toolbar", "codicon-action-toolbar", "gui3-knowledge-vault", "ime-quickpick-palette",
   "line-fill-dock-tabs", "marvell-odsp-link-console", "marvell-osfp-lane-diag", "slot-density-inspector", "tree-disclosure-row"];
 const registry = {
-  schemaVersion: 1, node: "N02", package: "@gui3/icons", version: "6.5.2", stage: "standard",
+  schemaVersion: 1, node: "N02", package: "@gui3/icons", version: "6.6.0", stage: "standard",
   glyphCount: glyphs.length, commercialCount: glyphs.filter(g => g.tier === "commercial-oss").length,
   marvellRange: "U+F600-U+F647",
   aliases: { "@gui3/icons-meta": "./meta", "@gui3/icons-font": "./font", "@gui3/icons-svg": "./svg", "@gui3/fonts": "./fonts" },

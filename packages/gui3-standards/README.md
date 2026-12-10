@@ -1,4 +1,4 @@
-# @gui3/standards · 0.4.1
+# @gui3/standards · 0.5.0
 
 GUI3 N01 defines how a dense engineering view occupies a Code-OSS workbench. Use it when designing a sidebar, editor, panel, table, inspector or toolbar. Start with the host slot, choose an interaction density, then bind colors and sizes to the N03 token package.
 

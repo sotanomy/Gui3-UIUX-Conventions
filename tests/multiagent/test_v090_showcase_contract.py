@@ -41,7 +41,7 @@ class V090ShowcaseTests(unittest.TestCase):
         self.assertGreaterEqual(len(manifest["files"]), 12)
         for name, facts in manifest["gate"].items():
             self.assertEqual(facts["scale"], 2 if "-1440-" in name else 1, name)
-        on_disk = {p.name for p in (ROOT / "docs/assets/screenshots").glob("*.png")}
+        on_disk = {p.name for p in (ROOT / "docs/assets/screenshots").glob("*.png") if not p.name.startswith("v0130-")}
         self.assertEqual(on_disk, set(manifest["files"]))
 
     def test_readme_hero_is_the_unified_workbench(self):

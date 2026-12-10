@@ -10,6 +10,7 @@
     "summary",
     "shells",
     "entries",
+    "containers",
     "chipGw"
   ],
   "additionalProperties": false,
@@ -31,6 +32,7 @@
         "tier2PlannedV0120",
         "canonicalShells",
         "catalogTotal",
+        "atlasEntries",
         "referenceContainers",
         "authoredStates",
         "liveLabs",
@@ -39,16 +41,25 @@
       ],
       "properties": {
         "n07Implemented": {
-          "const": 21
+          "const": 29
         },
         "tier2PlannedV0120": {
-          "const": 8
+          "const": 0
         },
         "canonicalShells": {
           "const": 29
         },
         "catalogTotal": {
+          "const": 727
+        },
+        "atlasEntries": {
           "const": 213
+        },
+        "domains": {
+          "const": 32
+        },
+        "orphans": {
+          "const": 0
         },
         "referenceContainers": {
           "const": 203
@@ -81,17 +92,14 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(?:n07|tier2)\\.[a-z0-9-]+$"
+            "pattern": "^n07\\.[a-z0-9-]+$"
           },
           "name": {
             "type": "string",
             "pattern": "^[A-Z][A-Za-z0-9]+$"
           },
           "status": {
-            "enum": [
-              "implemented",
-              "planned-v0.12.0"
-            ]
+            "const": "implemented"
           },
           "patterns": {
             "type": "array",
@@ -197,12 +205,11 @@
           },
           "shell": {
             "type": "string",
-            "pattern": "^(?:n07|tier2)\\.[a-z0-9-]+$"
+            "pattern": "^n07\\.[a-z0-9-]+$"
           },
           "status": {
             "enum": [
               "implemented",
-              "planned-v0.12.0",
               "delegated-feature-pkg"
             ]
           },
@@ -217,6 +224,47 @@
           "route": {
             "type": "string",
             "pattern": "^#container="
+          }
+        }
+      }
+    },
+    "containers": {
+      "type": "array",
+      "minItems": 727,
+      "maxItems": 727,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "tier",
+          "domain",
+          "kind",
+          "status",
+          "route"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^UIC-[A-Z0-9]{3}-\\d{3}$"
+          },
+          "tier": {
+            "enum": [
+              "1-app",
+              "2-region",
+              "3-surface",
+              "4-overlay",
+              "5-widget",
+              "6-control",
+              "7-token"
+            ]
+          },
+          "status": {
+            "const": "adopted"
+          },
+          "route": {
+            "type": "string",
+            "pattern": "^#container=UIC-"
           }
         }
       }

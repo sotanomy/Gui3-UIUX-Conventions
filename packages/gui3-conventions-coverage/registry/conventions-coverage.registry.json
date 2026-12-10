@@ -2,14 +2,41 @@
   "schemaVersion": 1,
   "node": "C05",
   "package": "@gui3/conventions-coverage",
-  "version": "0.1.0",
+  "version": "0.13.0",
   "stage": "developer-candidate",
   "standard": "GOV-COV-001",
   "source": "GUI3-Conventions-Coverage-r5-Reference-Tests (reference/r5-cases.json) and the Incremental Convention Coverage Checker",
   "entries": [
-    { "name": "checkCoverage", "entry": ".", "kind": "mechanic" },
-    { "name": "incrementalCheck", "entry": ".", "kind": "mechanic" },
-    { "name": "rules", "entry": "./rules.json", "kind": "rules", "ids": ["GUI3-LAW-001", "GUI3-LAW-002", "GUI3-LAW-003", "GUI3-LAW-004", "GUI3-LAW-005", "GUI3-LAW-006", "GUI3-LAW-007", "GUI3-LAW-008"] },
-    { "name": "gui3-coverage", "entry": "bin/gui3-coverage.mjs", "kind": "cli", "command": "npx gui3-coverage check|diff --base origin/main" }
+    {
+      "name": "checkCoverage",
+      "entry": ".",
+      "kind": "mechanic"
+    },
+    {
+      "name": "incrementalCheck",
+      "entry": ".",
+      "kind": "mechanic"
+    },
+    {
+      "name": "rules",
+      "entry": "./rules.json",
+      "kind": "rules",
+      "ids": [
+        "GUI3-LAW-001",
+        "GUI3-LAW-002",
+        "GUI3-LAW-003",
+        "GUI3-LAW-004",
+        "GUI3-LAW-005",
+        "GUI3-LAW-006",
+        "GUI3-LAW-007",
+        "GUI3-LAW-008"
+      ]
+    },
+    {
+      "name": "gui3-coverage",
+      "entry": "bin/gui3-coverage.mjs",
+      "kind": "cli",
+      "command": "npx gui3-coverage check|diff --base origin/main"
+    }
   ]
 }

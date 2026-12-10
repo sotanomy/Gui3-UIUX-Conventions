@@ -1,8 +1,8 @@
-# GUI3 UI/UX Conventions · llms-full.txt (gallery 0.1.0)
+# GUI3 UI/UX Conventions · llms-full.txt (gallery 0.13.0)
 
-23 packages, 226 registry items.
+23 packages, 234 registry items.
 
-## @gui3/atlas-framework 0.1.0-alpha.1 (C01)
+## @gui3/atlas-framework 0.13.0 (C01)
 
 A GUI3 workbench for demonstrating UI conventions with interactive cases.
 
@@ -76,7 +76,7 @@ The package follows the uniform blueprint: `package.json`, `node.graph.json`, `t
 - AtlasFrame (component): import { AtlasFrame } from "@gui3/atlas-framework";
 - ConventionAtlas (component): import { ConventionAtlas } from "@gui3/atlas-framework";
 
-## @gui3/charts 0.1.0 (N11)
+## @gui3/charts 0.13.0 (N11)
 
 Themed high-density Apache ECharts wrappers (LineChart, BarChart, AreaChart, ScatterChart, Heatmap, Sparkline) for the GUI3 engineering workbench
 
@@ -120,7 +120,7 @@ Themed high-density **Apache ECharts (`echarts`)** React wrappers for the GUI3 e
 - Heatmap (component): import { Heatmap } from "@gui3/charts/Heatmap";
 - Sparkline (component): import { Sparkline } from "@gui3/charts/Sparkline";
 
-## @gui3/containers 0.2.0 (N07)
+## @gui3/containers 0.13.0 (N07)
 
 GUI3 feature-owned frames, tabbed panes, previews, dialogs and command surfaces
 
@@ -130,7 +130,7 @@ GUI3 feature-owned frames, tabbed panes, previews, dialogs and command surfaces
 
 N07 supplies the frame, pane layout, grouped content and overlay surfaces inside a GUI3 workbench. The consuming feature owns the selected subject, its data and its commands. The host supplies the available space, theme and density.
 
-Version 0.2.0 adds the eight Tier-1 Core Workbench containers (`WorkbenchShell`, `TitleBar`, `StatusBar`, `ActivityBar`, `DockPanel`, `EditorGroupContainer`, `ContextMenu`/`MenuBar` and `QuickPick`), for 21 registered runtime containers. Version 0.1.0 shipped the standalone React workbench package, including independent `CollapsibleSection` disclosures and `NestedActivityBar`. Alpha.3 added eight containers to the three available in alpha.2; shared workbenches combining Charts, Tree, Table or Forms continue to use `0.1.0-alpha.3`. Existing sidebar, sash and toolbar consumers can keep their imports and callbacks.
+Version 0.13.0 adds eight Tier-2 specialized workspace frames (29 registered runtime containers). Version 0.2.0 added the eight Tier-1 Core Workbench containers (`WorkbenchShell`, `TitleBar`, `StatusBar`, `ActivityBar`, `DockPanel`, `EditorGroupContainer`, `ContextMenu`/`MenuBar` and `QuickPick`), for 21 registered runtime containers. Version 0.1.0 shipped the standalone React workbench package, including independent `CollapsibleSection` disclosures and `NestedActivityBar`. Alpha.3 added eight containers to the three available in alpha.2; shared workbenches combining Charts, Tree, Table or Forms continue to use `0.1.0-alpha.3`. Existing sidebar, sash and toolbar consumers can keep their imports and callbacks.
 
 ## Install and use
 
@@ -202,7 +202,7 @@ Set `--gui3-sidebar-width` on the host to size the sidebar when an editor slot i
 
 The first slot occupies the logical inline-start edge. The separator points to that pane through `aria-controls`, announces its current width in CSS pixels and accepts pointer, touch and keyboard input. Left and Right arrows move 8 px. Shift increases the step to 32 px. Home and End select the current bounds. In a right-to-left workbench the arrows still move the sash in the direction pressed. Escape or loss of pointer capture cancels a drag. The parent retains selection and inspector state while the layout changes.
 
-Set `defaultSize` for an uncontrolled pane. An optional, workspace-specific `storageKey` remembers the last committed size in the owning window's local storage. Restricted storage falls back to memory. The N03 sidebar width and minimum supply the defaults. S
+Set `defaultSize` for an uncontrolled pane. An optional, workspace-specific `storageKey` remembers the last committed size in the owning window's local storage
 
 ### AGENTS.md
 
@@ -238,8 +238,16 @@ N07 owns the layout and sizing of a feature's child slots, including its sidebar
 - EditorGroupContainer (component): import { EditorGroupContainer } from "@gui3/containers";
 - ContextMenu (component): import { ContextMenu } from "@gui3/containers";
 - QuickPick (component): import { QuickPick } from "@gui3/containers";
+- BreadcrumbsBar (component): import { BreadcrumbsBar } from "@gui3/containers";
+- FloatingPalette (component): import { FloatingPalette } from "@gui3/containers";
+- FindWidget (component): import { FindWidget } from "@gui3/containers";
+- NotificationCenter (component): import { NotificationCenter } from "@gui3/containers";
+- CanvasViewportFrame (component): import { CanvasViewportFrame } from "@gui3/containers";
+- TimelineViewportFrame (component): import { TimelineViewportFrame } from "@gui3/containers";
+- TerminalOutputFrame (component): import { TerminalOutputFrame } from "@gui3/containers";
+- ConversationThreadFrame (component): import { ConversationThreadFrame } from "@gui3/containers";
 
-## @gui3/conventions-coverage 0.1.0 (C05)
+## @gui3/conventions-coverage 0.13.0 (C05)
 
 GOV-COV-001 rule-to-case coverage runner and incremental diff checker for the GUI3 constitution (GUI3-LAW-001..008)
 
@@ -272,7 +280,7 @@ The package follows the uniform blueprint: `package.json`, `node.graph.json`, `t
 - rules (rules): import { rules } from "@gui3/conventions-coverage/rules.json";
 - gui3-coverage (cli): import { … } from "@gui3/conventions-coverage";
 
-## @gui3/design-governance 0.1.0 (C06)
+## @gui3/design-governance 0.13.0 (C06)
 
 GUI3 design-system governance: six-layer verifier (tokens, styles, architecture, routing, browser, debt), 48-profile matrix and suppression-debt gate, with the rules the verify:negative deliberate-fault suite exercises
 
@@ -305,7 +313,7 @@ The package follows the uniform blueprint: `package.json`, `node.graph.json`, `t
 - rules (rules): import { rules } from "@gui3/design-governance/rules";
 - gui3-govern (cli): import { … } from "@gui3/design-governance";
 
-## @gui3/echarts-offline-bridge 5.6.1 (C02)
+## @gui3/echarts-offline-bridge 5.6.2 (C02)
 
 Air-gapped offline test & preview adapter for the Apache ECharts (echarts) init/instance API (Canvas + SVG), delegating to globalThis.echarts when upstream Apache ECharts is loaded.
 
@@ -331,7 +339,7 @@ This is a vendored runtime: never fetch from a CDN and keep the `init/getInstanc
 
 The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --input-type=module -e "import('@gui3/echarts-offline-bridge')"` from this directory, then `npm run check` at the root.
 
-## @gui3/forms 0.1.0-alpha.2 (N09)
+## @gui3/forms 0.13.0 (N09)
 
 GUI3 dense two-column property inspectors, draft-retaining numeric/hex controls, accessible validation summaries and progressive JSON-Schema forms
 
@@ -452,7 +460,7 @@ N09 (`@gui3/forms`) supplies dense two-column property inspectors (`--gui3-inspe
 - ArrayField (component): import { ArrayField } from "@gui3/forms/ArrayField";
 - SchemaForm (component): import { SchemaForm } from "@gui3/forms/SchemaForm";
 
-## @gui3/gallery 0.1.0 (N14)
+## @gui3/gallery 0.13.0 (N14)
 
 N14 federated GUI3 gallery: registry index across all 23 packages, `npx gui3 add` copy-code CLI, MCP server, llms-full.txt, Figma DTCG exporter and the single unified Code-OSS workbench host app
 
@@ -478,7 +486,7 @@ GUI3-LAW-001: `workbench/` is the only shell. Every package contributes `atlas/p
 
 The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs && node scripts/build-registry.mjs --check` from this directory, then `npm run check` at the root.
 
-## @gui3/graph 1.0.0 (N00)
+## @gui3/graph 1.1.0 (N00)
 
 GUI3 N00 package DAG: graph.json over N00-N16 and companion packages, JSON schemas, validate-graph --strict and the gui3-link CLI
 
@@ -513,7 +521,7 @@ The package follows the uniform blueprint: `package.json`, `node.graph.json`, `t
 - validate-graph (cli): import { … } from "@gui3/graph/validate-graph";
 - gui3-link (cli): import { … } from "@gui3/graph";
 
-## @gui3/host-bridge 0.1.0 (N15)
+## @gui3/host-bridge 0.13.0 (N15)
 
 GUI3 N15 Code-OSS bridge: mountReactRoot(): IDisposable, use*Service hooks, IContextKeyService keybinding firewall, ViewPane/EditorPane/AuxiliaryWindow adapters, .gui3-root CSS scoper and a web mock Code-OSS host
 
@@ -553,7 +561,7 @@ The package follows the uniform blueprint: `package.json`, `node.graph.json`, `t
 - scopeCss (mechanic): import { scopeCss } from "@gui3/host-bridge/scope-css";
 - createMockHost (fixture): import { createMockHost } from "@gui3/host-bridge/mock-host";
 
-## @gui3/icons 6.5.2 (N02)
+## @gui3/icons 6.6.0 (N02)
 
 GUI3 N02 single icon authority: 1,300 Codicon-harmonized 16x16 glyphs (1,228 commercial OSS + 72 authorized Marvell U+F600-U+F647), custom-icons font kit, <Gui3Icon />, <Icon />, branded u32 ICON_ID table and SVG paths
 
@@ -586,7 +594,7 @@ The package follows the uniform blueprint: `package.json`, `node.graph.json`, `t
 - ICON_ID (table): import { ICON_ID } from "@gui3/icons/icon-ids";
 - svgPaths (data): import { svgPaths } from "@gui3/icons/svg";
 
-## @gui3/lint 0.1.0 (N04)
+## @gui3/lint 0.13.0 (N04)
 
 ESLint and Stylelint rules for GUI3 workbench packages
 
@@ -674,7 +682,7 @@ Resolution uses the selected project, with explicit registry paths taking preced
 
 Preserve the N00 manifest. N01 owns standards, N02 owns icon names, and N03 owns tokens. Changes to detection logic belong in the corresponding ESLint visitor or Stylelint rule. Reproduce a downstream example with the actual host engine. Run `npm ci`, `npm run check`, and `npm run bench`. For contract upgrades run the documented snapshot check against the actual upstream files.
 
-## @gui3/patterns 0.1.0 (N12)
+## @gui3/patterns 0.13.0 (N12)
 
 GUI3 N12 patterns: the 8 canonical workbench patterns (FilterBarLayout, MasterDetail, DiffViewerShell, LogStreamViewer, SettingsShell, EmptyState, ErrorBoundary, ToastCenter) on @gui3/* primitives with numeric IDs where 0 is valid
 
@@ -734,7 +742,7 @@ The package follows the uniform blueprint: `package.json`, `node.graph.json`, `t
 - ErrorBoundary (component): import { ErrorBoundary } from "@gui3/patterns/ErrorBoundary";
 - ToastCenter (component): import { ToastCenter } from "@gui3/patterns/ToastCenter";
 
-## @gui3/primitives 0.1.0-alpha.2 (N06)
+## @gui3/primitives 0.13.0 (N06)
 
 GUI3 accessible, host-themed atomic controls for workbench surfaces
 
@@ -855,7 +863,7 @@ The candidate implements all 18 Wave 2 controls. Review docs/control-standard.md
 - HoverCard (component): import { HoverCard } from "@gui3/primitives/HoverCard";
 - Popover (component): import { Popover } from "@gui3/primitives/Popover";
 
-## @gui3/product-icons 6.5.2 (C03)
+## @gui3/product-icons 6.6.0 (C03)
 
 Code-OSS product icon theme and contributes.icons for the GUI3 N02 icon atlas; the font comes from @gui3/icons at build time (GUI3-LAW-003).
 
@@ -887,7 +895,7 @@ The package follows the uniform blueprint: `package.json`, `node.graph.json`, `t
 - contributes.icons (codeoss-contribution): import { … } from "@gui3/product-icons/package.json";
 - gui3-product-icons-commercial (codeoss-contribution): import { … } from "@gui3/product-icons/icons-commercial.json";
 
-## @gui3/qa 0.1.0-alpha.1 (N13)
+## @gui3/qa 0.13.0 (N13)
 
 Dual-mode Playwright + Code-OSS ICommandService conformance harness, 48-profile token verifier, WCAG 2.2 AA contrast/ARIA checks, and offline visual diffing for GUI3
 
@@ -940,13 +948,13 @@ Since GUI3 v0.10.0 the QA font is `@gui3/icons/fonts/custom-icons.woff2` (N02 6.
   - `QA-REQ-005`: Local smoke conformance suite must complete in `< 30s` wall-clock time.
 - **Distribution Notice**: `@gui3/icons/fonts/custom-icons.woff2` (the single N02 authority) carries the full atlas (1,228 commercial-OSS + 72 internal-marvell glyphs) for deterministic offline QA visual rendering; commercial redistribution must restrict to `@gui3/ux-core/icons/commercial` or commercial-tier subsets per `THIRD-PARTY-NOTICES.md`.
 
-## @gui3/standards 0.4.1 (N01)
+## @gui3/standards 0.5.0 (N01)
 
 Workbench view standards and conformance contract for GUI3 N01
 
 ### README.md
 
-# @gui3/standards · 0.4.1
+# @gui3/standards · 0.5.0
 
 GUI3 N01 defines how a dense engineering view occupies a Code-OSS workbench. Use it when designing a sidebar, editor, panel, table, inspector or toolbar. Start with the host slot, choose an interaction density, then bind colors and sizes to the N03 token package.
 
@@ -1013,7 +1021,7 @@ N01 defines GUI3 view contracts. Read `contracts/workbench.json`, the affected c
 5. Run `npm run check`. For a changed metric, run the cross-package check in the README against the N03 sources and rebuild any affected previews. Distinguish technical verification from product approval. Keep all N01 dependency sections empty.
 6. Follow [conformance and change review](docs/conformance.md) for source provenance, named consumers, deprecations and the checks that remain with N04, N15 or N16. When a deliberate shortcut has a known ceiling, place `shortcut: <the limit>, <when to upgrade>` beside the implementation.
 
-## @gui3/table 0.1.0-alpha.2 (N10)
+## @gui3/table 0.13.0 (N10)
 
 Virtualized engineering register grid for GUI3 workbenches
 
@@ -1125,7 +1133,7 @@ The independent M6-Table gate requires measured scroll, query, render isolation 
 - createSelectionStore (mechanic): import { createSelectionStore } from "@gui3/table";
 - queryRows (query): import { queryRows } from "@gui3/table";
 
-## @gui3/tokens 0.4.0 (N03)
+## @gui3/tokens 0.13.0 (N03)
 
 Host-aware CSS tokens for GUI3 engineering workbenches
 
@@ -1331,7 +1339,7 @@ For a workbench geometry change, compare N03 with the sibling N01 contract as de
 - syntax-string-fg (token): --gui3-syntax-string-fg
 - syntax-comment-fg (token): --gui3-syntax-comment-fg
 
-## @gui3/tree 0.1.0-alpha.1 (N08)
+## @gui3/tree 0.13.0 (N08)
 
 Virtualized, keyboard-accessible hierarchical explorer for the GUI3 workbench
 
@@ -1411,7 +1419,7 @@ Use the kit root lockfile to install development dependencies. Run source checks
 - selectTreeRange (mechanic): import { selectTreeRange } from "@gui3/tree";
 - typeaheadTree (query): import { typeaheadTree } from "@gui3/tree";
 
-## @gui3/ux-core 0.1.0 (N05)
+## @gui3/ux-core 0.13.0 (N05)
 
 Headless input, overlay and focus mechanics for GUI3 workbenches
 
@@ -1530,7 +1538,7 @@ Expose headless mechanics through the documented entry points. Keep document own
 - inSafeTriangle (geometry): import { inSafeTriangle } from "@gui3/ux-core/dom";
 - attachRovingFocus (mechanic): import { attachRovingFocus } from "@gui3/ux-core/dom";
 
-## @gui3/workbench 0.1.0 (N16)
+## @gui3/workbench 0.13.0 (N16)
 
 GUI3 N16 Code-OSS 1.140.0 fork contribution: src/vs/workbench/contrib/gui3/ harness (view container, explorer view, EditorPane, commands) and the 95/5 core-seam diff auditor
 
@@ -1563,7 +1571,7 @@ The package follows the uniform blueprint: `package.json`, `node.graph.json`, `t
 - GUI3_CONFIGURATION (configuration): import { GUI3_CONFIGURATION } from "@gui3/workbench";
 - seam-audit (cli): import { … } from "@gui3/workbench/seam-audit";
 
-## @gui3/workbench-reviewer 0.4.3 (C04)
+## @gui3/workbench-reviewer 0.5.0 (C04)
 
 GUI3 Workbench Reviewer 0.4.3 as a package: mountable EditorPane review suite (geometry contract, 256-pair WCAG contrast matrix over N03 tokens, --gui3-*/--vscode-* token map, reference guides)
 
