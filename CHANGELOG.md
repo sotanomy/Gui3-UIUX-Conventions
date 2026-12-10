@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.13.1 · Drive release slots & runner worktree fix
+
+Plan: [`plans/v0.13.1-drive-slots-and-runner-fix.plan.json`](plans/v0.13.1-drive-slots-and-runner-fix.plan.json) on Personal GitHub Project #7 (milestone 20, epic #215, sub-issues #216 to #218).
+
+- **Drive archive slots for v0.13.0 and v0.13.1** are registered in `.github/gdrive-sync.json`. The hub's service account cannot create files on a personal Drive (`post_files_calls_allowed: 0`), so each release needs empty, Tu-owned slot files created beforehand with the Drive connector (zip, RELEASE-INFO, catalog index, SHA256SUMS, action pack in `releases/vX.Y.Z`). The hub backfill then overwrites them with the full source zip and release files, with no extra key. Create the next version's folder and slots when the plan is published.
+- **05 Release Checkpoint and AI Context Pit-Crew** prune stale git worktrees and clear `$RUNNER_TEMP/new` and `prev` before `git worktree add`; a cancelled run on the single laptop runner no longer fails the next checkpoint.
+- Root `package.json` is 0.13.1; the 23 `@gui3/*` packages stay at their v0.13.0 wave versions.
+
 ## v0.13.0 · Whole-Repo 1.150.0 Promotion: Suite Hub at `/`, 23 Package Bumps, 727 Containers & Zero-Ratchet QA
 
 Plan: [`plans/v0.13.0-whole-repo-1150-pages-readme-packages.plan.json`](plans/v0.13.0-whole-repo-1150-pages-readme-packages.plan.json) on Personal GitHub Project #7 (milestone 19, epic #208, sub-issues #209 to #213). Fixes the v0.12.0 confinement: the primary Pages root, README and packages now advance.
