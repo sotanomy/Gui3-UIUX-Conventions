@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.12.0 · Separated Multi-Atlas Suite on the VS Code 1.150.0 Core
+
+Plan: [`plans/v0.12.0-separated-atlases-1150-core.plan.json`](plans/v0.12.0-separated-atlases-1150-core.plan.json) on Personal GitHub Project #7 (milestone 18, epic #200, sub-issues #201 to #206). Builds on v0.11.0 (23acecd).
+
+- Commits the verified Carbon `v0.12.0-rc1` Track 04 source (90 files, React + Vite + TypeScript) and its six atlas builds plus the Suite Hub under `proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/`.
+- `npm run build:pages` promotes them to `/atlases/` (hub) and `/atlases/{icons,table,ui-containers,primitives-forms,charts,tree-patterns-graph}/`: names scrubbed (GUI3-LAW-009), each mounts `.gui3-root.g3af-frame` (GUI3-LAW-001), 0 CDN hosts, hub links relative so they work under the Pages sub-path.
+- `tests/qa/separated-atlases-playwright.test.mjs` (`verify:separated-atlases`): Chromium and Firefox at 320/960/1440 px, 0 external requests, 0 console errors, `Ctrl+K` open and Escape close, axe WCAG 2.2 ratchet (`config/separated-atlases-axe-baseline.json`).
+- Known limits carried from the Carbon builds: axe `color-contrast`, `aria-required-children` and `scrollable-region-focusable` findings are baselined, not fixed; the main workbench stays at `/` (GUI3-LAW-001/010) with the hub at `/atlases/`; package versions (`@gui3/atlas-framework`, `@gui3/workbench`) are not bumped to 0.12.0 because the framework core is not yet promoted into them.
+
 ## v0.11.0 · GUI3-UIUX-Containers Full Catalog, Tier-1 Core Workbench Containers, GOV-COV-001 Gates & Pages Directory
 
 Plan: [`plans/v0.11.0-gui3-uiux-containers-catalog.plan.json`](plans/v0.11.0-gui3-uiux-containers-catalog.plan.json) on Personal GitHub Project #7 (milestone 17, Issues #192 to #196). Builds on v0.10.1 (99cc47a).

@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "id": "gui3-v0120-separated-atlases-1150-core",
+  "goal": {
+    "id": "gui3-v0120-separated-atlases",
+    "outcome": "Ship GUI3 v0.12.0 on Project #7: the verified Carbon v0.12.0-rc1 Track 04 source (shared 1.150.0 atlas framework, 6 zero-CDN Domain Atlases and the Suite Hub) committed and promoted into GitHub Pages at /atlases/, with two-engine Playwright + axe QA, a refreshed README, 2x reproducible release and Drive releases/latest sync.",
+    "success": [
+      "proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/ is committed (90 source files + dist builds, SHA256SUMS).",
+      "/atlases/ (Suite Hub) and /atlases/{icons,table,ui-containers,primitives-forms,charts,tree-patterns-graph}/ build into _site with 0 CDN, 0 codeoss/vscode leaks (GUI3-LAW-009) and a .gui3-root.g3af-frame mount (GUI3-LAW-001).",
+      "tests/qa/separated-atlases-playwright.test.mjs passes in Chromium and Firefox with 0 external requests, 0 console errors, Ctrl+K quick open and the axe ratchet.",
+      "v0.12.0 released with 2x bit-identical SHA-256 assets; Pages deployed; Drive releases/latest updated by PATCH only."
+    ]
+  },
+  "projects": [
+    7
+  ],
+  "project_roles": {
+    "delivery": 7,
+    "planning": 7
+  },
+  "board_profile": "lean-extendable",
+  "blueprint": "frontend-uiux",
+  "milestone": "v0.12.0 · Separated Multi-Atlas Suite on the 1.150.0 Core (6 Domain Atlases + Suite Hub)",
+  "strategy": "critical-path",
+  "worker_scope": "project",
+  "parent_issue": true,
+  "delivery": {
+    "merge": "quorum-auto",
+    "release_tag": "v0.12.0"
+  },
+  "planning_schemes": [
+    "top-down",
+    "bottom-up"
+  ],
+  "preserved_paths": [
+    "AGENTS.md",
+    ".agent/CONSTITUTION.md",
+    "packages/*/AGENTS.md",
+    "compatibility/gui3-containers-0.1.0-alpha.3/"
+  ],
+  "tasks": [
+    {
+      "key": "gui3-v0120-unit-1-shared-1150-atlas-framework",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:gui3-workbench-builder] Unit 1 · Shared 1.150.0 atlas framework core (8 themes, 36 size tokens, capture-phase Ctrl+K)",
+      "stage": "build",
+      "complexity": "M",
+      "wave": 0,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/packages/"
+      ],
+      "depends_on": [],
+      "acceptance": "AtlasWorkbenchShell, CoreIcon, 8 theme token sets, 36 size tokens, 8px/10px scrollbars, collapsible explorer tree, 7px tab shoulders, window controls, Ctrl+J panel, pinned inspector and an IME-guarded capture-phase Ctrl+K Quick Open are committed under the Track 04 source directory."
+    },
+    {
+      "key": "gui3-v0120-unit-2-atlas-01-icons",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:cone-builder] Unit 2 · Atlas-01 Icons & Product-Icons (1,300 glyphs)",
+      "stage": "build",
+      "complexity": "M",
+      "wave": 0,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/atlases/atlas-01-icons-and-product-icons/"
+      ],
+      "depends_on": [],
+      "acceptance": "Atlas-01 source and verified standalone build are committed; it is served at /atlases/icons/ with 0 external requests."
+    },
+    {
+      "key": "gui3-v0120-unit-3-atlas-02-and-05",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:cone-builder] Unit 3 · Atlas-02 Table & CSR RegMap and Atlas-05 Charts & 50k telemetry",
+      "stage": "build",
+      "complexity": "M",
+      "wave": 0,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/atlases/atlas-02-table-and-csr-regmap/",
+        "proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/atlases/atlas-05-charts-and-telemetry/"
+      ],
+      "depends_on": [],
+      "acceptance": "Atlas-02 and Atlas-05 source and builds are committed; served at /atlases/table/ and /atlases/charts/."
+    },
+    {
+      "key": "gui3-v0120-unit-4-atlas-03-ui-containers",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:cone-builder] Unit 4 · Atlas-03 727 UI-Containers & 29 N07 shells",
+      "stage": "build",
+      "complexity": "M",
+      "wave": 0,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/atlases/atlas-03-ui-containers-727-and-workbench/"
+      ],
+      "depends_on": [],
+      "acceptance": "Atlas-03 source and build are committed; served at /atlases/ui-containers/."
+    },
+    {
+      "key": "gui3-v0120-unit-5-atlas-04-and-06",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:cone-builder] Unit 5 · Atlas-04 Primitives & Forms and Atlas-06 Tree, Patterns & Graph",
+      "stage": "build",
+      "complexity": "M",
+      "wave": 0,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/atlases/atlas-04-primitives-and-forms/",
+        "proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/atlases/atlas-06-tree-patterns-graph-governance/"
+      ],
+      "depends_on": [],
+      "acceptance": "Atlas-04 and Atlas-06 source and builds are committed; served at /atlases/primitives-forms/ and /atlases/tree-patterns-graph/."
+    },
+    {
+      "key": "gui3-v0120-unit-6-hub-and-release",
+      "tier": "L3",
+      "task_type": "feature",
+      "title": "[role:release-captain] Unit 6 · Suite Hub, Pages promotion, two-engine QA and v0.12.0 release",
+      "stage": "release",
+      "complexity": "L",
+      "wave": 1,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/dist/",
+        "proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/scripts/",
+        "proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/atlas-00-suite-portal/",
+        "atlases/atlas-00-suite-portal/",
+        "tools/pages/",
+        "tests/qa/",
+        "config/",
+        "README.md",
+        "CHANGELOG.md",
+        "package.json",
+        "plans/",
+        "receipts/",
+        ".gitignore",
+        ".github/gdrive-sync.json"
+      ],
+      "depends_on": [
+        "gui3-v0120-unit-1-shared-1150-atlas-framework",
+        "gui3-v0120-unit-2-atlas-01-icons",
+        "gui3-v0120-unit-3-atlas-02-and-05",
+        "gui3-v0120-unit-4-atlas-03-ui-containers",
+        "gui3-v0120-unit-5-atlas-04-and-06"
+      ],
+      "acceptance": "The Track 04 dist builds are promoted into the Pages bundle (/atlases/ hub + 6 atlases) under GUI3-LAW-001/009; tests/qa/separated-atlases-playwright.test.mjs passes in Chromium and Firefox at 320/960/1440 with the axe ratchet; verify:all, 2x reproducible build and Drive releases/latest PATCH complete; v0.12.0 released."
+    }
+  ]
+}

@@ -308,6 +308,31 @@ export function auditSovereignty(root) {
   return { leaks, privateLinks };
 }
 
+/** v0.12.0: the six separated Domain Atlases + Suite Hub, promoted from the verified Track 04 builds into /atlases/ (each is one
+ * zero-CDN VS Code 1.150.0-style workbench, GUI3-LAW-001). The hub gets real relative links; the root div carries .gui3-root.g3af-frame. */
+export const SEPARATED_ATLASES = Object.freeze([
+  { slug: "icons", file: "Atlas-01-Icons-and-Product-Icons.html", title: "Icons & Product-Icons" },
+  { slug: "table", file: "Atlas-02-Table-and-CSR-RegMap.html", title: "Table & CSR RegMap" },
+  { slug: "ui-containers", file: "Atlas-03-UI-Containers-727-and-Workbench.html", title: "727 UI-Containers & Workbench" },
+  { slug: "primitives-forms", file: "Atlas-04-Primitives-and-Forms.html", title: "Primitives & Forms" },
+  { slug: "charts", file: "Atlas-05-Charts-and-Telemetry.html", title: "Charts & Telemetry" },
+  { slug: "tree-patterns-graph", file: "Atlas-06-Tree-Patterns-Graph-and-Governance.html", title: "Tree, Patterns, Graph & Governance" },
+]);
+export const ATLAS_SOURCE_DIR = "proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/dist";
+function buildSeparatedAtlases(out) {
+  const src = join(repoRoot, ATLAS_SOURCE_DIR);
+  const frame = html => {
+    if (!html.includes('<div id="root"></div>')) throw new Error("separated atlas has no empty #root mount");
+    return html.replace('<div id="root"></div>', '<div id="root" class="gui3-root g3af-frame"></div>');
+  };
+  const nav = `<nav aria-label="Domain atlases" style="position:absolute;left:-9999px"><ul>${SEPARATED_ATLASES.map(a => `<li><a href="${a.slug}/">${esc(a.title)}</a></li>`).join("")}</ul></nav>`;
+  for (const a of SEPARATED_ATLASES) {
+    mkdirSync(join(out, "atlases", a.slug), { recursive: true });
+    writeFileSync(join(out, "atlases", a.slug, "index.html"), frame(readFileSync(join(src, a.file), "utf8")));
+  }
+  writeFileSync(join(out, "atlases/index.html"), frame(readFileSync(join(src, "index.html"), "utf8")).replace("<body>", `<body>${nav}`));
+}
+
 export async function buildPages(out = join(repoRoot, "_site")) {
   out = resolve(out);
   rmSync(out, { recursive: true, force: true });
@@ -328,6 +353,7 @@ export async function buildPages(out = join(repoRoot, "_site")) {
   copyFileSync(join(gallery, "registry/index.registry.json"), join(out, "data/index.registry.json"));
   copyFileSync(join(gallery, "llms-full.txt"), join(out, "llms-full.txt"));
   for (const f of readdirSync(join(repoRoot, "receipts")).filter(f => f.endsWith(".json")).sort()) cpSync(join(repoRoot, "receipts", f), join(out, "data/receipts", f));
+  buildSeparatedAtlases(out);
   const leftover = scrubBundle(out);
   const audit = auditBundle(out);
   const sovereignty = auditSovereignty(out);

@@ -99,7 +99,8 @@ test("bundle shape: .nojekyll, one workbench build, every deep link (incl. the v
   assert.equal(manifest.shell, "single-workbench");
   assert.equal(manifest.routes.length, ROUTES.length);
   const html = [...walkFiles(out)].filter(f => f.endsWith(".html"));
-  assert.equal(html.length, ROUTES.length, "the only HTML pages are the workbench routes");
+  // v0.12.0: plus the Suite Hub and the six separated atlases under /atlases/ (each mounts .gui3-root.g3af-frame, checked by the build)
+  assert.equal(html.length, ROUTES.length + 7, "the only HTML pages are the workbench routes and the 7 /atlases/ pages");
 });
 
 function* walkFiles(dir) {
