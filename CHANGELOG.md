@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.13.2 · Parallel verify on the laptop runners
+
+Plan: [`plans/v0.13.2-parallel-verify.plan.json`](plans/v0.13.2-parallel-verify.plan.json) on Personal GitHub Project #7.
+
+- **`npm run verify:all:parallel`** (`tools/repository/verify-all-parallel.mjs`) runs the `verify:all` stages as five parallel groups (fast checks, multiagent, functional, browsers, pages). Stages inside a group keep their order, so everything that needs `dist/` still follows `build:pages`. The autoland job uses it in place of the serial chain, which took about 14 min on the laptop runner. `verify:all` itself is unchanged.
+- **Repository checks** cancels a superseded `pull_request` run for the same PR; pushes to `main` always finish.
+- Root `package.json` is 0.13.2.
+
 ## v0.13.1 · Drive release slots & runner worktree fix
 
 Plan: [`plans/v0.13.1-drive-slots-and-runner-fix.plan.json`](plans/v0.13.1-drive-slots-and-runner-fix.plan.json) on Personal GitHub Project #7 (milestone 20, epic #215, sub-issues #216 to #218).
