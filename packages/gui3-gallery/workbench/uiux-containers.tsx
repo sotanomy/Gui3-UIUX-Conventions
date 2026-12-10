@@ -1,7 +1,7 @@
-// v0.11.0 · GUI3 UI-UX Containers directory (/uiux-containers/): an editor input of the single workbench (GUI3-LAW-001)
+// v0.11.0 (v0.13.0: 727 adopted UIC-* containers, 29/29 shells) · GUI3 UI-UX Containers directory (/uiux-containers/): an editor input of the single workbench (GUI3-LAW-001)
 // backed by data/uiux-containers.json (built from GUI3-UIUX-Containers/containers-index.json). Collection tabs, pattern
 // and status filters, a keyboard listbox of every container, `#container=<id>` hash persistence and a live Tier-1
-// playground that composes the real @gui3/containers@0.2.0 WorkbenchShell, TitleBar, ActivityBar, EditorGroupContainer,
+// playground that composes the real @gui3/containers@0.13.0 WorkbenchShell, TitleBar, ActivityBar, EditorGroupContainer,
 // DockPanel, StatusBar, ContextMenu/MenuBar and QuickPick.
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { ActivityBar, ContextMenu, DockPanel, EditorGroupContainer, MenuBar, QuickPick, StatusBar, TitleBar, WorkbenchShell,
@@ -11,18 +11,20 @@ import { loadJson } from "./editor-inputs";
 
 interface Shell { id: string; name: string; status: string; tier: string; patterns: string[]; route: string; catalogEntries: number; summary?: string; aliasOf?: string; members?: string[]; since: string; package: string }
 interface Entry { id: string; title: string; collection: string; author: string; pattern: string; kind: string; states: number; shell: string; shellName: string; status: string; delegate?: string; description: string; route: string }
+interface Adopted { id: string; name: string; tier: string; domain: string; kind: string; inside: string; parentId: string | null; num: number }
 interface Collection { id: string; title: string; count: number; states: number; liveLabs: number }
 export interface UiuxData {
   summary: Record<string, number | string | Record<string, number>>;
   collections: Collection[];
   shells: Shell[];
   entries: Entry[];
+  containers: Adopted[];
   chipGw: { id: string; title: string; group: string; target: string }[];
 }
 interface Row { id: string; title: string; group: string; pattern: string; status: string; shell: string; states: number | null; detail: string }
 
 const TIER1 = new Set(["WorkbenchShell", "TitleBar", "StatusBar", "ActivityBar", "DockPanel", "EditorGroupContainer", "ContextMenu", "QuickPick"]);
-const STATUSES = ["implemented", "planned-v0.12.0", "delegated-feature-pkg"];
+const STATUSES = ["implemented", "delegated-feature-pkg", "adopted"];
 
 /** `#container=<id>` (other hash keys, such as the workbench profile, are kept). */
 export function readContainerHash(hash: string): string | null {
@@ -38,10 +40,12 @@ export function writeContainerHash(hash: string, id: string | null): string {
 function rowsFor(data: UiuxData): Row[] {
   const shellName = new Map(data.shells.map(s => [s.id, s.name]));
   return [
-    ...data.shells.map(s => ({ id: s.id, title: s.name, group: s.status === "implemented" ? "n07" : "tier2", pattern: s.patterns.join(", "), status: s.status,
+    ...data.shells.map(s => ({ id: s.id, title: s.name, group: "n07", pattern: s.patterns.join(", "), status: s.status,
       shell: s.name, states: null, detail: s.summary ?? `${s.tier} · since ${s.since} · ${s.catalogEntries} atlas entries` })),
     ...data.entries.map(e => ({ id: e.id, title: e.title, group: e.collection, pattern: e.pattern, status: e.status, shell: shellName.get(e.shell) ?? e.shellName,
       states: e.states, detail: e.description })),
+    ...data.containers.map(c => ({ id: c.id, title: c.name, group: "uic", pattern: "", status: "adopted", shell: c.inside,
+      states: null, detail: `${c.tier} · ${c.kind} · domain ${c.domain} · inside ${c.inside}` })),
   ];
 }
 
@@ -125,7 +129,7 @@ export function Gui3UiuxContainersEditorPane() {
   const tabs = useMemo(() => data ? [
     { id: "all", label: `All (${rows.length})` },
     { id: "n07", label: `N07 Implemented (${data.shells.filter(s => s.status === "implemented").length})` },
-    { id: "tier2", label: `Tier-2 v0.12.0 (${data.shells.filter(s => s.status !== "implemented").length})` },
+    { id: "uic", label: `Adopted UIC-* (${data.containers.length})` },
     ...data.collections.map(c => ({ id: c.id, label: `${c.title} (${c.count})` })),
   ] : [], [data, rows.length]);
   const q = query.trim().toLowerCase();
@@ -177,7 +181,7 @@ export function Gui3UiuxContainersEditorPane() {
     <section className="g3uc" aria-label="GUI3 UI-UX Containers" data-uiux-containers="">
       <header className="g3uc-head">
         <h1 className="g3uc-title">GUI3 UI-UX Containers</h1>
-        <p className="g3wb-lede">{s.n07Implemented} runtime containers in <code>{String(data.summary.package)}</code>, {s.tier2PlannedV0120} Tier-2 frames planned for v0.12.0 ({s.canonicalShells} canonical shells, {s.patternsCovered}/{s.patterns} patterns) and {s.catalogTotal} UI Container Atlas entries: {s.referenceContainers} reference containers with {s.authoredStates} authored states, {s.liveLabs} live labs and {s.chipGwMappings} Chip-GW mappings.</p>
+        <p className="g3wb-lede">{s.n07Implemented} runtime containers in <code>{String(data.summary.package)}</code>, ({s.n07Implemented}/{s.canonicalShells} canonical shells implemented, {s.patternsCovered}/{s.patterns} patterns), {s.catalogTotal} adopted UIC-* containers across {s.domains} domains ({s.orphans} orphans) and {s.atlasEntries} UI Container Atlas entries: {s.referenceContainers} reference containers with {s.authoredStates} authored states, {s.liveLabs} live labs and {s.chipGwMappings} Chip-GW mappings.</p>
       </header>
       <div className="g3uc-tabs" role="tablist" aria-label="Container collections" onKeyDown={tabKeys}>
         {tabs.map(t => <Button key={t.id} role="tab" data-tab={t.id} aria-selected={tab === t.id} aria-controls="g3uc-results" tabIndex={t.id === tab ? 0 : -1}
@@ -200,7 +204,7 @@ export function Gui3UiuxContainersEditorPane() {
             aria-selected={r.id === selected} data-cursor={index === cursorIndex}
             onClick={() => { setCursor(index); setSelected(r.id); listRef.current?.focus(); }}>
             <span className="g3uc-row-title">{r.title}</span>
-            <span className="g3uc-row-meta"><code>{r.id}</code> · {r.pattern} · {r.shell}{r.states !== null ? ` · ${r.states} states` : ""}</span>
+            <span className="g3uc-row-meta"><code>{r.id}</code>{r.pattern ? ` · ${r.pattern}` : ""} · {r.shell}{r.states !== null ? ` · ${r.states} states` : ""}</span>
             <Badge>{r.status}</Badge>
           </div>)}
           {!visible.length && <p className="g3wb-pad" role="status">No containers match these filters.</p>}

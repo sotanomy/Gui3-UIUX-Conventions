@@ -33,7 +33,7 @@ export const GEOMETRY = Object.freeze({ titlebar: 35, activitybar: 48, explorer:
 export const PLACEHOLDER_TEXT = Object.freeze(["Row 0\nRow 1\nRow 2", "Series 0\nSeries 1\nSeries 2", "Item 0\nItem 1\nItem 2"]);
 export const PACKAGE_COUNT = 23;
 
-const route = (path, theme) => `${path}#theme=${theme}`;
+const route = (path, theme) => `${path === "" ? "legacy-workbench/" : path}#theme=${theme}`;
 
 // `kind` frame = full chrome geometry is asserted; responsive = narrow layouts (side bars collapse). `setup` names the
 // pane whose content is asserted. `width` 1440 captures at 2x.

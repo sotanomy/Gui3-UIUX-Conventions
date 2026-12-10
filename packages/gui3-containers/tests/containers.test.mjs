@@ -25,11 +25,11 @@ test('keyboard supports fine and coarse steps, end stops and logical right-to-le
 test('action labels respond at exact container boundaries', () => {
   assert.deepEqual([736,735,531,530,320].map(toolbarMode),['full','short','short','icons','icons']);
 });
-test('registry names match public exports, package 0.2.0 metadata and the action bar alias', () => {
+test('registry names match public exports, package 0.13.0 metadata and the action bar alias', () => {
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)));
   const manifest = JSON.parse(readFileSync(new URL('../registry/containers.registry.json', import.meta.url)));
   assert.equal(pkg.name, '@gui3/containers');
-  assert.equal(pkg.version, '0.2.0');
+  assert.equal(pkg.version, '0.13.0');
   assert.equal(manifest.package, pkg.name);
   assert.equal(manifest.version, pkg.version);
   assert.deepEqual(Object.keys(pkg.exports).sort(), [
@@ -39,7 +39,7 @@ test('registry names match public exports, package 0.2.0 metadata and the action
     './registry/containers.registry.json',
     './styles.css'
   ]);
-  assert.equal(manifest.entries.length, 21);
+  assert.equal(manifest.entries.length, 29);
   assert.deepEqual(Object.keys(api).sort(), manifest.entries.flatMap(e=>[e.name, ...(e.members ?? [])]).sort());
   assert.equal(api.Toolbar, api.ActionBar);
 });

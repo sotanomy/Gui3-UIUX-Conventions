@@ -55,14 +55,14 @@ test('selectPackedTarball accepts both npm 10/11 array and npm 12 package-keyed 
 
   const fromArray = selectPackedTarball(JSON.stringify([entry], null, 2), manifest);
   assert.equal(fromArray.format, 'array');
-  assert.equal(fromArray.id, '@gui3/tokens@0.4.0');
+  assert.equal(fromArray.id, `@gui3/tokens@${manifest.version}`);
   assert.equal(fromArray.name, '@gui3/tokens');
   assert.equal(fromArray.version, manifest.version);
   assert.equal(fromArray.filename, expectedFilename);
 
   const fromObject = selectPackedTarball(JSON.stringify({ [manifest.name]: entry }, null, 2), manifest);
   assert.equal(fromObject.format, 'object');
-  assert.equal(fromObject.id, '@gui3/tokens@0.4.0');
+  assert.equal(fromObject.id, `@gui3/tokens@${manifest.version}`);
   assert.equal(fromObject.name, '@gui3/tokens');
   assert.equal(fromObject.version, manifest.version);
   assert.equal(fromObject.filename, expectedFilename);
@@ -221,7 +221,7 @@ test('runPackCheck installs packed tarball offline and verifies all 100 roles on
   assert.ok(arrayResult.bytes > 0);
   assert.match(
     arrayResult.probeOutput,
-    /Offline tarball: @gui3\/tokens@0\.4\.0, all 100 roles and all public subpaths passed\./
+    /Offline tarball: @gui3\/tokens@0\.13\.0, all 100 roles and all public subpaths passed\./
   );
 
   const objectResult = await runPackCheck({
@@ -236,6 +236,6 @@ test('runPackCheck installs packed tarball offline and verifies all 100 roles on
   assert.equal(objectResult.bytes, arrayResult.bytes);
   assert.match(
     objectResult.probeOutput,
-    /Offline tarball: @gui3\/tokens@0\.4\.0, all 100 roles and all public subpaths passed\./
+    /Offline tarball: @gui3\/tokens@0\.13\.0, all 100 roles and all public subpaths passed\./
   );
 });

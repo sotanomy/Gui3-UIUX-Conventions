@@ -65,7 +65,7 @@ async function open(browser, path, { width = 1440, height = 900 } = {}) {
   page.on("console", m => { if (m.type() === "error") errors.push(`console: ${m.text()}`); });
   page.on("pageerror", e => errors.push(`pageerror: ${e.message}`));
   page.on("response", r => { if (r.url().startsWith(origin) && r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
-  await page.goto(origin + BASE + path);
+  await page.goto(origin + BASE + (path === "" || path[0] === "#" ? "legacy-workbench/" + path : path));
   await page.waitForSelector('body[data-ready="true"]');
   await page.evaluate(() => document.fonts.ready);
   return { context, page, errors, external };

@@ -1,7 +1,7 @@
 {
   "name": "gui3-uiux-conventions",
   "private": true,
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Developer commands for the GUI3 package source repository",
   "engines": {
     "node": ">=22.13.0"
@@ -22,8 +22,8 @@
     "verify:uiux-containers": "node tools/containers/build-uiux-containers-catalog.mjs --check && node --test tests/qa/uiux-containers-playwright.test.mjs",
     "verify:dom-journeys": "node --test packages/gui3-atlas-framework/tests/interactive-dom-journeys.test.mjs",
     "verify:playwright-two-engine": "node tools/qa/run-two-engine-uiux-and-screenshots.mjs --verify",
-    "build:docs-and-screenshots": "node tools/docs/update-readme-screenshots.mjs",
-    "verify:readme-screenshots": "node tools/docs/update-readme-screenshots.mjs --out .gui3-screenshots/readme && node --test tests/functional/readme-screenshots-freshness.test.mjs",
+    "build:docs-and-screenshots": "node tools/docs/update-readme-screenshots.mjs && node tools/docs/update-v0130-screenshots.mjs",
+    "verify:readme-screenshots": "node tools/docs/update-readme-screenshots.mjs --out .gui3-screenshots/readme && node --test tests/functional/readme-screenshots-freshness.test.mjs && node tools/docs/update-v0130-screenshots.mjs --verify",
     "build:pages": "node tools/pages/build-pages-bundle.mjs",
     "test:pages": "node --test tests/functional/github-pages-bundle.test.mjs",
     "verify:v090-gates": "node --test tests/functional/authentic-atlas-specimens.test.mjs tests/functional/hold-graduations-v090.test.mjs",
@@ -35,7 +35,7 @@
     "verify:gallery": "node packages/gui3-tokens/scripts/build.mjs && node packages/gui3-gallery/scripts/build-registry.mjs --check && node packages/gui3-icons/scripts/write-registry.mjs --check",
     "pack:packages": "python3 -m tools.build.packages",
     "build:workbench": "node packages/gui3-gallery/workbench/build.mjs",
-    "verify:separated-atlases": "node --test tests/qa/separated-atlases-playwright.test.mjs"
+    "verify:separated-atlases": "node --test tests/qa/separated-atlases-v0130-playwright.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

@@ -40,12 +40,16 @@ const pkgOfKey = (key: string) => (isItemKey(key) ? itemOf(key)?.pkg ?? "gui3-ga
 /** Preferred Pages URL (bundle-relative) of a package: its first canonical deep link. */
 const PKG_HREF: Record<string, string> = {};
 for (const [route, dir] of Object.entries(DEEP_LINKS)) if (!(dir in PKG_HREF)) PKG_HREF[dir] = route;
+/** v0.13.0: the Pages root / is the Suite Hub, so the gallery tab of this workbench lives at /legacy-workbench/ (its route "" is the same page). */
+const LEGACY_ROOT = "legacy-workbench/";
+PKG_HREF["gui3-gallery"] = LEGACY_ROOT;
 const hrefOfKey = (key: string) => (isItemKey(key) ? itemOf(key)?.href ?? "" : PKG_HREF[key] ?? "");
 /** Tab key opened by a bundle-relative href: a content item, else a package deep link, else null. */
 function keyForHref(href: string): string | null {
   const item = itemForHref(href);
   if (item) return item.kind === "package" ? item.pkg : itemKey(item.id);
   const path = href.split("?")[0];
+  if (path === LEGACY_ROOT) return "gui3-gallery";
   return path in DEEP_LINKS ? DEEP_LINKS[path] : null;
 }
 const PANEL_TABS = ["Problems", "Coverage", "Graph", "Tarballs"] as const;

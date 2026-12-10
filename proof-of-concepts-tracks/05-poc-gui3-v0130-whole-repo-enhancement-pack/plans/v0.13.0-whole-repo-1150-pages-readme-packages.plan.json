@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0",
+  "plan_id": "gui3-v0130-whole-repo-1150-pages-readme-packages",
+  "title": "v0.13.0 \u00b7 Whole-Repo 1.150.0 Promotion: Primary Pages / Suite Hub, 9 Fresh README Screenshots, 23 Package Bumps & Zero-Ratchet QA",
+  "repo": "duongtu-codex/Gui3-UIUX-Conventions",
+  "release_tag": "v0.13.0",
+  "projects": [
+    7
+  ],
+  "project_roles": {
+    "planning": 7,
+    "delivery": 7
+  },
+  "worker_scope": "project",
+  "board_profile": "lean-extendable",
+  "parent_issue": true,
+  "merge": "quorum-auto",
+  "tasks": [
+    {
+      "id": "gui3-v0130-unit-1-promote-sovereign-1150-core-and-bump-23-packages",
+      "title": "[role:gui3-workbench-builder] Unit 1 \u00b7 Promote sovereign --gui3-wb-* 1.150.0 core & bump all 23 @gui3/* packages to v0.13.0 wave versions",
+      "stage": "implementation",
+      "depends_on": [],
+      "paths": [
+        "proof-of-concepts-tracks/05-poc-gui3-v0130-whole-repo-enhancement-pack/**",
+        "packages/gui3-atlas-framework/**",
+        "packages/gui3-workbench/**",
+        "packages/gui3-tokens/**",
+        "packages/gui3-standards/**",
+        "packages/gui3-lint/**",
+        "packages/*/package.json",
+        "config/package-catalog.json",
+        "tools/repository/bump-packages-v0130.mjs"
+      ],
+      "acceptance": [
+        "Commit Carbon Track 05 (05-poc-gui3-v0130-whole-repo-enhancement-pack) with sovereignThemeTokens.ts, workbenchMechanics.ts, atlasNavigation.tsx, and --gui3-wb-* custom properties (0 --vscode-* or vscode/codeoss filenames under packages/** per GUI3-LAW-009; single .woff2 authority in packages/gui3-icons per GUI3-LAW-003).",
+        "Run node tools/repository/bump-packages-v0130.mjs advancing all 23 @gui3/* package.json & config/package-catalog.json versions (0.13.0 / 6.6.0 / 5.6.2 / 1.1.0 / 0.5.0) while preserving compatibility/gui3-containers-0.1.0-alpha.3."
+      ]
+    },
+    {
+      "id": "gui3-v0130-unit-2-promote-727-containers-and-29-n07-shells-catalog",
+      "title": "[role:cone-builder] Unit 2 \u00b7 Promote 727 adopted UIC-* containers & 29/29 implemented N07 shells into GUI3-UIUX-Containers & @gui3/containers@0.13.0",
+      "stage": "implementation",
+      "depends_on": [],
+      "paths": [
+        "GUI3-UIUX-Containers/**",
+        "packages/gui3-containers/**",
+        "packages/gui3-host-bridge/**",
+        "packages/gui3-workbench-reviewer/**",
+        "tools/containers/**"
+      ],
+      "acceptance": [
+        "Update GUI3-UIUX-Containers/containers-index.json & @gui3/containers@0.13.0 from legacy 213/21/8 counts to 727 adopted UIC-* containers (4+9+204+129+230+133+18, 32 domains, 0 orphans) and 29/29 implemented Dual-Host N07 shells (tier2PlannedV0120: 0).",
+        "Pass GOV-COV-001 positive and deliberate-fault container catalog checks."
+      ]
+    },
+    {
+      "id": "gui3-v0130-unit-3-promote-primary-pages-root-hub-and-6-separated-atlases",
+      "title": "[role:gui3-workbench-builder] Unit 3 \u00b7 Promote v0.13.0 1.150.0 Suite Hub to primary Pages / + 6 /atlases/* routes + /legacy-workbench/ bridge",
+      "stage": "implementation",
+      "depends_on": [],
+      "paths": [
+        "site/**",
+        "packages/gui3-gallery/**",
+        "tools/pages/**"
+      ],
+      "acceptance": [
+        "Wire tools/pages/promote-v0130-pages.mjs into npm run build:pages so primary _site/index.html (/) mounts Atlas-00 v0.13.0 Suite Hub (#gui3-workbench.gui3-root.g3af-frame + #gui3-content-index, passing GUI3-LAW-001), _site/atlases/{icons,table,ui-containers,primitives-forms,charts,tree-patterns-graph}/index.html mount the 6 separated v0.13.0 Atlases with CrossAtlasBar & resolveAtlasHref(), and _site/legacy-workbench/ + 38 GUI3-LAW-010 routes stay 100% accessible."
+      ]
+    },
+    {
+      "id": "gui3-v0130-unit-4-refresh-visual-readme-9-retina-screenshots-and-zero-ratchet-qa",
+      "title": "[role:cone-builder] Unit 4 \u00b7 Commit 9 Retina 1440x900 v0.13.0 screenshots, rewrite visual README.md & enforce zero-ratchet two-engine Playwright + axe QA",
+      "stage": "implementation",
+      "depends_on": [
+        "gui3-v0130-unit-1-promote-sovereign-1150-core-and-bump-23-packages",
+        "gui3-v0130-unit-2-promote-727-containers-and-29-n07-shells-catalog",
+        "gui3-v0130-unit-3-promote-primary-pages-root-hub-and-6-separated-atlases"
+      ],
+      "paths": [
+        "README.md",
+        "docs/assets/screenshots/**",
+        "tools/docs/**",
+        "tests/qa/**",
+        "tests/functional/**"
+      ],
+      "acceptance": [
+        "Install the 9 verified 1440x900 v0.13.0 Retina PNG screenshots (v0130-atlas-00 Dark/Light 2026, v0130-atlas-01 Icons & Ctrl+K Quick Open, v0130-atlas-02..06) under docs/assets/screenshots/ and rewrite README.md with live Pages links (/ and /atlases/*) and v0.13.0 package/container tables.",
+        "Run Chromium + Firefox Playwright + axe-core WCAG 2.2 AA across / and all 6 /atlases/* routes at 320/960/1440 with 0 external requests, 0 axe violations (removing the v0.12.0 axe_rules ratchet), and capture-phase Ctrl+K modal assertions."
+      ]
+    },
+    {
+      "id": "gui3-v0130-unit-5-reproducible-release-pages-deploy-and-drive-patch-ledger",
+      "title": "[role:release-captain] Unit 5 \u00b7 2x bit-identical v0.13.0 release, live GitHub Pages / verification, Drive releases/latest + 00b Ledger PATCH & Project #7 closure",
+      "stage": "release",
+      "depends_on": [
+        "gui3-v0130-unit-4-refresh-visual-readme-9-retina-screenshots-and-zero-ratchet-qa"
+      ],
+      "paths": [
+        "CHANGELOG.md",
+        "package.json",
+        "plans/**",
+        "receipts/**",
+        ".github/gdrive-sync.json"
+      ],
+      "acceptance": [
+        "Run npm run check, npm test, and python3 -m tools.build --verify-reproducible confirming 2x bit-identical SHA-256 across all 23 version-bumped @gui3/* v0.13.0 tarballs and package-catalog-index-v0.13.0.json (catalogTotal: 727, n07Implemented: 29, tier2PlannedV0120: 0).",
+        "Tag & publish GitHub Release v0.13.0, verify live https://duongtu-codex.github.io/Gui3-UIUX-Conventions/ serves v0.13.0 Suite Hub at / and all 6 /atlases/* routes, PATCH Google Drive releases/latest (1i7yLG_0VBOBNJXqh0_4bFI5P-vXxMqkZ) and 00b Live Wave Ledger (1WlyptFqX5fUlu89oMP56uG5EpmyRNQaYC08j7lzW_as) in place, post gh-multiagent ledger --post-status to Project #7, and close Epic + Sub-Issues to Done."
+      ]
+    }
+  ]
+}

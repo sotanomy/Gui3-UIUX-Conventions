@@ -23,6 +23,8 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 const require = createRequire(join(root, "package.json"));
 const AXE = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const BASE = "/Gui3-UIUX-Conventions/";
+// v0.13.0: the primary / is the Suite Hub; the workbench of the former root now lives at /legacy-workbench/.
+const at = route => (route === "" ? "legacy-workbench/" : route);
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml",
   ".txt": "text/plain", ".woff2": "font/woff2" };
 const ENGINES = (process.env.GUI3_PAGES_ENGINES || "chromium,firefox").split(",").map(s => s.trim()).filter(Boolean);
@@ -142,7 +144,7 @@ for (const engineName of ENGINES) {
         page.on("pageerror", e => problems.push(`pageerror: ${String(e).slice(0, 160)}`));
         page.on("requestfailed", q => { if (q.url().startsWith(origin)) problems.push(`failed ${q.url()}`); });
         page.on("response", s => { if (s.url().startsWith(origin) && s.status() >= 400) problems.push(`${s.status()} ${s.url()}`); });
-        const res = await page.goto(origin + BASE + r.route, { waitUntil: "load" });
+        const res = await page.goto(origin + BASE + at(r.route), { waitUntil: "load" });
         if (res?.status() !== 200) problems.push(`HTTP ${res?.status()}`);
         await page.waitForSelector('body[data-ready="true"]', { timeout: 20_000 }).catch(() => problems.push("workbench never became ready"));
         await page.waitForFunction(() => !document.querySelector("#gui3-editor-pane [aria-busy='true']"), null, { timeout: 20_000 }).catch(() => problems.push("editor pane still loading"));
@@ -162,7 +164,7 @@ for (const engineName of ENGINES) {
         await page.close();
       }
       // 320px narrow pane: the root, a doc leaf and a specimen leaf stay inside the viewport.
-      for (const route of ["", "table-atlas/compact-table-design.html", "tree-atlas/GUI3-N08-Tree-Atlas.html"]) {
+      for (const route of ["legacy-workbench/", "table-atlas/compact-table-design.html", "tree-atlas/GUI3-N08-Tree-Atlas.html"]) {
         const page = await context.newPage();
         await page.setViewportSize({ width: 320, height: 640 });
         await page.goto(origin + BASE + route);
@@ -173,7 +175,7 @@ for (const engineName of ENGINES) {
       }
       // Cross-route state: profile + tabs survive an in-place tab switch (pushState, no reload) and a full navigation.
       const page = await context.newPage();
-      await page.goto(origin + BASE);
+      await page.goto(origin + BASE + "legacy-workbench/");
       await page.evaluate(() => localStorage.clear());
       await page.reload();
       await page.waitForSelector('body[data-ready="true"]');

@@ -85,19 +85,19 @@ test('distinguishes checked-out sourceVersion from the historical r5 selection a
   assert.equal(inspectPackage(folder, entry).version, '0.1.0');
 });
 
-test('catalog listing and validation identify active @gui3/containers@0.2.0 while preserving the r5 archive digest and shared alpha.3 records', () => {
+test('catalog listing and validation identify active @gui3/containers@0.13.0 while preserving the r5 archive digest and shared alpha.3 records', () => {
   const catalog = readCatalog(root);
   checkRepository(root, catalog);
   const containers = catalog.packages.find(p => p.name === '@gui3/containers');
   assert.equal(containers.sourceVersion, undefined);
-  assert.equal(containers.version, '0.2.0');
+  assert.equal(containers.version, '0.13.0');
   assert.equal(containers.packageSha256, '634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926');
   const compat = catalog.compatibility.find(c => c.name === '@gui3/containers');
   assert.equal(compat.version, '0.1.0-alpha.3');
   assert.equal(compat.sha256, 'fe1a778ce27bfb9671024c8198c234ab943d6e3fd535aed3ca961522826d148e');
 
   const listing = formatCatalogList(catalog);
-  assert.match(listing, /@gui3\/containers\s+0\.2\.0\s+Selected working alpha\s+packages\/gui3-containers/);
+  assert.match(listing, /@gui3\/containers\s+0\.13\.0\s+Selected working alpha\s+packages\/gui3-containers/);
   assert.match(listing, /Compatibility: @gui3\/containers@0\.1\.0-alpha\.3 for @gui3\/charts, @gui3\/tree, @gui3\/table, @gui3\/forms/);
 });
 

@@ -2,14 +2,40 @@
   "schemaVersion": 1,
   "node": "N00",
   "package": "@gui3/graph",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "stage": "standard",
   "entries": [
-    { "name": "validateGraph", "entry": ".", "kind": "mechanic" },
-    { "name": "validateNode", "entry": ".", "kind": "mechanic" },
-    { "name": "topoOrder", "entry": ".", "kind": "mechanic" },
-    { "name": "dependants", "entry": ".", "kind": "mechanic" },
-    { "name": "validate-graph", "entry": "./validate-graph", "kind": "cli", "command": "node packages/gui3-graph/scripts/validate-graph.mjs --strict" },
-    { "name": "gui3-link", "entry": "bin/gui3-link.mjs", "kind": "cli", "command": "npx gui3-link order|impact <node>|check" }
+    {
+      "name": "validateGraph",
+      "entry": ".",
+      "kind": "mechanic"
+    },
+    {
+      "name": "validateNode",
+      "entry": ".",
+      "kind": "mechanic"
+    },
+    {
+      "name": "topoOrder",
+      "entry": ".",
+      "kind": "mechanic"
+    },
+    {
+      "name": "dependants",
+      "entry": ".",
+      "kind": "mechanic"
+    },
+    {
+      "name": "validate-graph",
+      "entry": "./validate-graph",
+      "kind": "cli",
+      "command": "node packages/gui3-graph/scripts/validate-graph.mjs --strict"
+    },
+    {
+      "name": "gui3-link",
+      "entry": "bin/gui3-link.mjs",
+      "kind": "cli",
+      "command": "npx gui3-link order|impact <node>|check"
+    }
   ]
 }

@@ -99,26 +99,26 @@ for (const engine of ENGINES) {
       // 1 · data and counts
       await openDirectory(page, "");
       const head = await page.locator("section[data-uiux-containers] .g3wb-lede").first().textContent();
-      for (const fact of ["21 runtime containers", "8 Tier-2 frames", "29 canonical shells", "213 UI Container Atlas entries", "915 authored states", "10 live labs", "54 Chip-GW mappings"]) {
+      for (const fact of ["29 runtime containers", "29/29 canonical shells", "727 adopted UIC-* containers", "32 domains", "0 orphans", "213 UI Container Atlas entries", "915 authored states", "10 live labs", "54 Chip-GW mappings"]) {
         assert.ok(head.includes(fact), `${fact} in ${head}`);
       }
-      assert.equal(await page.locator("[data-part=result-count]").textContent(), "242 of 242");
+      assert.equal(await page.locator("[data-part=result-count]").textContent(), "969 of 969");
 
       // 2 · collection tabs (keyboard) and filters
       const tabs = await page.locator(".g3uc-tabs [role=tab]").allTextContents();
-      assert.deepEqual(tabs.map(t => t.replace(/ \(\d+\)$/, "")), ["All", "N07 Implemented", "Tier-2 v0.12.0", "Code-OSS", "Design", "Trace", "Communication", "Engineering", "ArtCraft", "Templates"]);
+      assert.deepEqual(tabs.map(t => t.replace(/ \(\d+\)$/, "")), ["All", "N07 Implemented", "Adopted UIC-*", "Code-OSS", "Design", "Trace", "Communication", "Engineering", "ArtCraft", "Templates"]);
       await page.locator(".g3uc-tabs [role=tab][aria-selected=true]").focus();
       await page.keyboard.press("ArrowRight");
-      assert.equal(await page.locator("[data-part=result-count]").textContent(), "21 of 242");
+      assert.equal(await page.locator("[data-part=result-count]").textContent(), "29 of 969");
       await page.keyboard.press("ArrowRight");
-      assert.equal(await page.locator("[data-part=result-count]").textContent(), "8 of 242");
+      assert.equal(await page.locator("[data-part=result-count]").textContent(), "727 of 969");
       await page.locator(".g3uc-tabs [role=tab][data-tab=workbench]").click();
-      assert.equal(await page.locator("[data-part=result-count]").textContent(), "41 of 242");
+      assert.equal(await page.locator("[data-part=result-count]").textContent(), "41 of 969");
       await page.locator(".g3uc-tabs [role=tab][data-tab=all]").click();
       await page.locator(".g3uc select[aria-label=Pattern]").selectOption("timeline");
-      assert.equal(await page.locator("[data-part=result-count]").textContent(), "11 of 242");
-      await page.locator(".g3uc select[aria-label=Status]").selectOption("planned-v0.12.0");
-      assert.equal(await page.locator("[data-part=result-count]").textContent(), "11 of 242");
+      assert.equal(await page.locator("[data-part=result-count]").textContent(), "11 of 969");
+      await page.locator(".g3uc select[aria-label=Status]").selectOption("implemented");
+      assert.equal(await page.locator("[data-part=result-count]").textContent(), "11 of 969");
       await page.locator(".g3uc select[aria-label=Pattern]").selectOption("");
       await page.locator(".g3uc select[aria-label=Status]").selectOption("");
       await page.locator(".g3uc input[aria-label=\"Search containers\"]").fill("zzzz-no-match");

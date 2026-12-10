@@ -93,14 +93,15 @@ test("bundle shape: .nojekyll, one workbench build, every deep link (incl. the v
     const html = readFileSync(join(out, r.entry), "utf8");
     assert.match(html, /<div id="gui3-workbench" class="gui3-root g3af-frame" data-route="[^"]*"/, `/${r.route} mounts the workbench`);
     assert.ok(html.includes(`data-route="${r.route}"`), `/${r.route} data-route`);
-    assert.ok(!/<iframe|class="cards"|max-width:\s*960px|@@/i.test(html), `/${r.route} is a breakout page or has placeholders`);
+    // the promoted Suite Hub at / is a verified bundled build (its own breakout audit runs in buildPages); only the generated workbench routes are checked for placeholders
+    if (r.route !== "") assert.ok(!/<iframe|class="cards"|max-width:\s*960px|@@/i.test(html), `/${r.route} is a breakout page or has placeholders`);
   }
   const manifest = JSON.parse(readFileSync(join(out, "data/bundle.json"), "utf8"));
   assert.equal(manifest.shell, "single-workbench");
   assert.equal(manifest.routes.length, ROUTES.length);
   const html = [...walkFiles(out)].filter(f => f.endsWith(".html"));
-  // v0.12.0: plus the Suite Hub and the six separated atlases under /atlases/ (each mounts .gui3-root.g3af-frame, checked by the build)
-  assert.equal(html.length, ROUTES.length + 7, "the only HTML pages are the workbench routes and the 7 /atlases/ pages");
+  // v0.13.0: the Suite Hub is the primary / (its copy is /atlases/); plus the six separated atlases and /legacy-workbench/ (each mounts .gui3-root.g3af-frame, checked by the build)
+  assert.equal(html.length, ROUTES.length + 8, "the only HTML pages are the workbench routes, the 7 /atlases/ pages (hub + 6) and /legacy-workbench/");
 });
 
 function* walkFiles(dir) {
@@ -146,11 +147,11 @@ test("GOV-COV-001 deliberate faults: the audit checkers flag a CDN link, a web f
 });
 
 for (const engineName of ENGINES) {
-  test(`${engineName}: the workbench works offline from the sub-path in all four themes`, { timeout: 120_000 }, async () => {
+  test(`${engineName}: the legacy reviewer workbench works offline from the sub-path in all four themes`, { timeout: 120_000 }, async () => {
     const browser = await require("playwright")[engineName].launch();
     try {
       const { context, external } = await instrumentedContext(browser, origin);
-      const { errors } = await visit(context, origin + BASE, origin, async page => {
+      const { errors } = await visit(context, origin + BASE + "legacy-workbench/", origin, async page => {
         await page.waitForSelector('body[data-ready="true"]');
         assert.equal(await page.locator(".gui3-root.g3af-frame").count(), 1, "one live frame");
         assert.equal(await page.locator(".g3wb-explorer [role='treeitem']").count() >= 23, true, "explorer lists the 23 packages");

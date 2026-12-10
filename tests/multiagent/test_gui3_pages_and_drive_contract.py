@@ -52,7 +52,7 @@ class PagesWorkflowTests(unittest.TestCase):
     def test_root_scripts_wire_pages_and_screenshots_into_verify_all(self):
         scripts = read_json("package.json")["scripts"]
         self.assertEqual(scripts["build:pages"], "node tools/pages/build-pages-bundle.mjs")
-        self.assertEqual(scripts["build:docs-and-screenshots"], "node tools/docs/update-readme-screenshots.mjs")
+        self.assertEqual(scripts["build:docs-and-screenshots"], "node tools/docs/update-readme-screenshots.mjs && node tools/docs/update-v0130-screenshots.mjs")
         self.assertIn("github-pages-bundle.test.mjs", scripts["test:pages"])
         for step in ("verify:readme-screenshots", "build:pages", "test:pages"):
             self.assertIn(f"npm run {step}", scripts["verify:all"])

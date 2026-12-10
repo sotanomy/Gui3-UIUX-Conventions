@@ -1,6 +1,6 @@
 {
   "name": "@gui3/atlas-framework",
-  "version": "0.1.0-alpha.1",
+  "version": "0.13.0",
   "description": "A GUI3 workbench for demonstrating UI conventions with interactive cases.",
   "type": "module",
   "exports": {
@@ -30,7 +30,18 @@
     },
     "./contracts/01-workbench-contract.json": "./contracts/01-workbench-contract.json",
     "./contracts/02-engineering-contract.json": "./contracts/02-engineering-contract.json",
-    "./contracts/03-workbench-bars-contract.json": "./contracts/03-workbench-bars-contract.json"
+    "./contracts/03-workbench-bars-contract.json": "./contracts/03-workbench-bars-contract.json",
+    "./core": {
+      "types": "./core/AtlasWorkbenchShell.tsx",
+      "import": "./core/AtlasWorkbenchShell.tsx"
+    },
+    "./core/CoreIcon": "./core/CoreIcon.tsx",
+    "./core/sizeTokens": "./core/sizeTokens.ts",
+    "./core/sovereignThemeTokens": "./core/sovereignThemeTokens.ts",
+    "./core/workbenchMechanics": "./core/workbenchMechanics.ts",
+    "./core/atlasNavigation": "./core/atlasNavigation.tsx",
+    "./core/types": "./core/types.ts",
+    "./core/workbench.css": "./core/workbench.css"
   },
   "files": [
     "dist",
@@ -52,14 +63,15 @@
     "component-atlas/engineering/fixtures.mjs",
     "component-atlas/engineering/check.mjs",
     "component-atlas/engineering/cases.mjs",
-    "component-atlas/engineering/coverage.json"
+    "component-atlas/engineering/coverage.json",
+    "core"
   ],
   "sideEffects": [
     "**/*.css"
   ],
   "peerDependencies": {
-    "@gui3/tokens": "0.4.0",
-    "@gui3/ux-core": "0.1.0",
+    "@gui3/tokens": "0.4.0 || 0.13.0",
+    "@gui3/ux-core": "0.1.0 || 0.13.0",
     "react": "^19.0.0"
   },
   "devDependencies": {

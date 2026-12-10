@@ -1,14 +1,22 @@
 {
   "name": "@gui3/gallery",
-  "version": "0.1.0",
+  "version": "0.13.0",
   "description": "N14 federated GUI3 gallery: registry index across all 23 packages, `npx gui3 add` copy-code CLI, MCP server, llms-full.txt, Figma DTCG exporter and the single unified Code-OSS workbench host app",
   "type": "module",
   "types": "./src/index.d.ts",
   "sideEffects": false,
-  "engines": { "node": ">=20" },
-  "bin": { "gui3": "./bin/gui3.mjs", "gui3-gallery-mcp": "./bin/mcp-server.mjs" },
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "gui3": "./bin/gui3.mjs",
+    "gui3-gallery-mcp": "./bin/mcp-server.mjs"
+  },
   "exports": {
-    ".": { "types": "./src/index.d.ts", "import": "./src/index.js" },
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
     "./registry": "./registry/index.registry.json",
     "./registry/index.registry.json": "./registry/index.registry.json",
     "./llms-full.txt": "./llms-full.txt",
@@ -16,7 +24,23 @@
     "./node.graph.json": "./node.graph.json",
     "./package.json": "./package.json"
   },
-  "files": ["src", "bin", "scripts", "registry", "workbench", "atlas", "llms-full.txt", "tokens.figma.dtcg.json", "node.graph.json", "README.md", "AGENTS.md"],
-  "scripts": { "test": "node --test tests/*.test.mjs", "build:registry": "node scripts/build-registry.mjs", "check:registry": "node scripts/build-registry.mjs --check" },
+  "files": [
+    "src",
+    "bin",
+    "scripts",
+    "registry",
+    "workbench",
+    "atlas",
+    "llms-full.txt",
+    "tokens.figma.dtcg.json",
+    "node.graph.json",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:registry": "node scripts/build-registry.mjs",
+    "check:registry": "node scripts/build-registry.mjs --check"
+  },
   "license": "MIT"
 }

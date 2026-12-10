@@ -1,15 +1,26 @@
 {
   "name": "@gui3/workbench-reviewer",
-  "version": "0.4.3",
+  "version": "0.5.0",
   "description": "GUI3 Workbench Reviewer 0.4.3 as a package: mountable EditorPane review suite (geometry contract, 256-pair WCAG contrast matrix over N03 tokens, --gui3-*/--vscode-* token map, reference guides)",
   "type": "module",
   "types": "./dist/index.d.ts",
   "sideEffects": false,
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
-    "./contrast": { "types": "./dist/contrast.d.ts", "import": "./dist/contrast.js" },
-    "./geometry": { "types": "./dist/geometry.d.ts", "import": "./dist/geometry.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./contrast": {
+      "types": "./dist/contrast.d.ts",
+      "import": "./dist/contrast.js"
+    },
+    "./geometry": {
+      "types": "./dist/geometry.d.ts",
+      "import": "./dist/geometry.js"
+    },
     "./data/tokens-registry.json": "./src/data/tokens-registry.json",
     "./data/workbench.json": "./src/data/workbench.json",
     "./node.graph.json": "./node.graph.json",
@@ -17,13 +28,26 @@
     "./registry/workbench-reviewer.registry.json": "./registry/workbench-reviewer.registry.json",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "src", "registry", "atlas", "node.graph.json", "README.md", "AGENTS.md", "GitHub-Light-Default-LICENSE.txt", "One-Dark-Pro-LICENSE.txt"],
+  "files": [
+    "dist",
+    "src",
+    "registry",
+    "atlas",
+    "node.graph.json",
+    "README.md",
+    "AGENTS.md",
+    "GitHub-Light-Default-LICENSE.txt",
+    "One-Dark-Pro-LICENSE.txt"
+  ],
   "peerDependencies": {
-    "@gui3/primitives": "0.1.0-alpha.2",
-    "@gui3/tokens": "^0.4.0",
+    "@gui3/primitives": "0.1.0-alpha.2 || 0.13.0",
+    "@gui3/tokens": "^0.4.0 || 0.13.0",
     "react": "^18.2.0 || ^19.0.0"
   },
-  "devDependencies": { "@types/react": "^19.0.0", "typescript": ">=5.9.0 <8" },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": ">=5.9.0 <8"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test tests/*.test.mjs",

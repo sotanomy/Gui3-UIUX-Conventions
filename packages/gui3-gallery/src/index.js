@@ -1,11 +1,11 @@
-// @gui3/gallery 0.1.0 · N14 federated registry, copy-code `gui3 add`, llms-full.txt and the Figma DTCG exporter.
+// @gui3/gallery 0.13.0 · N14 federated registry, copy-code `gui3 add`, llms-full.txt and the Figma DTCG exporter.
 // Node-only (reads the workspace); the workbench host app lives in ../workbench and receives this data at build time.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const readJson = file => JSON.parse(readFileSync(file, 'utf8'));
 const posixRel = (from, to) => relative(from, to).split(sep).join('/');
-export const GALLERY_VERSION = '0.1.0';
+export const GALLERY_VERSION = '0.13.0';
 const SOURCE_EXT = ['.tsx', '.ts', '.js', '.mjs'];
 
 /** Every workspace package under packages/ with its manifest, DAG node and registry file. */

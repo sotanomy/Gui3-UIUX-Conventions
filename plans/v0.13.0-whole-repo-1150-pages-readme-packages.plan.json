@@ -1,0 +1,191 @@
+{
+    "schema_version": 2,
+    "id": "gui3-v0130-whole-repo-1150-pages-readme-packages",
+    "goal": {
+        "id": "gui3-v0130-whole-repo",
+        "outcome": "Ship GUI3 v0.13.0 on Project #7: promote the sovereign --gui3-wb-* VS Code 1.150.0 Suite Hub to Pages / (legacy reviewer shell kept at /legacy-workbench/), connect the 6 separated zero-CDN Atlases, commit 9 Retina 1440x900 screenshots with a rewritten README, bump and repack all 23 @gui3/* packages to v0.13.0 wave versions with 727 adopted UIC-* containers and 29/29 N07 shells, and pass zero-ratchet Chromium + Firefox Playwright/axe QA.",
+        "success": [
+            "Pages / serves the v0.13.0 Suite Hub (#gui3-workbench.gui3-root.g3af-frame, data-gui3-version=0.13.0); /legacy-workbench/ keeps the legacy reviewer docs; /atlases/* has the 6 separated Atlases with CrossAtlasBar.",
+            "All 23 @gui3/* packages are at their v0.13.0 wave versions; catalog reports catalogTotal 727, n07Implemented 29, tier2PlannedV0120 0; 2x reproducible tarballs.",
+            "9 v0130-*.png screenshots and the rewritten README are committed.",
+            "tests/qa/separated-atlases-v0130-playwright.test.mjs passes in Chromium and Firefox with 0 axe violations and no ratchet; v0.13.0 released, Drive releases/v0.13.0 + latest populated, Project #7 board current."
+        ]
+    },
+    "projects": [
+        7
+    ],
+    "project_roles": {
+        "delivery": 7,
+        "planning": 7
+    },
+    "board_profile": "lean-extendable",
+    "blueprint": "frontend-uiux",
+    "milestone": "v0.13.0 · Whole-Repo 1.150.0 Promotion: Suite Hub at /, 23 Package Bumps, 727 Containers & Zero-Ratchet QA",
+    "strategy": "critical-path",
+    "worker_scope": "project",
+    "parent_issue": true,
+    "delivery": {
+        "merge": "quorum-auto",
+        "release_tag": "v0.13.0"
+    },
+    "planning_schemes": [
+        "top-down",
+        "bottom-up"
+    ],
+    "preserved_paths": [
+        "AGENTS.md",
+        ".agent/CONSTITUTION.md",
+        "packages/*/AGENTS.md",
+        "compatibility/gui3-containers-0.1.0-alpha.3/"
+    ],
+    "tasks": [
+        {
+            "key": "gui3-v0130-unit-1-sovereign-core-and-23-package-bump",
+            "tier": "L3",
+            "task_type": "feature",
+            "title": "[role:gui3-workbench-builder] Unit 1 · Promote sovereign --gui3-wb-* 1.150.0 core & bump all 23 @gui3/* packages to v0.13.0 wave versions",
+            "stage": "build",
+            "complexity": "L",
+            "wave": 0,
+            "requires": [
+                "git",
+                "github-write",
+                "test"
+            ],
+            "recommended_models": [
+                "claude-opus-5-5",
+                "gpt-6.2-sol",
+                "gemini-4-carbon"
+            ],
+            "paths": [
+                "proof-of-concepts-tracks/05-poc-gui3-v0130-whole-repo-enhancement-pack/",
+                "packages/gui3-atlas-framework/",
+                "packages/gui3-workbench/",
+                "packages/gui3-tokens/",
+                "packages/gui3-standards/",
+                "packages/gui3-lint/",
+                "packages/*/package.json",
+                "config/package-catalog.json",
+                "tools/repository/bump-packages-v0130.mjs"
+            ],
+            "depends_on": [],
+            "acceptance": "Commit Carbon Track 05 (05-poc-gui3-v0130-whole-repo-enhancement-pack) with sovereignThemeTokens.ts, workbenchMechanics.ts, atlasNavigation.tsx, and --gui3-wb-* custom properties (0 --vscode-* or vscode/codeoss filenames under packages/** per GUI3-LAW-009; single .woff2 authority in packages/gui3-icons per GUI3-LAW-003). Run node tools/repository/bump-packages-v0130.mjs advancing all 23 @gui3/* package.json & config/package-catalog.json versions (0.13.0 / 6.6.0 / 5.6.2 / 1.1.0 / 0.5.0) while preserving compatibility/gui3-containers-0.1.0-alpha.3."
+        },
+        {
+            "key": "gui3-v0130-unit-2-727-containers-29-n07-shells",
+            "tier": "L3",
+            "task_type": "feature",
+            "title": "[role:cone-builder] Unit 2 · Promote 727 adopted UIC-* containers & 29/29 implemented N07 shells into GUI3-UIUX-Containers & @gui3/containers@0.13.0",
+            "stage": "build",
+            "complexity": "L",
+            "wave": 0,
+            "requires": [
+                "git",
+                "github-write",
+                "test"
+            ],
+            "recommended_models": [
+                "claude-opus-5-5",
+                "gpt-6.2-sol",
+                "gemini-4-carbon"
+            ],
+            "paths": [
+                "GUI3-UIUX-Containers/",
+                "packages/gui3-containers/",
+                "packages/gui3-host-bridge/",
+                "packages/gui3-workbench-reviewer/",
+                "tools/containers/"
+            ],
+            "depends_on": [],
+            "acceptance": "Update GUI3-UIUX-Containers/containers-index.json & @gui3/containers@0.13.0 from legacy 213/21/8 counts to 727 adopted UIC-* containers (4+9+204+129+230+133+18, 32 domains, 0 orphans) and 29/29 implemented Dual-Host N07 shells (tier2PlannedV0120: 0). Pass GOV-COV-001 positive and deliberate-fault container catalog checks."
+        },
+        {
+            "key": "gui3-v0130-unit-3-pages-root-hub-and-6-atlases",
+            "tier": "L3",
+            "task_type": "feature",
+            "title": "[role:gui3-workbench-builder] Unit 3 · Promote v0.13.0 1.150.0 Suite Hub to primary Pages / + 6 /atlases/* routes + /legacy-workbench/ bridge",
+            "stage": "build",
+            "complexity": "L",
+            "wave": 0,
+            "requires": [
+                "git",
+                "github-write",
+                "test"
+            ],
+            "recommended_models": [
+                "claude-opus-5-5",
+                "gpt-6.2-sol",
+                "gemini-4-carbon"
+            ],
+            "paths": [
+                "site/",
+                "packages/gui3-gallery/",
+                "tools/pages/"
+            ],
+            "depends_on": [],
+            "acceptance": "Wire tools/pages/promote-v0130-pages.mjs into npm run build:pages so primary _site/index.html (/) mounts Atlas-00 v0.13.0 Suite Hub (#gui3-workbench.gui3-root.g3af-frame + #gui3-content-index, passing GUI3-LAW-001), _site/atlases/{icons,table,ui-containers,primitives-forms,charts,tree-patterns-graph}/index.html mount the 6 separated v0.13.0 Atlases with CrossAtlasBar & resolveAtlasHref(), and _site/legacy-workbench/ + 38 GUI3-LAW-010 routes stay 100% accessible."
+        },
+        {
+            "key": "gui3-v0130-unit-4-readme-screenshots-zero-ratchet-qa",
+            "tier": "L3",
+            "task_type": "feature",
+            "title": "[role:cone-builder] Unit 4 · Commit 9 Retina 1440x900 v0.13.0 screenshots, rewrite visual README.md & enforce zero-ratchet two-engine Playwright + axe QA",
+            "stage": "build",
+            "complexity": "L",
+            "wave": 1,
+            "requires": [
+                "git",
+                "github-write",
+                "test"
+            ],
+            "recommended_models": [
+                "claude-opus-5-5",
+                "gpt-6.2-sol",
+                "gemini-4-carbon"
+            ],
+            "paths": [
+                "README.md",
+                "docs/assets/screenshots/",
+                "tools/docs/",
+                "tests/qa/",
+                "tests/functional/"
+            ],
+            "depends_on": [
+                "gui3-v0130-unit-1-sovereign-core-and-23-package-bump",
+                "gui3-v0130-unit-2-727-containers-29-n07-shells",
+                "gui3-v0130-unit-3-pages-root-hub-and-6-atlases"
+            ],
+            "acceptance": "Install the 9 verified 1440x900 v0.13.0 Retina PNG screenshots (v0130-atlas-00 Dark/Light 2026, v0130-atlas-01 Icons & Ctrl+K Quick Open, v0130-atlas-02..06) under docs/assets/screenshots/ and rewrite README.md with live Pages links (/ and /atlases/*) and v0.13.0 package/container tables. Run Chromium + Firefox Playwright + axe-core WCAG 2.2 AA across / and all 6 /atlases/* routes at 320/960/1440 with 0 external requests, 0 axe violations (removing the v0.12.0 axe_rules ratchet), and capture-phase Ctrl+K modal assertions."
+        },
+        {
+            "key": "gui3-v0130-unit-5-release-pages-and-drive-ledger",
+            "tier": "L3",
+            "task_type": "feature",
+            "title": "[role:release-captain] Unit 5 · 2x bit-identical v0.13.0 release, live GitHub Pages / verification, Drive releases/latest + 00b Ledger PATCH & Project #7 closure",
+            "stage": "release",
+            "complexity": "L",
+            "wave": 2,
+            "requires": [
+                "git",
+                "github-write",
+                "test"
+            ],
+            "recommended_models": [
+                "claude-opus-5-5",
+                "gpt-6.2-sol",
+                "gemini-4-carbon"
+            ],
+            "paths": [
+                "CHANGELOG.md",
+                "package.json",
+                "plans/",
+                "receipts/",
+                ".github/gdrive-sync.json"
+            ],
+            "depends_on": [
+                "gui3-v0130-unit-4-readme-screenshots-zero-ratchet-qa"
+            ],
+            "acceptance": "Run npm run check, npm test, and python3 -m tools.build --verify-reproducible confirming 2x bit-identical SHA-256 across all 23 version-bumped @gui3/* v0.13.0 tarballs and package-catalog-index-v0.13.0.json (catalogTotal: 727, n07Implemented: 29, tier2PlannedV0120: 0). Tag & publish GitHub Release v0.13.0, verify live https://duongtu-codex.github.io/Gui3-UIUX-Conventions/ serves v0.13.0 Suite Hub at / and all 6 /atlases/* routes, PATCH Google Drive releases/latest (1i7yLG_0VBOBNJXqh0_4bFI5P-vXxMqkZ) and 00b Live Wave Ledger (1WlyptFqX5fUlu89oMP56uG5EpmyRNQaYC08j7lzW_as) in place, post gh-multiagent ledger --post-status to Project #7, and close Epic + Sub-Issues to Done."
+        }
+    ]
+}

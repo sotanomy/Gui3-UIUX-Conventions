@@ -9,17 +9,27 @@
   "packages": [
     {
       "name": "@gui3/atlas-framework",
-      "version": "0.1.0-alpha.1",
+      "version": "0.13.0",
       "status": "Selected working alpha",
       "directory": "packages/gui3-atlas-framework",
       "approvedPin": null,
       "packageSha256": "586562476e5bc697260705d6d72266336146de9b8f0f2bba7ca4419ea925950c",
       "publicExports": [
         ".",
+        "./bars",
         "./casebook",
         "./component-atlas",
         "./contracts/01-workbench-contract.json",
         "./contracts/02-engineering-contract.json",
+        "./contracts/03-workbench-bars-contract.json",
+        "./core",
+        "./core/CoreIcon",
+        "./core/atlasNavigation",
+        "./core/sizeTokens",
+        "./core/sovereignThemeTokens",
+        "./core/types",
+        "./core/workbench.css",
+        "./core/workbenchMechanics",
         "./package.json",
         "./registry",
         "./specimens/engineering",
@@ -27,8 +37,8 @@
         "./styles.css"
       ],
       "gui3Peers": {
-        "@gui3/tokens": "0.4.0",
-        "@gui3/ux-core": "0.1.0"
+        "@gui3/tokens": "0.4.0 || 0.13.0",
+        "@gui3/ux-core": "0.1.0 || 0.13.0"
       },
       "selectionRecord": {
         "accountableRole": "Atlas Framework owner",
@@ -40,10 +50,10 @@
     },
     {
       "name": "@gui3/charts",
-      "version": "0.1.0",
+      "version": "0.13.0",
       "status": "Mature pin",
       "directory": "packages/gui3-charts",
-      "approvedPin": "0.1.0",
+      "approvedPin": "0.13.0",
       "packageSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c",
       "publicExports": [
         ".",
@@ -63,9 +73,9 @@
         "./styles.css"
       ],
       "gui3Peers": {
-        "@gui3/tokens": "0.4.0",
-        "@gui3/ux-core": "0.1.0",
-        "@gui3/primitives": "0.1.0-alpha.2",
+        "@gui3/tokens": "0.4.0 || 0.13.0",
+        "@gui3/ux-core": "0.1.0 || 0.13.0",
+        "@gui3/primitives": "0.1.0-alpha.2 || 0.13.0",
         "@gui3/containers": "0.1.0-alpha.3"
       },
       "node": "N11",
@@ -80,7 +90,7 @@
     },
     {
       "name": "@gui3/containers",
-      "version": "0.2.0",
+      "version": "0.13.0",
       "status": "Selected working alpha",
       "directory": "packages/gui3-containers",
       "approvedPin": null,
@@ -93,9 +103,9 @@
         "./styles.css"
       ],
       "gui3Peers": {
-        "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
-        "@gui3/tokens": "^0.4.0",
-        "@gui3/ux-core": "^0.1.0"
+        "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2 || 0.13.0",
+        "@gui3/tokens": "^0.4.0 || 0.13.0",
+        "@gui3/ux-core": "^0.1.0 || 0.13.0"
       },
       "node": "N07",
       "selectionRecord": {
@@ -109,7 +119,7 @@
     },
     {
       "name": "@gui3/echarts-offline-bridge",
-      "version": "5.6.1",
+      "version": "5.6.2",
       "status": "Scoped SVG acceptance",
       "directory": "packages/gui3-echarts-offline-bridge",
       "approvedPin": null,
@@ -129,7 +139,7 @@
     },
     {
       "name": "@gui3/forms",
-      "version": "0.1.0-alpha.2",
+      "version": "0.13.0",
       "status": "Selected working alpha",
       "directory": "packages/gui3-forms",
       "approvedPin": null,
@@ -152,9 +162,9 @@
       ],
       "gui3Peers": {
         "@gui3/containers": "0.1.0-alpha.2 || 0.1.0-alpha.3",
-        "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2",
-        "@gui3/tokens": "^0.4.0",
-        "@gui3/ux-core": "^0.1.0"
+        "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2 || 0.13.0",
+        "@gui3/tokens": "^0.4.0 || 0.13.0",
+        "@gui3/ux-core": "^0.1.0 || 0.13.0"
       },
       "node": "N09",
       "selectionRecord": {
@@ -168,10 +178,10 @@
     },
     {
       "name": "@gui3/lint",
-      "version": "0.1.0",
+      "version": "0.13.0",
       "status": "Mature pin",
       "directory": "packages/gui3-lint",
-      "approvedPin": "0.1.0",
+      "approvedPin": "0.13.0",
       "packageSha256": "ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51",
       "publicExports": [
         ".",
@@ -182,8 +192,8 @@
         "./stylelint-config"
       ],
       "gui3Peers": {
-        "@gui3/tokens": "^0.4.0 || ^1.0.0",
-        "@gui3/standards": "^0.4.1 || ^1.0.0",
+        "@gui3/tokens": "^0.4.0 || ^1.0.0 || 0.13.0",
+        "@gui3/standards": "^0.4.1 || ^1.0.0 || 0.5.0",
         "@gui3/icons-meta": "*"
       },
       "node": "N04",
@@ -197,7 +207,7 @@
     },
     {
       "name": "@gui3/primitives",
-      "version": "0.1.0-alpha.2",
+      "version": "0.13.0",
       "status": "Selected working alpha",
       "directory": "packages/gui3-primitives",
       "approvedPin": null,
@@ -228,8 +238,8 @@
         "./styles.css"
       ],
       "gui3Peers": {
-        "@gui3/tokens": "^0.4.0",
-        "@gui3/ux-core": "^0.1.0"
+        "@gui3/tokens": "^0.4.0 || 0.13.0",
+        "@gui3/ux-core": "^0.1.0 || 0.13.0"
       },
       "node": "N06",
       "selectionRecord": {
@@ -242,7 +252,7 @@
     },
     {
       "name": "@gui3/qa",
-      "version": "0.1.0-alpha.1",
+      "version": "0.13.0",
       "status": "Selected working alpha",
       "directory": "packages/gui3-qa",
       "approvedPin": null,
@@ -263,10 +273,10 @@
         "./visual"
       ],
       "gui3Peers": {
-        "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2 || ^0.1.0",
-        "@gui3/tokens": "^0.4.0",
-        "@gui3/ux-core": "^0.1.0",
-        "@gui3/icons": "6.5.2"
+        "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2 || ^0.1.0 || 0.13.0",
+        "@gui3/tokens": "^0.4.0 || 0.13.0",
+        "@gui3/ux-core": "^0.1.0 || 0.13.0",
+        "@gui3/icons": "6.5.2 || 6.6.0"
       },
       "node": "N13",
       "selectionRecord": {
@@ -279,10 +289,10 @@
     },
     {
       "name": "@gui3/standards",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "status": "Mature pin",
       "directory": "packages/gui3-standards",
-      "approvedPin": "0.4.1",
+      "approvedPin": "0.5.0",
       "packageSha256": "5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08",
       "publicExports": [
         "./node.graph.json",
@@ -301,7 +311,7 @@
     },
     {
       "name": "@gui3/table",
-      "version": "0.1.0-alpha.2",
+      "version": "0.13.0",
       "status": "Selected working alpha",
       "directory": "packages/gui3-table",
       "approvedPin": null,
@@ -316,9 +326,9 @@
         "./styles.css"
       ],
       "gui3Peers": {
-        "@gui3/tokens": "0.4.0",
-        "@gui3/ux-core": "0.1.0",
-        "@gui3/primitives": "0.1.0-alpha.2",
+        "@gui3/tokens": "0.4.0 || 0.13.0",
+        "@gui3/ux-core": "0.1.0 || 0.13.0",
+        "@gui3/primitives": "0.1.0-alpha.2 || 0.13.0",
         "@gui3/containers": "0.1.0-alpha.3"
       },
       "node": "N10",
@@ -333,10 +343,10 @@
     },
     {
       "name": "@gui3/tokens",
-      "version": "0.4.0",
+      "version": "0.13.0",
       "status": "Mature pin",
       "directory": "packages/gui3-tokens",
-      "approvedPin": "0.4.0",
+      "approvedPin": "0.13.0",
       "packageSha256": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d",
       "publicExports": [
         ".",
@@ -366,7 +376,7 @@
     },
     {
       "name": "@gui3/tree",
-      "version": "0.1.0-alpha.1",
+      "version": "0.13.0",
       "status": "Selected working alpha",
       "directory": "packages/gui3-tree",
       "approvedPin": null,
@@ -380,8 +390,8 @@
         "./styles.css"
       ],
       "gui3Peers": {
-        "@gui3/ux-core": "0.1.0",
-        "@gui3/primitives": "0.1.0-alpha.2",
+        "@gui3/ux-core": "0.1.0 || 0.13.0",
+        "@gui3/primitives": "0.1.0-alpha.2 || 0.13.0",
         "@gui3/containers": "0.1.0-alpha.3"
       },
       "node": "N08",
@@ -396,10 +406,10 @@
     },
     {
       "name": "@gui3/ux-core",
-      "version": "0.1.0",
+      "version": "0.13.0",
       "status": "Mature pin",
       "directory": "packages/gui3-ux-core",
-      "approvedPin": "0.1.0",
+      "approvedPin": "0.13.0",
       "packageSha256": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf",
       "publicExports": [
         ".",
@@ -411,8 +421,8 @@
         "./registry/ux-core.registry.json"
       ],
       "gui3Peers": {
-        "@gui3/tokens": "^0.4.0",
-        "@gui3/icons": "6.5.2"
+        "@gui3/tokens": "^0.4.0 || 0.13.0",
+        "@gui3/icons": "6.5.2 || 6.6.0"
       },
       "node": "N05",
       "selectionRecord": {
@@ -425,7 +435,7 @@
     },
     {
       "name": "@gui3/patterns",
-      "version": "0.1.0",
+      "version": "0.13.0",
       "status": "Selected working alpha",
       "directory": "packages/gui3-patterns",
       "approvedPin": null,
@@ -448,13 +458,13 @@
         "./styles.css"
       ],
       "gui3Peers": {
-        "@gui3/charts": "0.1.0",
-        "@gui3/forms": "0.1.0-alpha.2",
-        "@gui3/primitives": "0.1.0-alpha.2",
-        "@gui3/table": "0.1.0-alpha.2",
-        "@gui3/tokens": "^0.4.0",
-        "@gui3/tree": "0.1.0-alpha.1",
-        "@gui3/ux-core": "^0.1.0"
+        "@gui3/charts": "0.1.0 || 0.13.0",
+        "@gui3/forms": "0.1.0-alpha.2 || 0.13.0",
+        "@gui3/primitives": "0.1.0-alpha.2 || 0.13.0",
+        "@gui3/table": "0.1.0-alpha.2 || 0.13.0",
+        "@gui3/tokens": "^0.4.0 || 0.13.0",
+        "@gui3/tree": "0.1.0-alpha.1 || 0.13.0",
+        "@gui3/ux-core": "^0.1.0 || 0.13.0"
       },
       "selectionRecord": {
         "accountableRole": "Patterns owner",
@@ -468,7 +478,7 @@
     },
     {
       "name": "@gui3/graph",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "Developer candidate",
       "directory": "packages/gui3-graph",
       "approvedPin": null,
@@ -496,7 +506,7 @@
     },
     {
       "name": "@gui3/icons",
-      "version": "6.5.2",
+      "version": "6.6.0",
       "status": "Developer candidate",
       "directory": "packages/gui3-icons",
       "approvedPin": null,
@@ -534,7 +544,7 @@
     },
     {
       "name": "@gui3/product-icons",
-      "version": "6.5.2",
+      "version": "6.6.0",
       "status": "Developer candidate",
       "directory": "packages/gui3-product-icons",
       "approvedPin": null,
@@ -546,7 +556,7 @@
         "./product-icon-theme.json"
       ],
       "gui3Peers": {
-        "@gui3/icons": "6.5.2"
+        "@gui3/icons": "6.5.2 || 6.6.0"
       },
       "node": "C03",
       "selectionRecord": {
@@ -560,7 +570,7 @@
     },
     {
       "name": "@gui3/gallery",
-      "version": "0.1.0",
+      "version": "0.13.0",
       "status": "Developer candidate",
       "directory": "packages/gui3-gallery",
       "approvedPin": null,
@@ -586,7 +596,7 @@
     },
     {
       "name": "@gui3/host-bridge",
-      "version": "0.1.0",
+      "version": "0.13.0",
       "status": "Developer candidate",
       "directory": "packages/gui3-host-bridge",
       "approvedPin": null,
@@ -600,8 +610,8 @@
         "./scope-css"
       ],
       "gui3Peers": {
-        "@gui3/icons": "6.5.2",
-        "@gui3/tokens": "^0.4.0"
+        "@gui3/icons": "6.5.2 || 6.6.0",
+        "@gui3/tokens": "^0.4.0 || 0.13.0"
       },
       "node": "N15",
       "selectionRecord": {
@@ -615,7 +625,7 @@
     },
     {
       "name": "@gui3/workbench",
-      "version": "0.1.0",
+      "version": "0.13.0",
       "status": "Developer candidate",
       "directory": "packages/gui3-workbench",
       "approvedPin": null,
@@ -629,7 +639,7 @@
         "./seam-audit"
       ],
       "gui3Peers": {
-        "@gui3/host-bridge": "0.1.0"
+        "@gui3/host-bridge": "0.1.0 || 0.13.0"
       },
       "node": "N16",
       "selectionRecord": {
@@ -643,7 +653,7 @@
     },
     {
       "name": "@gui3/workbench-reviewer",
-      "version": "0.4.3",
+      "version": "0.5.0",
       "status": "Developer candidate",
       "directory": "packages/gui3-workbench-reviewer",
       "approvedPin": null,
@@ -659,8 +669,8 @@
         "./registry/workbench-reviewer.registry.json"
       ],
       "gui3Peers": {
-        "@gui3/primitives": "0.1.0-alpha.2",
-        "@gui3/tokens": "^0.4.0"
+        "@gui3/primitives": "0.1.0-alpha.2 || 0.13.0",
+        "@gui3/tokens": "^0.4.0 || 0.13.0"
       },
       "node": "C04",
       "selectionRecord": {
@@ -674,7 +684,7 @@
     },
     {
       "name": "@gui3/conventions-coverage",
-      "version": "0.1.0",
+      "version": "0.13.0",
       "status": "Developer candidate",
       "directory": "packages/gui3-conventions-coverage",
       "approvedPin": null,
@@ -700,7 +710,7 @@
     },
     {
       "name": "@gui3/design-governance",
-      "version": "0.1.0",
+      "version": "0.13.0",
       "status": "Developer candidate",
       "directory": "packages/gui3-design-governance",
       "approvedPin": null,
