@@ -268,7 +268,8 @@ jobs:
               fi
             fi
             npm run check --if-present
-            npm run verify:all -- --base origin/main
+            # Same stages as verify:all, run as parallel groups (tools/repository/verify-all-parallel.mjs).
+            npm run verify:all:parallel
             # Verification rewrites receipts/ and writes screenshots; land exactly the committed branch.
             git checkout -- . && git clean -fdq -- receipts .gui3-screenshots 2>/dev/null || true
           fi
