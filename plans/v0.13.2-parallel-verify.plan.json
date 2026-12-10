@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "id": "gui3-v0132-parallel-verify",
+  "goal": {
+    "id": "gui3-v0132-parallel-verify",
+    "outcome": "Ship GUI3 v0.13.2: run the verify:all stages as parallel groups in the autoland job and cancel superseded PR check runs, so checks and releases finish in minutes on the 8 laptop runners.",
+    "success": [
+      "verify:all:parallel runs the same stages as verify:all in 5 groups",
+      "check.yml cancels superseded pull_request runs",
+      "v0.13.2 released through autoland with receipts-v0.13.2"
+    ]
+  },
+  "projects": [
+    7
+  ],
+  "project_roles": {
+    "delivery": 7,
+    "planning": 7
+  },
+  "board_profile": "lean-extendable",
+  "blueprint": "frontend-uiux",
+  "milestone": "v0.13.2 · Parallel verify on laptop runners",
+  "strategy": "critical-path",
+  "worker_scope": "project",
+  "parent_issue": true,
+  "delivery": {
+    "merge": "quorum-auto",
+    "release_tag": "v0.13.2"
+  },
+  "planning_schemes": [
+    "top-down",
+    "bottom-up"
+  ],
+  "preserved_paths": [
+    "AGENTS.md",
+    ".agent/CONSTITUTION.md",
+    "packages/*/AGENTS.md",
+    "compatibility/gui3-containers-0.1.0-alpha.3/"
+  ],
+  "tasks": [
+    {
+      "key": "gui3-v0132-parallel-verify-runner",
+      "tier": "L3",
+      "task_type": "defect",
+      "title": "[role:gui3-workbench-builder] Unit 1 · verify-all-parallel.mjs runs verify:all stages as parallel groups",
+      "stage": "build",
+      "complexity": "S",
+      "wave": 0,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "tools/repository/verify-all-parallel.mjs",
+        "package.json"
+      ],
+      "depends_on": [],
+      "acceptance": "verify:all:parallel passes every stage verify:all passes, in groups; failing group names its stage."
+    },
+    {
+      "key": "gui3-v0132-workflow-wiring",
+      "tier": "L3",
+      "task_type": "defect",
+      "title": "[role:gui3-workbench-builder] Unit 2 · Autoland uses verify:all:parallel; check.yml cancels superseded PR runs",
+      "stage": "build",
+      "complexity": "S",
+      "wave": 0,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        ".github/workflows/claude-cloud-autoland-release.yml",
+        ".github/workflows/check.yml"
+      ],
+      "depends_on": [],
+      "acceptance": "Autoland step calls npm run verify:all:parallel; Repository checks has a concurrency group with cancel-in-progress on pull_request."
+    },
+    {
+      "key": "gui3-v0132-release",
+      "tier": "L3",
+      "task_type": "defect",
+      "title": "[role:release-captain] Unit 3 · v0.13.2 receipts, CHANGELOG, version bump and release",
+      "stage": "release",
+      "complexity": "S",
+      "wave": 1,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "package.json",
+        "CHANGELOG.md",
+        "receipts/"
+      ],
+      "depends_on": [
+        "gui3-v0132-parallel-verify-runner",
+        "gui3-v0132-workflow-wiring"
+      ],
+      "acceptance": "package.json 0.13.2, receipts-v0.13.2 written by verify:playwright-two-engine, autoland releases v0.13.2."
+    }
+  ]
+}
