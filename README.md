@@ -87,6 +87,22 @@ The 22 legacy `.html` leaves keep their URLs and open inside the same workbench:
 
 `npm run build:pages` builds the workbench and these routes into `_site/` (ignored by Git) with zero CDN or web-font references, zero `codeoss`/`vscode` spellings (GUI3-LAW-009) and zero private repository links. `npm run verify:pages-full-tree` (GUI3-LAW-010) serves the bundle at `/Gui3-UIUX-Conventions/` and crawls all 38 canonical URLs plus the aliases in Chromium and Firefox with axe, a 320 px check and the cross-route state journey. `npm run test:pages` crawls every route in Chromium and Firefox for 0 HTTP 404s, 0 external requests and 0 console errors and fails on any breakout page; `npm run verify:workbench` checks all 48 profiles (geometry + axe), deep links, the Command Palette, ID 0 selection and the 320 px layout. `.github/workflows/08-deploy-github-pages.yml` deploys on every push to `main` and every release.
 
+## Separated Domain Atlases (v0.12.0)
+
+v0.12.0 promotes the verified Carbon `v0.12.0-rc1` Track 04 builds ([`proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/`](proof-of-concepts-tracks/04-poc-gui3-v0120-rc1-separated-atlases-react-vite/)) into GitHub Pages as a Suite Hub plus six zero-CDN domain atlases, each its own offline VS Code 1.150.0-style workbench with a capture-phase, IME-safe `Ctrl+K` Quick Open and the eight official themes:
+
+| Route | Atlas |
+| :--- | :--- |
+| `/atlases/` | Suite Hub |
+| `/atlases/icons/` | Icons and Product Icons (1,300 glyphs) |
+| `/atlases/table/` | Table and CSR RegMap (`@gui3/table`) |
+| `/atlases/ui-containers/` | 727 UI-Containers and 29 N07 shells |
+| `/atlases/primitives-forms/` | Primitives, Forms and UX-Core |
+| `/atlases/charts/` | Charts and 50k LTTB telemetry |
+| `/atlases/tree-patterns-graph/` | 10k tree, patterns, 23-package DAG and governance |
+
+`npm run build:pages` serves them next to the main workbench (names scrubbed for GUI3-LAW-009); `npm run verify:separated-atlases` runs the Chromium and Firefox check (0 external requests, 0 console errors, `Ctrl+K`, axe ratchet in `config/separated-atlases-axe-baseline.json`).
+
 ## Quickstart
 
 Requires Node.js 22.13+, npm 10+, Python 3.9+ and Git 2.31+.
