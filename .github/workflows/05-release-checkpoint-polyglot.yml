@@ -49,6 +49,7 @@ jobs:
           git fetch --tags --force --quiet
           PREV_TAG=$(git describe --tags --abbrev=0 "${NEW_TAG}^" 2>/dev/null || true)
           echo "PREV_TAG=$PREV_TAG" >> "$GITHUB_ENV"
+          git worktree prune; rm -rf "$RUNNER_TEMP/new" "$RUNNER_TEMP/prev"; git worktree prune
           git worktree add --detach "$RUNNER_TEMP/new" "$NEW_TAG"
           if [ -n "$PREV_TAG" ]; then git worktree add --detach "$RUNNER_TEMP/prev" "$PREV_TAG"; fi
 
