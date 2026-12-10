@@ -1,0 +1,120 @@
+{
+  "schema_version": 2,
+  "id": "gui3-v0131-drive-slots-and-runner-fix",
+  "goal": {
+    "id": "gui3-v0131-drive-slots",
+    "outcome": "Ship GUI3 v0.13.1: register pre-made Drive archive slots for v0.13.0 and v0.13.1 so the hub fills a whole-source releases/<tag> folder with no extra key, and make the release checkpoint and pit-crew workflows survive a stale worktree on the single laptop runner.",
+    "success": [
+      "gdrive-sync.json registers archive slots for v0.13.0 and v0.13.1",
+      "05 Release Checkpoint and AI Context Pit-Crew prune stale worktrees before git worktree add",
+      "v0.13.1 released through autoland with receipts-v0.13.1"
+    ]
+  },
+  "projects": [
+    7
+  ],
+  "project_roles": {
+    "delivery": 7,
+    "planning": 7
+  },
+  "board_profile": "lean-extendable",
+  "blueprint": "frontend-uiux",
+  "milestone": "v0.13.1 · Drive release slots & runner worktree fix",
+  "strategy": "critical-path",
+  "worker_scope": "project",
+  "parent_issue": true,
+  "delivery": {
+    "merge": "quorum-auto",
+    "release_tag": "v0.13.1"
+  },
+  "planning_schemes": [
+    "top-down",
+    "bottom-up"
+  ],
+  "preserved_paths": [
+    "AGENTS.md",
+    ".agent/CONSTITUTION.md",
+    "packages/*/AGENTS.md",
+    "compatibility/gui3-containers-0.1.0-alpha.3/"
+  ],
+  "tasks": [
+    {
+      "key": "gui3-v0131-drive-archive-slots",
+      "tier": "L3",
+      "task_type": "defect",
+      "title": "[role:release-captain] Unit 1 · Register v0.13.0 and v0.13.1 Drive archive slots in .github/gdrive-sync.json",
+      "stage": "build",
+      "complexity": "S",
+      "wave": 0,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        ".github/gdrive-sync.json"
+      ],
+      "depends_on": [],
+      "acceptance": "archives has v0.13.0 and v0.13.1 folders with zip, info, catalog, sums and action_pack slots owned by the Drive owner; the hub backfill fills them with 0 POST /files; test_gdrive_bridge passes."
+    },
+    {
+      "key": "gui3-v0131-worktree-prune-fix",
+      "tier": "L3",
+      "task_type": "defect",
+      "title": "[role:gui3-workbench-builder] Unit 2 · Prune stale git worktrees before the release checkpoint adds its own",
+      "stage": "build",
+      "complexity": "S",
+      "wave": 0,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        ".github/workflows/05-release-checkpoint-polyglot.yml",
+        ".github/workflows/ai-context-pitcrew.yml"
+      ],
+      "depends_on": [],
+      "acceptance": "Both workflows run git worktree prune and clear $RUNNER_TEMP/new and prev before git worktree add; tests/multiagent passes."
+    },
+    {
+      "key": "gui3-v0131-release",
+      "tier": "L3",
+      "task_type": "defect",
+      "title": "[role:release-captain] Unit 3 · v0.13.1 receipts, CHANGELOG, version bump and release",
+      "stage": "release",
+      "complexity": "S",
+      "wave": 1,
+      "requires": [
+        "git",
+        "github-write",
+        "test"
+      ],
+      "recommended_models": [
+        "claude-opus-5-5",
+        "gpt-6.2-sol",
+        "gemini-4-carbon"
+      ],
+      "paths": [
+        "package.json",
+        "CHANGELOG.md",
+        "receipts/"
+      ],
+      "depends_on": [
+        "gui3-v0131-drive-archive-slots",
+        "gui3-v0131-worktree-prune-fix"
+      ],
+      "acceptance": "package.json 0.13.1, receipts-v0.13.1 written by verify:playwright-two-engine, autoland releases v0.13.1 and the hub fills the Drive slots."
+    }
+  ]
+}
