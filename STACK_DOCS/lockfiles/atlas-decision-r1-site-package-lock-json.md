@@ -1,0 +1,36 @@
+# atlas/decision-r1/site/package-lock.json
+
+| Package | Version |
+| --- | --- |
+| `@esbuild/aix-ppc64` | 0.28.2 |
+| `@esbuild/android-arm` | 0.28.2 |
+| `@esbuild/android-arm64` | 0.28.2 |
+| `@esbuild/android-x64` | 0.28.2 |
+| `@esbuild/darwin-arm64` | 0.28.2 |
+| `@esbuild/darwin-x64` | 0.28.2 |
+| `@esbuild/freebsd-arm64` | 0.28.2 |
+| `@esbuild/freebsd-x64` | 0.28.2 |
+| `@esbuild/linux-arm` | 0.28.2 |
+| `@esbuild/linux-arm64` | 0.28.2 |
+| `@esbuild/linux-ia32` | 0.28.2 |
+| `@esbuild/linux-loong64` | 0.28.2 |
+| `@esbuild/linux-mips64el` | 0.28.2 |
+| `@esbuild/linux-ppc64` | 0.28.2 |
+| `@esbuild/linux-riscv64` | 0.28.2 |
+| `@esbuild/linux-s390x` | 0.28.2 |
+| `@esbuild/linux-x64` | 0.28.2 |
+| `@esbuild/netbsd-arm64` | 0.28.2 |
+| `@esbuild/netbsd-x64` | 0.28.2 |
+| `@esbuild/openbsd-arm64` | 0.28.2 |
+| `@esbuild/openbsd-x64` | 0.28.2 |
+| `@esbuild/openharmony-arm64` | 0.28.2 |
+| `@esbuild/sunos-x64` | 0.28.2 |
+| `@esbuild/win32-arm64` | 0.28.2 |
+| `@esbuild/win32-ia32` | 0.28.2 |
+| `@esbuild/win32-x64` | 0.28.2 |
+| `@gui3/tokens` | 0.4.0 |
+| `@gui3/ux-core` | 0.1.0 |
+| `esbuild` | 0.28.2 |
+| `react` | 19.2.4 |
+| `react-dom` | 19.2.4 |
+| `scheduler` | 0.27.0 |
