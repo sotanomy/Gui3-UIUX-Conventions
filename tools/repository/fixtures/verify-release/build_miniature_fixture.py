@@ -383,7 +383,7 @@ def build_fixture(out_dir: Path, *, include_r3_legacy: bool = True) -> dict:
                 cat_entry["node"] = p["node"]
             catalog_pkgs.append(cat_entry)
 
-        compat_src_dir = src_repo / "compatibility" / "gui3-containers-0.1.0-alpha.3"
+        compat_src_dir = src_repo / "archive" / "compatibility" / "gui3-containers-0.1.0-alpha.3"
         compat_src_dir.mkdir(parents=True, exist_ok=True)
         (compat_src_dir / "package.json").write_text(
             json.dumps({"name": "@gui3/containers", "version": "0.1.0-alpha.3"}, indent=2) + "\n", encoding="utf-8"
@@ -405,7 +405,7 @@ def build_fixture(out_dir: Path, *, include_r3_legacy: bool = True) -> dict:
                             "archive": compat_member,
                             "sha256": sha256_bytes(compat_tgz),
                             "usedBy": ["@gui3/charts", "@gui3/table"],
-                            "directory": "compatibility/gui3-containers-0.1.0-alpha.3",
+                            "directory": "archive/compatibility/gui3-containers-0.1.0-alpha.3",
                         }
                     ],
                     "held": [

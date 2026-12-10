@@ -15,10 +15,10 @@ const faultDir = join(root, 'tools/gui3-conventions-coverage/uiux-containers/fau
 const TIER1 = ['WorkbenchShell', 'TitleBar', 'StatusBar', 'ActivityBar', 'DockPanel', 'EditorGroupContainer', 'ContextMenu', 'QuickPick'];
 const TIER2 = ['BreadcrumbsBar', 'FloatingPalette', 'FindWidget', 'NotificationCenter', 'CanvasViewportFrame', 'TimelineViewportFrame',
   'TerminalOutputFrame', 'ConversationThreadFrame'];
-// sha256 over sorted (path NUL bytes NUL) of compatibility/gui3-containers-0.1.0-alpha.3 at v0.10.0 (4ce7dc7).
-const ALPHA3_TREE = {files: 32, sha256: 'c34c18ae2bf4b8200ad77964a04282eb03baf214f01909c70d504d14c0a5b74d'};
+// sha256 over sorted (path NUL bytes NUL) of archive/compatibility/gui3-containers-0.1.0-alpha.3 at v0.10.0 (4ce7dc7).
+const ALPHA3_TREE = {files: 32, sha256: 'c248f722d451ac1b825e7f43b294aeeb4377276a0ac9ab6dd4035ad2bc6c923d'};
 
-test('generated GUI3-UIUX-Containers/ is fresh and passes every catalog rule', () => {
+test('generated catalogs/uiux-containers/ is fresh and passes every catalog rule', () => {
   const result = run({root, check: true});
   assert.deepEqual(result.problems, []);
   assert.deepEqual(result.stale, []);
@@ -26,7 +26,7 @@ test('generated GUI3-UIUX-Containers/ is fresh and passes every catalog rule', (
 
 test('29/29 N07 runtime containers reconcile with the registry and public exports', () => {
   const registry = json('packages/gui3-containers/registry/containers.registry.json');
-  const runtime = json('GUI3-UIUX-Containers/n07-runtime-containers.json');
+  const runtime = json('catalogs/uiux-containers/n07-runtime-containers.json');
   assert.equal(registry.version, '0.13.0');
   assert.equal(registry.entries.length, 29);
   assert.deepEqual(runtime.containers.map(c => c.name), registry.entries.map(e => e.name));
@@ -38,10 +38,10 @@ test('29/29 N07 runtime containers reconcile with the registry and public export
 });
 
 test('29/29 canonical shells are implemented and cover all 20 structural patterns, Tier-2 included', () => {
-  const index = json('GUI3-UIUX-Containers/containers-index.json');
+  const index = json('catalogs/uiux-containers/containers-index.json');
   assert.equal(index.shells.length, 29);
   assert.equal(new Set(index.shells.map(s => s.name)).size, 29);
-  assert.deepEqual(json('GUI3-UIUX-Containers/tier2-shells.json').frames.map(f => f.name), TIER2);
+  assert.deepEqual(json('catalogs/uiux-containers/tier2-shells.json').frames.map(f => f.name), TIER2);
   assert.ok(index.shells.every(s => s.status === 'implemented'));
   assert.equal(index.summary.n07Implemented, 29);
   assert.equal(index.summary.tier2PlannedV0120, 0);
@@ -52,9 +52,9 @@ test('29/29 canonical shells are implemented and cover all 20 structural pattern
 });
 
 test('727 adopted UIC-* containers (7 tiers, 32 domains, 0 orphans) and the 213 atlas entries: 7 collections, 10 live labs, 915 authored states, 54 Chip-GW mappings, 0 duplicate IDs', () => {
-  const index = json('GUI3-UIUX-Containers/containers-index.json');
+  const index = json('catalogs/uiux-containers/containers-index.json');
   assert.deepEqual(validateSchema(index), []);
-  assert.deepEqual(validateSchema(index, json('GUI3-UIUX-Containers/schemas/uiux-containers.schema.json')), []);
+  assert.deepEqual(validateSchema(index, json('catalogs/uiux-containers/schemas/uiux-containers.schema.json')), []);
   assert.equal(index.containers.length, 727);
   assert.deepEqual(index.summary.tiers, EXPECTED.tiers);
   assert.equal(index.summary.domains, 32);
@@ -69,11 +69,11 @@ test('727 adopted UIC-* containers (7 tiers, 32 domains, 0 orphans) and the 213 
   assert.equal(new Set(ids).size, ids.length);
   const states = {codeoss: 250, design: 343, trace: 181, communication: 132, engineering: 0, artcraft: 0, templates: 9};
   for (const [name, count] of Object.entries(EXPECTED.collections)) {
-    const collection = json(`GUI3-UIUX-Containers/collections/${name}.json`);
+    const collection = json(`catalogs/uiux-containers/collections/${name}.json`);
     assert.equal(collection.entries.length, count, name);
     assert.equal(collection.states, states[name], name + ' states');
   }
-  const readme = readFileSync(join(root, 'GUI3-UIUX-Containers/README.md'), 'utf8');
+  const readme = readFileSync(join(root, 'catalogs/uiux-containers/README.md'), 'utf8');
   for (const entry of index.entries) assert.ok(readme.includes('`' + entry.route + '`'), 'README route ' + entry.id);
 });
 
@@ -87,13 +87,13 @@ test('standalone consumers get 0.13.0 while shared Charts/Tree/Table/Forms hosts
     assert.equal(json(`packages/gui3-${host}/package.json`).peerDependencies['@gui3/containers'], '0.1.0-alpha.3', host);
   }
   assert.match(json('packages/gui3-forms/package.json').peerDependencies['@gui3/containers'], /0\.1\.0-alpha\.3/);
-  const dir = join(root, 'compatibility/gui3-containers-0.1.0-alpha.3');
+  const dir = join(root, 'archive/compatibility/gui3-containers-0.1.0-alpha.3');
   const walk = path => readdirSync(path).flatMap(name => statSync(join(path, name)).isDirectory() ? walk(join(path, name)) : [join(path, name)]);
   const files = walk(dir).map(file => relative(root, file).split('\\').join('/')).sort();
   const hash = createHash('sha256');
   for (const file of files) { hash.update(file + '\0'); hash.update(readFileSync(join(root, file))); hash.update('\0'); }
   assert.deepEqual({files: files.length, sha256: hash.digest('hex')}, ALPHA3_TREE);
-  assert.equal(json('compatibility/gui3-containers-0.1.0-alpha.3/package.json').version, '0.1.0-alpha.3');
+  assert.equal(json('archive/compatibility/gui3-containers-0.1.0-alpha.3/package.json').version, '0.1.0-alpha.3');
 });
 
 test('GOV-COV-001 positive run passes and every deliberate fault exits non-zero', () => {

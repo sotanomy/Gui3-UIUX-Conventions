@@ -31,7 +31,7 @@ jobs:
           ZILLIZ_URI: ${{ secrets.ZILLIZ_URI }}
           ZILLIZ_TOKEN: ${{ secrets.ZILLIZ_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: uv run --with pymilvus --with google-genai python3 -u scripts/sync_zilliz.py --auto-bootstrap
+        run: uv run --with pymilvus --with google-genai PYTHONPATH=. python3 -u tools/rag/sync_zilliz.py --auto-bootstrap
       # The receipt holds the run, event and checked-out revisions, the verified
       # checkpoint and the counts. It never contains source text or credentials.
       - name: Verify checkpoint after ${{ steps.sync.outputs.embeddings }} embeddings and ${{ steps.sync.outputs.removals }} removals
@@ -40,7 +40,7 @@ jobs:
           ZILLIZ_TOKEN: ${{ secrets.ZILLIZ_TOKEN }}
           EMBEDDINGS: ${{ steps.sync.outputs.embeddings }}
           REMOVALS: ${{ steps.sync.outputs.removals }}
-        run: python3 scripts/rag_index_receipt.py write --output "$RUNNER_TEMP/rag-index-receipt.json"
+        run: PYTHONPATH=. python3 tools/rag/rag_index_receipt.py write --output "$RUNNER_TEMP/rag-index-receipt.json"
       - name: Publish the index receipt
         uses: actions/upload-artifact@v7
         with:

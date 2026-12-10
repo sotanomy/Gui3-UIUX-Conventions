@@ -14,7 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 NEXT = run_path(str(Path(__file__).with_name("board-next.py")))
 TRACK = NEXT["TRACK"]
-PROJECT = run_path(str(ROOT / "skills/gui3-plan-and-dispatch/project_board.py"))
+PROJECT = run_path(str(ROOT / "tools/workflows/skills/gui3-plan-and-dispatch/project_board.py"))
 Board = NEXT["Board"]
 GitHub = NEXT["GitHub"]
 TrackingError = NEXT["TrackingError"]

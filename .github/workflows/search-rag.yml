@@ -42,8 +42,8 @@ jobs:
           ZILLIZ_URI: ${{ secrets.ZILLIZ_URI }}
           ZILLIZ_TOKEN: ${{ secrets.ZILLIZ_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 scripts/rag_search_refs.py
+        run: PYTHONPATH=. python3 tools/rag/rag_search_refs.py
       - name: Publish ranked file references to GitHub Checks
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/rag_search_checks.py "$RUNNER_TEMP/gui3-search-refs.json"
+        run: PYTHONPATH=. python3 tools/rag/rag_search_checks.py "$RUNNER_TEMP/gui3-search-refs.json"

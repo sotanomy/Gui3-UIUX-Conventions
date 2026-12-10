@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { availableParallelism } from 'node:os';
 
 const groups = {
-  fast: ['node tools/repository/package-workflow.mjs check', 'test', 'verify:release:test', 'verify:graph', 'verify:gallery', 'verify:negative', 'verify:laws', 'pack:packages -- --check', 'verify:atlas'],
+  fast: ['node tools/repository/package-workflow.mjs check', 'test', 'verify:release:test', 'verify:graph', 'verify:gallery', 'verify:negative', 'verify:layout', 'verify:laws', 'pack:packages -- --check', 'verify:atlas'],
   multiagent: ['verify:multiagent'],
   functional: ['verify:functional'],
   browsers: ['verify:dom-journeys', 'verify:playwright-two-engine', 'verify:v090-gates', 'verify:readme-screenshots'],

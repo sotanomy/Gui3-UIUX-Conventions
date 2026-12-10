@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://duongtu-codex.github.io/Gui3-UIUX-Conventions/catalogs/uiux-containers/schemas/uiux-containers.schema.json",
+  "title": "GUI3 UI-UX Containers index",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generator",
+    "sources",
+    "summary",
+    "shells",
+    "entries",
+    "containers",
+    "chipGw"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "generator": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "object"
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "package",
+        "n07Implemented",
+        "tier2PlannedV0120",
+        "canonicalShells",
+        "catalogTotal",
+        "atlasEntries",
+        "referenceContainers",
+        "authoredStates",
+        "liveLabs",
+        "chipGwMappings",
+        "collections"
+      ],
+      "properties": {
+        "n07Implemented": {
+          "const": 29
+        },
+        "tier2PlannedV0120": {
+          "const": 0
+        },
+        "canonicalShells": {
+          "const": 29
+        },
+        "catalogTotal": {
+          "const": 727
+        },
+        "atlasEntries": {
+          "const": 213
+        },
+        "domains": {
+          "const": 32
+        },
+        "orphans": {
+          "const": 0
+        },
+        "referenceContainers": {
+          "const": 203
+        },
+        "authoredStates": {
+          "const": 915
+        },
+        "liveLabs": {
+          "const": 10
+        },
+        "chipGwMappings": {
+          "const": 54
+        }
+      }
+    },
+    "shells": {
+      "type": "array",
+      "minItems": 29,
+      "maxItems": 29,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "tier",
+          "patterns",
+          "route"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^n07\\.[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9]+$"
+          },
+          "status": {
+            "const": "implemented"
+          },
+          "patterns": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "activity",
+                "canvas",
+                "chat",
+                "composer",
+                "dialog",
+                "editor",
+                "layers",
+                "menu",
+                "notification",
+                "panel",
+                "quickpick",
+                "sidebar",
+                "status",
+                "table",
+                "tabs",
+                "terminal",
+                "thread",
+                "timeline",
+                "toolbar",
+                "tree"
+              ]
+            }
+          },
+          "route": {
+            "type": "string",
+            "pattern": "^#container="
+          }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 213,
+      "maxItems": 213,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "collection",
+          "pattern",
+          "kind",
+          "states",
+          "shell",
+          "status",
+          "route"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
+          },
+          "collection": {
+            "enum": [
+              "codeoss",
+              "design",
+              "trace",
+              "communication",
+              "engineering",
+              "artcraft",
+              "templates"
+            ]
+          },
+          "pattern": {
+            "enum": [
+              "activity",
+              "canvas",
+              "chat",
+              "composer",
+              "dialog",
+              "editor",
+              "layers",
+              "menu",
+              "notification",
+              "panel",
+              "quickpick",
+              "sidebar",
+              "status",
+              "table",
+              "tabs",
+              "terminal",
+              "thread",
+              "timeline",
+              "toolbar",
+              "tree"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "reference",
+              "live-lab"
+            ]
+          },
+          "states": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "shell": {
+            "type": "string",
+            "pattern": "^n07\\.[a-z0-9-]+$"
+          },
+          "status": {
+            "enum": [
+              "implemented",
+              "delegated-feature-pkg"
+            ]
+          },
+          "delegate": {
+            "enum": [
+              "@gui3/tree",
+              "@gui3/table",
+              "@gui3/forms",
+              "@gui3/charts"
+            ]
+          },
+          "route": {
+            "type": "string",
+            "pattern": "^#container="
+          }
+        }
+      }
+    },
+    "containers": {
+      "type": "array",
+      "minItems": 727,
+      "maxItems": 727,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "tier",
+          "domain",
+          "kind",
+          "status",
+          "route"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^UIC-[A-Z0-9]{3}-\\d{3}$"
+          },
+          "tier": {
+            "enum": [
+              "1-app",
+              "2-region",
+              "3-surface",
+              "4-overlay",
+              "5-widget",
+              "6-control",
+              "7-token"
+            ]
+          },
+          "status": {
+            "const": "adopted"
+          },
+          "route": {
+            "type": "string",
+            "pattern": "^#container=UIC-"
+          }
+        }
+      }
+    },
+    "chipGw": {
+      "type": "array",
+      "minItems": 54,
+      "maxItems": 54,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "group",
+          "title",
+          "target"
+        ],
+        "properties": {
+          "target": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

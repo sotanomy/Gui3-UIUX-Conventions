@@ -1,7 +1,7 @@
 {
   "name": "gui3-uiux-conventions",
   "private": true,
-  "version": "0.13.3",
+  "version": "0.14.0",
   "description": "Developer commands for the GUI3 package source repository",
   "engines": {
     "node": ">=22.13.0"
@@ -10,7 +10,7 @@
     "doctor": "node tools/repository/doctor.mjs",
     "packages": "node tools/repository/package-workflow.mjs list",
     "check": "node tools/repository/package-workflow.mjs check",
-    "test": "node tools/repository/package-workflow.mjs check && node --test tools/repository/package-workflow.test.mjs tools/repository/doctor.test.mjs",
+    "test": "node tools/repository/package-workflow.mjs check && node --test tools/repository/package-workflow.test.mjs tools/repository/doctor.test.mjs tests/functional/repository-layout.test.mjs",
     "verify:release": "node tools/repository/run-python.mjs tools/repository/verify-release.py",
     "verify:release:test": "node --test tools/repository/verify-release.test.mjs",
     "package": "node tools/repository/package-workflow.mjs package",
@@ -30,13 +30,14 @@
     "verify:v090-gates": "node --test tests/functional/authentic-atlas-specimens.test.mjs tests/functional/hold-graduations-v090.test.mjs",
     "verify:graph": "node packages/gui3-graph/scripts/validate-graph.mjs --strict",
     "verify:negative": "node tools/governance/verify-negative.mjs",
-    "verify:laws": "node tools/governance/check-laws.mjs && node packages/gui3-design-governance/bin/gui3-govern.mjs run && node packages/gui3-conventions-coverage/bin/gui3-coverage.mjs check",
+    "verify:laws": "node tools/repository/restructure-v0140.mjs --check && node tools/governance/check-laws.mjs && node packages/gui3-design-governance/bin/gui3-govern.mjs run && node packages/gui3-conventions-coverage/bin/gui3-coverage.mjs check",
     "verify:workbench": "node --test tests/functional/unified-workbench.test.mjs",
     "verify:pages-full-tree": "node --test tests/functional/pages-full-tree-crawler.test.mjs",
     "verify:gallery": "node packages/gui3-tokens/scripts/build.mjs && node packages/gui3-gallery/scripts/build-registry.mjs --check && node packages/gui3-icons/scripts/write-registry.mjs --check",
     "pack:packages": "python3 -m tools.build.packages",
     "build:workbench": "node packages/gui3-gallery/workbench/build.mjs",
-    "verify:separated-atlases": "node --test tests/qa/separated-atlases-v0130-playwright.test.mjs"
+    "verify:separated-atlases": "node --test tests/qa/separated-atlases-playwright.test.mjs",
+    "verify:layout": "node tools/repository/restructure-v0140.mjs --check && node --test tests/functional/repository-layout.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

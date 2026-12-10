@@ -27,7 +27,7 @@ export function checkCoverage(registry = RULES) {
  * Incremental check for a change set. `governed` decides which changed paths are convention-bearing (default: anything
  * under packages/, site/, tools/pages, tools/governance). Returns the affected rules, the cases to run and HOLD reasons.
  */
-export function incrementalCheck(changed, registry = RULES, governed = p => /^(?:packages\/[^/]+\/(?:atlas|src|registry)\/|site\/|tools\/(?:pages|governance)\/)/.test(p)) {
+export function incrementalCheck(changed, registry = RULES, governed = p => /^(?:packages\/[^/]+\/(?:atlas|src|registry)\/|atlases\/(?:site\/|apps\/|dist\/)?|tools\/(?:pages|governance)\/)/.test(p)) {
   const matchers = registry.rules.map(rule => ({ rule, res: rule.paths.map(globToRegExp) }));
   const affected = new Map(), unmapped = [];
   for (const path of changed) {

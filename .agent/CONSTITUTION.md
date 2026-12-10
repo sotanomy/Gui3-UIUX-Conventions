@@ -32,7 +32,7 @@ or defines CSS pseudo-icons (`i.ic-*`). Gate: `gui3-govern run` (layers 2 and 3)
 
 ## GUI3-LAW-004 · Token and geometry purity
 
-Governed surfaces (`packages/*/atlas/pane.tsx`, `packages/gui3-gallery/workbench/`, `site/`) use `--gui3-*` token roles
+Governed surfaces (`packages/*/atlas/pane.tsx`, `packages/gui3-gallery/workbench/`, `atlases/site/`) use `--gui3-*` token roles
 only: no raw hex, `rgb()` or `hsl()` colours, and no raw `<button>`/`<input>` (use `@gui3/primitives`). Geometry tokens
 stay at the contract: rows 22px, table rows 32px, controls 28px, toolbars 40px, glyph targets 24px, activity bar 48px
 (36px compact), side bar 320px, auxiliary bar 280px, title bar and tabs 35px (22px compact), status bar 22px; pane
@@ -70,7 +70,7 @@ Gate: `node packages/gui3-workbench/scripts/seam-audit.mjs`, `node tools/governa
 ## GUI3-LAW-009 · Sovereign `@gui3/*` namespace
 
 Package names, package directory slugs, governed file names, `graph.json` keys, nodes and groups, `config/package-catalog.json`
-and everything under `site/` use GUI3 names only: zero `/(codeoss|vscode)/i` matches. N15 and N16 are `@gui3/host-bridge`
+and everything under `atlases/site/` use GUI3 names only: zero `/(codeoss|vscode)/i` matches. N15 and N16 are `@gui3/host-bridge`
 and `@gui3/workbench`; the product icon theme is `@gui3/product-icons`. Upstream attribution lives only in
 `THIRD-PARTY-NOTICES.md` and `sbom/*.spdx.json`. The deployed Pages bundle is scrubbed at build time (CSS custom
 properties `--vscode-*` become `--gui3-host-*`, `codeoss.*` command ids become `gui3.*`) and the build fails on any

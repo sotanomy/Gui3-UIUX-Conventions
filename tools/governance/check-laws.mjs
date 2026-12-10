@@ -22,8 +22,8 @@ const REQUIRED_ROUTES = ["", "icons-atlas/", "patterns-atlas/", "workbench-revie
 
 export const LAWS = {
   1: () => [
-    ...(/class="gui3-root g3af-frame"/.test(read("site/index.html")) ? [] : ["site/index.html does not mount .gui3-root.g3af-frame"]),
-    ...readdirSync(join(root, "site")).filter(f => f !== "index.html").map(f => `site/${f}: only the workbench template may live in site/`),
+    ...(/class="gui3-root g3af-frame"/.test(read("atlases/site/index.html")) ? [] : ["atlases/site/index.html does not mount .gui3-root.g3af-frame"]),
+    ...readdirSync(join(root, "atlases/site")).filter(f => f !== "index.html").map(f => `atlases/site/${f}: only the workbench template may live in atlases/site/`),
     ...REQUIRED_ROUTES.filter(r => !(r in DEEP_LINKS)).map(r => `deep link /${r} is not routed into the workbench`),
     ...byRule("GUI3-LAW-001"),
   ],

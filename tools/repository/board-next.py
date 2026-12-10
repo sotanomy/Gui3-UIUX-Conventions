@@ -263,7 +263,7 @@ class GitHub(TRACK["GhClient"]):
         return commit["sha"]
 
     def checks(self, head, branch):
-        path = ROOT / "skills/gui3-plan-and-dispatch/merge_gate.py"
+        path = ROOT / "tools/workflows/skills/gui3-plan-and-dispatch/merge_gate.py"
         if not path.is_file():
             raise TrackingError("Update this checkout to the tooling revision with the exact-head Repository checks reader.")
         return run_path(str(path))["repository_checks"](self.api, head, branch)

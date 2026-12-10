@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // GUI3-UIUX-Containers catalog generator and validator (v0.11.0; v0.13.0: 727 adopted UIC-* containers, 29/29 implemented N07 shells).
 //
-//   npm run build:uiux-containers              write GUI3-UIUX-Containers/ from its sources
+//   npm run build:uiux-containers              write catalogs/uiux-containers/ from its sources
 //   npm run build:uiux-containers -- --check   exit 1 when any generated file is stale or a rule fails
 //   ... --root DIR                             run against another checkout (GOV-COV-001 fault fixtures)
 //
 // Sources (read-only):
 //   packages/gui3-containers/registry/containers.registry.json   29 N07 runtime containers (@gui3/containers@0.13.0)
-//   GUI3-UIUX-Containers/source/containers-727.registry.json     727 adopted UIC-* containers (Carbon Track 01 registry)
+//   catalogs/uiux-containers/source/containers-727.registry.json     727 adopted UIC-* containers (Carbon Track 01 registry)
 //   packages/gui3-containers/src/index.ts (+ re-exported barrels) the public runtime exports
 //   source-kits/gui3-atlas-container-catalog-dev-preview-2026-12-02-56faffbb/demo/container-catalog-qa/
 //     catalog.json (213 entries), chip-gw-views.json (54 views), inventory.json (expected counts)
@@ -18,12 +18,12 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const DEFAULT_ROOT = fileURLToPath(new URL('../../', import.meta.url));
-export const OUT_DIR = 'GUI3-UIUX-Containers';
-export const SOURCE_KIT = 'source-kits/gui3-atlas-container-catalog-dev-preview-2026-12-02-56faffbb/demo/container-catalog-qa';
+export const OUT_DIR = 'catalogs/uiux-containers';
+export const SOURCE_KIT = 'archive/source-kits/gui3-atlas-container-catalog-dev-preview-2026-12-02-56faffbb/demo/container-catalog-qa';
 export const REGISTRY = 'packages/gui3-containers/registry/containers.registry.json';
-export const ADOPTED = 'GUI3-UIUX-Containers/source/containers-727.registry.json';
+export const ADOPTED = 'catalogs/uiux-containers/source/containers-727.registry.json';
 export const PACKAGE_JSON = 'packages/gui3-containers/package.json';
-export const COMPAT_DIR = 'compatibility/gui3-containers-0.1.0-alpha.3';
+export const COMPAT_DIR = 'archive/compatibility/gui3-containers-0.1.0-alpha.3';
 export const COLLECTIONS = ['codeoss', 'design', 'trace', 'communication', 'engineering', 'artcraft', 'templates'];
 export const COLLECTION_TITLES = {
   codeoss: 'Code-OSS workbench', design: 'Design tools', trace: 'Trace and waveform', communication: 'Communication',
@@ -274,7 +274,7 @@ export function validateModel(model, inputs) {
 
 const SCHEMA = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
-  $id: 'https://duongtu-codex.github.io/Gui3-UIUX-Conventions/GUI3-UIUX-Containers/schemas/uiux-containers.schema.json',
+  $id: 'https://duongtu-codex.github.io/Gui3-UIUX-Conventions/catalogs/uiux-containers/schemas/uiux-containers.schema.json',
   title: 'GUI3 UI-UX Containers index',
   type: 'object',
   required: ['schemaVersion', 'generator', 'sources', 'summary', 'shells', 'entries', 'containers', 'chipGw'],

@@ -12,8 +12,8 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, join, posix } from "node:path";
 
-const L = "latest-standard/";
-const R = "references/workbench-reviewer/";
+const L = "archive/latest-standard/";
+const R = "archive/references/workbench-reviewer/";
 
 /** Every legacy `.html` leaf URL, each now an editor input of the workbench. `extra` marks pages that other pages
  * link to but that are not among the 22 canonical GUI3-LAW-010 leaves. */
@@ -22,7 +22,7 @@ export const ALL_LEAVES = Object.freeze([
   { route: "table-atlas/compact-table-design.html", kind: "doc", pkg: "gui3-table", title: "Compact table design", src: "packages/gui3-table/gui3-table-atlas/review/compact-table-design.html" },
   { route: "table-atlas/foundation-engineering-review.html", kind: "doc", pkg: "gui3-table", title: "Foundation engineering review", src: "packages/gui3-table/gui3-table-atlas/review/foundation-engineering-review.html" },
   { route: "table-atlas/table-feature-coverage.html", kind: "doc", pkg: "gui3-table", title: "Table feature coverage", src: "packages/gui3-table/gui3-table-atlas/review/table-feature-coverage.html" },
-  { route: "containers/START-HERE.html", kind: "doc", pkg: "gui3-containers", title: "Containers · Start here", src: "development/gui3-containers/START-HERE.html" },
+  { route: "containers/START-HERE.html", kind: "doc", pkg: "gui3-containers", title: "Containers · Start here", src: "archive/development/gui3-containers/START-HERE.html" },
   { route: "workbench-reviewer/guides.html", kind: "guides", pkg: "gui3-workbench-reviewer", title: "Reviewer guides", src: R + "guides-data.json" },
   // Interactive reviewer apps and standalone atlases -> Gui3SpecimenEditorPane
   { route: "workbench-reviewer/index.html", kind: "specimen", pkg: "gui3-workbench-reviewer", title: "Workbench Reviewer 0.4.3", src: R + "index.html" },
@@ -33,7 +33,7 @@ export const ALL_LEAVES = Object.freeze([
   { route: "component-atlas/shell/index.html", kind: "package", pkg: "gui3-atlas-framework", title: "Component Atlas" },
   { route: "containers/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html", kind: "specimen", pkg: "gui3-containers", title: "N07 Nested Activity Bar Atlas 0.1.0-alpha.5", src: L + "gui3-containers/0.1.0-alpha.5/GUI3-N07-Nested-Activity-Bar-Atlas-0.1.0-alpha.5.html" },
   { route: "containers/GUI3-N07-Container-Atlas.html", kind: "specimen", pkg: "gui3-containers", title: "N07 Container Atlas", src: L + "gui3-containers/GUI3-N07-Container-Atlas.html" },
-  { route: "containers/n07-keyboard-review.html", kind: "specimen", pkg: "gui3-containers", title: "N07 Keyboard scroll review (alpha.3)", src: "dev/previous-dev-releases/gui3-candidate-snapshot-n06-n07-n13/gui3-containers/GUI3-N07-Container-Atlas-alpha.3-keyboard-scroll-review.html" },
+  { route: "containers/n07-keyboard-review.html", kind: "specimen", pkg: "gui3-containers", title: "N07 Keyboard scroll review (alpha.3)", src: "archive/dev/previous-dev-releases/gui3-candidate-snapshot-n06-n07-n13/gui3-containers/GUI3-N07-Container-Atlas-alpha.3-keyboard-scroll-review.html" },
   { route: "forms-atlas/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html", kind: "specimen", pkg: "gui3-forms", title: "N09 Forms 0.1.0-alpha.2 Scenarios Atlas", src: L + "gui3-forms/0.1.0-alpha.2/GUI3-N09-Forms-0.1.0-alpha.2-Scenarios-Atlas.html" },
   { route: "table-atlas/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html", kind: "specimen", pkg: "gui3-table", title: "N10 Table Atlas 0.1.0-alpha.2", src: L + "gui3-table/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html" },
   { route: "charts-atlas/GUI3-Charts-Atlas-0.1.0.html", kind: "specimen", pkg: "gui3-charts", title: "Charts Atlas 0.1.0", src: L + "gui3-charts/GUI3-Charts-Atlas-0.1.0.html" },
@@ -54,7 +54,7 @@ export const LEAVES = Object.freeze(ALL_LEAVES.filter(l => !l.extra));
 /** Raw JSON files served at their legacy URLs and opened in Gui3ReceiptEditorPane. */
 export function receiptSources(repoRoot) {
   const out = [
-    { path: "containers/containers.registry.json", pkg: "gui3-containers", title: "containers.registry.json", src: "development/gui3-containers/containers.registry.json" },
+    { path: "containers/containers.registry.json", pkg: "gui3-containers", title: "containers.registry.json", src: "archive/development/gui3-containers/containers.registry.json" },
     { path: "table-atlas/states.json", pkg: "gui3-table", title: "states.json", src: "packages/gui3-table/gui3-table-atlas/review/states.json" },
     { path: "workbench-reviewer/registry.json", pkg: "gui3-workbench-reviewer", title: "Reviewer token registry.json", src: R + "registry.json" },
   ];

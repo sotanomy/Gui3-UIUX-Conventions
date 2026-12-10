@@ -119,7 +119,7 @@ export function checkRepository(root, catalog) {
     if (names.has(held.name)) problems.push('held package listed as selected: ' + held.name);
   }
   for (const companion of catalog.compatibility) {
-    const expected = 'compatibility/gui3-' + companion.name.replace(/^@gui3\//, '') + '-' + companion.version;
+    const expected = 'archive/compatibility/gui3-' + companion.name.replace(/^@gui3\//, '') + '-' + companion.version;
     if (companion.sha256 !== undefined && !/^[0-9a-f]{64}$/.test(companion.sha256)) {
       problems.push('invalid compatibility sha256: ' + companion.name);
     }

@@ -47,7 +47,7 @@ export function findNamespaceLeaks(root) {
     for (const key of Object.keys(g)) if (LEAK.test(key)) out.push(`packages/gui3-graph/graph.json: key ${key}`);
     for (const n of g.nodes ?? []) for (const key of ["id", "package", "group", "directory", "registry"]) if (LEAK.test(String(n[key] ?? ""))) out.push(`packages/gui3-graph/graph.json: ${n.id} ${key} ${n[key]}`);
   }
-  for (const rel of files(join(root, "site"), root)) {
+  for (const rel of files(join(root, "atlases/site"), root)) {
     if (LEAK.test(rel)) out.push(`${rel}: file name`);
     else if (!rel.endsWith("/") && LEAK.test(readFileSync(join(root, rel), "utf8"))) out.push(`${rel}: content`);
   }
