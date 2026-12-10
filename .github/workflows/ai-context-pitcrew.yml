@@ -81,6 +81,7 @@ jobs:
           if [ -d "$SCRIPTS" ]; then export PYTHONPATH="$SCRIPTS${PYTHONPATH:+:$PYTHONPATH}"; fi
           PREV_TAG=$(git describe --tags --abbrev=0 "${NEW_TAG}^" 2>/dev/null || true)
           if [ -z "$PREV_TAG" ]; then echo "skip: no previous tag"; exit 0; fi
+          git worktree prune; rm -rf "$RUNNER_TEMP/new" "$RUNNER_TEMP/prev"; git worktree prune
           git worktree add --detach "$RUNNER_TEMP/prev" "$PREV_TAG"
           git worktree add --detach "$RUNNER_TEMP/new" "$NEW_TAG"
           BENCH="python3 -m compileall -q -f ."
