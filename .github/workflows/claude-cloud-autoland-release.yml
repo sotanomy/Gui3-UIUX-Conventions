@@ -68,19 +68,19 @@ jobs:
       release_hint: ${{ steps.prep.outputs.release_hint }}
     steps:
       - name: "Checkout repository with full history"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
 
       - name: "Set up Python 3.12"
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: "Set up Node.js 22 (when package.json is present)"
         if: hashFiles('package.json') != ''
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
@@ -345,14 +345,14 @@ jobs:
       release_hint: ${{ steps.decide.outputs.release_hint }}
     steps:
       - name: "Checkout trusted main (never the PR head)"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
           persist-credentials: false
 
       - name: "Set up Python 3.12"
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -461,14 +461,14 @@ jobs:
       tag: ${{ steps.detect.outputs.tag }}
     steps:
       - name: "Checkout latest main with tags"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
           token: ${{ secrets.JUDGE_PAT || secrets.GH_TOKEN || github.token }}
 
       - name: "Set up Python 3.12"
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -675,7 +675,7 @@ jobs:
 
       - name: "Set up Node.js 22 for the Pages demo bundle"
         if: steps.detect.outputs.should_release == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
