@@ -49,6 +49,7 @@ jobs:
           node-version: '22'
       - run: npm ci
       - name: Install Chromium and Firefox
+        id: browsers
         shell: bash
         run: |
           if [ "${RUNNER_ENVIRONMENT:-github-hosted}" = "github-hosted" ]; then
@@ -56,10 +57,15 @@ jobs:
           else
             npx playwright install chromium firefox  # self-hosted: no sudo apt
           fi
-      - run: npm run verify:separated-atlases
-      - run: npm run test:pages
-      - run: npm run verify:workbench
-      - run: npm run verify:dom-journeys
+      # Each suite runs even when an earlier one fails, so one red run shows every failure.
+      - if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: npm run verify:separated-atlases
+      - if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: npm run test:pages
+      - if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: npm run verify:workbench
+      - if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: npm run verify:dom-journeys
 
   build:
     name: Build and pack Tokens

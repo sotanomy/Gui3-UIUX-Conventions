@@ -58,7 +58,8 @@ test("primary / is the v0.15.0 Suite Directory; the legacy reviewer workbench an
   assert.ok(hub.includes('data-gui3-version="0.15.0"'));
   assert.ok(hub.includes('id="gui3-workbench" class="gui3-root g3af-frame"'));
   assert.ok(!hub.includes("--vscode-"), "GUI3-LAW-009: no --vscode- variables");
-  for (const { slug } of SEPARATED_ATLASES) assert.ok(hub.includes(`atlases/${slug}/`), `hub links to /atlases/${slug}/`);
+  // The directory builds each atlas link at run time from the catalog it carries (resolveAtlasHref), so check the catalog entry.
+  for (const { slug } of SEPARATED_ATLASES) assert.ok(hub.includes(`slug:"${slug}"`), `hub catalog lists /atlases/${slug}/`);
   const legacy = readFileSync(join(out, "legacy-workbench/index.html"), "utf8");
   assert.ok(legacy.includes('id="gui3-workbench" class="gui3-root g3af-frame"') && legacy.includes('src="../workbench/workbench.js"'));
   assert.ok(existsSync(join(out, "workbench-reviewer/index.html")));
@@ -104,8 +105,14 @@ for (const engine of ENGINES) {
           await page.keyboard.press("Escape");
           try { await page.waitForSelector('[role="dialog"][aria-modal="true"]', { state: "detached", timeout: 3000 }); } catch { problems.push("Escape did not close Quick Open"); }
           await page.addScriptTag({ content: AXE });
-          const rules = await page.evaluate(() => axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }).then(r => r.violations.map(v => v.id)));
-          rules.forEach(r => problems.push(`axe violation ${r}`));
+          const violations = await page.evaluate(() => axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }).then(r => r.violations.map(v => ({
+            id: v.id,
+            nodes: v.nodes.length,
+            // the first few offending elements, with the contrast figures where axe gives them, so a CI log is enough to fix it
+            where: v.nodes.slice(0, 4).map(n => { const d = n.any[0]?.data; return n.target.join(" ") + (d?.contrastRatio ? ` (${d.fgColor} on ${d.bgColor} ${d.contrastRatio}:1)` : ""); }),
+          }))));
+          const rules = violations.map(v => v.id);
+          violations.forEach(v => problems.push(`axe violation ${v.id} x${v.nodes}: ${v.where.join(" | ")}`));
           rows.push({ route: "/" + route, width, problems, axe_rules: rules });
           await page.close();
         }
