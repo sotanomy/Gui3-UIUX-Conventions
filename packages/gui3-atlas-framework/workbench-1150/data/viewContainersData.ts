@@ -27,6 +27,7 @@ export const DEFAULT_SHELL_LAYOUT: ShellLayoutState = {
   activityBarLocation: 'side',
   lastVisibleActivityBarLocation: 'side',
   activityBarCompact: false,
+  activityBarLabels: false,
   activityBarClickBehavior: 'toggle',
   sidebarSide: 'left',
   sidebarVisible: true,

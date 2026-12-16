@@ -174,7 +174,7 @@ export default function App() {
       commandCenterPlaceholder="Search lint fixtures"
       activityItems={[
         { id: 'linter', title: 'Linter', icon: 'beaker', badge: diagnostics.length || undefined },
-        { id: 'matrix', title: 'Browser matrix', icon: 'check-all' },
+        { id: 'matrix', title: 'Browser matrix', railLabel: 'Matrix', icon: 'check-all' },
       ]}
       activeActivityId={activeTab}
       onSelectActivity={(id) => setActiveTab(id as Tab)}

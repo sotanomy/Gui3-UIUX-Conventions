@@ -59,12 +59,12 @@ const EXPORT_FORMATS: readonly { value: ExportLang; label: string; file: string 
   { value: 'product-json', label: 'Product icon theme', file: 'vscode-product-icon-theme.json' },
 ];
 
-const EDITOR_TABS: readonly { id: AtlasEditorTabId; label: string; icon: string }[] = [
+const EDITOR_TABS: readonly { id: AtlasEditorTabId; label: string; railLabel?: string; icon: string }[] = [
   { id: 'catalog', label: 'Icons', icon: 'files' },
-  { id: 'scales', label: 'Optical sizes', icon: 'symbol-ruler' },
+  { id: 'scales', label: 'Optical sizes', railLabel: 'Sizes', icon: 'symbol-ruler' },
   { id: 'fixtures', label: 'Fixtures', icon: 'inspect' },
-  { id: 'product-icons', label: 'Product icons', icon: 'paintcan' },
-  { id: 'exporter', label: 'Subset export', icon: 'package' },
+  { id: 'product-icons', label: 'Product icons', railLabel: 'Product', icon: 'paintcan' },
+  { id: 'exporter', label: 'Subset export', railLabel: 'Export', icon: 'package' },
 ];
 
 const DEFAULT_CHROME = () => Object.fromEntries(PRODUCT_ICON_CHROME_SLOTS.map((s) => [s.slotId, s.defaultIcon]));
@@ -621,7 +621,7 @@ export default function App() {
         atlasId="atlas-01"
         atlasIcon="register-database"
         commandCenterPlaceholder="Search icons, collections and pages"
-        activityItems={EDITOR_TABS.map((t) => ({ id: t.id, title: t.label, icon: t.icon }))}
+        activityItems={EDITOR_TABS.map((t) => ({ id: t.id, title: t.label, railLabel: t.railLabel, icon: t.icon }))}
         activeActivityId={activeTab}
         onSelectActivity={(id) => setActiveTab(id as AtlasEditorTabId)}
         sidebarTitle="Collections"

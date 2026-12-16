@@ -197,6 +197,7 @@ export default function App() {
     title: f.title,
     icon: f.icon,
     badge: f.pages.length,
+    label: f.title.split(' ')[0],
     render: () => <FamilyNav family={f} activePage={pageId} onOpen={openPage} />,
   }));
 
@@ -222,7 +223,8 @@ export default function App() {
         atlasId="atlas-19"
         atlasIcon="layout"
         commandCenterPlaceholder="Open an inside-page pattern"
-        activityItems={FAMILIES.map((f) => ({ id: famId(f), title: f.title, icon: f.icon, badge: f.pages.length }))}
+        activityItems={FAMILIES.map((f) => ({ id: famId(f), title: f.title, railLabel: f.title.split(' ')[0], icon: f.icon, badge: f.pages.length }))}
+        activityLabels
         activeActivityId={family}
         onSelectActivity={setFamily}
         sidebarTitle="INSIDE PAGES"

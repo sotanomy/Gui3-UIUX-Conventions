@@ -19,6 +19,16 @@ export interface AtlasActivityItem {
   readonly title?: string;
   /** Older atlases name the item `label`; either one is shown. */
   readonly label?: string;
+  /**
+   * Short name the labeled Activity Bar shows under the icon: one word (at most 10 characters) taken from
+   * `title`, so the accessible name holds the visible label. Without it the rail shows `title`.
+   */
+  readonly railLabel?: string;
+  /**
+   * This item's own Side Bar list, drawn in the standard tree. An item with its own list swaps the Side Bar
+   * when it is chosen; without one the item shows the atlas's `treeGroups`.
+   */
+  readonly treeGroups?: readonly AtlasTreeGroup[];
   readonly badge?: string | number;
 }
 

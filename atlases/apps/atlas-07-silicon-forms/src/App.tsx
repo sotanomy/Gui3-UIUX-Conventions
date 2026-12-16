@@ -379,7 +379,7 @@ export default function App() {
       commandCenterPlaceholder="Search presets and invalid-value examples"
       activityItems={[
         { id: 'form', title: 'Form', icon: 'note' },
-        { id: 'diff', title: 'Draft and committed', icon: 'diff' },
+        { id: 'diff', title: 'Draft and committed', railLabel: 'Draft', icon: 'diff' },
         { id: 'exports', title: 'Exports', icon: 'package' },
       ]}
       activeActivityId={activeTab}

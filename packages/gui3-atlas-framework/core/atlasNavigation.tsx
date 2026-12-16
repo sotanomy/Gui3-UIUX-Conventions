@@ -73,6 +73,8 @@ export interface BootParams {
   readonly quickOpen: boolean;
   readonly quickQuery: string;
   readonly tab: string | null;
+  /** `?labels=1` shows Activity Bar labels and `?labels=0` hides them; `null` keeps the atlas default. */
+  readonly activityLabels: boolean | null;
 }
 
 export function readBootParams(defaultTheme: ThemeId = 'dark-2026'): BootParams {
@@ -83,6 +85,7 @@ export function readBootParams(defaultTheme: ThemeId = 'dark-2026'): BootParams 
       quickOpen: false,
       quickQuery: '',
       tab: null,
+      activityLabels: null,
     };
   }
   try {
@@ -98,7 +101,9 @@ export function readBootParams(defaultTheme: ThemeId = 'dark-2026'): BootParams 
     const quickOpen = sp.get('quickopen') === '1' || sp.get('modal') === 'quickopen';
     const quickQuery = sp.get('q') ?? '';
     const tab = sp.get('tab');
-    return { themeId, uiStyle, quickOpen, quickQuery, tab };
+    const rawLabels = sp.get('labels');
+    const activityLabels = rawLabels === '1' ? true : rawLabels === '0' ? false : null;
+    return { themeId, uiStyle, quickOpen, quickQuery, tab, activityLabels };
   } catch {
     return {
       themeId: defaultTheme,
@@ -106,6 +111,7 @@ export function readBootParams(defaultTheme: ThemeId = 'dark-2026'): BootParams 
       quickOpen: false,
       quickQuery: '',
       tab: null,
+      activityLabels: null,
     };
   }
 }

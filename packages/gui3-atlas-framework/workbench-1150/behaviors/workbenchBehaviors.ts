@@ -48,6 +48,51 @@ export const canUnpinActivityContainer = (currentlyPinnedCount: number, isTarget
   return currentlyPinnedCount > CODEOSS_MECHANICS.activityBarMinimumPinnedItems;
 };
 
+/**
+ * GUI3 labeled Activity Bar (docs: packages/gui3-standards/docs/workbench-standard.md#label-the-activity-bar).
+ * A 64 px rail of 56 x 48 px tiles: a 20 px icon over one line of 12 px label text. The item pitch stays the
+ * regular 48 px, so turning labels on widens the rail without moving any item down.
+ */
+export const LABELED_ACTIVITY_BAR = Object.freeze({
+  barWidth: 64,
+  itemWidth: 56,
+  itemHeight: 48,
+  iconSize: 20,
+  labelLineHeight: 16,
+});
+
+/**
+ * The short name shown under an icon and the accessible name of the item. The accessible name always holds
+ * the visible label (WCAG 2.5.3 Label in Name): when the full title does not contain it, both are given.
+ */
+export const resolveActivityRailLabel = (
+  title: string,
+  railLabel?: string
+): { label: string; accessibleName: string; shortened: boolean } => {
+  const label = (railLabel ?? '').trim() || title;
+  const holdsLabel = title.toLowerCase().includes(label.toLowerCase());
+  return {
+    label,
+    accessibleName: holdsLabel ? title : `${label}, ${title}`,
+    shortened: label !== title,
+  };
+};
+
+/** Labels and Compact are two rail styles; choosing one leaves the other off. */
+export const resolveToggleActivityBarLabels = (
+  labels: boolean
+): Pick<ShellLayoutState, 'activityBarLabels' | 'activityBarCompact'> => ({
+  activityBarLabels: !labels,
+  activityBarCompact: false,
+});
+
+export const resolveToggleActivityBarCompact = (
+  compact: boolean
+): Pick<ShellLayoutState, 'activityBarLabels' | 'activityBarCompact'> => ({
+  activityBarCompact: !compact,
+  activityBarLabels: false,
+});
+
 /** UXB-ACT-004: Hiding the Activity Bar remembers its last visible location (side / top / bottom) */
 export const resolveActivityBarLocationChange = (
   currentLocation: ActivityBarLocation,

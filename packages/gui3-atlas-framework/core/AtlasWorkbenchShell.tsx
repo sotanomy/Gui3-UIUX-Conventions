@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { Workbench, type CustomSidebarContainer } from '../workbench-1150/components/parts/Workbench';
 import type { EditorTab, QuickPickEntry, ThemeId as WbThemeId } from '../workbench-1150/types';
 import { atlasCatalogEntry, GUI3_SUITE_VERSION, GUI3_V0130_ATLAS_ROUTES, readBootParams, resolveAtlasHref } from './atlasNavigation';
@@ -13,6 +13,18 @@ import type {
   AtlasTreeGroup,
   ThemeId,
 } from './types';
+
+/** Rail families built from `activityItems` get this prefix, so they never meet a stock container id. */
+const ACTIVITY_CONTAINER_PREFIX = 'atlas-activity:';
+
+/** The rail badge is a count; atlas badges such as `1K` or `727` become numbers, anything else is dropped. */
+export function activityBadgeCount(badge: string | number | undefined): number | undefined {
+  if (typeof badge === 'number') return Number.isFinite(badge) && badge > 0 ? badge : undefined;
+  const m = /^(\d+)(K?)$/i.exec(String(badge ?? '').trim());
+  if (!m) return undefined;
+  const n = Number(m[1]) * (m[2] ? 1000 : 1);
+  return n > 0 ? n : undefined;
+}
 
 export interface AtlasWorkbenchShellProps {
   readonly atlasId: string;
@@ -47,8 +59,16 @@ export interface AtlasWorkbenchShellProps {
   readonly quickOpenPills?: readonly { label: string; prefix: string }[];
   readonly statusLeftItems?: readonly { icon: string; text: string; onClick?: () => void }[];
   readonly statusRightItems?: readonly { icon: string; text: string; onClick?: () => void }[];
-  /** Opt-in: Activity Bar families that replace the single explorer tree. */
+  /**
+   * Opt-in: Activity Bar families that draw their own Side Bar. Without them every `activityItems` entry becomes
+   * a rail family that shows its own `treeGroups`, or the atlas tree.
+   */
   readonly sidebarContainers?: readonly CustomSidebarContainer[];
+  /**
+   * Start with Activity Bar labels on. Use it when each item swaps the Side Bar to its own list; the user can
+   * still switch labels from the rail's menu, and `?labels=1` or `?labels=0` in the URL overrides it.
+   */
+  readonly activityLabels?: boolean;
   readonly onSelectSidebarContainer?: (id: string) => void;
   /** Opt-in: pages that open as editor tabs when `activeTabId` names them. */
   readonly openableTabs?: readonly AtlasEditorTab[];
@@ -133,10 +153,10 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
     [props.quickOpenItems, atlasTitle, props.atlasId, boot.themeId]
   );
 
-  const filteredGroups = useMemo(() => {
+  const filterGroups = (groups: readonly AtlasTreeGroup[]): readonly AtlasTreeGroup[] => {
     const q = treeFilter.trim().toLowerCase();
-    if (!q) return props.treeGroups;
-    return props.treeGroups
+    if (!q) return groups;
+    return groups
       .map((g) => ({
         ...g,
         items: g.items.filter(
@@ -146,12 +166,14 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
         ),
       }))
       .filter((g) => g.items.length > 0);
-  }, [props.treeGroups, treeFilter]);
+  };
 
-  const customExplorerSlot = (
+  const renderTree = (sidebarTitle: string, groups: readonly AtlasTreeGroup[]) => {
+    const filteredGroups = filterGroups(groups);
+    return (
     <div className="ip-side ip-tokens" data-gui3-density="dense">
       <div className="ip-pane-head">
-        <span className="ip-ellipsis">{props.sidebarTitle}</span>
+        <span className="ip-ellipsis">{sidebarTitle}</span>
         <span className="ip-count">{packageBadge}</span>
       </div>
       {props.sidebarHeaderSlot}
@@ -163,7 +185,7 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
           onChange={setTreeFilter}
         />
       </div>
-      <div role="tree" aria-label={props.sidebarTitle} className="ip-scroll ip-grow">
+      <div role="tree" aria-label={sidebarTitle} className="ip-scroll ip-grow">
         {filteredGroups.map((g) => {
           const isCollapsed = Boolean(collapsedGroups[g.id]);
           return (
@@ -203,6 +225,50 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
         })}
       </div>
     </div>
+    );
+  };
+
+  const customExplorerSlot = renderTree(props.sidebarTitle, props.treeGroups);
+
+  // Each Activity Bar item is a rail family with its own Side Bar view (ClickUp, Slack, Teams, Postman and
+  // Zoho swap the Side Bar the same way). Atlas-drawn families keep their ids; generated ones are prefixed.
+  const ownFamilies = Boolean(props.sidebarContainers);
+  const toContainerId = (id: string) => (ownFamilies ? id : `${ACTIVITY_CONTAINER_PREFIX}${id}`);
+  const railFamilies: CustomSidebarContainer[] | undefined = props.sidebarContainers
+    ? props.sidebarContainers.map((c) => ({
+        ...c,
+        label: c.label ?? props.activityItems.find((it) => it.id === c.id)?.railLabel,
+      }))
+    : props.activityItems.length > 0
+    ? props.activityItems.map((it) => {
+        const title = it.title ?? it.label ?? it.id;
+        return {
+          id: toContainerId(it.id),
+          title,
+          label: it.railLabel,
+          icon: it.icon as CustomSidebarContainer['icon'],
+          badge: activityBadgeCount(it.badge),
+          render: () =>
+            it.treeGroups ? renderTree(title, it.treeGroups) : renderTree(props.sidebarTitle, props.treeGroups),
+        };
+      })
+    : undefined;
+
+  // Stable handler: the workbench reports the shown family after every change, and the atlas hears only real ones.
+  const latest = useRef(props);
+  latest.current = props;
+  const onRailFamilyChange = useCallback(
+    (containerId: string) => {
+      const p = latest.current;
+      if (p.sidebarContainers) p.onSelectSidebarContainer?.(containerId);
+      const id = p.sidebarContainers
+        ? containerId
+        : containerId.startsWith(ACTIVITY_CONTAINER_PREFIX)
+        ? containerId.slice(ACTIVITY_CONTAINER_PREFIX.length)
+        : null;
+      if (id && id !== p.activeActivityId && p.activityItems.some((it) => it.id === id)) p.onSelectActivity(id);
+    },
+    []
   );
 
   const customAuxSlot = (
@@ -258,8 +324,10 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
         availableTabs={wbOpenableTabs}
         tabOpenRequest={props.tabOpenRequest}
         onActiveEditorTabChange={props.onActiveTabChange}
-        customSidebarContainers={props.sidebarContainers as CustomSidebarContainer[] | undefined}
-        onActiveSidebarContainerChange={props.onSelectSidebarContainer}
+        customSidebarContainers={railFamilies}
+        onActiveSidebarContainerChange={onRailFamilyChange}
+        activeSidebarContainerId={railFamilies ? toContainerId(props.activeActivityId) : undefined}
+        initialActivityBarLabels={boot.activityLabels ?? props.activityLabels ?? false}
         customExplorerSlot={customExplorerSlot}
         customAuxSlot={customAuxSlot}
         customPanelSlot={customPanelSlot}

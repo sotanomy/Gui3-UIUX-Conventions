@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import {
+  LABELED_ACTIVITY_BAR,
   canUnpinActivityContainer,
   formatActivityBadgeCount,
+  resolveActivityRailLabel,
 } from '../../behaviors';
 import { Codicon, VSCODE_THEMES } from '../../tokens';
 import {
@@ -39,6 +41,9 @@ export interface ActivitybarPartProps {
  *   - Joined seam (`0px` inner corners) where attached to Primary Side Bar, rounding exposed inner corners
  *     when a horizontal top/bottom panel spans beneath or above the Primary Side Bar!
  * - Item context menu supports **Move To** (`Secondary Side Bar` / `Panel`) and **Reset Location** (`UXB-ACT-012`).
+ * - GUI3 labeled rail (`layout.activityBarLabels`): each item is a 56 x 48 px tile with a 20 px icon over a one-line
+ *   12 px label (`railLabel`, else `title`), on a 64 px rail. The tile is the hit area and the selected surface;
+ *   the badge sits on the icon's corner. Compact and labels are exclusive. Top/Bottom positions stay icon-only.
  */
 export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
   containers,
@@ -67,6 +72,7 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
   const themeMeta = VSCODE_THEMES[layout.theme];
   const isCompactDensity = layout.layoutDensity === 'compact';
   const isCompactItems = isCompactDensity || layout.activityBarCompact;
+  const labeled = layout.activityBarLabels && !layout.activityBarCompact;
   const side = layout.sidebarSide;
   const sidebarVisible = layout.sidebarVisible && !layout.auxBarMaximized;
 
@@ -74,10 +80,19 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
     .filter((c) => c.pinned)
     .sort((a, b) => a.order - b.order);
 
-  const barWidth = layout.activityBarCompact ? 36 : isCompactDensity ? 40 : 44;
+  const barWidth = labeled
+    ? LABELED_ACTIVITY_BAR.barWidth
+    : layout.activityBarCompact
+    ? 36
+    : isCompactDensity
+    ? 40
+    : 44;
   const itemBoxPx = layout.activityBarCompact ? 28 : 36;
   const indicatorPx = layout.activityBarCompact ? 24 : 32;
   const iconSize = layout.activityBarCompact ? 16 : 24;
+  const itemIconSize = labeled ? LABELED_ACTIVITY_BAR.iconSize : iconSize;
+  const itemWidth = labeled ? `var(--gui3-activity-labeled-item-width, ${LABELED_ACTIVITY_BAR.itemWidth}px)` : `${itemBoxPx}px`;
+  const itemHeight = labeled ? `var(--gui3-activity-labeled-item-height, ${LABELED_ACTIVITY_BAR.itemHeight}px)` : `${itemBoxPx}px`;
 
   // Exact `floatingPanels.css` lines 238..276 corner-radius geometry using `--gui3-wb-activityBar-cornerRadius`
   const rToken = 'var(--gui3-wb-activityBar-cornerRadius, var(--gui3-wb-cornerRadius-large, 8px))';
@@ -204,6 +219,7 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
           })),
         { id: 'ab-accounts', label: 'Accounts', checked: accountsVisible, action: 'toggle-accounts-icon' },
         { id: 'ab-sep', label: '', separator: true },
+        { id: 'ab-labels', label: 'Show Labels', checked: layout.activityBarLabels, action: 'toggle-activitybar-labels' },
         { id: 'ab-compact', label: 'Compact Activity Bar', checked: layout.activityBarCompact, action: 'toggle-activitybar-compact' },
         {
           id: 'ab-pos',
@@ -229,12 +245,13 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
       id="workbench.parts.activitybar"
       role="navigation"
       aria-label="Activity Bar"
+      data-labels={labeled ? 'on' : 'off'}
       onContextMenu={(e) => {
         e.preventDefault();
         openRailContextMenu(e.clientX, e.clientY);
       }}
       style={{
-        width: `${barWidth}px`,
+        width: labeled ? `var(--gui3-activity-labeled-width, ${barWidth}px)` : `${barWidth}px`,
         backgroundColor:
           'var(--gui3-wb-modernActivityBar-background, var(--gui3-wb-activityBar-background))',
         borderColor:
@@ -243,7 +260,7 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
       }}
       className={`part activitybar ${side} ${
         layout.activityBarCompact ? 'compact' : ''
-      } flex flex-col items-center justify-between shrink-0 select-none ${
+      } ${labeled ? 'labeled' : ''} flex flex-col items-center justify-between shrink-0 select-none ${
         isCompactDensity
           ? side === 'left'
             ? 'border-r py-[1px]'
@@ -254,7 +271,7 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
       {/* Top: Compact Application Menu (when menuBarVisibility === 'compact' on vscode.dev!) + Draggable CompositeBar */}
       <div
         className={`content flex flex-col items-center w-full ${
-          isCompactItems ? 'gap-[4px]' : 'gap-[8px]'
+          isCompactItems || labeled ? 'gap-[4px]' : 'gap-[8px]'
         }`}
       >
         {layout.showUicIds && (
@@ -332,13 +349,17 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
           const isActive = sidebarVisible && activeContainerId === vc.id;
           const isHovered = hoveredId === vc.id;
           const isDropTarget = dragOverId === vc.id;
+          const rail = resolveActivityRailLabel(vc.title, vc.railLabel);
+          const hasBadge = vc.badge !== undefined && vc.badge > 0;
 
           return (
             <button
               key={vc.id}
               type="button"
               draggable
-              aria-label={vc.title}
+              aria-label={rail.accessibleName}
+              aria-pressed={isActive}
+              data-activity-id={vc.id}
               onClick={() => onSelectContainer(vc.id)}
               onContextMenu={(e) => {
                 e.preventDefault();
@@ -347,6 +368,8 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
               }}
               onMouseEnter={(e) => {
                 setHoveredId(vc.id);
+                // A labeled tile already names itself; the hover adds only what the label leaves out.
+                if (labeled && !rail.shortened && !hasBadge) return;
                 const rect = e.currentTarget.getBoundingClientRect();
                 onHoverEnter?.({
                   text: vc.badge ? `${vc.title} - ${vc.badge} pending` : vc.title,
@@ -378,10 +401,10 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
                   onReorderContainers(draggedId, vc.id);
                 }
               }}
-              className="relative flex items-center justify-center shrink-0"
+              className={`relative flex items-center justify-center shrink-0 ${labeled ? 'activity-item labeled' : ''}`}
               style={{
-                width: `${itemBoxPx}px`,
-                height: `${itemBoxPx}px`,
+                width: itemWidth,
+                height: itemHeight,
                 color: isActive
                   ? 'var(--gui3-wb-modernActivityBarItem-activeForeground, var(--gui3-wb-activityBar-foreground))'
                   : isHovered
@@ -395,8 +418,8 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
                   aria-hidden="true"
                   className="active-item-indicator absolute rounded-[var(--gui3-wb-cornerRadius-small,4px)] pointer-events-none"
                   style={{
-                    width: `${indicatorPx}px`,
-                    height: `${indicatorPx}px`,
+                    width: labeled ? '100%' : `${indicatorPx}px`,
+                    height: labeled ? '100%' : `${indicatorPx}px`,
                     backgroundColor: themeMeta.isHighContrast
                       ? 'transparent'
                       : isActive
@@ -409,19 +432,45 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
                 />
               )}
 
-              <span className="relative z-10 flex items-center justify-center">
-                <Codicon name={vc.icon} size={iconSize} />
-              </span>
-
-              {vc.badge !== undefined && vc.badge > 0 && (
+              {labeled ? (
                 <span
-                  className="absolute -bottom-0.5 -right-0.5 z-20 min-w-[16px] h-[16px] px-[4px] rounded-[var(--gui3-wb-cornerRadius-circle,9999px)] text-[10px] font-medium flex items-center justify-center leading-none"
+                  className="relative z-10 flex flex-col items-center justify-center w-full"
+                  style={{ gap: 'var(--gui3-wb-spacing-size20, 2px)', paddingInline: 'var(--gui3-wb-spacing-size20, 2px)' }}
+                >
+                  <Codicon name={vc.icon} size={itemIconSize} />
+                  <span
+                    className="activity-label"
+                    style={{
+                      maxWidth: '100%',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                      fontSize: 'var(--gui3-wb-fontSize-label1, 12px)',
+                      lineHeight: `var(--gui3-activity-label-line-height, ${LABELED_ACTIVITY_BAR.labelLineHeight}px)`,
+                    }}
+                  >
+                    {rail.label}
+                  </span>
+                </span>
+              ) : (
+                <span className="relative z-10 flex items-center justify-center">
+                  <Codicon name={vc.icon} size={itemIconSize} />
+                </span>
+              )}
+
+              {hasBadge && (
+                <span
+                  className={`absolute z-20 min-w-[16px] h-[16px] px-[4px] rounded-[var(--gui3-wb-cornerRadius-circle,9999px)] text-[10px] font-medium flex items-center justify-center leading-none ${
+                    labeled ? '' : '-bottom-0.5 -right-0.5'
+                  }`}
                   style={{
                     backgroundColor: 'var(--gui3-wb-activityBarBadge-background)',
                     color: 'var(--gui3-wb-activityBarBadge-foreground)',
+                    // Labeled: on the icon's top-right corner, clear of the label line.
+                    ...(labeled ? { top: 'var(--gui3-wb-spacing-size20, 2px)', left: 'calc(50% + 4px)' } : {}),
                   }}
                 >
-                  {formatActivityBadgeCount(vc.badge)}
+                  {formatActivityBadgeCount(vc.badge ?? 0)}
                 </span>
               )}
             </button>

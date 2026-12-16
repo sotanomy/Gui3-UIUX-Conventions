@@ -63,6 +63,8 @@ export interface ShellLayoutState {
   activityBarLocation: ActivityBarLocation;
   lastVisibleActivityBarLocation: VisibleActivityBarLocation;
   activityBarCompact: boolean;
+  /** GUI3 labeled rail: a short name under each Activity Bar icon. Turning it on turns Compact off. */
+  activityBarLabels: boolean;
   activityBarClickBehavior: ActivityBarClickBehavior;
   sidebarSide: SidebarSide;
   sidebarVisible: boolean;
@@ -128,6 +130,8 @@ export interface ViewContainerDescriptor {
   badge?: number;
   order: number;
   uicId: string;
+  /** Short name the labeled Activity Bar shows under the icon; `title` stays the tooltip and accessible name. */
+  railLabel?: string;
 }
 
 export type ViewPaneKind =
