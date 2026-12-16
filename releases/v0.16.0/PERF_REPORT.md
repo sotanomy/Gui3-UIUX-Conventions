@@ -6,4 +6,4 @@
 | py | 155 -> 155 | 50188 -> 50188 | 2707742 -> 2707742 |
 | ts | 1325 -> 1322 | 148348 -> 146723 | 7451712 -> 7278343 |
 
-Same-VM interleaved `compileall` median (3 rounds): 0.532s -> 0.536s (+0.8%).
+Same-VM interleaved `compileall` median (3 rounds): 0.661s -> 0.652s (-1.4%).
