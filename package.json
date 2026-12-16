@@ -1,7 +1,7 @@
 {
   "name": "gui3-uiux-conventions",
   "private": true,
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Developer commands for the GUI3 package source repository",
   "engines": {
     "node": ">=22.13.0"
@@ -10,7 +10,9 @@
     "doctor": "node tools/repository/doctor.mjs",
     "packages": "node tools/repository/package-workflow.mjs list",
     "check": "node tools/repository/package-workflow.mjs check",
-    "test": "node tools/repository/package-workflow.mjs check && node --test tools/repository/package-workflow.test.mjs tools/repository/doctor.test.mjs tests/functional/repository-layout.test.mjs",
+    "test": "node tools/repository/package-workflow.mjs check && node --test tools/repository/package-workflow.test.mjs tools/repository/doctor.test.mjs tests/functional/repository-layout.test.mjs tests/functional/inside-pages-atlas.test.mjs tests/functional/atlas-cowork.test.mjs",
+    "cowork:receipt": "node tools/cowork/cloud-verify-receipt.mjs",
+    "cowork:gate": "node tools/cowork/atlas-gate.mjs",
     "verify:release": "node tools/repository/run-python.mjs tools/repository/verify-release.py",
     "verify:release:test": "node --test tools/repository/verify-release.test.mjs",
     "package": "node tools/repository/package-workflow.mjs package",

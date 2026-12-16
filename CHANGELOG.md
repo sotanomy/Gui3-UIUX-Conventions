@@ -1,10 +1,17 @@
 # Changelog
 
-## Unreleased · Desktop inside-page conventions after the storytold Craft apps
+## v0.15.0 · Atlas 19 Inside Pages, desktop inside-page conventions and the meta-cowork way of building an Atlas
+
+- **Atlas 19 Inside Pages** (`atlases/apps/atlas-19-inside-pages` to `atlases/dist/Atlas-Gui3-Inside-Pages.html`, Pages route `/atlases/inside-pages/`): 23 working inside pages in six Activity Bar families (layout, data, forms and inspectors, commands, overlays, feedback). Each Side Bar list opens its pages as editor tabs; Page notes lists the checklist rules a page shows, switches density and measures the page against its tokens. In-place rename with undo on the reorderable list, dialogs in the platform's button order where Enter takes the default button and that move by their title, tooltips on every icon button, a safe expression parser in number fields, loading, empty and error states with Retry.
+- **Opt-in workbench props** in `@gui3/atlas-framework`: custom Side Bar containers (`customSidebarContainers`, `onActiveSidebarContainerChange`) and openable editor tabs (`availableTabs`, `tabOpenRequest`, `onActiveEditorTabChange`); atlases that do not pass them are unchanged. Opening a tab no longer loops when two editor groups are open, and a split's copy of a page is selected instead of opened twice.
+- **Six N03 tokens** (106 in all): label column 112 px, dialog button 84 px, menu 200 px, tooltip 320 px and 500 ms, ruler 18 px. **Three desktop checklist items** (36 in all): page states, overlay geometry and list editing.
+- **Atlas development follows [meta-cowork-framework](https://github.com/sotanomy/meta-cowork-framework)** ([how](docs/atlas-development.md), [contract](config/atlas-cowork.json)): one item per Atlas change, three vendor seats scoring consistency, reliability and extensibility, KPIs for every gate, a sealed cloud receipt (`npm run cowork:receipt`) next to the laptop checks, and an item gate (`npm run cowork:gate`). The first item, `GUI3-ATLAS-19`, has its receipt and the Anthropic seat's ballot under `receipts/`.
+- Root `package.json` is 0.15.0; the `@gui3/*` packages keep their versions.
+
+### Desktop inside-page conventions after the storytold Craft apps (#235)
 
 - **`@gui3/standards`** adds the [inside-page desktop standard](packages/gui3-standards/docs/inside-pages.md): page anatomy (32 px page toolbar, data plane, 280 px inspector, 24 px readout line), spacing and type roles, desktop-sized controls, the inspector and form label column, list and table keys, menus, focus and dialogs. It adapts the storytold Craft framework (`craft-libs`), PhotoCraft and GridCraft, and lists what GUI3 left out. The desktop checklist gains an **Inside pages** group (six items, 33 in all).
 - **Opt-in `dense` content density** in the N01 contract and N03 tokens: `data-gui3-density="dense"` sets 24 px controls, table rows, headers and square actions, a 32 px toolbar and 22 px tree rows. Compact stays the default and its values are unchanged.
-- Package and root versions are not bumped; the release, plan and iteration records are left for the owner.
 
 ## v0.14.0 · Clean 10-Directory Monorepo Restructure & 20 Separated Atlas-Gui3-* Demos on `workbench-1150`
 

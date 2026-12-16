@@ -50,7 +50,7 @@ const targets = [
     route: '',
     pkg: 'gui3-gallery',
     css: combinedBaseCss,
-    title: "Atlas-Gui3-Suite-Directory \u2014 20 Separated Standalone VS Code 1.150.0 Demos",
+    title: "Atlas-Gui3-Suite-Directory \u2014 21 Separated Standalone VS Code 1.150.0 Demos",
   },
   {
     id: 'atlas-00-shell',
@@ -241,6 +241,16 @@ const targets = [
     pkg: 'gui3-charts',
     css: combinedBaseCss,
     title: "Atlas-Gui3-SERDES-Eye-Analyzer \u2014 448G PAM6 / 224G PAM4 Eye & BER Bathtub",
+  },
+  {
+    id: 'atlas-19',
+    dir: 'atlas-19-inside-pages',
+    out: 'Atlas-Gui3-Inside-Pages.html',
+    previewOut: 'Atlas-Gui3-Inside-Pages.html',
+    route: 'atlases/inside-pages/',
+    pkg: 'gui3-standards',
+    css: combinedBaseCss,
+    title: "Atlas-Gui3-Inside-Pages \u2014 Desktop Inside-Page Conventions",
   }
 ];
 
@@ -280,7 +290,7 @@ for (const t of targets) {
 <style id="gui3-wb1150-styles">${t.css.replaceAll('</style', '<\\/style')}</style>
 </head>
 <body style="margin:0;padding:0;overflow:hidden">
-<div id="gui3-workbench" class="gui3-root g3af-frame" data-route="${t.route}" data-gui3-atlas="${t.id}" data-gui3-version="0.14.0" data-gui3-host-baseline="1.150.0">Loading ${t.title}…</div>
+<div id="gui3-workbench" class="gui3-root g3af-frame" data-route="${t.route}" data-gui3-atlas="${t.id}" data-gui3-version="0.15.0" data-gui3-host-baseline="1.150.0">Loading ${t.title}…</div>
 <script id="gui3-content-index" type="application/json">${contentIndexJson}</script>
 <script>${jsCode}</script>
 </body>

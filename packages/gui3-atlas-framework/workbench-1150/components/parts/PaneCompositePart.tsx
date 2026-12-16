@@ -47,6 +47,8 @@ export interface PaneCompositePartProps {
   customExplorerSlot?: React.ReactNode;
   customAuxSlot?: React.ReactNode;
   customPanelSlot?: React.ReactNode;
+  /** Opt-in: body for each atlas-supplied sidebar container, keyed by container id. */
+  customContainerSlots?: Record<string, React.ReactNode>;
   region: HostRegion;
   layout: ShellLayoutState;
   containers: ViewContainerDescriptor[];
@@ -311,6 +313,13 @@ export const PaneCompositePart: React.FC<PaneCompositePartProps> = (allProps) =>
             onFocusTab={onFocusOpenTab}
             onCloseTab={onCloseOpenTab}
           />
+        );
+
+      case 'custom-slot':
+        return (
+          <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+            {props.customContainerSlots?.[pane.containerId] ?? null}
+          </div>
         );
 
       case 'explorer-tree':

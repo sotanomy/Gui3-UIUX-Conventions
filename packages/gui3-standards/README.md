@@ -6,7 +6,7 @@ GUI3 N01 defines how a dense engineering view occupies a Code-OSS workbench. Use
 | --- | --- |
 | [Workbench view standard](docs/workbench-standard.md) | Choose a region, size tree and table rows, fit commands into a split and verify the result. |
 | [Inside-page desktop standard](docs/inside-pages.md) | Build the content of an editor, view or studio as a dense desktop page: page anatomy, the Dense density, controls, the inspector label column, lists, keys and dialogs, after the storytold Craft apps. |
-| [Professional desktop checklist](docs/pro-desktop-checklist.md) | Review 33 concrete desktop anti-patterns. Each includes a preferred pattern and a test for the actual pane, input and workflow. |
+| [Professional desktop checklist](docs/pro-desktop-checklist.md) | Review 36 concrete desktop anti-patterns. Each includes a preferred pattern and a test for the actual pane, input and workflow. |
 | [Code-OSS baseline](docs/host-baseline.md) | Check exact shell measurements against commit-pinned implementation lines. |
 | [GUI3 icon atlas contract](docs/icon-atlas.md) | Match glyph and target sizes, find real N02 artwork, preserve offline use and attribution. |
 | [Named themes and precedence](docs/appearance.md) | Resolve a named standalone preset, system preference, high contrast and host colors. |
@@ -53,4 +53,4 @@ Version 0.4.0 adds `appearance` and `interactionStates` to the public workbench 
 
 Version 0.4.1 adds the [desktop checklist data](contracts/pro-desktop-checklist.json) under the public export `@gui3/standards/pro-desktop-checklist.json`. Its stable group and item IDs support search, deep links and review notes. To edit it, update the JSON, run `node scripts/checklist.mjs --write`, then run `npm run check`. This patch keeps the geometry, theme profiles, control-state semantics and N03 0.4.0 compatibility from N01 0.4.0.
 
-Unreleased: the [inside-page desktop standard](docs/inside-pages.md) and the checklist's **Inside pages** group (six items, 33 in all). The contract gains an opt-in `dense` content density (24 px controls, table rows and headers, 32 px toolbar, 22 px tree rows), taken from the storytold Craft compact size set; Compact stays the default and its values are unchanged. Needs N03 with the matching `dense` mode. The package version is not bumped here.
+Unreleased: the [inside-page desktop standard](docs/inside-pages.md) and the checklist's **Inside pages** group (nine items, 36 in all). The contract gains an opt-in `dense` content density (24 px controls, table rows and headers, 32 px toolbar, 22 px tree rows), taken from the storytold Craft compact size set; Compact stays the default and its values are unchanged. Needs N03 with the matching `dense` mode. The package version is not bumped here.

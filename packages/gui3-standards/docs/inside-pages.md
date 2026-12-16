@@ -98,6 +98,7 @@ Craft draws every panel and dialog with one rule set, so rows line up everywhere
 
 ## Menus, keys and focus
 
+- Menus are at least `menu-min-width` (200 px) wide so shortcuts line up. Tooltips wrap at `tooltip-max-width` (320 px) and open after `tooltip-delay` (500 ms) on hover or keyboard focus ([overlay geometry](pro-desktop-checklist.md#page-overlay-geometry)).
 - Menu rows are `control-height` high and show their shortcut at the reading end. A long menu moves up to fit the window and scrolls only when it is taller than the window.
 - Every page command is reachable from a menu or the toolbar, and from the command palette (Ctrl+K). Show its shortcut in both. A command never exists only as a key or only on hover.
 - Tab visits every control in a page and only the fields in a dialog. Ctrl+Tab and Ctrl+Shift+Tab move between the page's tabs.
@@ -109,10 +110,21 @@ Craft draws every panel and dialog with one rule set, so rows line up everywhere
 ## Dialogs
 
 - A dialog moves by its title row only and remembers its place and size.
-- Footer buttons are equal width, at least 84 px, `control-height` high. The accepting button is last on macOS and Linux and first on Windows. Enter activates the accepting button; Escape cancels.
+- Footer buttons are equal width, at least `dialog-button-min-width` (84 px), `control-height` high. The accepting button is last on macOS and Linux and first on Windows. Enter activates the accepting button, except in a dialog that deletes or overwrites, which opens on Cancel; Escape cancels.
 - The body inset is `space-6` (16). Labels follow the form scheme above.
 - A routine adjustment (show a column, change a unit) is a popover or an inline control, not a modal dialog ([modality](pro-desktop-checklist.md#overlay-modality)).
 - A long-running job shows a modal progress dialog only when the window must not be used meanwhile; otherwise it shows progress in the readout line with a Cancel action.
+
+## Page states and list editing
+
+- The page toolbar and column headers stay in place while the page loads, is empty or fails. Loading is a 2 px progress line under the toolbar, an empty result says why in one line with one text command, and a failed source shows an inline error bar with Retry while loaded rows stay usable ([page states](pro-desktop-checklist.md#page-states)).
+- An editable list is one tab stop. F2 renames in place, Delete removes, Ctrl+] and Ctrl+[ move the selected row, and each move is announced. Dragging stays a second route ([list editing](pro-desktop-checklist.md#page-list-editing)).
+- A canvas ruler is `ruler-size` (18 px) thick, and an inspector label column is `label-column-width` (112 px) unless its widest label needs more.
+- Canvas tool keys (V, H, M) and its zoom keys (=, -, 0) act only while focus is inside the canvas page. Ctrl+=, Ctrl+- and Ctrl+0 stay with the workbench.
+
+## See every page in the atlas
+
+[Atlas 19 Inside Pages](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/atlases/inside-pages/) (`atlases/dist/Atlas-Gui3-Inside-Pages.html`) shows 23 working inside pages in six Activity Bar families: layout, data, forms, commands, overlays and feedback. Each page opens as an editor tab. The Page notes view lists the rules and checklist IDs the page demonstrates, switches the page between Dense, Default, Comfortable and Touch, and reports the measured control, row and toolbar heights. The Tokens panel tab lists every geometry token the pages read.
 
 ## What GUI3 did not take
 

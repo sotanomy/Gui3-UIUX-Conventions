@@ -331,11 +331,12 @@ export const SEPARATED_ATLASES = Object.freeze([
   { slug: "governance-qa", file: "Atlas-Gui3-Governance-and-Laws.html", title: "Governance & Laws" },
   { slug: "rtl-waveforms", file: "Atlas-Gui3-RTL-Waveform-Studio.html", title: "RTL Waveforms" },
   { slug: "serdes-eye", file: "Atlas-Gui3-SERDES-Eye-Analyzer.html", title: "SERDES Eye" },
+  { slug: "inside-pages", file: "Atlas-Gui3-Inside-Pages.html", title: "Inside Pages" },
 ]);
 export const ATLAS_SOURCE_DIR = "atlases/dist";
 /** The legacy root: the same single workbench, route "", with its assets one level up (the page now lives at /legacy-workbench/). */
 const LEGACY_ROOT = "legacy-workbench/";
-const SUITE_BAR = (prefix) => `<div data-v0130-bridge="1" style="height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#181818;color:#e6edf3;font:600 11px/1 system-ui,sans-serif;border-bottom:1px solid #30363d"><span>GUI3 v0.14.0 SUITE (1.150.0 Core):</span><a href="${prefix}" style="color:#58a6ff">Suite Hub</a>${SEPARATED_ATLASES.map(a => `<a href="${prefix}atlases/${a.slug}/" style="color:#58a6ff">${esc(a.title)}</a>`).join("")}</div>`;
+const SUITE_BAR = (prefix) => `<div data-v0130-bridge="1" style="height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#181818;color:#e6edf3;font:600 11px/1 system-ui,sans-serif;border-bottom:1px solid #30363d"><span>GUI3 v0.15.0 SUITE (1.150.0 Core):</span><a href="${prefix}" style="color:#58a6ff">Suite Hub</a>${SEPARATED_ATLASES.map(a => `<a href="${prefix}atlases/${a.slug}/" style="color:#58a6ff">${esc(a.title)}</a>`).join("")}</div>`;
 function buildSeparatedAtlases(out, template, index) {
   const src = join(repoRoot, ATLAS_SOURCE_DIR);
   // 1. archive the legacy root workbench, then 2. install the hub at / and the atlases (the hub is also the /atlases/ index).

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Workbench } from '../workbench-1150/components/parts/Workbench';
+import { Workbench, type CustomSidebarContainer } from '../workbench-1150/components/parts/Workbench';
 import type { EditorTab, QuickPickEntry, ThemeId as WbThemeId } from '../workbench-1150/types';
 import { GUI3_V0130_ATLAS_ROUTES, readBootParams, resolveAtlasHref } from './atlasNavigation';
 import { CoreIconStylesheet, Icon } from './CoreIcon';
@@ -44,6 +44,16 @@ export interface AtlasWorkbenchShellProps {
   readonly quickOpenPills?: readonly { label: string; prefix: string }[];
   readonly statusLeftItems?: readonly { icon: string; text: string; onClick?: () => void }[];
   readonly statusRightItems?: readonly { icon: string; text: string; onClick?: () => void }[];
+  /** Opt-in: Activity Bar families that replace the single explorer tree. */
+  readonly sidebarContainers?: readonly CustomSidebarContainer[];
+  readonly onSelectSidebarContainer?: (id: string) => void;
+  /** Opt-in: pages that open as editor tabs when `activeTabId` names them. */
+  readonly openableTabs?: readonly AtlasEditorTab[];
+  /** Opt-in: bump to re-open `activeTabId` after the user closed its tab. */
+  readonly tabOpenRequest?: number;
+  readonly onActiveTabChange?: (id: string | null) => void;
+  /** Opt-in: let page content fill the editor instead of sitting in a padded card. */
+  readonly fillEditor?: boolean;
 }
 
 export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
@@ -58,6 +68,25 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
     setToastMsg(msg);
     setTimeout(() => setToastMsg((c) => (c === msg ? null : c)), 2600);
   };
+
+  const toWbTab = (t: AtlasEditorTab): EditorTab => ({
+    id: t.id,
+    resourceId: t.id,
+    title: t.label,
+    description: props.packageBadge,
+    breadcrumbs: [...props.breadcrumbs, t.label],
+    icon: (t.icon as any) || 'file-code',
+    preview: false,
+    pinned: false,
+    dirty: false,
+    slotKind: 'container-slot',
+  });
+
+  const wbOpenableTabs: EditorTab[] | undefined = useMemo(
+    () => props.openableTabs?.map(toWbTab),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [props.openableTabs, props.packageBadge, props.breadcrumbs]
+  );
 
   const wbTabs: EditorTab[] = useMemo(
     () =>
@@ -248,8 +277,15 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
         activeTabOverrideId={props.activeTabId}
         onSelectTabOverride={(tid) => props.onSelectTab(tid)}
         renderEditorSlot={(tab) => (
-          <div className="p-3 min-h-full">{props.renderTabContent(tab.resourceId || tab.id)}</div>
+          <div className={props.fillEditor ? 'h-full min-h-full' : 'p-3 min-h-full'}>
+            {props.renderTabContent(tab.resourceId || tab.id)}
+          </div>
         )}
+        availableTabs={wbOpenableTabs}
+        tabOpenRequest={props.tabOpenRequest}
+        onActiveEditorTabChange={props.onActiveTabChange}
+        customSidebarContainers={props.sidebarContainers as CustomSidebarContainer[] | undefined}
+        onActiveSidebarContainerChange={props.onSelectSidebarContainer}
         customExplorerSlot={customExplorerSlot}
         customAuxSlot={customAuxSlot}
         customPanelSlot={customPanelSlot}

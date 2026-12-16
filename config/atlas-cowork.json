@@ -1,0 +1,52 @@
+{
+  "$comment": "How an Atlas is developed, after sotanomy/meta-cowork-framework: seats and roles, KPIs, rules, environments and the improvement loop. tools/cowork/atlas-gate.mjs reads this file. docs/atlas-development.md explains it.",
+  "framework": "sotanomy/meta-cowork-framework",
+  "item_pattern": "^GUI3-ATLAS-[0-9]{2}(-[A-Z0-9-]+)?$",
+  "paths": {
+    "receipts": "receipts/{item}/{short_sha}.verify.json",
+    "ballots": "receipts/reviews/{item}/{seat_file}"
+  },
+  "seats": [
+    { "seat": "SCH-ANTHROPIC-01", "file": "anthropic.score.json", "directors": ["@fable1"] },
+    { "seat": "SCH-OPENAI-01", "file": "openai.score.json", "directors": ["@astra1"] },
+    { "seat": "SCH-GOOGLE-01", "file": "google.score.json", "directors": ["@carbon1", "@carbon2", "@carbon3"] }
+  ],
+  "roles": [
+    { "tier": 1, "name": "Architects", "owns": "One CRE ballot per seat for each item revision; ratify new rules and tokens." },
+    { "tier": 2, "name": "Builders", "owns": "Build the atlas change, seal the cloud receipt, open and update the pull request." },
+    { "tier": 3, "name": "Scouts", "owns": "Preflight: the atlas contract test, the DOM and accessibility journey, token and literal-size lint." },
+    { "tier": 0, "name": "Sponsor", "owns": "Decides merges and releases that no standing order covers; sets limits that apply at once." }
+  ],
+  "review_axes": [
+    { "axis": "consistency", "weight": 0.35, "asks": "Does every page follow the GUI3 UIUX conventions, the desktop checklist and the tokens, the same way on every page?" },
+    { "axis": "reliability", "weight": 0.35, "asks": "Does it keep working: keys, focus, IME, timers, unmount, errors, two editor groups, every density?" },
+    { "axis": "extensibility", "weight": 0.3, "asks": "Can the next page, rule or token be added without touching the others, and do tests catch a break?" }
+  ],
+  "kpis": [
+    { "id": "receipt-pass", "measure": "Cloud receipt verdict for the pull request head", "target": "PASS", "gate": "receipt" },
+    { "id": "laptop-checks", "measure": "Repository checks on the self-hosted laptop runners", "target": "green", "gate": "pull request" },
+    { "id": "browsers", "measure": "Separated atlas suite in Chromium and Firefox", "target": "green", "gate": "laptop" },
+    { "id": "composite", "measure": "CRE composite of each seat that voted", "target": ">= 80", "gate": "ballot" },
+    { "id": "axis-floor", "measure": "Lowest axis of any ballot", "target": ">= 80", "gate": "ballot" },
+    { "id": "no-veto", "measure": "Ballots with a P0 veto", "target": "0", "gate": "ballot" },
+    { "id": "rule-coverage", "measure": "Inside pages checklist rules with a page that shows them", "target": "100%", "gate": "test" },
+    { "id": "token-coverage", "measure": "Page variables that resolve to an N03 token", "target": "100%", "gate": "test" },
+    { "id": "literal-sizes", "measure": "Literal font sizes, overlay widths and hex colors in atlas source", "target": "0", "gate": "test" },
+    { "id": "a11y", "measure": "axe-core WCAG 2.2 AA violations over every page", "target": "0", "gate": "journey" },
+    { "id": "console-errors", "measure": "Console errors while every page is opened", "target": "0", "gate": "journey" }
+  ],
+  "thresholds": { "composite": 80, "axis_floor": 80 },
+  "rules": [
+    "An atlas follows the GUI3 UIUX conventions: the desktop checklist, the N03 tokens and the ten GUI3 laws. meta-cowork decides how it is built, never how it looks.",
+    "One item is one GitHub thread: its pull request, named GUI3-ATLAS-<NN> in the title.",
+    "Each seat writes only its own ballot file; scores are 0 to 100 on consistency, reliability and extensibility (LAW-C2E-03).",
+    "What a vendor cloud verified is attested by a sealed receipt for the exact commit; the laptop runs the browser tests and writes no receipt (LAW-C2E-07).",
+    "A blocking finding is a P0 veto; it is fixed before the item merges.",
+    "The next round starts from the delta hints of the last ballots (LAW-C2E-08)."
+  ],
+  "environments": {
+    "claude_cloud": "node tools/cowork/cloud-verify-receipt.mjs --item <ITEM> --cloud claude_max_cloud: doctor, check, unit and functional tests, laws, Tokens, Standards, a rebuild of every atlas and the Pages bundle with a clean tree after it.",
+    "laptop": "Repository checks and the release workflow on the self-hosted LAPTOP runners: the same gates plus Chromium and Firefox."
+  },
+  "merge": "Green laptop checks, a PASS receipt for the head, no veto, every voting seat at or above the thresholds, and either a passing ballot from a second vendor seat or the sponsor's word."
+}
