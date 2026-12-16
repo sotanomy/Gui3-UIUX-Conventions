@@ -1,4 +1,4 @@
-// Grounded 23 @gui3/* Packages Catalog & Topological DAG (v0.11.0 -> v0.12.0)
+// The 23 @gui3/* packages, their build waves and dependency edges.
 export interface Gui3PackageNode {
   readonly nodeId: string;
   readonly name: string;

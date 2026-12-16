@@ -311,28 +311,11 @@ export function auditSovereignty(root) {
 /** v0.13.0: the Atlas-00 Suite Hub is the primary `/` and the six separated Domain Atlases live at /atlases/<slug>/, all promoted from
  * the verified Track 05 builds (each is one zero-CDN VS Code 1.150.0-style workbench, GUI3-LAW-001: #gui3-workbench.gui3-root.g3af-frame).
  * The previous root reviewer workbench (all 66 reviewer docs) moves to /legacy-workbench/. */
-export const SEPARATED_ATLASES = Object.freeze([
-  { slug: "workbench-1150", file: "Atlas-Gui3-Workbench-1150-Base.html", title: "Workbench 1.150.0 Base" },
-  { slug: "icons", file: "Atlas-Gui3-Icons.html", title: "Icons" },
-  { slug: "product-icons", file: "Atlas-Gui3-Product-Icons.html", title: "Product Icons" },
-  { slug: "table", file: "Atlas-Gui3-Table.html", title: "Table" },
-  { slug: "ui-containers", file: "Atlas-Gui3-UI-Containers.html", title: "UI Containers" },
-  { slug: "primitives", file: "Atlas-Gui3-Primitives.html", title: "Primitives" },
-  { slug: "charts", file: "Atlas-Gui3-Charts.html", title: "Charts" },
-  { slug: "tree", file: "Atlas-Gui3-Tree.html", title: "Tree" },
-  { slug: "forms", file: "Atlas-Gui3-Forms.html", title: "Forms" },
-  { slug: "patterns", file: "Atlas-Gui3-Patterns.html", title: "Patterns" },
-  { slug: "tokens", file: "Atlas-Gui3-Tokens.html", title: "Tokens" },
-  { slug: "ux-core", file: "Atlas-Gui3-UX-Core.html", title: "UX Core" },
-  { slug: "graph", file: "Atlas-Gui3-Graph.html", title: "Graph" },
-  { slug: "host-bridge", file: "Atlas-Gui3-Host-Bridge.html", title: "Host Bridge" },
-  { slug: "reviewer", file: "Atlas-Gui3-Workbench-Reviewer.html", title: "Reviewer" },
-  { slug: "qa-lint", file: "Atlas-Gui3-QA-and-Lint.html", title: "QA & Lint" },
-  { slug: "governance-qa", file: "Atlas-Gui3-Governance-and-Laws.html", title: "Governance & Laws" },
-  { slug: "rtl-waveforms", file: "Atlas-Gui3-RTL-Waveform-Studio.html", title: "RTL Waveforms" },
-  { slug: "serdes-eye", file: "Atlas-Gui3-SERDES-Eye-Analyzer.html", title: "SERDES Eye" },
-  { slug: "inside-pages", file: "Atlas-Gui3-Inside-Pages.html", title: "Inside Pages" },
-]);
+export const SEPARATED_ATLASES = Object.freeze(
+  JSON.parse(readFileSync(join(repoRoot, "atlases/catalog.json"), "utf8")).atlases
+    .filter((a) => a.slug)
+    .map((a) => Object.freeze({ slug: a.slug, file: a.file, title: a.title })),
+);
 export const ATLAS_SOURCE_DIR = "atlases/dist";
 /** The legacy root: the same single workbench, route "", with its assets one level up (the page now lives at /legacy-workbench/). */
 const LEGACY_ROOT = "legacy-workbench/";

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Button, Dialog, Fact, Field, Icon, IconButton, Page, Readout, Section, Segmented, Sep, Toolbar } from './ui';
+import { Button, Dialog, Fact, Field, Icon, IconButton, Page, Readout, Section, Segmented, Sep, Toolbar } from '../../../../packages/gui3-atlas-framework/core/inside-page';
 
 export function InspectorPage() {
   const [v, setV] = useState({ name: 'u_ddr_ctrl', x: 240, y: 40, w: 200, h: 90, rot: '0', locked: false, layer: 'Floorplan', fill: 'Solid' });

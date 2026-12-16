@@ -3,6 +3,7 @@ import { AtlasWorkbenchShell } from '../../../../packages/gui3-atlas-framework/c
 import { copyTextSafe } from '../../../../packages/gui3-atlas-framework/core/CoreIcon';
 import { WB_THEMES } from '../../../../packages/gui3-atlas-framework/core/sovereignThemeTokens';
 import { WB_BASE_SIZE_TOKENS } from '../../../../packages/gui3-atlas-framework/core/sizeTokens';
+import { Button, Fact, IconButton, Page, Readout, Search, Sep, Toolbar } from '../../../../packages/gui3-atlas-framework/core/inside-page';
 import type { AtlasQuickOpenItem, AtlasTreeGroup, ThemeId } from '../../../../packages/gui3-atlas-framework/core/types';
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -23,54 +24,77 @@ function contrastRatio(a: string, b: string): number {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
+const CONTRAST_PAIRS = [
+  ['Editor', '--gui3-wb-editor-foreground', '--gui3-wb-editor-background'],
+  ['Side bar', '--gui3-wb-sideBar-foreground', '--gui3-wb-sideBar-background'],
+  ['Title bar', '--gui3-wb-titleBar-activeForeground', '--gui3-wb-titleBar-activeBackground'],
+  ['Status bar', '--gui3-wb-statusBar-foreground', '--gui3-wb-statusBar-background'],
+] as const;
+
+// Each swatch is painted from the token's own value, read from the theme data.
+const swatchStyle = (value: string): React.CSSProperties => ({
+  display: 'inline-block',
+  width: 'var(--ip-icon-icon-size)',
+  height: 'var(--ip-icon-icon-size)',
+  borderRadius: 'var(--ip-layout-radius-control)',
+  border: 'var(--ip-layout-border-width) solid var(--ip-widget-border)',
+  background: value,
+  verticalAlign: 'middle',
+});
+
+type Tab = 'themes' | 'contrast' | 'sizes';
+
 export default function App() {
   const themeKeys = Object.keys(WB_THEMES) as ThemeId[];
   const [selectedTheme, setSelectedTheme] = useState<ThemeId>('dark-2026');
-  const [activeTab, setActiveTab] = useState<'themes' | 'sizes' | 'contrast'>('themes');
+  const [activeTab, setActiveTab] = useState<Tab>('themes');
   const [tokenFilter, setTokenFilter] = useState('');
+  const [sizeFilter, setSizeFilter] = useState('');
 
   const themeObj = WB_THEMES[selectedTheme] ?? WB_THEMES['dark-2026'];
+  const allTokens = themeObj.tokens;
   const tokenEntries = useMemo(() => {
     const q = tokenFilter.trim().toLowerCase();
-    return Object.entries(((themeObj as any).tokens ?? (themeObj as any).vars ?? {})).filter(([k, v]) => !q || k.toLowerCase().includes(q) || String(v).toLowerCase().includes(q));
-  }, [themeObj, tokenFilter]);
+    return Object.entries(allTokens).filter(([k, v]) => !q || k.toLowerCase().includes(q) || v.toLowerCase().includes(q));
+  }, [allTokens, tokenFilter]);
 
-  const sizeEntries = useMemo(() => Object.entries(WB_BASE_SIZE_TOKENS), []);
+  const sizeEntries = useMemo(() => {
+    const q = sizeFilter.trim().toLowerCase();
+    return Object.entries(WB_BASE_SIZE_TOKENS).filter(([k, v]) => !q || k.toLowerCase().includes(q) || v.toLowerCase().includes(q));
+  }, [sizeFilter]);
 
-  const contrastPairs = useMemo(() => {
-    const v = ((themeObj as any).tokens ?? (themeObj as any).vars ?? {}) as Record<string, string>;
-    const pairs = [
-      ['Editor Text vs Editor Bg', v['--gui3-wb-editor-foreground'] || '#cccccc', v['--gui3-wb-editor-background'] || '#1f1f1f'],
-      ['Sidebar Text vs Sidebar Bg', v['--gui3-wb-sideBar-foreground'] || '#cccccc', v['--gui3-wb-sideBar-background'] || '#181818'],
-      ['Titlebar Text vs Titlebar Bg', v['--gui3-wb-titleBar-activeForeground'] || '#cccccc', v['--gui3-wb-titleBar-activeBackground'] || '#181818'],
-      ['Statusbar Text vs Statusbar Bg', v['--gui3-wb-statusBar-foreground'] || '#cccccc', v['--gui3-wb-statusBar-background'] || '#181818'],
-    ];
-    return pairs.map(([label, fg, bg]) => ({
-      label,
-      fg,
-      bg,
-      ratio: contrastRatio(fg, bg),
-    }));
-  }, [themeObj]);
+  const contrastPairs = useMemo(
+    () =>
+      CONTRAST_PAIRS.map(([label, fgKey, bgKey]) => {
+        const fg = allTokens[fgKey] ?? allTokens['--gui3-wb-foreground'] ?? '';
+        const bg = allTokens[bgKey] ?? allTokens['--gui3-wb-editor-background'] ?? '';
+        const ratio = contrastRatio(fg, bg);
+        return { label, fg, bg, ratio, grade: ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : 'Below AA' };
+      }),
+    [allTokens]
+  );
+  const belowAA = contrastPairs.filter((p) => p.ratio < 4.5).length;
+
+  const themeCss = () =>
+    `:root[data-gui3-theme="${selectedTheme}"] {\n${Object.entries(allTokens)
+      .map(([k, v]) => `  ${k}: ${v};`)
+      .join('\n')}\n}`;
+
+  const pickTheme = (id: string) => setSelectedTheme(id as ThemeId);
 
   const treeGroups: AtlasTreeGroup[] = [
     {
-      id: 'themes-8',
-      label: '8 Official VS Code 1.150.0 Themes',
-      badge: '8',
-      items: themeKeys.map((k) => ({
-        id: k,
-        label: WB_THEMES[k].label,
-        icon: 'symbol-color',
-        badge: WB_THEMES[k].kind,
-      })),
+      id: 'themes',
+      label: 'Color themes',
+      badge: themeKeys.length,
+      items: themeKeys.map((k) => ({ id: k, label: WB_THEMES[k].label, icon: 'symbol-color', badge: WB_THEMES[k].isLight ? 'light' : 'dark' })),
     },
   ];
 
   const quickOpenItems: AtlasQuickOpenItem[] = themeKeys.map((k) => ({
     id: k,
-    label: `Inspect Theme Tokens: ${WB_THEMES[k].label}`,
-    detail: `${Object.keys(((WB_THEMES[k] as any).tokens ?? (WB_THEMES[k] as any).vars ?? {})).length} --gui3-wb-* tokens`,
+    label: WB_THEMES[k].label,
+    detail: `${Object.keys(WB_THEMES[k].tokens).length} color tokens`,
     icon: 'symbol-color',
     onSelect: () => {
       setSelectedTheme(k);
@@ -78,112 +102,228 @@ export default function App() {
     },
   }));
 
+  const themesPage = (
+    <Page label="Color tokens">
+      <Toolbar label="Color token actions" trailing={<span className="ip-small ip-muted">{themeObj.label}</span>}>
+        <Search label="Filter tokens" value={tokenFilter} onChange={setTokenFilter} width="32ch" />
+        <Sep />
+        <IconButton icon="copy" label="Copy theme as CSS" onClick={() => copyTextSafe(themeCss())} />
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <table className="ip-table" aria-label={`${themeObj.label} color tokens`}>
+          <colgroup>
+            <col style={{ width: '5ch' }} />
+            <col />
+            <col style={{ width: '14ch' }} />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">
+                <span className="ip-sr-only">Swatch</span>
+              </th>
+              <th scope="col">Token</th>
+              <th scope="col">Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tokenEntries.map(([k, v]) => (
+              <tr key={k}>
+                <td>{v.startsWith('#') || v.startsWith('rgb') ? <span aria-hidden="true" style={swatchStyle(v)} /> : null}</td>
+                <td className="ip-mono" title={k}>
+                  {k}
+                </td>
+                <td className="ip-mono">{v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {tokenEntries.length === 0 && (
+          <div className="ip-empty">
+            <p>No token matches “{tokenFilter}”.</p>
+            <Button onClick={() => setTokenFilter('')}>Clear filter</Button>
+          </div>
+        )}
+      </div>
+      <Readout
+        label="Color token readout"
+        items={[
+          ['Theme', selectedTheme],
+          ['Shown', tokenEntries.length],
+          ['Total', Object.keys(allTokens).length],
+        ]}
+      />
+    </Page>
+  );
+
+  const contrastPage = (
+    <Page label="Contrast">
+      <Toolbar label="Contrast actions" trailing={<span className="ip-small ip-muted">{themeObj.label}</span>}>
+        <span className="ip-small ip-muted">WCAG 2.2: AA needs 4.5:1, AAA needs 7:1.</span>
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <table className="ip-table" aria-label="Contrast pairs">
+          <colgroup>
+            <col style={{ width: '14ch' }} />
+            <col style={{ width: '16ch' }} />
+            <col style={{ width: '12ch' }} />
+            <col style={{ width: '12ch' }} />
+            <col style={{ width: '10ch' }} />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Surface</th>
+              <th scope="col">Sample</th>
+              <th scope="col">Text</th>
+              <th scope="col">Background</th>
+              <th scope="col" className="ip-num">
+                Ratio
+              </th>
+              <th scope="col">Grade</th>
+            </tr>
+          </thead>
+          <tbody>
+            {contrastPairs.map((cp) => (
+              <tr key={cp.label}>
+                <td>{cp.label}</td>
+                <td>
+                  <span className="ip-mono" style={{ background: cp.bg, color: cp.fg, padding: '0 var(--ip-layout-space-3)' }}>
+                    Aa 0x4002
+                  </span>
+                </td>
+                <td className="ip-mono">{cp.fg}</td>
+                <td className="ip-mono">{cp.bg}</td>
+                <td className="ip-mono ip-num">{cp.ratio.toFixed(2)}:1</td>
+                <td>{cp.grade}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Readout
+        label="Contrast readout"
+        items={[
+          ['Pairs', contrastPairs.length],
+          ['Below AA', belowAA],
+        ]}
+      />
+    </Page>
+  );
+
+  const sizesPage = (
+    <Page label="Size tokens">
+      <Toolbar label="Size token actions">
+        <Search label="Filter size tokens" value={sizeFilter} onChange={setSizeFilter} width="32ch" />
+        <Sep />
+        <IconButton
+          icon="copy"
+          label="Copy size tokens as CSS"
+          onClick={() => copyTextSafe(`:root {\n${Object.entries(WB_BASE_SIZE_TOKENS).map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}`)}
+        />
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <table className="ip-table" aria-label="Size and corner tokens">
+          <colgroup>
+            <col />
+            <col style={{ width: '14ch' }} />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Token</th>
+              <th scope="col" className="ip-num">
+                Value
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {sizeEntries.map(([k, v]) => (
+              <tr key={k}>
+                <td className="ip-mono" title={k}>
+                  {k}
+                </td>
+                <td className="ip-mono ip-num">{v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Readout
+        label="Size token readout"
+        items={[
+          ['Shown', sizeEntries.length],
+          ['Total', Object.keys(WB_BASE_SIZE_TOKENS).length],
+        ]}
+      />
+    </Page>
+  );
+
   return (
     <AtlasWorkbenchShell
       atlasId="atlas-09"
-      atlasTitle="Atlas-09 · @gui3/tokens (N01 · 8 Official 1.150.0 Themes & 36 Size Tokens)"
       atlasIcon="symbol-color"
-      packageBadge="@gui3/tokens@0.13.0"
-      commandCenterPlaceholder="@gui3/tokens — Inspect 8 official 1.150.0 color themes, 36 size tokens & WCAG contrast"
+      commandCenterPlaceholder="Search color themes"
       activityItems={[
-        { id: 'themes', label: '8 Theme Swatches', icon: 'symbol-color', badge: '8' },
-        { id: 'contrast', label: 'WCAG 2.2 AA/AAA Contrast', icon: 'eye' },
-        { id: 'sizes', label: '36 Size & Corner Tokens', icon: 'symbol-ruler', badge: '36' },
+        { id: 'themes', title: 'Color tokens', icon: 'symbol-color' },
+        { id: 'contrast', title: 'Contrast', icon: 'eye' },
+        { id: 'sizes', title: 'Size tokens', icon: 'symbol-ruler' },
       ]}
       activeActivityId={activeTab}
-      onSelectActivity={(id) => setActiveTab(id as 'themes' | 'sizes' | 'contrast')}
-      sidebarTitle="1.150.0 THEME PALETTES"
-      treeFilterPlaceholder="Filter 8 official themes..."
+      onSelectActivity={(id) => setActiveTab(id as Tab)}
+      sidebarTitle="Color themes"
+      treeFilterPlaceholder="Filter themes"
       treeGroups={treeGroups}
       selectedTreeItemId={selectedTheme}
-      onSelectTreeItem={(id) => setSelectedTheme(id as ThemeId)}
+      onSelectTreeItem={pickTheme}
       editorTabs={[
-        { id: 'themes', label: `${themeObj.label} Swatches`, icon: 'symbol-color', badge: String(tokenEntries.length) },
-        { id: 'contrast', label: 'WCAG Contrast Verifier', icon: 'eye' },
-        { id: 'sizes', label: '36 Geometry & Corner Tokens', icon: 'symbol-ruler', badge: String(sizeEntries.length) },
+        { id: 'themes', label: 'Color tokens', icon: 'symbol-color', badge: tokenEntries.length },
+        { id: 'contrast', label: 'Contrast', icon: 'eye', badge: belowAA || undefined },
+        { id: 'sizes', label: 'Size tokens', icon: 'symbol-ruler' },
       ]}
       activeTabId={activeTab}
-      onSelectTab={(id) => setActiveTab(id as 'themes' | 'sizes' | 'contrast')}
-      breadcrumbs={['packages', 'gui3-tokens', selectedTheme, activeTab]}
-      renderTabContent={(tabId) => {
-        if (tabId === 'sizes') {
-          return (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: 8 }}>
-              {sizeEntries.map(([k, v]) => (
-                <div key={k} style={{ padding: 8, borderRadius: 6, border: '1px solid var(--gui3-wb-surface-border)', display: 'flex', justifyContent: 'space-between' }} className="monaco-monospace">
-                  <span style={{ fontSize: 11 }}>{k}</span>
-                  <strong style={{ fontSize: 11.5 }}>{String(v)}</strong>
-                </div>
-              ))}
-            </div>
-          );
-        }
-        if (tabId === 'contrast') {
-          return (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ fontWeight: 700, fontSize: 13 }}>WCAG 2.2 Luminance Contrast Pairs — {themeObj.label}</div>
-              {contrastPairs.map((cp) => (
-                <div key={cp.label} style={{ padding: 12, borderRadius: 6, border: '1px solid var(--gui3-wb-surface-border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <span style={{ padding: '4px 10px', borderRadius: 4, background: cp.bg, color: cp.fg, border: '1px solid rgba(128,128,128,0.3)', fontWeight: 600 }}>
-                      Aa Sample 0x4002
-                    </span>
-                    <span>{cp.label}</span>
-                  </div>
-                  <strong className="monaco-monospace">
-                    {cp.ratio.toFixed(2)}:1 ({cp.ratio >= 7 ? 'AAA' : cp.ratio >= 4.5 ? 'AA PASS' : 'CHECK'})
-                  </strong>
-                </div>
-              ))}
-            </div>
-          );
-        }
-        return (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <input
-              type="search"
-              aria-label="Filter sovereign CSS tokens"
-              value={tokenFilter}
-              onChange={(e) => setTokenFilter(e.target.value)}
-              placeholder="Filter sovereign --gui3-wb-* tokens (e.g. editor, titleBar, statusBar, focusBorder)..."
-              style={{ height: 28, padding: '0 10px', borderRadius: 4, border: '1px solid var(--gui3-wb-surface-border)', background: 'var(--gui3-wb-input-background)', color: 'var(--gui3-wb-input-foreground)', fontSize: 12 }}
-            />
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 8 }}>
-              {tokenEntries.map(([k, v]) => (
-                <div key={k} style={{ padding: 8, borderRadius: 6, border: '1px solid var(--gui3-wb-surface-border)', display: 'flex', alignItems: 'center', gap: 8 }}>
-                  {String(v).startsWith('#') && (
-                    <span style={{ width: 18, height: 18, borderRadius: 4, background: String(v), border: '1px solid rgba(128,128,128,0.4)', flexShrink: 0 }} />
-                  )}
-                  <div style={{ overflow: 'hidden' }} className="monaco-monospace">
-                    <div style={{ fontSize: 10.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{k}</div>
-                    <div style={{ fontSize: 11, fontWeight: 700 }}>{String(v)}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-      }}
-      inspectorTitle="TOKEN EXPORTER"
+      onSelectTab={(id) => setActiveTab(id as Tab)}
+      breadcrumbs={['tokens', selectedTheme, activeTab]}
+      fillEditor
+      renderTabContent={(tabId) => (tabId === 'sizes' ? sizesPage : tabId === 'contrast' ? contrastPage : themesPage)}
+      inspectorTitle="Theme"
       renderInspector={(notify) => (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ fontWeight: 700 }}>{themeObj.label} ({selectedTheme})</div>
-          <div style={{ fontSize: 11.5 }}>Sovereign namespace: <code className="monaco-monospace">--gui3-wb-*</code> (0 <code className="monaco-monospace">--vscode-*</code> leaks)</div>
-          <button
-            type="button"
-            onClick={() => {
-              const css = Object.entries(((themeObj as any).tokens ?? (themeObj as any).vars ?? {})).map(([k, v]) => `  ${k}: ${v};`).join('\n');
-              copyTextSafe(`:root[data-gui3-theme="${selectedTheme}"] {\n${css}\n}`);
-              notify(`Copied ${themeObj.label} CSS`);
-            }}
-            style={{ height: 28, borderRadius: 4, border: 0, background: '#0078d4', color: '#fff', fontSize: 12, cursor: 'pointer' }}
-          >
-            Copy Sovereign CSS Block
-          </button>
-        </div>
+        <>
+          <Fact label="Theme" value={themeObj.label} />
+          <Fact label="Id" value={selectedTheme} />
+          <Fact label="Kind" value={themeObj.isHighContrast ? 'High contrast' : themeObj.isLight ? 'Light' : 'Dark'} />
+          <Fact label="Color tokens" value={Object.keys(allTokens).length} />
+          <Fact label="Namespace" value="--gui3-wb-*" />
+          <span className="ip-row">
+            <Button
+              onClick={() => {
+                copyTextSafe(themeCss());
+                notify(`Copied ${themeObj.label} as CSS`);
+              }}
+            >
+              Copy CSS
+            </Button>
+          </span>
+        </>
       )}
-      law009Summary={['[GUI3-LAW-004/009] All 8 1.150.0 themes & 36 geometry tokens exported strictly under --gui3-wb-*.']}
-      bottomTabs={[{ id: 't-summary', label: 'SOVEREIGN TOKEN LEDGER', render: () => <div className="monaco-monospace" style={{ fontSize: 11.5 }}>8 Themes · {tokenEntries.length} Color Variables · {sizeEntries.length} Size/Corner Tokens</div> }]}
+      law009Summary={['Tokens atlas: every color and size token is named under --gui3-wb-*.']}
+      bottomTabs={[
+        {
+          id: 'summary',
+          label: 'Token counts',
+          render: () => (
+            <ul className="ip-list" aria-label="Token counts">
+              <li>
+                Themes <span className="ip-mono ip-num">{themeKeys.length}</span>
+              </li>
+              <li>
+                Color tokens <span className="ip-mono ip-num">{Object.keys(allTokens).length}</span>
+              </li>
+              <li>
+                Size tokens <span className="ip-mono ip-num">{Object.keys(WB_BASE_SIZE_TOKENS).length}</span>
+              </li>
+            </ul>
+          ),
+        },
+      ]}
       quickOpenItems={quickOpenItems}
     />
   );

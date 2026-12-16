@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Workbench, type CustomSidebarContainer } from '../workbench-1150/components/parts/Workbench';
 import type { EditorTab, QuickPickEntry, ThemeId as WbThemeId } from '../workbench-1150/types';
-import { GUI3_V0130_ATLAS_ROUTES, readBootParams, resolveAtlasHref } from './atlasNavigation';
+import { atlasCatalogEntry, GUI3_SUITE_VERSION, GUI3_V0130_ATLAS_ROUTES, readBootParams, resolveAtlasHref } from './atlasNavigation';
 import { CoreIconStylesheet, Icon } from './CoreIcon';
 import { useScrollableRegionFocus } from './scrollableRegions';
+import { INSIDE_PAGE_CSS, Search, Segmented } from './inside-page';
 import type {
   AtlasActivityItem,
   AtlasBottomTab,
@@ -15,9 +16,11 @@ import type {
 
 export interface AtlasWorkbenchShellProps {
   readonly atlasId: string;
-  readonly atlasTitle: string;
+  /** Defaults to the atlas's catalog title, so every atlas is named the same way. */
+  readonly atlasTitle?: string;
   readonly atlasIcon: string;
-  readonly packageBadge: string;
+  /** Defaults to the catalog's package and version. */
+  readonly packageBadge?: string;
   readonly commandCenterPlaceholder: string;
   readonly activityItems: readonly AtlasActivityItem[];
   readonly activeActivityId: string;
@@ -52,12 +55,15 @@ export interface AtlasWorkbenchShellProps {
   /** Opt-in: bump to re-open `activeTabId` after the user closed its tab. */
   readonly tabOpenRequest?: number;
   readonly onActiveTabChange?: (id: string | null) => void;
-  /** Opt-in: let page content fill the editor instead of sitting in a padded card. */
+  /** Pages fill the editor (toolbar, data plane, readout); `false` keeps the old padded card. */
   readonly fillEditor?: boolean;
 }
 
 export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
   useScrollableRegionFocus();
+  const entry = atlasCatalogEntry(props.atlasId);
+  const atlasTitle = props.atlasTitle ?? entry?.title ?? props.atlasId;
+  const packageBadge = props.packageBadge ?? (entry ? `${entry.package} ${entry.version}` : `GUI3 ${GUI3_SUITE_VERSION}`);
   const boot = useMemo(() => readBootParams('dark-2026'), []);
   const [treeFilter, setTreeFilter] = useState('');
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
@@ -73,7 +79,7 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
     id: t.id,
     resourceId: t.id,
     title: t.label,
-    description: props.packageBadge,
+    description: packageBadge,
     breadcrumbs: [...props.breadcrumbs, t.label],
     icon: (t.icon as any) || 'file-code',
     preview: false,
@@ -85,7 +91,7 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
   const wbOpenableTabs: EditorTab[] | undefined = useMemo(
     () => props.openableTabs?.map(toWbTab),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [props.openableTabs, props.packageBadge, props.breadcrumbs]
+    [props.openableTabs, packageBadge, props.breadcrumbs]
   );
 
   const wbTabs: EditorTab[] = useMemo(
@@ -94,7 +100,7 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
         id: t.id,
         resourceId: t.id,
         title: t.label,
-        description: props.packageBadge,
+        description: packageBadge,
         breadcrumbs: [...props.breadcrumbs, t.label],
         icon: (t.icon as any) || 'file-code',
         preview: false,
@@ -102,7 +108,7 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
         dirty: false,
         slotKind: 'container-slot',
       })),
-    [props.editorTabs, props.packageBadge, props.breadcrumbs]
+    [props.editorTabs, packageBadge, props.breadcrumbs]
   );
 
   const extraQuickEntries: QuickPickEntry[] = useMemo(
@@ -110,21 +116,21 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
       ...props.quickOpenItems.map((q) => ({
         id: `domain-qo-${q.id}`,
         label: q.label,
-        description: q.detail || q.badge || '',
-        groupLabel: props.atlasTitle,
+        description: String(q.detail ?? q.badge ?? ''),
+        groupLabel: atlasTitle,
         icon: (q.icon as any) || 'symbol-misc',
         action: `domain-qo:${q.id}`,
       })),
       ...GUI3_V0130_ATLAS_ROUTES.filter((r) => r.id !== props.atlasId).map((r) => ({
         id: `switch-atlas-${r.id}`,
-        label: `Open Separated Atlas: ${r.code} — ${r.shortLabel}`,
+        label: `Open ${r.title}`,
         description: r.pagesRoute,
-        groupLabel: 'Separated Atlases Suite',
+        groupLabel: 'Atlases',
         icon: 'window' as any,
         action: `open-atlas:${resolveAtlasHref(r.id, boot.themeId)}`,
       })),
     ],
-    [props.quickOpenItems, props.atlasTitle, props.atlasId, boot.themeId]
+    [props.quickOpenItems, atlasTitle, props.atlasId, boot.themeId]
   );
 
   const filteredGroups = useMemo(() => {
@@ -136,83 +142,60 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
         items: g.items.filter(
           (it) =>
             it.label.toLowerCase().includes(q) ||
-            (it.badge && it.badge.toLowerCase().includes(q))
+            String(it.badge ?? '').toLowerCase().includes(q)
         ),
       }))
       .filter((g) => g.items.length > 0);
   }, [props.treeGroups, treeFilter]);
 
   const customExplorerSlot = (
-    <div className="p-2 flex flex-col gap-2 text-[12px]">
-      <div className="flex items-center justify-between px-1">
-        <span className="font-semibold uppercase tracking-wide text-[11px] opacity-85">
-          {props.sidebarTitle}
-        </span>
-        <span className="text-[10.5px] px-1.5 py-0.5 rounded bg-[var(--gui3-wb-badge-background)] text-[var(--gui3-wb-badge-foreground)]">
-          {props.packageBadge}
-        </span>
+    <div className="ip-side ip-tokens" data-gui3-density="dense">
+      <div className="ip-pane-head">
+        <span className="ip-ellipsis">{props.sidebarTitle}</span>
+        <span className="ip-count">{packageBadge}</span>
       </div>
       {props.sidebarHeaderSlot}
-      <input
-        type="search"
-        aria-label={props.treeFilterPlaceholder || 'Filter domain explorer'}
-        placeholder={props.treeFilterPlaceholder || 'Filter items...'}
-        value={treeFilter}
-        onChange={(e) => setTreeFilter(e.target.value)}
-        className="w-full h-[26px] px-2 rounded text-[12px] border outline-none"
-        style={{
-          backgroundColor: 'var(--gui3-wb-input-background)',
-          color: 'var(--gui3-wb-input-foreground)',
-          borderColor: 'var(--gui3-wb-input-border, var(--gui3-wb-surface-border))',
-        }}
-      />
-      <div role="tree" aria-label={props.sidebarTitle} className="flex flex-col gap-1">
+      <div className="ip-side-search">
+        <Search
+          label={props.treeFilterPlaceholder || 'Filter items'}
+          placeholder={props.treeFilterPlaceholder || 'Filter items'}
+          value={treeFilter}
+          onChange={setTreeFilter}
+        />
+      </div>
+      <div role="tree" aria-label={props.sidebarTitle} className="ip-scroll ip-grow">
         {filteredGroups.map((g) => {
           const isCollapsed = Boolean(collapsedGroups[g.id]);
           return (
-            <div key={g.id} role="none" className="flex flex-col">
+            <div key={g.id} role="none">
               <button
                 type="button"
                 role="treeitem"
                 aria-expanded={!isCollapsed}
                 onClick={() => setCollapsedGroups((p) => ({ ...p, [g.id]: !p[g.id] }))}
-                className="h-[22px] px-1 flex items-center justify-between text-left font-semibold text-[11px] rounded hover:bg-[var(--gui3-wb-list-hoverBackground)]"
+                className="ip-xrow ip-xgroup"
               >
-                <span className="flex items-center gap-1 truncate">
-                  <Icon name={isCollapsed ? 'chevron-right' : 'chevron-down'} size={13} />
-                  <span className="truncate">{g.label}</span>
-                </span>
-                {g.badge && <span className="text-[10.5px] text-[var(--gui3-wb-descriptionForeground)]">{g.badge}</span>}
+                <Icon name={isCollapsed ? 'chevron-right' : 'chevron-down'} />
+                <span className="ip-ellipsis">{g.label ?? g.title}</span>
+                {g.badge !== undefined && <span className="ip-count">{g.badge}</span>}
               </button>
               {!isCollapsed && (
-                <div role="group" className="pl-2 flex flex-col gap-0.5 mt-0.5">
-                  {g.items.map((it) => {
-                    const active = it.id === props.selectedTreeItemId;
-                    return (
-                      <button
-                        key={it.id}
-                        type="button"
-                        role="treeitem"
-                        aria-selected={active}
-                        onClick={() => props.onSelectTreeItem(it.id)}
-                        className="h-[22px] px-1.5 flex items-center justify-between text-left text-[12px] rounded truncate"
-                        style={{
-                          backgroundColor: active
-                            ? 'var(--gui3-wb-list-activeSelectionBackground)'
-                            : undefined,
-                          color: active
-                            ? 'var(--gui3-wb-list-activeSelectionForeground)'
-                            : undefined,
-                        }}
-                      >
-                        <span className="flex items-center gap-1.5 truncate">
-                          {it.icon && <Icon name={it.icon} size={14} />}
-                          <span className="truncate">{it.label}</span>
-                        </span>
-                        {it.badge && <span className="text-[10.5px] text-[var(--gui3-wb-descriptionForeground)] ml-1 shrink-0">{it.badge}</span>}
-                      </button>
-                    );
-                  })}
+                <div role="group">
+                  {g.items.map((it) => (
+                    <button
+                      key={it.id}
+                      type="button"
+                      role="treeitem"
+                      aria-selected={it.id === props.selectedTreeItemId}
+                      onClick={() => props.onSelectTreeItem(it.id)}
+                      className="ip-xrow ip-xleaf"
+                      title={it.title}
+                    >
+                      {it.icon && <Icon name={it.icon} />}
+                      <span className="ip-ellipsis">{it.label}</span>
+                      {it.badge !== undefined && <span className="ip-count">{it.badge}</span>}
+                    </button>
+                  ))}
                 </div>
               )}
             </div>
@@ -223,51 +206,42 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
   );
 
   const customAuxSlot = (
-    <div className="p-2.5 flex flex-col gap-2.5 text-[12px]">
-      <div className="flex items-center justify-between border-b pb-1.5" style={{ borderColor: 'var(--gui3-wb-surface-border)' }}>
-        <span className="font-semibold uppercase tracking-wide text-[11px]">
-          {props.inspectorTitle || 'Domain Inspector'}
-        </span>
+    <div className="ip-side ip-tokens" data-gui3-density="dense">
+      <div className="ip-pane-head">
+        <span className="ip-ellipsis">{props.inspectorTitle || 'Inspector'}</span>
         {toastMsg && (
-          <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#005fb8] text-white">
+          <span className="ip-notice ip-ellipsis" role="status">
             {toastMsg}
           </span>
         )}
       </div>
-      {props.renderInspector(notify)}
+      <div className="ip-side-body">{props.renderInspector(notify)}</div>
     </div>
   );
 
   const activeBottom = props.bottomTabs.find((b) => b.id === activeBottomTabId) || props.bottomTabs[0];
   const customPanelSlot = activeBottom ? (
-    <div className="p-2.5 flex flex-col gap-2 text-[12px] h-full">
-      <div className="flex items-center gap-1.5 border-b pb-1.5 shrink-0" style={{ borderColor: 'var(--gui3-wb-surface-border)' }}>
-        {props.bottomTabs.map((b) => (
-          <button
-            key={b.id}
-            type="button"
-            onClick={() => setActiveBottomTabId(b.id)}
-            className="px-2 py-0.5 rounded text-[11.5px] font-medium"
-            style={{
-              backgroundColor:
-                b.id === activeBottom.id ? 'var(--gui3-wb-list-activeSelectionBackground)' : 'transparent',
-              color:
-                b.id === activeBottom.id ? 'var(--gui3-wb-list-activeSelectionForeground)' : undefined,
-            }}
-          >
-            {b.label}
-          </button>
-        ))}
-      </div>
-      <div className="flex-1 min-h-0 overflow-auto">{activeBottom.render()}</div>
+    <div className="ip-side ip-tokens" data-gui3-density="dense">
+      {props.bottomTabs.length > 1 && (
+        <div className="ip-toolbar">
+          <Segmented
+            label="Panel view"
+            value={activeBottom.id}
+            onChange={setActiveBottomTabId}
+            options={props.bottomTabs.map((b) => ({ value: b.id, label: b.label }))}
+          />
+        </div>
+      )}
+      <div className="ip-side-body ip-grow">{activeBottom.render()}</div>
     </div>
   ) : undefined;
 
   return (
     <>
       <CoreIconStylesheet />
+      <style id="gui3-inside-page">{INSIDE_PAGE_CSS}</style>
       <Workbench
-        atlasTitle={props.atlasTitle}
+        atlasTitle={atlasTitle}
         commandCenterTitle={props.commandCenterPlaceholder}
         auxTitle={props.inspectorTitle || 'Inspector'}
         initialTheme={boot.themeId as WbThemeId}
@@ -277,7 +251,7 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
         activeTabOverrideId={props.activeTabId}
         onSelectTabOverride={(tid) => props.onSelectTab(tid)}
         renderEditorSlot={(tab) => (
-          <div className={props.fillEditor ? 'h-full min-h-full' : 'p-3 min-h-full'}>
+          <div className={props.fillEditor === false ? 'p-3 min-h-full' : 'h-full min-h-full'}>
             {props.renderTabContent(tab.resourceId || tab.id)}
           </div>
         )}

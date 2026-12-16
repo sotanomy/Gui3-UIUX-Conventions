@@ -1,7 +1,7 @@
 // Small desktop primitives shared by every page. Each one sizes itself from
 // the N03 token variables in styles.ts, never from literal pixel values.
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Icon } from '../../../../packages/gui3-atlas-framework/core/CoreIcon';
+import { Icon } from '../CoreIcon';
 import { tokenValue } from './tokens';
 
 export { Icon };

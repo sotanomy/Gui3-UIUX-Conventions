@@ -63,7 +63,7 @@ export function Gui3IconFontStylesheet({ fontUrl = './fonts/custom-icons.woff2' 
 }
 
 /**
- * Sovereign `@gui3/icons@6.5.2` branded `u32` `<Gui3Icon iconId={ICON_ID.*} />` component.
+ * Branded `u32` `<Gui3Icon iconId={ICON_ID.*} />` component.
  */
 export function Gui3Icon({
   iconId,
@@ -107,7 +107,7 @@ export function Gui3Icon({
 
   if (!decorative) {
     return (
-      <span role="img" aria-label={label?.trim() || slug} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+      <span role="img" aria-label={label?.trim() || slug} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--ip-layout-space-2)' }}>
         <i aria-hidden="true" className={fullClass} data-gui3-icon-slot={slot} style={cssVars} />
         {label !== null && <span>{label}</span>}
       </span>

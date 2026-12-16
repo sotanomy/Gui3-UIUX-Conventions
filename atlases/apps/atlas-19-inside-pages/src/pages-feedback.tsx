@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Button, Icon, IconButton, Page, Readout, Section, Segmented, Severity, Toolbar } from './ui';
+import { Button, Icon, IconButton, Page, Readout, Section, Segmented, Severity, Toolbar } from '../../../../packages/gui3-atlas-framework/core/inside-page';
 import { REGISTERS, hex } from './data';
 
 type Reading = { label: string; value: number | null; unit: string; ageS: number };

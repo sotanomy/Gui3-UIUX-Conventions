@@ -1,6 +1,6 @@
 // Reads the real N03 geometry tokens so every page measures itself against
 // @gui3/tokens instead of copies. Density modes become attribute selectors.
-import geometry from '../../../../packages/gui3-tokens/tokens/geometry.dtcg.json';
+import geometry from '../../../gui3-tokens/tokens/geometry.dtcg.json';
 
 export type Density = 'default' | 'dense' | 'comfortable' | 'touch';
 export const DENSITIES: readonly Density[] = ['dense', 'default', 'comfortable', 'touch'];

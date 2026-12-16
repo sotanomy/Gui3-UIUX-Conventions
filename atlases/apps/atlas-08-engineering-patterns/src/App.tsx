@@ -1,197 +1,441 @@
 import React, { useState } from 'react';
 import { AtlasWorkbenchShell } from '../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell';
-import { copyTextSafe, Icon } from '../../../../packages/gui3-atlas-framework/core/CoreIcon';
+import { copyTextSafe } from '../../../../packages/gui3-atlas-framework/core/CoreIcon';
+import {
+  Button,
+  Fact,
+  Field,
+  IconButton,
+  Page,
+  Readout,
+  Search,
+  Section,
+  Segmented,
+  Sep,
+  Severity,
+  Toolbar,
+} from '../../../../packages/gui3-atlas-framework/core/inside-page';
 import type { AtlasQuickOpenItem, AtlasTreeGroup } from '../../../../packages/gui3-atlas-framework/core/types';
 
 const PATTERNS_8 = [
-  { id: 'DiffViewerShell', icon: 'diff', badge: 'Split/Inline', summary: 'Side-by-side & unified RTL/CSR diff viewer with hunk navigation.' },
-  { id: 'LogStreamViewer', icon: 'terminal', badge: 'Severity', summary: 'Virtualized tailing EDA/UVM log stream with INFO/WARN/ERR filter pills.' },
-  { id: 'MasterDetail', icon: 'split-horizontal', badge: '2-Pane', summary: 'Synchronized master table/list paired with live detail inspector.' },
-  { id: 'FilterBarLayout', icon: 'filter', badge: '0px-Reflow', summary: 'Fixed 40px search + chip filter bar with zero vertical layout shift.' },
-  { id: 'SettingsShell', icon: 'settings-gear', badge: 'Schema TOC', summary: 'VS Code 1.150.0 hierarchical settings tree with modified-gutter bar.' },
-  { id: 'ToastCenter', icon: 'bell', badge: 'Queue', summary: 'Non-blocking toast queue & expandable notification history drawer.' },
-  { id: 'EmptyState', icon: 'inbox', badge: 'Zero-Data', summary: 'Actionable empty-state guidance surface with primary recovery trigger.' },
-  { id: 'ErrorBoundary', icon: 'shield', badge: 'Fault-Safe', summary: 'Panel-scoped crash boundary with stack copy and deterministic reset.' },
+  { id: 'DiffViewerShell', icon: 'diff', kind: 'Split or inline', summary: 'Side-by-side and unified RTL and CSR diff with hunk navigation.' },
+  { id: 'LogStreamViewer', icon: 'terminal', kind: 'Severity filter', summary: 'Tailing UVM log stream filtered by severity.' },
+  { id: 'MasterDetail', icon: 'split-horizontal', kind: 'Two panes', summary: 'A master table whose selection drives a detail inspector.' },
+  { id: 'FilterBarLayout', icon: 'filter', kind: 'Filter bar', summary: 'Search and filter toggles on one toolbar line that never reflows the rows.' },
+  { id: 'SettingsShell', icon: 'settings-gear', kind: 'Settings tree', summary: 'Grouped settings with a modified marker on changed rows.' },
+  { id: 'ToastCenter', icon: 'bell', kind: 'Queue', summary: 'Non-blocking notification queue with a history list.' },
+  { id: 'EmptyState', icon: 'inbox', kind: 'No data', summary: 'One muted line that says why the list is empty and the command that fills it.' },
+  { id: 'ErrorBoundary', icon: 'shield', kind: 'Fault isolation', summary: 'Panel-scoped crash boundary with stack copy and reset.' },
 ] as const;
 
+type PatternId = (typeof PATTERNS_8)[number]['id'];
+
 const SAMPLE_LOGS = [
-  { ts: '00:01.104', sev: 'INFO', mod: 'UVM_TOP', msg: 'Initialized 448G PAM6 SERDES scoreboard (8 lanes active).' },
-  { ts: '00:02.418', sev: 'WARN', mod: 'CDR_LOCK', msg: 'Lane 3 phase interpolator drift +1.4 UI; adapting DFE tap 2.' },
-  { ts: '00:03.009', sev: 'ERR', mod: 'FEC_DEC', msg: 'Uncorrectable RS-FEC codeword on tile_12 @ 0x40020118.' },
-  { ts: '00:03.512', sev: 'INFO', mod: 'RAL_SYNC', msg: 'Applied soft-reset mask 0x061801FF; BER restored < 1e-12.' },
+  { ts: '00:01.104', sev: 'info', mod: 'UVM_TOP', msg: 'Initialized 448G PAM6 SERDES scoreboard (8 lanes active).' },
+  { ts: '00:02.418', sev: 'warning', mod: 'CDR_LOCK', msg: 'Lane 3 phase interpolator drift +1.4 UI; adapting DFE tap 2.' },
+  { ts: '00:03.009', sev: 'error', mod: 'FEC_DEC', msg: 'Uncorrectable RS-FEC codeword on tile_12 at 0x40020118.' },
+  { ts: '00:03.512', sev: 'info', mod: 'RAL_SYNC', msg: 'Applied soft-reset mask 0x061801FF; BER restored below 1e-12.' },
+] as const;
+
+const DIFF_OLD = ["assign tx_fir_main = 6'd48;", "assign cdr_bw_mode = 2'b01;"];
+const DIFF_NEW = ["assign tx_fir_main = 6'd42;", "assign cdr_bw_mode = 2'b11; // PAM6 lock"];
+
+const CHIPS = ['3nm-CoWoS', 'PAM6', 'AXI5', 'PCIe6'] as const;
+const BLOCKS = [
+  { name: 'tile_12_serdes', tags: ['3nm-CoWoS', 'PAM6'] },
+  { name: 'noc_mesh_ring0', tags: ['AXI5'] },
+  { name: 'pcie6_x16_port0', tags: ['PCIe6', '3nm-CoWoS'] },
+  { name: 'rx_pam6_lane0', tags: ['PAM6'] },
 ];
 
+type Tab = 'demo' | 'catalog';
+
 export default function App() {
-  const [selectedId, setSelectedId] = useState<string>('DiffViewerShell');
-  const [inlineDiff, setInlineDiff] = useState(false);
-  const [logSev, setLogSev] = useState<'ALL' | 'WARN' | 'ERR'>('ALL');
+  const [activeTab, setActiveTab] = useState<Tab>('demo');
+  const [selectedId, setSelectedId] = useState<PatternId>('DiffViewerShell');
+  const [diffMode, setDiffMode] = useState<'split' | 'inline'>('split');
+  const [logSev, setLogSev] = useState<'all' | 'warning' | 'error'>('all');
   const [crashed, setCrashed] = useState(false);
   const [activeChips, setActiveChips] = useState<string[]>(['3nm-CoWoS', 'PAM6']);
-  const [settingAutoSave, setSettingAutoSave] = useState(true);
+  const [autoSave, setAutoSave] = useState(true);
+  const [toasts, setToasts] = useState<string[]>([]);
+  const [catalogFilter, setCatalogFilter] = useState('');
 
   const selected = PATTERNS_8.find((p) => p.id === selectedId) ?? PATTERNS_8[0];
+  const select = (id: string) => {
+    setSelectedId(id as PatternId);
+    setActiveTab('demo');
+  };
 
   const treeGroups: AtlasTreeGroup[] = [
     {
-      id: 'n12',
-      label: 'N12 Engineering Pattern Shells (8)',
-      badge: '8',
-      items: PATTERNS_8.map((p) => ({ id: p.id, label: `<${p.id} />`, icon: p.icon, badge: p.badge })),
+      id: 'patterns',
+      label: 'Pattern shells',
+      badge: PATTERNS_8.length,
+      items: PATTERNS_8.map((p) => ({ id: p.id, label: p.id, icon: p.icon })),
     },
   ];
 
   const quickOpenItems: AtlasQuickOpenItem[] = PATTERNS_8.map((p) => ({
     id: p.id,
-    label: `Pattern Shell: <${p.id} />`,
+    label: p.id,
     detail: p.summary,
     icon: p.icon,
-    onSelect: () => setSelectedId(p.id),
+    onSelect: () => select(p.id),
   }));
+
+  const shownLogs = SAMPLE_LOGS.filter((l) => logSev === 'all' || l.sev === logSev || (logSev === 'warning' && l.sev === 'error'));
+  const shownBlocks = BLOCKS.filter((b) => activeChips.every((c) => b.tags.includes(c)));
+  const toggleChip = (ch: string) => setActiveChips((p) => (p.includes(ch) ? p.filter((x) => x !== ch) : [...p, ch]));
+
+  const diffRows = (lines: string[], sign: '-' | '+') =>
+    lines.map((line, i) => (
+      <tr
+        key={`${sign}${i}`}
+        style={{ background: sign === '-' ? 'var(--gui3-wb-diffEditor-removedLineBackground)' : 'var(--gui3-wb-diffEditor-insertedLineBackground)' }}
+      >
+        <td className="ip-mono ip-num">{i + 1}</td>
+        <td className="ip-mono">
+          {sign} {line}
+        </td>
+      </tr>
+    ));
+
+  const diffTable = (label: string, rows: React.ReactNode) => (
+    <table className="ip-table" aria-label={label}>
+      <colgroup>
+        <col style={{ width: '6ch' }} />
+        <col />
+      </colgroup>
+      <tbody>{rows}</tbody>
+    </table>
+  );
+
+  // Each pattern draws its own toolbar controls, data plane and readout items inside one Page.
+  const demoParts = (): { toolbar: React.ReactNode; plane: React.ReactNode; readout: [string, React.ReactNode][] } => {
+    switch (selected.id) {
+      case 'DiffViewerShell':
+        return {
+          toolbar: (
+            <Segmented
+              label="Diff layout"
+              value={diffMode}
+              options={[
+                { value: 'split', label: 'Split' },
+                { value: 'inline', label: 'Inline' },
+              ]}
+              onChange={setDiffMode}
+            />
+          ),
+          plane:
+            diffMode === 'inline' ? (
+              diffTable('Unified diff', [...diffRows(DIFF_OLD, '-'), ...diffRows(DIFF_NEW, '+')])
+            ) : (
+              <div className="ip-row" style={{ alignItems: 'stretch', gap: 0 }}>
+                <div className="ip-grow">{diffTable('Old file', diffRows(DIFF_OLD, '-'))}</div>
+                <div className="ip-grow">{diffTable('New file', diffRows(DIFF_NEW, '+'))}</div>
+              </div>
+            ),
+          readout: [
+            ['Removed', DIFF_OLD.length],
+            ['Added', DIFF_NEW.length],
+            ['Layout', diffMode === 'split' ? 'Split' : 'Inline'],
+          ],
+        };
+      case 'LogStreamViewer':
+        return {
+          toolbar: (
+            <Segmented
+              label="Severity"
+              value={logSev}
+              options={[
+                { value: 'all', label: 'All' },
+                { value: 'warning', label: 'Warnings' },
+                { value: 'error', label: 'Errors' },
+              ]}
+              onChange={setLogSev}
+            />
+          ),
+          plane: (
+            <table className="ip-table" aria-label="Log lines">
+              <colgroup>
+                <col style={{ width: '12ch' }} />
+                <col style={{ width: '12ch' }} />
+                <col style={{ width: '12ch' }} />
+                <col />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Severity</th>
+                  <th scope="col">Module</th>
+                  <th scope="col">Message</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shownLogs.map((l) => (
+                  <tr key={l.ts}>
+                    <td className="ip-mono ip-num">{l.ts}</td>
+                    <td>
+                      <Severity sev={l.sev} />
+                    </td>
+                    <td className="ip-mono">{l.mod}</td>
+                    <td title={l.msg}>{l.msg}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ),
+          readout: [
+            ['Shown', shownLogs.length],
+            ['Total', SAMPLE_LOGS.length],
+          ],
+        };
+      case 'ErrorBoundary':
+        return {
+          toolbar: crashed ? (
+            <Button onClick={() => setCrashed(false)}>Reset boundary</Button>
+          ) : (
+            <Button onClick={() => setCrashed(true)}>Simulate render fault</Button>
+          ),
+          plane: crashed ? (
+            <div className="ip-pad ip-stack">
+              <div className="ip-bar" data-sev="error" role="alert">
+                <Severity sev="error" />
+                <span className="ip-grow">Panel fault isolated: TelemetryDecodeError (0xDEAD_BEEF). Other panes keep working.</span>
+                <Button onClick={() => setCrashed(false)}>Retry</Button>
+              </div>
+            </div>
+          ) : (
+            <div className="ip-empty">
+              <p>The panel renders normally. Simulate a fault to see the boundary catch it.</p>
+            </div>
+          ),
+          readout: [['Boundary', crashed ? 'Caught a fault' : 'Healthy']],
+        };
+      case 'FilterBarLayout':
+        return {
+          toolbar: CHIPS.map((ch) => (
+            <label key={ch} className="ip-row ip-small">
+              <input type="checkbox" className="ip-check" checked={activeChips.includes(ch)} onChange={() => toggleChip(ch)} />
+              {ch}
+            </label>
+          )),
+          plane: shownBlocks.length ? (
+            <ul className="ip-list" aria-label="Matching blocks">
+              {shownBlocks.map((b) => (
+                <li key={b.name}>
+                  <span className="ip-mono ip-grow">{b.name}</span>
+                  <span className="ip-muted ip-small">{b.tags.join(', ')}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="ip-empty">
+              <p>No block has every chosen tag. Turn a filter off to see more.</p>
+            </div>
+          ),
+          readout: [
+            ['Filters', activeChips.length],
+            ['Matching', shownBlocks.length],
+          ],
+        };
+      case 'SettingsShell':
+        return {
+          toolbar: (
+            <Button disabled={autoSave} onClick={() => setAutoSave(true)}>
+              Reset to default
+            </Button>
+          ),
+          plane: (
+            <div className="ip-form">
+              <Section title="Files">
+                <Field label="Auto save" hint={autoSave ? undefined : 'Modified from the default.'}>
+                  {(id) => <input id={id} type="checkbox" className="ip-check" checked={autoSave} onChange={(e) => setAutoSave(e.target.checked)} />}
+                </Field>
+                <Fact label="Mode" value={autoSave ? 'After delay' : 'Manual'} />
+              </Section>
+            </div>
+          ),
+          readout: [['Modified', autoSave ? 0 : 1]],
+        };
+      case 'ToastCenter':
+        return {
+          toolbar: (
+            <>
+              <Button onClick={() => setToasts((t) => [`${new Date().toISOString().slice(11, 19)} Regression run ${t.length + 1} finished`, ...t])}>
+                Queue a toast
+              </Button>
+              <IconButton icon="clear-all" label="Clear history" disabled={!toasts.length} onClick={() => setToasts([])} />
+            </>
+          ),
+          plane: toasts.length ? (
+            <ul className="ip-list" aria-label="Notification history">
+              {toasts.map((t, i) => (
+                <li key={i} className="ip-mono">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="ip-empty">
+              <p>No notifications yet. Queue a toast to add one.</p>
+            </div>
+          ),
+          readout: [['History', toasts.length]],
+        };
+      case 'EmptyState':
+        return {
+          toolbar: <Search label="Filter results" value="tile_99" onChange={() => undefined} />,
+          plane: (
+            <div className="ip-empty">
+              <p>No block matches tile_99.</p>
+              <Button onClick={() => select('MasterDetail')}>Show all patterns</Button>
+            </div>
+          ),
+          readout: [['Results', 0]],
+        };
+      default:
+        return {
+          toolbar: <span className="ip-small ip-muted">Select a row to show it in the inspector.</span>,
+          plane: (
+            <table className="ip-table" aria-label="Master list">
+              <thead>
+                <tr>
+                  <th scope="col">Pattern</th>
+                  <th scope="col">Kind</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PATTERNS_8.map((p) => (
+                  <tr key={p.id} aria-selected={p.id === selected.id} onClick={() => setSelectedId(p.id)}>
+                    <td className="ip-mono">{p.id}</td>
+                    <td>{p.kind}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ),
+          readout: [['Rows', PATTERNS_8.length]],
+        };
+    }
+  };
+
+  const demo = demoParts();
+  const demoPage = (
+    <Page label={selected.id}>
+      <Toolbar label={`${selected.id} actions`} trailing={<span className="ip-small ip-muted ip-ellipsis">{selected.kind}</span>}>
+        {demo.toolbar}
+      </Toolbar>
+      <div className="ip-scroll ip-grow">{demo.plane}</div>
+      <Readout label="Pattern readout" items={[['Pattern', selected.id], ...demo.readout]} />
+    </Page>
+  );
+
+  const q = catalogFilter.trim().toLowerCase();
+  const shownPatterns = PATTERNS_8.filter((p) => !q || p.id.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q));
+  const catalogPage = (
+    <Page label="Pattern catalog">
+      <Toolbar label="Catalog actions">
+        <Search label="Filter patterns" value={catalogFilter} onChange={setCatalogFilter} />
+        <Sep />
+        <IconButton icon="copy" label="Copy pattern names" onClick={() => copyTextSafe(PATTERNS_8.map((p) => p.id).join('\n'))} />
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <table className="ip-table" aria-label="Pattern shells">
+          <colgroup>
+            <col style={{ width: '20ch' }} />
+            <col style={{ width: '16ch' }} />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Pattern</th>
+              <th scope="col">Kind</th>
+              <th scope="col">Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shownPatterns.map((p) => (
+              <tr key={p.id} aria-selected={p.id === selected.id} onClick={() => setSelectedId(p.id)} onDoubleClick={() => select(p.id)}>
+                <td className="ip-mono">{p.id}</td>
+                <td>{p.kind}</td>
+                <td title={p.summary}>{p.summary}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Readout
+        label="Catalog readout"
+        items={[
+          ['Shown', shownPatterns.length],
+          ['Total', PATTERNS_8.length],
+        ]}
+      />
+    </Page>
+  );
+
+  const importLine = `import { ${selected.id} } from '@gui3/patterns/${selected.id}';`;
 
   return (
     <AtlasWorkbenchShell
       atlasId="atlas-08"
-      atlasTitle="Atlas-08 · @gui3/patterns (N12 · 8 Interactive Engineering Pattern Shells)"
       atlasIcon="extensions"
-      packageBadge="@gui3/patterns@0.13.0"
-      commandCenterPlaceholder="@gui3/patterns — Switch 8 N12 pattern shells (DiffViewer, LogStream, MasterDetail, ErrorBoundary)"
-      activityItems={PATTERNS_8.slice(0, 5).map((p) => ({ id: p.id, label: p.id, icon: p.icon }))}
-      activeActivityId={selected.id}
-      onSelectActivity={(id) => setSelectedId(id)}
-      sidebarTitle="N12 PATTERN SHELLS"
-      treeFilterPlaceholder="Filter 8 pattern shells..."
+      commandCenterPlaceholder="Search pattern shells"
+      activityItems={[
+        { id: 'demo', title: 'Pattern demo', icon: 'play' },
+        { id: 'catalog', title: 'Pattern catalog', icon: 'extensions' },
+      ]}
+      activeActivityId={activeTab}
+      onSelectActivity={(id) => setActiveTab(id as Tab)}
+      sidebarTitle="Pattern shells"
+      treeFilterPlaceholder="Filter patterns"
       treeGroups={treeGroups}
       selectedTreeItemId={selected.id}
-      onSelectTreeItem={(id) => setSelectedId(id)}
-      editorTabs={PATTERNS_8.slice(0, 4).map((p) => ({ id: p.id, label: p.id, icon: p.icon }))}
-      activeTabId={selected.id}
-      onSelectTab={(id) => setSelectedId(id)}
-      breadcrumbs={['packages', 'gui3-patterns', 'N12', selected.id]}
-      renderTabContent={() => (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-            {PATTERNS_8.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setSelectedId(p.id)}
-                style={{
-                  height: 26,
-                  padding: '0 10px',
-                  borderRadius: 4,
-                  border: '1px solid var(--gui3-wb-surface-border)',
-                  background: p.id === selected.id ? '#0078d4' : 'transparent',
-                  color: p.id === selected.id ? '#fff' : 'inherit',
-                  fontSize: 11.5,
-                  cursor: 'pointer',
-                }}
-              >
-                {p.id}
-              </button>
-            ))}
-          </div>
-
-          <div style={{ padding: 14, borderRadius: 6, border: '1px solid var(--gui3-wb-surface-border)', background: 'var(--gui3-wb-sideBar-background)' }}>
-            <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>{`<${selected.id} />`}</div>
-            <div style={{ fontSize: 12, opacity: 0.85, marginBottom: 12 }}>{selected.summary}</div>
-
-            {selected.id === 'DiffViewerShell' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <label style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <input type="checkbox" aria-label="Unified inline diff mode" checked={inlineDiff} onChange={(e) => setInlineDiff(e.target.checked)} />
-                  Unified Inline Diff Mode
-                </label>
-                <div style={{ display: 'grid', gridTemplateColumns: inlineDiff ? '1fr' : '1fr 1fr', gap: 8 }} className="monaco-monospace">
-                  <pre style={{ margin: 0, padding: 10, borderRadius: 4, background: 'rgba(229,83,75,0.12)', fontSize: 11.5 }}>
-                    {`- assign tx_fir_main = 6'd48;\n- assign cdr_bw_mode = 2'b01;`}
-                  </pre>
-                  <pre style={{ margin: 0, padding: 10, borderRadius: 4, background: 'rgba(46,160,67,0.14)', fontSize: 11.5 }}>
-                    {`+ assign tx_fir_main = 6'd42;\n+ assign cdr_bw_mode = 2'b11; // PAM6 lock`}
-                  </pre>
-                </div>
-              </div>
-            )}
-
-            {selected.id === 'LogStreamViewer' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <div style={{ display: 'flex', gap: 6 }}>
-                  {(['ALL', 'WARN', 'ERR'] as const).map((lv) => (
-                    <button key={lv} type="button" onClick={() => setLogSev(lv)} style={{ height: 24, padding: '0 8px', borderRadius: 4, border: '1px solid var(--gui3-wb-surface-border)', background: logSev === lv ? '#0078d4' : 'transparent', color: logSev === lv ? '#fff' : 'inherit', fontSize: 11, cursor: 'pointer' }}>
-                      {lv}
-                    </button>
-                  ))}
-                </div>
-                <div className="monaco-monospace" style={{ padding: 10, borderRadius: 4, background: 'var(--gui3-wb-editor-background)', fontSize: 11.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  {SAMPLE_LOGS.filter((l) => logSev === 'ALL' || l.sev === logSev || (logSev === 'WARN' && l.sev === 'ERR')).map((l) => (
-                    <div key={l.ts}>
-                      [{l.ts}] <strong>[{l.sev}]</strong> ({l.mod}) {l.msg}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {selected.id === 'ErrorBoundary' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {crashed ? (
-                  <div role="alert" style={{ padding: 12, borderRadius: 6, border: '1px solid #e5534b', background: 'rgba(229,83,75,0.14)' }}>
-                    <strong>Panel Fault Isolated: TelemetryDecodeError (0xDEAD_BEEF)</strong>
-                    <div style={{ fontSize: 12, margin: '6px 0' }}>Sibling workbench regions remain interactive at 60fps.</div>
-                    <button type="button" onClick={() => setCrashed(false)} style={{ height: 28, padding: '0 12px', borderRadius: 4, border: 0, background: '#16825d', color: '#fff', cursor: 'pointer' }}>
-                      Reset Isolated Boundary
-                    </button>
-                  </div>
-                ) : (
-                  <button type="button" onClick={() => setCrashed(true)} style={{ width: 'fit-content', height: 28, padding: '0 12px', borderRadius: 4, border: 0, background: '#c72e0f', color: '#fff', cursor: 'pointer' }}>
-                    Simulate Panel Render Fault
-                  </button>
-                )}
-              </div>
-            )}
-
-            {selected.id !== 'DiffViewerShell' && selected.id !== 'LogStreamViewer' && selected.id !== 'ErrorBoundary' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12 }}>
-                <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                  <span>Active Filter Chips (0px vertical reflow):</span>
-                  {['3nm-CoWoS', 'PAM6', 'AXI5', 'PCIe6'].map((ch) => {
-                    const on = activeChips.includes(ch);
-                    return (
-                      <button
-                        key={ch}
-                        type="button"
-                        onClick={() => setActiveChips((p) => (on ? p.filter((x) => x !== ch) : [...p, ch]))}
-                        style={{ height: 24, padding: '0 8px', borderRadius: 999, border: '1px solid var(--gui3-wb-surface-border)', background: on ? '#0078d4' : 'transparent', color: on ? '#fff' : 'inherit', fontSize: 11, cursor: 'pointer' }}
-                      >
-                        {ch}
-                      </button>
-                    );
-                  })}
-                </div>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <input type="checkbox" aria-label="Auto-commit schema settings" checked={settingAutoSave} onChange={(e) => setSettingAutoSave(e.target.checked)} />
-                  SettingsShell Auto-Sync Modified Indicator ({settingAutoSave ? 'Enabled' : 'Manual'})
-                </label>
-              </div>
-            )}
-          </div>
-        </div>
+      onSelectTreeItem={select}
+      editorTabs={[
+        { id: 'demo', label: selected.id, icon: selected.icon },
+        { id: 'catalog', label: 'Catalog', icon: 'extensions' },
+      ]}
+      activeTabId={activeTab}
+      onSelectTab={(id) => setActiveTab(id as Tab)}
+      breadcrumbs={['patterns', selected.id]}
+      fillEditor
+      renderTabContent={(tabId) => (tabId === 'catalog' ? catalogPage : demoPage)}
+      inspectorTitle="Pattern contract"
+      renderInspector={(notify) => (
+        <>
+          <Fact label="Pattern" value={selected.id} />
+          <Fact label="Kind" value={selected.kind} />
+          <p className="ip-small">{selected.summary}</p>
+          <pre className="ip-code ip-pad">{importLine}</pre>
+          <span className="ip-row">
+            <Button
+              onClick={() => {
+                copyTextSafe(importLine);
+                notify(`Copied the ${selected.id} import`);
+              }}
+            >
+              Copy import
+            </Button>
+          </span>
+        </>
       )}
-      inspectorTitle="PATTERN CONTRACT"
-      renderInspector={(notify) => {
-        const code = `import { ${selected.id} } from '@gui3/patterns/${selected.id}';`;
-        return (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ fontWeight: 700 }}>{`<${selected.id} />`}</div>
-            <div style={{ fontSize: 11.5 }}>{selected.summary}</div>
-            <pre className="monaco-monospace" style={{ fontSize: 11, padding: 8, borderRadius: 4, background: 'var(--gui3-wb-input-background)', margin: 0 }}>{code}</pre>
-            <button type="button" onClick={() => { copyTextSafe(code); notify(`Copied ${selected.id} import`); }} style={{ height: 28, borderRadius: 4, border: 0, background: '#0078d4', color: '#fff', fontSize: 12, cursor: 'pointer' }}>
-              Copy Pattern Import
-            </button>
-          </div>
-        );
-      }}
-      law009Summary={['[N12 @gui3/patterns] 8 reusable multi-pane engineering workflows with fault-isolated ErrorBoundary recovery.']}
-      bottomTabs={[{ id: 'n12-list', label: '8 N12 PATTERN EXPORTS', render: () => <div className="monaco-monospace" style={{ fontSize: 11.5 }}>{PATTERNS_8.map((p) => p.id).join(' · ')}</div> }]}
+      law009Summary={['Patterns atlas: eight reusable engineering layouts, each with a working demo.']}
+      bottomTabs={[
+        {
+          id: 'exports',
+          label: 'Exports',
+          render: () => (
+            <ul className="ip-list ip-mono" aria-label="Pattern exports">
+              {PATTERNS_8.map((p) => (
+                <li key={p.id}>{p.id}</li>
+              ))}
+            </ul>
+          ),
+        },
+      ]}
       quickOpenItems={quickOpenItems}
     />
   );

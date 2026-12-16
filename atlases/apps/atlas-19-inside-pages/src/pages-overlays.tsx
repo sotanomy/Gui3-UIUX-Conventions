@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { REGISTERS, hex } from './data';
-import { Button, Dialog, Icon, IconButton, Page, Readout, Severity, Tip, Toolbar, usePopover } from './ui';
+import { Button, Dialog, Icon, IconButton, Page, Readout, Severity, Tip, Toolbar, usePopover } from '../../../../packages/gui3-atlas-framework/core/inside-page';
 
 export function DialogsPage() {
   const [kind, setKind] = useState<null | 'confirm' | 'danger' | 'info'>(null);

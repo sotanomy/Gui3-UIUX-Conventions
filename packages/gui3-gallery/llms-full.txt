@@ -1,6 +1,6 @@
 # GUI3 UI/UX Conventions · llms-full.txt (gallery 0.13.0)
 
-23 packages, 234 registry items.
+23 packages, 240 registry items.
 
 ## @gui3/atlas-framework 0.13.0 (C01)
 
@@ -961,12 +961,13 @@ GUI3 N01 defines how a dense engineering view occupies a Code-OSS workbench. Use
 | Start here | Use it for |
 | --- | --- |
 | [Workbench view standard](docs/workbench-standard.md) | Choose a region, size tree and table rows, fit commands into a split and verify the result. |
-| [Professional desktop checklist](docs/pro-desktop-checklist.md) | Review 27 concrete desktop anti-patterns. Each includes a preferred pattern and a test for the actual pane, input and workflow. |
+| [Inside-page desktop standard](docs/inside-pages.md) | Build the content of an editor, view or studio as a dense desktop page: page anatomy, the Dense density, controls, the inspector label column, lists, keys and dialogs, after the storytold Craft apps. |
+| [Professional desktop checklist](docs/pro-desktop-checklist.md) | Review 36 concrete desktop anti-patterns. Each includes a preferred pattern and a test for the actual pane, input and workflow. |
 | [Code-OSS baseline](docs/host-baseline.md) | Check exact shell measurements against commit-pinned implementation lines. |
 | [GUI3 icon atlas contract](docs/icon-atlas.md) | Match glyph and target sizes, find real N02 artwork, preserve offline use and attribution. |
 | [Named themes and precedence](docs/appearance.md) | Resolve a named standalone preset, system preference, high contrast and host colors. |
 | [Control-state matrix](docs/control-states.md) | Separate keyboard focus, draft selection, applied configuration, disabled commands and four engineering message severities. |
-| [Studio references](docs/studio-references.md) | See which decisions draw on Adobe Spectrum, PhotoCraft, Claude Code and Ponytail. |
+| [Studio references](docs/studio-references.md) | See which decisions draw on Adobe Spectrum, PhotoCraft, the Craft framework, Claude Code and Ponytail. |
 | [Portable React prop grammar](docs/portable-react-props.md) | Review IDs, readonly inputs, commands, ownership and slots in a portable component. |
 | [Host and graph boundaries](docs/host-boundary.md) | Mount in a split or auxiliary window, dispose resources and locate the relevant gate. |
 | [Machine-readable geometry and command map](contracts/workbench.json) | Compare a downstream implementation with the agreed shell, density and icon roles. |
@@ -1007,6 +1008,8 @@ The graph starter supplies the N01 manifest and M0 gate. This delivery provides 
 Version 0.4.0 adds `appearance` and `interactionStates` to the public workbench contract. The base standalone light and dark keys now display **GitHub Light Default** and **One Dark Pro**. Review any golden screenshots that depended on the earlier palettes. The `iconAtlas`, 20 geometry roles, 36 measurement cases and eight table-command mappings retain their 0.3.0 definitions. Open the compiled specimen’s **Control states** view to exercise pending, blocked and applied edits.
 
 Version 0.4.1 adds the [desktop checklist data](contracts/pro-desktop-checklist.json) under the public export `@gui3/standards/pro-desktop-checklist.json`. Its stable group and item IDs support search, deep links and review notes. To edit it, update the JSON, run `node scripts/checklist.mjs --write`, then run `npm run check`. This patch keeps the geometry, theme profiles, control-state semantics and N03 0.4.0 compatibility from N01 0.4.0.
+
+Unreleased: the [inside-page desktop standard](docs/inside-pages.md) and the checklist's **Inside pages** group (nine items, 36 in all). The contract gains an opt-in `dense` content density (24 px controls, table rows and headers, 32 px toolbar, 22 px tree rows), taken from the storytold Craft comp
 
 ### AGENTS.md
 
@@ -1209,7 +1212,9 @@ For a standalone page, link directly to `dist/tokens.css`. In a Code-OSS webview
 | Square action target | 24 | 32 | 44 |
 | Resting feature toolbar | 40 | 44 | 52 |
 
-Set `data-gui3-density="comfortable"` or `"touch"` on the root for feature content. The 32 px default table row comes from the project’s Compact React Table v2.6.0. A read-only telemetry line can use `--gui3-data-line-height` at 24 px. The compact toolbar keeps its 40 px resting band as popovers open. Prefer minimum block sizes for interactive controls. Permit a row to grow when wrapping text or changing text size requires it. Use the touch density for a touch-oriented layout. The package leaves hybrid-device density selection to the application preference.
+Set `data-gui3-density="dense"`, `"comfortable"` or `"touch"` on the root for feature content. `dense` gives desktop inside pages 24 px controls, table rows and headers and a 32 px toolbar, after the storytold Craft compact size set. The 32 px default table row comes from the project’s Compact React Table v2.6.0. A read-only telemetry line can use `--gui3-data-line-height` at 24 px. The compact toolbar keeps its 40 px resting band as popovers open. Prefer minimum block sizes for interactive controls. Permit a row to grow when wrapping text or changing text size requires it. Use the touch density for a touch-oriented layout. The package leaves hybrid-device density selection to the application preference.
+
+Inside pages read six more fixed roles: `--gui3-label-column-width` (112 px, the inspector and form label column), `--gui3-dialog-button-min-width` (84 px), `--gui3-menu-min-width` (200 px), `--gui3-tooltip-max-width` (320 px), `--gui3-ruler-size` (18 px, canvas rulers) and `--gui3-tooltip-delay` (500 ms before a tooltip shows). They do not change with density.
 
 The classic vertical Activity Bar is 48 px wide with a 48 px high hit area and a 24 px glyph. A standalone shell can set `data-gui3-chrome="compact"` for a 36 px rail, 28 px item and 16 px glyph. Use `data-gui3-tabs="compact"` independently for 22 px editor tabs. Normal editor tabs and container titles are 35 px. The native sidebar minimum is 170 px. GUI3 starts its resizable sidebar at 320 px. Use the 22 px native tree as a reference for dense desktop navigation, with keyboard and alternate command access to item actions.
 
@@ -1224,7 +1229,7 @@ The classic vertical Activity Bar is 48 px wide with a 48 px high hit area and a
 
 For example, sidebar text resolves through `--vscode-sideBar-foreground`, then `--vscode-foreground`, then its local palette color. The theme switch changes the *fallback*. Host-provided variables still win. Pair selected text with the selected background, draw focus separately and use the status-specific focus token on the status bar. The contrast tests cover the package’s four fallback palettes. User-authored host themes and final component states need their own rendered checks.
 
-All 47 color roles have a host-first chain in regular display modes. Five type roles have verified host bindings: UI font size and family, editor font family, and the two 12 px roles through the standard label-size token. The 18 px line box is a GUI3 geometry decision. Set the local line height alongside a deliberate typography override if longer text needs more room. Code-OSS 1.140.0 exports the registered size `fontSize.label1` as `--vscode-fontSize-label1`. [Pinned size registry](https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/platform/theme/common/sizes/baseSizes.ts#L55-L58) · [Pinned webview exporter](https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/wor
+All 47 color roles have a host-first chain in regular display modes. Five type roles have verified host bindings: UI font size and family, editor font family, and the two 12 px roles through the standard label-size token. The 18 px 
 
 ### AGENTS.md
 
@@ -1265,6 +1270,11 @@ For a workbench geometry change, compare N03 with the sibling N01 contract as de
 - space-5 (token): --gui3-space-5
 - space-6 (token): --gui3-space-6
 - space-8 (token): --gui3-space-8
+- label-column-width (token): --gui3-label-column-width
+- dialog-button-min-width (token): --gui3-dialog-button-min-width
+- menu-min-width (token): --gui3-menu-min-width
+- tooltip-max-width (token): --gui3-tooltip-max-width
+- ruler-size (token): --gui3-ruler-size
 - icon-size (token): --gui3-icon-size
 - icon-compact-size (token): --gui3-icon-compact-size
 - icon-status-size (token): --gui3-icon-status-size
@@ -1284,6 +1294,7 @@ For a workbench geometry change, compare N03 with the sibling N01 contract as de
 - motion-fast (token): --gui3-motion-fast
 - motion-enter (token): --gui3-motion-enter
 - motion-exit (token): --gui3-motion-exit
+- tooltip-delay (token): --gui3-tooltip-delay
 - z-content (token): --gui3-z-content
 - z-sticky (token): --gui3-z-sticky
 - z-popover (token): --gui3-z-popover

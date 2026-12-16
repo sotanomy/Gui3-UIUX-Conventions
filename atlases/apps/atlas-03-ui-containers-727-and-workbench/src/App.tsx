@@ -1,14 +1,20 @@
 import React, { useMemo, useState } from 'react';
 import { AtlasWorkbenchShell } from '../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell';
+import { copyTextSafe } from '../../../../packages/gui3-atlas-framework/core/CoreIcon';
 import {
-  copyTextSafe,
+  Button,
+  Fact,
   Icon,
-} from '../../../../packages/gui3-atlas-framework/core/CoreIcon';
-import type {
-  AtlasQuickOpenItem,
-  AtlasTreeGroup,
-  AtlasTreeLeaf,
-} from '../../../../packages/gui3-atlas-framework/core/types';
+  IconButton,
+  Page,
+  Readout,
+  Search,
+  Section,
+  Segmented,
+  Sep,
+  Toolbar,
+} from '../../../../packages/gui3-atlas-framework/core/inside-page';
+import type { AtlasQuickOpenItem, AtlasTreeGroup, AtlasTreeLeaf } from '../../../../packages/gui3-atlas-framework/core/types';
 import {
   CONTAINERS_727,
   CONTAINER_BY_ID,
@@ -21,33 +27,40 @@ import {
 } from './containers727Packed';
 
 const TIER_META: Record<string, { label: string; icon: string; expected: number }> = {
-  '1-app': { label: '1-app · Application & Windows', icon: 'window', expected: 4 },
-  '2-region': { label: '2-region · Shell Regions', icon: 'layout', expected: 9 },
-  '3-surface': { label: '3-surface · Documents, Views & Canvases', icon: 'browser', expected: 204 },
-  '4-overlay': { label: '4-overlay · Overlays, Dialogs & Popups', icon: 'layers', expected: 129 },
-  '5-widget': { label: '5-widget · Composite Bars, Grids & Trees', icon: 'extensions', expected: 230 },
-  '6-control': { label: '6-control · Controls & Drop Targets', icon: 'segmented-control', expected: 133 },
-  '7-token': { label: '7-token · Theming, Density & Z-Index Tokens', icon: 'symbol-color', expected: 18 },
+  '1-app': { label: 'Application and windows', icon: 'window', expected: 4 },
+  '2-region': { label: 'Shell regions', icon: 'layout', expected: 9 },
+  '3-surface': { label: 'Documents, views and canvases', icon: 'browser', expected: 204 },
+  '4-overlay': { label: 'Overlays, dialogs and popups', icon: 'layers', expected: 129 },
+  '5-widget': { label: 'Bars, grids and trees', icon: 'extensions', expected: 230 },
+  '6-control': { label: 'Controls and drop targets', icon: 'segmented-control', expected: 133 },
+  '7-token': { label: 'Theme, density and z-index tokens', icon: 'symbol-color', expected: 18 },
 };
 
+type TreeMode = 'tiers' | 'inside' | 'domains' | 'shells';
+type Tab = 'matrix' | 'specimen' | 'shells29' | 'govcov';
+type SpecimenState = 'resting' | 'focused' | 'active-split';
+type Wave = 'all' | 'shipped' | 'promoted';
+
+const MAX_ROWS = 260;
+const tierCount = (t: string) => CONTAINERS_727.filter((c) => c.tier === t).length;
+
 export default function App() {
-  const [treeMode, setTreeMode] = useState<'tiers' | 'inside' | 'domains' | 'shells'>('tiers');
-  const [activeTab, setActiveTab] = useState<'matrix' | 'specimen' | 'shells29' | 'govcov'>('matrix');
-  const [tierFilter, setTierFilter] = useState<string>('ALL');
-  const [domainFilter, setDomainFilter] = useState<string>('ALL');
-  const [kindFilter, setKindFilter] = useState<string>('ALL');
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedId, setSelectedId] = useState<string>('UIC-SHL-001');
-  const [selectedShellId, setSelectedShellId] = useState<string>('N07-22');
-  const [auxPreviewOpen, setAuxPreviewOpen] = useState<boolean>(false);
-  const [specimenState, setSpecimenState] = useState<'resting' | 'focused' | 'active-split'>('resting');
+  const [treeMode, setTreeMode] = useState<TreeMode>('tiers');
+  const [activeTab, setActiveTab] = useState<Tab>('matrix');
+  const [tierFilter, setTierFilter] = useState('ALL');
+  const [domainFilter, setDomainFilter] = useState('ALL');
+  const [kindFilter, setKindFilter] = useState('ALL');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedId, setSelectedId] = useState('UIC-SHL-001');
+  const [selectedShellId, setSelectedShellId] = useState('N07-22');
+  const [auxPreviewOpen, setAuxPreviewOpen] = useState(false);
+  const [specimenState, setSpecimenState] = useState<SpecimenState>('resting');
+  const [waveFilter, setWaveFilter] = useState<Wave>('all');
+  const [shellQuery, setShellQuery] = useState('');
 
   const activeContainer = CONTAINER_BY_ID.get(selectedId) ?? CONTAINERS_727[0];
 
-  const directChildren = useMemo(
-    () => CONTAINERS_727.filter((c) => c.parentId === activeContainer.id),
-    [activeContainer]
-  );
+  const directChildren = useMemo(() => CONTAINERS_727.filter((c) => c.parentId === activeContainer.id), [activeContainer]);
 
   const parentChain = useMemo(() => {
     const chain: Container727Record[] = [];
@@ -68,44 +81,23 @@ export default function App() {
       if (domainFilter !== 'ALL' && c.domain !== domainFilter) return false;
       if (kindFilter !== 'ALL' && c.kind !== kindFilter) return false;
       if (!q) return true;
-      return (
-        c.id.toLowerCase().includes(q) ||
-        c.name.toLowerCase().includes(q) ||
-        c.kind.toLowerCase().includes(q) ||
-        c.inside.toLowerCase().includes(q) ||
-        c.exampleLabel.toLowerCase().includes(q)
-      );
+      return [c.id, c.name, c.kind, c.inside, c.exampleLabel].some((s) => s.toLowerCase().includes(q));
     });
   }, [tierFilter, domainFilter, kindFilter, searchQuery]);
+  const shownContainers = filteredContainers.slice(0, MAX_ROWS);
 
-  // Build Collapsible Sidebar Tree across 4 Modes
   const treeGroups = useMemo<AtlasTreeGroup[]>(() => {
     if (treeMode === 'shells') {
-      return [
-        {
-          id: 'promoted-8',
-          title: 'Promoted v0.13.0 Tier-2 Shells (8)',
-          badge: 8,
-          items: N07_CANONICAL_SHELLS_29.filter((s) => s.wave.includes('v0.12.0')).map((s) => ({
-            id: `shell:${s.shellId}`,
-            label: `${s.shellId} · ${s.name}`,
-            icon: 'sparkle',
-            tone: 'accent',
-            badge: s.uicId,
-          })),
-        },
-        {
-          id: 'shipped-21',
-          title: 'Shipped v0.11.0 Core Shells (21)',
-          badge: 21,
-          items: N07_CANONICAL_SHELLS_29.filter((s) => s.wave.includes('v0.11.0')).map((s) => ({
-            id: `shell:${s.shellId}`,
-            label: `${s.shellId} · ${s.name}`,
-            icon: 'layout',
-            badge: s.uicId,
-          })),
-        },
-      ];
+      const group = (wave: 'promoted' | 'shipped', title: string, icon: string): AtlasTreeGroup => {
+        const items = N07_CANONICAL_SHELLS_29.filter((s) => s.wave === wave);
+        return {
+          id: wave,
+          title,
+          badge: items.length,
+          items: items.map((s) => ({ id: `shell:${s.shellId}`, label: `${s.shellId} ${s.name}`, icon, badge: s.uicId })),
+        };
+      };
+      return [group('promoted', 'Promoted shells', 'sparkle'), group('shipped', 'Shipped shells', 'layout')];
     }
 
     if (treeMode === 'domains') {
@@ -113,52 +105,27 @@ export default function App() {
         const items = CONTAINERS_727.filter((c) => c.domain === dom);
         return {
           id: `dom:${dom}`,
-          title: `UIC-${dom}-* Domain`,
+          title: `UIC-${dom}`,
           badge: items.length,
-          items: items.map((c) => ({
-            id: c.id,
-            label: `#${c.num} ${c.name}`,
-            icon: TIER_META[c.tier]?.icon ?? 'symbol-structure',
-            badge: c.id,
-          })),
+          items: items.map((c) => ({ id: c.id, label: `${c.num} ${c.name}`, icon: TIER_META[c.tier]?.icon ?? 'symbol-structure', badge: c.id })),
         };
       });
     }
 
     if (treeMode === 'inside') {
-      // Top Shell Regions & Roots with recursive flattened depth
       const roots = CONTAINERS_727.filter((c) => c.tier === '1-app' || c.tier === '2-region');
       const byParent = new Map<string, Container727Record[]>();
       for (const c of CONTAINERS_727) {
-        if (c.parentId) {
-          const arr = byParent.get(c.parentId) ?? [];
-          arr.push(c);
-          byParent.set(c.parentId, arr);
-        }
+        if (c.parentId) byParent.set(c.parentId, [...(byParent.get(c.parentId) ?? []), c]);
       }
       return roots.map((rt) => {
         const leaves: AtlasTreeLeaf[] = [];
         const walk = (node: Container727Record, depth: number) => {
-          leaves.push({
-            id: node.id,
-            label: `${node.name}`,
-            icon: TIER_META[node.tier]?.icon ?? 'symbol-misc',
-            badge: node.id.slice(4),
-            depth,
-          });
-          if (depth < 3) {
-            for (const ch of (byParent.get(node.id) ?? []).slice(0, 24)) {
-              walk(ch, depth + 1);
-            }
-          }
+          leaves.push({ id: node.id, label: node.name, icon: TIER_META[node.tier]?.icon ?? 'symbol-misc', badge: node.id.slice(4), depth });
+          if (depth < 3) for (const ch of (byParent.get(node.id) ?? []).slice(0, 24)) walk(ch, depth + 1);
         };
         walk(rt, 0);
-        return {
-          id: `root:${rt.id}`,
-          title: `${rt.id} · ${rt.name}`,
-          badge: leaves.length,
-          items: leaves,
-        };
+        return { id: `root:${rt.id}`, title: `${rt.id} ${rt.name}`, badge: leaves.length, items: leaves };
       });
     }
 
@@ -166,393 +133,55 @@ export default function App() {
       const items = CONTAINERS_727.filter((c) => c.tier === t);
       return {
         id: `tier:${t}`,
-        title: TIER_META[t]?.label ?? t,
+        title: `${t} · ${TIER_META[t]?.label ?? t}`,
         badge: items.length,
         items: items.map((c) => ({
           id: c.id,
-          label: `#${c.num} ${c.name}`,
+          label: `${c.num} ${c.name}`,
           icon: TIER_META[t]?.icon ?? 'layout',
           badge: c.id.slice(4),
-          title: `${c.id} · Inside: ${c.inside} · ×${c.cardinality}`,
+          title: `${c.id}, inside ${c.inside}, ×${c.cardinality}`,
         })),
       };
     });
   }, [treeMode]);
 
-  const quickOpenItems = useMemo<AtlasQuickOpenItem[]>(() => {
-    const shellEntries: AtlasQuickOpenItem[] = N07_CANONICAL_SHELLS_29.map((sh) => ({
-      id: `qo:sh:${sh.shellId}`,
-      label: `@${sh.shellId} ${sh.name} (${sh.reactExport})`,
-      detail: `${sh.wave} · Maps to ${sh.uicId} · Rust ${sh.dioxusRs}`,
-      meta: sh.uicId,
-      icon: 'layers-active',
-      tone: 'accent',
-      category: 'N07 Shell',
-      onSelect: () => {
-        setSelectedShellId(sh.shellId);
-        setSelectedId(sh.uicId);
-        setActiveTab('shells29');
-      },
-    }));
-
-    const uicEntries: AtlasQuickOpenItem[] = CONTAINERS_727.map((c) => ({
-      id: `qo:uic:${c.id}`,
-      label: `${c.id} — #${c.num} ${c.name}`,
-      detail: `${c.tier} · kind:${c.kind} · Inside: ${c.inside} (×${c.cardinality})`,
-      meta: `${c.refs} refs`,
-      icon: TIER_META[c.tier]?.icon ?? 'layout',
-      keywords: `${c.domain} ${c.exampleLabel}`,
-      category: c.tier,
-      onSelect: () => {
-        setSelectedId(c.id);
-        setActiveTab('specimen');
-      },
-    }));
-
-    return [...shellEntries, ...uicEntries];
-  }, []);
-
-  // Render Live Interactive Structural Specimen for ANY of the 727 Adopted Containers!
-  const renderLiveContainerSpecimen = (c: Container727Record) => {
-    const isRegionHighlight = (uic: string) =>
-      c.id === uic || c.parentId === uic || parentChain.some((p) => p.id === uic);
-
-    return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        {/* Live Interactive 1.150.0 Workbench Structural Map Highlighting Exact Owning Region & Active Container */}
-        <div
-          style={{
-            borderRadius: 8,
-            border: '1px solid rgba(128,128,128,0.28)',
-            padding: 12,
-            background: 'color-mix(in srgb, var(--gui3-wb-sideBar-background) 60%, var(--gui3-wb-editor-background))',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 8,
-          }}
-        >
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-            <div style={{ fontWeight: 700, fontSize: 13 }}>
-              <Icon name={TIER_META[c.tier]?.icon ?? 'layout'} tone="accent" /> Live Structural Specimen —{' '}
-              <code>{c.id}</code> ({c.name})
-            </div>
-            <div style={{ display: 'flex', gap: 4 }}>
-              {(['resting', 'focused', 'active-split'] as const).map((st) => (
-                <button
-                  key={st}
-                  type="button"
-                  onClick={() => setSpecimenState(st)}
-                  className="monaco-monospace"
-                  style={{
-                    padding: '2px 8px',
-                    borderRadius: 999,
-                    fontSize: 10.5,
-                    border:
-                      specimenState === st
-                        ? '1px solid var(--gui3-wb-focusBorder)'
-                        : '1px solid rgba(128,128,128,0.28)',
-                    background: specimenState === st ? 'rgba(0,120,212,0.22)' : 'transparent',
-                    color: 'inherit',
-                    cursor: 'pointer',
-                  }}
-                >
-                  state:{st}
-                </button>
-              ))}
-              <button
-                type="button"
-                className="gui3-icon-btn"
-                style={{ border: '1px solid rgba(128,128,128,0.3)', fontSize: 11 }}
-                onClick={() => setAuxPreviewOpen((v) => !v)}
-              >
-                <Icon name="multiple-windows" size={13} />
-                <span>{auxPreviewOpen ? 'Dock Aux Window' : 'Detach UIC-SHL-014'}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Interactive Shell Blueprint Where Every Region Clicks Through to Its Real UIC-* ID */}
-          <div
-            style={{
-              borderRadius: 6,
-              border:
-                c.id === 'UIC-SHL-001' || specimenState === 'focused'
-                  ? '2px solid var(--gui3-wb-focusBorder, #005fb8)'
-                  : '1px solid rgba(128,128,128,0.3)',
-              overflow: 'hidden',
-              background: 'var(--gui3-wb-editor-background)',
-            }}
-          >
-            {/* Titlebar UIC-TTL-001 */}
-            <div
-              onClick={() => setSelectedId('UIC-TTL-001')}
-              style={{
-                height: 28,
-                padding: '0 10px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                fontSize: 11,
-                cursor: 'pointer',
-                background: isRegionHighlight('UIC-TTL-001')
-                  ? 'rgba(0,120,212,0.26)'
-                  : 'var(--gui3-wb-titleBar-activeBackground)',
-                borderBottom: '1px solid rgba(128,128,128,0.22)',
-              }}
-            >
-              <span>UIC-TTL-001 · Custom title bar</span>
-              <span className="monaco-monospace">Command Center (Ctrl+K)</span>
-              <span>138px / 70px</span>
-            </div>
-
-            {/* Optional Banner UIC-NTF-005 */}
-            <div
-              onClick={() => setSelectedId('UIC-NTF-005')}
-              style={{
-                padding: '3px 10px',
-                fontSize: 10.5,
-                cursor: 'pointer',
-                background: isRegionHighlight('UIC-NTF-005')
-                  ? 'rgba(245,158,11,0.25)'
-                  : 'rgba(0,120,212,0.1)',
-                borderBottom: '1px solid rgba(128,128,128,0.18)',
-              }}
-            >
-              UIC-NTF-005 · Workbench banner — Restricted/Workspace Trust strip
-            </div>
-
-            {/* Middle 4 Columns: ActivityBar + PrimarySidebar + Editor/BottomPanel + AuxSidebar */}
-            <div style={{ display: 'grid', gridTemplateColumns: '42px 150px 1fr 150px', minHeight: 168 }}>
-              <div
-                onClick={() => setSelectedId('UIC-NAV-001')}
-                style={{
-                  borderRight: '1px solid rgba(128,128,128,0.2)',
-                  background: isRegionHighlight('UIC-NAV-001')
-                    ? 'rgba(0,120,212,0.26)'
-                    : 'var(--gui3-wb-activityBar-background)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  paddingTop: 8,
-                  gap: 8,
-                  cursor: 'pointer',
-                  fontSize: 9.5,
-                }}
-              >
-                <Icon name="files" size={16} />
-                <Icon name="search" size={16} />
-                <Icon name="source-control" size={16} />
-                <span className="monaco-monospace">NAV</span>
-              </div>
-
-              <div
-                onClick={() => setSelectedId('UIC-SHL-010')}
-                style={{
-                  borderRight: '1px solid rgba(128,128,128,0.2)',
-                  padding: 8,
-                  cursor: 'pointer',
-                  background: isRegionHighlight('UIC-SHL-010')
-                    ? 'rgba(0,120,212,0.2)'
-                    : 'var(--gui3-wb-sideBar-background)',
-                  fontSize: 10.5,
-                }}
-              >
-                <strong>UIC-SHL-010</strong>
-                <div style={{ opacity: 0.88, marginTop: 3 }}>Primary side bar · Collapsible Tree</div>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <div
-                  onClick={() => setSelectedId('UIC-EDA-001')}
-                  style={{
-                    flex: 1,
-                    padding: 10,
-                    cursor: 'pointer',
-                    background: isRegionHighlight('UIC-EDA-001')
-                      ? 'rgba(0,120,212,0.14)'
-                      : 'transparent',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: 6,
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11 }}>
-                    <strong>UIC-EDA-001 · Editor part ({specimenState === 'active-split' ? '2 Split Groups' : '1 Group'})</strong>
-                    <code className="monaco-monospace">Active: {c.id}</code>
-                  </div>
-
-                  {/* Focused Active Container Specimen Card Inside Host */}
-                  <div
-                    style={{
-                      padding: 8,
-                      borderRadius: 6,
-                      border: '1px dashed var(--gui3-wb-focusBorder, #3794ff)',
-                      background: 'rgba(55,148,255,0.1)',
-                      fontSize: 11.5,
-                    }}
-                  >
-                    <div style={{ fontWeight: 700 }}>
-                      #{c.num} {c.name} (<code>{c.id}</code> · kind: <code>{c.kind}</code>)
-                    </div>
-                    <div style={{ fontSize: 11, opacity: 0.84, marginTop: 2 }}>
-                      Tier: <strong>{c.tier}</strong> · Owning Parent: <strong>{c.inside}</strong> · Multiplicity: <strong>×{c.cardinality}</strong> · Evidence Refs: <strong>{c.refs}</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  onClick={() => setSelectedId('UIC-SHL-011')}
-                  style={{
-                    height: 46,
-                    borderTop: '1px solid rgba(128,128,128,0.22)',
-                    padding: '5px 10px',
-                    cursor: 'pointer',
-                    background: isRegionHighlight('UIC-SHL-011')
-                      ? 'rgba(0,120,212,0.22)'
-                      : 'var(--gui3-wb-panel-background)',
-                    fontSize: 10.5,
-                  }}
-                >
-                  <strong>UIC-SHL-011 · Bottom panel</strong> (Problems · Output · Debug REPL · Terminal · Ports)
-                </div>
-              </div>
-
-              <div
-                onClick={() => setSelectedId('UIC-SHL-012')}
-                style={{
-                  borderLeft: '1px solid rgba(128,128,128,0.2)',
-                  padding: 8,
-                  cursor: 'pointer',
-                  background: isRegionHighlight('UIC-SHL-012')
-                    ? 'rgba(0,120,212,0.2)'
-                    : 'var(--gui3-wb-sideBar-background)',
-                  fontSize: 10.5,
-                }}
-              >
-                <strong>UIC-SHL-012</strong>
-                <div style={{ opacity: 0.88, marginTop: 3 }}>Secondary side bar (Inspector / Agents)</div>
-              </div>
-            </div>
-
-            {/* Status bar UIC-STS-001 */}
-            <div
-              onClick={() => setSelectedId('UIC-STS-001')}
-              style={{
-                height: 22,
-                padding: '0 10px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                fontSize: 10.5,
-                cursor: 'pointer',
-                background: isRegionHighlight('UIC-STS-001')
-                  ? '#005fb8'
-                  : 'var(--gui3-wb-statusBar-background)',
-                color: 'var(--gui3-wb-statusBar-foreground)',
-              }}
-            >
-              <span>UIC-STS-001 · Status bar</span>
-              <span>UIC-SHL-002 · Shell layout controller</span>
-            </div>
-          </div>
-
-          {auxPreviewOpen && (
-            <div
-              style={{
-                marginTop: 4,
-                padding: 10,
-                borderRadius: 8,
-                border: '1px solid var(--gui3-wb-focusBorder)',
-                background: 'var(--gui3-wb-editorWidget-background)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                fontSize: 11.5,
-              }}
-            >
-              <span>
-                <Icon name="multiple-windows" tone="accent" /> <strong>UIC-SHL-014 · Auxiliary (detached) window</strong> — Active floating host synced via <code>@gui3/host-bridge</code>
-              </span>
-              <button
-                type="button"
-                className="gui3-icon-btn"
-                onClick={() => setAuxPreviewOpen(false)}
-              >
-                <Icon name="close-compact" slot="compact" /> Dock Back
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Ownership Chain & Direct Child Containers */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 10 }}>
-          <div style={{ padding: 10, borderRadius: 6, border: '1px solid rgba(128,128,128,0.22)' }}>
-            <div style={{ fontWeight: 700, fontSize: 12, marginBottom: 6 }}>
-              Ownership Ancestor Chain ({parentChain.length})
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-              {parentChain.map((anc) => (
-                <button
-                  key={anc.id}
-                  type="button"
-                  onClick={() => setSelectedId(anc.id)}
-                  className="monaco-monospace"
-                  style={{
-                    padding: '3px 7px',
-                    borderRadius: 4,
-                    border:
-                      anc.id === c.id
-                        ? '1px solid var(--gui3-wb-focusBorder)'
-                        : '1px solid rgba(128,128,128,0.28)',
-                    background: anc.id === c.id ? 'rgba(0,120,212,0.2)' : 'transparent',
-                    color: 'inherit',
-                    fontSize: 11,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {anc.id} ({anc.name})
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div style={{ padding: 10, borderRadius: 6, border: '1px solid rgba(128,128,128,0.22)' }}>
-            <div style={{ fontWeight: 700, fontSize: 12, marginBottom: 6 }}>
-              Direct Child Containers Inside {c.id} ({directChildren.length})
-            </div>
-            {directChildren.length === 0 ? (
-              <div style={{ fontSize: 11.5, opacity: 0.88 }}>
-                Leaf container (0 child containers).
-              </div>
-            ) : (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, maxHeight: 120, overflowY: 'auto' }}>
-                {directChildren.map((ch) => (
-                  <button
-                    key={ch.id}
-                    type="button"
-                    onClick={() => setSelectedId(ch.id)}
-                    className="monaco-monospace"
-                    style={{
-                      padding: '2px 6px',
-                      borderRadius: 4,
-                      border: '1px solid rgba(128,128,128,0.26)',
-                      background: 'transparent',
-                      color: 'inherit',
-                      fontSize: 10.5,
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {ch.id} · {ch.name}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    );
+  const selectShell = (shellId: string) => {
+    setSelectedShellId(shellId);
+    const found = N07_CANONICAL_SHELLS_29.find((s) => s.shellId === shellId);
+    if (found) setSelectedId(found.uicId);
   };
+
+  const quickOpenItems = useMemo<AtlasQuickOpenItem[]>(
+    () => [
+      ...N07_CANONICAL_SHELLS_29.map((sh) => ({
+        id: `qo:sh:${sh.shellId}`,
+        label: `@${sh.shellId} ${sh.name} (${sh.reactExport})`,
+        detail: `${sh.wave}, container ${sh.uicId}, Rust ${sh.dioxusRs}`,
+        meta: sh.uicId,
+        icon: 'layers-active',
+        category: 'N07 shell',
+        onSelect: () => {
+          selectShell(sh.shellId);
+          setActiveTab('shells29');
+        },
+      })),
+      ...CONTAINERS_727.map((c) => ({
+        id: `qo:uic:${c.id}`,
+        label: `${c.id} ${c.name}`,
+        detail: `${c.tier}, ${c.kind}, inside ${c.inside} (×${c.cardinality})`,
+        meta: `${c.refs} refs`,
+        icon: TIER_META[c.tier]?.icon ?? 'layout',
+        keywords: `${c.domain} ${c.exampleLabel}`,
+        category: c.tier,
+        onSelect: () => {
+          setSelectedId(c.id);
+          setActiveTab('specimen');
+        },
+      })),
+    ],
+    []
+  );
 
   const orphanCount = useMemo(
     () =>
@@ -562,526 +191,668 @@ export default function App() {
     []
   );
 
+  const copySpec = () => copyTextSafe(JSON.stringify(activeContainer, null, 2));
+
+  // ---- Containers: filter toolbar over the full registry table ----
+  const moveSelection = (e: React.KeyboardEvent) => {
+    const i = shownContainers.findIndex((c) => c.id === activeContainer.id);
+    let n = i;
+    if (e.key === 'ArrowDown') n = Math.min(shownContainers.length - 1, i + 1);
+    else if (e.key === 'ArrowUp') n = Math.max(0, i - 1);
+    else if (e.key === 'Home') n = 0;
+    else if (e.key === 'End') n = shownContainers.length - 1;
+    else if (e.key === 'Enter') {
+      e.preventDefault();
+      setActiveTab('specimen');
+      return;
+    } else return;
+    e.preventDefault();
+    if (shownContainers[n]) setSelectedId(shownContainers[n].id);
+  };
+
+  const filterSelect = (label: string, value: string, onChange: (v: string) => void, all: string, options: readonly [string, string][]) => (
+    <select className="ip-select" aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}>
+      <option value="ALL">{all}</option>
+      {options.map(([v, text]) => (
+        <option key={v} value={v}>
+          {text}
+        </option>
+      ))}
+    </select>
+  );
+
+  const matrixPage = (
+    <Page label="Containers">
+      <Toolbar label="Container filters" trailing={<span className="ip-small ip-muted">{filteredContainers.length} match</span>}>
+        <Search label="Filter containers" placeholder="ID, name, kind, parent" value={searchQuery} onChange={setSearchQuery} width="28ch" />
+        {filterSelect('Tier', tierFilter, setTierFilter, 'All tiers', TIERS_7.map((t) => [t, `${t} (${TIER_META[t].expected})`]))}
+        {filterSelect('Domain', domainFilter, setDomainFilter, 'All domains', DOMAINS_32.map((d) => [d, `UIC-${d}`]))}
+        {filterSelect('Kind', kindFilter, setKindFilter, 'All kinds', KINDS_28.map((k) => [k, k]))}
+        <Sep />
+        <IconButton icon="window" label="Open structure of the selected container" shortcut="Enter" onClick={() => setActiveTab('specimen')} />
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        {shownContainers.length === 0 ? (
+          <div className="ip-empty">
+            <p>No container matches these filters.</p>
+          </div>
+        ) : (
+          <table className="ip-table" aria-label="Containers" tabIndex={0} onKeyDown={moveSelection}>
+            <colgroup>
+              <col style={{ width: '6ch' }} />
+              <col style={{ width: '14ch' }} />
+              <col style={{ width: '24%' }} />
+              <col style={{ width: '11ch' }} />
+              <col style={{ width: '15ch' }} />
+              <col />
+              <col style={{ width: '8ch' }} />
+              <col style={{ width: '7ch' }} />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" className="ip-num">#</th>
+                <th scope="col">ID</th>
+                <th scope="col">Container</th>
+                <th scope="col">Tier</th>
+                <th scope="col">Kind</th>
+                <th scope="col">Inside</th>
+                <th scope="col">Count</th>
+                <th scope="col" className="ip-num">Refs</th>
+              </tr>
+            </thead>
+            <tbody>
+              {shownContainers.map((c) => (
+                <tr
+                  key={c.id}
+                  aria-selected={c.id === activeContainer.id}
+                  onClick={() => setSelectedId(c.id)}
+                  onDoubleClick={() => {
+                    setSelectedId(c.id);
+                    setActiveTab('specimen');
+                  }}
+                >
+                  <td className="ip-num ip-muted">{c.num}</td>
+                  <td className="ip-mono">{c.id}</td>
+                  <td title={c.name}>{c.name}</td>
+                  <td className="ip-mono">{c.tier}</td>
+                  <td className="ip-mono">{c.kind}</td>
+                  <td title={c.inside}>{c.inside}</td>
+                  <td className="ip-mono">{c.cardinality}</td>
+                  <td className="ip-num">{c.refs}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+      <Readout
+        label="Containers readout"
+        items={[
+          ['Shown', `${shownContainers.length} of ${filteredContainers.length}`],
+          ['Registry', CONTAINERS_727.length],
+          ['Selected', activeContainer.id],
+        ]}
+      />
+    </Page>
+  );
+
+  // ---- Structure: the workbench map with the owning region marked ----
+  const hl = (uic: string) =>
+    activeContainer.id === uic || activeContainer.parentId === uic || parentChain.some((p) => p.id === uic);
+  const rule = 'var(--ip-layout-border-width) solid var(--ip-border)';
+  const region = (uic: string, bg: string, children: React.ReactNode, style?: React.CSSProperties, fg = 'var(--gui3-wb-foreground)') => {
+    const on = hl(uic);
+    return (
+      <button
+        type="button"
+        className="ip-small"
+        aria-pressed={on}
+        title={`Select ${uic}`}
+        onClick={() => setSelectedId(uic)}
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'flex-start',
+          gap: 'var(--ip-layout-space-1)',
+          minWidth: 0,
+          padding: 'var(--ip-layout-space-2) var(--ip-layout-space-4)',
+          border: 0,
+          borderRadius: 0,
+          font: 'inherit',
+          textAlign: 'left',
+          overflow: 'hidden',
+          cursor: 'pointer',
+          background: on ? 'var(--gui3-wb-list-activeSelectionBackground)' : bg,
+          color: on ? 'var(--gui3-wb-list-activeSelectionForeground)' : fg,
+          ...style,
+        }}
+      >
+        {children}
+      </button>
+    );
+  };
+  const editorGroup = (key: string) => (
+    <div
+      key={key}
+      className="ip-col ip-small"
+      style={{ gap: 'var(--ip-layout-space-1)', padding: 'var(--ip-layout-space-3)', border: 'var(--ip-layout-border-width) dashed var(--ip-focus)' }}
+    >
+      <span className="ip-ellipsis">
+        <span className="ip-mono">{activeContainer.id}</span> {activeContainer.name}
+      </span>
+      <span className="ip-muted ip-ellipsis">
+        {activeContainer.tier}, {activeContainer.kind}, inside {activeContainer.inside}, ×{activeContainer.cardinality}
+      </span>
+    </div>
+  );
+
+  const specimenPage = (
+    <Page label="Structure">
+      <Toolbar label="Structure actions" trailing={<span className="ip-small ip-mono">{activeContainer.id}</span>}>
+        <Segmented<SpecimenState>
+          label="Workbench state"
+          value={specimenState}
+          onChange={setSpecimenState}
+          options={[
+            { value: 'resting', label: 'Resting' },
+            { value: 'focused', label: 'Focused' },
+            { value: 'active-split', label: 'Split editor' },
+          ]}
+        />
+        <Sep />
+        <IconButton
+          icon="multiple-windows"
+          label={auxPreviewOpen ? 'Dock the auxiliary window' : 'Detach an auxiliary window'}
+          pressed={auxPreviewOpen}
+          onClick={() => setAuxPreviewOpen((v) => !v)}
+        />
+        <IconButton icon="copy" label="Copy container spec as JSON" onClick={copySpec} />
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <div className="ip-pad">
+          <div
+            className="ip-canvas"
+            role="group"
+            aria-label="Workbench map"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              border:
+                activeContainer.id === 'UIC-SHL-001' || specimenState === 'focused'
+                  ? 'var(--ip-layout-focus-width) solid var(--ip-focus)'
+                  : rule,
+            }}
+          >
+            {region(
+              'UIC-TTL-001',
+              'var(--gui3-wb-titleBar-activeBackground)',
+              <span className="ip-row" style={{ width: '100%', justifyContent: 'space-between' }}>
+                <span>UIC-TTL-001 Title bar</span>
+                <span className="ip-mono">Command Center (Ctrl+K)</span>
+              </span>,
+              { borderBottom: rule }
+            )}
+            {region('UIC-NTF-005', 'var(--gui3-wb-banner-background, var(--gui3-wb-editorWidget-background))', <span>UIC-NTF-005 Workbench banner</span>, {
+              borderBottom: rule,
+            })}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '6ch 20ch minmax(0, 1fr) 20ch',
+                minHeight: 'calc(var(--ip-density-table-row-height) * 8)',
+              }}
+            >
+              {region(
+                'UIC-NAV-001',
+                'var(--gui3-wb-activityBar-background)',
+                <>
+                  <Icon name="files" />
+                  <Icon name="search" />
+                  <Icon name="source-control" />
+                  <span className="ip-mono">NAV</span>
+                </>,
+                { alignItems: 'center', gap: 'var(--ip-layout-space-4)', borderRight: rule }
+              )}
+              {region(
+                'UIC-SHL-010',
+                'var(--gui3-wb-sideBar-background)',
+                <>
+                  <span className="ip-mono">UIC-SHL-010</span>
+                  <span>Primary side bar</span>
+                </>,
+                { borderRight: rule }
+              )}
+              <div className="ip-col">
+                <div
+                  className="ip-col ip-grow"
+                  style={{
+                    gap: 'var(--ip-layout-space-3)',
+                    padding: 'var(--ip-layout-space-3)',
+                    background: hl('UIC-EDA-001') ? 'var(--gui3-wb-list-inactiveSelectionBackground)' : 'transparent',
+                  }}
+                >
+                  <button
+                    type="button"
+                    className="ip-small"
+                    aria-pressed={hl('UIC-EDA-001')}
+                    onClick={() => setSelectedId('UIC-EDA-001')}
+                    style={{ all: 'unset', cursor: 'pointer' }}
+                  >
+                    <span className="ip-mono">UIC-EDA-001</span> Editor part, {specimenState === 'active-split' ? '2 groups' : '1 group'}
+                  </button>
+                  {specimenState === 'active-split' ? (
+                    <div className="ip-pair">
+                      {editorGroup('a')}
+                      {editorGroup('b')}
+                    </div>
+                  ) : (
+                    editorGroup('a')
+                  )}
+                </div>
+                {region(
+                  'UIC-SHL-011',
+                  'var(--gui3-wb-panel-background)',
+                  <span>
+                    <span className="ip-mono">UIC-SHL-011</span> Bottom panel: Problems, Output, Debug console, Terminal, Ports
+                  </span>,
+                  { borderTop: rule }
+                )}
+              </div>
+              {region(
+                'UIC-SHL-012',
+                'var(--gui3-wb-sideBar-background)',
+                <>
+                  <span className="ip-mono">UIC-SHL-012</span>
+                  <span>Secondary side bar</span>
+                </>,
+                { borderLeft: rule }
+              )}
+            </div>
+            {region(
+              'UIC-STS-001',
+              'var(--gui3-wb-statusBar-background)',
+              <span className="ip-row" style={{ width: '100%', justifyContent: 'space-between' }}>
+                <span>UIC-STS-001 Status bar</span>
+                <span>UIC-SHL-002 Shell layout</span>
+              </span>,
+              undefined,
+              'var(--gui3-wb-statusBar-foreground)'
+            )}
+          </div>
+          {auxPreviewOpen && (
+            <div className="ip-bar" data-sev="info" role="status" style={{ marginTop: 'var(--ip-layout-space-4)' }}>
+              <Icon name="multiple-windows" />
+              <span className="ip-grow">
+                <span className="ip-mono">UIC-SHL-014</span> Auxiliary window, detached and kept in sync through the host bridge.
+              </span>
+              <Button onClick={() => setAuxPreviewOpen(false)}>Dock</Button>
+            </div>
+          )}
+        </div>
+        <Section title={`Ancestors (${parentChain.length})`}>
+          <table className="ip-table" aria-label="Ancestors">
+            <colgroup>
+              <col style={{ width: '7ch' }} />
+              <col style={{ width: '14ch' }} />
+              <col />
+              <col style={{ width: '11ch' }} />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" className="ip-num">Depth</th>
+                <th scope="col">ID</th>
+                <th scope="col">Container</th>
+                <th scope="col">Tier</th>
+              </tr>
+            </thead>
+            <tbody>
+              {parentChain.map((anc, i) => (
+                <tr key={anc.id} aria-selected={anc.id === activeContainer.id} onClick={() => setSelectedId(anc.id)}>
+                  <td className="ip-num">{i}</td>
+                  <td className="ip-mono">{anc.id}</td>
+                  <td>{anc.name}</td>
+                  <td className="ip-mono">{anc.tier}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Section>
+        <Section title={`Children (${directChildren.length})`}>
+          {directChildren.length === 0 ? (
+            <span className="ip-muted ip-small">A leaf container: nothing sits inside it.</span>
+          ) : (
+            <table className="ip-table" aria-label="Children">
+              <colgroup>
+                <col style={{ width: '14ch' }} />
+                <col />
+                <col style={{ width: '15ch' }} />
+                <col style={{ width: '8ch' }} />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Container</th>
+                  <th scope="col">Kind</th>
+                  <th scope="col">Count</th>
+                </tr>
+              </thead>
+              <tbody>
+                {directChildren.map((ch) => (
+                  <tr key={ch.id} onClick={() => setSelectedId(ch.id)}>
+                    <td className="ip-mono">{ch.id}</td>
+                    <td>{ch.name}</td>
+                    <td className="ip-mono">{ch.kind}</td>
+                    <td className="ip-mono">{ch.cardinality}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </Section>
+      </div>
+      <Readout
+        label="Structure readout"
+        items={[
+          ['Tier', activeContainer.tier],
+          ['Kind', activeContainer.kind],
+          ['Depth', parentChain.length - 1],
+          ['Children', directChildren.length],
+          ['State', specimenState],
+        ]}
+      />
+    </Page>
+  );
+
+  // ---- Shells: the 29 N07 shell contracts as a table ----
+  const shownShells = N07_CANONICAL_SHELLS_29.filter((sh) => {
+    if (waveFilter !== 'all' && sh.wave !== waveFilter) return false;
+    const q = shellQuery.trim().toLowerCase();
+    return !q || [sh.shellId, sh.name, sh.uicId, sh.reactExport, sh.dioxusRs, sh.description].some((s) => s.toLowerCase().includes(q));
+  });
+  const promotedCount = N07_CANONICAL_SHELLS_29.filter((s) => s.wave === 'promoted').length;
+
+  const shellsPage = (
+    <Page label="Shells">
+      <Toolbar label="Shell filters">
+        <Segmented<Wave>
+          label="Release"
+          value={waveFilter}
+          onChange={setWaveFilter}
+          options={[
+            { value: 'all', label: 'All' },
+            { value: 'shipped', label: 'Shipped' },
+            { value: 'promoted', label: 'Promoted' },
+          ]}
+        />
+        <Search label="Filter shells" value={shellQuery} onChange={setShellQuery} width="24ch" />
+        <Sep />
+        <IconButton icon="window" label="Open structure of the shell's container" onClick={() => setActiveTab('specimen')} />
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <table className="ip-table" aria-label="N07 shells">
+          <colgroup>
+            <col style={{ width: '8ch' }} />
+            <col style={{ width: '22%' }} />
+            <col style={{ width: '10ch' }} />
+            <col style={{ width: '14ch' }} />
+            <col style={{ width: '20%' }} />
+            <col style={{ width: '16%' }} />
+            <col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Shell</th>
+              <th scope="col">Name</th>
+              <th scope="col">Release</th>
+              <th scope="col">Container</th>
+              <th scope="col">React</th>
+              <th scope="col">Dioxus</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shownShells.map((sh) => (
+              <tr
+                key={sh.shellId}
+                aria-selected={sh.shellId === selectedShellId}
+                onClick={() => selectShell(sh.shellId)}
+                onDoubleClick={() => {
+                  selectShell(sh.shellId);
+                  setActiveTab('specimen');
+                }}
+              >
+                <td className="ip-mono">{sh.shellId}</td>
+                <td>{sh.name}</td>
+                <td>{sh.wave === 'promoted' ? 'Promoted' : 'Shipped'}</td>
+                <td className="ip-mono">{sh.uicId}</td>
+                <td className="ip-mono" title={sh.reactExport}>
+                  {sh.reactExport}
+                </td>
+                <td className="ip-mono">{sh.dioxusRs}</td>
+                <td title={sh.description}>{sh.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Readout
+        label="Shells readout"
+        items={[
+          ['Shown', shownShells.length],
+          ['Shipped', N07_CANONICAL_SHELLS_29.length - promotedCount],
+          ['Promoted', promotedCount],
+          ['Selected', selectedShellId],
+        ]}
+      />
+    </Page>
+  );
+
+  // ---- Coverage: each tier's expected and indexed count ----
+  const coverageRows = TIERS_7.map((t) => ({ t, expected: TIER_META[t].expected, indexed: tierCount(t) }));
+  const failing = coverageRows.filter((r) => r.expected !== r.indexed).length;
+  const passCell = (ok: boolean) => (
+    <span className={`ip-row${ok ? '' : ' ip-sev-error'}`} style={{ gap: 'var(--ip-layout-space-2)' }}>
+      <Icon name={ok ? 'pass' : 'error'} /> {ok ? 'Pass' : 'Off'}
+    </span>
+  );
+  const govcovPage = (
+    <Page label="Coverage">
+      <Toolbar label="Coverage actions" trailing={<span className="ip-small ip-muted">{failing ? `${failing} tiers off` : 'All tiers match'}</span>}>
+        <IconButton
+          icon="copy"
+          label="Copy coverage as JSON"
+          onClick={() => copyTextSafe(JSON.stringify({ orphans: orphanCount, tiers: coverageRows }, null, 2))}
+        />
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <table className="ip-table" aria-label="Coverage by tier">
+          <colgroup>
+            <col style={{ width: '11ch' }} />
+            <col />
+            <col style={{ width: '10ch' }} />
+            <col style={{ width: '10ch' }} />
+            <col style={{ width: '10ch' }} />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col">Holds</th>
+              <th scope="col" className="ip-num">Expected</th>
+              <th scope="col" className="ip-num">Indexed</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {coverageRows.map((r) => (
+              <tr key={r.t}>
+                <td className="ip-mono">{r.t}</td>
+                <td>{TIER_META[r.t].label}</td>
+                <td className="ip-num">{r.expected}</td>
+                <td className="ip-num">{r.indexed}</td>
+                <td>{passCell(r.expected === r.indexed)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Readout
+        label="Coverage readout"
+        items={[
+          ['Indexed', `${CONTAINERS_727.length} of 727`],
+          ['Orphan parents', orphanCount],
+          ['Domains', DOMAINS_32.length],
+          ['Kinds', KINDS_28.length],
+        ]}
+      />
+    </Page>
+  );
+
+  const pages: Record<Tab, React.ReactNode> = { matrix: matrixPage, specimen: specimenPage, shells29: shellsPage, govcov: govcovPage };
+  const parentLink = activeContainer.parentId && !activeContainer.parentId.startsWith('VIRTUAL:') ? activeContainer.parentId : null;
+
   return (
     <AtlasWorkbenchShell
-      atlasId="Atlas-03 · 727 Containers"
-      atlasTitle="GUI3 Atlas-03 — 727 Adopted UI-Containers & 29 N07 Shells v0.13.0"
+      atlasId="atlas-03"
       atlasIcon="layout"
-      packageBadge="@gui3/containers + @gui3/workbench"
-      commandCenterPlaceholder="Search 727 UIC-* containers (UIC-SHL-001, Bottom panel, scrollbar), @N07 shells (29)…"
+      commandCenterPlaceholder="Search containers and @N07 shells"
       activityItems={[
-        { id: 'tiers', icon: 'layout', title: '727 Containers by 7 Tiers', badge: 727 },
-        { id: 'inside', icon: 'list-tree', title: 'Recursive Inside Ownership Tree' },
-        { id: 'domains', icon: 'symbol-namespace', title: '32 UIC-* Domains', badge: 32 },
-        { id: 'shells', icon: 'layers-active', title: '29 N07 Dual-Host Shells (21+8)', badge: 29 },
+        { id: 'tiers', icon: 'layout', title: 'Containers by tier', badge: 727 },
+        { id: 'inside', icon: 'list-tree', title: 'Ownership tree' },
+        { id: 'domains', icon: 'symbol-namespace', title: 'Domains', badge: 32 },
+        { id: 'shells', icon: 'layers-active', title: 'N07 shells', badge: 29 },
       ]}
       activeActivityId={treeMode}
       onSelectActivity={(id) => {
-        const m = id as 'tiers' | 'inside' | 'domains' | 'shells';
-        setTreeMode(m);
-        if (m === 'shells') setActiveTab('shells29');
+        setTreeMode(id as TreeMode);
+        if (id === 'shells') setActiveTab('shells29');
       }}
-      sidebarTitle="727 UI-CONTAINERS EXPLORER"
+      sidebarTitle="Containers"
       sidebarHeaderSlot={
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 3 }}>
-          {[
-            { id: 'tiers' as const, label: 'Tiers' },
-            { id: 'inside' as const, label: 'Tree' },
-            { id: 'domains' as const, label: '32 Dom' },
-            { id: 'shells' as const, label: '29 N07' },
-          ].map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              onClick={() => setTreeMode(m.id)}
-              style={{
-                padding: '3px 4px',
-                borderRadius: 4,
-                border:
-                  treeMode === m.id
-                    ? '1px solid var(--gui3-wb-focusBorder)'
-                    : '1px solid rgba(128,128,128,0.26)',
-                background: treeMode === m.id ? 'rgba(0,120,212,0.22)' : 'transparent',
-                color: 'inherit',
-                fontSize: 10.5,
-                cursor: 'pointer',
-              }}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
+        <Segmented<TreeMode>
+          label="Group by"
+          value={treeMode}
+          onChange={setTreeMode}
+          options={[
+            { value: 'tiers', label: 'Tiers' },
+            { value: 'inside', label: 'Tree' },
+            { value: 'domains', label: 'Domains' },
+            { value: 'shells', label: 'Shells' },
+          ]}
+        />
       }
-      treeFilterPlaceholder="Filter 727 UIC-* IDs, names, domains…"
+      treeFilterPlaceholder="Filter containers"
       treeGroups={treeGroups}
       selectedTreeItemId={treeMode === 'shells' ? `shell:${selectedShellId}` : activeContainer.id}
       onSelectTreeItem={(id) => {
         if (id.startsWith('shell:')) {
-          const shId = id.slice(6);
-          setSelectedShellId(shId);
-          const found = N07_CANONICAL_SHELLS_29.find((s) => s.shellId === shId);
-          if (found) setSelectedId(found.uicId);
+          selectShell(id.slice(6));
           setActiveTab('shells29');
         } else {
           setSelectedId(id);
-          if (activeTab !== 'matrix' && activeTab !== 'specimen') {
-            setActiveTab('specimen');
-          }
+          if (activeTab !== 'matrix' && activeTab !== 'specimen') setActiveTab('specimen');
         }
       }}
-      onPrevItem={() => {
-        const idx = (activeContainer.num - 2 + 727) % 727;
-        setSelectedId(CONTAINERS_727[idx].id);
-      }}
-      onNextItem={() => {
-        const idx = activeContainer.num % 727;
-        setSelectedId(CONTAINERS_727[idx].id);
-      }}
+      onPrevItem={() => setSelectedId(CONTAINERS_727[(activeContainer.num - 2 + 727) % 727].id)}
+      onNextItem={() => setSelectedId(CONTAINERS_727[activeContainer.num % 727].id)}
       editorTabs={[
-        { id: 'matrix', label: '727 Containers Matrix', icon: 'table', badge: filteredContainers.length },
-        { id: 'specimen', label: 'Live Structural Specimen', icon: 'window', badge: activeContainer.id },
-        { id: 'shells29', label: '29 N07 Dual-Host Shells', icon: 'layers-active', badge: '21+8' },
-        { id: 'govcov', label: 'GOV-COV-001 & Reviewer', icon: 'shield-check', badge: 'PASS' },
+        { id: 'matrix', label: 'Containers', icon: 'table', badge: filteredContainers.length },
+        { id: 'specimen', label: 'Structure', icon: 'window' },
+        { id: 'shells29', label: 'Shells', icon: 'layers-active', badge: 29 },
+        { id: 'govcov', label: 'Coverage', icon: 'shield-check' },
       ]}
       activeTabId={activeTab}
-      onSelectTab={(id) => setActiveTab(id as typeof activeTab)}
-      breadcrumbs={[
-        'GUI3-UIUX-Containers',
-        activeContainer.tier,
-        `UIC-${activeContainer.domain}`,
-        `#${activeContainer.num} ${activeContainer.name} (${activeContainer.id})`,
-      ]}
+      onSelectTab={(id) => setActiveTab(id as Tab)}
+      breadcrumbs={['containers', activeContainer.tier, `UIC-${activeContainer.domain}`, activeContainer.id]}
       quickOpenItems={quickOpenItems}
       quickOpenPills={[
-        { label: '@ 29 N07 Shells', prefix: '@N07' },
-        { label: '1-app & 2-region', prefix: 'UIC-SHL' },
+        { label: 'N07 shells', prefix: '@N07' },
+        { label: 'Shell regions', prefix: 'UIC-SHL' },
         { label: 'Scrollbars', prefix: 'scroll' },
-        { label: '7-token (18)', prefix: '7-token' },
+        { label: 'Tokens', prefix: '7-token' },
       ]}
       statusLeftItems={[
-        {
-          icon: 'verified-filled',
-          text: `727 / 727 Adopted · ${orphanCount} Orphans`,
-          onClick: () => setActiveTab('govcov'),
-        },
+        { icon: 'verified-filled', text: `${CONTAINERS_727.length} of 727 indexed, ${orphanCount} orphans`, onClick: () => setActiveTab('govcov') },
       ]}
       statusRightItems={[
-        {
-          icon: 'symbol-structure',
-          text: `${activeContainer.id} (×${activeContainer.cardinality})`,
-          onClick: () => setActiveTab('specimen'),
-        },
+        { icon: 'symbol-structure', text: `${activeContainer.id} ×${activeContainer.cardinality}`, onClick: () => setActiveTab('specimen') },
       ]}
       law009Summary={[
-        '727 / 727 adopted containers indexed (4 + 9 + 204 + 129 + 230 + 133 + 18) across 32 domains & 28 kinds.',
-        '0 unresolved Inside parent links; all 8 planned-v0.12.0 Tier-2 N07 shells promoted to implemented (29 total).',
-        'Dual-host Web React + Rust Dioxus (@gui3/host-bridge) contracts aligned on VS Code 1.150.0 Core.',
+        '727 containers indexed across 7 tiers, 32 domains and 28 kinds.',
+        'Every Inside link resolves to a parent container.',
+        '29 N07 shells: 21 shipped and 8 promoted, each mapped to a container.',
       ]}
       bottomTabs={[
         {
           id: 'gov-drift',
-          label: 'GOV-COV-001 DRIFT & OWNERSHIP GATE (0 ERRORS)',
+          label: 'Coverage gate',
           render: () => (
-            <div className="monaco-monospace" style={{ fontSize: 11.5, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-              {TIERS_7.map((t) => {
-                const cnt = CONTAINERS_727.filter((c) => c.tier === t).length;
-                return (
-                  <span key={t}>
-                    <Icon name="pass-filled" size={12} tone="success" /> {t}: <strong>{cnt}</strong>/{TIER_META[t].expected}
+            <div className="ip-row ip-small" style={{ flexWrap: 'wrap', gap: 'var(--ip-layout-space-5)' }}>
+              {coverageRows.map((r) => (
+                <span key={r.t} className="ip-row" style={{ gap: 'var(--ip-layout-space-2)' }}>
+                  <Icon name={r.expected === r.indexed ? 'pass' : 'error'} />
+                  <span className="ip-mono">{r.t}</span>
+                  <span className="ip-mono">
+                    {r.indexed} of {r.expected}
                   </span>
-                );
-              })}
+                </span>
+              ))}
             </div>
           ),
         },
       ]}
-      inspectorTitle="UIC INSPECTOR"
+      inspectorTitle="Container"
       renderInspector={(notify) => (
         <>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-              <code className="monaco-monospace" style={{ fontSize: 13, fontWeight: 700 }}>
-                {activeContainer.id}
-              </code>
-              <span
-                className="monaco-monospace"
-                style={{
-                  fontSize: 10,
-                  padding: '2px 6px',
-                  borderRadius: 999,
-                  background: 'rgba(0,120,212,0.2)',
-                }}
-              >
-                #{activeContainer.num} · {activeContainer.tier}
-              </span>
-            </div>
-            <div style={{ fontWeight: 600, fontSize: 13, marginTop: 4 }}>{activeContainer.name}</div>
-          </div>
-
-          <dl
-            style={{
-              margin: 0,
-              display: 'grid',
-              gridTemplateColumns: '84px 1fr',
-              rowGap: 5,
-              columnGap: 6,
-              fontSize: 11.5,
-            }}
-          >
-            <dt style={{ opacity: 0.7 }}>Kind</dt>
-            <dd className="monaco-monospace" style={{ margin: 0 }}>{activeContainer.kind}</dd>
-            <dt style={{ opacity: 0.7 }}>Domain</dt>
-            <dd className="monaco-monospace" style={{ margin: 0 }}>{activeContainer.domain}</dd>
-            <dt style={{ opacity: 0.7 }}>Inside</dt>
-            <dd style={{ margin: 0 }}>
-              {activeContainer.parentId && !activeContainer.parentId.startsWith('VIRTUAL:') ? (
+          <Fact label="ID" value={activeContainer.id} />
+          <Fact label="Name" value={activeContainer.name} />
+          <Fact label="Number" value={activeContainer.num} />
+          <Fact label="Tier" value={activeContainer.tier} />
+          <Fact label="Kind" value={activeContainer.kind} />
+          <Fact label="Domain" value={activeContainer.domain} />
+          <Fact
+            label="Inside"
+            value={
+              parentLink ? (
                 <button
                   type="button"
-                  onClick={() => setSelectedId(activeContainer.parentId!)}
-                  style={{
-                    border: 0,
-                    padding: 0,
-                    background: 'transparent',
-                    color: 'var(--gui3-link-fg)',
-                    cursor: 'pointer',
-                    textAlign: 'left',
-                    fontSize: 11.5,
-                  }}
+                  className="ip-tag"
+                  title={`Select ${parentLink}`}
+                  style={{ all: 'unset', cursor: 'pointer', textDecoration: 'underline' }}
+                  onClick={() => setSelectedId(parentLink)}
                 >
-                  {activeContainer.inside} ({activeContainer.parentId})
+                  {activeContainer.inside}
                 </button>
               ) : (
                 activeContainer.inside
-              )}
-            </dd>
-            <dt style={{ opacity: 0.7 }}>Instances ×</dt>
-            <dd className="monaco-monospace" style={{ margin: 0 }}>{activeContainer.cardinality}</dd>
-            <dt style={{ opacity: 0.7 }}>Children</dt>
-            <dd className="monaco-monospace" style={{ margin: 0 }}>{directChildren.length}</dd>
-            <dt style={{ opacity: 0.7 }}>Citations</dt>
-            <dd className="monaco-monospace" style={{ margin: 0 }}>{activeContainer.refs} corpus refs</dd>
-          </dl>
-
-          <div
-            style={{
-              padding: 8,
-              borderRadius: 6,
-              border: '1px solid rgba(128,128,128,0.24)',
-              fontSize: 11,
-            }}
-          >
-            <div style={{ opacity: 0.88, marginBottom: 3 }}>Canonical Source Evidence</div>
-            <a
-              href={activeContainer.exampleUrl}
-              target="_blank"
-              rel="noreferrer"
-              style={{ color: 'var(--gui3-link-fg)', wordBreak: 'break-word' }}
-            >
-              {activeContainer.exampleLabel}
-            </a>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 5 }}>
-            <button
-              type="button"
-              className="gui3-icon-btn"
-              style={{ border: '1px solid rgba(128,128,128,0.3)', padding: '5px 6px', fontSize: 11 }}
-              onClick={() => setActiveTab('specimen')}
-            >
-              <Icon name="eye" size={13} />
-              <span>Live Specimen</span>
-            </button>
-            <button
-              type="button"
-              className="gui3-icon-btn"
-              style={{ border: '1px solid rgba(128,128,128,0.3)', padding: '5px 6px', fontSize: 11 }}
+              )
+            }
+          />
+          <Fact label="Count" value={activeContainer.cardinality} />
+          <Fact label="Children" value={directChildren.length} />
+          <Fact label="Citations" value={activeContainer.refs} unit="refs" />
+          <Fact
+            label="Source"
+            value={
+              <a href={activeContainer.exampleUrl} target="_blank" rel="noreferrer" className="ip-tag">
+                {activeContainer.exampleLabel}
+              </a>
+            }
+          />
+          <span className="ip-row">
+            <Button onClick={() => setActiveTab('specimen')}>Show structure</Button>
+            <Button
               onClick={() => {
-                copyTextSafe(JSON.stringify(activeContainer, null, 2));
-                notify(`Copied ${activeContainer.id} JSON spec`);
+                copySpec();
+                notify(`Copied ${activeContainer.id} as JSON`);
               }}
             >
-              <Icon name="copy" size={13} />
-              <span>Copy Spec</span>
-            </button>
-          </div>
+              Copy JSON
+            </Button>
+          </span>
         </>
       )}
-      renderTabContent={(tabId) => {
-        if (tabId === 'specimen') {
-          return <div style={{ padding: 14 }}>{renderLiveContainerSpecimen(activeContainer)}</div>;
-        }
-
-        if (tabId === 'shells29') {
-          return (
-            <div style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>
-                <Icon name="layers-active" tone="accent" /> 29 Canonical N07 Dual-Host Shells (21 Shipped v0.11.0 + 8 Promoted Tier-2 v0.13.0)
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 10 }}>
-                {N07_CANONICAL_SHELLS_29.map((sh) => {
-                  const promoted = sh.wave.includes('v0.12.0');
-                  const active = sh.shellId === selectedShellId;
-                  return (
-                    <div
-                      key={sh.shellId}
-                      onClick={() => {
-                        setSelectedShellId(sh.shellId);
-                        setSelectedId(sh.uicId);
-                      }}
-                      style={{
-                        padding: 10,
-                        borderRadius: 7,
-                        border: active
-                          ? '1px solid var(--gui3-wb-focusBorder)'
-                          : '1px solid rgba(128,128,128,0.24)',
-                        background: active ? 'rgba(0,120,212,0.12)' : 'transparent',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 5,
-                      }}
-                    >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <strong>{sh.shellId} · {sh.name}</strong>
-                        <span
-                          className="monaco-monospace"
-                          style={{
-                            fontSize: 10,
-                            padding: '1px 6px',
-                            borderRadius: 999,
-                            background: promoted ? 'rgba(115,201,145,0.2)' : 'rgba(128,128,128,0.18)',
-                            color: promoted ? 'var(--gui3-success-fg)' : 'inherit',
-                          }}
-                        >
-                          {promoted ? 'PROMOTED v0.12' : 'v0.11 CORE'}
-                        </span>
-                      </div>
-                      <div style={{ fontSize: 11.5, opacity: 0.8 }}>{sh.description}</div>
-                      <div className="monaco-monospace" style={{ fontSize: 10.5, opacity: 0.78 }}>
-                        React: {sh.reactExport} · Dioxus: {sh.dioxusRs} · {sh.uicId}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        }
-
-        if (tabId === 'govcov') {
-          return (
-            <div style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>
-                <Icon name="shield-check" tone="success" /> GOV-COV-001 727-Container Drift Audit &amp; @gui3/workbench-reviewer Scorecard
-              </div>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
-                <thead>
-                  <tr style={{ borderBottom: '1px solid rgba(128,128,128,0.28)', textAlign: 'left' }}>
-                    <th style={{ padding: '7px 8px' }}>Tier</th>
-                    <th style={{ padding: '7px 8px' }}>Expected</th>
-                    <th style={{ padding: '7px 8px' }}>Indexed</th>
-                    <th style={{ padding: '7px 8px' }}>Orphan Parents</th>
-                    <th style={{ padding: '7px 8px' }}>Gate Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {TIERS_7.map((t) => {
-                    const rows = CONTAINERS_727.filter((c) => c.tier === t);
-                    const exp = TIER_META[t].expected;
-                    return (
-                      <tr key={t} style={{ borderBottom: '1px solid rgba(128,128,128,0.14)' }}>
-                        <td style={{ padding: '7px 8px', fontWeight: 600 }}>{TIER_META[t].label}</td>
-                        <td className="monaco-monospace" style={{ padding: '7px 8px' }}>{exp}</td>
-                        <td className="monaco-monospace" style={{ padding: '7px 8px' }}>{rows.length}</td>
-                        <td className="monaco-monospace" style={{ padding: '7px 8px' }}>0</td>
-                        <td style={{ padding: '7px 8px', color: 'var(--gui3-success-fg)', fontWeight: 600 }}>
-                          PASS
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          );
-        }
-
-        // Default Tab: 727 Containers Matrix
-        return (
-          <div style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {/* Compact 40px Filter Bar */}
-            <div
-              style={{
-                minHeight: 40,
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                gap: 6,
-                padding: '4px 8px',
-                borderRadius: 6,
-                border: '1px solid rgba(128,128,128,0.24)',
-                background: 'var(--gui3-wb-sideBar-background)',
-              }}
-            >
-              <div
-                style={{
-                  flex: '1 1 180px',
-                  height: 28,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  padding: '0 8px',
-                  borderRadius: 4,
-                  border: '1px solid var(--gui3-wb-input-border, rgba(128,128,128,0.3))',
-                  background: 'var(--gui3-wb-input-background)',
-                }}
-              >
-                <Icon name="search" size={14} />
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Filter 727 containers by UIC-* ID, name, kind, parent, VS Code ref…"
-                  aria-label="Filter 727 containers"
-                  style={{
-                    flex: 1,
-                    border: 0,
-                    outline: 'none',
-                    background: 'transparent',
-                    color: 'var(--gui3-wb-input-foreground)',
-                    fontSize: 12,
-                  }}
-                />
-              </div>
-
-              <select
-                aria-label="Filter by tier"
-                value={tierFilter}
-                onChange={(e) => setTierFilter(e.target.value)}
-                style={{
-                  height: 28,
-                  padding: '0 6px',
-                  borderRadius: 4,
-                  border: '1px solid rgba(128,128,128,0.3)',
-                  background: 'var(--gui3-wb-dropdown-background, var(--gui3-wb-input-background))',
-                  color: 'inherit',
-                  fontSize: 11.5,
-                }}
-              >
-                <option value="ALL">All 7 Tiers (727)</option>
-                {TIERS_7.map((t) => (
-                  <option key={t} value={t}>
-                    {t} ({TIER_META[t].expected})
-                  </option>
-                ))}
-              </select>
-
-              <select
-                aria-label="Filter by domain"
-                value={domainFilter}
-                onChange={(e) => setDomainFilter(e.target.value)}
-                style={{
-                  height: 28,
-                  padding: '0 6px',
-                  borderRadius: 4,
-                  border: '1px solid rgba(128,128,128,0.3)',
-                  background: 'var(--gui3-wb-dropdown-background, var(--gui3-wb-input-background))',
-                  color: 'inherit',
-                  fontSize: 11.5,
-                }}
-              >
-                <option value="ALL">All 32 Domains</option>
-                {DOMAINS_32.map((d) => (
-                  <option key={d} value={d}>
-                    UIC-{d}-*
-                  </option>
-                ))}
-              </select>
-
-              <select
-                aria-label="Filter by kind"
-                value={kindFilter}
-                onChange={(e) => setKindFilter(e.target.value)}
-                style={{
-                  height: 28,
-                  padding: '0 6px',
-                  borderRadius: 4,
-                  border: '1px solid rgba(128,128,128,0.3)',
-                  background: 'var(--gui3-wb-dropdown-background, var(--gui3-wb-input-background))',
-                  color: 'inherit',
-                  fontSize: 11.5,
-                }}
-              >
-                <option value="ALL">All 28 Kinds</option>
-                {KINDS_28.map((k) => (
-                  <option key={k} value={k}>
-                    {k}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div style={{ maxHeight: 460, overflow: 'auto', borderRadius: 6, border: '1px solid rgba(128,128,128,0.24)' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
-                <thead
-                  style={{
-                    position: 'sticky',
-                    top: 0,
-                    background: 'var(--gui3-wb-sideBar-background)',
-                    borderBottom: '1px solid rgba(128,128,128,0.3)',
-                  }}
-                >
-                  <tr style={{ textAlign: 'left', height: 28 }}>
-                    <th style={{ padding: '0 8px' }}>#</th>
-                    <th style={{ padding: '0 8px' }}>ID</th>
-                    <th style={{ padding: '0 8px' }}>Container</th>
-                    <th style={{ padding: '0 8px' }}>Tier</th>
-                    <th style={{ padding: '0 8px' }}>Kind</th>
-                    <th style={{ padding: '0 8px' }}>Inside (Owning Parent)</th>
-                    <th style={{ padding: '0 8px' }}>×</th>
-                    <th style={{ padding: '0 8px' }}>Refs</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredContainers.slice(0, 260).map((c) => {
-                    const isSel = c.id === activeContainer.id;
-                    return (
-                      <tr
-                        key={c.id}
-                        onClick={() => setSelectedId(c.id)}
-                        onDoubleClick={() => {
-                          setSelectedId(c.id);
-                          setActiveTab('specimen');
-                        }}
-                        style={{
-                          height: 27,
-                          cursor: 'pointer',
-                          background: isSel
-                            ? 'var(--gui3-wb-list-activeSelectionBackground, rgba(0,120,212,0.22))'
-                            : 'transparent',
-                          borderBottom: '1px solid rgba(128,128,128,0.12)',
-                        }}
-                      >
-                        <td className="monaco-monospace" style={{ padding: '0 8px', opacity: 0.88 }}>{c.num}</td>
-                        <td className="monaco-monospace" style={{ padding: '0 8px', fontWeight: 600, whiteSpace: 'nowrap' }}>{c.id}</td>
-                        <td style={{ padding: '0 8px', fontWeight: 500 }}>{c.name}</td>
-                        <td className="monaco-monospace" style={{ padding: '0 8px', fontSize: 11 }}>{c.tier}</td>
-                        <td className="monaco-monospace" style={{ padding: '0 8px', fontSize: 11 }}>{c.kind}</td>
-                        <td style={{ padding: '0 8px', fontSize: 11.5, opacity: 0.85 }}>{c.inside}</td>
-                        <td className="monaco-monospace" style={{ padding: '0 8px', fontSize: 11 }}>{c.cardinality}</td>
-                        <td className="monaco-monospace" style={{ padding: '0 8px', fontSize: 11 }}>{c.refs}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-            <div style={{ fontSize: 11, opacity: 0.88 }}>
-              Showing {Math.min(260, filteredContainers.length)} of {filteredContainers.length} matching containers (double-click any row or click <strong>Live Structural Specimen</strong> to inspect interactive layout).
-            </div>
-          </div>
-        );
-      }}
+      fillEditor
+      renderTabContent={(tabId) => pages[tabId as Tab] ?? matrixPage}
     />
   );
 }

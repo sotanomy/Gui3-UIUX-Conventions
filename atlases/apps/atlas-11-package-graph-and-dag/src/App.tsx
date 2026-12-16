@@ -1,159 +1,365 @@
 import React, { useMemo, useState } from 'react';
 import { AtlasWorkbenchShell } from '../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell';
 import { copyTextSafe } from '../../../../packages/gui3-atlas-framework/core/CoreIcon';
+import { Button, Fact, IconButton, Page, Readout, Search, Sep, Toolbar } from '../../../../packages/gui3-atlas-framework/core/inside-page';
 import type { AtlasQuickOpenItem, AtlasTreeGroup } from '../../../../packages/gui3-atlas-framework/core/types';
-import { GUI3_PACKAGES_23 } from './packages23GraphPacked';
+import { GUI3_PACKAGES_23, type Gui3PackageNode } from './packages23GraphPacked';
 
-const CATALOG_PKGS = [{"name": "@gui3/atlas-framework", "version": "0.13.0", "status": "Selected working alpha", "directory": "packages/gui3-atlas-framework", "approvedPin": null, "packageSha256": "586562476e5bc697260705d6d72266336146de9b8f0f2bba7ca4419ea925950c", "publicExports": [".", "./bars", "./casebook", "./component-atlas", "./contracts/01-workbench-contract.json", "./contracts/02-engineering-contract.json", "./contracts/03-workbench-bars-contract.json", "./core", "./core/CoreIcon", "./core/atlasNavigation", "./core/sizeTokens", "./core/sovereignThemeTokens", "./core/types", "./core/workbench.css", "./core/workbenchMechanics", "./package.json", "./registry", "./specimens/engineering", "./specimens/workbench", "./styles.css", "./workbench-1150"], "gui3Peers": {"@gui3/tokens": "0.4.0 || 0.13.0", "@gui3/ux-core": "0.1.0 || 0.13.0"}, "selectionRecord": {"accountableRole": "Atlas Framework owner", "demonstratedUse": "The register draft, dialog focus return and track-settings examples passed. The React source tab exposed the code and returned to live preview offline.", "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"}, "packedTarSha256": "b4a9174ed81fe195b62dd4ed08327a72ecc308a8cab45de8e451dd4183b4762c", "packedSha256": "b538ea7eeb89b97ee7683896a8f6f1d32b48e0731bfee1272c5b1963183c4279"}, {"name": "@gui3/charts", "version": "0.13.0", "status": "Mature pin", "directory": "packages/gui3-charts", "approvedPin": "0.13.0", "packageSha256": "c549f18e24f04291b8a01a5378e7f377bbba4244adce6e1fe1bb89c9b45c925c", "publicExports": [".", "./AreaChart", "./BarChart", "./Heatmap", "./LineChart", "./ScatterChart", "./Sparkline", "./echarts-options", "./node.graph.json", "./package.json", "./registry", "./registry/charts.registry.json", "./registry/charts.registry.schema.json", "./registry/node.graph.schema.json", "./styles.css"], "gui3Peers": {"@gui3/tokens": "0.4.0 || 0.13.0", "@gui3/ux-core": "0.1.0 || 0.13.0", "@gui3/primitives": "0.1.0-alpha.2 || 0.13.0", "@gui3/containers": "0.1.0-alpha.3"}, "node": "N11", "selectionRecord": {"accountableRole": "N11 owner + release coordinator", "demonstratedUse": "In offline Chromium, the Table control exposed the first 64 samples of the 50,000-sample LineChart with three rail values and point IDs. Native rendering and physical cadence have separate gates.", "evidenceUrl": "https://drive.google.com/file/d/1oinnZyogfVR8USxys_H4BPlv-GLcNa-l/view", "hostCompatibility": "Charts 0.1.0 requires Containers alpha.3 exactly in a shared host."}, "packedTarSha256": "75660b4f26c299c0c6370800484566ba77af82c3a91d6bd7fa8bbbea39647d91", "packedSha256": "0b994076f78bc8c2db192ee94b8c117142b5076f86801ae4b46a43789bc08668"}, {"name": "@gui3/containers", "version": "0.13.0", "status": "Selected working alpha", "directory": "packages/gui3-containers", "approvedPin": null, "packageSha256": "634a9cb25eadbf68e1514e3e6b65294551e8448a45bafe28279d4b0b1fc8f926", "publicExports": [".", "./package.json", "./registry", "./registry/containers.registry.json", "./styles.css"], "gui3Peers": {"@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2 || 0.13.0", "@gui3/tokens": "^0.4.0 || 0.13.0", "@gui3/ux-core": "^0.1.0 || 0.13.0"}, "node": "N07", "selectionRecord": {"accountableRole": "N07 owner", "demonstratedUse": "Code-OSS-style vertical group selection and per-group horizontal views, pinning, overflow and keyboard focus. Seven Container Atlas routes passed offline in Chromium and Firefox. 0.2.0 adds the 8 Tier-1 Core Workbench containers (WorkbenchShell, TitleBar, StatusBar, ActivityBar, DockPanel, EditorGroupContainer, ContextMenu/MenuBar, QuickPick) for 21 registered runtime containers.", "evidenceUrl": "https://docs.google.com/document/d/1CAQfL3vp_FFs8Dt3G3VrCGPFemAauZd0/edit?usp=drivesdk&ouid=111787059483450456582&rtpof=true&sd=true", "hostCompatibility": "Standalone consumers use 0.2.0. Shared workbenches with Charts, Tree, Table or Forms continue to use the untouched compatibility/gui3-containers-0.1.0-alpha.3."}, "packedTarSha256": "3bc418f075d85a4a3f8e5e4a058a26b4d4fa33e0a0b639d21f17faf5daa81972", "packedSha256": "9f525b126699ac97d056c554a7b7ceca60260adb0dbde6e758802b3bdd57f89d"}, {"name": "@gui3/echarts-offline-bridge", "version": "5.6.2", "status": "Scoped SVG acceptance", "directory": "packages/gui3-echarts-offline-bridge", "approvedPin": null, "packageSha256": "afce9a2ee455003f364bedd0f29891c13c8510d38d9c292b5eb22bf121012f9b", "publicExports": [".", "./package.json"], "gui3Peers": {}, "selectionRecord": {"accountableRole": "N11 integration owner", "demonstratedUse": "Chromium at 320 and 1280 px exercised the SVG cases, accessible table, row 1 History and exact Escape focus return. Canvas F-1c closed in v0.9.0: isolated samples, including 0 between gaps, paint markers in SVG and Canvas.", "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"}, "packedTarSha256": "dafa36ac99dd300bf9624ab8e6cbb5bc710a2301bad12de7336b25abe63c391b", "packedSha256": "9b863c660d3e3d1c33eee365613c7e6f0a5cfdc4a51ff44006a9c45265ad73c3"}, {"name": "@gui3/forms", "version": "0.13.0", "status": "Selected working alpha", "directory": "packages/gui3-forms", "approvedPin": null, "packageSha256": "b264a9379ccf24199c98f757c9fc1797717e412ca98b7891c80d67e43a02f3d6", "publicExports": [".", "./ArrayField", "./HexAddressField", "./InspectorRow", "./NumericField", "./PropertyInspector", "./SchemaForm", "./ValidationSummary", "./package.json", "./registry", "./registry/forms.registry.json", "./schema", "./styles.css", "./validation"], "gui3Peers": {"@gui3/containers": "0.1.0-alpha.2 || 0.1.0-alpha.3", "@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2 || 0.13.0", "@gui3/tokens": "^0.4.0 || 0.13.0", "@gui3/ux-core": "^0.1.0 || 0.13.0"}, "node": "N09", "selectionRecord": {"accountableRole": "N09 owner", "demonstratedUse": "All routes run against supported Containers alpha.3. Strict empty-cache install locked 14 packages. Both browsers exercised field validation, array edits, theme/density and exact hidden-field focus at 320 and 1040 px.", "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk", "hostCompatibility": "Forms alpha.2 accepts Containers alpha.2 or alpha.3. Use alpha.3 for the shared workbench."}, "packedTarSha256": "e858a30d612ad8cc3ba3136f4bbd81b8efe08f1c3823c36a1f99f14103488688", "packedSha256": "1d6d79eb9c89186f6e39d42d7450ea92fd37c3174fa58bcf896c69132ec63e27"}, {"name": "@gui3/lint", "version": "0.13.0", "status": "Mature pin", "directory": "packages/gui3-lint", "approvedPin": "0.13.0", "packageSha256": "ef6cf2f4bd91dd9df81c686464a9ceaee6562a68daff0e891c7298948dd84d51", "publicExports": [".", "./eslint", "./eslint-config", "./registry", "./stylelint", "./stylelint-config"], "gui3Peers": {"@gui3/tokens": "^0.4.0 || ^1.0.0 || 0.13.0", "@gui3/standards": "^0.4.1 || ^1.0.0 || 0.5.0", "@gui3/icons-meta": "*"}, "node": "N04", "selectionRecord": {"accountableRole": "Release coordinator", "demonstratedUse": "Three fixture repairs reproduced six CLI errors dropping to zero. Both browsers exercised six before/after states and keyboard diagnostic targets. The Atlas edition is 1.0.0 for package 0.1.0.", "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"}, "packedTarSha256": "e2290a15b44e6847bae5d2e4003da2c9c3504320a2c168459c68ef59a6bd70ab", "packedSha256": "e4165fcceeecc1a73c1bf3855dbb9b0fb6ba22f1c16d50182d8b07cd322fa4c7"}, {"name": "@gui3/primitives", "version": "0.13.0", "status": "Selected working alpha", "directory": "packages/gui3-primitives", "approvedPin": null, "packageSha256": "2fe4ae5fa609c3d8458a6b1e31e2f8b1ecec86267cad1315ba171d4c45dfc428", "publicExports": [".", "./Badge", "./Button", "./ButtonGroup", "./CloseButton", "./Combobox", "./CopyButton", "./DropdownButton", "./HoverCard", "./IconButton", "./Input", "./Kbd", "./Popover", "./SegmentedButton", "./Select", "./Skeleton", "./SplitButton", "./ToggleButton", "./Tooltip", "./package.json", "./registry", "./registry/primitives.registry.json", "./styles.css"], "gui3Peers": {"@gui3/tokens": "^0.4.0 || 0.13.0", "@gui3/ux-core": "^0.1.0 || 0.13.0"}, "node": "N06", "selectionRecord": {"accountableRole": "N06 owner", "demonstratedUse": "The package-specific Signal Inspector exercised signal selection and pinning, the split command and nested overlays with focus return. Chromium and Firefox each passed 14 cases, including eight automated accessibility scans.", "evidenceUrl": "https://drive.google.com/file/d/1ASJGwxu2F0qy3oz2k1xI7YED6F3zk1dQ/view"}, "packedTarSha256": "cb28b06df71bfb72a0d037ec853e002e55d9de164d85aeb251c4d416660d3cdc", "packedSha256": "1c739f5b4df7e502b837c92c9a6ada801d2a7d306e762a16dd5abda735dc29a5"}, {"name": "@gui3/qa", "version": "0.13.0", "status": "Selected working alpha", "directory": "packages/gui3-qa", "approvedPin": null, "packageSha256": "af1ad29b20490988d6d226d675640e63acfe9f10cdd325222975746991b1fbec", "publicExports": [".", "./a11y", "./browser", "./contrast", "./fixtures", "./geometry", "./host", "./matrix", "./node.graph.json", "./package.json", "./report", "./styles.css", "./visual"], "gui3Peers": {"@gui3/primitives": "0.1.0-alpha.1 || 0.1.0-alpha.2 || ^0.1.0 || 0.13.0", "@gui3/tokens": "^0.4.0 || 0.13.0", "@gui3/ux-core": "^0.1.0 || 0.13.0", "@gui3/icons": "6.5.2 || 6.6.0"}, "node": "N13", "selectionRecord": {"accountableRole": "N13 owner", "demonstratedUse": "All five conformance tabs and the 736 px and 530 px geometry controls worked offline. The historical visual baseline and native M4 checks remain open.", "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"}, "packedTarSha256": "75cc2d81c5ce86d5392683e43e59e2c31e7ed7e5ae97aaacab746143314bc361", "packedSha256": "3d4baf900118f22c4d7de056bb33ec541a3e6371bc20cc1a49634045ec2d0342"}, {"name": "@gui3/standards", "version": "0.5.0", "status": "Mature pin", "directory": "packages/gui3-standards", "approvedPin": "0.5.0", "packageSha256": "5252fa9c5cb109fc12344f560965e40b86a01f73251b55eabde0363f33b80a08", "publicExports": ["./node.graph.json", "./pro-desktop-checklist.json", "./workbench.json"], "gui3Peers": {}, "node": "N01", "selectionRecord": {"accountableRole": "Release coordinator", "demonstratedUse": "Opened the live workbench, filtered the 20 contract metrics to tab height (35 px) and opened command-scope detail in the 27-item desktop checklist.", "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"}, "packedTarSha256": "812a290aeed72b52e25709539f3ce76fa4df7e77c92340b499b943d5acfef380", "packedSha256": "31b459b9ae4158e92a0fa2fd5d7af608f342770a5998b706cf454f75912ab859"}, {"name": "@gui3/table", "version": "0.13.0", "status": "Selected working alpha", "directory": "packages/gui3-table", "approvedPin": null, "packageSha256": "cfb6ca762f6e8dd428ba357ff044205022981558cd0c067ecd6af13ab0e169e7", "publicExports": [".", "./node.graph.json", "./package.json", "./registry/node.graph.schema.json", "./registry/table.registry.json", "./registry/table.registry.schema.json", "./styles.css"], "gui3Peers": {"@gui3/tokens": "0.4.0 || 0.13.0", "@gui3/ux-core": "0.1.0 || 0.13.0", "@gui3/primitives": "0.1.0-alpha.2 || 0.13.0", "@gui3/containers": "0.1.0-alpha.3"}, "node": "N10", "selectionRecord": {"accountableRole": "N10 owner", "demonstratedUse": "The package Atlas passed four offline interactions across the source and capabilities panels and the empty and ready grid. Timing, bundle size, native and manual accessibility checks remain open.", "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk", "hostCompatibility": "Table alpha.2 requires Containers alpha.3 exactly."}, "packedTarSha256": "227c815f0728a0dfcd7bcee0b1f374b9e8dc56ec37b94e66c5be8015584b5bce", "packedSha256": "76217d39e735d1d678fb843b2f473cf729e2f865f07a8c6a8b4456752fc02091"}, {"name": "@gui3/tokens", "version": "0.13.0", "status": "Mature pin", "directory": "packages/gui3-tokens", "approvedPin": "0.13.0", "packageSha256": "328e139353fd61fa409dc4b8a6f50907757dfbdd97a5a4d37181844cc7a4012d", "publicExports": [".", "./geometry.dtcg.json", "./package.json", "./palette.dtcg.json", "./profiles", "./registry", "./registry/tokens.registry.json", "./tokens.css"], "gui3Peers": {}, "node": "N03", "generatedExports": {"dist/index.d.ts": "scripts/build.mjs", "dist/index.mjs": "scripts/build.mjs", "dist/tokens.css": "scripts/build.mjs", "registry/tokens.registry.json": "scripts/build.mjs"}, "selectionRecord": {"accountableRole": "Release coordinator", "demonstratedUse": "Chromium and Firefox exercised four palettes, runtime override and reset, registry filters and 44 px touch density at 320 and 1040 px. Disabled-text contrast remains profile-specific.", "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"}, "packedTarSha256": "72b7e03ba18c1e248ff9bd6116042849eb9cacb0f2dac632910e7611f014d3a7", "packedSha256": "023738334137ea651ebfb373107aa19c8100a8851b15a1e3ce05fed9cbf62612"}, {"name": "@gui3/tree", "version": "0.13.0", "status": "Selected working alpha", "directory": "packages/gui3-tree", "approvedPin": null, "packageSha256": "12fb2dd9c6d5ff4b4454522dd15be828aa789ff7d627b3be029cd4b67026f7e7", "publicExports": [".", "./node.graph.json", "./package.json", "./registry", "./registry/tree.registry.json", "./styles.css"], "gui3Peers": {"@gui3/ux-core": "0.1.0 || 0.13.0", "@gui3/primitives": "0.1.0-alpha.2 || 0.13.0", "@gui3/containers": "0.1.0-alpha.3"}, "node": "N08", "selectionRecord": {"accountableRole": "N08 owner", "demonstratedUse": "The 50,000-row Tree exercised keyboard navigation, selection and virtual row windows in both browsers. The independent replay reached 2,880 targets. Sustained target-hardware frame timing remains open.", "evidenceUrl": "https://drive.google.com/file/d/1ut0P0SBTnzGjHmS9nD14AHJSOUMHeAxd/view", "hostCompatibility": "Tree alpha.1 requires Containers alpha.3 exactly."}, "packedTarSha256": "49d300422d473e8802fd708030c4d70122905b263a2c5a464280b0c0f8d9e16e", "packedSha256": "7ec37304aee80280e8fe30e6fde5dde97ac04c2b296104b846de1189e5e59cf2"}, {"name": "@gui3/ux-core", "version": "0.13.0", "status": "Mature pin", "directory": "packages/gui3-ux-core", "approvedPin": "0.13.0", "packageSha256": "44d18fb97ed60fcb12af62bdeb48f6a4c23636354561f7d74b7979c3cfea4fbf", "publicExports": [".", "./dom", "./icons", "./icons/commercial", "./package.json", "./registry", "./registry/ux-core.registry.json"], "gui3Peers": {"@gui3/tokens": "^0.4.0 || 0.13.0", "@gui3/icons": "6.5.2 || 6.6.0"}, "node": "N05", "selectionRecord": {"accountableRole": "Release coordinator", "demonstratedUse": "In offline Chromium, Quick Open exposed the public API search. Escape closed the dialog. The 0.2.0 Atlas kit vendors the exact UX Core 0.1.0 tarball.", "evidenceUrl": "https://drive.google.com/file/d/1HRxXQIJPAFp8lsV5AOYni2URc5-m1erI/view?usp=drivesdk"}, "packedTarSha256": "fb4bf2368dd0f2d8e9620ce54d0a1b20a85bb764f5c9c0c4a523a993db7b5b1d", "packedSha256": "e86dca54278b8b83b6de69aba70c78e840933cb633e57f7006dabc0aa5bb7b43"}, {"name": "@gui3/patterns", "version": "0.13.0", "status": "Selected working alpha", "directory": "packages/gui3-patterns", "approvedPin": null, "publicExports": [".", "./DiffViewerShell", "./EmptyState", "./ErrorBoundary", "./FilterBarLayout", "./LogStreamViewer", "./MasterDetail", "./SettingsShell", "./ToastCenter", "./fixtures", "./node.graph.json", "./package.json", "./registry", "./registry/patterns.registry.json", "./state", "./styles.css"], "gui3Peers": {"@gui3/charts": "0.1.0 || 0.13.0", "@gui3/forms": "0.1.0-alpha.2 || 0.13.0", "@gui3/primitives": "0.1.0-alpha.2 || 0.13.0", "@gui3/table": "0.1.0-alpha.2 || 0.13.0", "@gui3/tokens": "^0.4.0 || 0.13.0", "@gui3/tree": "0.1.0-alpha.1 || 0.13.0", "@gui3/ux-core": "^0.1.0 || 0.13.0"}, "selectionRecord": {"accountableRole": "Patterns owner", "demonstratedUse": "v0.9.0 graduates N12 holds H-1 keyboard navigation, H-2 scroll continuity and H-3 host styling: entity ID 0, scroll offset, tree expansion, Escape focus return and four-theme token inheritance pass at 1440, 960 and 320 px in Chromium and Firefox (tests/functional/hold-graduations-v090.test.mjs).", "evidenceUrl": "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/issues/179"}, "node": "N12", "packedTarSha256": "804d07c4a70cfbd259c2d29682efa6f4f1e9da19c073225ea65d95ffd7580957", "packedSha256": "b8720dd72b3d5be9b9b2c51f882c16494048fcbeaf514dcf0d38b98655d65ad5", "packageSha256": "7896f1fc7dd4eaf6694af14c28c490d3c22619908e5a2071b34a59b14c27a2b3"}, {"name": "@gui3/graph", "version": "1.1.0", "status": "Developer candidate", "directory": "packages/gui3-graph", "approvedPin": null, "publicExports": [".", "./graph.json", "./node.graph.json", "./package.json", "./registry", "./registry/graph.registry.json", "./schemas/graph.schema.json", "./schemas/node.graph.schema.json", "./validate-graph"], "gui3Peers": {}, "node": "N00", "selectionRecord": {"accountableRole": "N00 owner", "demonstratedUse": "N00 DAG: graph.json, schemas, validate-graph --strict and gui3-link over all 23 packages. v0.10.0 (milestone 15).", "evidenceUrl": "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/15"}, "packedTarSha256": "3303088fb1b4e4ee827def4e17a6246f728e7aadece8d6e6f2cb44067b666a53", "packedSha256": "230b8db285e02501d780ac7e41ad39af2afe262632796659a6840db9885298f9", "packageSha256": "756c23e6ded4ec1d8711d6dc0cf31ef195d666b5ea7de16332e556a9ea07f1a2"}, {"name": "@gui3/icons", "version": "6.6.0", "status": "Developer candidate", "directory": "packages/gui3-icons", "approvedPin": null, "publicExports": [".", "./font", "./fonts", "./fonts/custom-icons.css", "./fonts/custom-icons.ttf", "./fonts/custom-icons.woff2", "./glyphs.json", "./icon-ids", "./icon.css", "./iconify-atlas.json", "./meta", "./node.graph.json", "./package.json", "./registry", "./registry/icons.registry.json", "./rust/gui3_icon.rs", "./sbom/gui3-icon-atlas-v6.5.0.spdx.json", "./svg", "./tokens/gui3-icon-tokens.dtcg.json"], "gui3Peers": {}, "node": "N02", "selectionRecord": {"accountableRole": "N02 owner", "demonstratedUse": "N02 single icon authority: 1,300 glyphs (1,228 commercial OSS + 72 Marvell), font kit, Gui3Icon/Icon, u32 ICON_ID, SVG paths; ux-core and qa now derive from it. v0.10.0 (milestone 15).", "evidenceUrl": "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/15"}, "packedTarSha256": "69aacfb0893a455ca3efb9bd1f103a0663d8b12f2e60676b8fb9f1cf053ca733", "packedSha256": "9fc551290b04e5ec7ae31ae375bc62fae4bc222994bf4f3045a1e692a297d708", "packageSha256": "e43e14d697a3142319e06ddfba703a0fd1c76c02088a0f68cedd4dfad3e92423"}, {"name": "@gui3/product-icons", "version": "6.6.0", "status": "Developer candidate", "directory": "packages/gui3-product-icons", "approvedPin": null, "publicExports": ["./node.graph.json", "./package.json", "./registry", "./icons-commercial.json", "./product-icon-theme.json"], "gui3Peers": {"@gui3/icons": "6.5.2 || 6.6.0"}, "node": "C03", "selectionRecord": {"accountableRole": "C03 owner", "demonstratedUse": "Code-OSS product icon theme and contributes.icons for the 6.5.2 glyph set; the font is copied from @gui3/icons at build time. v0.10.0 (milestone 15).", "evidenceUrl": "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/15"}, "packedTarSha256": "b8db483399fe1b9db7671d525acf249297518c5d25758ee94684aafc7af8dd36", "packedSha256": "831c9146232f263a84da7bba5ac1a73239435d5c6c5fccd7aa2b3522901cdd31", "packageSha256": "45a5288a7e7468ba5fb26c2261e770ee7d9ac843469699824d8630f864cedc69"}, {"name": "@gui3/gallery", "version": "0.13.0", "status": "Developer candidate", "directory": "packages/gui3-gallery", "approvedPin": null, "publicExports": [".", "./llms-full.txt", "./node.graph.json", "./package.json", "./registry", "./registry/index.registry.json", "./tokens.figma.dtcg.json"], "gui3Peers": {}, "node": "N14", "selectionRecord": {"accountableRole": "N14 owner", "demonstratedUse": "N14 federated registry, npx gui3 add, MCP server, llms-full.txt, Figma DTCG export and the single unified workbench deployed to GitHub Pages. v0.10.0 (milestone 15).", "evidenceUrl": "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/15"}, "packedTarSha256": "4cf9f867267ca3c4574b997ffa898cff35cf69a2627097698690e9f7ff844df4", "packedSha256": "29723f479d10e339181b38d9530f3cb425faa5b5444da8ab240bdf859aee1dd2", "packageSha256": "f7d1615091dd50bfa087528ccdb4c32a982a82823ba882b212d96e75d85da288"}, {"name": "@gui3/host-bridge", "version": "0.13.0", "status": "Developer candidate", "directory": "packages/gui3-host-bridge", "approvedPin": null, "publicExports": [".", "./mock-host", "./node.graph.json", "./package.json", "./registry", "./registry/host-bridge.registry.json", "./scope-css"], "gui3Peers": {"@gui3/icons": "6.5.2 || 6.6.0", "@gui3/tokens": "^0.4.0 || 0.13.0"}, "node": "N15", "selectionRecord": {"accountableRole": "N15 owner", "demonstratedUse": "N15 mountReactRoot(): IDisposable, service hooks, keybinding firewall, ViewPane/EditorPane/AuxiliaryWindow adapters, .gui3-root scoper and mock host. v0.10.0 (milestone 15).", "evidenceUrl": "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/15"}, "packedTarSha256": "990c841424b52ce81549566a22012929e9281358b150f0577591a473bffac339", "packedSha256": "feba738436c78b29b469d06ffd85e09d6445a38b3f941b2f0eeb1fdddee9bcc3", "packageSha256": "6bef22f794b022a963695aa48406ec7761d3d9c6cb6db25f962c7e7c881a65a4"}, {"name": "@gui3/workbench", "version": "0.13.0", "status": "Developer candidate", "directory": "packages/gui3-workbench", "approvedPin": null, "publicExports": [".", "./fork/core-seams.json", "./node.graph.json", "./package.json", "./registry", "./registry/workbench.registry.json", "./seam-audit"], "gui3Peers": {"@gui3/host-bridge": "0.1.0 || 0.13.0"}, "node": "N16", "selectionRecord": {"accountableRole": "N16 owner", "demonstratedUse": "N16 src/vs/workbench/contrib/gui3 contribution and the 95/5 seam audit against Code-OSS 1.140.0 (95.56% owned). v0.10.0 (milestone 15).", "evidenceUrl": "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/15"}, "packedTarSha256": "d21bde7791099b8f6934a91a0736098a7ef00d8c806393371a5cc8ca712c408b", "packedSha256": "57f061c4f7bbd72d761618f2e3d9484a4ca506951a84355e18d8b8154bf3d8fa", "packageSha256": "70218943727fae4b08fcc8651bc78de73f463c667914815109286d6782fede6d"}, {"name": "@gui3/workbench-reviewer", "version": "0.5.0", "status": "Developer candidate", "directory": "packages/gui3-workbench-reviewer", "approvedPin": null, "publicExports": [".", "./contrast", "./data/tokens-registry.json", "./data/workbench.json", "./geometry", "./node.graph.json", "./package.json", "./registry", "./registry/workbench-reviewer.registry.json"], "gui3Peers": {"@gui3/primitives": "0.1.0-alpha.2 || 0.13.0", "@gui3/tokens": "^0.4.0 || 0.13.0"}, "node": "C04", "selectionRecord": {"accountableRole": "C04 owner", "demonstratedUse": "0.4.3 gold-standard review suite: 256-pair contrast (0 below minimum), N01 geometry and guides as an EditorPane. v0.10.0 (milestone 15).", "evidenceUrl": "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/15"}, "packedTarSha256": "f24e118dc3f27af2285e023f69c5abb59ddda2ba59a24a29714e071f128644c6", "packedSha256": "9b61ec152bc82b5fbd66ecb193ec575a4945152c854ab7b0e74839753f79a888", "packageSha256": "86cc59f6e649f80b7b0baba63e9a4e52eaeed416913254eae25aa8ce5ec66429"}, {"name": "@gui3/conventions-coverage", "version": "0.13.0", "status": "Developer candidate", "directory": "packages/gui3-conventions-coverage", "approvedPin": null, "publicExports": [".", "./node.graph.json", "./package.json", "./reference/r5-cases.json", "./registry", "./registry/conventions-coverage.registry.json", "./rules.json"], "gui3Peers": {}, "node": "C05", "selectionRecord": {"accountableRole": "C05 owner", "demonstratedUse": "GOV-COV-001 runner: GUI3-LAW-001..008 each with positive and deliberate-fault cases, and the incremental diff checker. v0.10.0 (milestone 15).", "evidenceUrl": "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/15"}, "packedTarSha256": "fd4af47cb0668c22b5938f1e6404576ed8151db168869327bec9b1c1b7aa4258", "packedSha256": "8fe1c67ef0b8288ff44ab12ffde360fe9fcf9c24082545b8193d368d0041ae92", "packageSha256": "fe432ea2456dd3982962ec812cad405dd57c133efb14c1dd173bc94b0e93b521"}, {"name": "@gui3/design-governance", "version": "0.13.0", "status": "Developer candidate", "directory": "packages/gui3-design-governance", "approvedPin": null, "publicExports": [".", "./node.graph.json", "./package.json", "./policy/controls.json", "./policy/debt.json", "./registry", "./registry/design-governance.registry.json", "./rules"], "gui3Peers": {}, "node": "C06", "selectionRecord": {"accountableRole": "C06 owner", "demonstratedUse": "Six-layer governance verifier, 48-profile matrix and suppression-debt gate; source rules shared with verify:negative. v0.10.0 (milestone 15).", "evidenceUrl": "https://github.com/duongtu-codex/Gui3-UIUX-Conventions/milestone/15"}, "packedTarSha256": "59da227ed3eb92800d2ad5ff3572925d896973b6b71a689cdaedecd881b1718d", "packedSha256": "e4b6de6b82578ad491dec90e399e744d86d302ab7045ccb8b49db727e981f547", "packageSha256": "d2c33510020bbc945cb8dced31805a08fbaab91d780f9b690c50b4cf0a5912af"}];
-const TOTAL_DAG_EDGES = GUI3_PACKAGES_23.reduce((sum, p) => sum + p.deps.length, 0);
-const verOf = (name: string) => CATALOG_PKGS.find((c) => c.name === name)?.version ?? '0.13.0';
+interface CatalogPkg {
+  name: string;
+  version: string;
+  status: string;
+  directory: string;
+  packedSha256: string;
+}
+
+const CATALOG_PKGS: readonly CatalogPkg[] = [
+  {"name":"@gui3/atlas-framework","version":"0.13.0","status":"Selected working alpha","directory":"packages/gui3-atlas-framework","packedSha256":"b538ea7eeb89b97ee7683896a8f6f1d32b48e0731bfee1272c5b1963183c4279"},
+  {"name":"@gui3/charts","version":"0.13.0","status":"Mature pin","directory":"packages/gui3-charts","packedSha256":"0b994076f78bc8c2db192ee94b8c117142b5076f86801ae4b46a43789bc08668"},
+  {"name":"@gui3/containers","version":"0.13.0","status":"Selected working alpha","directory":"packages/gui3-containers","packedSha256":"9f525b126699ac97d056c554a7b7ceca60260adb0dbde6e758802b3bdd57f89d"},
+  {"name":"@gui3/echarts-offline-bridge","version":"5.6.2","status":"Scoped SVG acceptance","directory":"packages/gui3-echarts-offline-bridge","packedSha256":"9b863c660d3e3d1c33eee365613c7e6f0a5cfdc4a51ff44006a9c45265ad73c3"},
+  {"name":"@gui3/forms","version":"0.13.0","status":"Selected working alpha","directory":"packages/gui3-forms","packedSha256":"1d6d79eb9c89186f6e39d42d7450ea92fd37c3174fa58bcf896c69132ec63e27"},
+  {"name":"@gui3/lint","version":"0.13.0","status":"Mature pin","directory":"packages/gui3-lint","packedSha256":"e4165fcceeecc1a73c1bf3855dbb9b0fb6ba22f1c16d50182d8b07cd322fa4c7"},
+  {"name":"@gui3/primitives","version":"0.13.0","status":"Selected working alpha","directory":"packages/gui3-primitives","packedSha256":"1c739f5b4df7e502b837c92c9a6ada801d2a7d306e762a16dd5abda735dc29a5"},
+  {"name":"@gui3/qa","version":"0.13.0","status":"Selected working alpha","directory":"packages/gui3-qa","packedSha256":"3d4baf900118f22c4d7de056bb33ec541a3e6371bc20cc1a49634045ec2d0342"},
+  {"name":"@gui3/standards","version":"0.5.0","status":"Mature pin","directory":"packages/gui3-standards","packedSha256":"31b459b9ae4158e92a0fa2fd5d7af608f342770a5998b706cf454f75912ab859"},
+  {"name":"@gui3/table","version":"0.13.0","status":"Selected working alpha","directory":"packages/gui3-table","packedSha256":"76217d39e735d1d678fb843b2f473cf729e2f865f07a8c6a8b4456752fc02091"},
+  {"name":"@gui3/tokens","version":"0.13.0","status":"Mature pin","directory":"packages/gui3-tokens","packedSha256":"023738334137ea651ebfb373107aa19c8100a8851b15a1e3ce05fed9cbf62612"},
+  {"name":"@gui3/tree","version":"0.13.0","status":"Selected working alpha","directory":"packages/gui3-tree","packedSha256":"7ec37304aee80280e8fe30e6fde5dde97ac04c2b296104b846de1189e5e59cf2"},
+  {"name":"@gui3/ux-core","version":"0.13.0","status":"Mature pin","directory":"packages/gui3-ux-core","packedSha256":"e86dca54278b8b83b6de69aba70c78e840933cb633e57f7006dabc0aa5bb7b43"},
+  {"name":"@gui3/patterns","version":"0.13.0","status":"Selected working alpha","directory":"packages/gui3-patterns","packedSha256":"b8720dd72b3d5be9b9b2c51f882c16494048fcbeaf514dcf0d38b98655d65ad5"},
+  {"name":"@gui3/graph","version":"1.1.0","status":"Developer candidate","directory":"packages/gui3-graph","packedSha256":"230b8db285e02501d780ac7e41ad39af2afe262632796659a6840db9885298f9"},
+  {"name":"@gui3/icons","version":"6.6.0","status":"Developer candidate","directory":"packages/gui3-icons","packedSha256":"9fc551290b04e5ec7ae31ae375bc62fae4bc222994bf4f3045a1e692a297d708"},
+  {"name":"@gui3/product-icons","version":"6.6.0","status":"Developer candidate","directory":"packages/gui3-product-icons","packedSha256":"831c9146232f263a84da7bba5ac1a73239435d5c6c5fccd7aa2b3522901cdd31"},
+  {"name":"@gui3/gallery","version":"0.13.0","status":"Developer candidate","directory":"packages/gui3-gallery","packedSha256":"29723f479d10e339181b38d9530f3cb425faa5b5444da8ab240bdf859aee1dd2"},
+  {"name":"@gui3/host-bridge","version":"0.13.0","status":"Developer candidate","directory":"packages/gui3-host-bridge","packedSha256":"feba738436c78b29b469d06ffd85e09d6445a38b3f941b2f0eeb1fdddee9bcc3"},
+  {"name":"@gui3/workbench","version":"0.13.0","status":"Developer candidate","directory":"packages/gui3-workbench","packedSha256":"57f061c4f7bbd72d761618f2e3d9484a4ca506951a84355e18d8b8154bf3d8fa"},
+  {"name":"@gui3/workbench-reviewer","version":"0.5.0","status":"Developer candidate","directory":"packages/gui3-workbench-reviewer","packedSha256":"9b61ec152bc82b5fbd66ecb193ec575a4945152c854ab7b0e74839753f79a888"},
+  {"name":"@gui3/conventions-coverage","version":"0.13.0","status":"Developer candidate","directory":"packages/gui3-conventions-coverage","packedSha256":"8fe1c67ef0b8288ff44ab12ffde360fe9fcf9c24082545b8193d368d0041ae92"},
+  {"name":"@gui3/design-governance","version":"0.13.0","status":"Developer candidate","directory":"packages/gui3-design-governance","packedSha256":"e4b6de6b82578ad491dec90e399e744d86d302ab7045ccb8b49db727e981f547"},
+];
+
+type Tab = 'dag' | 'digests';
+const PKGS = GUI3_PACKAGES_23;
+const BY_NAME = new Map(PKGS.map((p) => [p.name, p]));
+const short = (name: string) => name.replace('@gui3/', '');
+const verOf = (p: Gui3PackageNode) => CATALOG_PKGS.find((c) => c.name === p.name)?.version ?? p.targetV012;
+const EDGES = PKGS.flatMap((p) => p.deps.filter((d) => BY_NAME.has(d)).map((d) => ({ from: d, to: p.name })));
+const USED_BY = new Map(PKGS.map((p) => [p.name, PKGS.filter((q) => q.deps.includes(p.name)).map((q) => q.name)]));
+
+// Longest-path layering: a package sits one column right of its deepest dependency, so every edge points right.
+function layerGraph() {
+  const layer = new Map<string, number>();
+  const cycles: string[] = [];
+  const visit = (name: string, path: string[]): number => {
+    if (layer.has(name)) return layer.get(name)!;
+    if (path.includes(name)) {
+      cycles.push([...path, name].map(short).join(' > '));
+      return 0;
+    }
+    const deps = (BY_NAME.get(name)?.deps ?? []).filter((d) => BY_NAME.has(d));
+    const l = deps.length ? 1 + Math.max(...deps.map((d) => visit(d, [...path, name]))) : 0;
+    layer.set(name, l);
+    return l;
+  };
+  PKGS.forEach((p) => visit(p.name, []));
+  const columns: string[][] = [];
+  PKGS.forEach((p) => (columns[layer.get(p.name)!] ??= []).push(p.name));
+  columns.forEach((c) => c.sort());
+  return { layer, columns, cycles };
+}
+const { layer: LAYER, columns: COLUMNS, cycles: CYCLES } = layerGraph();
+
+// Drawing units of the graph canvas (SVG user space).
+const COL_W = 220;
+const NODE_W = 180;
+const NODE_H = 28;
+const ROW_H = 40;
+const PAD = 16;
+const HEAD = 32;
+const pos = (name: string) => {
+  const l = LAYER.get(name)!;
+  return { x: PAD + l * COL_W, y: HEAD + COLUMNS[l].indexOf(name) * ROW_H };
+};
+const SVG_W = PAD * 2 + (COLUMNS.length - 1) * COL_W + NODE_W;
+const SVG_H = HEAD + Math.max(...COLUMNS.map((c) => c.length)) * ROW_H + PAD;
+
+function step(name: string, key: string): string | null {
+  const l = LAYER.get(name)!;
+  const i = COLUMNS[l].indexOf(name);
+  if (key === 'ArrowDown') return COLUMNS[l][i + 1] ?? null;
+  if (key === 'ArrowUp') return COLUMNS[l][i - 1] ?? null;
+  if (key === 'Home') return COLUMNS[0][0];
+  if (key === 'End') return COLUMNS[COLUMNS.length - 1].at(-1) ?? null;
+  const next = COLUMNS[l + (key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : 0)];
+  if (!next || next === COLUMNS[l]) return null;
+  return next[Math.min(i, next.length - 1)];
+}
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'dag' | 'digests'>('dag');
+  const [activeTab, setActiveTab] = useState<Tab>('dag');
   const [selectedName, setSelectedName] = useState<string>('@gui3/atlas-framework');
+  const [find, setFind] = useState('');
+  const [onlySelectionEdges, setOnlySelectionEdges] = useState(false);
+  const [digestFilter, setDigestFilter] = useState('');
 
-  const selected = GUI3_PACKAGES_23.find((p) => p.name === selectedName) ?? GUI3_PACKAGES_23[0];
+  const selected = BY_NAME.get(selectedName) ?? PKGS[0];
   const catalogRec = CATALOG_PKGS.find((p) => p.name === selected.name);
+  const dependsOn = selected.deps.filter((d) => BY_NAME.has(d));
+  const usedBy = USED_BY.get(selected.name) ?? [];
+  const q = find.trim().toLowerCase();
+  const matches = (name: string) => !q || name.toLowerCase().includes(q);
 
-  const waves = [0, 1, 2, 3, 4, 5];
   const treeGroups: AtlasTreeGroup[] = useMemo(
     () =>
-      waves.map((w) => {
-        const list = GUI3_PACKAGES_23.filter((p) => p.wave === w);
+      [...new Set(PKGS.map((p) => p.wave))].sort().map((w) => {
+        const list = PKGS.filter((p) => p.wave === w);
         return {
           id: `wave-${w}`,
-          label: `Wave ${w} Packages`,
-          badge: String(list.length),
-          items: list.map((p) => ({
-            id: p.name,
-            label: p.name.replace('@gui3/', ''),
-            icon: 'package',
-            badge: `v${verOf(p.name)}`,
-          })),
+          label: `Wave ${w}`,
+          badge: list.length,
+          items: list.map((p) => ({ id: p.name, label: short(p.name), icon: 'package' })),
         };
       }),
     []
   );
 
-  const quickOpenItems: AtlasQuickOpenItem[] = GUI3_PACKAGES_23.map((p) => ({
+  const quickOpenItems: AtlasQuickOpenItem[] = PKGS.map((p) => ({
     id: p.name,
-    label: `${p.name}@${verOf(p.name)} (Wave ${p.wave})`,
-    detail: (p as any).role || (p as any).summary || verOf(p.name),
+    label: p.name,
+    detail: `Wave ${p.wave}, ${p.deps.length} dependencies`,
     icon: 'package',
     onSelect: () => setSelectedName(p.name),
   }));
 
+  const edgeTone = (e: { from: string; to: string }) =>
+    e.to === selected.name ? 'var(--gui3-wb-charts-blue)' : e.from === selected.name ? 'var(--gui3-wb-charts-orange)' : null;
+  const shownEdges = EDGES.filter((e) => !onlySelectionEdges || edgeTone(e));
+
+  const graphPage = (
+    <Page label="Package graph">
+      <Toolbar
+        label="Graph actions"
+        trailing={
+          <span className="ip-small ip-muted" role="status">
+            {CYCLES.length ? `${CYCLES.length} cycles` : 'No cycles'}
+          </span>
+        }
+      >
+        <Search label="Find package" value={find} onChange={setFind} />
+        <Sep />
+        <IconButton
+          icon="references"
+          label="Show only the edges of the selected package"
+          pressed={onlySelectionEdges}
+          onClick={() => setOnlySelectionEdges((v) => !v)}
+        />
+        <IconButton icon="copy" label="Copy edge list" onClick={() => copyTextSafe(EDGES.map((e) => `${e.to} -> ${e.from}`).join('\n'))} />
+      </Toolbar>
+      <div className="ip-canvas ip-grow">
+        <div className="ip-scroll" style={{ height: '100%' }}>
+          <svg
+            width={SVG_W}
+            height={SVG_H}
+            role="listbox"
+            tabIndex={0}
+            aria-label="Packages by dependency layer"
+            aria-activedescendant={`node-${short(selected.name)}`}
+            onKeyDown={(e) => {
+              const next = step(selected.name, e.key);
+              if (next !== null || e.key.startsWith('Arrow')) e.preventDefault();
+              if (next) setSelectedName(next);
+            }}
+          >
+            {COLUMNS.map((_, l) => (
+              <text key={l} x={PAD + l * COL_W} y={HEAD / 2 + 4} className="ip-small" fill="var(--gui3-wb-descriptionForeground)">
+                Layer {l}
+              </text>
+            ))}
+            {shownEdges.map((e) => {
+              const a = pos(e.from);
+              const b = pos(e.to);
+              const x1 = a.x + NODE_W;
+              const y1 = a.y + NODE_H / 2;
+              const x2 = b.x;
+              const y2 = b.y + NODE_H / 2;
+              const mx = (x1 + x2) / 2;
+              const tone = edgeTone(e);
+              return (
+                <path
+                  key={`${e.from}>${e.to}`}
+                  d={`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`}
+                  fill="none"
+                  stroke={tone ?? 'var(--gui3-wb-charts-lines)'}
+                  strokeWidth={tone ? 2 : 1}
+                  opacity={tone ? 1 : 0.5}
+                />
+              );
+            })}
+            {PKGS.map((p) => {
+              const { x, y } = pos(p.name);
+              const isSel = p.name === selected.name;
+              const tone = dependsOn.includes(p.name)
+                ? 'var(--gui3-wb-charts-blue)'
+                : usedBy.includes(p.name)
+                  ? 'var(--gui3-wb-charts-orange)'
+                  : 'var(--gui3-wb-widget-border, var(--gui3-wb-surface-border))';
+              return (
+                <g
+                  key={p.name}
+                  id={`node-${short(p.name)}`}
+                  role="option"
+                  aria-selected={isSel}
+                  aria-label={`${p.name}, layer ${LAYER.get(p.name)}, ${p.deps.length} dependencies`}
+                  opacity={matches(p.name) ? 1 : 0.35}
+                  onClick={() => setSelectedName(p.name)}
+                  style={{ cursor: 'pointer' }}
+                >
+                  <rect
+                    x={x}
+                    y={y}
+                    width={NODE_W}
+                    height={NODE_H}
+                    rx={3}
+                    fill={isSel ? 'var(--gui3-wb-list-activeSelectionBackground)' : 'var(--gui3-wb-editorWidget-background)'}
+                    stroke={isSel ? 'var(--gui3-wb-focusBorder)' : tone}
+                    strokeWidth={isSel ? 2 : 1}
+                  />
+                  <text
+                    x={x + 8}
+                    y={y + NODE_H / 2 + 4}
+                    className="ip-small ip-mono"
+                    fill={isSel ? 'var(--gui3-wb-list-activeSelectionForeground)' : 'var(--gui3-wb-foreground)'}
+                  >
+                    {short(p.name)}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+      </div>
+      <Readout
+        label="Graph readout"
+        items={[
+          ['Packages', PKGS.length],
+          ['Edges', EDGES.length],
+          ['Selected', short(selected.name)],
+          ['Depends on', dependsOn.length],
+          ['Used by', usedBy.length],
+        ]}
+      />
+    </Page>
+  );
+
+  const df = digestFilter.trim().toLowerCase();
+  const shownDigests = CATALOG_PKGS.filter((p) => !df || p.name.includes(df) || p.packedSha256.startsWith(df));
+  const digestsPage = (
+    <Page label="Package digests">
+      <Toolbar label="Digest actions">
+        <Search label="Filter by name or digest" value={digestFilter} onChange={setDigestFilter} />
+        <Sep />
+        <IconButton
+          icon="copy"
+          label="Copy shown digests"
+          onClick={() => copyTextSafe(shownDigests.map((p) => `${p.packedSha256}  ${p.name}`).join('\n'))}
+        />
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <table className="ip-table" aria-label="Package digests">
+          <thead>
+            <tr>
+              <th scope="col">Package</th>
+              <th scope="col">Version</th>
+              <th scope="col">Status</th>
+              <th scope="col">Packed SHA-256</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shownDigests.map((p) => (
+              <tr key={p.name} aria-selected={p.name === selected.name} onClick={() => setSelectedName(p.name)}>
+                <td className="ip-mono">{p.name}</td>
+                <td className="ip-num">{p.version}</td>
+                <td>{p.status}</td>
+                <td className="ip-mono ip-ellipsis" title={p.packedSha256}>
+                  {p.packedSha256}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Readout label="Digests readout" items={[['Shown', shownDigests.length], ['Total', CATALOG_PKGS.length]]} />
+    </Page>
+  );
+
   return (
     <AtlasWorkbenchShell
       atlasId="atlas-11"
-      atlasTitle="Atlas-11 · @gui3/graph (N00 · 23-Package Wave 0..5 Dependency DAG & SHA-256 Digests)"
       atlasIcon="type-hierarchy-sub"
-      packageBadge="@gui3/graph@1.1.0"
-      commandCenterPlaceholder="@gui3/graph — Inspect 23 @gui3/* packages across Waves 0..5 & reproducible SHA-256 tarballs"
+      commandCenterPlaceholder="Search packages"
       activityItems={[
-        { id: 'dag', label: 'Wave 0..5 Dependency DAG', icon: 'type-hierarchy-sub', badge: '23' },
-        { id: 'digests', label: '2x Reproducible SHA-256 Ledger', icon: 'Verified', badge: '23' },
+        { id: 'dag', title: 'Graph', icon: 'type-hierarchy-sub' },
+        { id: 'digests', title: 'Digests', icon: 'shield' },
       ]}
       activeActivityId={activeTab}
-      onSelectActivity={(id) => setActiveTab(id as 'dag' | 'digests')}
-      sidebarTitle="23 @GUI3/* PACKAGES BY WAVE"
-      treeFilterPlaceholder="Filter 23 packages..."
+      onSelectActivity={(id) => setActiveTab(id as Tab)}
+      sidebarTitle="Packages by wave"
+      treeFilterPlaceholder="Filter packages"
       treeGroups={treeGroups}
       selectedTreeItemId={selected.name}
       onSelectTreeItem={setSelectedName}
       editorTabs={[
-        { id: 'dag', label: 'Wave 0..5 Topological Grid', icon: 'type-hierarchy-sub', badge: '23' },
-        { id: 'digests', label: 'Tarball SHA-256 Catalog', icon: 'shield', badge: String(CATALOG_PKGS.length) },
+        { id: 'dag', label: 'Graph', icon: 'type-hierarchy-sub' },
+        { id: 'digests', label: 'Digests', icon: 'shield' },
       ]}
       activeTabId={activeTab}
-      onSelectTab={(id) => setActiveTab(id as 'dag' | 'digests')}
-      breadcrumbs={['packages', 'gui3-graph', `wave-${selected.wave}`, selected.name]}
-      renderTabContent={(tabId) => {
-        if (tabId === 'digests') {
-          return (
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11.5 }} className="monaco-monospace">
-              <thead>
-                <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--gui3-wb-surface-border)' }}>
-                  <th style={{ padding: 6 }}>Package</th>
-                  <th style={{ padding: 6 }}>Version</th>
-                  <th style={{ padding: 6 }}>Directory</th>
-                  <th style={{ padding: 6 }}>packedSha256 (2x Bit-Identical)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {CATALOG_PKGS.map((p) => (
-                  <tr key={p.name} onClick={() => setSelectedName(p.name)} style={{ cursor: 'pointer', borderBottom: '1px solid rgba(128,128,128,0.14)', background: p.name === selected.name ? 'var(--gui3-wb-list-activeSelectionBackground)' : 'transparent' }}>
-                    <td style={{ padding: 6, fontWeight: 700 }}>{p.name}</td>
-                    <td style={{ padding: 6 }}>{p.version}</td>
-                    <td style={{ padding: 6 }}>{p.directory}</td>
-                    <td style={{ padding: 6 }}>{String(p.packedSha256 || '').slice(0, 24)}…</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          );
-        }
-        return (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div style={{ fontWeight: 700, fontSize: 13 }}>23 Sovereign `@gui3/*` Packages — Strict Acyclic Wave 0 → Wave 5 Build Topology ({TOTAL_DAG_EDGES} Verified Edges)</div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10 }}>
-              {waves.map((w) => (
-                <div key={w} style={{ padding: 10, borderRadius: 6, border: '1px solid var(--gui3-wb-surface-border)', background: 'var(--gui3-wb-sideBar-background)', display: 'flex', flexDirection: 'column', gap: 6 }}>
-                  <div style={{ fontWeight: 700, fontSize: 12, borderBottom: '1px solid rgba(128,128,128,0.2)', paddingBottom: 4 }}>WAVE {w}</div>
-                  {GUI3_PACKAGES_23.filter((p) => p.wave === w).map((p) => {
-                    const isSel = p.name === selected.name;
-                    const isDep = selected.deps.includes(p.name);
-                    return (
-                      <button
-                        key={p.name}
-                        type="button"
-                        onClick={() => setSelectedName(p.name)}
-                        style={{
-                          padding: '6px 8px',
-                          borderRadius: 4,
-                          textAlign: 'left',
-                          cursor: 'pointer',
-                          border: isSel ? '1px solid #58a6ff' : isDep ? '1px solid #50e389' : '1px solid var(--gui3-wb-surface-border)',
-                          background: isSel ? '#0078d4' : isDep ? 'rgba(46,160,67,0.18)' : 'transparent',
-                          color: isSel ? '#fff' : 'inherit',
-                          fontSize: 11.5,
-                        }}
-                      >
-                        <div style={{ fontWeight: 700 }}>{p.name.replace('@gui3/', '')}</div>
-                        <div className="monaco-monospace" style={{ fontSize: 10, opacity: 1 }}>v{verOf(p.name)} · {p.deps.length} deps</div>
-                      </button>
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-      }}
-      inspectorTitle="PACKAGE NODE INSPECTOR"
+      onSelectTab={(id) => setActiveTab(id as Tab)}
+      breadcrumbs={['packages', `wave ${selected.wave}`, short(selected.name)]}
+      fillEditor
+      renderTabContent={(tabId) => (tabId === 'digests' ? digestsPage : graphPage)}
+      inspectorTitle="Package"
       renderInspector={(notify) => (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ fontWeight: 700, fontSize: 13 }}>{selected.name}@{verOf(selected.name)}</div>
-          <div style={{ fontSize: 11.5 }}>{selected.role}</div>
-          <div className="monaco-monospace" style={{ fontSize: 11, padding: 8, borderRadius: 4, background: 'var(--gui3-wb-input-background)', wordBreak: 'break-all' }}>
-            <div>Wave: {selected.wave}</div>
-            <div>Direct Deps ({selected.deps.length}): {selected.deps.join(', ') || 'none (leaf)'}</div>
-            {catalogRec && <div>packedSha256: {catalogRec.packedSha256}</div>}
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              copyTextSafe(JSON.stringify(catalogRec ?? selected, null, 2));
-              notify(`Copied ${selected.name} manifest`);
-            }}
-            style={{ height: 28, borderRadius: 4, border: 0, background: '#0078d4', color: '#fff', fontSize: 12, cursor: 'pointer' }}
-          >
-            Copy Package Manifest JSON
-          </button>
-        </div>
+        <>
+          <Fact label="Name" value={selected.name} />
+          <Fact label="Version" value={verOf(selected)} />
+          <Fact label="Wave" value={selected.wave} />
+          <Fact label="Layer" value={LAYER.get(selected.name)} />
+          <Fact label="Group" value={selected.group} />
+          <Fact label="Status" value={selected.status} />
+          <Fact label="Depends on" value={dependsOn.map(short).join(', ') || 'none'} />
+          <Fact label="Used by" value={usedBy.map(short).join(', ') || 'none'} />
+          <Fact label="Exports" value={selected.publicExports.length} />
+          {catalogRec && <Fact label="Packed SHA-256" value={<span className="ip-ellipsis" title={catalogRec.packedSha256}>{catalogRec.packedSha256}</span>} />}
+          <span className="ip-row">
+            <Button
+              onClick={() => {
+                copyTextSafe(JSON.stringify({ ...selected, ...catalogRec }, null, 2));
+                notify(`Copied ${selected.name} as JSON`);
+              }}
+            >
+              Copy JSON
+            </Button>
+          </span>
+        </>
       )}
-      law009Summary={['[GUI3-LAW-002] Strict 23-package DAG validated by validate-graph.mjs --strict with 0 cycles and 2x bit-identical tarballs.']}
-      bottomTabs={[{ id: 'dag-info', label: 'GRAPH INVARIANTS', render: () => <div className="monaco-monospace" style={{ fontSize: 11.5 }}>23 Nodes · {TOTAL_DAG_EDGES} Directed Edges · 0 Cycles · Active: {selected.name}</div> }]}
+      law009Summary={['Package graph: each package sits one layer right of its deepest dependency, so every edge points right and a cycle would show.']}
+      bottomTabs={[
+        {
+          id: 'edges',
+          label: 'Edges of selection',
+          render: () => (
+            <ul className="ip-list ip-mono" aria-label="Edges of the selected package">
+              {dependsOn.map((d) => (
+                <li key={`d-${d}`}>{`${short(selected.name)} depends on ${short(d)}`}</li>
+              ))}
+              {usedBy.map((u) => (
+                <li key={`u-${u}`}>{`${short(u)} depends on ${short(selected.name)}`}</li>
+              ))}
+            </ul>
+          ),
+        },
+      ]}
       quickOpenItems={quickOpenItems}
     />
   );

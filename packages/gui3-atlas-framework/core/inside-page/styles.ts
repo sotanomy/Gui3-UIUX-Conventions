@@ -251,6 +251,33 @@ export const PAGE_CSS = `
 .ip-nav .ip-list > li { padding-left: var(--ip-layout-space-6); height: var(--ip-density-row-height); }
 .ip-nav .ip-list > li .ip-kbd { margin-left: auto; }
 
+/* Control widths in characters, so a page never writes literal pixel widths. */
+.ip-w-num { width: 10ch; flex: 0 0 auto; }
+.ip-w-short { width: 16ch; flex: 0 0 auto; }
+.ip-w-field { width: 28ch; max-width: 100%; }
+.ip-w-fill { flex: 1 1 auto; width: 100%; min-width: 0; }
+/* A page body that keeps label-column forms readable on a wide editor. */
+.ip-form { max-width: 72ch; }
+
+/* Workbench Side Bar explorer, inspector and panel drawn by the atlas shell. */
+.ip-side { --ip-label-col: var(--ip-layout-label-column-width); display: flex; flex-direction: column; min-height: 0; height: 100%; font-family: var(--ip-type-font-ui); font-size: var(--ip-type-font-size); line-height: var(--ip-type-line-height); color: var(--gui3-wb-foreground); }
+.ip-side .ip-pane-head { text-transform: uppercase; }
+.ip-side-search { padding: var(--ip-layout-space-3) var(--ip-layout-space-4); flex: 0 0 auto; }
+.ip-side-search .ip-search { width: 100%; }
+.ip-xrow {
+  display: flex; align-items: center; gap: var(--ip-layout-space-3); width: 100%;
+  height: var(--ip-density-row-height); padding: 0 var(--ip-layout-space-4);
+  border: 0; background: transparent; color: inherit; font: inherit; text-align: left; white-space: nowrap; cursor: default;
+}
+.ip-xrow.ip-xleaf { padding-left: calc(var(--ip-layout-space-4) + var(--ip-layout-indent-size)); }
+.ip-xrow.ip-xgroup { font-weight: 600; }
+.ip-xrow:hover { background: var(--gui3-wb-list-hoverBackground); }
+.ip-xrow[aria-selected="true"] { background: var(--gui3-wb-list-activeSelectionBackground); color: var(--gui3-wb-list-activeSelectionForeground); }
+.ip-xrow:focus-visible { outline: var(--ip-layout-focus-width) solid var(--ip-focus); outline-offset: -1px; }
+.ip-count { margin-left: auto; padding-left: var(--ip-layout-space-3); font-family: var(--ip-type-font-mono); font-size: var(--ip-type-font-size-small); color: var(--ip-muted); font-variant-numeric: tabular-nums; }
+.ip-side-body { padding: var(--ip-layout-space-4); display: flex; flex-direction: column; gap: var(--ip-layout-space-4); overflow: auto; min-height: 0; }
+.ip-notice { font-size: var(--ip-type-font-size-small); color: var(--gui3-wb-textLink-foreground); }
+
 /* Page notes in the secondary Side Bar. */
 .ip-notes { display: flex; flex-direction: column; gap: var(--ip-layout-space-4); font-size: var(--ip-type-font-size-small); }
 .ip-notes h3 { margin: 0; font-size: var(--ip-type-font-size); font-weight: 600; }

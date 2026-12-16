@@ -16,7 +16,9 @@ export type IconTone = 'inherit' | 'accent' | 'marvell' | 'muted' | 'success' | 
 export interface AtlasActivityItem {
   readonly id: string;
   readonly icon: string;
-  readonly title: string;
+  readonly title?: string;
+  /** Older atlases name the item `label`; either one is shown. */
+  readonly label?: string;
   readonly badge?: string | number;
 }
 
@@ -32,7 +34,8 @@ export interface AtlasTreeLeaf {
 
 export interface AtlasTreeGroup {
   readonly id: string;
-  readonly title: string;
+  readonly title?: string;
+  readonly label?: string;
   readonly badge?: string | number;
   readonly items: readonly AtlasTreeLeaf[];
 }
@@ -47,12 +50,13 @@ export interface AtlasEditorTab {
 export interface AtlasQuickOpenItem {
   readonly id: string;
   readonly label: string;
-  readonly detail: string;
+  readonly detail?: string | number;
+  readonly badge?: string | number;
   readonly meta?: string;
   readonly icon: string;
   readonly tone?: IconTone;
   readonly keywords?: string;
-  readonly category: string;
+  readonly category?: string;
   readonly onSelect: () => void;
 }
 
