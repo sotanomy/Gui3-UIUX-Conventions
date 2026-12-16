@@ -35,6 +35,32 @@ jobs:
       - run: npm test
       - run: git diff --exit-code
 
+  browsers:
+    # The Chromium and Firefox suites, on the same runners as the source checks, so no PR lands untested in a browser.
+    name: Browser suites (Chromium and Firefox)
+    runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Install Chromium and Firefox
+        shell: bash
+        run: |
+          if [ "${RUNNER_ENVIRONMENT:-github-hosted}" = "github-hosted" ]; then
+            npx playwright install --with-deps chromium firefox
+          else
+            npx playwright install chromium firefox  # self-hosted: no sudo apt
+          fi
+      - run: npm run verify:separated-atlases
+      - run: npm run test:pages
+      - run: npm run verify:workbench
+      - run: npm run verify:dom-journeys
+
   build:
     name: Build and pack Tokens
     runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
