@@ -308,6 +308,28 @@
           "avoid": "Labels use 9, 10 and 11 px literals and headings grow to 16 px or more inside a panel.",
           "prefer": "Use font-size-small (12) for labels, cells, menus and readouts and font-size (13) for text and section titles. Show numbers in the mono font with tabular figures, right-aligned. Add an N03 caption role before going below 12 px.",
           "verify": "Search the page's styles for font sizes. Each comes from a --gui3-font-* role, and two numbers of different widths line up on their decimal point in a column."
+        },
+        {
+          "id": "page-states",
+          "title": "A blank page while it loads, is empty or fails",
+          "avoid": "The data plane stays white while a query runs, shows nothing when a filter matches no rows, and replaces the whole page with a full-screen error when one source fails.",
+          "prefer": "Keep the page toolbar and column headers in place for every state. Loading shows a 2 px progress line under the toolbar after a short delay, empty states say why in one line inside the data plane with one text command such as Clear filter, and a failed source shows an inline error bar with Retry while the rows that did load stay usable.",
+          "verify": "Throttle the data source, then clear it and make it fail. In each state the toolbar and headers keep their position, keyboard focus stays on the control that started the change, and a screen reader hears the state from a status region."
+        },
+        {
+          "id": "page-overlay-geometry",
+          "title": "Menus, dialogs and tooltips sized by hand",
+          "avoid": "Each page sets its own menu width, dialog button widths follow their labels, and tooltips stretch across the window or appear the moment the pointer passes over a control.",
+          "prefer": "Size overlays from the layout tokens: menus at least --gui3-menu-min-width (200 px) so shortcuts align, dialog footer buttons at least --gui3-dialog-button-min-width (84 px) so they share one width, tooltips up to --gui3-tooltip-max-width (320 px) before they wrap, and show a tooltip after --gui3-tooltip-delay (500 ms) on hover or keyboard focus. Inspector labels use --gui3-label-column-width (112 px) and canvas rulers --gui3-ruler-size (18 px).",
+          "verify": "Open a context menu, a confirm dialog and a long tooltip on a page. Measure the menu width, both dialog buttons and the tooltip width, then focus a control by keyboard and time the tooltip. Search the page source for literal pixel widths on these overlays.",
+          "exception": "A menu may grow past the minimum for a long item, and a tooltip for an error message may stay open until dismissed."
+        },
+        {
+          "id": "page-list-editing",
+          "title": "A list that only the mouse can edit",
+          "avoid": "Rows are renamed by double-click only, reordered only by dragging a grip, and removed from a hover-only trash icon.",
+          "prefer": "Give an editable list one tab stop with arrow-key selection, F2 to rename in place with Enter and Escape, Delete to remove, and Ctrl+] and Ctrl+[ (or Alt+Up and Alt+Down) to move the selected row. Keep the drag grip as a second route and announce each move in a status region.",
+          "verify": "With the keyboard alone, rename a row, move it three places, delete it and undo. The list keeps one tab stop, focus stays on the moved row, and the announced position matches the visible order."
         }
       ]
     }

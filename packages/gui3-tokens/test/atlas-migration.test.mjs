@@ -8,7 +8,9 @@ const registry = await read('registry/tokens.registry.json');
 const lock = await read('tokens/icon-atlas.lock.json');
 
 test('0.4 retains the 95 prior public names, host mappings, geometry, high-contrast and forced-color behavior', () => {
-  const additions = ['success-fg','disabled-fg','syntax-keyword-fg','syntax-string-fg','syntax-comment-fg'];
+  const additions = ['success-fg','disabled-fg','syntax-keyword-fg','syntax-string-fg','syntax-comment-fg',
+    // 0.13 inside-page geometry (Atlas 19).
+    'label-column-width','dialog-button-min-width','menu-min-width','tooltip-max-width','ruler-size','tooltip-delay'];
   // The dense page density is an additive mode; the prior modes keep their values.
   const priorModes = ({dense, ...rest}) => rest;
   const baseline = registry.tokens.filter(t => !additions.includes(t.name))

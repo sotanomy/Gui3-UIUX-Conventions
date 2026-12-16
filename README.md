@@ -13,7 +13,7 @@
 
 | Top-Level Directory | Single Responsibility | Key Contents |
 | :--- | :--- | :--- |
-| `atlases/` | **20 Separated Standalone `1.150.0` Atlases** | `atlases/apps/*` (20 independent Vite/React apps), `atlases/dist/*.html` (20 zero-CDN bundles), `atlases/scripts/`, `atlases/site/` |
+| `atlases/` | **21 Separated Standalone `1.150.0` Atlases** | `atlases/apps/*` (21 independent Vite/React apps), `atlases/dist/*.html` (21 zero-CDN bundles), `atlases/scripts/`, `atlases/site/` |
 | `packages/` | **23 Sovereign `@gui3/*` Packages** | `@gui3/atlas-framework` (`./workbench-1150` Track 02 base), `@gui3/icons@6.6.0`, `@gui3/table`, `@gui3/containers`, `@gui3/charts`, etc. |
 | `catalogs/` | **727 `UIC-*` Container Catalog** | `catalogs/uiux-containers/` (`containers-index.json`, `727` adopted containers, `29/29` Dual-Host N07 shells) |
 | `tools/` | **Build, Layout, Pages, Governance & RAG** | `tools/build/`, `tools/repository/restructure-v0140.mjs`, `tools/pages/`, `tools/governance/`, `tools/rag/`, `tools/workflows/` |
@@ -30,13 +30,13 @@
 | :---: | :---: |
 | ![GUI3 Suite Hub — Light 2026](./docs/assets/screenshots/v0130-atlas-00-suite-hub-light-2026.png) | ![GUI3 Capture-Phase Ctrl+K Quick Open](./docs/assets/screenshots/v0130-atlas-01-quick-open-ctrl-k.png) |
 
-## 20 Separated Standalone Atlas-Gui3-* Demos on `@gui3/atlas-framework/workbench-1150` (Zero Merged Monolith)
+## 21 Separated Standalone Atlas-Gui3-* Demos on `@gui3/atlas-framework/workbench-1150` (Zero Merged Monolith)
 
 Each demo is its own Vite + React + TypeScript app under `atlases/apps/*` and its own zero-CDN HTML bundle under `atlases/dist/`. They share only the Track 02 workbench base and link to each other through `Ctrl+K` Quick Open (`Open Separated Atlas: ...`).
 
 | Route | Domain | Standalone bundle (`atlases/dist/`) | Highlights |
 | :--- | :--- | :--- | :--- |
-| [`/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/) | Suite Directory | `Atlas-Gui3-Suite-Directory.html` | indexes and launches all 20 separated demos |
+| [`/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/) | Suite Directory | `Atlas-Gui3-Suite-Directory.html` | indexes and launches all 21 separated demos |
 | [`/atlases/workbench-1150/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/atlases/workbench-1150/) | Workbench 1.150.0 Base | `Atlas-Gui3-Workbench-1150-Base.html` | pure Track 02 Desktop, Web and Agents reference base |
 | [`/atlases/icons/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/atlases/icons/) | `@gui3/icons@6.6.0` (N02) | `Atlas-Gui3-Icons.html` | 1,300 sovereign Codicons, Ctrl+K glyph search, 16×16 UPM loupe |
 | [`/atlases/product-icons/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/atlases/product-icons/) | `@gui3/product-icons@6.6.0` (N03) | `Atlas-Gui3-Product-Icons.html` | 75 collections, 10 Silicon/EDA file-type fixtures, iconDefinitions lab |
@@ -56,6 +56,7 @@ Each demo is its own Vite + React + TypeScript app under `atlases/apps/*` and it
 | [`/atlases/governance-qa/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/atlases/governance-qa/) | `@gui3/design-governance`, `@gui3/standards`, `@gui3/conventions-coverage` | `Atlas-Gui3-Governance-and-Laws.html` | GUI3-LAW-001..010 verifier, GOV-COV-001 fault simulator |
 | [`/atlases/rtl-waveforms/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/atlases/rtl-waveforms/) | Silicon/EDA RTL Waveform Studio | `Atlas-Gui3-RTL-Waveform-Studio.html` | AXI4 / CHI-F / UCIe multi-lane cycle cursor and timing delta ruler |
 | [`/atlases/serdes-eye/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/atlases/serdes-eye/) | 448G PAM6 SERDES Eye Studio | `Atlas-Gui3-SERDES-Eye-Analyzer.html` | 5-eye PAM6 contour, FFE/CTLE/DFE tap tuning, bathtub BER |
+| [`/atlases/inside-pages/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/atlases/inside-pages/) | Inside-page conventions (`@gui3/standards`, N03) | `Atlas-Gui3-Inside-Pages.html` | 23 desktop inside pages in six Activity Bar families, page notes with checklist IDs, live density and token table |
 | [`/legacy-workbench/`](https://duongtu-codex.github.io/Gui3-UIUX-Conventions/legacy-workbench/) | Legacy reviewer workbench | (generated) | 66 reviewer docs, 38 GUI3-LAW-010 routes |
 
 ## Atlas Screenshot Gallery (Retina captures of the `v0.13.0` builds; the `v0.14.0` bundles keep the same workbench)

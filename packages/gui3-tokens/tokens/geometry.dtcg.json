@@ -441,6 +441,81 @@
           "modes": {}
         }
       }
+    },
+    "label-column-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 112,
+        "unit": "px"
+      },
+      "$description": "Inside-page label column. Every control in an inspector or property grid starts on this line.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0",
+          "host": [],
+          "modes": {}
+        }
+      }
+    },
+    "dialog-button-min-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 84,
+        "unit": "px"
+      },
+      "$description": "Minimum width of a dialog footer button, so the buttons share one width.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0",
+          "host": [],
+          "modes": {}
+        }
+      }
+    },
+    "menu-min-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 200,
+        "unit": "px"
+      },
+      "$description": "Minimum width of a menu or context menu, leaving room for shortcuts.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0",
+          "host": [],
+          "modes": {}
+        }
+      }
+    },
+    "tooltip-max-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Widest a tooltip grows before it wraps.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0",
+          "host": [],
+          "modes": {}
+        }
+      }
+    },
+    "ruler-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "Thickness of a canvas ruler.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0",
+          "host": [],
+          "modes": {}
+        }
+      }
     }
   },
   "icon": {
@@ -860,6 +935,21 @@
             }
           },
           "host": []
+        }
+      }
+    },
+    "tooltip-delay": {
+      "$type": "duration",
+      "$value": {
+        "value": 500,
+        "unit": "ms"
+      },
+      "$description": "Hover or keyboard-focus delay before a tooltip shows. Reduced motion keeps the delay.",
+      "$extensions": {
+        "org.gui3": {
+          "source": "gui3-workbench-0.1.0",
+          "host": [],
+          "modes": {}
         }
       }
     }

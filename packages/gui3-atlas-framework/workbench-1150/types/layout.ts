@@ -156,7 +156,8 @@ export type ViewPaneKind =
   | 'panel-ports'
   | 'panel-comments'
   | 'aux-chat'
-  | 'controls-showcase';
+  | 'controls-showcase'
+  | 'custom-slot';
 
 export interface ViewPaneDescriptor {
   id: string;

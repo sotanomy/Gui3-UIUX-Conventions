@@ -70,6 +70,8 @@ For a standalone page, link directly to `dist/tokens.css`. In a Code-OSS webview
 
 Set `data-gui3-density="dense"`, `"comfortable"` or `"touch"` on the root for feature content. `dense` gives desktop inside pages 24 px controls, table rows and headers and a 32 px toolbar, after the storytold Craft compact size set. The 32 px default table row comes from the project’s Compact React Table v2.6.0. A read-only telemetry line can use `--gui3-data-line-height` at 24 px. The compact toolbar keeps its 40 px resting band as popovers open. Prefer minimum block sizes for interactive controls. Permit a row to grow when wrapping text or changing text size requires it. Use the touch density for a touch-oriented layout. The package leaves hybrid-device density selection to the application preference.
 
+Inside pages read six more fixed roles: `--gui3-label-column-width` (112 px, the inspector and form label column), `--gui3-dialog-button-min-width` (84 px), `--gui3-menu-min-width` (200 px), `--gui3-tooltip-max-width` (320 px), `--gui3-ruler-size` (18 px, canvas rulers) and `--gui3-tooltip-delay` (500 ms before a tooltip shows). They do not change with density.
+
 The classic vertical Activity Bar is 48 px wide with a 48 px high hit area and a 24 px glyph. A standalone shell can set `data-gui3-chrome="compact"` for a 36 px rail, 28 px item and 16 px glyph. Use `data-gui3-tabs="compact"` independently for 22 px editor tabs. Normal editor tabs and container titles are 35 px. The native sidebar minimum is 170 px. GUI3 starts its resizable sidebar at 320 px. Use the 22 px native tree as a reference for dense desktop navigation, with keyboard and alternate command access to item actions.
 
 ## Theme and accessibility
@@ -186,7 +188,7 @@ The palette’s `textOn` entries name supported opaque text/surface pairings and
 | Check | Where it runs |
 | --- | --- |
 | Source and generated output agree byte for byte. | `npm run check` |
-| All 100 names agree across DTCG, browser CSS, ESM, TypeScript and the registry. All CSS rule targets resolve to a GUI3 root. | `npm run check` |
+| All 106 names agree across DTCG, browser CSS, ESM, TypeScript and the registry. All CSS rule targets resolve to a GUI3 root. | `npm run check` |
 | Host variables precede applicable profile fallbacks; forced colors use system colors. Density leaves native chrome alone. | `npm run check` for declaration/contract checks, browser review for computed values |
 | 46 text pairs meet 4.5:1 and 18 indicator pairs meet 3:1 in all four standalone palettes. | `npm run check` prints the measured minimum. |
 | CSS fits 20,000 raw bytes and 4,000 gzip bytes at compression level 9. Host aliases are limited to two lookups, and transitive GUI3-to-host references to three. | `npm run check` prints actual byte sizes and depths. |

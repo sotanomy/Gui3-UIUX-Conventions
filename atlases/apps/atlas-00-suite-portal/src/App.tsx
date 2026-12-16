@@ -52,10 +52,10 @@ export default function App() {
   return (
     <AtlasWorkbenchShell
       atlasId="atlas-00"
-      atlasTitle="GUI3 v0.14.0 — Separated Multi-Atlas Suite Directory (15 Standalone 1.150.0 Demos)"
+      atlasTitle="GUI3 v0.15.0 — Separated Multi-Atlas Suite Directory (15 Standalone 1.150.0 Demos)"
       atlasIcon="layers-active"
       packageBadge="15 Separated Atlases · 23 Pkgs"
-      commandCenterPlaceholder="GUI3 v0.14.0 Suite Directory — Search 15 separated Atlases across all 23 @gui3/* packages"
+      commandCenterPlaceholder="GUI3 v0.15.0 Suite Directory — Search 15 separated Atlases across all 23 @gui3/* packages"
       activityItems={[
         { id: 'directory', label: '15 Separated Atlases Directory', icon: 'layers-active', badge: '15' },
         { id: 'layout10', label: '10-Directory Monorepo Layout', icon: 'folder-library', badge: '10' },
@@ -76,7 +76,7 @@ export default function App() {
       ]}
       activeTabId={activeTab}
       onSelectTab={(id) => setActiveTab(id as 'directory' | 'layout10')}
-      breadcrumbs={['Gui3-UIUX-Conventions', 'v0.14.0', selected.code, selected.pagesRoute]}
+      breadcrumbs={['Gui3-UIUX-Conventions', 'v0.15.0', selected.code, selected.pagesRoute]}
       renderTabContent={(tabId) => {
         if (tabId === 'layout10') {
           const domains = [

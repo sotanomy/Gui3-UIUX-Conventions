@@ -19,14 +19,14 @@ const declarations = Array.from(stylesheet.matchAll(/^\s*(--gui3-[\w-]+):\s*([^;
 const leafBlocks = Array.from(stylesheet.matchAll(/([^{}]+)\{([^{}]*)\}/g), m => ({
   selector: m[1].trim(), body: m[2],
 }));
-const exportsByGroup = { shell:5, layout:22, icon:3, type:7, density:6, motion:3, layer:7, palette:47 };
+const exportsByGroup = { shell:5, layout:27, icon:3, type:7, density:6, motion:4, layer:7, palette:47 };
 const namesOf = iterable => [...new Set(iterable)].sort();
 
 test('DTCG, public CSS, sorted ESM names, declarations and registry export identical roles', () => {
   const counts = {};
   for (const token of tokens) counts[token.group] = (counts[token.group] || 0) + 1;
   assert.deepEqual(counts, exportsByGroup);
-  assert.equal(authoredNames.length, 100);
+  assert.equal(authoredNames.length, 106);
   const cssNames = namesOf(declarations.map(([name]) => name.slice('--gui3-'.length)));
   const union = types.match(/export type TokenName =([\s\S]+?);/)[1];
   const typeNames = [...union.matchAll(/"([a-z][a-z0-9-]*)"/g)].map(match => match[1]);

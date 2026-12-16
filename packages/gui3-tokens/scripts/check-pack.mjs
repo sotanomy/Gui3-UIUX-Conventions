@@ -22,7 +22,7 @@ const CONSUMER_PROBE = `
     assert.ok(text.includes(profile.attribution));
   }
   assert.equal(registry.version,manifest.version);
-  assert.equal(registry.tokens.length,100);
+  assert.equal(registry.tokens.length,106);
   const css = await readFile(resolve('tokens.css'),'utf8');
   const exportsUrl = new URL(import.meta.resolve('@gui3/tokens'));
   const declarations = await readFile(new URL('index.d.ts',exportsUrl),'utf8');

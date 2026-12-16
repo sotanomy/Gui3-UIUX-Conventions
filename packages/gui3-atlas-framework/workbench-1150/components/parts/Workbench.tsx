@@ -47,6 +47,7 @@ import {
   EditorTabStyle,
   FileIconThemeId,
   HostRegion,
+  CodiconName,
   LayoutDensity,
   MenuBarVisibility,
   NotificationEntry,
@@ -84,6 +85,15 @@ import { PaneCompositePart } from './PaneCompositePart';
 import { StatusbarPart } from './StatusbarPart';
 import { TitlebarPart } from './TitlebarPart';
 
+/** An atlas-supplied Activity Bar entry whose Side Bar body the atlas renders itself. */
+export interface CustomSidebarContainer {
+  id: string;
+  title: string;
+  icon: CodiconName;
+  badge?: number;
+  render: () => React.ReactNode;
+}
+
 export interface WorkbenchAtlasExtensionProps {
   topSuiteBar?: React.ReactNode;
   atlasTitle?: string;
@@ -101,7 +111,57 @@ export interface WorkbenchAtlasExtensionProps {
   customPanelSlot?: React.ReactNode;
   extraQuickPickEntries?: QuickPickEntry[];
   onRunCustomQuickAction?: (action: string) => boolean;
+  /**
+   * Opt-in: replaces the stock Side Bar containers with atlas families. Each
+   * gets one Activity Bar entry and one full-height pane rendered by `render`.
+   */
+  customSidebarContainers?: CustomSidebarContainer[];
+  onActiveSidebarContainerChange?: (containerId: string) => void;
+  /** Opt-in: tabs that `activeTabOverrideId` may open when they are not open yet. */
+  availableTabs?: EditorTab[];
+  /** Opt-in: bump to re-open `activeTabOverrideId` after the user closed it. */
+  tabOpenRequest?: number;
+  /** Opt-in: reports the active editor tab whenever it changes, closes included. */
+  onActiveEditorTabChange?: (tabId: string | null) => void;
 }
+
+const buildCustomSidebarState = (
+  custom: CustomSidebarContainer[] | undefined,
+  baseContainers: ViewContainerDescriptor[],
+  basePanes: ViewPaneDescriptor[]
+): { containers: ViewContainerDescriptor[]; panes: ViewPaneDescriptor[] } => {
+  if (!custom || custom.length === 0) return { containers: baseContainers, panes: basePanes };
+  const sidebarIds = new Set(baseContainers.filter((c) => c.region === 'sidebar').map((c) => c.id));
+  const containers: ViewContainerDescriptor[] = [
+    ...custom.map((c, order) => ({
+      id: c.id,
+      title: c.title,
+      icon: c.icon,
+      region: 'sidebar' as const,
+      defaultRegion: 'sidebar' as const,
+      pinned: true,
+      badge: c.badge,
+      order,
+      uicId: `UIC-ATLAS-${c.id}`,
+    })),
+    ...baseContainers.filter((c) => !sidebarIds.has(c.id)),
+  ];
+  const panes: ViewPaneDescriptor[] = [
+    ...custom.map((c) => ({
+      id: `vp-${c.id}`,
+      containerId: c.id,
+      defaultContainerId: c.id,
+      title: c.title,
+      uicId: `UIC-ATLAS-${c.id}`,
+      kind: 'custom-slot' as const,
+      expanded: true,
+      sizeWeight: 100,
+      hideHeaderWhenSingle: true,
+    })),
+    ...basePanes.filter((p) => !sidebarIds.has(p.containerId)),
+  ];
+  return { containers, panes };
+};
 
 export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {}) => {
   const [layout, setLayout] = useState<ShellLayoutState>(() => ({
@@ -111,13 +171,36 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
   }));
   const [previewTheme, setPreviewTheme] = useState<ThemeId | null>(null);
 
-  const [containers, setContainers] = useState<ViewContainerDescriptor[]>(() =>
-    extProps.auxTitle
-      ? INITIAL_VIEW_CONTAINERS.map((vc) => (vc.id === 'aux-chat' ? { ...vc, title: extProps.auxTitle! } : vc))
-      : INITIAL_VIEW_CONTAINERS
+  const [initialSidebarState] = useState(() =>
+    buildCustomSidebarState(
+      extProps.customSidebarContainers,
+      extProps.auxTitle
+        ? INITIAL_VIEW_CONTAINERS.map((vc) => (vc.id === 'aux-chat' ? { ...vc, title: extProps.auxTitle! } : vc))
+        : INITIAL_VIEW_CONTAINERS,
+      INITIAL_VIEW_PANES
+    )
   );
-  const [panes, setPanes] = useState<ViewPaneDescriptor[]>(INITIAL_VIEW_PANES);
-  const [activeSidebarVc, setActiveSidebarVc] = useState<string>('vc-explorer');
+  const [containers, setContainers] = useState<ViewContainerDescriptor[]>(initialSidebarState.containers);
+  const [panes, setPanes] = useState<ViewPaneDescriptor[]>(initialSidebarState.panes);
+  const [activeSidebarVc, setActiveSidebarVcRaw] = useState<string>(
+    extProps.customSidebarContainers?.[0]?.id ?? 'vc-explorer'
+  );
+  const customSidebarIds = useMemo(
+    () => (extProps.customSidebarContainers ? new Set(extProps.customSidebarContainers.map((c) => c.id)) : null),
+    [extProps.customSidebarContainers]
+  );
+  // With atlas families in place, stock view shortcuts (Ctrl+Shift+E and friends) have no container to show.
+  const setActiveSidebarVc = useCallback(
+    (id: string) => {
+      if (customSidebarIds && !customSidebarIds.has(id)) return;
+      setActiveSidebarVcRaw(id);
+    },
+    [customSidebarIds]
+  );
+  const onActiveSidebarContainerChange = extProps.onActiveSidebarContainerChange;
+  useEffect(() => {
+    onActiveSidebarContainerChange?.(activeSidebarVc);
+  }, [activeSidebarVc, onActiveSidebarContainerChange]);
   const [activePanelVc, setActivePanelVc] = useState<string>('panel-terminal');
   const [activeAuxVc, setActiveAuxVc] = useState<string>('aux-chat');
 
@@ -293,6 +376,11 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
   const focusedLeaf = allLeaves.find((g) => g.id === activeGroupId) || allLeaves[0];
   const activeEditorTab =
     focusedLeaf?.tabs.find((t) => t.id === focusedLeaf.activeTabId) || focusedLeaf?.tabs[0];
+  const activeEditorTabId = activeEditorTab?.id ?? null;
+  const onActiveEditorTabChange = extProps.onActiveEditorTabChange;
+  useEffect(() => {
+    onActiveEditorTabChange?.(activeEditorTabId);
+  }, [activeEditorTabId, onActiveEditorTabChange]);
 
   const allOpenTabs = useMemo(
     () =>
@@ -611,6 +699,25 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
       })
     );
   }, [extProps.activeTabOverrideId, activeGroupId]);
+
+  // Opt-in: open the requested tab from `availableTabs`. Keyed on the request alone, so moving
+  // focus to another editor group never opens a tab there (a stale override would fight the
+  // active-tab report and loop).
+  const activeGroupIdRef = useRef(activeGroupId);
+  activeGroupIdRef.current = activeGroupId;
+  useEffect(() => {
+    const id = extProps.activeTabOverrideId;
+    const openable = id ? extProps.availableTabs?.find((t) => t.id === id) : undefined;
+    if (!openable) return;
+    setEditorGrid((prev) =>
+      updateLeafInGrid(prev, activeGroupIdRef.current, (leaf) =>
+        leaf.tabs.some((t) => t.id === openable.id)
+          ? { ...leaf, activeTabId: openable.id }
+          : { ...leaf, tabs: [...leaf.tabs, openable], activeTabId: openable.id }
+      )
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [extProps.activeTabOverrideId, extProps.tabOpenRequest]);
 
   const findTreeNodeWithPath = useCallback(
     (nodeId: string, list: TreeNodeItem[], trail: string[] = []): { node: TreeNodeItem; crumbs: string[] } | null => {
@@ -1804,10 +1911,18 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
       ? { zoom: Math.pow(CODEOSS_MECHANICS.zoomFactorPerLevel, layout.zoomLevel) }
       : {};
 
+  // Only the visible family renders; the others mount when their Activity Bar entry is chosen.
+  const customContainerSlots = extProps.customSidebarContainers
+    ? Object.fromEntries(
+        extProps.customSidebarContainers.filter((c) => c.id === activeSidebarVc).map((c) => [c.id, c.render()])
+      )
+    : undefined;
+
   const sharedPaneProps = {
     customExplorerSlot: extProps.customExplorerSlot,
     customAuxSlot: extProps.customAuxSlot,
     customPanelSlot: extProps.customPanelSlot,
+    customContainerSlots: customContainerSlots,
     layout: { ...layout, theme: effectiveThemeId },
     panes,
     showUicIds: layout.showUicIds,
@@ -2187,7 +2302,7 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
     host.setAttribute('role', 'application');
     host.setAttribute('aria-label', appAriaLabel);
     host.setAttribute('data-gui3-theme', effectiveThemeId);
-    host.setAttribute('data-gui3-version', '0.14.0');
+    host.setAttribute('data-gui3-version', '0.15.0');
     host.setAttribute('data-gui3-host-baseline', '1.150.0');
     host.setAttribute('data-gui3-base', 'workbench-1150');
     // Apply all sovereign --gui3-wb-* size & theme variables directly onto #gui3-workbench
@@ -2486,7 +2601,7 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
     <div
       id="gui3-workbench"
       data-gui3-theme={effectiveThemeId}
-      data-gui3-version="0.14.0"
+      data-gui3-version="0.15.0"
       data-gui3-host-baseline="1.150.0"
       data-gui3-base="workbench-1150"
       role="application"

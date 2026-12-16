@@ -22,12 +22,12 @@ export const GUI3_V0130_ATLAS_ROUTES: readonly Gui3AtlasRouteDescriptor[] = [
     id: 'atlas-00',
     shortLabel: "00 Suite Directory",
     code: 'Atlas-00',
-    title: "Atlas-Gui3-Suite-Directory \u2014 20 Separated Standalone VS Code 1.150.0 Demos",
+    title: "Atlas-Gui3-Suite-Directory \u2014 21 Separated Standalone VS Code 1.150.0 Demos",
     pagesRoute: '/',
     subSlug: '',
     flatFile: 'index.html',
     icon: 'layers-active',
-    badge: "20 Atlases",
+    badge: "21 Atlases",
     liveUrl: `${LIVE_PAGES_BASE}//`.replace('//', '/').replace('https:/', 'https://'),
   },
   {
@@ -257,6 +257,18 @@ export const GUI3_V0130_ATLAS_ROUTES: readonly Gui3AtlasRouteDescriptor[] = [
     icon: 'dashboard',
     badge: "448G PAM6",
     liveUrl: `${LIVE_PAGES_BASE}/atlases/serdes-eye/`.replace('//', '/').replace('https:/', 'https://'),
+  },
+  {
+    id: 'atlas-19',
+    shortLabel: "19 Inside-Pages",
+    code: 'Atlas-19',
+    title: "Atlas-Gui3-Inside-Pages \u2014 Desktop Inside-Page Conventions",
+    pagesRoute: '/atlases/inside-pages/',
+    subSlug: 'inside-pages',
+    flatFile: 'Atlas-Gui3-Inside-Pages.html',
+    icon: 'layout',
+    badge: "23 pages",
+    liveUrl: `${LIVE_PAGES_BASE}/atlases/inside-pages/`.replace('//', '/').replace('https:/', 'https://'),
   }
 ];
 
@@ -408,8 +420,8 @@ export function CrossAtlasBar(props: {
   const normActive = String(props.activeId ?? props.activeAtlasId ?? '').toLowerCase();
   return (
     <nav
-      aria-label="GUI3 v0.14.0 Cross-Atlas Suite Switcher"
-      data-gui3-suite-bar="v0.14.0"
+      aria-label="GUI3 v0.15.0 Cross-Atlas Suite Switcher"
+      data-gui3-suite-bar="v0.15.0"
       style={{
         height: 26,
         display: 'flex',
@@ -436,7 +448,7 @@ export function CrossAtlasBar(props: {
           whiteSpace: 'nowrap',
         }}
       >
-        v0.14.0 SUITE:
+        v0.15.0 SUITE:
       </span>
       {GUI3_V0130_ATLAS_ROUTES.map((rt) => {
         const isCurrent =

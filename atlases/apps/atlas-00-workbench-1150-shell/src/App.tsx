@@ -24,7 +24,7 @@ export default function App() {
     <>
       <CoreIconStylesheet />
       <Workbench
-        atlasTitle="GUI3 v0.14.0 — VS Code 1.150.0 Desktop & Web Reference Workbench Base (Track 02)"
+        atlasTitle="GUI3 v0.15.0 — VS Code 1.150.0 Desktop & Web Reference Workbench Base (Track 02)"
         initialTheme={boot.themeId as ThemeId}
         initialQuickOpen={boot.quickOpen}
         initialQuickQuery={boot.quickQuery}

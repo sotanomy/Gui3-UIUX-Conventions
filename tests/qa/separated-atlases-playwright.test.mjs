@@ -1,4 +1,4 @@
-// v0.14.0 · Suite Hub at / + 19 separated Atlas-Gui3-* demos (Track 06 promotion) in the Pages bundle, served at the GitHub Pages sub-path.
+// v0.14.0 · Suite Hub at / + 20 separated Atlas-Gui3-* demos (Track 06 promotion) in the Pages bundle, served at the GitHub Pages sub-path.
 // Per route (/ and /atlases/*) in Chromium and Firefox at 320/960/1440 CSS px: HTTP 200, 0 external requests, 0 console/page errors,
 // one #gui3-workbench.gui3-root.g3af-frame (data-gui3-version 0.14.0), no horizontal overflow, capture-phase Ctrl+K opens the Quick Open
 // dialog (Escape closes it) and axe WCAG 2.2 A/AA reports ZERO violations (no ratchet). /legacy-workbench/ must still mount the reviewer workbench.
@@ -53,9 +53,9 @@ after(async () => {
     writeFileSync(join(root, `receipts/separated-atlases-v${VERSION}.json`), JSON.stringify({ schema: "gui3/separated-atlases-receipt/v2", release: `v${VERSION}`, mount: BASE, widths: WIDTHS, axe_violations_allowed: 0, engines: receipt }, null, 2) + "\n");
 });
 
-test("primary / is the v0.14.0 Suite Directory; the legacy reviewer workbench and its 66 docs live at /legacy-workbench/", () => {
+test("primary / is the v0.15.0 Suite Directory; the legacy reviewer workbench and its 66 docs live at /legacy-workbench/", () => {
   const hub = readFileSync(join(out, "index.html"), "utf8");
-  assert.ok(hub.includes('data-gui3-version="0.14.0"'));
+  assert.ok(hub.includes('data-gui3-version="0.15.0"'));
   assert.ok(hub.includes('id="gui3-workbench" class="gui3-root g3af-frame"'));
   assert.ok(!hub.includes("--vscode-"), "GUI3-LAW-009: no --vscode- variables");
   for (const { slug } of SEPARATED_ATLASES) assert.ok(hub.includes(`atlases/${slug}/`), `hub links to /atlases/${slug}/`);
@@ -67,7 +67,7 @@ test("primary / is the v0.14.0 Suite Directory; the legacy reviewer workbench an
 });
 
 for (const engine of ENGINES) {
-  test(`Suite Directory + 19 atlases (${engine}): offline, Ctrl+K quick open, 0 axe violations`, { timeout: 300000 }, async () => {
+  test(`Suite Directory + 20 atlases (${engine}): offline, Ctrl+K quick open, 0 axe violations`, { timeout: 300000 }, async () => {
     const browser = await playwright[engine].launch();
     const rows = [];
     try {

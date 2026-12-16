@@ -211,7 +211,7 @@ test('runPackCheck rejects empty, ambiguous, mismatched and disk-inconsistent pa
   );
 });
 
-test('runPackCheck installs packed tarball offline and verifies all 100 roles on both array and object pack reports', async () => {
+test('runPackCheck installs packed tarball offline and verifies all 106 roles on both array and object pack reports', async () => {
   const arrayResult = await runPackCheck({
     root: packageRoot,
     transformPackOutput: raw => JSON.stringify([extractLiveEntry(raw)], null, 2)
@@ -221,7 +221,7 @@ test('runPackCheck installs packed tarball offline and verifies all 100 roles on
   assert.ok(arrayResult.bytes > 0);
   assert.match(
     arrayResult.probeOutput,
-    /Offline tarball: @gui3\/tokens@0\.13\.0, all 100 roles and all public subpaths passed\./
+    /Offline tarball: @gui3\/tokens@0\.13\.0, all 106 roles and all public subpaths passed\./
   );
 
   const objectResult = await runPackCheck({
@@ -236,6 +236,6 @@ test('runPackCheck installs packed tarball offline and verifies all 100 roles on
   assert.equal(objectResult.bytes, arrayResult.bytes);
   assert.match(
     objectResult.probeOutput,
-    /Offline tarball: @gui3\/tokens@0\.13\.0, all 100 roles and all public subpaths passed\./
+    /Offline tarball: @gui3\/tokens@0\.13\.0, all 106 roles and all public subpaths passed\./
   );
 });
