@@ -65,7 +65,7 @@ function SampleHistory({row}: {row: Register}) {
   return <section aria-label="Register samples">
     <p><strong>{row.name}</strong> · {row.address} · {row.samples.length} synthetic samples</p>
     <ol aria-label="Sample values" style={{listStyle:'none', margin:0, padding:0}}>
-      {row.samples.map((value, i) => <li key={i} style={{display:'flex', alignItems:'center', gap:12, padding:'3px 0'}}>
+      {row.samples.map((value, i) => <li key={i} style={{display:'flex', alignItems:'center', gap:12, padding:'4px 0'}}>
         <span style={{fontFamily:'var(--gui3-font-mono)'}}>t{i}</span>
         <span aria-hidden="true" style={{flex:1, background:'var(--gui3-selection-inactive-bg)'}}>
           <span style={{display:'block', width:(100 * value / maximum) + '%', height:8, background:'var(--gui3-link-fg)'}} />

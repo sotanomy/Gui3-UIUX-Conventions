@@ -69,7 +69,7 @@ These are standalone GUI3 defaults. Use the named role so hosted controls follow
 | General text / secondary text | 13 / 12 px, 18 px default line box | Retain usable label widths when the host supplies a different UI font size. Use the editor family for fixed-width identifiers. |
 | Fine spacing | 2, 4, 6, 8 px | Use the smaller gaps within a command or a related action group and 8 px where the group meets a neighboring field. |
 | Panel insets / section separation | 12, 16, 24 px | Use 12 px for a dense inspector inset, 16 px between logical sections, and 24 px where a document needs more separation. |
-| Control corner / widget corner | 3 / 5 px | Use the control role for inputs and the widget role for an overlay surface. |
+| Control corner / widget corner | 4 / 8 px | Use the control role for inputs and text buttons and the widget role for an overlay surface. Both sit on the Code-OSS corner-radius ramp; see [Aesthetic rules](aesthetics.md). |
 | Focus ring | 2 px | Keep it visible on the actual target. A tab or tree selection marker can persist as keyboard focus moves. |
 | Motion | 80 ms fast or exit, 120 ms enter | Reduced-motion styles resolve these durations to zero. Restore focus independent of animation timing. |
 | Overlay order | Content 0, sticky 1, popover 10, dialog 20, tooltip 30 | These numbers apply within a local stacking context. Native top-layer dialogs and popovers use browser stacking rules. |

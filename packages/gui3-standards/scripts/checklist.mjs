@@ -5,7 +5,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 const source = new URL('../contracts/pro-desktop-checklist.json', import.meta.url);
 const guide = new URL('../docs/pro-desktop-checklist.md', import.meta.url);
 const data = JSON.parse(await readFile(source, 'utf8'));
-const groupIds = ['commands', 'density', 'layout', 'navigation', 'overlays', 'feedback', 'input', 'resizing', 'accessibility', 'pages'];
+const groupIds = ['commands', 'density', 'layout', 'navigation', 'overlays', 'feedback', 'input', 'resizing', 'accessibility', 'pages', 'aesthetics'];
 assert.deepEqual(data.groups.map(group => group.id), groupIds);
 assert.equal(data.version, 1, 'checklist schema');
 const itemIds = new Set();

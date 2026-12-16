@@ -9,7 +9,7 @@
 .gui3-root .g3-breadcrumbs-list { display: flex; flex-wrap: nowrap; gap: var(--gui3-space-1); margin: 0; padding: 0; list-style: none; overflow: hidden; }
 .gui3-root .g3-breadcrumbs-item + .g3-breadcrumbs-item::before { content: '›'; margin-inline-end: var(--gui3-space-1); color: var(--gui3-muted-fg); }
 .gui3-root .g3-breadcrumbs-segment { min-block-size: var(--gui3-action-target-size); background: transparent; color: inherit; border: 0; border-radius: var(--gui3-radius-control); }
-.gui3-root .g3-breadcrumbs-segment[aria-current='location'] { font-weight: bold; }
+.gui3-root .g3-breadcrumbs-segment[aria-current='location'] { font-weight: 600; }
 .gui3-root :is(.g3-floating-palette, .g3-find-widget, .g3-notification-center) {
   background: var(--gui3-widget-bg);
   color: var(--gui3-widget-fg);
@@ -23,7 +23,7 @@
   padding-inline: var(--gui3-space-3);
   border-block-end: var(--gui3-border-width) solid var(--gui3-border);
 }
-.gui3-root :is(.g3-floating-palette-header, .g3-notification-header, .g3-viewport-header) > h3 { flex: 1; min-inline-size: 0; margin: 0; font: inherit; font-weight: bold; }
+.gui3-root :is(.g3-floating-palette-header, .g3-notification-header, .g3-viewport-header) > h3 { flex: 1; min-inline-size: 0; margin: 0; font: inherit; font-weight: 600; }
 .gui3-root .g3-floating-palette-body { padding: var(--gui3-space-3); }
 .gui3-root .g3-find-widget { display: flex; align-items: center; gap: var(--gui3-space-2); padding: var(--gui3-space-1) var(--gui3-space-2); }
 .gui3-root .g3-find-input { flex: 1; min-inline-size: 0; min-block-size: var(--gui3-control-height); background: var(--gui3-editor-bg); color: var(--gui3-editor-fg); border: var(--gui3-border-width) solid var(--gui3-border); border-radius: var(--gui3-radius-control); }
@@ -31,11 +31,11 @@
 .gui3-root .g3-notification-list { margin: 0; padding: 0; list-style: none; }
 .gui3-root .g3-notification { display: flex; align-items: center; gap: var(--gui3-space-2); padding: var(--gui3-space-2) var(--gui3-space-3); border-block-end: var(--gui3-border-width) solid var(--gui3-border); }
 .gui3-root .g3-notification-message { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
-.gui3-root .g3-notification[data-severity='error'] { border-inline-start: var(--gui3-activity-indicator-width) solid currentColor; font-weight: bold; }
+.gui3-root .g3-notification[data-severity='error'] { border-inline-start: var(--gui3-activity-indicator-width) solid currentColor; font-weight: 600; }
 .gui3-root .g3-viewport-frame { display: flex; flex-direction: column; background: var(--gui3-editor-bg); border: var(--gui3-border-width) solid var(--gui3-border); }
 .gui3-root .g3-viewport-body { flex: 1; min-block-size: 0; overflow: auto; }
 .gui3-root .g3-terminal-channels { display: flex; gap: var(--gui3-space-1); }
-.gui3-root .g3-terminal-channel[aria-selected='true'] { color: var(--gui3-tab-active-fg); font-weight: bold; }
+.gui3-root .g3-terminal-channel[aria-selected='true'] { color: var(--gui3-tab-active-fg); font-weight: 600; }
 .gui3-root .g3-conversation { display: flex; flex-direction: column; background: var(--gui3-editor-bg); border: var(--gui3-border-width) solid var(--gui3-border); }
 .gui3-root .g3-conversation-messages { flex: 1; min-block-size: 0; margin: 0; padding: var(--gui3-space-3); list-style: none; overflow: auto; }
 .gui3-root .g3-conversation-composer { display: flex; gap: var(--gui3-space-2); padding: var(--gui3-space-2); border-block-start: var(--gui3-border-width) solid var(--gui3-border); }

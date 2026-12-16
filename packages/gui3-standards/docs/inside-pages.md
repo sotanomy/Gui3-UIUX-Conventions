@@ -131,7 +131,7 @@ Craft draws every panel and dialog with one rule set, so rows line up everywhere
 | From storytold | Why GUI3 leaves it |
 | --- | --- |
 | The Rust and egui implementation, the `craft-*` crates | GUI3 ships React and CSS under the sovereign `@gui3/*` namespace. Only the rules and measurements were adopted. |
-| Pill-shaped push buttons (`radius.button: full` in both Craft size sets) | GUI3 keeps the 3 px control radius for buttons, which reads as a desktop control next to fields. |
+| Pill-shaped push buttons (`radius.button: full` in both Craft size sets) | GUI3 keeps the 4 px control radius (Code-OSS cornerRadius-small) for buttons, which reads as a desktop control next to fields. |
 | Craft's 20 px small controls (`size.control.sm`) | Below the 24 px WCAG 2.2 target without a spacing exception. GUI3's smallest interactive target stays 24 px. |
 | Text sizes 10.5 and 11.5 pt | N03 has no such role. Adding one is a separate token change. |
 | The Lucide and Phosphor icon sets, Inter and JetBrains Mono | `@gui3/icons` is the single icon authority (GUI3-LAW-003); GUI3 uses the host's UI and editor fonts. |

@@ -20,8 +20,10 @@ test('0.4 retains the 95 prior public names, host mappings, geometry, high-contr
   assert.equal(baseline.length,95);
   // Independently derived from the published 0.3.0 registry. Light/dark colors
   // intentionally change in 0.4; the four-mode numeric and HC contracts do not.
+  // The one numeric change since: radius-control 3 -> 4 px and radius-widget 5 -> 8 px move onto the
+  // Code-OSS 1.140 corner-radius ramp (cornerRadius-small and -large; docs/aesthetics.md).
   assert.equal(createHash('sha256').update(JSON.stringify(baseline)).digest('hex'),
-    '0c3869a771a6e677a4f3f8f87c3bdfa2fc1fd56451f5e0fd0c614432855d52e7');
+    '77907c12895ee7c36bc531188eeaa06f781d426aafac6bdea11a5d99e52a7197');
   const fontIcon = registry.tokens.find(t => t.name === 'font-icon');
   assert.equal(fontIcon.fallback,'AtlasCustomIcons, codicon');
   assert.deepEqual(fontIcon.host,[]);
