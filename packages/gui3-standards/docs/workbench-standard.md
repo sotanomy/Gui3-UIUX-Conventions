@@ -31,8 +31,10 @@ A labeled Activity Bar shows one short word under each icon, the way ClickUp, Po
 
 - **Label text:** one word of at most 10 characters, taken from the item's own title (`railLabel`). Its accessible name keeps the visible word and adds the full title when the word is shorter (WCAG 2.5.3). A hover tooltip appears only when the label is shortened or the item has a badge.
 - **Active item:** the indicator covers the whole tile. A badge sits at the icon's top-right corner.
+- **Label colour:** an inactive label mixes the rail foreground 78% into the rail background (`--gui3-activity-label-inactive-foreground` overrides it), at least 6:1 in every 1150 theme. The inactive icon colour alone is below 4.5:1 in Dark+ and Light+, which text may not be.
 - **Switch it on:** the rail's context menu (Show Labels), View > Appearance (Activity Bar Labels), the command palette (View: Toggle Activity Bar Labels) and Customize Layout. Labels and Compact are exclusive. An atlas sets its default with `activityLabels`, and `?labels=1` or `?labels=0` overrides it.
 - **When to label by default:** when every item opens its own Side Bar list (`treeGroups` on the item, or `sidebarContainers`). Atlas 03 (four groupings of the container tree) and atlas 19 (page families) do. The other atlases keep the icon rail and offer the switch.
+- **Stock containers:** in the bare workbench (atlas 00 shell) Source Control, Run and Debug and Remote Explorer read Source, Run and Remote.
 - **Kept icon-only:** Accounts and Manage at the bottom of the rail, and the rail when it moves to the top or bottom of the window.
 - **Not adopted:** a "More apps" overflow (Teams), AI and Docs entries (ClickUp), a workspace switcher above the rail (Slack) and wide labels beside the icon, which would take width from the 320 px Side Bar.
 
