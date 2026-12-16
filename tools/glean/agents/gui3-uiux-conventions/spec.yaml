@@ -1,0 +1,31 @@
+# Glean agent for the GUI3 UIUX Conventions.
+# Written by: node tools/conventions/gui3-conventions.mjs glean --write (edit the generator, not this file).
+# Format: Glean Agent Specification, https://developers.glean.com/guides/agents/specification
+id: 6f3c2a9e8d4b4f1a9c7e5b3d1f0a2c4e
+name: GUI3 UIUX Conventions
+description: >-
+  Finds GUI3 UIUX convention rules, answers questions about them with sources, reviews UI code against them and gives
+  example HTML pages that follow the GUI3 desktop inside-page standard.
+instructionFile: instructions.md
+
+model:
+  mode: ADVANCED
+
+trigger:
+  type: CHAT_MESSAGE
+
+skills:
+  - skills/query-conventions/
+  - skills/answer-convention-question/
+  - skills/suggest-convention-fixes/
+  - skills/example-html-page/
+
+# Restricts company search to the GUI3 sources. Needs the GitHub datasource to index this repository.
+gleanSearchConfig:
+  urls:
+    - https://github.com/sotanomy/Gui3-UIUX-Conventions/tree/main/packages/gui3-standards
+    - https://github.com/sotanomy/Gui3-UIUX-Conventions/tree/main/packages/gui3-tokens
+    - https://github.com/sotanomy/Gui3-UIUX-Conventions/blob/main/.agent/CONSTITUTION.md
+    - https://github.com/sotanomy/Gui3-UIUX-Conventions/blob/main/docs/atlas-development.md
+    - https://github.com/sotanomy/Gui3-UIUX-Conventions/blob/main/atlases/catalog.json
+    - https://github.com/sotanomy/Gui3-UIUX-Conventions/tree/main/catalogs/uiux-containers
