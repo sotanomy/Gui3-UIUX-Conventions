@@ -18,6 +18,24 @@ Review an implemented view using the [professional desktop checklist](pro-deskto
 
 Use native view, editor-title, menu and status contributions when the host owns the corresponding surface. The standalone reference represents the whole shell for measurement. A feature mounted in a host receives only its content rectangle.
 
+## Label the Activity Bar
+
+A labeled Activity Bar shows one short word under each icon, the way ClickUp, Postman, Slack, Microsoft Teams and Zoho Workplace label their left rails. Each item still opens one family of views: clicking it swaps the Side Bar to that item's own list, as Slack's Activity opens the notification feed and Postman's Environments opens the variable sets.
+
+| Part | Size | Token |
+| --- | --- | --- |
+| Rail width | 64 px | `--gui3-activity-labeled-width` |
+| Item | 56 × 48 px, the same 48 px pitch as an icon-only item | `--gui3-activity-labeled-item-width`, `--gui3-activity-labeled-item-height` |
+| Icon | 20 px | `--gui3-activity-labeled-icon-size` |
+| Label | 12 px on a 16 px line, one line, ellipsis | `--gui3-wb-fontSize-label1`, `--gui3-activity-label-line-height` |
+
+- **Label text:** one word of at most 10 characters, taken from the item's own title (`railLabel`). Its accessible name keeps the visible word and adds the full title when the word is shorter (WCAG 2.5.3). A hover tooltip appears only when the label is shortened or the item has a badge.
+- **Active item:** the indicator covers the whole tile. A badge sits at the icon's top-right corner.
+- **Switch it on:** the rail's context menu (Show Labels), View > Appearance (Activity Bar Labels), the command palette (View: Toggle Activity Bar Labels) and Customize Layout. Labels and Compact are exclusive. An atlas sets its default with `activityLabels`, and `?labels=1` or `?labels=0` overrides it.
+- **When to label by default:** when every item opens its own Side Bar list (`treeGroups` on the item, or `sidebarContainers`). Atlas 03 (four groupings of the container tree) and atlas 19 (page families) do. The other atlases keep the icon rail and offer the switch.
+- **Kept icon-only:** Accounts and Manage at the bottom of the rail, and the rail when it moves to the top or bottom of the window.
+- **Not adopted:** a "More apps" overflow (Teams), AI and Docs entries (ClickUp), a workspace switcher above the rail (Slack) and wide labels beside the icon, which would take width from the 320 px Side Bar.
+
 ## Size the owned content
 
 These are CSS-pixel defaults at 100% zoom. The compact column preserves the GUI3 atlas toolbar and table contract. The comfortable and touch columns are GUI3 choices for content that the feature controls. Native shell geometry has separate settings. [Code-OSS baselines](host-baseline.md) · [GUI3 project sources](icon-atlas.md)

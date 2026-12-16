@@ -194,8 +194,8 @@ export default function App() {
       atlasIcon="paintcan"
       commandCenterPlaceholder="Search chrome icon slots"
       activityItems={[
-        { id: 'mapper', title: 'Chrome slots', icon: 'paintcan', badge: SLOTS.length },
-        { id: 'json', title: 'Theme JSON', icon: 'json' },
+        { id: 'mapper', title: 'Chrome slots', railLabel: 'Slots', icon: 'paintcan', badge: SLOTS.length },
+        { id: 'json', title: 'Theme JSON', railLabel: 'JSON', icon: 'json' },
       ]}
       activeActivityId={activeTab}
       onSelectActivity={(id) => setActiveTab(id as Tab)}

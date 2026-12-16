@@ -384,8 +384,8 @@ export default function App() {
       atlasIcon="extensions"
       commandCenterPlaceholder="Search pattern shells"
       activityItems={[
-        { id: 'demo', title: 'Pattern demo', icon: 'play' },
-        { id: 'catalog', title: 'Pattern catalog', icon: 'extensions' },
+        { id: 'demo', title: 'Pattern demo', railLabel: 'Demo', icon: 'play' },
+        { id: 'catalog', title: 'Pattern catalog', railLabel: 'Catalog', icon: 'extensions' },
       ]}
       activeActivityId={activeTab}
       onSelectActivity={(id) => setActiveTab(id as Tab)}

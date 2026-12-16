@@ -146,7 +146,7 @@ export default function App() {
       atlasIcon="checklist"
       commandCenterPlaceholder="Search geometry checks"
       activityItems={[
-        { id: 'ruler', title: 'Geometry checks', icon: 'symbol-ruler' },
+        { id: 'ruler', title: 'Geometry checks', railLabel: 'Geometry', icon: 'symbol-ruler' },
         { id: 'guides', title: 'Guides', icon: 'book' },
       ]}
       activeActivityId={activeTab}

@@ -4,6 +4,7 @@ import {
   computeZoomPercent,
   resolveActivityBarLocationChange,
   resolvePanelAlignmentPatch,
+  resolveToggleActivityBarLabels,
   resolveToggleActivityBarVisibility,
   resolveToggleEditorVisibility,
 } from '../../behaviors';
@@ -108,6 +109,13 @@ export const CustomizeLayoutWidget: React.FC<{
             layout.lastVisibleActivityBarLocation
           )
         ),
+    },
+    {
+      id: 'vis-ab-labels',
+      label: 'Activity Bar Labels',
+      icon: 'symbol-text',
+      active: layout.activityBarLabels,
+      onToggle: () => onUpdate(resolveToggleActivityBarLabels(layout.activityBarLabels)),
     },
     {
       id: 'vis-sb',

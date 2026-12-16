@@ -113,7 +113,7 @@ export default function App() {
       atlasId="atlas-18"
       atlasIcon="dashboard"
       commandCenterPlaceholder="Search lanes"
-      activityItems={[{ id: 'eye', title: 'Eye diagram', icon: 'dashboard' }]}
+      activityItems={[{ id: 'eye', title: 'Eye diagram', railLabel: 'Eye', icon: 'dashboard' }]}
       activeActivityId="eye"
       onSelectActivity={() => {}}
       sidebarTitle="Lanes"

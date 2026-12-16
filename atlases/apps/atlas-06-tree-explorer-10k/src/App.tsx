@@ -334,7 +334,7 @@ export default function App() {
       commandCenterPlaceholder="Jump to a node"
       activityItems={[
         { id: 'tree', title: 'Tree', icon: 'list-tree' },
-        { id: 'pinned', title: 'Pinned nodes', icon: 'pinned', badge: pinnedIds.length },
+        { id: 'pinned', title: 'Pinned nodes', railLabel: 'Pinned', icon: 'pinned', badge: pinnedIds.length },
         { id: 'window', title: 'Windowing', icon: 'pulse' },
       ]}
       activeActivityId={activeTab}

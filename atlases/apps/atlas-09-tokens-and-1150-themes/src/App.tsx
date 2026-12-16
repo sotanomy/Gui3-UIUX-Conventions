@@ -263,9 +263,9 @@ export default function App() {
       atlasIcon="symbol-color"
       commandCenterPlaceholder="Search color themes"
       activityItems={[
-        { id: 'themes', title: 'Color tokens', icon: 'symbol-color' },
+        { id: 'themes', title: 'Color tokens', railLabel: 'Color', icon: 'symbol-color' },
         { id: 'contrast', title: 'Contrast', icon: 'eye' },
-        { id: 'sizes', title: 'Size tokens', icon: 'symbol-ruler' },
+        { id: 'sizes', title: 'Size tokens', railLabel: 'Size', icon: 'symbol-ruler' },
       ]}
       activeActivityId={activeTab}
       onSelectActivity={(id) => setActiveTab(id as Tab)}

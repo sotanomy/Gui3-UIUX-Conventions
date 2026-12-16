@@ -307,8 +307,8 @@ export default function App() {
       commandCenterPlaceholder="Search primitive families"
       activityItems={[
         { id: 'families', title: 'Families', icon: 'symbol-class', badge: PRIMITIVES.length },
-        { id: 'states', title: 'Variant and density', icon: 'sliders' },
-        { id: 'aria', title: 'Roles, keys and exports', icon: 'shield', badge: EXPORT_COUNT },
+        { id: 'states', title: 'Variant and density', railLabel: 'Variant', icon: 'sliders' },
+        { id: 'aria', title: 'Roles, keys and exports', railLabel: 'Roles', icon: 'shield', badge: EXPORT_COUNT },
       ]}
       activeActivityId={activeTab}
       onSelectActivity={(id) => setActiveTab(id as Tab)}

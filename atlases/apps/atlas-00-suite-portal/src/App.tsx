@@ -167,7 +167,7 @@ export default function App() {
       commandCenterPlaceholder="Search atlases"
       activityItems={[
         { id: 'directory', title: 'Atlases', icon: 'layers-active', badge: ATLASES.length },
-        { id: 'layout', title: 'Repository layout', icon: 'folder-library' },
+        { id: 'layout', title: 'Repository layout', railLabel: 'Layout', icon: 'folder-library' },
       ]}
       activeActivityId={activeTab}
       onSelectActivity={(id) => setActiveTab(id as Tab)}

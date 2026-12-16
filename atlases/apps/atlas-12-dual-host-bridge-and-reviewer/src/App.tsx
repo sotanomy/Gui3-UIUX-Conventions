@@ -243,7 +243,7 @@ export default function App() {
       atlasId="atlas-12"
       atlasIcon="vm-connect"
       commandCenterPlaceholder="Search bridge views"
-      activityItems={treeGroups[0].items.map((i) => ({ id: i.id, title: i.label, icon: i.icon }))}
+      activityItems={treeGroups[0].items.map((i) => ({ id: i.id, title: i.label, railLabel: i.id === 'seams' ? 'Seams' : undefined, icon: i.icon }))}
       activeActivityId={activeTab}
       onSelectActivity={(id) => setActiveTab(id as Tab)}
       sidebarTitle="Bridge views"

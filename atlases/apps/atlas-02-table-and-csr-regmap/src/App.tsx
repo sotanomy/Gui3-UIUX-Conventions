@@ -951,8 +951,8 @@ export default function App() {
       activityItems={[
         { id: 'banks', icon: 'address-map-table', title: 'Registers', badge: '1K' },
         { id: 'bitfields', icon: 'register-bitfield', title: 'Bit fields' },
-        { id: 'scenarios', icon: 'beaker', title: 'Table scenarios', badge: SCENARIOS.length },
-        { id: 'source', icon: 'code', title: 'Source and SystemRDL' },
+        { id: 'scenarios', icon: 'beaker', title: 'Table scenarios', railLabel: 'Scenarios', badge: SCENARIOS.length },
+        { id: 'source', icon: 'code', title: 'Source and SystemRDL', railLabel: 'Source' },
       ]}
       activeActivityId={activeActivity}
       onSelectActivity={(id) => {

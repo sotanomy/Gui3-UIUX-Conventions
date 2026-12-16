@@ -7,9 +7,9 @@ import type { AtlasQuickOpenItem, AtlasTreeGroup } from '../../../../packages/gu
 
 const UX_LABS = [
   { id: 'mechanics', label: 'Mechanics', icon: 'wrench', detail: 'Pinned workbench thresholds and timings' },
-  { id: 'ime229', label: 'IME composition guard', icon: 'keyboard', detail: 'Enter is ignored while an IME is composing' },
-  { id: 'roving', label: 'Roving tabindex', icon: 'arrow-both', detail: 'One Tab stop, arrow keys move inside' },
-  { id: 'transit', label: 'Submenu safe triangle', icon: 'compass', detail: 'Diagonal pointer motion keeps a submenu open' },
+  { id: 'ime229', label: 'IME composition guard', railLabel: 'IME', icon: 'keyboard', detail: 'Enter is ignored while an IME is composing' },
+  { id: 'roving', label: 'Roving tabindex', railLabel: 'Roving', icon: 'arrow-both', detail: 'One Tab stop, arrow keys move inside' },
+  { id: 'transit', label: 'Submenu safe triangle', railLabel: 'Submenu', icon: 'compass', detail: 'Diagonal pointer motion keeps a submenu open' },
 ] as const;
 
 type LabId = (typeof UX_LABS)[number]['id'];
@@ -299,7 +299,7 @@ export default function App() {
       atlasId="atlas-10"
       atlasIcon="keyboard"
       commandCenterPlaceholder="Search UX core labs"
-      activityItems={UX_LABS.map((l) => ({ id: l.id, title: l.label, icon: l.icon }))}
+      activityItems={UX_LABS.map((l) => ({ id: l.id, title: l.label, railLabel: 'railLabel' in l ? l.railLabel : undefined, icon: l.icon }))}
       activeActivityId={activeLab}
       onSelectActivity={select}
       sidebarTitle="UX core labs"

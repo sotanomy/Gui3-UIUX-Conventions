@@ -670,10 +670,10 @@ export default function App() {
       atlasIcon="shmoo-plot-vdd-freq"
       commandCenterPlaceholder="Search chart families and views"
       activityItems={[
-        { id: 'gallery', icon: 'chart-area', title: 'Chart families' },
+        { id: 'gallery', icon: 'chart-area', title: 'Chart families', railLabel: 'Families' },
         { id: 'telemetry50k', icon: 'pulse', title: 'Telemetry' },
-        { id: 'decision', icon: 'decision-tree', title: 'Chart choice' },
-        { id: 'echarts', icon: 'json', title: 'ECharts option' },
+        { id: 'decision', icon: 'decision-tree', title: 'Chart choice', railLabel: 'Choice' },
+        { id: 'echarts', icon: 'json', title: 'ECharts option', railLabel: 'ECharts' },
       ]}
       activeActivityId={activeTab}
       onSelectActivity={(id) => setActiveTab(id as Tab)}

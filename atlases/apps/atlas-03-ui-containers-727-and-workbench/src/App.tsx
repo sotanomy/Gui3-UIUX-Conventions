@@ -86,7 +86,8 @@ export default function App() {
   }, [tierFilter, domainFilter, kindFilter, searchQuery]);
   const shownContainers = filteredContainers.slice(0, MAX_ROWS);
 
-  const treeGroups = useMemo<AtlasTreeGroup[]>(() => {
+  // Each Activity Bar item owns one grouping of the containers, so choosing it swaps the Side Bar list.
+  const groupsFor = (treeMode: TreeMode): AtlasTreeGroup[] => {
     if (treeMode === 'shells') {
       const group = (wave: 'promoted' | 'shipped', title: string, icon: string): AtlasTreeGroup => {
         const items = N07_CANONICAL_SHELLS_29.filter((s) => s.wave === wave);
@@ -144,7 +145,12 @@ export default function App() {
         })),
       };
     });
-  }, [treeMode]);
+  };
+  const groupsByMode = useMemo(
+    () => ({ tiers: groupsFor('tiers'), inside: groupsFor('inside'), domains: groupsFor('domains'), shells: groupsFor('shells') }),
+    []
+  );
+  const treeGroups = groupsByMode[treeMode];
 
   const selectShell = (shellId: string) => {
     setSelectedShellId(shellId);
@@ -716,30 +722,18 @@ export default function App() {
       atlasIcon="layout"
       commandCenterPlaceholder="Search containers and @N07 shells"
       activityItems={[
-        { id: 'tiers', icon: 'layout', title: 'Containers by tier', badge: 727 },
-        { id: 'inside', icon: 'list-tree', title: 'Ownership tree' },
-        { id: 'domains', icon: 'symbol-namespace', title: 'Domains', badge: 32 },
-        { id: 'shells', icon: 'layers-active', title: 'N07 shells', badge: 29 },
+        { id: 'tiers', icon: 'layout', title: 'Container tiers', railLabel: 'Tiers', badge: 727, treeGroups: groupsByMode.tiers },
+        { id: 'inside', icon: 'list-tree', title: 'Ownership tree', railLabel: 'Tree', treeGroups: groupsByMode.inside },
+        { id: 'domains', icon: 'symbol-namespace', title: 'Domains', badge: 32, treeGroups: groupsByMode.domains },
+        { id: 'shells', icon: 'layers-active', title: 'N07 shells', railLabel: 'Shells', badge: 29, treeGroups: groupsByMode.shells },
       ]}
+      activityLabels
       activeActivityId={treeMode}
       onSelectActivity={(id) => {
         setTreeMode(id as TreeMode);
         if (id === 'shells') setActiveTab('shells29');
       }}
       sidebarTitle="Containers"
-      sidebarHeaderSlot={
-        <Segmented<TreeMode>
-          label="Group by"
-          value={treeMode}
-          onChange={setTreeMode}
-          options={[
-            { value: 'tiers', label: 'Tiers' },
-            { value: 'inside', label: 'Tree' },
-            { value: 'domains', label: 'Domains' },
-            { value: 'shells', label: 'Shells' },
-          ]}
-        />
-      }
       treeFilterPlaceholder="Filter containers"
       treeGroups={treeGroups}
       selectedTreeItemId={treeMode === 'shells' ? `shell:${selectedShellId}` : activeContainer.id}

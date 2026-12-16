@@ -126,6 +126,7 @@ export const buildApplicationMenuEntries = (
             { id: 'va-ed', label: 'Editor Area', checked: layout.editorVisible, action: 'toggle-editor-area' },
             { id: 'va-sts', label: 'Status Bar', checked: layout.statusBarVisible, action: 'toggle-statusbar' },
             { id: 'va-bnr', label: 'Emergency / Restricted Alert Banner', checked: layout.bannerVisible, action: 'toggle-banner' },
+            { id: 'va-ab-lbl', label: 'Activity Bar Labels', checked: layout.activityBarLabels, action: 'toggle-activitybar-labels' },
             { id: 'va-ab-cmp', label: 'Compact Activity Bar Icons', checked: layout.activityBarCompact, action: 'toggle-activitybar-compact' },
             {
               id: 'va-ab-pos',

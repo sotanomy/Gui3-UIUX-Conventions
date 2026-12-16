@@ -229,8 +229,8 @@ export default function App() {
       commandCenterPlaceholder="Search laws"
       activityItems={[
         { id: 'laws', title: 'Laws', icon: 'shield' },
-        { id: 'faults', title: 'Deliberate faults', icon: 'bug' },
-        { id: 'layout', title: 'Root layout', icon: 'folder-library' },
+        { id: 'faults', title: 'Deliberate faults', railLabel: 'Faults', icon: 'bug' },
+        { id: 'layout', title: 'Root layout', railLabel: 'Layout', icon: 'folder-library' },
       ]}
       activeActivityId={activeTab}
       onSelectActivity={(id) => setActiveTab(id as Tab)}

@@ -83,3 +83,21 @@ test("every atlas page fills the editor and builds on the inside-page kit", () =
     assert.match(all, /<Page\b/, `${a.dir} draws its editor content as a Page`);
   }
 });
+
+// Labeled Activity Bar (packages/gui3-standards/docs/workbench-standard.md#label-the-activity-bar):
+// a label is one short word from the item's own title, and an atlas that labels its rail by default
+// gives every item its own Side Bar list, as ClickUp, Postman, Slack, Teams and Zoho do.
+test("activity bar labels are short words from the item title, and a labeled rail swaps the Side Bar", () => {
+  const shell = readFileSync(join(root, "packages/gui3-atlas-framework/core/AtlasWorkbenchShell.tsx"), "utf8");
+  assert.match(shell, /customSidebarContainers=\{railFamilies\}/, "the shell turns activity items into Side Bar families");
+  for (const a of picked()) {
+    const app = appOf(a);
+    for (const [, label] of app.matchAll(/\brailLabel: '([^']*)'/g)) {
+      assert.ok(label.length > 0 && label.length <= 10, `${a.dir}: rail label "${label}" is 1-10 characters`);
+      assert.doesNotMatch(label, /\s/, `${a.dir}: rail label "${label}" is one word`);
+    }
+    if (/\bactivityLabels\b/.test(app)) {
+      assert.match(app, /\btreeGroups: |\bsidebarContainers=/, `${a.dir} labels its rail, so each item opens its own Side Bar list`);
+    }
+  }
+});

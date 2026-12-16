@@ -11,6 +11,8 @@ import {
   removeLeafFromGrid,
   resolveActivityBarLocationChange,
   resolvePanelAlignmentPatch,
+  resolveToggleActivityBarCompact,
+  resolveToggleActivityBarLabels,
   resolveToggleActivityBarVisibility,
   resolveToggleEditorVisibility,
   splitLeafInGrid,
@@ -91,6 +93,8 @@ export interface CustomSidebarContainer {
   title: string;
   icon: CodiconName;
   badge?: number;
+  /** Short name for the labeled Activity Bar; `title` stays the tooltip and accessible name. */
+  label?: string;
   render: () => React.ReactNode;
 }
 
@@ -117,6 +121,10 @@ export interface WorkbenchAtlasExtensionProps {
    */
   customSidebarContainers?: CustomSidebarContainer[];
   onActiveSidebarContainerChange?: (containerId: string) => void;
+  /** Opt-in: the atlas names the active Side Bar family (one of `customSidebarContainers`). */
+  activeSidebarContainerId?: string;
+  /** Opt-in: start with a labeled Activity Bar. The user can still turn labels off from the rail's menu. */
+  initialActivityBarLabels?: boolean;
   /** Opt-in: tabs that `activeTabOverrideId` may open when they are not open yet. */
   availableTabs?: EditorTab[];
   /** Opt-in: bump to re-open `activeTabOverrideId` after the user closed it. */
@@ -141,6 +149,7 @@ const buildCustomSidebarState = (
       defaultRegion: 'sidebar' as const,
       pinned: true,
       badge: c.badge,
+      railLabel: c.label,
       order,
       uicId: `UIC-ATLAS-${c.id}`,
     })),
@@ -168,6 +177,7 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
     ...DEFAULT_SHELL_LAYOUT,
     ...(extProps.initialTheme ? { theme: extProps.initialTheme } : {}),
     ...(extProps.customAuxSlot ? { auxBarVisible: true } : {}),
+    ...(extProps.initialActivityBarLabels ? { activityBarLabels: true, activityBarCompact: false } : {}),
   }));
   const [previewTheme, setPreviewTheme] = useState<ThemeId | null>(null);
 
@@ -183,7 +193,11 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
   const [containers, setContainers] = useState<ViewContainerDescriptor[]>(initialSidebarState.containers);
   const [panes, setPanes] = useState<ViewPaneDescriptor[]>(initialSidebarState.panes);
   const [activeSidebarVc, setActiveSidebarVcRaw] = useState<string>(
-    extProps.customSidebarContainers?.[0]?.id ?? 'vc-explorer'
+    (extProps.activeSidebarContainerId &&
+      extProps.customSidebarContainers?.some((c) => c.id === extProps.activeSidebarContainerId) &&
+      extProps.activeSidebarContainerId) ||
+      extProps.customSidebarContainers?.[0]?.id ||
+      'vc-explorer'
   );
   const customSidebarIds = useMemo(
     () => (extProps.customSidebarContainers ? new Set(extProps.customSidebarContainers.map((c) => c.id)) : null),
@@ -197,6 +211,27 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
     },
     [customSidebarIds]
   );
+  // The atlas may move the active family itself (a page or editor tab chose it); the rail follows.
+  const requestedSidebarVc = extProps.activeSidebarContainerId;
+  useEffect(() => {
+    if (requestedSidebarVc && customSidebarIds?.has(requestedSidebarVc)) setActiveSidebarVcRaw(requestedSidebarVc);
+  }, [requestedSidebarVc, customSidebarIds]);
+  // Titles, rail labels, icons and badges of atlas families can change while the rail keeps its order and pins.
+  const customSidebarProp = extProps.customSidebarContainers;
+  useEffect(() => {
+    if (!customSidebarProp) return;
+    const byId = new Map(customSidebarProp.map((c) => [c.id, c]));
+    setContainers((prev) => {
+      let changed = false;
+      const next = prev.map((vc) => {
+        const c = byId.get(vc.id);
+        if (!c || (vc.title === c.title && vc.icon === c.icon && vc.badge === c.badge && vc.railLabel === c.label)) return vc;
+        changed = true;
+        return { ...vc, title: c.title, icon: c.icon, badge: c.badge, railLabel: c.label };
+      });
+      return changed ? next : prev;
+    });
+  }, [customSidebarProp]);
   const onActiveSidebarContainerChange = extProps.onActiveSidebarContainerChange;
   useEffect(() => {
     onActiveSidebarContainerChange?.(activeSidebarVc);
@@ -1562,7 +1597,10 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
         setFloatingDebugBar((v) => !v);
         break;
       case 'toggle-activitybar-compact':
-        updateLayout({ activityBarCompact: !layout.activityBarCompact });
+        updateLayout(resolveToggleActivityBarCompact(layout.activityBarCompact));
+        break;
+      case 'toggle-activitybar-labels':
+        updateLayout(resolveToggleActivityBarLabels(layout.activityBarLabels));
         break;
       case 'toggle-activitybar-visibility':
         updateLayout(
@@ -1833,6 +1871,7 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
       { id: 'qc-mb-cmp', label: 'View: Set Menu Bar to Compact (vscode.dev Default)', action: 'menubar:compact' },
       { id: 'qc-mb-cls', label: 'View: Set Menu Bar to Classic (Desktop Default)', action: 'menubar:classic' },
       { id: 'qc-ab-cmp', label: 'View: Toggle Compact Activity Bar Icons', icon: 'layout-sidebar-left', action: 'toggle-activitybar-compact' },
+      { id: 'qc-ab-lbl', label: 'View: Toggle Activity Bar Labels', icon: 'layout-sidebar-left', action: 'toggle-activitybar-labels' },
       { id: 'qc-ab-vis', label: 'View: Toggle Activity Bar Visibility', action: 'toggle-activitybar-visibility' },
       { id: 'qc-ed-vis', label: 'View: Toggle Editor Area Visibility', action: 'toggle-editor-area' },
       { id: 'qc-inc-sz', label: 'View: Increase Current View Size (+60px)', action: 'increase-view-size' },
