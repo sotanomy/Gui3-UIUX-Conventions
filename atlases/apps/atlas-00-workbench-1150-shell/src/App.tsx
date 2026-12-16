@@ -28,6 +28,7 @@ export default function App() {
         initialTheme={boot.themeId as ThemeId}
         initialQuickOpen={boot.quickOpen}
         initialQuickQuery={boot.quickQuery}
+        initialActivityBarLabels={boot.activityLabels ?? false}
         extraQuickPickEntries={suiteEntries}
       />
     </>

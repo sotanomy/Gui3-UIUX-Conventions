@@ -84,3 +84,52 @@ test("the workbench shell atlas renders", async () => {
     assert.ok(require(out).html().length > 0);
   }
 });
+
+// The real shell, not the stand-in: each atlas's Activity Bar shows its own items, and the label
+// option (workbench-standard.md, Label the Activity Bar) gives every item one short word with
+// ?labels=1, none with ?labels=0, and words by default only where the atlas sets activityLabels.
+test("every atlas rail shows its own items, labeled with ?labels=1 and plain with ?labels=0", async () => {
+  const esbuild = require("esbuild");
+  const failures = [];
+  const railOf = (html) => {
+    const items = [...html.matchAll(/data-activity-id="([^"]+)"/g)].map((m) => m[1]);
+    const labels = [...html.matchAll(/class="activity-label"[^>]*>([^<]*)</g)].map((m) => m[1]);
+    return { items, labels };
+  };
+  const render = (out, search) => {
+    if (search === null) delete globalThis.window;
+    else globalThis.window = { __GUI3_BOOT_SEARCH: search, location: { search: "", hash: "", pathname: "/", href: "http://localhost/" } };
+    try {
+      delete require.cache[out];
+      return railOf(require(out).html());
+    } finally {
+      delete globalThis.window;
+    }
+  };
+  for (const a of picked()) {
+    const app = readFileSync(join(root, "atlases/apps", a.dir, "src/App.tsx"), "utf8");
+    const entry = join(work, `${a.dir}.real.tsx`);
+    const out = join(work, `${a.dir}.real.cjs`);
+    writeFileSync(entry, `import React from 'react';\nimport { renderToString } from 'react-dom/server';\nimport App from ${JSON.stringify(join(root, "atlases/apps", a.dir, "src/App.tsx"))};\nexport const html = () => renderToString(<App />);\n`);
+    try {
+      await esbuild.build({
+        entryPoints: [entry], bundle: true, platform: "node", format: "cjs", outfile: out, jsx: "automatic",
+        loader: { ".css": "empty" }, nodePaths: [join(root, "node_modules")], logLevel: "silent",
+        define: { "process.env.NODE_ENV": '"production"' },
+      });
+      const plain = render(out, "?labels=0");
+      const labeled = render(out, "?labels=1");
+      const byDefault = render(out, null);
+      if (!plain.items.length) failures.push(`${a.id}: empty Activity Bar`);
+      if (!SHELL_ONLY.has(a.id) && plain.items.some((id) => /^vc-/.test(id))) failures.push(`${a.id}: rail shows stock containers, not its own items`);
+      if (plain.labels.length) failures.push(`${a.id}: labels shown with ?labels=0`);
+      if (labeled.labels.length !== labeled.items.length) failures.push(`${a.id}: ${labeled.labels.length} labels for ${labeled.items.length} items with ?labels=1`);
+      for (const l of labeled.labels) if (!l || l.length > 10 || /\s/.test(l)) failures.push(`${a.id}: label "${l}" is not one word of 1-10 characters`);
+      const wantDefault = /(?<![.\w])activityLabels(?=[\s=/>])/.test(app);
+      if (wantDefault !== byDefault.labels.length > 0) failures.push(`${a.id}: labels by default ${!wantDefault}, expected ${wantDefault}`);
+    } catch (e) {
+      failures.push(`${a.id}: ${String(e?.message ?? e).split("\n")[0]}`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});

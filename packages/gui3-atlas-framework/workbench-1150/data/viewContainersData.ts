@@ -73,11 +73,11 @@ export const DEFAULT_SHELL_LAYOUT: ShellLayoutState = {
 export const INITIAL_VIEW_CONTAINERS: ViewContainerDescriptor[] = [
   { id: 'vc-explorer', title: 'Explorer', icon: 'files', region: 'sidebar', defaultRegion: 'sidebar', pinned: true, order: 0, uicId: 'UIC-VWS-014' },
   { id: 'vc-search', title: 'Search', icon: 'search', region: 'sidebar', defaultRegion: 'sidebar', pinned: true, order: 1, uicId: 'UIC-SRC-001' },
-  { id: 'vc-scm', title: 'Source Control', icon: 'source-control', region: 'sidebar', defaultRegion: 'sidebar', pinned: true, badge: 2, order: 2, uicId: 'UIC-SCM-001' },
-  { id: 'vc-debug', title: 'Run and Debug', icon: 'debug-alt', region: 'sidebar', defaultRegion: 'sidebar', pinned: true, order: 3, uicId: 'UIC-DBG-001' },
+  { id: 'vc-scm', title: 'Source Control', railLabel: 'Source', icon: 'source-control', region: 'sidebar', defaultRegion: 'sidebar', pinned: true, badge: 2, order: 2, uicId: 'UIC-SCM-001' },
+  { id: 'vc-debug', title: 'Run and Debug', railLabel: 'Run', icon: 'debug-alt', region: 'sidebar', defaultRegion: 'sidebar', pinned: true, order: 3, uicId: 'UIC-DBG-001' },
   { id: 'vc-extensions', title: 'Extensions', icon: 'extensions', region: 'sidebar', defaultRegion: 'sidebar', pinned: true, order: 4, uicId: 'UIC-VWS-026' },
   { id: 'vc-testing', title: 'Testing', icon: 'beaker', region: 'sidebar', defaultRegion: 'sidebar', pinned: true, order: 5, uicId: 'UIC-TST-001' },
-  { id: 'vc-remote', title: 'Remote Explorer', icon: 'remote-explorer', region: 'sidebar', defaultRegion: 'sidebar', pinned: false, order: 6, uicId: 'UIC-VWS-022' },
+  { id: 'vc-remote', title: 'Remote Explorer', railLabel: 'Remote', icon: 'remote-explorer', region: 'sidebar', defaultRegion: 'sidebar', pinned: false, order: 6, uicId: 'UIC-VWS-022' },
 
   // Bottom / Side Panel view containers
   { id: 'panel-problems', title: 'Problems', icon: 'warning', region: 'panel', defaultRegion: 'panel', pinned: true, badge: 2, order: 0, uicId: 'UIC-VWS-019' },

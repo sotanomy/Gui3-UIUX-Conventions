@@ -65,6 +65,9 @@ export const LABELED_ACTIVITY_BAR = Object.freeze({
  * The short name shown under an icon and the accessible name of the item. The accessible name always holds
  * the visible label (WCAG 2.5.3 Label in Name): when the full title does not contain it, both are given.
  */
+/** Inactive label text: the rail foreground mixed 78% into the rail background, at least 6:1 in every 1150 theme. */
+export const LABELED_ACTIVITY_BAR_INACTIVE_LABEL =
+  'var(--gui3-activity-label-inactive-foreground, color-mix(in srgb, var(--gui3-wb-activityBar-foreground) 78%, var(--gui3-wb-activityBar-background)))';
 export const resolveActivityRailLabel = (
   title: string,
   railLabel?: string

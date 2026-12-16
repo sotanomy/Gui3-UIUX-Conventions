@@ -96,8 +96,29 @@ test("activity bar labels are short words from the item title, and a labeled rai
       assert.ok(label.length > 0 && label.length <= 10, `${a.dir}: rail label "${label}" is 1-10 characters`);
       assert.doesNotMatch(label, /\s/, `${a.dir}: rail label "${label}" is one word`);
     }
-    if (/\bactivityLabels\b/.test(app)) {
+    if (/(?<![.\w])activityLabels(?=[\s=/>])/.test(app)) {
       assert.match(app, /\btreeGroups: |\bsidebarContainers=/, `${a.dir} labels its rail, so each item opens its own Side Bar list`);
     }
   }
+});
+
+// A label is text, so it needs 4.5:1 in every theme even where the inactive icon colour does not reach it.
+test("inactive Activity Bar labels reach 4.5:1 in every workbench theme", () => {
+  const behaviors = readFileSync(join(root, "packages/gui3-atlas-framework/workbench-1150/behaviors/workbenchBehaviors.ts"), "utf8");
+  const mix = Number(behaviors.match(/activityBar-foreground\) (\d+)%, var\(--gui3-wb-activityBar-background\)/)?.[1]);
+  assert.ok(mix > 0 && mix <= 100, "the inactive label mixes the rail foreground into its background");
+  const themes = readFileSync(join(root, "packages/gui3-atlas-framework/workbench-1150/tokens/themeTokens1150.ts"), "utf8").split(/\n  "([a-z0-9-]+)": \{/);
+  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const lum = (c) => c.map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  let checked = 0;
+  for (let i = 1; i < themes.length; i += 2) {
+    const get = (k) => themes[i + 1].match(new RegExp(`"--gui3-wb-${k}": "(#[0-9a-fA-F]{6})"`))?.[1];
+    const bg = get("activityBar-background"), fg = get("activityBar-foreground");
+    if (!bg || !fg) continue;
+    const label = rgb(fg).map((f, j) => (f * mix + rgb(bg)[j] * (100 - mix)) / 100);
+    const [hi, lo] = [lum(label), lum(rgb(bg))].sort((a, b) => b - a);
+    assert.ok((hi + 0.05) / (lo + 0.05) >= 4.5, `${themes[i]}: inactive label contrast ${((hi + 0.05) / (lo + 0.05)).toFixed(2)}`);
+    checked++;
+  }
+  assert.ok(checked >= 8, `${checked} themes checked`);
 });

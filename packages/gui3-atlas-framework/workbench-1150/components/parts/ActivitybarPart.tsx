@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   LABELED_ACTIVITY_BAR,
+  LABELED_ACTIVITY_BAR_INACTIVE_LABEL,
   canUnpinActivityContainer,
   formatActivityBadgeCount,
   resolveActivityRailLabel,
@@ -447,6 +448,8 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
                       whiteSpace: 'nowrap',
                       fontSize: 'var(--gui3-wb-fontSize-label1, 12px)',
                       lineHeight: `var(--gui3-activity-label-line-height, ${LABELED_ACTIVITY_BAR.labelLineHeight}px)`,
+                      // Inactive icons may sit below 4.5:1 (Dark+ and Light+); label text must not.
+                      color: isActive || isHovered ? undefined : LABELED_ACTIVITY_BAR_INACTIVE_LABEL,
                     }}
                   >
                     {rail.label}
