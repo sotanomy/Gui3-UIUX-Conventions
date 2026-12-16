@@ -42,9 +42,9 @@ export interface ActivitybarPartProps {
  *   - Joined seam (`0px` inner corners) where attached to Primary Side Bar, rounding exposed inner corners
  *     when a horizontal top/bottom panel spans beneath or above the Primary Side Bar!
  * - Item context menu supports **Move To** (`Secondary Side Bar` / `Panel`) and **Reset Location** (`UXB-ACT-012`).
- * - GUI3 labeled rail (`layout.activityBarLabels`): each item is a 56 x 48 px tile with a 20 px icon over a one-line
- *   12 px label (`railLabel`, else `title`), on a 64 px rail. The tile is the hit area and the selected surface;
- *   the badge sits on the icon's corner. Compact and labels are exclusive. Top/Bottom positions stay icon-only.
+ * - GUI3 labeled rail (`layout.activityBarLabels`): each item is a square 56 x 56 px tile, a 32 px chip holding
+ *   the 20 px icon over a one-line 12 px label (`railLabel`, else `title`), on a 64 px rail. The tile is the hit
+ *   area; hover and selection fill only the chip, and the badge sits on the chip's corner. Compact and labels are exclusive. Top/Bottom positions stay icon-only.
  */
 export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
   containers,
@@ -414,13 +414,13 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
                 borderTop: isDropTarget ? '2px solid var(--gui3-wb-focusBorder)' : undefined,
               }}
             >
-              {(isActive || isHovered) && (
+              {!labeled && (isActive || isHovered) && (
                 <span
                   aria-hidden="true"
                   className="active-item-indicator absolute rounded-[var(--gui3-wb-cornerRadius-small,4px)] pointer-events-none"
                   style={{
-                    width: labeled ? '100%' : `${indicatorPx}px`,
-                    height: labeled ? '100%' : `${indicatorPx}px`,
+                    width: `${indicatorPx}px`,
+                    height: `${indicatorPx}px`,
                     backgroundColor: themeMeta.isHighContrast
                       ? 'transparent'
                       : isActive
@@ -438,7 +438,28 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
                   className="relative z-10 flex flex-col items-center justify-center w-full"
                   style={{ gap: 'var(--gui3-wb-spacing-size20, 2px)', paddingInline: 'var(--gui3-wb-spacing-size20, 2px)' }}
                 >
-                  <Codicon name={vc.icon} size={itemIconSize} />
+                  {/* The chip is the selected and hover surface: a rounded square around the icon, not the whole tile. */}
+                  <span
+                    className={`activity-chip flex items-center justify-center shrink-0${isActive || isHovered ? ' active-item-indicator' : ''}`}
+                    style={{
+                      width: `var(--gui3-activity-labeled-chip-size, ${LABELED_ACTIVITY_BAR.chipSize}px)`,
+                      height: `var(--gui3-activity-labeled-chip-size, ${LABELED_ACTIVITY_BAR.chipSize}px)`,
+                      borderRadius: 'var(--gui3-wb-cornerRadius-medium, 6px)',
+                      boxSizing: 'border-box',
+                      backgroundColor:
+                        themeMeta.isHighContrast || !(isActive || isHovered)
+                          ? 'transparent'
+                          : isActive
+                          ? 'var(--gui3-wb-modernActivityBarItem-activeBackground)'
+                          : 'var(--gui3-wb-modernActivityBarItem-hoverBackground)',
+                      border:
+                        themeMeta.isHighContrast && (isActive || isHovered)
+                          ? `1px ${isActive ? 'solid' : 'dashed'} var(--gui3-wb-contrastActiveBorder)`
+                          : '1px solid transparent',
+                    }}
+                  >
+                    <Codicon name={vc.icon} size={itemIconSize} />
+                  </span>
                   <span
                     className="activity-label"
                     style={{
@@ -469,8 +490,8 @@ export const ActivitybarPart: React.FC<ActivitybarPartProps> = ({
                   style={{
                     backgroundColor: 'var(--gui3-wb-activityBarBadge-background)',
                     color: 'var(--gui3-wb-activityBarBadge-foreground)',
-                    // Labeled: on the icon's top-right corner, clear of the label line.
-                    ...(labeled ? { top: 'var(--gui3-wb-spacing-size20, 2px)', left: 'calc(50% + 4px)' } : {}),
+                    // Labeled: on the chip's top-right corner, clear of the label line.
+                    ...(labeled ? { top: 0, left: 'calc(50% + 6px)' } : {}),
                   }}
                 >
                   {formatActivityBadgeCount(vc.badge ?? 0)}

@@ -25,12 +25,13 @@ A labeled Activity Bar shows one short word under each icon, the way ClickUp, Po
 | Part | Size | Token |
 | --- | --- | --- |
 | Rail width | 64 px | `--gui3-activity-labeled-width` |
-| Item | 56 × 48 px, the same 48 px pitch as an icon-only item | `--gui3-activity-labeled-item-width`, `--gui3-activity-labeled-item-height` |
+| Item | 56 × 56 px square tile, the whole tile is the hit area | `--gui3-activity-labeled-item-width`, `--gui3-activity-labeled-item-height` |
+| Icon chip | 32 × 32 px rounded square around the icon, medium corner radius | `--gui3-activity-labeled-chip-size` |
 | Icon | 20 px | `--gui3-activity-labeled-icon-size` |
 | Label | 12 px on a 16 px line, one line, ellipsis | `--gui3-wb-fontSize-label1`, `--gui3-activity-label-line-height` |
 
-- **Label text:** one word of at most 10 characters, taken from the item's own title (`railLabel`). Its accessible name keeps the visible word and adds the full title when the word is shorter (WCAG 2.5.3). A hover tooltip appears only when the label is shortened or the item has a badge.
-- **Active item:** the indicator covers the whole tile. A badge sits at the icon's top-right corner.
+- **Label text:** one word of at most 8 characters that fits the tile without an ellipsis, taken from the item's own title (`railLabel`). Its accessible name keeps the visible word and adds the full title when the word is shorter (WCAG 2.5.3). A hover tooltip appears only when the label is shortened or the item has a badge.
+- **Active item:** hover and selection fill the icon chip, not the whole tile, as Slack, Teams and ClickUp draw their labeled rails; the label sits under the chip in the active foreground. In high contrast the chip gets a solid (active) or dashed (hover) border instead. A badge sits at the chip's top-right corner.
 - **Label colour:** an inactive label mixes the rail foreground 78% into the rail background (`--gui3-activity-label-inactive-foreground` overrides it), at least 6:1 in every 1150 theme. The inactive icon colour alone is below 4.5:1 in Dark+ and Light+, which text may not be.
 - **Switch it on:** the rail's context menu (Show Labels), View > Appearance (Activity Bar Labels), the command palette (View: Toggle Activity Bar Labels) and Customize Layout. Labels and Compact are exclusive. An atlas sets its default with `activityLabels`, and `?labels=1` or `?labels=0` overrides it.
 - **When to label by default:** when every item opens its own Side Bar list (`treeGroups` on the item, or `sidebarContainers`). Atlas 03 (four groupings of the container tree) and atlas 19 (page families) do. The other atlases keep the icon rail and offer the switch.

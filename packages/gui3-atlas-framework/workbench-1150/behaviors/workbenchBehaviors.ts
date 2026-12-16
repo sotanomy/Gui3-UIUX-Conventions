@@ -50,14 +50,16 @@ export const canUnpinActivityContainer = (currentlyPinnedCount: number, isTarget
 
 /**
  * GUI3 labeled Activity Bar (docs: packages/gui3-standards/docs/workbench-standard.md#label-the-activity-bar).
- * A 64 px rail of 56 x 48 px tiles: a 20 px icon over one line of 12 px label text. The item pitch stays the
- * regular 48 px, so turning labels on widens the rail without moving any item down.
+ * A 64 px rail of square 56 x 56 px tiles: a 32 px rounded-square chip holding the 20 px icon, over one line of
+ * 12 px label text. Hover and selection fill the chip, not the whole tile, the way Slack, Teams and ClickUp draw
+ * their labeled rails, so a selected item reads as icon-plus-word rather than as a wide bar.
  */
 export const LABELED_ACTIVITY_BAR = Object.freeze({
   barWidth: 64,
   itemWidth: 56,
-  itemHeight: 48,
+  itemHeight: 56,
   iconSize: 20,
+  chipSize: 32,
   labelLineHeight: 16,
 });
 

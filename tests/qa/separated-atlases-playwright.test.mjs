@@ -119,6 +119,15 @@ for (const engine of ENGINES) {
             await page.waitForSelector(".activity-label", { timeout: 15000 }).catch(() => problems.push("no Activity Bar labels with ?labels=1"));
             const cut = await page.evaluate(() => [...document.querySelectorAll(".activity-label")].filter(e => e.scrollWidth > e.clientWidth).map(e => `"${e.textContent}" ${e.scrollWidth}px in ${e.clientWidth}px`));
             cut.forEach(c => problems.push(`Activity Bar label cut off: ${c}`));
+            // A labeled item is a square tile; hover and selection fill only the icon chip, never a wide bar.
+            const shape = await page.evaluate(() => [...document.querySelectorAll(".activity-item.labeled")].flatMap(e => {
+              const r = e.getBoundingClientRect(); const chip = e.querySelector(".activity-chip")?.getBoundingClientRect();
+              const bad = [];
+              if (Math.round(r.width) !== Math.round(r.height)) bad.push(`tile ${Math.round(r.width)}x${Math.round(r.height)}`);
+              if (!chip || Math.round(chip.width) !== Math.round(chip.height)) bad.push(`chip ${chip ? `${Math.round(chip.width)}x${Math.round(chip.height)}` : "missing"}`);
+              return bad.map(b => `"${e.textContent}" ${b}`);
+            }));
+            shape.forEach(c => problems.push(`Activity Bar labeled item not square: ${c}`));
           }
           rows.push({ route: "/" + route, width, problems, axe_rules: rules });
           await page.close();
