@@ -6,7 +6,8 @@ GUI3 N01 defines how a dense engineering view occupies a Code-OSS workbench. Use
 | --- | --- |
 | [Workbench view standard](docs/workbench-standard.md) | Choose a region, size tree and table rows, fit commands into a split and verify the result. |
 | [Inside-page desktop standard](docs/inside-pages.md) | Build the content of an editor, view or studio as a dense desktop page: page anatomy, the Dense density, controls, the inspector label column, lists, keys and dialogs, after the storytold Craft apps. |
-| [Professional desktop checklist](docs/pro-desktop-checklist.md) | Review 36 concrete desktop anti-patterns. Each includes a preferred pattern and a test for the actual pane, input and workflow. |
+| [Professional desktop checklist](docs/pro-desktop-checklist.md) | Review 45 concrete desktop anti-patterns. Each includes a preferred pattern and a test for the actual pane, input and workflow. |
+| [Aesthetic rules](docs/aesthetics.md) | Keep spacing, corners, type, icon and label pairs, proportion, alignment, colour and depth on Code-OSS values, with the outside sources that agree and an automated audit. |
 | [Code-OSS baseline](docs/host-baseline.md) | Check exact shell measurements against commit-pinned implementation lines. |
 | [GUI3 icon atlas contract](docs/icon-atlas.md) | Match glyph and target sizes, find real N02 artwork, preserve offline use and attribution. |
 | [Named themes and precedence](docs/appearance.md) | Resolve a named standalone preset, system preference, high contrast and host colors. |
