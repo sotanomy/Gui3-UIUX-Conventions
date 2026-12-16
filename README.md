@@ -1,11 +1,17 @@
-# GUI3 UI/UX Conventions — `v0.16.0`
+# GUI3 UI/UX Conventions — `v0.16.1`
 
-[![Release v0.16.0](https://img.shields.io/badge/release-v0.16.0-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.16.0)
+[![Release v0.16.1](https://img.shields.io/badge/release-v0.16.1-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.16.1)
 [![Live GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-21%20atlases-16825d)](https://sotanomy.github.io/Gui3-UIUX-Conventions/)
 [![Monorepo Layout](https://img.shields.io/badge/Root%20Layout-10%20directories-0969da)](./docs/repository-layout.md)
 [![Inside pages](https://img.shields.io/badge/Inside%20pages-one%20standard-6f42c1)](./packages/gui3-standards/docs/inside-pages.md)
 
 GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 `@gui3/*` packages and 21 separate atlases. Each atlas is its own Vite + React + TypeScript app under `atlases/apps/*`, built into one offline HTML file under `atlases/dist/`, and mounted in the same VS Code 1.150.0 workbench (`@gui3/atlas-framework/workbench-1150`).
+
+## What changed in v0.16.1
+
+- **Labels that fit.** Every Activity Bar label is one short word that fits its tile, and the browser suite fails if any label is cut off.
+- **Square labeled tiles.** A labeled Activity Bar item is a 56 px square with the icon in a 32 px chip, and only the chip fills on hover and selection.
+- **Aesthetic rules.** Nine checklist rules in [aesthetics.md](./packages/gui3-standards/docs/aesthetics.md) set spacing, radius, type and depth on VS Code's own size scale, and `npm run aesthetics` checks the atlas sources in `npm test`.
 
 ## What changed in v0.16.0
 
