@@ -110,7 +110,7 @@ Craft draws every panel and dialog with one rule set, so rows line up everywhere
 ## Dialogs
 
 - A dialog moves by its title row only and remembers its place and size.
-- Footer buttons are equal width, at least `dialog-button-min-width` (84 px), `control-height` high. The accepting button is last on macOS and Linux and first on Windows. Enter activates the accepting button; Escape cancels.
+- Footer buttons are equal width, at least `dialog-button-min-width` (84 px), `control-height` high. The accepting button is last on macOS and Linux and first on Windows. Enter activates the accepting button, except in a dialog that deletes or overwrites, which opens on Cancel; Escape cancels.
 - The body inset is `space-6` (16). Labels follow the form scheme above.
 - A routine adjustment (show a column, change a unit) is a popover or an inline control, not a modal dialog ([modality](pro-desktop-checklist.md#overlay-modality)).
 - A long-running job shows a modal progress dialog only when the window must not be used meanwhile; otherwise it shows progress in the readout line with a Cancel action.

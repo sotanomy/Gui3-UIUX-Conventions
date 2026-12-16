@@ -122,4 +122,11 @@ function main(argv) {
   }
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) process.exit(main(process.argv.slice(2)));
+const runDirect = () => {
+  try {
+    return Boolean(process.argv[1]) && fileURLToPath(import.meta.url) === realpathSync(process.argv[1]);
+  } catch {
+    return false; // imported with an argv[1] that is not a file
+  }
+};
+if (runDirect()) process.exit(main(process.argv.slice(2)));

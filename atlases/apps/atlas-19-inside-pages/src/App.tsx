@@ -177,7 +177,9 @@ function pageOf(id: string) {
 const OPENABLE: AtlasEditorTab[] = ALL_PAGES.map((p) => ({ id: p.id, label: p.label, icon: p.icon }));
 
 export default function App() {
+  // activePage is the tab id (a split's copy is `<page>-clone-<n>`); pageId is the page it shows.
   const [activePage, setActivePage] = useState(ALL_PAGES[0].id);
+  const pageId = pageOf(activePage)?.id ?? ALL_PAGES[0].id;
   const [openTick, setOpenTick] = useState(0);
   const [density, setDensity] = useState<Density>('dense');
   const [family, setFamily] = useState(famId(FAMILIES[0]));
@@ -197,7 +199,7 @@ export default function App() {
     title: f.title,
     icon: f.icon,
     badge: f.pages.length,
-    render: () => <FamilyNav family={f} activePage={activePage} onOpen={openPage} />,
+    render: () => <FamilyNav family={f} activePage={pageId} onOpen={openPage} />,
   }));
 
   const quickOpenItems: AtlasQuickOpenItem[] = useMemo(
@@ -230,7 +232,7 @@ export default function App() {
         onSelectActivity={setFamily}
         sidebarTitle="INSIDE PAGES"
         treeGroups={[]}
-        selectedTreeItemId={activePage}
+        selectedTreeItemId={pageId}
         onSelectTreeItem={openPage}
         sidebarContainers={sidebarContainers}
         onSelectSidebarContainer={setFamily}
@@ -253,7 +255,7 @@ export default function App() {
           );
         }}
         inspectorTitle="Page notes"
-        renderInspector={() => <PageNotes pageId={activePage} density={density} onDensity={setDensity} />}
+        renderInspector={() => <PageNotes pageId={pageId} density={density} onDensity={setDensity} />}
         law009Summary={[`[Inside Pages Atlas] Six Activity Bar families, ${ALL_PAGES.length} working pages, sized from @gui3/tokens N03 geometry.`]}
         bottomTabs={[{ id: 'tokens', label: 'TOKENS', render: () => <TokenTable density={density} /> }]}
         quickOpenItems={quickOpenItems}
