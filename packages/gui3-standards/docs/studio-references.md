@@ -39,3 +39,5 @@ Microsoft’s compact desktop spacing guidance supports denser keyboard-and-mous
 4. Review the narrowest supported width, a long label, keyboard focus, touch access and the available themes. Record any environment that still requires a host-level check.
 
 Ponytail’s guidance concerns implementation scope, reuse and verification. It supplies no icon drawing grid or workbench dimensions. [Ponytail engineering guidance](https://github.com/DietrichGebert/ponytail/blob/main/AGENTS.md)
+
+The [inside-page desktop standard](inside-pages.md) adopts the Craft framework's compact size set and keyboard conventions and PhotoCraft's panel and dialog layout rules for the content of GUI3 pages. It lists what GUI3 left out and why. [Craft framework](https://github.com/storytold/craft-libs/blob/main/docs/craft-framework.md) · [Craft compact sizes](https://github.com/storytold/craft-libs/blob/main/crates/theme/sizes/compact.json) · [PhotoCraft panel and dialog layout](https://github.com/storytold/photocraft/blob/main/docs/ui-design.md)

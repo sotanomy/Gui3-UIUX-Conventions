@@ -52,7 +52,7 @@ test('every selector targets the GUI3 root and every CSS declaration is owned by
   const auto=root+'[data-gui3-theme="auto"]';
   const inferred=root+':is(:not([data-gui3-theme]), [data-gui3-theme="auto"])';
   const targets=new Set([root,root+root,auto]);
-  for (const [attr,values] of Object.entries({theme:['dark','hc-dark','hc-light'],density:['comfortable','touch'],chrome:['compact'],tabs:['compact']})) {
+  for (const [attr,values] of Object.entries({theme:['dark','hc-dark','hc-light'],density:['dense','comfortable','touch'],chrome:['compact'],tabs:['compact']})) {
     for (const value of values) targets.add(root+'[data-gui3-'+attr+'="'+value+'"]');
   }
   for (const [classes,scope] of [
