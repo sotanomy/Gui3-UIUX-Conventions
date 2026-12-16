@@ -335,7 +335,7 @@ export default function App() {
       activityItems={[
         { id: 'tree', title: 'Tree', icon: 'list-tree' },
         { id: 'pinned', title: 'Pinned nodes', railLabel: 'Pinned', icon: 'pinned', badge: pinnedIds.length },
-        { id: 'window', title: 'Windowing', icon: 'pulse' },
+        { id: 'window', title: 'Windowing', railLabel: 'Window', icon: 'pulse' },
       ]}
       activeActivityId={activeTab}
       onSelectActivity={(id) => setActiveTab(id as Tab)}

@@ -188,7 +188,7 @@ export default function App() {
       atlasId="atlas-17"
       atlasIcon="pulse"
       commandCenterPlaceholder="Search signals"
-      activityItems={[{ id: 'wave', title: 'Waveform', icon: 'pulse' }]}
+      activityItems={[{ id: 'wave', title: 'Waveform', railLabel: 'Waves', icon: 'pulse' }]}
       activeActivityId="wave"
       onSelectActivity={() => {}}
       sidebarTitle="Signals"

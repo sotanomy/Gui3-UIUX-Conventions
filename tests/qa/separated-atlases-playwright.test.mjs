@@ -113,6 +113,13 @@ for (const engine of ENGINES) {
           }))));
           const rules = violations.map(v => v.id);
           violations.forEach(v => problems.push(`axe violation ${v.id} x${v.nodes}: ${v.where.join(" | ")}`));
+          if (route.startsWith("atlases/") && route !== "atlases/" && width === WIDTHS[WIDTHS.length - 1]) {
+            // Every labeled Activity Bar item shows its whole word: none is cut off with an ellipsis in the 56 px tile.
+            await page.goto(`${origin}${BASE}${route}?labels=1`);
+            await page.waitForSelector(".activity-label", { timeout: 15000 }).catch(() => problems.push("no Activity Bar labels with ?labels=1"));
+            const cut = await page.evaluate(() => [...document.querySelectorAll(".activity-label")].filter(e => e.scrollWidth > e.clientWidth).map(e => `"${e.textContent}" ${e.scrollWidth}px in ${e.clientWidth}px`));
+            cut.forEach(c => problems.push(`Activity Bar label cut off: ${c}`));
+          }
           rows.push({ route: "/" + route, width, problems, axe_rules: rules });
           await page.close();
         }

@@ -93,7 +93,7 @@ test("activity bar labels are short words from the item title, and a labeled rai
   for (const a of picked()) {
     const app = appOf(a);
     for (const [, label] of app.matchAll(/\brailLabel: '([^']*)'/g)) {
-      assert.ok(label.length > 0 && label.length <= 10, `${a.dir}: rail label "${label}" is 1-10 characters`);
+      assert.ok(label.length > 0 && label.length <= 8, `${a.dir}: rail label "${label}" is 1-8 characters, so it fits the 56 px tile`);
       assert.doesNotMatch(label, /\s/, `${a.dir}: rail label "${label}" is one word`);
     }
     if (/(?<![.\w])activityLabels(?=[\s=/>])/.test(app)) {

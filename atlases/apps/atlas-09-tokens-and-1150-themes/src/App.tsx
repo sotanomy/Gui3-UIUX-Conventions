@@ -264,7 +264,7 @@ export default function App() {
       commandCenterPlaceholder="Search color themes"
       activityItems={[
         { id: 'themes', title: 'Color tokens', railLabel: 'Color', icon: 'symbol-color' },
-        { id: 'contrast', title: 'Contrast', icon: 'eye' },
+        { id: 'contrast', title: 'Contrast', railLabel: 'Ratios', icon: 'eye' },
         { id: 'sizes', title: 'Size tokens', railLabel: 'Size', icon: 'symbol-ruler' },
       ]}
       activeActivityId={activeTab}

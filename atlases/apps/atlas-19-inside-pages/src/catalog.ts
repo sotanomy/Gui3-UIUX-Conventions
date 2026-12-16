@@ -20,6 +20,8 @@ export interface PageEntry {
 export interface Family {
   id: string;
   title: string;
+  /** One short word under the Activity Bar icon; it must fit the 56 px labeled tile. Defaults to the title. */
+  railLabel?: string;
   icon: string;
   blurb: string;
   pages: readonly PageEntry[];
@@ -154,6 +156,7 @@ export const FAMILIES: readonly Family[] = [
   {
     id: 'forms',
     title: 'Forms and inspectors',
+    railLabel: 'Forms',
     icon: 'symbol-property',
     blurb: 'Fields, number entry and committing changes without surprises.',
     pages: [
@@ -210,6 +213,7 @@ export const FAMILIES: readonly Family[] = [
   {
     id: 'commands',
     title: 'Commands',
+    railLabel: 'Menus',
     icon: 'tools',
     blurb: 'Toolbars, menus and keys that scale to small panes.',
     pages: [
@@ -254,6 +258,7 @@ export const FAMILIES: readonly Family[] = [
   {
     id: 'overlays',
     title: 'Overlays',
+    railLabel: 'Popups',
     icon: 'multiple-windows',
     blurb: 'Dialogs, popovers, tooltips and message bars.',
     pages: [
@@ -310,6 +315,7 @@ export const FAMILIES: readonly Family[] = [
   {
     id: 'feedback',
     title: 'Feedback',
+    railLabel: 'Status',
     icon: 'pulse',
     blurb: 'Readouts, progress and the states between data.',
     pages: [

@@ -25,6 +25,9 @@ interface Envelope {
   payload: string;
 }
 
+// One short word under each Activity Bar icon; it must fit the 56 px labeled tile.
+const RAIL_LABEL: Record<string, string | undefined> = { ipc: 'Bridge', seams: 'Seams', geometry: 'Ruler' };
+
 const HOSTS: readonly { value: Host; label: string }[] = [
   { value: 'desktop-dioxus-wry', label: 'Desktop' },
   { value: 'web-react19', label: 'Web' },
@@ -243,7 +246,7 @@ export default function App() {
       atlasId="atlas-12"
       atlasIcon="vm-connect"
       commandCenterPlaceholder="Search bridge views"
-      activityItems={treeGroups[0].items.map((i) => ({ id: i.id, title: i.label, railLabel: i.id === 'seams' ? 'Seams' : undefined, icon: i.icon }))}
+      activityItems={treeGroups[0].items.map((i) => ({ id: i.id, title: i.label, railLabel: RAIL_LABEL[i.id], icon: i.icon }))}
       activeActivityId={activeTab}
       onSelectActivity={(id) => setActiveTab(id as Tab)}
       sidebarTitle="Bridge views"

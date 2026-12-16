@@ -724,7 +724,7 @@ export default function App() {
       activityItems={[
         { id: 'tiers', icon: 'layout', title: 'Container tiers', railLabel: 'Tiers', badge: 727, treeGroups: groupsByMode.tiers },
         { id: 'inside', icon: 'list-tree', title: 'Ownership tree', railLabel: 'Tree', treeGroups: groupsByMode.inside },
-        { id: 'domains', icon: 'symbol-namespace', title: 'Domains', badge: 32, treeGroups: groupsByMode.domains },
+        { id: 'domains', icon: 'symbol-namespace', title: 'Domains', railLabel: 'Domain', badge: 32, treeGroups: groupsByMode.domains },
         { id: 'shells', icon: 'layers-active', title: 'N07 shells', railLabel: 'Shells', badge: 29, treeGroups: groupsByMode.shells },
       ]}
       activityLabels

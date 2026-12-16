@@ -949,9 +949,9 @@ export default function App() {
       atlasIcon="address-map-table"
       commandCenterPlaceholder="Search registers, @banks and #scenarios"
       activityItems={[
-        { id: 'banks', icon: 'address-map-table', title: 'Registers', badge: '1K' },
+        { id: 'banks', icon: 'address-map-table', title: 'Registers', railLabel: 'Banks', badge: '1K' },
         { id: 'bitfields', icon: 'register-bitfield', title: 'Bit fields', railLabel: 'Fields' },
-        { id: 'scenarios', icon: 'beaker', title: 'Table scenarios', railLabel: 'Scenarios', badge: SCENARIOS.length },
+        { id: 'scenarios', icon: 'beaker', title: 'Table scenarios', railLabel: 'Cases', badge: SCENARIOS.length },
         { id: 'source', icon: 'code', title: 'Source and SystemRDL', railLabel: 'Source' },
       ]}
       activeActivityId={activeActivity}
