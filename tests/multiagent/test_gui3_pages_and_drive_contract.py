@@ -30,7 +30,7 @@ class PagesWorkflowTests(unittest.TestCase):
     def test_declares_pages_deploy_and_official_actions(self):
         self.assertTrue(self.text.startswith('# x-gh-multiagent-workflow-types: ["pages-deploy"]'))
         self.assertIn("# x-gh-multiagent-action-pack: 08-deploy-github-pages", self.text)
-        for action in ("actions/configure-pages@v5", "actions/upload-pages-artifact@v3", "actions/deploy-pages@v4"):
+        for action in ("actions/configure-pages@v6", "actions/upload-pages-artifact@v5", "actions/deploy-pages@v5"):
             self.assertIn(action, self.text)
         self.assertIn("npm run build:pages", self.text)
         self.assertIn("npm run test:pages", self.text)
