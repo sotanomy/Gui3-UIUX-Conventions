@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Workbench, type CustomSidebarContainer } from '../workbench-1150/components/parts/Workbench';
 import type { EditorTab, QuickPickEntry, ThemeId as WbThemeId } from '../workbench-1150/types';
 import { atlasCatalogEntry, GUI3_SUITE_VERSION, GUI3_V0130_ATLAS_ROUTES, readBootParams, resolveAtlasHref } from './atlasNavigation';
@@ -24,6 +24,132 @@ export function activityBadgeCount(badge: string | number | undefined): number |
   if (!m) return undefined;
   const n = Number(m[1]) * (m[2] ? 1000 : 1);
   return n > 0 ? n : undefined;
+}
+
+type ExplorerRow =
+  | { readonly kind: 'group'; readonly key: string; readonly group: AtlasTreeGroup }
+  | { readonly kind: 'leaf'; readonly key: string; readonly groupKey: string; readonly item: AtlasTreeGroup['items'][number] };
+
+/**
+ * The Side Bar explorer works like the workbench tree: one tab stop (the tree), arrow keys move the focused row
+ * (aria-activedescendant), Enter or Space opens it, Right and Left expand and collapse. Rows are 24 px list rows
+ * (`density.table-row-height`), the minimum pointer target for clickable rows.
+ */
+function ExplorerTree(props: {
+  readonly label: string;
+  readonly groups: readonly AtlasTreeGroup[];
+  readonly collapsed: Readonly<Record<string, boolean>>;
+  readonly onToggle: (groupId: string) => void;
+  readonly selectedId?: string;
+  readonly onSelect: (itemId: string) => void;
+}) {
+  const { groups, collapsed, selectedId } = props;
+  const prefix = useId();
+  const rows = useMemo<ExplorerRow[]>(
+    () =>
+      groups.flatMap((g) => {
+        const groupKey = `g:${g.id}`;
+        const head: ExplorerRow = { kind: 'group', key: groupKey, group: g };
+        return collapsed[g.id] ? [head] : [head, ...g.items.map((item): ExplorerRow => ({ kind: 'leaf', key: `i:${g.id}:${item.id}`, groupKey, item }))];
+      }),
+    [groups, collapsed]
+  );
+  const [activeKey, setActiveKey] = useState<string | undefined>(undefined);
+  const active =
+    rows.find((r) => r.key === activeKey) ?? rows.find((r) => r.kind === 'leaf' && r.item.id === selectedId) ?? rows[0];
+  const domId = (r: ExplorerRow) => `${prefix}${r.key}`.replace(/\s/g, '_');
+  const scrollTo = useRef<string | null>(null);
+  useEffect(() => {
+    if (!scrollTo.current) return;
+    document.getElementById(scrollTo.current)?.scrollIntoView({ block: 'nearest' });
+    scrollTo.current = null;
+  });
+
+  const open = (r: ExplorerRow) => (r.kind === 'group' ? props.onToggle(r.group.id) : props.onSelect(r.item.id));
+  const moveTo = (r: ExplorerRow | undefined) => {
+    if (!r) return;
+    setActiveKey(r.key);
+    scrollTo.current = domId(r);
+  };
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (!active) return;
+    const i = rows.indexOf(active);
+    let handled = true;
+    if (e.key === 'ArrowDown') moveTo(rows[Math.min(rows.length - 1, i + 1)]);
+    else if (e.key === 'ArrowUp') moveTo(rows[Math.max(0, i - 1)]);
+    else if (e.key === 'Home') moveTo(rows[0]);
+    else if (e.key === 'End') moveTo(rows[rows.length - 1]);
+    else if (e.key === 'Enter' || e.key === ' ') open(active);
+    else if (e.key === 'ArrowRight' && active.kind === 'group') {
+      if (collapsed[active.group.id]) props.onToggle(active.group.id);
+      else moveTo(rows[i + 1]?.kind === 'leaf' ? rows[i + 1] : undefined);
+    } else if (e.key === 'ArrowLeft') {
+      if (active.kind === 'leaf') moveTo(rows.find((r) => r.key === active.groupKey));
+      else if (!collapsed[active.group.id]) props.onToggle(active.group.id);
+    } else handled = false;
+    if (handled) e.preventDefault();
+  };
+
+  return (
+    <div
+      role="tree"
+      aria-label={props.label}
+      className="ip-scroll ip-grow ip-xtree"
+      tabIndex={0}
+      aria-activedescendant={active ? domId(active) : undefined}
+      onKeyDown={onKeyDown}
+    >
+      {groups.map((g) => {
+        const isCollapsed = Boolean(collapsed[g.id]);
+        const head = rows.find((r) => r.key === `g:${g.id}`)!;
+        return (
+          <div key={g.id} role="none">
+            <div
+              id={domId(head)}
+              role="treeitem"
+              aria-level={1}
+              aria-expanded={!isCollapsed}
+              onClick={() => {
+                setActiveKey(head.key);
+                open(head);
+              }}
+              className={`ip-xrow ip-xgroup${active === head ? ' ip-active' : ''}`}
+            >
+              <Icon name={isCollapsed ? 'chevron-right' : 'chevron-down'} />
+              <span className="ip-ellipsis">{g.label ?? g.title}</span>
+              {g.badge !== undefined && <span className="ip-count">{g.badge}</span>}
+            </div>
+            {!isCollapsed && (
+              <div role="group">
+                {g.items.map((it) => {
+                  const row = rows.find((r) => r.key === `i:${g.id}:${it.id}`)!;
+                  return (
+                    <div
+                      key={it.id}
+                      id={domId(row)}
+                      role="treeitem"
+                      aria-level={2}
+                      aria-selected={it.id === selectedId}
+                      onClick={() => {
+                        setActiveKey(row.key);
+                        open(row);
+                      }}
+                      className={`ip-xrow ip-xleaf${active === row ? ' ip-active' : ''}`}
+                      title={it.title}
+                    >
+                      {it.icon && <Icon name={it.icon} />}
+                      <span className="ip-ellipsis">{it.label}</span>
+                      {it.badge !== undefined && <span className="ip-count">{it.badge}</span>}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 export interface AtlasWorkbenchShellProps {
@@ -185,45 +311,14 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
           onChange={setTreeFilter}
         />
       </div>
-      <div role="tree" aria-label={sidebarTitle} className="ip-scroll ip-grow">
-        {filteredGroups.map((g) => {
-          const isCollapsed = Boolean(collapsedGroups[g.id]);
-          return (
-            <div key={g.id} role="none">
-              <button
-                type="button"
-                role="treeitem"
-                aria-expanded={!isCollapsed}
-                onClick={() => setCollapsedGroups((p) => ({ ...p, [g.id]: !p[g.id] }))}
-                className="ip-xrow ip-xgroup"
-              >
-                <Icon name={isCollapsed ? 'chevron-right' : 'chevron-down'} />
-                <span className="ip-ellipsis">{g.label ?? g.title}</span>
-                {g.badge !== undefined && <span className="ip-count">{g.badge}</span>}
-              </button>
-              {!isCollapsed && (
-                <div role="group">
-                  {g.items.map((it) => (
-                    <button
-                      key={it.id}
-                      type="button"
-                      role="treeitem"
-                      aria-selected={it.id === props.selectedTreeItemId}
-                      onClick={() => props.onSelectTreeItem(it.id)}
-                      className="ip-xrow ip-xleaf"
-                      title={it.title}
-                    >
-                      {it.icon && <Icon name={it.icon} />}
-                      <span className="ip-ellipsis">{it.label}</span>
-                      {it.badge !== undefined && <span className="ip-count">{it.badge}</span>}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+      <ExplorerTree
+        label={sidebarTitle}
+        groups={filteredGroups}
+        collapsed={collapsedGroups}
+        onToggle={(id) => setCollapsedGroups((p) => ({ ...p, [id]: !p[id] }))}
+        selectedId={props.selectedTreeItemId}
+        onSelect={props.onSelectTreeItem}
+      />
     </div>
     );
   };

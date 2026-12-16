@@ -61,6 +61,7 @@ export default function App() {
       <div className="ip-scroll ip-grow">
         <table
           className="ip-table"
+          role="grid"
           aria-label="Geometry checks"
           tabIndex={0}
           aria-activedescendant={`chk-${roving.active}`}

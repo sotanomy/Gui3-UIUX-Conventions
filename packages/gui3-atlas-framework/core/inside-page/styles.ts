@@ -141,6 +141,8 @@ export const PAGE_CSS = `
 .ip-table:focus-within tbody tr[aria-selected="true"], .ip-table:focus tbody tr[aria-selected="true"] { background: var(--gui3-wb-list-activeSelectionBackground); color: var(--gui3-wb-list-activeSelectionForeground); }
 .ip-table tbody tr.ip-active { outline: var(--ip-layout-border-width) solid var(--gui3-wb-list-focusOutline, var(--ip-focus)); outline-offset: -1px; }
 .ip-unit { color: var(--ip-muted); margin-left: var(--ip-layout-space-2); }
+/* Secondary text on a selected row takes the row's own colour: description grey is under 4.5:1 on a selection background. */
+:is(.ip-page, .ip-tokens) [aria-selected="true"] :is(.ip-count, .ip-muted, .ip-unit) { color: inherit; }
 
 /* Lists and trees. */
 .ip-list { list-style: none; margin: 0; padding: 0; outline: none; }
@@ -259,14 +261,15 @@ export const PAGE_CSS = `
 /* A page body that keeps label-column forms readable on a wide editor. */
 .ip-form { max-width: 72ch; }
 
-/* Workbench Side Bar explorer, inspector and panel drawn by the atlas shell. */
+/* Workbench Side Bar explorer, inspector and panel drawn by the atlas shell. Explorer rows are clickable, so they take the
+   24 px list row (WCAG 2.5.8) instead of the 22 px compressed tree row; see workbench-standard.md, Theme, focus and input. */
 .ip-side { --ip-label-col: var(--ip-layout-label-column-width); display: flex; flex-direction: column; min-height: 0; height: 100%; font-family: var(--ip-type-font-ui); font-size: var(--ip-type-font-size); line-height: var(--ip-type-line-height); color: var(--gui3-wb-foreground); }
 .ip-side .ip-pane-head { text-transform: uppercase; }
 .ip-side-search { padding: var(--ip-layout-space-3) var(--ip-layout-space-4); flex: 0 0 auto; }
 .ip-side-search .ip-search { width: 100%; }
 .ip-xrow {
   display: flex; align-items: center; gap: var(--ip-layout-space-3); width: 100%;
-  height: var(--ip-density-row-height); padding: 0 var(--ip-layout-space-4);
+  height: var(--ip-density-table-row-height); padding: 0 var(--ip-layout-space-4);
   border: 0; background: transparent; color: inherit; font: inherit; text-align: left; white-space: nowrap; cursor: default;
 }
 .ip-xrow.ip-xleaf { padding-left: calc(var(--ip-layout-space-4) + var(--ip-layout-indent-size)); }
@@ -274,6 +277,8 @@ export const PAGE_CSS = `
 .ip-xrow:hover { background: var(--gui3-wb-list-hoverBackground); }
 .ip-xrow[aria-selected="true"] { background: var(--gui3-wb-list-activeSelectionBackground); color: var(--gui3-wb-list-activeSelectionForeground); }
 .ip-xrow:focus-visible { outline: var(--ip-layout-focus-width) solid var(--ip-focus); outline-offset: -1px; }
+.ip-xtree { outline: none; }
+.ip-xtree:focus-visible .ip-xrow.ip-active { outline: var(--ip-layout-border-width) solid var(--gui3-wb-list-focusOutline, var(--ip-focus)); outline-offset: -1px; }
 .ip-count { margin-left: auto; padding-left: var(--ip-layout-space-3); font-family: var(--ip-type-font-mono); font-size: var(--ip-type-font-size-small); color: var(--ip-muted); font-variant-numeric: tabular-nums; }
 .ip-side-body { padding: var(--ip-layout-space-4); display: flex; flex-direction: column; gap: var(--ip-layout-space-4); overflow: auto; min-height: 0; }
 .ip-notice { font-size: var(--ip-type-font-size-small); color: var(--gui3-wb-textLink-foreground); }
