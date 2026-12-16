@@ -671,7 +671,7 @@ export default function App() {
       commandCenterPlaceholder="Search chart families and views"
       activityItems={[
         { id: 'gallery', icon: 'chart-area', title: 'Chart families', railLabel: 'Families' },
-        { id: 'telemetry50k', icon: 'pulse', title: 'Telemetry' },
+        { id: 'telemetry50k', icon: 'pulse', title: 'Telemetry', railLabel: 'Stream' },
         { id: 'decision', icon: 'decision-tree', title: 'Chart choice', railLabel: 'Choice' },
         { id: 'echarts', icon: 'json', title: 'ECharts option', railLabel: 'ECharts' },
       ]}
