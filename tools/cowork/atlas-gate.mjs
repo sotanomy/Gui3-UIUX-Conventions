@@ -5,19 +5,21 @@
 //
 // Reads config/atlas-cowork.json, the sealed cloud receipts in receipts/<item>/ and the seat ballots in
 // receipts/reviews/<item>/ (the folder triad_board_scorer.py writes with --reviews-dir receipts/reviews).
-// It passes when a PASS receipt names HEAD, or an ancestor of HEAD from which only receipts/ changed, and every
-// ballot meets the thresholds without a veto. It prints the CRE tally and the phase the Triad ratchet would give.
+// It passes when a complete PASS receipt names HEAD, or an ancestor of HEAD from which only receipts/ changed, and
+// every ballot scored that commit, meets the thresholds and has no veto. It prints the CRE tally, the phase the Triad
+// ratchet would give, and in `owed` what the merge rule still needs (a second vendor seat or the sponsor's word).
 // Exit 0 ready, 1 not ready, 2 a broken contract (bad item, broken seal, stray ballot file).
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { seal } from "./cloud-verify-receipt.mjs";
+import { pathToFileURL } from "node:url";
+import { seal, STEPS } from "./cloud-verify-receipt.mjs";
 
-const WEIGHTS = [["consistency", 0.35], ["reliability", 0.35], ["extensibility", 0.3]];
+const DEFAULT_WEIGHTS = [["consistency", 0.35], ["reliability", 0.35], ["extensibility", 0.3]];
 
-export function compositeOf(ballot) {
+export function compositeOf(ballot, weights = DEFAULT_WEIGHTS) {
   let total = 0;
-  const scores = WEIGHTS.map(([axis, w]) => {
+  const scores = weights.map(([axis, w]) => {
     const raw = ballot[axis];
     if (typeof raw !== "number" || raw < 0 || raw > 100) throw new Error(`axis ${axis} must be 0..100, got ${raw}`);
     total += raw * w;
@@ -50,7 +52,7 @@ export function readBallots(folder, config, item) {
     const seat = known.get(f);
     if (ballot.seat !== seat.seat || ballot.item_id !== item) throw new Error(`${f} holds a ballot of ${ballot.seat} for ${ballot.item_id}`);
     if (ballot.director && !seat.directors.includes(ballot.director)) throw new Error(`${ballot.director} does not sit for ${seat.seat}`);
-    return { ...ballot, ...compositeOf(ballot) };
+    return { ...ballot, ...compositeOf(ballot, config.review_axes.map((a) => [a.axis, a.weight])) };
   });
 }
 
@@ -74,14 +76,19 @@ export function evaluate(root, item, config) {
   const receipts = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".verify.json")).map((f) => {
     const r = JSON.parse(readFileSync(join(dir, f), "utf8"));
     if (r.receipt_sha256 !== seal(r)) throw new Error(`receipts/${item}/${f}: the seal does not match`);
+    if (r.item_id !== item) throw new Error(`receipts/${item}/${f} is a receipt for ${r.item_id}`);
     return r;
   }) : [];
-  const covering = receipts.filter((r) => r.verdict === "PASS" && receiptCovers(root, r.commit_sha));
+  const gates = STEPS.map(([name]) => name);
+  const complete = (r) => gates.every((g) => r.steps?.some((s) => s.name === g && s.exit_code === 0)) && r.tests_run > 0;
+  const covering = receipts.filter((r) => r.verdict === "PASS" && complete(r) && receiptCovers(root, r.commit_sha));
   if (!covering.length) problems.push("no PASS cloud receipt covers HEAD");
   const ballots = readBallots(join(root, "receipts", "reviews", item), config, item);
   const { composite, axis_floor: floorMin } = config.thresholds;
   if (!ballots.length) problems.push("no seat has voted");
+  const covered = covering.map((r) => r.short_sha);
   for (const b of ballots) {
+    if (!covered.some((sha) => String(b.revision).startsWith(sha))) problems.push(`${b.seat} scored ${b.revision}, not a commit a PASS receipt covers; vote again`);
     if (b.p0_veto) problems.push(`${b.seat} vetoes: ${b.delta_hint}`);
     if (b.composite < composite) problems.push(`${b.seat} composite ${b.composite} is under ${composite}`);
     if (b.floor < floorMin) problems.push(`${b.seat} axis floor ${b.floor} is under ${floorMin}`);
@@ -89,8 +96,10 @@ export function evaluate(root, item, config) {
   const scores = ballots.map((b) => b.composite);
   const minFloor = ballots.length ? Math.min(...ballots.map((b) => b.floor)) : 0;
   const phase = decidePhase(scores, minFloor, ballots.some((b) => b.stress_tested), ballots.some((b) => b.p0_veto));
+  const vendors = new Set(ballots.map((b) => b.seat));
+  const owed = vendors.size >= 2 ? [] : ["a passing ballot from a second vendor seat, or the sponsor's word, before merge"];
   return {
-    item, ready: problems.length === 0, phase, receipts: covering.map((r) => ({ commit: r.short_sha, cloud: r.cloud, tests_run: r.tests_run })),
+    item, ready: problems.length === 0, owed, phase, receipts: covering.map((r) => ({ commit: r.short_sha, cloud: r.cloud, tests_run: r.tests_run })),
     seats: ballots.map((b) => ({ seat: b.seat, composite: b.composite, floor: b.floor, veto: b.p0_veto })),
     unrated_seats: config.seats.map((s) => s.seat).filter((s) => !ballots.some((b) => b.seat === s)),
     next: ballots.map((b) => `${b.seat}: ${b.delta_hint}`).filter((h) => !h.endsWith(": ")), problems,
@@ -113,4 +122,4 @@ function main(argv) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) process.exit(main(process.argv.slice(2)));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv.slice(2)));

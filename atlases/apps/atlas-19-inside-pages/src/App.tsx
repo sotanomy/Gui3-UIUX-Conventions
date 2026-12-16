@@ -170,6 +170,10 @@ function TokenTable(props: { density: Density }) {
   );
 }
 
+function pageOf(id: string) {
+  return ALL_PAGES.find((p) => p.id === id || id.startsWith(`${p.id}-clone-`));
+}
+
 const OPENABLE: AtlasEditorTab[] = ALL_PAGES.map((p) => ({ id: p.id, label: p.label, icon: p.icon }));
 
 export default function App() {
@@ -183,8 +187,10 @@ export default function App() {
     setOpenTick((t) => t + 1);
   }, []);
 
+  // A split copies a tab as `<page>-clone-<n>`, so every tab id is mapped back to its page.
   const onActiveTab = useCallback((id: string | null) => {
-    if (id && ALL_PAGES.some((p) => p.id === id)) setActivePage(id);
+    const p = id ? pageOf(id) : undefined;
+    if (p) setActivePage(p.id);
   }, []);
 
   const sidebarContainers = FAMILIES.map((f) => ({
@@ -209,7 +215,7 @@ export default function App() {
     [openPage]
   );
 
-  const page = ALL_PAGES.find((p) => p.id === activePage)!;
+  const page = pageOf(activePage) ?? ALL_PAGES[0];
 
   return (
     <>
@@ -234,11 +240,11 @@ export default function App() {
         activeTabId={activePage}
         tabOpenRequest={openTick}
         onActiveTabChange={onActiveTab}
-        onSelectTab={setActivePage}
+        onSelectTab={onActiveTab}
         fillEditor
         breadcrumbs={['inside-pages', page.family.title]}
         renderTabContent={(id) => {
-          const entry = ALL_PAGES.find((p) => p.id === id);
+          const entry = pageOf(id);
           if (!entry) return null;
           const C = entry.Component;
           return (

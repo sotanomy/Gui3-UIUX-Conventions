@@ -14,7 +14,7 @@ export function DialogsPage() {
       </Toolbar>
       <div className="ip-pad ip-stack">
         <p className="ip-muted" style={{ margin: 0 }}>
-          A dialog belongs to its page, names the act in its default button, keeps buttons the same width, and puts Cancel last. Enter takes the default unless it deletes. Escape always cancels and focus returns to the opener.
+          A dialog belongs to its page, names the act in its default button, keeps buttons the same width, and orders them as the platform does: Cancel last on Windows, first on macOS and Linux. Enter takes the default unless it deletes. Escape always cancels and focus returns to the opener.
         </p>
       </div>
       <span className="ip-grow" />

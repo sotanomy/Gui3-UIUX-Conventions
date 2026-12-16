@@ -688,23 +688,26 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
     return () => window.removeEventListener('keydown', onKeyDown, true);
   });
 
+  // Atlases that report the active tab back (onActiveEditorTabChange) key the override on the
+  // override alone: re-applying it on every group focus would fight that report and loop.
+  const activeGroupIdRef = useRef(activeGroupId);
+  activeGroupIdRef.current = activeGroupId;
+  const overrideGroupKey = extProps.onActiveEditorTabChange ? null : activeGroupId;
   useEffect(() => {
     if (!extProps.activeTabOverrideId) return;
     setEditorGrid((prev) =>
-      updateLeafInGrid(prev, activeGroupId, (leaf) => {
+      updateLeafInGrid(prev, activeGroupIdRef.current, (leaf) => {
         if (leaf.tabs.some((t) => t.id === extProps.activeTabOverrideId)) {
           return { ...leaf, activeTabId: extProps.activeTabOverrideId! };
         }
         return leaf;
       })
     );
-  }, [extProps.activeTabOverrideId, activeGroupId]);
+  }, [extProps.activeTabOverrideId, overrideGroupKey]);
 
   // Opt-in: open the requested tab from `availableTabs`. Keyed on the request alone, so moving
   // focus to another editor group never opens a tab there (a stale override would fight the
   // active-tab report and loop).
-  const activeGroupIdRef = useRef(activeGroupId);
-  activeGroupIdRef.current = activeGroupId;
   useEffect(() => {
     const id = extProps.activeTabOverrideId;
     const openable = id ? extProps.availableTabs?.find((t) => t.id === id) : undefined;

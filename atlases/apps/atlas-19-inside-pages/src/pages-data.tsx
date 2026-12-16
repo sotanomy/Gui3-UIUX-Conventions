@@ -210,7 +210,16 @@ export function TreePage() {
     <Page label="Tree outline">
       <Toolbar label="Outline" title="Outline">
         <IconButton icon="expand-all" label="Expand all" onClick={() => setExpanded(Object.fromEntries(BLOCKS.map((b) => [b, true])))} />
-        <IconButton icon="collapse-all" label="Collapse all" onClick={() => setExpanded({})} />
+        <IconButton
+          icon="collapse-all"
+          label="Collapse all"
+          onClick={() => {
+            setExpanded({});
+            const holds = (n: TNode): boolean => n.id === active || !!n.children?.some(holds);
+            const root = TREE.find(holds);
+            if (root) setActive(root.id);
+          }}
+        />
       </Toolbar>
       <ul
         className="ip-tree ip-scroll ip-grow"
@@ -220,7 +229,10 @@ export function TreePage() {
         aria-activedescendant={`${prefix}-${active}`}
         onKeyDown={(e) => {
           const cur = visible[i];
-          if (!cur) return;
+          if (!cur) {
+            if (visible.length) setActive(visible[0].node.id);
+            return;
+          }
           const hasKids = !!cur.node.children;
           if (e.key === 'ArrowDown') setActive(visible[Math.min(visible.length - 1, i + 1)].node.id);
           else if (e.key === 'ArrowUp') setActive(visible[Math.max(0, i - 1)].node.id);
@@ -304,6 +316,7 @@ export function ReorderListPage() {
     const id = `l${Date.now()}`;
     setItems([{ id, label: 'New layer', visible: true }, ...items]);
     setActive(id);
+    ending.current = false;
     setDraft('New layer');
     setRenaming(id);
   };

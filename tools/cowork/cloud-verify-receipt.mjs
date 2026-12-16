@@ -14,6 +14,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { hostname, release } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 export const CLOUDS = ["claude_max_cloud", "chatgpt_pro_codex_cloud", "gemini_ultra_cloud"];
 const ENV_MARKERS = ["CLAUDE_CODE_REMOTE", "CLAUDE_CODE_REMOTE_SESSION_ID", "CODEX_SANDBOX", "CODEX_ENV", "ANTIGRAVITY_APP_DATA_DIR", "GOOGLE_CLOUD_PROJECT"];
@@ -30,7 +31,7 @@ export const STEPS = [
   ["standards_check", ["npm", "--prefix", "packages/gui3-standards", "run", "check"]],
   ["atlases_rebuild", ["node", "atlases/scripts/build-separated-atlases-v0140.mjs"]],
   ["pages_build", ["npm", "run", "build:pages"]],
-  ["tree_clean", ["git", "diff", "--exit-code", "--stat"]],
+  ["tree_clean", ["git", "status", "--porcelain", "--untracked-files=all"], { emptyOutput: true }],
 ];
 
 /** Python's json.dumps(sort_keys=True, separators=(",", ":")) with ensure_ascii, so both tools compute one seal. */
@@ -64,12 +65,13 @@ function testsRun(text) {
   return counts.reduce((a, b) => a + b, 0);
 }
 
-function runStep(root, [name, argv]) {
+function runStep(root, [name, argv, opts = {}]) {
   const t0 = performance.now();
   const proc = spawnSync(argv[0], argv.slice(1), { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
   const stdout = proc.stdout ?? "";
   const stderr = proc.stderr ?? "";
-  const step = { name, cwd: basename(root), exit_code: proc.status ?? 1, duration_ms: Math.round(performance.now() - t0) };
+  const failedEmpty = opts.emptyOutput && stdout.trim() !== "";
+  const step = { name, cwd: basename(root), exit_code: failedEmpty ? 1 : proc.status ?? 1, duration_ms: Math.round(performance.now() - t0) };
   step.stdout_sha256 = sha256(stdout);
   step.stderr_sha256 = sha256(stderr);
   const ran = testsRun(stdout);
@@ -145,4 +147,4 @@ function main(argv) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) process.exit(main(process.argv.slice(2)));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv.slice(2)));

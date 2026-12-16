@@ -72,7 +72,7 @@ test("overlay geometry and severity colors come from tokens", () => {
   assert.match(sources["ui.tsx"], /--ip-motion-tooltip-delay/);
   for (const [file, text] of Object.entries(sources)) {
     assert.doesNotMatch(text, /font-size:\s*\d/, `${file} writes a literal font size`);
-    assert.doesNotMatch(text, /fontSize:\s*\d/, `${file} writes a literal font size`);
+    assert.doesNotMatch(text, /fontSize(:\s*|=["{]\s*)\d/, `${file} writes a literal font size`);
   }
 });
 

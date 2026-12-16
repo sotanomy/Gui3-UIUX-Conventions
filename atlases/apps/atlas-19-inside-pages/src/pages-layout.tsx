@@ -1,4 +1,4 @@
-import React, { useId, useMemo, useState } from 'react';
+import React, { useEffect, useId, useMemo, useState } from 'react';
 import { REGISTERS, hex, type Register } from './data';
 import { Fact, Field, Icon, IconButton, Page, Readout, Search, Section, Segmented, Sep, Splitter, Toolbar } from './ui';
 
@@ -114,7 +114,7 @@ export function AnatomyPage() {
         <Search label="Filter registers" value={query} onChange={setQuery} />
         <span className="ip-tgroup">
           <IconButton icon="filter" label="Only changed registers" pressed={filterOn} onClick={() => setFilterOn(!filterOn)} />
-          <IconButton icon="refresh" label="Read values again" shortcut="F5" />
+          <IconButton icon="refresh" label="Read values again" />
         </span>
       </Toolbar>
       <div className="ip-row ip-grow" style={{ alignItems: 'stretch', gap: 0 }}>
@@ -245,6 +245,26 @@ export function CanvasPage() {
     { id: 'pll', x: 40, y: 170, w: 120, h: 70, label: 'PLL' },
     { id: 'pmu', x: 200, y: 170, w: 140, h: 70, label: 'Power manager' },
   ];
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))) return;
+      const k = e.key.toLowerCase();
+      if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+        const next = ({ v: 'select', h: 'pan', m: 'measure' } as Record<string, Tool>)[k];
+        if (next) setTool(next);
+        return;
+      }
+      if (!e.ctrlKey || e.altKey) return;
+      if (k === '-') setZoom((z) => Math.max(25, z - 25));
+      else if (k === '=' || k === '+') setZoom((z) => Math.min(400, z + 25));
+      else if (k === '0') setZoom(100);
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const scale = zoom / 100;
   const ticks = Array.from({ length: 13 }, (_, i) => i * 50);
   return (
@@ -358,7 +378,7 @@ export function CanvasPage() {
                       strokeWidth={sel === b.id ? 2 : 1}
                       rx={3}
                     />
-                    <text x={b.x * scale + 8} y={b.y * scale + 18} fill="var(--gui3-wb-foreground)" fontSize="12">
+                    <text x={b.x * scale + 8} y={b.y * scale + 18} fill="var(--gui3-wb-foreground)" style={{ fontSize: 'var(--ip-type-font-size-small)' }}>
                       {b.label}
                     </text>
                   </g>

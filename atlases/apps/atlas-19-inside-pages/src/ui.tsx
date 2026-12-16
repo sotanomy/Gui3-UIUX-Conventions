@@ -321,8 +321,18 @@ export function usePopover(onClose: () => void, open: boolean, opener?: React.Re
     const onDown = (e: PointerEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node) && !opener?.current?.contains(e.target as Node)) onClose();
     };
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !e.isComposing) {
+        onClose();
+        opener?.current?.focus();
+      }
+    };
     document.addEventListener('pointerdown', onDown, true);
-    return () => document.removeEventListener('pointerdown', onDown, true);
+    document.addEventListener('keydown', onEsc);
+    return () => {
+      document.removeEventListener('pointerdown', onDown, true);
+      document.removeEventListener('keydown', onEsc);
+    };
   }, [open, onClose, opener]);
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') {

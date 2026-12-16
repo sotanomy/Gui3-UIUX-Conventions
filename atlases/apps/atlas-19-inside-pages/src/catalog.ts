@@ -107,7 +107,7 @@ export const FAMILIES: readonly Family[] = [
         Component: TreePage,
         rules: [
           'The tree is one Tab stop; arrows move, Right opens, Left closes or goes to the parent.',
-          'Rows use the tree row height, indented by the indent-size token a level.',
+          'Rows use the list row height, indented by the indent-size token a level.',
           'A count beside each group replaces decorative badges.',
         ],
         checks: ['navigation-hierarchy', 'density-badges'],
@@ -119,7 +119,7 @@ export const FAMILIES: readonly Family[] = [
         Component: ReorderListPage,
         rules: [
           'F2 renames, Delete removes, Ctrl+] and Ctrl+[ move, Space toggles visibility.',
-          'Every key has a toolbar button and a context menu item.',
+          'Rename, delete and the moves have a toolbar button and a context menu item.',
           'F2 renames in place: Enter keeps, Escape restores. Delete can be undone with Ctrl+Z.',
           'Each move and delete is announced with the new position.',
         ],
@@ -221,7 +221,7 @@ export const FAMILIES: readonly Family[] = [
         rules: [
           'Actions that do not fit move into More, last first.',
           'The toolbar never wraps to a second row.',
-          'Icon actions use the action target size with a tooltip and shortcut.',
+          'Icon actions use the action target size with a tooltip.',
         ],
         checks: ['layout-split-toolbar', 'density-target', 'command-emphasis'],
       },
@@ -263,7 +263,7 @@ export const FAMILIES: readonly Family[] = [
         icon: 'window',
         Component: DialogsPage,
         rules: [
-          'The default button names the act; Cancel is last.',
+          'The default button names the act; buttons follow the platform order, Cancel last on Windows and first on macOS and Linux.',
           'Buttons share one width of at least 84 px.',
           'Escape cancels and focus returns to the opener.',
         ],

@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { canonical, check, noVendorCloud, seal, verify } from "../../tools/cowork/cloud-verify-receipt.mjs";
+import { canonical, check, noVendorCloud, seal, STEPS, verify } from "../../tools/cowork/cloud-verify-receipt.mjs";
 import { compositeOf, decidePhase, evaluate } from "../../tools/cowork/atlas-gate.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -24,6 +24,15 @@ function repo() {
   git(dir, "add", ".");
   git(dir, "commit", "-qm", "one");
   return dir;
+}
+function sealedReceipt(dir, over = {}) {
+  const sha = git(dir, "rev-parse", "HEAD");
+  const r = { receipt: "hp:cloud-verify-receipt@v1", item_id: "GUI3-ATLAS-19", cloud: "claude_max_cloud", commit_sha: sha, short_sha: sha.slice(0, 7),
+    steps: STEPS.map(([name]) => ({ name, exit_code: 0 })), tests_run: 3, verdict: "PASS", ...over };
+  r.receipt_sha256 = seal(r);
+  mkdirSync(join(dir, "receipts", "GUI3-ATLAS-19"), { recursive: true });
+  writeFileSync(join(dir, "receipts", "GUI3-ATLAS-19", `${r.short_sha}.verify.json`), JSON.stringify(r));
+  return r;
 }
 const ballot = (over = {}) => ({ item_id: "GUI3-ATLAS-19", seat: "SCH-ANTHROPIC-01", revision: "r1", consistency: 86, reliability: 84,
   extensibility: 82, stress_tested: true, p0_veto: false, delta_hint: "next", ...over });
@@ -52,7 +61,7 @@ test("the receipt refuses the laptop, WSL, a CI runner and a dirty tree", () => 
   assert.equal(noVendorCloud({}, "linux", "5.15.0-microsoft-standard-WSL2"), "WSL");
   assert.equal(noVendorCloud({ GITHUB_ACTIONS: "true" }, "linux", "6.1"), "a CI runner");
   assert.equal(noVendorCloud({}, "linux", "6.1"), "");
-  if (noVendorCloud()) return;
+  if (noVendorCloud()) return; // verify() itself refuses this machine first
   const dir = repo();
   writeFileSync(join(dir, "a.txt"), "changed\n");
   assert.throws(() => verify(dir, "GUI3-ATLAS-19", "claude_max_cloud", []), /uncommitted/);
@@ -68,13 +77,15 @@ test("composite and phase follow the Triad ratchet", () => {
   assert.equal(decidePhase([91, 92], 86, true, true), "P2_Cross_Critique_Patch");
 });
 
-test("the gate needs a PASS receipt that covers HEAD and ballots over the floor without a veto", () => {
-  if (noVendorCloud()) return;
+test("a real receipt run in a cloud seals PASS for a passing gate", { skip: noVendorCloud() ? "runs only inside a vendor cloud" : false }, () => {
+  const r = verify(repo(), "GUI3-ATLAS-19", "claude_max_cloud", [["ok", ["true"]]]);
+  assert.equal(r.verdict, "PASS");
+  assert.equal(r.receipt_sha256, seal(r));
+});
+
+test("the gate needs a complete PASS receipt for HEAD and ballots on that commit, over the floor, without a veto", () => {
   const dir = repo();
-  const receipt = verify(dir, "GUI3-ATLAS-19", "claude_max_cloud", [["ok", ["true"]]]);
-  assert.equal(receipt.verdict, "PASS");
-  mkdirSync(join(dir, "receipts", "GUI3-ATLAS-19"), { recursive: true });
-  writeFileSync(join(dir, "receipts", "GUI3-ATLAS-19", `${receipt.short_sha}.verify.json`), JSON.stringify(receipt));
+  const receipt = sealedReceipt(dir);
   let res = evaluate(dir, "GUI3-ATLAS-19", config);
   assert.equal(res.ready, false);
   assert.deepEqual(res.problems, ["no seat has voted"]);
@@ -82,22 +93,28 @@ test("the gate needs a PASS receipt that covers HEAD and ballots over the floor 
   const ballots = join(dir, "receipts", "reviews", "GUI3-ATLAS-19");
   mkdirSync(ballots, { recursive: true });
   writeFileSync(join(ballots, "anthropic.score.json"), JSON.stringify(ballot()));
+  assert.ok(evaluate(dir, "GUI3-ATLAS-19", config).problems.some((p) => /scored r1, not a commit/.test(p)), "a ballot on another revision does not count");
+  writeFileSync(join(ballots, "anthropic.score.json"), JSON.stringify(ballot({ revision: receipt.short_sha })));
   git(dir, "add", ".");
   git(dir, "commit", "-qm", "receipt and ballot");
   res = evaluate(dir, "GUI3-ATLAS-19", config);
   assert.equal(res.ready, true, res.problems.join("; "));
   assert.equal(res.phase, "P2_Cross_Critique_Patch");
+  assert.equal(res.owed.length, 1, "one seat still owes a second vendor or the sponsor's word");
   assert.deepEqual(res.unrated_seats, ["SCH-OPENAI-01", "SCH-GOOGLE-01"]);
 
-  writeFileSync(join(ballots, "openai.score.json"), JSON.stringify(ballot({ seat: "SCH-OPENAI-01", reliability: 70, p0_veto: true, delta_hint: "focus lost" })));
+  writeFileSync(join(ballots, "openai.score.json"), JSON.stringify(ballot({ seat: "SCH-OPENAI-01", revision: receipt.short_sha, reliability: 70, p0_veto: true, delta_hint: "focus lost" })));
   res = evaluate(dir, "GUI3-ATLAS-19", config);
   assert.equal(res.ready, false);
+  assert.deepEqual(res.owed, []);
   assert.ok(res.problems.some((p) => /vetoes: focus lost/.test(p)));
   assert.ok(res.problems.some((p) => /axis floor 70/.test(p)));
 
   writeFileSync(join(dir, "a.txt"), "source changed after the receipt\n");
   git(dir, "commit", "-qam", "change");
   assert.ok(evaluate(dir, "GUI3-ATLAS-19", config).problems.includes("no PASS cloud receipt covers HEAD"));
+  sealedReceipt(dir, { steps: [] });
+  assert.ok(evaluate(dir, "GUI3-ATLAS-19", config).problems.includes("no PASS cloud receipt covers HEAD"), "a receipt that skipped gates does not count");
   writeFileSync(join(ballots, "copilot.score.json"), "{}");
   assert.throws(() => evaluate(dir, "GUI3-ATLAS-19", config), /not the ballot file of a seat/);
   assert.throws(() => evaluate(dir, "atlas", config), /does not match/);

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Button, Dialog, Fact, Field, Icon, IconButton, Page, Readout, Section, Segmented, Sep, Toolbar } from './ui';
 
 export function InspectorPage() {
@@ -62,7 +62,9 @@ export function InspectorPage() {
                 </select>
               )}
             </Field>
-            {v.locked && <span className="ip-hint" style={{ gridColumn: 'auto' }}>Locked. Fields keep their place and show their value.</span>}
+            <span className="ip-hint" style={{ gridColumn: 'auto', visibility: v.locked ? 'visible' : 'hidden' }} aria-hidden={!v.locked}>
+              Locked. Fields keep their place and show their value.
+            </span>
           </Section>
           <Section title="Label">
             <div className="ip-field">
@@ -72,7 +74,7 @@ export function InspectorPage() {
             <div className="ip-field">
               <span className="ip-label">Style</span>
               <span className="ip-tgroup" role="group" aria-label="Label style">
-                <IconButton icon="bold" label="Bold" shortcut="Ctrl+B" pressed={bold} onClick={() => setBold(!bold)} />
+                <IconButton icon="bold" label="Bold" pressed={bold} onClick={() => setBold(!bold)} />
                 <IconButton icon="symbol-text" label="Monospace" pressed={mono} onClick={() => setMono(!mono)} />
               </span>
             </div>
@@ -308,6 +310,10 @@ export function DraftStatePage() {
   const [base, setBase] = useState(applied);
   const [draft, setDraft] = useState(applied);
   const [phase, setPhase] = useState<Phase>('applied');
+  const draftRef = useRef(draft);
+  draftRef.current = draft;
+  const applyTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(applyTimer.current), []);
   const err = draft.depth * draft.width > 2048 * 32 ? `Depth × width is ${draft.depth * draft.width} bits, above the 65,536-bit macro.` : '';
   const dirty = draft.depth !== base.depth || draft.width !== base.width;
   const set = (p: Partial<typeof draft>) => {
@@ -318,10 +324,12 @@ export function DraftStatePage() {
     <Page label="Validation and draft state">
       <Toolbar label="FIFO" title="FIFO configuration" trailing={<span className="ip-small" role="status">{phase === 'applied' ? 'Applied' : phase === 'pending' ? 'Applying…' : 'Draft, not applied'}</span>}>
         <Button primary disabled={!dirty || !!err || phase === 'pending'} onClick={() => {
+          const sent = draft;
           setPhase('pending');
-          window.setTimeout(() => {
-            setBase(draft);
-            setPhase('applied');
+          window.clearTimeout(applyTimer.current);
+          applyTimer.current = window.setTimeout(() => {
+            setBase(sent);
+            setPhase(JSON.stringify(sent) === JSON.stringify(draftRef.current) ? 'applied' : 'draft');
           }, 700);
         }}>
           Apply
