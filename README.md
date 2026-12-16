@@ -1,17 +1,19 @@
-# GUI3 UI/UX Conventions — `v0.15.0`
+# GUI3 UI/UX Conventions — `v0.16.0`
 
-[![Release v0.15.0](https://img.shields.io/badge/release-v0.15.0-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.15.0)
+[![Release v0.16.0](https://img.shields.io/badge/release-v0.16.0-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.16.0)
 [![Live GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-21%20atlases-16825d)](https://sotanomy.github.io/Gui3-UIUX-Conventions/)
 [![Monorepo Layout](https://img.shields.io/badge/Root%20Layout-10%20directories-0969da)](./docs/repository-layout.md)
 [![Inside pages](https://img.shields.io/badge/Inside%20pages-one%20standard-6f42c1)](./packages/gui3-standards/docs/inside-pages.md)
 
 GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 `@gui3/*` packages and 21 separate atlases. Each atlas is its own Vite + React + TypeScript app under `atlases/apps/*`, built into one offline HTML file under `atlases/dist/`, and mounted in the same VS Code 1.150.0 workbench (`@gui3/atlas-framework/workbench-1150`).
 
-## What changed in v0.15.0
+## What changed in v0.16.0
 
 - **One atlas list.** `atlases/catalog.json` names every atlas once: number, title, route, bundle file, package and version. The shell, the build script, the Pages bundle and the Suite Directory all read it, so titles, numbers and versions match everywhere.
 - **One page standard.** Every atlas page now follows the [inside-page standard](./packages/gui3-standards/docs/inside-pages.md): a toolbar, a data plane that fills the editor, an optional readout, at most one primary button, token sizes and theme colours only. The page kit moved from the Inside Pages atlas into `packages/gui3-atlas-framework/core/inside-page/` so every atlas uses the same components.
-- **Checks that hold it.** `npm test` now runs `tests/functional/atlas-conventions.test.mjs` (catalog, no literal font sizes, pixel classes or hex colours, every atlas on the kit). `npm run verify:atlas-render` renders every tab of every atlas in Node and fails on a crash, a tab that is not an inside page, or a page with more than one primary button.
+- **Labeled Activity Bar.** Each atlas's activity items are its Activity Bar and swap the Side Bar to their own list. Labels under the icons switch on from the rail menu, View > Appearance or `?labels=1`; atlases 03 and 19 show them by default.
+- **Conventions command.** `npm run -s conventions -- find|rule|ask|suggest|example|tokens` answers from the repository's own rules with `path:line`. Claude uses it through `.claude/skills/gui3-conventions/`, and `tools/glean/` holds a Glean agent built on it.
+- **Checks that hold it.** `npm test` runs `tests/functional/atlas-conventions.test.mjs` (catalog, no literal font sizes, pixel classes or hex colours, every atlas on the kit). `npm run verify:atlas-render` renders every tab of every atlas in Node. Repository checks also runs the Chromium and Firefox suites on every pull request.
 
 ## Repository layout (`npm run verify:layout`)
 
