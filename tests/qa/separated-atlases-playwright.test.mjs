@@ -109,7 +109,7 @@ for (const engine of ENGINES) {
             id: v.id,
             nodes: v.nodes.length,
             // the first few offending elements, with the contrast figures where axe gives them, so a CI log is enough to fix it
-            where: v.nodes.slice(0, 4).map(n => { const d = n.any[0]?.data; return n.target.join(" ") + (d?.contrastRatio ? ` (${d.fgColor} on ${d.bgColor} ${d.contrastRatio}:1)` : ""); }),
+            where: v.nodes.slice(0, 4).map(n => { const d = n.any[0]?.data; const why = d?.contrastRatio ? `${d.fgColor} on ${d.bgColor} ${d.contrastRatio}:1` : (n.failureSummary ?? "").split("\n")[1]?.trim(); return n.target.join(" ") + (why ? ` (${why})` : ""); }),
           }))));
           const rules = violations.map(v => v.id);
           violations.forEach(v => problems.push(`axe violation ${v.id} x${v.nodes}: ${v.where.join(" | ")}`));

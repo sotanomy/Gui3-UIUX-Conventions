@@ -141,6 +141,9 @@ export const PAGE_CSS = `
 .ip-table:focus-within tbody tr[aria-selected="true"], .ip-table:focus tbody tr[aria-selected="true"] { background: var(--gui3-wb-list-activeSelectionBackground); color: var(--gui3-wb-list-activeSelectionForeground); }
 .ip-table tbody tr.ip-active { outline: var(--ip-layout-border-width) solid var(--gui3-wb-list-focusOutline, var(--ip-focus)); outline-offset: -1px; }
 .ip-unit { color: var(--ip-muted); margin-left: var(--ip-layout-space-2); }
+/* A link that is a row's action keeps the 24 px pointer target (WCAG 2.5.8), even when its column is narrow. */
+.ip-table td > a { display: block; overflow: hidden; text-overflow: ellipsis; line-height: var(--ip-density-table-row-height); }
+.ip-row > a { display: inline-flex; align-items: center; min-height: var(--ip-density-action-target-size); }
 /* Secondary text on a selected row takes the row's own colour: description grey is under 4.5:1 on a selection background. */
 :is(.ip-page, .ip-tokens) [aria-selected="true"] :is(.ip-count, .ip-muted, .ip-unit) { color: inherit; }
 
