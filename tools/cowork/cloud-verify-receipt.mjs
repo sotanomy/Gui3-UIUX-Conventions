@@ -11,10 +11,10 @@
 // the same gates through .github/workflows), and a dirty tree. A failed gate still writes the receipt, verdict FAIL.
 import { spawnSync, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, realpathSync } from "node:fs";
 import { hostname, release } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 export const CLOUDS = ["claude_max_cloud", "chatgpt_pro_codex_cloud", "gemini_ultra_cloud"];
 const ENV_MARKERS = ["CLAUDE_CODE_REMOTE", "CLAUDE_CODE_REMOTE_SESSION_ID", "CODEX_SANDBOX", "CODEX_ENV", "ANTIGRAVITY_APP_DATA_DIR", "GOOGLE_CLOUD_PROJECT"];
@@ -147,4 +147,4 @@ function main(argv) {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv.slice(2)));
+if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) process.exit(main(process.argv.slice(2)));

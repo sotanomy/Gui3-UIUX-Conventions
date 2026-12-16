@@ -109,10 +109,10 @@ export function TooltipsPage() {
   return (
     <Page label="Tooltips and truncation">
       <Toolbar label="Tooltips" title="Tooltips">
-        <Tip text="Run simulation (F5)">
+        <Tip text="Run simulation">
           <button type="button" className="ip-ibtn" aria-label="Run simulation"><Icon name="play" /></button>
         </Tip>
-        <Tip text="Step over (F10)">
+        <Tip text="Step over">
           <button type="button" className="ip-ibtn" aria-label="Step over"><Icon name="debug-step-over" /></button>
         </Tip>
       </Toolbar>

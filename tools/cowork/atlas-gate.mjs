@@ -10,9 +10,9 @@
 // ratchet would give, and in `owed` what the merge rule still needs (a second vendor seat or the sponsor's word).
 // Exit 0 ready, 1 not ready, 2 a broken contract (bad item, broken seal, stray ballot file).
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { seal, STEPS } from "./cloud-verify-receipt.mjs";
 
 const DEFAULT_WEIGHTS = [["consistency", 0.35], ["reliability", 0.35], ["extensibility", 0.3]];
@@ -122,4 +122,4 @@ function main(argv) {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv.slice(2)));
+if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) process.exit(main(process.argv.slice(2)));

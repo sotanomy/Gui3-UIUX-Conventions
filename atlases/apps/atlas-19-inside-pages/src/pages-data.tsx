@@ -312,6 +312,7 @@ export function ReorderListPage() {
     setSaid(`${undo.label} restored.`);
     setUndo(null);
   };
+  const toggleShown = (id = active) => setItems((all) => all.map((x) => (x.id === id ? { ...x, visible: !x.visible } : x)));
   const add = () => {
     const id = `l${Date.now()}`;
     setItems([{ id, label: 'New layer', visible: true }, ...items]);
@@ -337,7 +338,8 @@ export function ReorderListPage() {
   return (
     <Page label="Reorderable list">
       <Toolbar label="Layers" title="Layers">
-        <IconButton icon="add" label="Add layer" shortcut="Ctrl+N" onClick={add} />
+        <IconButton icon="add" label="Add layer" shortcut="Insert" onClick={add} />
+        <IconButton icon={items[i]?.visible === false ? 'eye-closed' : 'eye'} label={items[i]?.visible === false ? 'Show layer' : 'Hide layer'} shortcut="Space" disabled={i < 0} onClick={() => toggleShown()} />
         <IconButton icon="arrow-up" label="Move up" shortcut="Ctrl+]" disabled={i <= 0} onClick={() => move(-1)} />
         <IconButton icon="arrow-down" label="Move down" shortcut="Ctrl+[" disabled={i < 0 || i >= items.length - 1} onClick={() => move(1)} />
         <IconButton icon="edit" label="Rename" shortcut="F2" disabled={i < 0} onClick={startRename} />
@@ -357,11 +359,11 @@ export function ReorderListPage() {
             const ctrl = e.ctrlKey || e.metaKey;
             if (ctrl && e.key === ']') move(-1);
             else if (ctrl && e.key === '[') move(1);
-            else if (ctrl && e.key.toLowerCase() === 'n') add();
+            else if (e.key === 'Insert') add();
             else if (ctrl && e.key.toLowerCase() === 'z') restore();
             else if (e.key === 'F2') startRename();
             else if (e.key === 'Delete') remove();
-            else if (e.key === ' ') setItems(items.map((x) => (x.id === active ? { ...x, visible: !x.visible } : x)));
+            else if (e.key === ' ') toggleShown();
             else if ((e.key === 'F10' && e.shiftKey) || e.key === 'ContextMenu') setMenu({ x: 24, y: (i + 1) * 22 });
             else if (e.key === 'ArrowDown') setActive(items[Math.min(items.length - 1, i + 1)].id);
             else if (e.key === 'ArrowUp') setActive(items[Math.max(0, i - 1)].id);
@@ -388,7 +390,15 @@ export function ReorderListPage() {
               }}
             >
               <Icon name="grabber" />
-              <span aria-hidden="true" title={x.visible ? 'Shown (Space hides)' : 'Hidden (Space shows)'}>
+              <span
+                aria-hidden="true"
+                className="ip-eye"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActive(x.id);
+                  toggleShown(x.id);
+                }}
+              >
                 <Icon name={x.visible ? 'eye' : 'eye-closed'} />
               </span>
               {renaming === x.id ? (
@@ -420,11 +430,12 @@ export function ReorderListPage() {
             style={{ left: menu.x, top: menu.y }}
             entries={[
               { id: 'rename', label: 'Rename', shortcut: 'F2', icon: 'edit' },
+              { id: 'shown', label: items[i]?.visible === false ? 'Show layer' : 'Hide layer', shortcut: 'Space' },
               { id: 'up', label: 'Move up', shortcut: 'Ctrl+]', disabled: i <= 0 },
               { id: 'down', label: 'Move down', shortcut: 'Ctrl+[', disabled: i >= items.length - 1 },
               { id: 'delete', label: 'Delete', shortcut: 'Delete', icon: 'trash', separatorBefore: true },
             ]}
-            onRun={(id) => (id === 'rename' ? startRename() : id === 'up' ? move(-1) : id === 'down' ? move(1) : remove())}
+            onRun={(id) => (id === 'rename' ? startRename() : id === 'shown' ? toggleShown() : id === 'up' ? move(-1) : id === 'down' ? move(1) : remove())}
             onClose={() => {
               setMenu(null);
               if (!renaming) listRef.current?.focus();

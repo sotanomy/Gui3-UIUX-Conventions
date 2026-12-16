@@ -120,6 +120,7 @@ Craft draws every panel and dialog with one rule set, so rows line up everywhere
 - The page toolbar and column headers stay in place while the page loads, is empty or fails. Loading is a 2 px progress line under the toolbar, an empty result says why in one line with one text command, and a failed source shows an inline error bar with Retry while loaded rows stay usable ([page states](pro-desktop-checklist.md#page-states)).
 - An editable list is one tab stop. F2 renames in place, Delete removes, Ctrl+] and Ctrl+[ move the selected row, and each move is announced. Dragging stays a second route ([list editing](pro-desktop-checklist.md#page-list-editing)).
 - A canvas ruler is `ruler-size` (18 px) thick, and an inspector label column is `label-column-width` (112 px) unless its widest label needs more.
+- Canvas tool keys (V, H, M) and its zoom keys (=, -, 0) act only while focus is inside the canvas page. Ctrl+=, Ctrl+- and Ctrl+0 stay with the workbench.
 
 ## See every page in the atlas
 

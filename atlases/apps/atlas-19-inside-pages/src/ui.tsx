@@ -444,14 +444,18 @@ export function Dialog(props: {
   const titleId = useId();
   const ref = useRef<HTMLDivElement | null>(null);
   const cancelRef = useRef<HTMLButtonElement | null>(null);
+  const acceptRef = useRef<HTMLButtonElement | null>(null);
   const returnTo = useRef<HTMLElement | null>(null);
   const [place, setPlace] = useState(() => dialogPlaces.get(props.title) ?? { x: 0, y: 0 });
   const drag = useRef<{ px: number; py: number; x: number; y: number } | null>(null);
   useEffect(() => {
     returnTo.current = document.activeElement as HTMLElement;
+    // Danger dialogs start on Cancel; others start on the first field, else on the default button,
+    // so Enter takes the default whatever the platform's button order.
     const first = props.danger
       ? cancelRef.current
-      : ref.current?.querySelector<HTMLElement>('.ip-dialog-body input, .ip-dialog-body select, .ip-dialog-body textarea, .ip-dialog-foot button:not(:disabled)');
+      : ref.current?.querySelector<HTMLElement>('.ip-dialog-body input, .ip-dialog-body select, .ip-dialog-body textarea') ??
+        (acceptRef.current && !acceptRef.current.disabled ? acceptRef.current : cancelRef.current);
     first?.focus();
     return () => returnTo.current?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -464,7 +468,7 @@ export function Dialog(props: {
     if (e.key === 'Escape') {
       e.stopPropagation();
       props.onCancel();
-    } else if (e.key === 'Enter' && props.onAccept && !props.acceptDisabled && (e.target as HTMLElement).tagName === 'INPUT') {
+    } else if (e.key === 'Enter' && props.onAccept && !props.acceptDisabled && !/^(BUTTON|TEXTAREA|A)$/.test((e.target as HTMLElement).tagName)) {
       e.preventDefault();
       props.onAccept();
     } else if (e.key === 'Tab' && ref.current) {
@@ -482,7 +486,7 @@ export function Dialog(props: {
     }
   };
   const accept = props.onAccept && (
-    <Button key="accept" primary={!props.danger} dialog disabled={props.acceptDisabled} onClick={props.onAccept}>
+    <Button key="accept" primary={!props.danger} dialog buttonRef={acceptRef} disabled={props.acceptDisabled} onClick={props.onAccept}>
       {props.acceptLabel ?? 'OK'}
     </Button>
   );

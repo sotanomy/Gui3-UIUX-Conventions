@@ -161,6 +161,7 @@ export const PAGE_CSS = `
   flex: 0 0 var(--ip-layout-splitter-hit-size); position: relative; cursor: col-resize; background: transparent; border: 0; padding: 0;
 }
 .ip-splitter::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: var(--ip-layout-border-width); background: var(--ip-border); }
+.ip-eye { display: inline-flex; cursor: default; }
 .ip-splitter:hover::after, .ip-splitter:focus-visible::after { width: 2px; background: var(--gui3-wb-sash-hoverBorder, var(--ip-focus)); }
 .ip-splitter.ip-h { cursor: row-resize; }
 .ip-splitter.ip-h::after { top: 50%; bottom: auto; left: 0; right: 0; width: auto; height: var(--ip-layout-border-width); }

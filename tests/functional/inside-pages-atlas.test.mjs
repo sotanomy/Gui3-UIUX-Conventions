@@ -44,10 +44,12 @@ test("every Inside pages rule is shown by at least one atlas page", () => {
 });
 
 test("every --ip-<group>-<key> variable resolves to an N03 geometry token", () => {
-  const groups = ["layout", "icon", "type", "density", "motion", "layer"];
+  // The groups come from tokens.ts, so a new group is checked without editing this test.
+  const groups = JSON.parse(sources["tokens.ts"].match(/export const GROUPS = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
   const used = new Set();
+  const pattern = new RegExp(`--ip-(${groups.join("|")})-([a-z0-9-]+)`, "g");
   for (const text of Object.values(sources)) {
-    for (const m of text.matchAll(/--ip-(layout|icon|type|density|motion|layer)-([a-z0-9-]+)/g)) used.add(`${m[1]}:${m[2]}`);
+    for (const m of text.matchAll(pattern)) used.add(`${m[1]}:${m[2]}`);
   }
   assert.ok(used.size > 20, "the pages read the token table");
   for (const key of used) {

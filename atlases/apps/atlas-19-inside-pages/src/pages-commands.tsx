@@ -76,6 +76,7 @@ export function ToolbarOverflowPage() {
 export function MenusPage() {
   const [open, setOpen] = useState<string | null>(null);
   const [ctx, setCtx] = useState<{ x: number; y: number } | null>(null);
+  const ctxTarget = useRef<HTMLDivElement | null>(null);
   const [wrap, setWrap] = useState(true);
   const [minimap, setMinimap] = useState(false);
   const [last, setLast] = useState('');
@@ -141,6 +142,7 @@ export function MenusPage() {
         )}
       </div>
       <div
+        ref={ctxTarget}
         className="ip-grow ip-pad"
         tabIndex={0}
         aria-label="Context menu target. Right-click, or press Shift+F10."
@@ -159,7 +161,7 @@ export function MenusPage() {
       >
         <p className="ip-muted" style={{ margin: 0 }}>Right-click here, or focus this area and press Shift+F10. Every command in a context menu also lives in the menu bar or a toolbar.</p>
         {ctx && (
-          <Menu label="Context" style={{ left: ctx.x, top: ctx.y }} entries={[...menus.Edit, { id: 'select', label: 'Select all', shortcut: 'Ctrl+A', separatorBefore: true }]} onRun={run} onClose={() => setCtx(null)} />
+          <Menu label="Context" opener={ctxTarget} style={{ left: ctx.x, top: ctx.y }} entries={[...menus.Edit, { id: 'select', label: 'Select all', shortcut: 'Ctrl+A', separatorBefore: true }]} onRun={run} onClose={() => setCtx(null)} />
         )}
       </div>
       <Readout label="Menu readout" items={[['Last command', last || 'None'], ['Word wrap', wrap ? 'On' : 'Off'], ['Minimap', minimap ? 'On' : 'Off']]} />

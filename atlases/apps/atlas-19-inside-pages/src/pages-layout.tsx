@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useState } from 'react';
+import React, { useId, useMemo, useState } from 'react';
 import { REGISTERS, hex, type Register } from './data';
 import { Fact, Field, Icon, IconButton, Page, Readout, Search, Section, Segmented, Sep, Splitter, Toolbar } from './ui';
 
@@ -245,41 +245,36 @@ export function CanvasPage() {
     { id: 'pll', x: 40, y: 170, w: 120, h: 70, label: 'PLL' },
     { id: 'pmu', x: 200, y: 170, w: 140, h: 70, label: 'Power manager' },
   ];
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement | null;
-      if (t && (t.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))) return;
-      const k = e.key.toLowerCase();
-      if (!e.ctrlKey && !e.metaKey && !e.altKey) {
-        const next = ({ v: 'select', h: 'pan', m: 'measure' } as Record<string, Tool>)[k];
-        if (next) setTool(next);
-        return;
-      }
-      if (!e.ctrlKey || e.altKey) return;
-      if (k === '-') setZoom((z) => Math.max(25, z - 25));
-      else if (k === '=' || k === '+') setZoom((z) => Math.min(400, z + 25));
-      else if (k === '0') setZoom(100);
-      else return;
-      e.preventDefault();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  // Canvas keys live on the page, so typing elsewhere (the Side Bar, the other editor group)
+  // never switches tools, and zoom uses = - 0 because Ctrl+= / Ctrl+- / Ctrl+0 belong to the workbench.
+  const onKey = (e: React.KeyboardEvent) => {
+    const t = e.target as HTMLElement;
+    if (e.defaultPrevented || e.nativeEvent.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (t.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+    const k = e.key.toLowerCase();
+    const next = ({ v: 'select', h: 'pan', m: 'measure' } as Record<string, Tool>)[k];
+    if (next) setTool(next);
+    else if (k === '-') setZoom((z) => Math.max(25, z - 25));
+    else if (k === '=' || k === '+') setZoom((z) => Math.min(400, z + 25));
+    else if (k === '0') setZoom(100);
+    else return;
+    e.preventDefault();
+  };
   const scale = zoom / 100;
   const ticks = Array.from({ length: 13 }, (_, i) => i * 50);
   return (
-    <Page label="Canvas with rulers">
+    <Page label="Canvas with rulers" onKeyDown={onKey}>
       <Toolbar
         label="Floorplan"
         title="Floorplan"
         trailing={
           <span className="ip-tgroup">
-            <IconButton icon="zoom-out" label="Zoom out" shortcut="Ctrl+-" disabled={zoom <= 25} onClick={() => setZoom(Math.max(25, zoom - 25))} />
+            <IconButton icon="zoom-out" label="Zoom out" shortcut="-" disabled={zoom <= 25} onClick={() => setZoom(Math.max(25, zoom - 25))} />
             <span className="ip-mono ip-small" style={{ width: 44, textAlign: 'center' }} aria-live="polite">
               {zoom}%
             </span>
-            <IconButton icon="zoom-in" label="Zoom in" shortcut="Ctrl+=" disabled={zoom >= 400} onClick={() => setZoom(Math.min(400, zoom + 25))} />
-            <IconButton icon="screen-normal" label="Fit to window" shortcut="Ctrl+0" onClick={() => setZoom(100)} />
+            <IconButton icon="zoom-in" label="Zoom in" shortcut="=" disabled={zoom >= 400} onClick={() => setZoom(Math.min(400, zoom + 25))} />
+            <IconButton icon="screen-normal" label="Fit to window" shortcut="0" onClick={() => setZoom(100)} />
           </span>
         }
       >

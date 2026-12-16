@@ -713,11 +713,11 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
     const openable = id ? extProps.availableTabs?.find((t) => t.id === id) : undefined;
     if (!openable) return;
     setEditorGrid((prev) =>
-      updateLeafInGrid(prev, activeGroupIdRef.current, (leaf) =>
-        leaf.tabs.some((t) => t.id === openable.id)
-          ? { ...leaf, activeTabId: openable.id }
-          : { ...leaf, tabs: [...leaf.tabs, openable], activeTabId: openable.id }
-      )
+      updateLeafInGrid(prev, activeGroupIdRef.current, (leaf) => {
+        // A split leaves a `<id>-clone-<n>` copy in the new group; that copy is this page, so select it.
+        const have = leaf.tabs.find((t) => t.id === openable.id || t.id.startsWith(`${openable.id}-clone-`));
+        return have ? { ...leaf, activeTabId: have.id } : { ...leaf, tabs: [...leaf.tabs, openable], activeTabId: openable.id };
+      })
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [extProps.activeTabOverrideId, extProps.tabOpenRequest]);

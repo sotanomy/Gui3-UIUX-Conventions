@@ -189,8 +189,7 @@ export default function App() {
 
   // A split copies a tab as `<page>-clone-<n>`, so every tab id is mapped back to its page.
   const onActiveTab = useCallback((id: string | null) => {
-    const p = id ? pageOf(id) : undefined;
-    if (p) setActivePage(p.id);
+    if (id && pageOf(id)) setActivePage(id);
   }, []);
 
   const sidebarContainers = FAMILIES.map((f) => ({
@@ -255,7 +254,7 @@ export default function App() {
         }}
         inspectorTitle="Page notes"
         renderInspector={() => <PageNotes pageId={activePage} density={density} onDensity={setDensity} />}
-        law009Summary={['[Inside Pages Atlas] Six Activity Bar families, 23 working pages, sized from @gui3/tokens N03 geometry.']}
+        law009Summary={[`[Inside Pages Atlas] Six Activity Bar families, ${ALL_PAGES.length} working pages, sized from @gui3/tokens N03 geometry.`]}
         bottomTabs={[{ id: 'tokens', label: 'TOKENS', render: () => <TokenTable density={density} /> }]}
         quickOpenItems={quickOpenItems}
         statusLeftItems={[{ icon: 'layout', text: `${FAMILIES.length} families · ${ALL_PAGES.length} pages` }]}

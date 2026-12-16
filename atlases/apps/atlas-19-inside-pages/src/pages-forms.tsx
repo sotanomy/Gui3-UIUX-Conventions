@@ -160,7 +160,7 @@ export function DialogFormPage() {
  */
 export const evalExpr = (s: string, current = 0): number | null => {
   let src = s.trim().replace(/_/g, '');
-  if (!src) return null;
+  if (!src || src.length > 200) return null;
   if (/^[+*/]/.test(src) || /^-\s/.test(src)) src = `${current}${src}`;
   let i = 0;
   const peek = () => src[i];
