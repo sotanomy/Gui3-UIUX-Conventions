@@ -12,7 +12,7 @@ const retainedRoles = {
 const modesForAxis = {
   activityBar: ['chromeCompact'],
   editorTabs: ['tabsCompact'],
-  contentDensity: ['comfortable', 'touch'],
+  contentDensity: ['dense', 'comfortable', 'touch'],
   fixed: [],
 };
 
@@ -71,7 +71,7 @@ export function checkStandards(contract, node, pkg) {
       assert.ok(typeof value === 'number' && Number.isFinite(value) && value >= 0, name + ' invalid ' + mode);
     }
     if (axis === 'contentDensity') {
-      assert.ok(metric.default <= metric.comfortable && metric.comfortable <= metric.touch, name + ' order must be default <= comfortable <= touch');
+      assert.ok(metric.dense <= metric.default && metric.default <= metric.comfortable && metric.comfortable <= metric.touch, name + ' order must be dense <= default <= comfortable <= touch');
     }
     if (axis === 'activityBar' || axis === 'editorTabs') {
       assert.ok(metric[modes[0]] <= metric.default, name + ' compact shell exceeds normal size');

@@ -34,13 +34,14 @@ test('shell variants are independent from content density', () => {
   assert.deepEqual(geometry(), ['48px','48px','24px','35px','22px']);
   assert.deepEqual(geometry('chromeCompact'), ['36px','28px','16px','35px','22px']);
   assert.deepEqual(geometry('tabsCompact'), ['48px','48px','24px','22px','22px']);
-  for (const mode of ['comfortable','touch']) assert.deepEqual(geometry(mode), geometry());
+  for (const mode of ['dense','comfortable','touch']) assert.deepEqual(geometry(mode), geometry());
 });
 
 test('density keeps toolbar, controls, trees and interactive tables distinct', () => {
   const names = ['row-height','table-row-height','control-height','action-target-size','toolbar-height','table-header-height'];
   const heights = mode => names.map(name => parseInt(get(name, mode), 10));
   assert.deepEqual(heights(), [22,32,28,24,40,28]);
+  assert.deepEqual(heights('dense'), [22,24,24,24,32,24]);
   assert.deepEqual(heights('comfortable'), [32,36,32,32,44,36]);
   assert.deepEqual(heights('touch'), [44,44,44,44,52,44]);
   assert.equal(get('data-line-height'), '24px');

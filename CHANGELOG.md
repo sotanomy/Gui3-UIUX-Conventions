@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Desktop inside-page conventions after the storytold Craft apps
+
+- **`@gui3/standards`** adds the [inside-page desktop standard](packages/gui3-standards/docs/inside-pages.md): page anatomy (32 px page toolbar, data plane, 280 px inspector, 24 px readout line), spacing and type roles, desktop-sized controls, the inspector and form label column, list and table keys, menus, focus and dialogs. It adapts the storytold Craft framework (`craft-libs`), PhotoCraft and GridCraft, and lists what GUI3 left out. The desktop checklist gains an **Inside pages** group (six items, 33 in all).
+- **Opt-in `dense` content density** in the N01 contract and N03 tokens: `data-gui3-density="dense"` sets 24 px controls, table rows, headers and square actions, a 32 px toolbar and 22 px tree rows. Compact stays the default and its values are unchanged.
+- Package and root versions are not bumped; the release, plan and iteration records are left for the owner.
+
 ## v0.14.0 · Clean 10-Directory Monorepo Restructure & 20 Separated Atlas-Gui3-* Demos on `workbench-1150`
 
 Plan: [`plans/v0.14.0-clean-monorepo-directory-restructure.plan.json`](plans/v0.14.0-clean-monorepo-directory-restructure.plan.json) on Personal GitHub Project #7 (milestone 22, epic #228, sub-issues #229 to #232). Built from the Carbon Track 06 source kit and Milestone 06-v0.14.0 atlas bundles on top of v0.13.3 (55f02dc).

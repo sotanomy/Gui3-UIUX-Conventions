@@ -9,9 +9,11 @@ const lock = await read('tokens/icon-atlas.lock.json');
 
 test('0.4 retains the 95 prior public names, host mappings, geometry, high-contrast and forced-color behavior', () => {
   const additions = ['success-fg','disabled-fg','syntax-keyword-fg','syntax-string-fg','syntax-comment-fg'];
+  // The dense page density is an additive mode; the prior modes keep their values.
+  const priorModes = ({dense, ...rest}) => rest;
   const baseline = registry.tokens.filter(t => !additions.includes(t.name))
     .map(({name,group,type,css,fallback,host,modes,forcedColor}) => ({
-      name,group,type,css,host,...(type === 'color' ? { modes:{hcLight:modes.hcLight,hcDark:modes.hcDark},forcedColor } : {fallback,modes}),
+      name,group,type,css,host,...(type === 'color' ? { modes:{hcLight:modes.hcLight,hcDark:modes.hcDark},forcedColor } : {fallback,modes:priorModes(modes)}),
     })).sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   assert.equal(baseline.length,95);
   // Independently derived from the published 0.3.0 registry. Light/dark colors

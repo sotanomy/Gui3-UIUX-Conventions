@@ -261,6 +261,55 @@
           "verify": "With a long ID and no mouse, read the complete value and find its action by name. Repeat without hover on touch. When a hover/focus popup is used, move into it or press Escape without losing the selected row."
         }
       ]
+    },
+    {
+      "id": "pages",
+      "title": "Inside pages",
+      "items": [
+        {
+          "id": "page-density",
+          "title": "Web-page spacing inside an editor",
+          "avoid": "An inside page sets its own padding, a 40 px button row and 16 px body text, so a register table shows a third of the rows the host tree beside it shows.",
+          "prefer": "Set data-gui3-density=\"dense\" on the page root and size every control, row and toolbar from the --gui3-* density roles: 24 px controls, rows and headers, a 32 px page toolbar. Space with the 4 px scale and keep panel insets at 12 px.",
+          "verify": "Open a populated page beside the Explorer at 100% zoom. Measure a control, a table row and the toolbar, then switch density to Comfortable and confirm every one of them changes without a code change.",
+          "exception": "A page that already ships at Compact can stay there until its fixtures move. A user who picks Comfortable or Touch gets that density everywhere."
+        },
+        {
+          "id": "page-anatomy",
+          "title": "A web layout around the data",
+          "avoid": "The page opens with a heading, an introduction and a centred column, and ends with a sticky row of Save and Cancel buttons.",
+          "prefer": "Use at most a 32 px page toolbar, a data plane that fills the rest, an inspector on the end side behind a splitter and a 24 px readout line. The editor tab names the page.",
+          "verify": "In a 960 px pane, count the regions above the first data row. Only the page toolbar may sit there, and the last row stays reachable without scrolling the page itself."
+        },
+        {
+          "id": "page-label-column",
+          "title": "Ragged labels in an inspector",
+          "avoid": "Each field row sizes its own label, so controls start at a different place on every row and a longer translation pushes a field off the edge.",
+          "prefer": "Give each section one label column as wide as its widest label. In panels, labels have no colon and controls fill the row to the inset; two controls split it with 12 px between them. In dialogs, labels end with a colon and right-align.",
+          "verify": "Open the inspector with a long translated label. Every control in the section starts at the same x, the long label elides with its full text on hover and keyboard focus, and no control overflows the inset."
+        },
+        {
+          "id": "page-facts",
+          "title": "Disabled fields that only show a value",
+          "avoid": "A read-only size, date or count sits in a greyed-out input that cannot be selected, and disabled controls vanish so the panel jumps when they turn on.",
+          "prefer": "Show a fact as a muted Label: value line that can be selected and copied. Keep disabled controls in place at their size.",
+          "verify": "Select and copy a read-only value. Toggle the state that enables a control and confirm no other row moves."
+        },
+        {
+          "id": "page-toggles",
+          "title": "Text buttons and switches for on/off state",
+          "avoid": "Lock, Snap and Show grid are separate text buttons or mobile switches, each a different width.",
+          "prefer": "Show on/off state as 24 × 24 icon toggles with a 16 px glyph, grouped with 4 px between them, each with a tooltip and an accessible name. Keep text buttons for actions that open something.",
+          "verify": "Tab to the group, read each toggle's name and pressed state with a screen reader and change one with Space. In forced colors the pressed state stays visible."
+        },
+        {
+          "id": "page-type-scale",
+          "title": "Literal font sizes below the type scale",
+          "avoid": "Labels use 9, 10 and 11 px literals and headings grow to 16 px or more inside a panel.",
+          "prefer": "Use font-size-small (12) for labels, cells, menus and readouts and font-size (13) for text and section titles. Show numbers in the mono font with tabular figures, right-aligned. Add an N03 caption role before going below 12 px.",
+          "verify": "Search the page's styles for font sizes. Each comes from a --gui3-font-* role, and two numbers of different widths line up on their decimal point in a column."
+        }
+      ]
     }
   ],
   "references": [
@@ -299,6 +348,18 @@
     {
       "title": "WCAG 2.2 · Content on hover or focus",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html"
+    },
+    {
+      "title": "storytold Craft framework: foundations and keyboard conventions",
+      "url": "https://github.com/storytold/craft-libs/blob/main/docs/craft-framework.md"
+    },
+    {
+      "title": "storytold Craft compact size set",
+      "url": "https://github.com/storytold/craft-libs/blob/main/crates/theme/sizes/compact.json"
+    },
+    {
+      "title": "storytold PhotoCraft UI design system: panel and dialog layout",
+      "url": "https://github.com/storytold/photocraft/blob/main/docs/ui-design.md"
     }
   ]
 }

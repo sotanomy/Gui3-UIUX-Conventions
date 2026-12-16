@@ -5,12 +5,13 @@ GUI3 N01 defines how a dense engineering view occupies a Code-OSS workbench. Use
 | Start here | Use it for |
 | --- | --- |
 | [Workbench view standard](docs/workbench-standard.md) | Choose a region, size tree and table rows, fit commands into a split and verify the result. |
-| [Professional desktop checklist](docs/pro-desktop-checklist.md) | Review 27 concrete desktop anti-patterns. Each includes a preferred pattern and a test for the actual pane, input and workflow. |
+| [Inside-page desktop standard](docs/inside-pages.md) | Build the content of an editor, view or studio as a dense desktop page: page anatomy, the Dense density, controls, the inspector label column, lists, keys and dialogs, after the storytold Craft apps. |
+| [Professional desktop checklist](docs/pro-desktop-checklist.md) | Review 33 concrete desktop anti-patterns. Each includes a preferred pattern and a test for the actual pane, input and workflow. |
 | [Code-OSS baseline](docs/host-baseline.md) | Check exact shell measurements against commit-pinned implementation lines. |
 | [GUI3 icon atlas contract](docs/icon-atlas.md) | Match glyph and target sizes, find real N02 artwork, preserve offline use and attribution. |
 | [Named themes and precedence](docs/appearance.md) | Resolve a named standalone preset, system preference, high contrast and host colors. |
 | [Control-state matrix](docs/control-states.md) | Separate keyboard focus, draft selection, applied configuration, disabled commands and four engineering message severities. |
-| [Studio references](docs/studio-references.md) | See which decisions draw on Adobe Spectrum, PhotoCraft, Claude Code and Ponytail. |
+| [Studio references](docs/studio-references.md) | See which decisions draw on Adobe Spectrum, PhotoCraft, the Craft framework, Claude Code and Ponytail. |
 | [Portable React prop grammar](docs/portable-react-props.md) | Review IDs, readonly inputs, commands, ownership and slots in a portable component. |
 | [Host and graph boundaries](docs/host-boundary.md) | Mount in a split or auxiliary window, dispose resources and locate the relevant gate. |
 | [Machine-readable geometry and command map](contracts/workbench.json) | Compare a downstream implementation with the agreed shell, density and icon roles. |
@@ -51,3 +52,5 @@ The graph starter supplies the N01 manifest and M0 gate. This delivery provides 
 Version 0.4.0 adds `appearance` and `interactionStates` to the public workbench contract. The base standalone light and dark keys now display **GitHub Light Default** and **One Dark Pro**. Review any golden screenshots that depended on the earlier palettes. The `iconAtlas`, 20 geometry roles, 36 measurement cases and eight table-command mappings retain their 0.3.0 definitions. Open the compiled specimen’s **Control states** view to exercise pending, blocked and applied edits.
 
 Version 0.4.1 adds the [desktop checklist data](contracts/pro-desktop-checklist.json) under the public export `@gui3/standards/pro-desktop-checklist.json`. Its stable group and item IDs support search, deep links and review notes. To edit it, update the JSON, run `node scripts/checklist.mjs --write`, then run `npm run check`. This patch keeps the geometry, theme profiles, control-state semantics and N03 0.4.0 compatibility from N01 0.4.0.
+
+Unreleased: the [inside-page desktop standard](docs/inside-pages.md) and the checklist's **Inside pages** group (six items, 33 in all). The contract gains an opt-in `dense` content density (24 px controls, table rows and headers, 32 px toolbar, 22 px tree rows), taken from the storytold Craft compact size set; Compact stays the default and its values are unchanged. Needs N03 with the matching `dense` mode. The package version is not bumped here.

@@ -31,6 +31,8 @@ These are CSS-pixel defaults at 100% zoom. The compact column preserves the GUI3
 | Standalone square action | 24 | 32 | 44 | Actual hit area. |
 | Table column header | 28 | 36 | 44 | Header strip including its divider. |
 
+For the content of an inside page on a desktop, the opt-in Dense density sets controls, table rows and headers to 24 px and the toolbar to 32 px. See the [inside-page desktop standard](inside-pages.md).
+
 A plain telemetry line can use 24 px because it contains passive data. If the line gains a button, selection or inline editing, use the interactive row contract. Use UI type for labels, the host editor or offline mono stack for addresses and identifiers, tabular numerals for comparable values, and a distinct unit column when users scan or sort a measurement. Keep a missing value distinguishable from zero. Preserve the full text of truncated names on focus as well as hover.
 
 At desktop scale the reference shell starts with a **320 px sidebar**. The native 170 px minimum is a shell constraint. Allocate more space when a particular view needs it. Preserve a user resize, measure the editor after a split, and let the primary data surface own horizontal overflow. At tablet widths, move the inspector into a user-invoked secondary view first and give the navigator an explicit reopen action. Reuse the same selection model when either region changes placement.

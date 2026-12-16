@@ -13,7 +13,7 @@ const groups = {
   layout: { types: ['dimension'], modes: [] },
   icon: { types: ['dimension'], modes: [] },
   type: { types: ['dimension', 'fontFamily'], modes: [] },
-  density: { types: ['dimension'], modes: ['comfortable', 'touch'] },
+  density: { types: ['dimension'], modes: ['dense', 'comfortable', 'touch'] },
   motion: { types: ['duration'], modes: ['reducedMotion'] },
   layer: { types: ['number', 'shadow'], modes: [] },
   palette: { types: ['color'], modes: themeModes },
@@ -183,7 +183,7 @@ for (const [mode,attr,hostClasses,scheme] of [
   block(selector,palette,t=>t.modes[mode],[`  color-scheme: ${scheme};`],privateColor);
 }
 for (const [mode, attr, value] of [
-  ['comfortable','density','comfortable'], ['touch','density','touch'],
+  ['dense','density','dense'], ['comfortable','density','comfortable'], ['touch','density','touch'],
   ['chromeCompact','chrome','compact'], ['tabsCompact','tabs','compact'],
 ]) {
   block(`${scoped}[data-gui3-${attr}="${value}"]`, registry.filter(t => mode in t.modes), t => t.modes[mode]);
@@ -215,7 +215,7 @@ const outputs = {
     modeProvenance: {
       hcDark: 'GUI3 high-contrast dark fallback', hcLight: 'GUI3 high-contrast light fallback',
       dark: 'One Dark Pro standard fallback, with role-level source and accessibility adjustments.',
-      comfortable: 'GUI3 productivity density', touch: 'GUI3 coarse-pointer density',
+      dense: 'GUI3 desktop-dense page density, after the Craft compact size set (storytold/craft-libs)', comfortable: 'GUI3 productivity density', touch: 'GUI3 coarse-pointer density',
       chromeCompact: 'Code-OSS 1.140.0 compact activity bar', tabsCompact: 'Code-OSS 1.140.0 compact editor tabs',
       reducedMotion: 'GUI3 reduced-motion override',
     }, tokens: registry,

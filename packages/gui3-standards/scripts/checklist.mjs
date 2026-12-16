@@ -5,7 +5,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 const source = new URL('../contracts/pro-desktop-checklist.json', import.meta.url);
 const guide = new URL('../docs/pro-desktop-checklist.md', import.meta.url);
 const data = JSON.parse(await readFile(source, 'utf8'));
-const groupIds = ['commands', 'density', 'layout', 'navigation', 'overlays', 'feedback', 'input', 'resizing', 'accessibility'];
+const groupIds = ['commands', 'density', 'layout', 'navigation', 'overlays', 'feedback', 'input', 'resizing', 'accessibility', 'pages'];
 assert.deepEqual(data.groups.map(group => group.id), groupIds);
 assert.equal(data.version, 1, 'checklist schema');
 const itemIds = new Set();
@@ -14,7 +14,7 @@ const lines = [
   '',
   'Use these checks when reviewing an engineering editor, tree, table, inspector or trace. Start with a populated workspace and one real task. Record the affected view, input device, pane width, steps and observed result against the item’s linked title or ID. A review can pass, need a change, or record a specific exception and its equivalent route.',
   '',
-  'Values are CSS pixels. Triplets are Compact / Comfortable / Touch. Content density, Activity Bar geometry and tab height are independent choices. Each verification below is a test for the consuming product. The release evidence identifies which tests ran on the reference.',
+  'Values are CSS pixels. Triplets are Compact / Comfortable / Touch; the Inside pages group uses the opt-in Dense content density described in [Inside-page desktop standard](inside-pages.md). Content density, Activity Bar geometry and tab height are independent choices. Each verification below is a test for the consuming product. The release evidence identifies which tests ran on the reference.',
   '',
   '[Workbench geometry](workbench-standard.md) · [Code-OSS source measurements](host-baseline.md) · [Control states](control-states.md) · [Verification evidence](verification.md)',
   ''
