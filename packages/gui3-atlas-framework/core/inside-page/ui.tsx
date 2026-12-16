@@ -19,11 +19,75 @@ export function Page(props: { children: React.ReactNode; label: string; onKeyDow
 
 /** Page toolbar. The editor tab names the page, so the toolbar draws no title of its own. */
 export function Toolbar(props: { label: string; title?: string; children: React.ReactNode; trailing?: React.ReactNode }) {
+  // One line that never wraps: what does not fit moves, last first, into a More popup at the end (inside-pages.md, Page toolbar).
+  const items = React.Children.toArray(props.children);
+  const bar = useRef<HTMLDivElement | null>(null);
+  const tail = useRef<HTMLSpanElement | null>(null);
+  const moreBtn = useRef<HTMLButtonElement | null>(null);
+  const widths = useRef<number[]>([]);
+  const [shown, setShown] = useState(items.length);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const fit = useCallback(() => {
+    const el = bar.current;
+    if (!el) return;
+    el.querySelectorAll<HTMLElement>(':scope > [data-ip-titem]').forEach((c) => {
+      widths.current[Number(c.dataset.ipTitem)] = c.getBoundingClientRect().width;
+    });
+    const cs = getComputedStyle(el);
+    const gap = parseFloat(cs.columnGap) || 0;
+    const room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (tail.current ? tail.current.getBoundingClientRect().width + gap : 0);
+    const used = (n: number) => widths.current.slice(0, n).reduce((a, w) => a + (w ?? 0) + gap, 0);
+    let n = items.length;
+    if (used(n) - gap > room + 0.5) {
+      const more = parseFloat(cs.getPropertyValue('--ip-density-action-target-size')) || 24;
+      while (n > 0 && used(n) + more > room + 0.5) n -= 1;
+    }
+    setShown((prev) => (prev === n ? prev : n));
+  }, [items.length]);
+  useEffect(() => {
+    const el = bar.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => fit());
+    ro.observe(el);
+    fit();
+    return () => ro.disconnect();
+  }, [fit]);
+  useEffect(() => {
+    if (shown >= items.length) setMoreOpen(false);
+  }, [shown, items.length]);
+  const closeMore = useCallback(() => setMoreOpen(false), []);
+  const pop = usePopover(closeMore, moreOpen, moreBtn);
+  const hidden = items.slice(shown);
   return (
-    <div className="ip-toolbar" role="toolbar" aria-label={props.label}>
-      {props.children}
+    <div className="ip-toolbar" role="toolbar" aria-label={props.label} ref={bar}>
+      {items.slice(0, shown).map((c, i) => (
+        <span key={i} className="ip-titem" data-ip-titem={i}>
+          {c}
+        </span>
+      ))}
+      {hidden.length > 0 && (
+        <span className="ip-titem">
+          <button
+            ref={moreBtn}
+            type="button"
+            className="ip-ibtn"
+            aria-label={`More actions, ${hidden.length} hidden`}
+            title="More actions"
+            aria-haspopup="dialog"
+            aria-expanded={moreOpen}
+            onClick={() => setMoreOpen((v) => !v)}
+          >
+            <Icon name="ellipsis" />
+          </button>
+          {moreOpen && (
+            <div className="ip-pop ip-tmore" ref={pop.ref} onKeyDown={pop.onKeyDown} role="dialog" aria-label={`More ${props.label.toLowerCase()}`}>
+              {hidden}
+            </div>
+          )}
+        </span>
+      )}
       {props.trailing && <span className="ip-grow" />}
-      {props.trailing}
+      {props.trailing && <span className="ip-titem" ref={tail}>{props.trailing}</span>}
     </div>
   );
 }
@@ -161,7 +225,7 @@ export function Section(props: { title: string; children: React.ReactNode; defau
           <Icon name={open ? 'chevron-down' : 'chevron-right'} />
           {props.title}
         </button>
-        {props.actions}
+        {props.actions && <span className="ip-section-actions">{props.actions}</span>}
       </div>
       {open && (
         <div className="ip-section-body" id={bodyId}>
