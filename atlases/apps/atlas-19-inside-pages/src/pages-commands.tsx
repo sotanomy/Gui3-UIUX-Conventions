@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { IconButton, Menu, Page, Readout, Search, Section, Sep, Toolbar, Fact, Icon, type MenuEntry } from './ui';
+import { IconButton, Menu, Page, Readout, Search, Section, Sep, Toolbar, Fact, Icon, type MenuEntry } from '../../../../packages/gui3-atlas-framework/core/inside-page';
 
 const TOOLS = [
   { id: 'run', icon: 'play', label: 'Run' },

@@ -254,6 +254,51 @@
           "gui3.css": "--gui3-space-8",
           "gui3.modes": {}
         }
+      },
+      "label-column-width": {
+        "$type": "dimension",
+        "$value": "112px",
+        "$description": "Inside-page label column. Every control in an inspector or property grid starts on this line.",
+        "$extensions": {
+          "gui3.css": "--gui3-label-column-width",
+          "gui3.modes": {}
+        }
+      },
+      "dialog-button-min-width": {
+        "$type": "dimension",
+        "$value": "84px",
+        "$description": "Minimum width of a dialog footer button, so the buttons share one width.",
+        "$extensions": {
+          "gui3.css": "--gui3-dialog-button-min-width",
+          "gui3.modes": {}
+        }
+      },
+      "menu-min-width": {
+        "$type": "dimension",
+        "$value": "200px",
+        "$description": "Minimum width of a menu or context menu, leaving room for shortcuts.",
+        "$extensions": {
+          "gui3.css": "--gui3-menu-min-width",
+          "gui3.modes": {}
+        }
+      },
+      "tooltip-max-width": {
+        "$type": "dimension",
+        "$value": "320px",
+        "$description": "Widest a tooltip grows before it wraps.",
+        "$extensions": {
+          "gui3.css": "--gui3-tooltip-max-width",
+          "gui3.modes": {}
+        }
+      },
+      "ruler-size": {
+        "$type": "dimension",
+        "$value": "18px",
+        "$description": "Thickness of a canvas ruler.",
+        "$extensions": {
+          "gui3.css": "--gui3-ruler-size",
+          "gui3.modes": {}
+        }
       }
     },
     "icon": {
@@ -373,6 +418,7 @@
         "$extensions": {
           "gui3.css": "--gui3-row-height",
           "gui3.modes": {
+            "dense": "22px",
             "comfortable": "32px",
             "touch": "44px"
           }
@@ -385,6 +431,7 @@
         "$extensions": {
           "gui3.css": "--gui3-table-row-height",
           "gui3.modes": {
+            "dense": "24px",
             "comfortable": "36px",
             "touch": "44px"
           }
@@ -397,6 +444,7 @@
         "$extensions": {
           "gui3.css": "--gui3-control-height",
           "gui3.modes": {
+            "dense": "24px",
             "comfortable": "32px",
             "touch": "44px"
           }
@@ -409,6 +457,7 @@
         "$extensions": {
           "gui3.css": "--gui3-action-target-size",
           "gui3.modes": {
+            "dense": "24px",
             "comfortable": "32px",
             "touch": "44px"
           }
@@ -421,6 +470,7 @@
         "$extensions": {
           "gui3.css": "--gui3-toolbar-height",
           "gui3.modes": {
+            "dense": "32px",
             "comfortable": "44px",
             "touch": "52px"
           }
@@ -433,6 +483,7 @@
         "$extensions": {
           "gui3.css": "--gui3-table-header-height",
           "gui3.modes": {
+            "dense": "24px",
             "comfortable": "36px",
             "touch": "44px"
           }
@@ -471,6 +522,15 @@
           "gui3.modes": {
             "reducedMotion": "0ms"
           }
+        }
+      },
+      "tooltip-delay": {
+        "$type": "duration",
+        "$value": "500ms",
+        "$description": "Hover or keyboard-focus delay before a tooltip shows. Reduced motion keeps the delay.",
+        "$extensions": {
+          "gui3.css": "--gui3-tooltip-delay",
+          "gui3.modes": {}
         }
       }
     },

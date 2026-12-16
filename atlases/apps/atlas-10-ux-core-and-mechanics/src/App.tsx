@@ -2,188 +2,357 @@ import React, { useState } from 'react';
 import { AtlasWorkbenchShell } from '../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell';
 import { copyTextSafe } from '../../../../packages/gui3-atlas-framework/core/CoreIcon';
 import { CODEOSS_MECHANICS } from '../../../../packages/gui3-atlas-framework/core/workbenchMechanics';
+import { Button, Fact, Field, IconButton, Page, Readout, Search, Section, Sep, Toolbar } from '../../../../packages/gui3-atlas-framework/core/inside-page';
 import type { AtlasQuickOpenItem, AtlasTreeGroup } from '../../../../packages/gui3-atlas-framework/core/types';
 
 const UX_LABS = [
-  { id: 'mechanics', label: '919 Pinned 1.150.0 Mechanics', icon: 'wrench', badge: '919' },
-  { id: 'ime229', label: 'IME keyCode 229 Guard Lab', icon: 'keyboard', badge: 'CJK/VN' },
-  { id: 'roving', label: 'Roving Tabindex & Focus Return', icon: 'arrow-both', badge: 'ARIA' },
-  { id: 'transit', label: 'Safe-Triangle Submenu Transit', icon: 'compass', badge: 'SVG' },
+  { id: 'mechanics', label: 'Mechanics', icon: 'wrench', detail: 'Pinned workbench thresholds and timings' },
+  { id: 'ime229', label: 'IME composition guard', icon: 'keyboard', detail: 'Enter is ignored while an IME is composing' },
+  { id: 'roving', label: 'Roving tabindex', icon: 'arrow-both', detail: 'One Tab stop, arrow keys move inside' },
+  { id: 'transit', label: 'Submenu safe triangle', icon: 'compass', detail: 'Diagonal pointer motion keeps a submenu open' },
 ] as const;
 
+type LabId = (typeof UX_LABS)[number]['id'];
+
+const TOOLBAR_ITEMS = ['Run DRC', 'Synthesize', 'Place and route', 'STA timing', 'Export GDSII'];
+
+// The safe triangle runs from the parent item's edge to the submenu's two near corners (SVG user units).
+const TRIANGLE: [number, number][] = [
+  [156, 90],
+  [250, 24],
+  [250, 176],
+];
+function insideTriangle(x: number, y: number): boolean {
+  const [[ax, ay], [bx, by], [cx, cy]] = TRIANGLE;
+  const s = (px: number, py: number, qx: number, qy: number, rx: number, ry: number) => (px - rx) * (qy - ry) - (qx - rx) * (py - ry);
+  const d1 = s(x, y, ax, ay, bx, by);
+  const d2 = s(x, y, bx, by, cx, cy);
+  const d3 = s(x, y, cx, cy, ax, ay);
+  return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0));
+}
+
 export default function App() {
-  const [activeLab, setActiveLab] = useState<string>('mechanics');
+  const [activeLab, setActiveLab] = useState<LabId>('mechanics');
+  const [mechFilter, setMechFilter] = useState('');
   const [imeVal, setImeVal] = useState('kiểm tra thanh ghi 0x4002');
   const [imeComposing, setImeComposing] = useState(false);
+  const [blocked, setBlocked] = useState(0);
   const [commits, setCommits] = useState<string[]>(['kiểm tra thanh ghi 0x4002']);
   const [rovingIdx, setRovingIdx] = useState(0);
   const [cursorPt, setCursorPt] = useState<{ x: number; y: number }>({ x: 120, y: 95 });
 
-  const mechEntries = Object.entries(CODEOSS_MECHANICS);
-  const toolbarItems = ['Run DRC', 'Synthesize', 'Place & Route', 'STA Timing', 'Export GDSII'];
+  const select = (id: string) => setActiveLab(id as LabId);
+  const lab = UX_LABS.find((l) => l.id === activeLab) ?? UX_LABS[0];
+
+  const allMech = Object.entries(CODEOSS_MECHANICS) as [string, unknown][];
+  const q = mechFilter.trim().toLowerCase();
+  const mechEntries = allMech.filter(([k, v]) => !q || k.toLowerCase().includes(q) || JSON.stringify(v).toLowerCase().includes(q));
+  const inSafe = insideTriangle(cursorPt.x, cursorPt.y);
 
   const treeGroups: AtlasTreeGroup[] = [
     {
-      id: 'ux-core-labs',
-      label: 'N05 @gui3/ux-core Interactive Labs',
-      badge: '4',
-      items: UX_LABS.map((l) => ({ id: l.id, label: l.label, icon: l.icon, badge: l.badge })),
+      id: 'labs',
+      label: 'Labs',
+      badge: UX_LABS.length,
+      items: UX_LABS.map((l) => ({ id: l.id, label: l.label, icon: l.icon })),
     },
   ];
 
   const quickOpenItems: AtlasQuickOpenItem[] = UX_LABS.map((l) => ({
     id: l.id,
-    label: `UX-Core Lab: ${l.label}`,
-    detail: l.badge,
+    label: l.label,
+    detail: l.detail,
     icon: l.icon,
-    onSelect: () => setActiveLab(l.id),
+    onSelect: () => select(l.id),
   }));
+
+  const mechanicsPage = (
+    <Page label="Mechanics">
+      <Toolbar label="Mechanics actions">
+        <Search label="Filter mechanics" value={mechFilter} onChange={setMechFilter} width="32ch" />
+        <Sep />
+        <IconButton icon="copy" label="Copy mechanics as JSON" onClick={() => copyTextSafe(JSON.stringify(CODEOSS_MECHANICS, null, 2))} />
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <table className="ip-table" aria-label="Workbench mechanics">
+          <colgroup>
+            <col />
+            <col style={{ width: '40%' }} />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Mechanic</th>
+              <th scope="col" className="ip-num">
+                Value
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {mechEntries.map(([k, v]) => (
+              <tr key={k}>
+                <td className="ip-mono" title={k}>
+                  {k}
+                </td>
+                <td className="ip-mono ip-num" title={JSON.stringify(v)}>
+                  {JSON.stringify(v)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {mechEntries.length === 0 && (
+          <div className="ip-empty">
+            <p>No mechanic matches “{mechFilter}”.</p>
+            <Button onClick={() => setMechFilter('')}>Clear filter</Button>
+          </div>
+        )}
+      </div>
+      <Readout
+        label="Mechanics readout"
+        items={[
+          ['Shown', mechEntries.length],
+          ['Total', allMech.length],
+        ]}
+      />
+    </Page>
+  );
+
+  const imePage = (
+    <Page label="IME composition guard">
+      <Toolbar
+        label="IME actions"
+        trailing={
+          <span className="ip-small" role="status">
+            {imeComposing ? 'Composing' : 'Idle'}
+          </span>
+        }
+      >
+        <Button disabled={!commits.length} onClick={() => setCommits([])}>
+          Clear commits
+        </Button>
+        <Sep />
+        <span className="ip-small ip-muted ip-ellipsis">Enter commits the command unless isComposing is true or keyCode is 229.</span>
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <div className="ip-form">
+          <Section title="Input">
+            <Field label="Simulate composition">
+              {(id) => <input id={id} type="checkbox" className="ip-check" checked={imeComposing} onChange={(e) => setImeComposing(e.target.checked)} />}
+            </Field>
+            <Field label="Command" hint="Press Enter to commit.">
+              {(id) => (
+                <input
+                  id={id}
+                  className="ip-input ip-w-fill"
+                  value={imeVal}
+                  onChange={(e) => setImeVal(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key !== 'Enter') return;
+                    if (imeComposing || e.nativeEvent.isComposing || e.keyCode === 229) {
+                      setBlocked((n) => n + 1);
+                      return;
+                    }
+                    if (imeVal.trim()) setCommits((c) => [imeVal.trim(), ...c]);
+                  }}
+                />
+              )}
+            </Field>
+          </Section>
+          <Section title={`Committed (${commits.length})`}>
+            {commits.length ? (
+              <ol className="ip-list" aria-label="Committed strings">
+                {commits.map((c, i) => (
+                  <li key={i}>
+                    <span className="ip-num ip-muted">{commits.length - i}</span>
+                    <span className="ip-ellipsis">{c}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <span className="ip-small ip-muted">Nothing committed yet.</span>
+            )}
+          </Section>
+        </div>
+      </div>
+      <Readout
+        label="IME readout"
+        items={[
+          ['Committed', commits.length],
+          ['Blocked Enter', blocked],
+        ]}
+      />
+    </Page>
+  );
+
+  const rovingPage = (
+    <Page label="Roving tabindex">
+      <Toolbar label="Roving actions">
+        <span className="ip-small ip-muted ip-ellipsis">Tab into the flow toolbar below, then use the arrow keys, Home and End.</span>
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <div className="ip-pad">
+          <div role="toolbar" aria-label="Flow actions" className="ip-row">
+            {TOOLBAR_ITEMS.map((lbl, idx) => (
+              <button
+                key={lbl}
+                type="button"
+                className="ip-btn"
+                tabIndex={idx === rovingIdx ? 0 : -1}
+                onFocus={() => setRovingIdx(idx)}
+                onKeyDown={(e) => {
+                  const n = TOOLBAR_ITEMS.length;
+                  const next =
+                    e.key === 'ArrowRight' ? (idx + 1) % n : e.key === 'ArrowLeft' ? (idx - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+                  if (next < 0) return;
+                  e.preventDefault();
+                  setRovingIdx(next);
+                  (e.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus();
+                }}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+        </div>
+        <table className="ip-table" aria-label="Tab stops">
+          <colgroup>
+            <col />
+            <col style={{ width: '12ch' }} />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Button</th>
+              <th scope="col" className="ip-num">
+                tabIndex
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {TOOLBAR_ITEMS.map((lbl, idx) => (
+              <tr key={lbl} aria-selected={idx === rovingIdx}>
+                <td>{lbl}</td>
+                <td className="ip-mono ip-num">{idx === rovingIdx ? 0 : -1}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Readout
+        label="Roving readout"
+        items={[
+          ['Tab stop', TOOLBAR_ITEMS[rovingIdx]],
+          ['Index', rovingIdx],
+        ]}
+      />
+    </Page>
+  );
+
+  const transitPage = (
+    <Page label="Submenu safe triangle">
+      <Toolbar label="Safe triangle actions">
+        <span className="ip-small ip-muted ip-ellipsis">Move the pointer from the parent item toward the submenu. Inside the triangle the submenu stays open.</span>
+      </Toolbar>
+      <div className="ip-canvas ip-grow ip-pad">
+        <svg
+          viewBox="0 0 420 200"
+          role="img"
+          aria-label="Parent menu item, safe triangle and submenu"
+          onMouseMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            setCursorPt({ x: Math.round(((e.clientX - r.left) / r.width) * 420), y: Math.round(((e.clientY - r.top) / r.height) * 200) });
+          }}
+          style={{ width: '100%', maxWidth: '80ch', display: 'block' }}
+        >
+          <rect x="20" y="20" width="140" height="160" rx="3" fill="none" stroke="var(--ip-widget-border)" />
+          <rect x="24" y="76" width="132" height="28" rx="3" fill="var(--gui3-wb-list-activeSelectionBackground)" />
+          <text x="90" y="94" textAnchor="middle" fill="var(--gui3-wb-list-activeSelectionForeground)" className="ip-small">
+            Parent item
+          </text>
+          <polygon
+            points={TRIANGLE.map((p) => p.join(',')).join(' ')}
+            fill="var(--gui3-wb-focusBorder)"
+            fillOpacity={inSafe ? 0.3 : 0.12}
+            stroke="var(--gui3-wb-focusBorder)"
+            strokeDasharray="4 3"
+          />
+          <rect x="250" y="20" width="150" height="160" rx="3" fill="none" stroke="var(--gui3-wb-focusBorder)" />
+          <text x="325" y="102" textAnchor="middle" fill="var(--gui3-wb-textLink-foreground)" className="ip-small">
+            Submenu
+          </text>
+          <circle cx={cursorPt.x} cy={cursorPt.y} r="5" fill="var(--gui3-wb-charts-green)" />
+        </svg>
+      </div>
+      <Readout
+        label="Safe triangle readout"
+        items={[
+          ['Pointer', `${cursorPt.x}, ${cursorPt.y}`],
+          ['In triangle', inSafe ? 'Yes' : 'No'],
+        ]}
+      />
+    </Page>
+  );
+
+  const pages: Record<LabId, React.ReactNode> = { mechanics: mechanicsPage, ime229: imePage, roving: rovingPage, transit: transitPage };
 
   return (
     <AtlasWorkbenchShell
       atlasId="atlas-10"
-      atlasTitle="Atlas-10 · @gui3/ux-core (N05 · 583 Behaviors, 919 Mechanics, IME 229 & Roving Focus)"
       atlasIcon="keyboard"
-      packageBadge="@gui3/ux-core@0.13.0"
-      commandCenterPlaceholder="@gui3/ux-core — Test IME 229 guard, roving tabindex, safe-triangle menu transit & 919 mechanics"
-      activityItems={UX_LABS.map((l) => ({ id: l.id, label: l.label, icon: l.icon, badge: l.badge }))}
+      commandCenterPlaceholder="Search UX core labs"
+      activityItems={UX_LABS.map((l) => ({ id: l.id, title: l.label, icon: l.icon }))}
       activeActivityId={activeLab}
-      onSelectActivity={setActiveLab}
-      sidebarTitle="N05 UX-CORE MECHANICS"
-      treeFilterPlaceholder="Filter UX-Core labs..."
+      onSelectActivity={select}
+      sidebarTitle="UX core labs"
+      treeFilterPlaceholder="Filter labs"
       treeGroups={treeGroups}
       selectedTreeItemId={activeLab}
-      onSelectTreeItem={setActiveLab}
+      onSelectTreeItem={select}
       editorTabs={UX_LABS.map((l) => ({ id: l.id, label: l.label, icon: l.icon }))}
       activeTabId={activeLab}
-      onSelectTab={setActiveLab}
-      breadcrumbs={['packages', 'gui3-ux-core', activeLab]}
-      renderTabContent={(tabId) => {
-        if (tabId === 'ime229') {
-          return (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 680 }}>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>IME Composition Guard (`isComposing || keyCode === 229`)</div>
-              <div style={{ fontSize: 12, opacity: 0.85 }}>
-                Prevents premature Enter/Escape/Ctrl+K command execution while Vietnamese, Japanese, Korean, or Chinese IME candidates are active.
-              </div>
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                <label style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                  <input type="checkbox" aria-label="Simulate active IME composition" checked={imeComposing} onChange={(e) => setImeComposing(e.target.checked)} />
-                  Simulate Active IME Composition (`isComposing = true`)
-                </label>
-              </div>
-              <input
-                aria-label="IME safe command input"
-                value={imeVal}
-                onChange={(e) => setImeVal(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    if (imeComposing || e.nativeEvent.isComposing || (e as unknown as { keyCode?: number }).keyCode === 229) {
-                      return;
-                    }
-                    if (imeVal.trim()) setCommits((c) => [imeVal.trim(), ...c]);
-                  }
-                }}
-                style={{ height: 30, padding: '0 10px', borderRadius: 4, border: '1px solid var(--gui3-wb-surface-border)', background: 'var(--gui3-wb-input-background)', color: 'var(--gui3-wb-input-foreground)', fontSize: 12.5 }}
-              />
-              <div className="monaco-monospace" style={{ fontSize: 11.5 }}>
-                Committed Strings ({commits.length}): {commits.join(' | ')}
-              </div>
-            </div>
-          );
-        }
-        if (tabId === 'roving') {
-          return (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>Single-Tabstop Roving Tabindex Toolbar (Use ArrowLeft / ArrowRight)</div>
-              <div role="toolbar" aria-label="EDA Flow Actions" style={{ display: 'inline-flex', gap: 6, padding: 10, borderRadius: 6, border: '1px solid var(--gui3-wb-surface-border)' }}>
-                {toolbarItems.map((lbl, idx) => (
-                  <button
-                    key={lbl}
-                    type="button"
-                    tabIndex={idx === rovingIdx ? 0 : -1}
-                    onClick={() => setRovingIdx(idx)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'ArrowRight') setRovingIdx((i) => (i + 1) % toolbarItems.length);
-                      if (e.key === 'ArrowLeft') setRovingIdx((i) => (i - 1 + toolbarItems.length) % toolbarItems.length);
-                    }}
-                    style={{
-                      height: 28,
-                      padding: '0 12px',
-                      borderRadius: 4,
-                      border: '1px solid var(--gui3-wb-surface-border)',
-                      background: idx === rovingIdx ? '#0078d4' : 'transparent',
-                      color: idx === rovingIdx ? '#fff' : 'inherit',
-                      fontSize: 12,
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {lbl} (tabIndex={idx === rovingIdx ? 0 : -1})
-                  </button>
-                ))}
-              </div>
-            </div>
-          );
-        }
-        if (tabId === 'transit') {
-          return (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>Safe-Triangle Diagonal Submenu Transit Hit-Testing (Move Pointer Over SVG)</div>
-              <svg
-                viewBox="0 0 420 200"
-                onMouseMove={(e) => {
-                  const r = e.currentTarget.getBoundingClientRect();
-                  setCursorPt({ x: Math.round(((e.clientX - r.left) / r.width) * 420), y: Math.round(((e.clientY - r.top) / r.height) * 200) });
-                }}
-                style={{ width: '100%', maxWidth: 520, borderRadius: 6, border: '1px solid var(--gui3-wb-surface-border)', background: 'var(--gui3-wb-sideBar-background)' }}
-              >
-                <rect x="20" y="20" width="140" height="160" rx="6" fill="none" stroke="#888" />
-                <rect x="24" y="76" width="132" height="28" rx="4" fill="#0078d4" />
-                <text x="90" y="94" textAnchor="middle" fill="#fff" fontSize="12">Parent Menu Item</text>
-                <polygon points="156,90 250,24 250,176" fill="rgba(0,120,212,0.22)" stroke="#0078d4" strokeDasharray="4 3" />
-                <rect x="250" y="20" width="150" height="160" rx="6" fill="none" stroke="#0078d4" />
-                <text x="325" y="102" textAnchor="middle" fill="#58a6ff" fontSize="12">Open Submenu</text>
-                <circle cx={cursorPt.x} cy={cursorPt.y} r="5" fill="#50e389" />
-              </svg>
-              <div className="monaco-monospace" style={{ fontSize: 11.5 }}>
-                Pointer ({cursorPt.x}, {cursorPt.y}) · Safe-Triangle Cone keeps child submenu open during diagonal motion.
-              </div>
-            </div>
-          );
-        }
-        return (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ fontWeight: 700, fontSize: 13 }}>Pinned VS Code 1.150.0 Workbench Mechanics & Thresholds</div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 8 }}>
-              {mechEntries.map(([k, v]) => (
-                <div key={k} style={{ padding: 10, borderRadius: 6, border: '1px solid var(--gui3-wb-surface-border)' }} className="monaco-monospace">
-                  <div style={{ fontSize: 11, opacity: 0.78 }}>{k}</div>
-                  <div style={{ fontSize: 11.5, fontWeight: 700, marginTop: 4 }}>{JSON.stringify(v)}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-      }}
-      inspectorTitle="UX-CORE TELEMETRY"
+      onSelectTab={select}
+      breadcrumbs={['ux-core', activeLab]}
+      fillEditor
+      renderTabContent={(tabId) => pages[tabId as LabId] ?? mechanicsPage}
+      inspectorTitle="Lab"
       renderInspector={(notify) => (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ fontWeight: 700 }}>@gui3/ux-core@0.13.0</div>
-          <div style={{ fontSize: 11.5 }}>583 cataloged UI behaviors · 919 pinned 1.150.0 mechanics · zero external runtime deps.</div>
-          <button
-            type="button"
-            onClick={() => {
-              copyTextSafe(JSON.stringify(CODEOSS_MECHANICS, null, 2));
-              notify('Copied 1.150.0 mechanics JSON');
-            }}
-            style={{ height: 28, borderRadius: 4, border: 0, background: '#0078d4', color: '#fff', fontSize: 12, cursor: 'pointer' }}
-          >
-            Copy Mechanics JSON
-          </button>
-        </div>
+        <>
+          <Fact label="Lab" value={lab.label} />
+          <p className="ip-small">{lab.detail}</p>
+          <Fact label="Mechanics" value={allMech.length} />
+          <Fact label="Roving index" value={rovingIdx} />
+          <Fact label="IME commits" value={commits.length} />
+          <span className="ip-row">
+            <Button
+              onClick={() => {
+                copyTextSafe(JSON.stringify(CODEOSS_MECHANICS, null, 2));
+                notify('Copied the mechanics as JSON');
+              }}
+            >
+              Copy mechanics JSON
+            </Button>
+          </span>
+        </>
       )}
-      law009Summary={['[GUI3-LAW-005] Escape focus return, ID-0 selection safety, and IME keyCode 229 composition protection verified.']}
-      bottomTabs={[{ id: 'ux-summary', label: 'BEHAVIOR & MECHANICS COUNTS', render: () => <div className="monaco-monospace" style={{ fontSize: 11.5 }}>583 Workbench Behaviors · 919 Pinned Mechanics · Roving Index = {rovingIdx}</div> }]}
+      law009Summary={['UX core atlas: Escape returns focus, ID 0 stays selectable, and Enter waits for IME composition.']}
+      bottomTabs={[
+        {
+          id: 'counts',
+          label: 'Counts',
+          render: () => (
+            <ul className="ip-list" aria-label="Counts">
+              <li>
+                Mechanics <span className="ip-mono ip-num">{allMech.length}</span>
+              </li>
+              <li>
+                Roving index <span className="ip-mono ip-num">{rovingIdx}</span>
+              </li>
+              <li>
+                Blocked Enter presses <span className="ip-mono ip-num">{blocked}</span>
+              </li>
+            </ul>
+          ),
+        },
+      ]}
       quickOpenItems={quickOpenItems}
     />
   );

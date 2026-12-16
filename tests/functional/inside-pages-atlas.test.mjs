@@ -11,8 +11,11 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const src = join(root, "atlases/apps/atlas-19-inside-pages/src");
 const read = (p) => readFileSync(p, "utf8");
-const files = readdirSync(src).filter((f) => /\.(ts|tsx)$/.test(f));
-const sources = Object.fromEntries(files.map((f) => [f, read(join(src, f))]));
+// The page kit (Page, Toolbar, Field, Readout, the token table and the page CSS) lives in the atlas
+// framework so every atlas builds on it; read it together with the atlas's own pages.
+const kit = join(root, "packages/gui3-atlas-framework/core/inside-page");
+const tsFiles = (dir) => readdirSync(dir).filter((f) => /\.(ts|tsx)$/.test(f)).map((f) => [f, join(dir, f)]);
+const sources = Object.fromEntries([...tsFiles(src), ...tsFiles(kit)].map(([f, p]) => [f, read(p)]));
 const catalog = sources["catalog.ts"];
 const checklist = JSON.parse(read(join(root, "packages/gui3-standards/contracts/pro-desktop-checklist.json")));
 const geometry = JSON.parse(read(join(root, "packages/gui3-tokens/tokens/geometry.dtcg.json")));

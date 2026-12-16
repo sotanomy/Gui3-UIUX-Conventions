@@ -1,6 +1,6 @@
 import React, { useId, useMemo, useState } from 'react';
 import { REGISTERS, hex, type Register } from './data';
-import { Fact, Field, Icon, IconButton, Page, Readout, Search, Section, Segmented, Sep, Splitter, Toolbar } from './ui';
+import { Fact, Field, Icon, IconButton, Page, Readout, Search, Section, Segmented, Sep, Splitter, Toolbar } from '../../../../packages/gui3-atlas-framework/core/inside-page';
 
 function RegisterTable(props: {
   rows: readonly Register[];

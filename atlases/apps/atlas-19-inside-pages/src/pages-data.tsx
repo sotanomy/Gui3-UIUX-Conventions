@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { BLOCKS, REGISTERS, hex, type Register } from './data';
-import { Icon, IconButton, Menu, Page, Readout, Search, Section, Segmented, Sep, Severity, Toolbar, Fact, Field } from './ui';
+import { Icon, IconButton, Menu, Page, Readout, Search, Section, Segmented, Sep, Severity, Toolbar, Fact, Field } from '../../../../packages/gui3-atlas-framework/core/inside-page';
 
 type SortKey = 'label' | 'offset' | 'width' | 'value';
 

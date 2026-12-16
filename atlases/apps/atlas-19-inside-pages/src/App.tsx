@@ -2,9 +2,7 @@ import React, { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { AtlasWorkbenchShell } from '../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell';
 import type { AtlasEditorTab, AtlasQuickOpenItem } from '../../../../packages/gui3-atlas-framework/core/types';
 import { ALL_PAGES, FAMILIES, type Family } from './catalog';
-import { PAGE_CSS } from './styles';
-import { DENSITIES, TOKEN_CSS, TOKEN_TABLE, tokenValue, type Density } from './tokens';
-import { DensityContext, Icon, Segmented } from './ui';
+import { DENSITIES, DensityContext, Icon, Segmented, TOKEN_TABLE, tokenValue, type Density } from '../../../../packages/gui3-atlas-framework/core/inside-page';
 
 const famId = (f: Family) => `fam-${f.id}`;
 
@@ -220,13 +218,10 @@ export default function App() {
 
   return (
     <>
-      <style>{TOKEN_CSS + PAGE_CSS}</style>
       <AtlasWorkbenchShell
         atlasId="atlas-19"
-        atlasTitle="Atlas-Gui3-Inside-Pages · Desktop Inside-Page Conventions"
         atlasIcon="layout"
-        packageBadge="Inside Pages"
-        commandCenterPlaceholder="Atlas-Gui3-Inside-Pages — open any inside-page pattern"
+        commandCenterPlaceholder="Open an inside-page pattern"
         activityItems={FAMILIES.map((f) => ({ id: famId(f), title: f.title, icon: f.icon, badge: f.pages.length }))}
         activeActivityId={family}
         onSelectActivity={setFamily}

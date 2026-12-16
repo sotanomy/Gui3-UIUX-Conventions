@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AtlasWorkbenchShell } from '../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell';
 import { copyTextSafe } from '../../../../packages/gui3-atlas-framework/core/CoreIcon';
+import { Button, Fact, IconButton, Page, Readout, Segmented, Sep, Toolbar } from '../../../../packages/gui3-atlas-framework/core/inside-page';
 import type { AtlasQuickOpenItem, AtlasTreeGroup } from '../../../../packages/gui3-atlas-framework/core/types';
 
 const SIGNALS = [
@@ -12,140 +13,228 @@ const SIGNALS = [
   { id: 'cdr_lock', name: 'pam6_cdr_locked', kind: 'bit', values: [0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1] },
 ];
 
+const CYCLES = 16;
+const NS_PER_CYCLE = 0.555;
+const ZOOMS = [
+  { value: '16', label: '16 cycles' },
+  { value: '12', label: '12 cycles' },
+  { value: '8', label: '8 cycles' },
+] as const;
+
+// Drawing geometry in SVG user units; the SVG is drawn 1:1 so token text sizes stay true.
+const NAME_W = 200;
+const PLOT_W = 540;
+const ROW_H = 42;
+const SVG_W = NAME_W + PLOT_W + 20;
+const SVG_H = 20 + SIGNALS.length * ROW_H + 8;
+
+const C = {
+  text: 'var(--gui3-wb-foreground)',
+  selected: 'var(--gui3-wb-textLink-foreground)',
+  clk: 'var(--gui3-wb-charts-yellow)',
+  bit: 'var(--gui3-wb-charts-green)',
+  bus: 'var(--gui3-wb-charts-blue)',
+  busFill: 'var(--gui3-wb-list-hoverBackground)',
+  grid: 'var(--gui3-wb-charts-lines)',
+  cursorA: 'var(--gui3-wb-charts-red)',
+  cursorB: 'var(--gui3-wb-charts-blue)',
+};
+
 export default function App() {
   const [cursorA, setCursorA] = useState<number>(4);
   const [cursorB, setCursorB] = useState<number>(10);
   const [selectedSig, setSelectedSig] = useState<string>('wdata');
-  const [zoomCycles, setZoomCycles] = useState<number>(16);
+  const [zoom, setZoom] = useState<(typeof ZOOMS)[number]['value']>('16');
+  const zoomCycles = Number(zoom);
 
-  const deltaNs = (Math.abs(cursorB - cursorA) * 0.555).toFixed(3);
+  const deltaCycles = Math.abs(cursorB - cursorA);
+  const deltaNs = (deltaCycles * NS_PER_CYCLE).toFixed(3);
+  const stepW = PLOT_W / zoomCycles;
+  const cursorX = (c: number) => NAME_W + c * stepW;
+  const clampCycle = (v: string) => Math.max(0, Math.min(CYCLES - 1, Math.round(Number(v) || 0)));
+  const marker = `signal=${selectedSig} cursorA=${cursorA} cursorB=${cursorB} deltaNs=${deltaNs}`;
 
   const treeGroups: AtlasTreeGroup[] = [
     {
       id: 'axi-sigs',
-      label: 'AXI5 & PAM6 Trace Signals (6)',
-      badge: '6',
-      items: SIGNALS.map((s) => ({ id: s.id, label: s.name, icon: 'pulse', badge: s.kind.toUpperCase() })),
+      label: 'AXI5 and PAM6 signals',
+      badge: SIGNALS.length,
+      items: SIGNALS.map((s) => ({ id: s.id, label: s.name, icon: 'pulse', badge: s.kind })),
     },
   ];
 
   const quickOpenItems: AtlasQuickOpenItem[] = SIGNALS.map((s) => ({
     id: s.id,
-    label: `Focus Signal: ${s.name}`,
+    label: s.name,
     detail: s.kind,
     icon: 'pulse',
     onSelect: () => setSelectedSig(s.id),
   }));
 
+  const cursorField = (name: string, value: number, set: (n: number) => void) => (
+    <label className="ip-row" style={{ gap: 'var(--ip-layout-space-2)' }}>
+      <span className="ip-small">{name}</span>
+      <input
+        type="number"
+        className="ip-input ip-num ip-w-num"
+        min={0}
+        max={CYCLES - 1}
+        value={value}
+        aria-label={`${name} cycle`}
+        onChange={(e) => set(clampCycle(e.target.value))}
+      />
+      <input
+        type="range"
+        className="ip-range"
+        min={0}
+        max={CYCLES - 1}
+        value={value}
+        aria-label={`${name} cycle slider`}
+        onChange={(e) => set(clampCycle(e.target.value))}
+      />
+    </label>
+  );
+
+  const wavePage = (
+    <Page label="Waveform">
+      <Toolbar
+        label="Waveform actions"
+        trailing={
+          <span className="ip-small ip-mono" role="status">
+            {`B - A = ${deltaCycles} cycles, ${deltaNs} ns`}
+          </span>
+        }
+      >
+        {cursorField('Cursor A', cursorA, setCursorA)}
+        {cursorField('Cursor B', cursorB, setCursorB)}
+        <Sep />
+        <Segmented label="Window" value={zoom} options={ZOOMS} onChange={setZoom} />
+        <Sep />
+        <IconButton icon="copy" label="Copy timing marker" onClick={() => copyTextSafe(marker)} />
+      </Toolbar>
+      <div className="ip-scroll ip-grow ip-canvas">
+        <svg width={SVG_W} height={SVG_H} viewBox={`0 0 ${SVG_W} ${SVG_H}`} role="img" aria-label={`Waveform of ${SIGNALS.length} signals over ${zoomCycles} cycles`}>
+          {Array.from({ length: zoomCycles + 1 }, (_, i) => (
+            <line key={i} x1={cursorX(i)} y1={10} x2={cursorX(i)} y2={SVG_H - 6} stroke={C.grid} strokeOpacity={0.35} />
+          ))}
+          {SIGNALS.map((sig, row) => {
+            const yTop = 20 + row * ROW_H;
+            const yLow = yTop + 24;
+            return (
+              <g key={sig.id}>
+                <text
+                  x={12}
+                  y={yTop + 16}
+                  className="ip-mono ip-small"
+                  fill={sig.id === selectedSig ? C.selected : C.text}
+                  style={{ cursor: 'pointer', fontWeight: sig.id === selectedSig ? 600 : undefined }}
+                  onClick={() => setSelectedSig(sig.id)}
+                >
+                  {sig.name}
+                </text>
+                {sig.kind === 'bus' ? (
+                  sig.hex!.slice(0, Math.ceil(zoomCycles / 2)).map((hx, bIdx) => {
+                    const bx = NAME_W + bIdx * stepW * 2;
+                    return (
+                      <g key={bIdx}>
+                        <rect x={bx + 2} y={yTop + 2} width={stepW * 2 - 4} height={22} rx={3} fill={C.busFill} stroke={C.bus} />
+                        <text x={bx + stepW} y={yTop + 17} textAnchor="middle" className="ip-mono ip-small" fill={C.text}>
+                          {hx}
+                        </text>
+                      </g>
+                    );
+                  })
+                ) : (
+                  <polyline
+                    fill="none"
+                    stroke={sig.kind === 'clk' ? C.clk : C.bit}
+                    strokeWidth={1.8}
+                    points={sig.values!
+                      .slice(0, zoomCycles)
+                      .map((v, idx) => {
+                        const x0 = NAME_W + idx * stepW;
+                        const y = v ? yTop + 2 : yLow;
+                        return `${x0},${y} ${x0 + stepW},${y}`;
+                      })
+                      .join(' ')}
+                  />
+                )}
+              </g>
+            );
+          })}
+          {cursorA <= zoomCycles && (
+            <line x1={cursorX(cursorA)} y1={10} x2={cursorX(cursorA)} y2={SVG_H - 6} stroke={C.cursorA} strokeDasharray="4 3" strokeWidth={1.5} />
+          )}
+          {cursorB <= zoomCycles && (
+            <line x1={cursorX(cursorB)} y1={10} x2={cursorX(cursorB)} y2={SVG_H - 6} stroke={C.cursorB} strokeDasharray="4 3" strokeWidth={1.5} />
+          )}
+        </svg>
+      </div>
+      <Readout
+        label="Waveform readout"
+        items={[
+          ['A', cursorA],
+          ['B', cursorB],
+          ['Delta', `${deltaNs} ns`],
+          ['Window', `${(zoomCycles * NS_PER_CYCLE).toFixed(2)} ns`],
+          ['Signal', selectedSig],
+        ]}
+      />
+    </Page>
+  );
+
   return (
     <AtlasWorkbenchShell
       atlasId="atlas-17"
-      atlasTitle="Atlas-Gui3-RTL-Waveform-Studio · Multi-Lane AXI5/PAM6 Timing & STA Cursors"
       atlasIcon="pulse"
-      packageBadge="RTL Waveform Studio"
-      commandCenterPlaceholder="Atlas-Gui3-RTL-Waveform-Studio — Inspect AXI5/PAM6 waveforms & Delta-T cursors"
-      activityItems={[{ id: 'wave', label: 'RTL Timing Canvas', icon: 'pulse', badge: '6' }]}
+      commandCenterPlaceholder="Search signals"
+      activityItems={[{ id: 'wave', title: 'Waveform', icon: 'pulse' }]}
       activeActivityId="wave"
       onSelectActivity={() => {}}
-      sidebarTitle="TRACE HIERARCHY"
-      treeFilterPlaceholder="Filter RTL signals..."
+      sidebarTitle="Signals"
+      treeFilterPlaceholder="Filter signals"
       treeGroups={treeGroups}
       selectedTreeItemId={selectedSig}
       onSelectTreeItem={setSelectedSig}
-      editorTabs={[{ id: 'wave', label: 'noc_axi5_pam6_trace.fst', icon: 'pulse', badge: `Δt=${deltaNs}ns` }]}
+      editorTabs={[{ id: 'wave', label: 'noc_axi5_pam6_trace.fst', icon: 'pulse' }]}
       activeTabId="wave"
       onSelectTab={() => {}}
       breadcrumbs={['rtl_sim', 'tb_top', 'u_noc_axi5', selectedSig]}
-      renderTabContent={() => (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center', fontSize: 12 }}>
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              Cursor A (Cycle {cursorA}):
-              <input type="range" aria-label="Cursor A cycle" min={0} max={15} value={cursorA} onChange={(e) => setCursorA(Number(e.target.value))} />
-            </label>
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              Cursor B (Cycle {cursorB}):
-              <input type="range" aria-label="Cursor B cycle" min={0} max={15} value={cursorB} onChange={(e) => setCursorB(Number(e.target.value))} />
-            </label>
-            <select
-              aria-label="Zoom window cycles"
-              value={zoomCycles}
-              onChange={(e) => setZoomCycles(Number(e.target.value))}
-              style={{ height: 26, padding: '0 8px', borderRadius: 4, background: 'var(--gui3-wb-input-background)', color: 'var(--gui3-wb-input-foreground)', border: '1px solid var(--gui3-wb-surface-border)' }}
-            >
-              <option value={16}>16 Cycles (8.88 ns)</option>
-              <option value={12}>12 Cycles (6.66 ns)</option>
-              <option value={8}>8 Cycles (4.44 ns)</option>
-            </select>
-            <span className="monaco-monospace" style={{ fontWeight: 700, color: '#50e389' }}>
-              |B - A| = {Math.abs(cursorB - cursorA)} cycles ({deltaNs} ns @ 1.8 GHz)
-            </span>
-          </div>
-
-          <svg viewBox="0 0 760 280" style={{ width: '100%', borderRadius: 6, border: '1px solid var(--gui3-wb-surface-border)', background: '#111418' }}>
-            {SIGNALS.map((sig, row) => {
-              const yTop = 20 + row * 42;
-              const yLow = yTop + 24;
-              const stepW = 540 / zoomCycles;
-              return (
-                <g key={sig.id}>
-                  <text x="12" y={yTop + 16} fill={sig.id === selectedSig ? '#58a6ff' : '#c9d1d9'} fontSize="11.5" fontFamily="monospace">
-                    {sig.name}
-                  </text>
-                  {sig.kind === 'bus' ? (
-                    sig.hex!.slice(0, Math.ceil(zoomCycles / 2)).map((hx, bIdx) => {
-                      const bx = 200 + bIdx * stepW * 2;
-                      return (
-                        <g key={bIdx}>
-                          <rect x={bx + 2} y={yTop + 2} width={stepW * 2 - 4} height={22} rx="4" fill="rgba(88,166,255,0.16)" stroke="#58a6ff" />
-                          <text x={bx + stepW} y={yTop + 16} textAnchor="middle" fill="#e6edf3" fontSize="10.5" fontFamily="monospace">{hx}</text>
-                        </g>
-                      );
-                    })
-                  ) : (
-                    <polyline
-                      fill="none"
-                      stroke={sig.kind === 'clk' ? '#f5d77f' : '#50e389'}
-                      strokeWidth="1.8"
-                      points={sig.values!.slice(0, zoomCycles).map((v, idx) => {
-                        const x0 = 200 + idx * stepW;
-                        const x1 = x0 + stepW;
-                        const y = v ? yTop + 2 : yLow;
-                        return `${x0},${y} ${x1},${y}`;
-                      }).join(' ')}
-                    />
-                  )}
-                </g>
-              );
-            })}
-            <line x1={200 + (cursorA / zoomCycles) * 540} y1="10" x2={200 + (cursorA / zoomCycles) * 540} y2="270" stroke="#ff7b72" strokeDasharray="4 3" strokeWidth="1.5" />
-            <line x1={200 + (cursorB / zoomCycles) * 540} y1="10" x2={200 + (cursorB / zoomCycles) * 540} y2="270" stroke="#58a6ff" strokeDasharray="4 3" strokeWidth="1.5" />
-          </svg>
-        </div>
-      )}
-      inspectorTitle="STA Timing Cursor"
+      fillEditor
+      renderTabContent={() => wavePage}
+      inspectorTitle="Timing cursors"
       renderInspector={(notify) => (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ fontWeight: 700 }}>Delta-T: {deltaNs} ns</div>
-          <div className="monaco-monospace" style={{ fontSize: 11, padding: 8, borderRadius: 4, background: 'var(--gui3-wb-input-background)' }}>
-            <div>Signal: {selectedSig}</div>
-            <div>Setup Slack: +0.084 ns (MET)</div>
-            <div>Hold Slack: +0.031 ns (MET)</div>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              copyTextSafe(`signal=${selectedSig} cursorA=${cursorA} cursorB=${cursorB} deltaNs=${deltaNs}`);
-              notify('Copied timing marker');
-            }}
-            style={{ height: 28, borderRadius: 4, border: 0, background: '#0078d4', color: '#fff', fontSize: 12, cursor: 'pointer' }}
-          >
-            Copy Timing Marker
-          </button>
-        </div>
+        <>
+          <Fact label="Signal" value={selectedSig} />
+          <Fact label="Delta" value={deltaNs} unit="ns" />
+          <Fact label="Setup slack" value="+0.084" unit="ns, met" />
+          <Fact label="Hold slack" value="+0.031" unit="ns, met" />
+          <span className="ip-row">
+            <Button
+              onClick={() => {
+                copyTextSafe(marker);
+                notify('Copied the timing marker');
+              }}
+            >
+              Copy marker
+            </Button>
+          </span>
+        </>
       )}
-      law009Summary={['[Silicon EDA Atlas] Zero-CDN vector timing diagram studio mounted cleanly on @gui3/atlas-framework/workbench-1150.']}
-      bottomTabs={[{ id: 'sta', label: 'STA CRITICAL PATH', render: () => <div className="monaco-monospace" style={{ fontSize: 11.5 }}>WNS: +0.084 ns · TNS: 0.000 ns · Clock: 1.800 GHz</div> }]}
+      law009Summary={['RTL waveform atlas: AXI5 and PAM6 traces with two timing cursors.']}
+      bottomTabs={[
+        {
+          id: 'sta',
+          label: 'Critical path',
+          render: () => (
+            <ul className="ip-list ip-mono" aria-label="Critical path">
+              <li>WNS: +0.084 ns</li>
+              <li>TNS: 0.000 ns</li>
+              <li>Clock: 1.800 GHz</li>
+            </ul>
+          ),
+        },
+      ]}
       quickOpenItems={quickOpenItems}
     />
   );

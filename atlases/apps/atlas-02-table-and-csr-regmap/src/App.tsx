@@ -1,16 +1,28 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { AtlasWorkbenchShell } from '../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell';
+import { copyTextSafe, downloadTextFile } from '../../../../packages/gui3-atlas-framework/core/CoreIcon';
 import {
-  copyTextSafe,
-  downloadTextFile,
+  Button,
+  DensityContext,
+  Fact,
   Icon,
-} from '../../../../packages/gui3-atlas-framework/core/CoreIcon';
-import type {
-  AtlasQuickOpenItem,
-  AtlasTreeGroup,
-} from '../../../../packages/gui3-atlas-framework/core/types';
+  IconButton,
+  Page,
+  Readout,
+  Search,
+  Section,
+  Segmented,
+  Sep,
+  Toolbar,
+  tokenValue,
+  usePopover,
+  type Density,
+} from '../../../../packages/gui3-atlas-framework/core/inside-page';
+import type { AtlasQuickOpenItem, AtlasTreeGroup } from '../../../../packages/gui3-atlas-framework/core/types';
 
 type AccessKind = 'RW' | 'RO' | 'W1C' | 'WO';
+type SortKey = 'address' | 'name' | 'bank' | 'access';
+type Tab = 'grid' | 'bitfields' | 'scenarios' | 'source';
 
 interface BitSliceSpec {
   readonly hi: number;
@@ -34,13 +46,13 @@ interface CsrRegisterRow {
 
 const SILICON_BANKS = [
   { id: 'SERDES_448G_PAM6', label: 'SERDES 448G PAM6', base: 0x40000000, icon: 'eye-pam6' },
-  { id: 'ARA_ODSP_1600G', label: 'Ara 3nm oDSP 1.6T', base: 0x40010000, icon: 'marvell-odsp' },
-  { id: 'NOC_AXI_XBAR', label: 'NoC AXI5 Crossbar', base: 0x40020000, icon: 'axi-crossbar' },
+  { id: 'ARA_ODSP_1600G', label: 'Ara oDSP 1.6T', base: 0x40010000, icon: 'marvell-odsp' },
+  { id: 'NOC_AXI_XBAR', label: 'NoC AXI5 crossbar', base: 0x40020000, icon: 'axi-crossbar' },
   { id: 'PCIE6_CXL3_CTRL', label: 'PCIe Gen6 / CXL 3.1', base: 0x40030000, icon: 'cxl-fabric' },
   { id: 'DDR5_PHY_BANK', label: 'DDR5-8800 PHY', base: 0x40040000, icon: 'memory-stick' },
-  { id: 'RISCV_PLIC_IRQ', label: 'RISC-V PLIC Interrupt', base: 0x40050000, icon: 'interrupt-plic' },
-  { id: 'MACSEC_PTP_1588', label: 'MACsec & PTP 1588v2', base: 0x40060000, icon: 'macsec-line-crypto' },
-  { id: 'DFT_IJTAG_MBIST', label: 'DFT IJTAG & MBIST', base: 0x40070000, icon: 'dft-scan-chain' },
+  { id: 'RISCV_PLIC_IRQ', label: 'RISC-V PLIC interrupts', base: 0x40050000, icon: 'interrupt-plic' },
+  { id: 'MACSEC_PTP_1588', label: 'MACsec and PTP 1588', base: 0x40060000, icon: 'macsec-line-crypto' },
+  { id: 'DFT_IJTAG_MBIST', label: 'DFT IJTAG and MBIST', base: 0x40070000, icon: 'dft-scan-chain' },
 ] as const;
 
 const REG_STEMS = [
@@ -50,24 +62,22 @@ const REG_STEMS = [
 ];
 
 const ACCESS_CYCLE: AccessKind[] = ['RW', 'RW', 'RO', 'W1C', 'RW', 'WO', 'RO', 'RW'];
+const ACCESS_KINDS: AccessKind[] = ['RW', 'RO', 'W1C', 'WO'];
 
 function fmtHex32(val: number): string {
   return '0x' + (val >>> 0).toString(16).toUpperCase().padStart(8, '0');
 }
+const hex2 = (v: number) => (v & 0xff).toString(16).toUpperCase().padStart(2, '0');
 
-// Deterministic 1,024-row hardware CSR Register Map (8 banks × 128 registers)
-const CSR_ROWS_1024: readonly CsrRegisterRow[] = Array.from({ length: 1024 }, (_, i) => {
+// Deterministic register map: 8 banks of 128 registers.
+const CSR_ROWS: readonly CsrRegisterRow[] = Array.from({ length: 1024 }, (_, i) => {
   const bankObj = SILICON_BANKS[Math.floor(i / 128)];
   const localIdx = i % 128;
   const stem = REG_STEMS[localIdx % REG_STEMS.length];
   const lane = Math.floor(localIdx / REG_STEMS.length);
   const name = `${stem}_L${lane}`;
   const addr = (bankObj.base + localIdx * 4) >>> 0;
-  const reset = (((i * 0x0104_1109 + 0x0414_0081) ^ (lane << 16)) >>> 0);
-  const access = ACCESS_CYCLE[localIdx % ACCESS_CYCLE.length];
-  const samples = Array.from({ length: 10 }, (__, sIdx) =>
-    18 + ((i * 7 + sIdx * 13 + (sIdx % 3) * 9) % 64)
-  );
+  const reset = ((i * 0x0104_1109 + 0x0414_0081) ^ (lane << 16)) >>> 0;
   return {
     idx: i,
     id: `${bankObj.id}.${name}`,
@@ -75,139 +85,130 @@ const CSR_ROWS_1024: readonly CsrRegisterRow[] = Array.from({ length: 1024 }, (_
     addressNum: addr,
     addressHex: fmtHex32(addr),
     bank: bankObj.id,
-    access,
+    access: ACCESS_CYCLE[localIdx % ACCESS_CYCLE.length],
     resetVal: reset,
-    samples,
+    samples: Array.from({ length: 10 }, (__, s) => 18 + ((i * 7 + s * 13 + (s % 3) * 9) % 64)),
     slices: [
-      { hi: 31, lo: 24, name: 'MODE_SEL', desc: 'Modulation & equalization profile selector' },
-      { hi: 23, lo: 16, name: 'GAIN_TAPS', desc: 'Adaptive FFE/CTLE tap weight coefficient' },
-      { hi: 15, lo: 8, name: 'THRESH_CFG', desc: 'Error-bin & slicer threshold window' },
-      { hi: 7, lo: 0, name: 'ENABLE_MASK', desc: 'Per-lane active & reset mask bits' },
+      { hi: 31, lo: 24, name: 'MODE_SEL', desc: 'Modulation and equalization profile' },
+      { hi: 23, lo: 16, name: 'GAIN_TAPS', desc: 'Adaptive FFE and CTLE tap weight' },
+      { hi: 15, lo: 8, name: 'THRESH_CFG', desc: 'Error bin and slicer threshold window' },
+      { hi: 7, lo: 0, name: 'ENABLE_MASK', desc: 'Per-lane enable and reset mask' },
     ],
   };
 });
 
-const N10_SCENARIOS = [
-  { id: 'all-1024', label: 'All 1,024 CSR Registers (Virtualized)', icon: 'address-map-table' },
-  { id: 'dirty-only', label: 'Modified From Reset (Dirty Diff)', icon: 'diff-modified' },
-  { id: 'inline-edit', label: 'Inline Hex Cell Editing Mode', icon: 'edit-code' },
-  { id: 'bulk-ops', label: 'Bulk Checkbox Mask & Reset Scope', icon: 'checklist' },
-  { id: 'server-paged', label: 'Simulated Server Cursor Pagination', icon: 'server-process' },
-  { id: 'frozen-cols', label: 'Frozen Left Columns + Dense 24px', icon: 'freeze-column' },
-  { id: 'w1c-status', label: 'W1C / RO Status & Interrupt Registers', icon: 'shield-check' },
-  { id: 'rdl-export', label: 'SystemRDL 2.0 & CSV Export Recipe', icon: 'export' },
+const SCENARIOS = [
+  { id: 'all-1024', label: 'All registers', icon: 'address-map-table' },
+  { id: 'dirty-only', label: 'Modified from reset', icon: 'diff-modified' },
+  { id: 'inline-edit', label: 'Inline hex editing', icon: 'edit-code' },
+  { id: 'bulk-ops', label: 'Bulk selection and reset', icon: 'checklist' },
+  { id: 'server-paged', label: 'Server paging', icon: 'server-process' },
+  { id: 'frozen-cols', label: 'Frozen register column, dense rows', icon: 'freeze-column' },
+  { id: 'w1c-status', label: 'Status and interrupt registers (RO, W1C)', icon: 'shield-check' },
+  { id: 'rdl-export', label: 'SystemRDL and CSV export', icon: 'export' },
 ] as const;
+
+const SERVER_PAGE_SIZE = 32;
+const sliceVal = (val: number, sl: BitSliceSpec) => {
+  const width = sl.hi - sl.lo + 1;
+  const mask = width === 32 ? 0xffffffff : (1 << width) - 1;
+  return (val >>> sl.lo) & mask;
+};
+const px = (token: string, density: Density) => parseFloat(tokenValue(token, density)) || 24;
 
 export default function App() {
   const [activeActivity, setActiveActivity] = useState('banks');
-  const [activeTab, setActiveTab] = useState('grid');
+  const [activeTab, setActiveTab] = useState<Tab>('grid');
   const [selectedBank, setSelectedBank] = useState<string>('ALL');
   const [selectedScenario, setSelectedScenario] = useState<string>('all-1024');
+  const [pickedScenario, setPickedScenario] = useState<string>('all-1024');
 
-  // N10 Table Controls
+  // Table modes
   const [dataSource, setDataSource] = useState<'local' | 'server'>('local');
   const [interaction, setInteraction] = useState<'browse' | 'edit'>('browse');
   const [actionScope, setActionScope] = useState<'single' | 'bulk'>('single');
-  const [rowDensityPx, setRowDensityPx] = useState<24 | 28 | 34>(28);
-  const [freezeLeft, setFreezeLeft] = useState<boolean>(true);
-  const [showSparklineCol, setShowSparklineCol] = useState<boolean>(true);
-  const [showResetCol, setShowResetCol] = useState<boolean>(true);
+  const [density, setDensity] = useState<Density>('dense');
+  const [freezeLeft, setFreezeLeft] = useState(true);
+  const [showSparklineCol, setShowSparklineCol] = useState(true);
+  const [showResetCol, setShowResetCol] = useState(true);
 
-  // Filter / Sort / Windowing State
+  // Filter, sort and window
   const [query, setQuery] = useState('');
   const [filterOpen, setFilterOpen] = useState(false);
-  const [accessFilters, setAccessFilters] = useState<Record<AccessKind, boolean>>({
-    RW: true,
-    RO: true,
-    W1C: true,
-    WO: true,
-  });
+  const [accessFilters, setAccessFilters] = useState<Record<AccessKind, boolean>>({ RW: true, RO: true, W1C: true, WO: true });
   const [dirtyOnly, setDirtyOnly] = useState(false);
-  const [sortBy, setSortBy] = useState<'address' | 'name' | 'bank' | 'access'>('address');
+  const [sortBy, setSortBy] = useState<SortKey>('address');
   const [sortAsc, setSortAsc] = useState(true);
   const [scrollTop, setScrollTop] = useState(0);
+  const [viewportH, setViewportH] = useState(640);
   const [serverPage, setServerPage] = useState(1);
 
-  // Live Mutable Register Values, Selection, Inline Editor & Bus Log
-  const [overrides, setOverrides] = useState<Record<number, number>>({
-    0: 0x0618_01ff,
-    1: 0x0414_00aa,
-    128: 0x0220_7f01,
-  });
-  const [selectedRowIdx, setSelectedRowIdx] = useState<number>(0);
+  // Register values, selection, inline editor and bus log
+  const [overrides, setOverrides] = useState<Record<number, number>>({ 0: 0x0618_01ff, 1: 0x0414_00aa, 128: 0x0220_7f01 });
+  const [selectedRowIdx, setSelectedRowIdx] = useState(0);
   const [checkedSet, setCheckedSet] = useState<Record<number, boolean>>({ 0: true, 1: true });
   const [editingRowIdx, setEditingRowIdx] = useState<number | null>(null);
-  const [editDraft, setEditDraft] = useState<string>('');
+  const [editDraft, setEditDraft] = useState('');
   const [editError, setEditError] = useState<string | null>(null);
   const [busLog, setBusLog] = useState<string[]>([
-    '[00.004s] APB_WRITE SERDES_448G_PAM6.LINK_CTRL_L0 @ 0x40000000 <= 0x061801FF (PAM6 170GBd)',
-    '[00.011s] APB_WRITE SERDES_448G_PAM6.FFE_TAP_CFG_L0 @ 0x40000004 <= 0x041400AA (24-tap FFE)',
-    '[00.019s] UVM_RAL_MIRROR PASS: 1,024 CSR descriptors synced (3 modified from reset)',
+    '[00.004s] APB_WRITE SERDES_448G_PAM6.LINK_CTRL_L0 @ 0x40000000 <= 0x061801FF',
+    '[00.011s] APB_WRITE SERDES_448G_PAM6.FFE_TAP_CFG_L0 @ 0x40000004 <= 0x041400AA',
+    '[00.019s] RAL mirror: 1,024 registers synced, 3 modified from reset',
   ]);
 
-  const getVal = (row: CsrRegisterRow): number =>
-    overrides[row.idx] !== undefined ? overrides[row.idx] : row.resetVal;
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const tableRef = useRef<HTMLTableElement | null>(null);
+  const filterRef = useRef<HTMLSpanElement | null>(null);
+  const closeFilter = React.useCallback(() => setFilterOpen(false), []);
+  const filterPop = usePopover(closeFilter, filterOpen, filterRef);
+
+  const getVal = (row: CsrRegisterRow): number => (overrides[row.idx] !== undefined ? overrides[row.idx] : row.resetVal);
 
   const writeRegister = (row: CsrRegisterRow, nextVal: number, reason: string) => {
     const clean = nextVal >>> 0;
     setOverrides((prev) => ({ ...prev, [row.idx]: clean }));
-    setBusLog((prev) => [
-      `[${new Date().toISOString().slice(11, 19)}] ${reason}: ${row.id} @ ${row.addressHex} <= ${fmtHex32(clean)}`,
-      ...prev.slice(0, 39),
-    ]);
+    setBusLog((prev) => [`[${new Date().toISOString().slice(11, 19)}] ${reason}: ${row.id} @ ${row.addressHex} <= ${fmtHex32(clean)}`, ...prev.slice(0, 39)]);
   };
 
   const applyScenarioPreset = (scId: string) => {
     setSelectedScenario(scId);
+    setPickedScenario(scId);
+    setActiveTab('grid');
     if (scId === 'all-1024') {
       setDirtyOnly(false);
       setDataSource('local');
       setInteraction('browse');
       setActionScope('single');
       setAccessFilters({ RW: true, RO: true, W1C: true, WO: true });
-    } else if (scId === 'dirty-only') {
-      setDirtyOnly(true);
-      setActiveTab('grid');
-    } else if (scId === 'inline-edit') {
+    } else if (scId === 'dirty-only') setDirtyOnly(true);
+    else if (scId === 'inline-edit') {
       setInteraction('edit');
       setDirtyOnly(false);
-      setActiveTab('grid');
     } else if (scId === 'bulk-ops') {
       setActionScope('bulk');
       setDirtyOnly(false);
-      setActiveTab('grid');
     } else if (scId === 'server-paged') {
       setDataSource('server');
       setServerPage(1);
-      setActiveTab('grid');
     } else if (scId === 'frozen-cols') {
       setFreezeLeft(true);
-      setRowDensityPx(24);
-      setActiveTab('grid');
+      setDensity('dense');
     } else if (scId === 'w1c-status') {
       setAccessFilters({ RW: false, RO: true, W1C: true, WO: false });
       setDirtyOnly(false);
-      setActiveTab('grid');
-    } else if (scId === 'rdl-export') {
-      setActiveTab('source');
-    }
+    } else if (scId === 'rdl-export') setActiveTab('source');
   };
 
   const filteredRows = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = CSR_ROWS_1024.filter((r) => {
+    const list = CSR_ROWS.filter((r) => {
       if (selectedBank !== 'ALL' && r.bank !== selectedBank) return false;
       if (!accessFilters[r.access]) return false;
       if (dirtyOnly && getVal(r) === r.resetVal) return false;
       if (!q) return true;
-      return (
-        r.name.toLowerCase().includes(q) ||
-        r.addressHex.toLowerCase().includes(q) ||
-        r.bank.toLowerCase().includes(q) ||
-        r.access.toLowerCase().includes(q)
-      );
+      return r.name.toLowerCase().includes(q) || r.addressHex.toLowerCase().includes(q) || r.bank.toLowerCase().includes(q) || r.access.toLowerCase().includes(q);
     });
-    const sorted = [...list].sort((a, b) => {
+    return [...list].sort((a, b) => {
       let cmp = 0;
       if (sortBy === 'address') cmp = a.addressNum - b.addressNum;
       else if (sortBy === 'name') cmp = a.name.localeCompare(b.name);
@@ -215,123 +216,104 @@ export default function App() {
       else cmp = a.access.localeCompare(b.access);
       return sortAsc ? cmp : -cmp;
     });
-    return sorted;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedBank, accessFilters, dirtyOnly, query, sortBy, sortAsc, overrides]);
 
-  // Virtualized Windowing (Local 1,024-row 60fps window) vs Server Cursor Page (32 rows/page)
-  const VIEWPORT_H = 420;
-  const serverPageSize = 32;
-  const totalServerPages = Math.max(1, Math.ceil(filteredRows.length / serverPageSize));
+  // Row and header heights come from the density tokens, so the window math matches the drawn rows.
+  const rowH = px('--ip-density-table-row-height', density);
+  const headH = px('--ip-density-table-header-height', density);
+  const totalServerPages = Math.max(1, Math.ceil(filteredRows.length / SERVER_PAGE_SIZE));
   const safeServerPage = Math.min(serverPage, totalServerPages);
+  const pageRows = dataSource === 'server' ? filteredRows.slice((safeServerPage - 1) * SERVER_PAGE_SIZE, safeServerPage * SERVER_PAGE_SIZE) : filteredRows;
 
   const visibleSlice = useMemo(() => {
-    if (dataSource === 'server') {
-      const start = (safeServerPage - 1) * serverPageSize;
-      return {
-        rows: filteredRows.slice(start, start + serverPageSize),
-        topPad: 0,
-        bottomPad: 0,
-      };
-    }
-    const startIdx = Math.max(0, Math.floor(scrollTop / rowDensityPx) - 6);
-    const count = Math.ceil(VIEWPORT_H / rowDensityPx) + 14;
-    const endIdx = Math.min(filteredRows.length, startIdx + count);
+    if (dataSource === 'server') return { rows: pageRows, topPad: 0, bottomPad: 0 };
+    const startIdx = Math.max(0, Math.floor(scrollTop / rowH) - 6);
+    const endIdx = Math.min(filteredRows.length, startIdx + Math.ceil(viewportH / rowH) + 14);
     return {
       rows: filteredRows.slice(startIdx, endIdx),
-      topPad: startIdx * rowDensityPx,
-      bottomPad: Math.max(0, (filteredRows.length - endIdx) * rowDensityPx),
+      topPad: startIdx * rowH,
+      bottomPad: Math.max(0, (filteredRows.length - endIdx) * rowH),
     };
-  }, [dataSource, filteredRows, safeServerPage, scrollTop, rowDensityPx]);
+  }, [dataSource, pageRows, filteredRows, scrollTop, viewportH, rowH]);
 
-  const activeRow = CSR_ROWS_1024[selectedRowIdx] ?? CSR_ROWS_1024[0];
+  const activeRow = CSR_ROWS[selectedRowIdx] ?? CSR_ROWS[0];
   const activeVal = getVal(activeRow);
-  const dirtyCount = Object.entries(overrides).filter(
-    ([idxStr, v]) => CSR_ROWS_1024[Number(idxStr)]?.resetVal !== v
-  ).length;
+  const dirtyCount = Object.entries(overrides).filter(([i, v]) => CSR_ROWS[Number(i)]?.resetVal !== v).length;
   const checkedIndices = Object.entries(checkedSet)
     .filter(([, v]) => v)
     .map(([k]) => Number(k));
+  const activeRuleCount = Object.values(accessFilters).filter((v) => !v).length + (dirtyOnly ? 1 : 0) + (selectedBank !== 'ALL' ? 1 : 0);
 
   const treeGroups = useMemo<AtlasTreeGroup[]>(
     () => [
       {
         id: 'silicon-banks',
-        title: 'Silicon CSR Banks (1,024)',
-        badge: 9,
+        title: 'Register banks',
+        badge: SILICON_BANKS.length + 1,
         items: [
-          {
-            id: 'bank:ALL',
-            label: 'All 8 Silicon IP Banks',
-            icon: 'register-database',
-            tone: 'accent',
-            badge: 1024,
-          },
-          ...SILICON_BANKS.map((b) => ({
-            id: `bank:${b.id}`,
-            label: b.label,
-            icon: b.icon,
-            badge: 128,
-            title: `${b.id} @ ${fmtHex32(b.base)}`,
-          })),
+          { id: 'bank:ALL', label: 'All banks', icon: 'register-database', badge: 1024 },
+          ...SILICON_BANKS.map((b) => ({ id: `bank:${b.id}`, label: b.label, icon: b.icon, badge: 128, title: `${b.id} at ${fmtHex32(b.base)}` })),
         ],
       },
       {
-        id: 'n10-scenarios',
-        title: 'N10 Table Scenarios (8)',
-        badge: N10_SCENARIOS.length,
-        items: N10_SCENARIOS.map((sc) => ({
-          id: `sc:${sc.id}`,
-          label: sc.label,
-          icon: sc.icon,
-        })),
+        id: 'scenarios',
+        title: 'Table scenarios',
+        badge: SCENARIOS.length,
+        items: SCENARIOS.map((sc) => ({ id: `sc:${sc.id}`, label: sc.label, icon: sc.icon })),
       },
     ],
     []
   );
 
+  const selectRow = (idx: number) => {
+    setSelectedRowIdx(idx);
+    setEditingRowIdx(null);
+    setEditError(null);
+  };
+
   const quickOpenItems = useMemo<AtlasQuickOpenItem[]>(() => {
     const bankItems: AtlasQuickOpenItem[] = SILICON_BANKS.map((b) => ({
       id: `qo:bank:${b.id}`,
-      label: `@${b.id} — ${b.label}`,
-      detail: `Filter table to 128 registers starting at ${fmtHex32(b.base)}`,
-      meta: '128 rows',
+      label: `@${b.id} ${b.label}`,
+      detail: `128 registers from ${fmtHex32(b.base)}`,
+      meta: 'Bank',
       icon: b.icon,
-      tone: 'accent',
       category: 'Bank',
       onSelect: () => {
         setSelectedBank(b.id);
         setActiveTab('grid');
       },
     }));
-    const scenarioItems: AtlasQuickOpenItem[] = N10_SCENARIOS.map((sc) => ({
+    const scenarioItems: AtlasQuickOpenItem[] = SCENARIOS.map((sc) => ({
       id: `qo:sc:${sc.id}`,
-      label: `#${sc.id} — ${sc.label}`,
-      detail: 'Activate N10 Table interactive scenario preset',
+      label: `#${sc.id} ${sc.label}`,
+      detail: 'Apply the table scenario',
       meta: 'Scenario',
       icon: sc.icon,
-      tone: 'success',
       category: 'Scenario',
       onSelect: () => applyScenarioPreset(sc.id),
     }));
-    const regItems: AtlasQuickOpenItem[] = CSR_ROWS_1024.map((r) => ({
+    const regItems: AtlasQuickOpenItem[] = CSR_ROWS.map((r) => ({
       id: `qo:reg:${r.idx}`,
       label: `${r.name} (${r.addressHex})`,
-      detail: `${r.bank} · ${r.access} · Value ${fmtHex32(getVal(r))}`,
+      detail: `${r.bank}, ${r.access}, value ${fmtHex32(getVal(r))}`,
       meta: r.access,
       icon: 'register-bitfield',
       keywords: `${r.bank} ${r.addressHex} ${r.id}`,
       category: 'Register',
       onSelect: () => {
         setSelectedBank('ALL');
-        setSelectedRowIdx(r.idx);
+        selectRow(r.idx);
         setQuery(r.name);
         setActiveTab('grid');
       },
     }));
     return [...scenarioItems, ...bankItems, ...regItems];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [overrides]);
 
-  const toggleSort = (col: 'address' | 'name' | 'bank' | 'access') => {
+  const toggleSort = (col: SortKey) => {
     if (sortBy === col) setSortAsc((v) => !v);
     else {
       setSortBy(col);
@@ -339,84 +321,675 @@ export default function App() {
     }
   };
 
+  const startEdit = (row: CsrRegisterRow) => {
+    if (row.access === 'RO') return;
+    selectRow(row.idx);
+    setEditingRowIdx(row.idx);
+    setEditDraft(fmtHex32(getVal(row)));
+  };
+
   const commitInlineHex = (row: CsrRegisterRow) => {
     const cleaned = editDraft.trim().replace(/_/g, '');
     if (!/^(0x)?[0-9a-fA-F]{1,8}$/.test(cleaned)) {
-      setEditError('Enter 1–8 hex digits (e.g. 0x061801FF)');
+      setEditError('Enter 1 to 8 hex digits, such as 0x061801FF.');
       return;
     }
-    const parsed = parseInt(cleaned.replace(/^0x/i, ''), 16) >>> 0;
-    writeRegister(row, parsed, 'INLINE_HEX_EDIT');
+    writeRegister(row, parseInt(cleaned.replace(/^0x/i, ''), 16) >>> 0, 'INLINE_HEX_EDIT');
     setEditingRowIdx(null);
     setEditError(null);
+    tableRef.current?.focus();
   };
+
+  const exportCsv = () => {
+    const csv = [
+      'id,register,address,bank,access,value,reset',
+      ...filteredRows.map((r) => `${r.id},${r.name},${r.addressHex},${r.bank},${r.access},${fmtHex32(getVal(r))},${fmtHex32(r.resetVal)}`),
+    ].join('\n');
+    downloadTextFile('gui3-csr-regmap.csv', csv, 'text/csv;charset=utf-8');
+  };
+
+  const resetBank = (id: string) => {
+    setSelectedBank(id);
+    setScrollTop(0);
+    setServerPage(1);
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  };
+
+  // Keyboard: the table is one Tab stop; arrows move the selection and keep it in view.
+  const onTableKey = (e: React.KeyboardEvent) => {
+    const i = pageRows.findIndex((r) => r.idx === selectedRowIdx);
+    let n = i;
+    if (e.key === 'ArrowDown') n = Math.min(pageRows.length - 1, i + 1);
+    else if (e.key === 'ArrowUp') n = Math.max(0, i - 1);
+    else if (e.key === 'Home') n = 0;
+    else if (e.key === 'End') n = pageRows.length - 1;
+    else if (e.key === 'PageDown') n = Math.min(pageRows.length - 1, i + Math.max(1, Math.floor((viewportH - headH) / rowH)));
+    else if (e.key === 'PageUp') n = Math.max(0, i - Math.max(1, Math.floor((viewportH - headH) / rowH)));
+    else if ((e.key === 'Enter' || e.key === 'F2') && interaction === 'edit' && pageRows[i]) {
+      e.preventDefault();
+      startEdit(pageRows[i]);
+      return;
+    } else if (e.key === ' ' && actionScope === 'bulk' && pageRows[i]) {
+      e.preventDefault();
+      setCheckedSet((p) => ({ ...p, [selectedRowIdx]: !p[selectedRowIdx] }));
+      return;
+    } else return;
+    e.preventDefault();
+    if (n < 0 || !pageRows[n]) return;
+    selectRow(pageRows[n].idx);
+    const el = scrollRef.current;
+    if (el && dataSource === 'local') {
+      const top = n * rowH;
+      if (top < el.scrollTop) el.scrollTop = top;
+      else if (top + rowH > el.scrollTop + el.clientHeight - headH) el.scrollTop = top + rowH - el.clientHeight + headH;
+    }
+  };
+
+  const head = (key: SortKey | null, label: string, num?: boolean, style?: React.CSSProperties) => (
+    <th
+      scope="col"
+      className={num ? 'ip-num' : undefined}
+      style={style}
+      aria-sort={key ? (sortBy === key ? (sortAsc ? 'ascending' : 'descending') : 'none') : undefined}
+    >
+      {key ? (
+        <button type="button" onClick={() => toggleSort(key)}>
+          {label}
+          {sortBy === key && <Icon name={sortAsc ? 'arrow-up' : 'arrow-down'} />}
+        </button>
+      ) : (
+        label
+      )}
+    </th>
+  );
+
+  // The frozen header cell sits above the frozen body cells that scroll under it.
+  const frozen = (bg: string, inHead = false): React.CSSProperties | undefined =>
+    freezeLeft
+      ? { position: 'sticky', left: 0, background: bg, zIndex: inHead ? 'calc(var(--ip-layer-z-sticky) + 1)' : 'var(--ip-layer-z-sticky)' }
+      : undefined;
+
+  const colCount = 5 + (actionScope === 'bulk' ? 1 : 0) + (showResetCol ? 1 : 0) + (showSparklineCol ? 1 : 0);
+
+  const gridPage = (
+    <DensityContext.Provider value={density}>
+      <Page label="Registers">
+        <Toolbar
+          label="Register table"
+          trailing={
+            dataSource === 'server' ? (
+              <span className="ip-row" style={{ gap: 'var(--ip-layout-space-2)' }}>
+                <IconButton icon="chevron-left" label="Previous page" disabled={safeServerPage <= 1} onClick={() => setServerPage(Math.max(1, safeServerPage - 1))} />
+                <span className="ip-small ip-mono">
+                  Page {safeServerPage} of {totalServerPages}
+                </span>
+                <IconButton
+                  icon="chevron-right"
+                  label="Next page"
+                  disabled={safeServerPage >= totalServerPages}
+                  onClick={() => setServerPage(Math.min(totalServerPages, safeServerPage + 1))}
+                />
+              </span>
+            ) : undefined
+          }
+        >
+          <Search
+            label="Filter registers"
+            placeholder="Name, address, bank or access"
+            value={query}
+            width="28ch"
+            onChange={(v) => {
+              setQuery(v);
+              setServerPage(1);
+              setScrollTop(0);
+              if (scrollRef.current) scrollRef.current.scrollTop = 0;
+            }}
+          />
+          <span ref={filterRef} style={{ position: 'relative', display: 'inline-flex' }}>
+            <IconButton
+              icon="filter"
+              label={activeRuleCount ? `Filter and view options, ${activeRuleCount} rules on` : 'Filter and view options'}
+              pressed={filterOpen || activeRuleCount > 0}
+              aria-haspopup="dialog"
+              aria-expanded={filterOpen}
+              onClick={() => setFilterOpen((v) => !v)}
+            />
+            {filterOpen && (
+              <div className="ip-pop ip-pad ip-stack" ref={filterPop.ref} onKeyDown={filterPop.onKeyDown} role="dialog" aria-label="Filter and view options" style={{ top: '100%', left: 0 }}>
+                <span className="ip-small ip-muted">Access</span>
+                <span className="ip-row">
+                  {ACCESS_KINDS.map((ak) => (
+                    <label key={ak} className="ip-check ip-mono">
+                      <input type="checkbox" checked={accessFilters[ak]} onChange={() => setAccessFilters((p) => ({ ...p, [ak]: !p[ak] }))} />
+                      {ak}
+                    </label>
+                  ))}
+                </span>
+                <span className="ip-small ip-muted">Columns</span>
+                <label className="ip-check">
+                  <input type="checkbox" checked={showResetCol} onChange={(e) => setShowResetCol(e.target.checked)} />
+                  Reset value
+                </label>
+                <label className="ip-check">
+                  <input type="checkbox" checked={showSparklineCol} onChange={(e) => setShowSparklineCol(e.target.checked)} />
+                  History
+                </label>
+                <label className="ip-check">
+                  <input type="checkbox" checked={freezeLeft} onChange={(e) => setFreezeLeft(e.target.checked)} />
+                  Freeze the register column
+                </label>
+                <span className="ip-small ip-muted">Row height</span>
+                <Segmented
+                  label="Row height"
+                  value={density}
+                  onChange={setDensity}
+                  options={[
+                    { value: 'dense', label: 'Dense' },
+                    { value: 'default', label: 'Default' },
+                    { value: 'comfortable', label: 'Comfortable' },
+                  ]}
+                />
+              </div>
+            )}
+          </span>
+          <IconButton icon="diff-modified" label={`Show modified only (${dirtyCount})`} pressed={dirtyOnly} onClick={() => setDirtyOnly((v) => !v)} />
+          <Sep />
+          <Segmented
+            label="Data source"
+            value={dataSource}
+            onChange={(v) => {
+              setDataSource(v);
+              setServerPage(1);
+            }}
+            options={[
+              { value: 'local', label: 'Local' },
+              { value: 'server', label: 'Server' },
+            ]}
+          />
+          <Segmented
+            label="Interaction"
+            value={interaction}
+            onChange={setInteraction}
+            options={[
+              { value: 'browse', label: 'Browse' },
+              { value: 'edit', label: 'Edit' },
+            ]}
+          />
+          <Segmented
+            label="Action scope"
+            value={actionScope}
+            onChange={setActionScope}
+            options={[
+              { value: 'single', label: 'Single' },
+              { value: 'bulk', label: 'Bulk' },
+            ]}
+          />
+          <Sep />
+          <IconButton icon="table-export" label="Export shown rows as CSV" onClick={exportCsv} />
+        </Toolbar>
+
+        {actionScope === 'bulk' && (
+          <div className="ip-bar" data-sev="info" role="group" aria-label="Bulk actions" style={{ margin: 'var(--ip-layout-space-2) var(--ip-layout-space-4)' }}>
+            <Icon name="checklist" />
+            <span className="ip-grow">
+              <span className="ip-mono">{checkedIndices.length}</span> registers checked
+            </span>
+            <Button
+              disabled={!checkedIndices.length}
+              onClick={() => {
+                for (const idx of checkedIndices) {
+                  const r = CSR_ROWS[idx];
+                  if (r) writeRegister(r, (getVal(r) | 1) >>> 0, 'BULK_LSB_ENABLE');
+                }
+              }}
+            >
+              Set bit 0
+            </Button>
+            <Button
+              disabled={!checkedIndices.length}
+              onClick={() => {
+                for (const idx of checkedIndices) {
+                  const r = CSR_ROWS[idx];
+                  if (r) writeRegister(r, r.resetVal, 'BULK_RESET');
+                }
+              }}
+            >
+              Reset checked
+            </Button>
+            <IconButton icon="clear-all" label="Clear the checks" disabled={!checkedIndices.length} onClick={() => setCheckedSet({})} />
+          </div>
+        )}
+
+        {editError && (
+          <div className="ip-bar" data-sev="error" role="alert" style={{ margin: 'var(--ip-layout-space-2) var(--ip-layout-space-4)' }}>
+            <Icon name="error" className="ip-sev-error" />
+            <span className="ip-grow">Error: {editError}</span>
+          </div>
+        )}
+
+        <div
+          ref={scrollRef}
+          className="ip-scroll ip-grow"
+          onScroll={(e) => {
+            setScrollTop(e.currentTarget.scrollTop);
+            setViewportH(e.currentTarget.clientHeight);
+          }}
+        >
+          <table
+            ref={tableRef}
+            className="ip-table"
+            role="grid"
+            aria-label="Registers"
+            aria-rowcount={filteredRows.length + 1}
+            tabIndex={0}
+            onKeyDown={onTableKey}
+            style={{ minWidth: '110ch' }}
+          >
+            <colgroup>
+              {actionScope === 'bulk' && <col style={{ width: '5ch' }} />}
+              <col />
+              <col style={{ width: '14ch' }} />
+              <col style={{ width: '22ch' }} />
+              <col style={{ width: '9ch' }} />
+              <col style={{ width: '20ch' }} />
+              {showResetCol && <col style={{ width: '14ch' }} />}
+              {showSparklineCol && <col style={{ width: '12ch' }} />}
+            </colgroup>
+            <thead>
+              <tr>
+                {actionScope === 'bulk' && (
+                  <th scope="col">
+                    <span className="ip-sr">Checked</span>
+                  </th>
+                )}
+                {head('name', 'Register', false, frozen('var(--gui3-wb-editor-background)', true))}
+                {head('address', 'Address', true)}
+                {head('bank', 'Bank')}
+                {head('access', 'Access')}
+                {head(null, 'Value', true)}
+                {showResetCol && head(null, 'Reset', true)}
+                {showSparklineCol && head(null, 'History')}
+              </tr>
+            </thead>
+            <tbody>
+              {visibleSlice.topPad > 0 && (
+                <tr aria-hidden="true" style={{ height: visibleSlice.topPad }}>
+                  <td colSpan={colCount} />
+                </tr>
+              )}
+              {visibleSlice.rows.map((row) => {
+                const curVal = getVal(row);
+                const isDirty = curVal !== row.resetVal;
+                const isSelected = row.idx === selectedRowIdx;
+                const isEditing = editingRowIdx === row.idx;
+                const pts = row.samples.map((v, si) => `${si * 7},${18 - Math.round((v / 85) * 15)}`).join(' ');
+                return (
+                  <tr
+                    key={row.idx}
+                    aria-selected={isSelected}
+                    aria-rowindex={filteredRows.indexOf(row) + 2}
+                    className={isSelected ? 'ip-active' : undefined}
+                    onClick={() => selectRow(row.idx)}
+                    onDoubleClick={() => interaction === 'edit' && startEdit(row)}
+                  >
+                    {actionScope === 'bulk' && (
+                      <td onClick={(e) => e.stopPropagation()}>
+                        <input
+                          type="checkbox"
+                          aria-label={`Check ${row.name}`}
+                          checked={Boolean(checkedSet[row.idx])}
+                          onChange={() => setCheckedSet((p) => ({ ...p, [row.idx]: !p[row.idx] }))}
+                        />
+                      </td>
+                    )}
+                    <td
+                      className="ip-mono"
+                      style={frozen(isSelected ? 'var(--gui3-wb-list-inactiveSelectionBackground, var(--gui3-wb-editor-background))' : 'var(--gui3-wb-editor-background)')}
+                    >
+                      {isDirty && <Icon name="circle-filled" className="ip-sev-warning" title="Modified from reset" />} {row.name}
+                    </td>
+                    <td className="ip-num">{row.addressHex}</td>
+                    <td className="ip-mono ip-muted">{row.bank}</td>
+                    <td className="ip-mono">{row.access}</td>
+                    <td className="ip-num">
+                      {isEditing ? (
+                        <span className="ip-row" style={{ gap: 'var(--ip-layout-space-2)', justifyContent: 'flex-end' }}>
+                          <input
+                            className="ip-input ip-mono ip-w-short"
+                            aria-label={`New value for ${row.name}`}
+                            aria-invalid={editError ? true : undefined}
+                            value={editDraft}
+                            autoFocus
+                            onClick={(e) => e.stopPropagation()}
+                            onChange={(e) => setEditDraft(e.target.value)}
+                            onKeyDown={(e) => {
+                              e.stopPropagation();
+                              if (e.key === 'Enter') commitInlineHex(row);
+                              if (e.key === 'Escape') {
+                                setEditingRowIdx(null);
+                                setEditError(null);
+                                tableRef.current?.focus();
+                              }
+                            }}
+                          />
+                          <IconButton icon="check" label="Write the value (Enter)" onClick={() => commitInlineHex(row)} />
+                        </span>
+                      ) : (
+                        <span className="ip-row" style={{ gap: 'var(--ip-layout-space-2)', justifyContent: 'flex-end' }}>
+                          {fmtHex32(curVal)}
+                          {interaction === 'edit' && row.access !== 'RO' && (
+                            <IconButton icon="edit" label={`Edit ${row.name} (F2)`} onClick={() => startEdit(row)} />
+                          )}
+                        </span>
+                      )}
+                    </td>
+                    {showResetCol && <td className="ip-num ip-muted">{fmtHex32(row.resetVal)}</td>}
+                    {showSparklineCol && (
+                      <td>
+                        <svg width="100%" height="1.2em" viewBox="0 0 66 18" preserveAspectRatio="none" aria-hidden="true">
+                          <polyline fill="none" stroke="var(--gui3-wb-textLink-foreground)" strokeWidth={1.4} vectorEffect="non-scaling-stroke" points={pts} />
+                        </svg>
+                      </td>
+                    )}
+                  </tr>
+                );
+              })}
+              {visibleSlice.bottomPad > 0 && (
+                <tr aria-hidden="true" style={{ height: visibleSlice.bottomPad }}>
+                  <td colSpan={colCount} />
+                </tr>
+              )}
+            </tbody>
+          </table>
+          {!filteredRows.length && (
+            <div className="ip-empty">
+              <p>No register matches the filter.</p>
+              <Button
+                onClick={() => {
+                  setQuery('');
+                  setDirtyOnly(false);
+                  setAccessFilters({ RW: true, RO: true, W1C: true, WO: true });
+                  resetBank('ALL');
+                }}
+              >
+                Clear filters
+              </Button>
+            </div>
+          )}
+        </div>
+        <Readout
+          label="Register table readout"
+          items={[
+            ['Rows', `${filteredRows.length.toLocaleString('en-US')} of 1,024`],
+            ['Modified', dirtyCount],
+            ['Source', dataSource === 'server' ? `Server, page ${safeServerPage} of ${totalServerPages}` : 'Local'],
+            ['Selected', `${activeRow.name} = ${fmtHex32(activeVal)}`],
+          ]}
+        />
+      </Page>
+    </DensityContext.Provider>
+  );
+
+  const rowPos = filteredRows.findIndex((r) => r.idx === selectedRowIdx);
+  const stepRow = (d: number) => {
+    const list = filteredRows.length ? filteredRows : CSR_ROWS;
+    const i = list.findIndex((r) => r.idx === selectedRowIdx);
+    selectRow(list[(Math.max(0, i) + d + list.length) % list.length].idx);
+  };
+
+  const bitTable = (startBit: number) => (
+    <table className="ip-table" aria-label={`Bits ${startBit} to ${startBit - 15}`}>
+      <thead>
+        <tr>
+          {Array.from({ length: 16 }, (_, o) => (
+            <th key={o} scope="col" className="ip-num" style={{ textAlign: 'center' }}>
+              {startBit - o}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          {Array.from({ length: 16 }, (_, o) => {
+            const bit = startBit - o;
+            const isOne = ((activeVal >>> bit) & 1) === 1;
+            return (
+              <td key={bit} style={{ textAlign: 'center' }}>
+                <button
+                  type="button"
+                  className="ip-ibtn ip-mono"
+                  aria-pressed={isOne}
+                  aria-label={`Bit ${bit}`}
+                  title={`Bit ${bit}`}
+                  onClick={() => writeRegister(activeRow, (activeVal ^ (1 << bit)) >>> 0, `BIT_TOGGLE[${bit}]`)}
+                >
+                  {isOne ? '1' : '0'}
+                </button>
+              </td>
+            );
+          })}
+        </tr>
+      </tbody>
+    </table>
+  );
+
+  const bitPage = (
+    <Page label="Bit fields">
+      <Toolbar label="Bit field actions" trailing={<span className="ip-mono">{fmtHex32(activeVal)}</span>}>
+        <IconButton icon="chevron-left" label="Previous register" onClick={() => stepRow(-1)} />
+        <IconButton icon="chevron-right" label="Next register" onClick={() => stepRow(1)} />
+        <span className="ip-mono ip-ellipsis">
+          {activeRow.id}
+          <span className="ip-unit">{activeRow.addressHex}</span>
+        </span>
+        <Sep />
+        <IconButton icon="discard" label="Restore the reset value" disabled={activeVal === activeRow.resetVal} onClick={() => writeRegister(activeRow, activeRow.resetVal, 'CSR_RESET')} />
+        <IconButton icon="copy" label="Copy register and value" onClick={() => copyTextSafe(`${activeRow.id} @ ${activeRow.addressHex} = ${fmtHex32(activeVal)}`)} />
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <Section title="Bits 31 to 16">{bitTable(31)}</Section>
+        <Section title="Bits 15 to 0">{bitTable(15)}</Section>
+        <Section title={`Fields (${activeRow.slices.length})`}>
+          <table className="ip-table" aria-label="Fields">
+            <colgroup>
+              <col style={{ width: '18ch' }} />
+              <col style={{ width: '9ch' }} />
+              <col style={{ width: '8ch' }} />
+              <col style={{ width: '8ch' }} />
+              <col />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col" className="ip-num">
+                  Bits
+                </th>
+                <th scope="col" className="ip-num">
+                  Value
+                </th>
+                <th scope="col" className="ip-num">
+                  Reset
+                </th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {activeRow.slices.map((sl) => (
+                <tr key={sl.name}>
+                  <td className="ip-mono">{sl.name}</td>
+                  <td className="ip-num">
+                    {sl.hi}:{sl.lo}
+                  </td>
+                  <td className="ip-num">0x{hex2(sliceVal(activeVal, sl))}</td>
+                  <td className="ip-num ip-muted">0x{hex2(sliceVal(activeRow.resetVal, sl))}</td>
+                  <td className="ip-ellipsis">{sl.desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Section>
+      </div>
+      <Readout
+        label="Bit field readout"
+        items={[
+          ['Value', fmtHex32(activeVal)],
+          ['Binary', (activeVal >>> 0).toString(2).padStart(32, '0').replace(/(.{8})(?!$)/g, '$1 ')],
+          ['Set bits', (activeVal >>> 0).toString(2).split('1').length - 1],
+          ['Access', activeRow.access],
+        ]}
+      />
+    </Page>
+  );
+
+  const picked = SCENARIOS.find((s) => s.id === pickedScenario) ?? SCENARIOS[0];
+  const scenarioPage = (
+    <Page label="Table scenarios">
+      <Toolbar label="Scenario actions">
+        <Button primary onClick={() => applyScenarioPreset(picked.id)}>
+          Apply
+        </Button>
+        <Sep />
+        <span className="ip-small ip-muted ip-ellipsis">Apply sets the table modes and filters for the selected scenario.</span>
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <table
+          className="ip-table"
+          role="grid"
+          aria-label="Table scenarios"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            const i = SCENARIOS.findIndex((s) => s.id === pickedScenario);
+            if (e.key === 'ArrowDown') setPickedScenario(SCENARIOS[Math.min(SCENARIOS.length - 1, i + 1)].id);
+            else if (e.key === 'ArrowUp') setPickedScenario(SCENARIOS[Math.max(0, i - 1)].id);
+            else if (e.key === 'Enter') applyScenarioPreset(pickedScenario);
+            else return;
+            e.preventDefault();
+          }}
+        >
+          <colgroup>
+            <col style={{ width: '4ch' }} />
+            <col />
+            <col style={{ width: '18ch' }} />
+            <col style={{ width: '10ch' }} />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">
+                <span className="ip-sr">Icon</span>
+              </th>
+              <th scope="col">Scenario</th>
+              <th scope="col">Id</th>
+              <th scope="col">State</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SCENARIOS.map((sc) => (
+              <tr
+                key={sc.id}
+                aria-selected={sc.id === pickedScenario}
+                className={sc.id === pickedScenario ? 'ip-active' : undefined}
+                onClick={() => setPickedScenario(sc.id)}
+                onDoubleClick={() => applyScenarioPreset(sc.id)}
+              >
+                <td>
+                  <Icon name={sc.icon} />
+                </td>
+                <td>{sc.label}</td>
+                <td className="ip-mono ip-muted">{sc.id}</td>
+                <td>{sc.id === selectedScenario ? 'Applied' : ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Readout label="Scenario readout" items={[['Selected', picked.label], ['Applied', SCENARIOS.find((s) => s.id === selectedScenario)?.label ?? 'None']]} />
+    </Page>
+  );
+
+  const reactSnippet = `<Gui3Table\n  rows={csrRows}\n  dataSource="${dataSource}"\n  interaction="${interaction}"\n  actionScope="${actionScope}"\n  density="${density}"\n  freezeColumns={${freezeLeft ? "['name']" : '[]'}}\n/>`;
+  const rdlSnippet = [
+    'addrmap gui3_soc_csr_map {',
+    `  reg ${activeRow.name.toLowerCase()}_r {`,
+    `    field { sw=rw; hw=r; } ENABLE_MASK[7:0]  = 8'h${hex2(activeVal)};`,
+    `    field { sw=rw; hw=r; } THRESH_CFG[15:8]  = 8'h${hex2(activeVal >>> 8)};`,
+    `    field { sw=rw; hw=r; } GAIN_TAPS[23:16]  = 8'h${hex2(activeVal >>> 16)};`,
+    `    field { sw=rw; hw=r; } MODE_SEL[31:24]   = 8'h${hex2(activeVal >>> 24)};`,
+    `  } ${activeRow.name} @ ${activeRow.addressHex};`,
+    '};',
+  ].join('\n');
+
+  const sourcePage = (
+    <Page label="Source and SystemRDL">
+      <Toolbar label="Source actions">
+        <IconButton icon="copy" label="Copy the React usage" onClick={() => copyTextSafe(reactSnippet)} />
+        <IconButton icon="file-code" label="Copy the SystemRDL" onClick={() => copyTextSafe(rdlSnippet)} />
+        <IconButton icon="table-export" label="Export shown rows as CSV" onClick={exportCsv} />
+      </Toolbar>
+      <div className="ip-scroll ip-grow">
+        <Section title="React usage">
+          <pre className="ip-code" style={{ margin: 0, userSelect: 'text' }}>
+            {reactSnippet}
+          </pre>
+        </Section>
+        <Section title={`SystemRDL for ${activeRow.name}`}>
+          <pre className="ip-code" style={{ margin: 0, userSelect: 'text' }}>
+            {rdlSnippet}
+          </pre>
+        </Section>
+      </div>
+      <Readout label="Source readout" items={[['Register', activeRow.id], ['Address', activeRow.addressHex], ['Value', fmtHex32(activeVal)]]} />
+    </Page>
+  );
+
+  const pages: Record<Tab, React.ReactNode> = { grid: gridPage, bitfields: bitPage, scenarios: scenarioPage, source: sourcePage };
 
   return (
     <AtlasWorkbenchShell
-      atlasId="Atlas-02 · N10 Table"
-      atlasTitle="GUI3 Atlas-02 — @gui3/table & CSR Register Map v0.13.0"
+      atlasId="atlas-02"
       atlasIcon="address-map-table"
-      packageBadge="@gui3/table@0.13.0 (N10)"
-      commandCenterPlaceholder="Search 1,024 CSR registers (0x40000000, FFE_TAP, PAM6), @banks (8), #scenarios (8)…"
+      commandCenterPlaceholder="Search registers, @banks and #scenarios"
       activityItems={[
-        { id: 'banks', icon: 'address-map-table', title: '1,024 CSR Register Grid', badge: '1K' },
-        { id: 'bitfields', icon: 'register-bitfield', title: '[31:0] Bitfield Matrix', badge: 32 },
-        { id: 'scenarios', icon: 'beaker', title: '8 N10 Table Scenarios', badge: 8 },
-        { id: 'source', icon: 'code', title: 'React <Gui3Table /> & SystemRDL Export' },
+        { id: 'banks', icon: 'address-map-table', title: 'Registers', badge: '1K' },
+        { id: 'bitfields', icon: 'register-bitfield', title: 'Bit fields' },
+        { id: 'scenarios', icon: 'beaker', title: 'Table scenarios', badge: SCENARIOS.length },
+        { id: 'source', icon: 'code', title: 'Source and SystemRDL' },
       ]}
       activeActivityId={activeActivity}
       onSelectActivity={(id) => {
         setActiveActivity(id);
-        if (id === 'banks') setActiveTab('grid');
-        else if (id === 'bitfields') setActiveTab('bitfields');
-        else if (id === 'scenarios') setActiveTab('scenarios');
-        else setActiveTab('source');
+        setActiveTab(id === 'banks' ? 'grid' : (id as Tab));
       }}
-      sidebarTitle="N10 TABLE · CSR EXPLORER"
-      treeFilterPlaceholder="Filter 8 silicon banks & 8 scenarios…"
+      sidebarTitle="Register map"
+      treeFilterPlaceholder="Filter banks and scenarios"
       treeGroups={treeGroups}
-      selectedTreeItemId={
-        activeTab === 'scenarios' ? `sc:${selectedScenario}` : `bank:${selectedBank}`
-      }
+      selectedTreeItemId={activeTab === 'scenarios' ? `sc:${selectedScenario}` : `bank:${selectedBank}`}
       onSelectTreeItem={(itemId) => {
         if (itemId.startsWith('bank:')) {
-          setSelectedBank(itemId.slice(5));
-          setScrollTop(0);
-          setServerPage(1);
+          resetBank(itemId.slice(5));
           setActiveTab('grid');
-        } else if (itemId.startsWith('sc:')) {
-          applyScenarioPreset(itemId.slice(3));
-        }
+        } else if (itemId.startsWith('sc:')) applyScenarioPreset(itemId.slice(3));
       }}
-      onPrevItem={() => setSelectedRowIdx((i) => (i - 1 + 1024) % 1024)}
-      onNextItem={() => setSelectedRowIdx((i) => (i + 1) % 1024)}
+      onPrevItem={() => stepRow(-1)}
+      onNextItem={() => stepRow(1)}
       editorTabs={[
-        { id: 'grid', label: 'CSR Register Grid', icon: 'table', badge: filteredRows.length },
-        { id: 'bitfields', label: '[31:0] Bitfield Matrix', icon: 'register-bitfield', badge: '32b' },
-        { id: 'scenarios', label: '8 N10 Table Scenarios', icon: 'beaker', badge: 8 },
-        { id: 'source', label: 'React Source & SystemRDL', icon: 'file-code' },
+        { id: 'grid', label: 'Registers', icon: 'table', badge: filteredRows.length },
+        { id: 'bitfields', label: 'Bit fields', icon: 'register-bitfield' },
+        { id: 'scenarios', label: 'Scenarios', icon: 'beaker' },
+        { id: 'source', label: 'Source and SystemRDL', icon: 'file-code' },
       ]}
       activeTabId={activeTab}
-      onSelectTab={setActiveTab}
-      breadcrumbs={[
-        'packages/gui3-table',
-        selectedBank,
-        activeRow.name,
-        `${activeRow.addressHex} = ${fmtHex32(activeVal)}`,
-      ]}
+      onSelectTab={(id) => setActiveTab(id as Tab)}
+      breadcrumbs={['table', selectedBank, activeRow.name]}
+      fillEditor
       quickOpenItems={quickOpenItems}
       quickOpenPills={[
-        { label: '@ Silicon Banks (8)', prefix: '@' },
-        { label: '# Scenarios (8)', prefix: '#' },
-        { label: 'PAM6 Registers', prefix: 'SERDES_448G' },
-        { label: '0x4002 AXI', prefix: '0x4002' },
+        { label: '@ Banks', prefix: '@' },
+        { label: '# Scenarios', prefix: '#' },
+        { label: 'PAM6 registers', prefix: 'SERDES_448G' },
+        { label: 'AXI at 0x4002', prefix: '0x4002' },
       ]}
       statusLeftItems={[
-        {
-          icon: 'database',
-          text: `${filteredRows.length.toLocaleString()} / 1,024 rows (${dataSource})`,
-          onClick: () => setActiveTab('grid'),
-        },
+        { icon: 'database', text: `${filteredRows.length.toLocaleString('en-US')} of 1,024 rows`, onClick: () => setActiveTab('grid') },
         {
           icon: 'diff-modified',
           text: `${dirtyCount} modified`,
@@ -426,903 +999,72 @@ export default function App() {
           },
         },
       ]}
-      statusRightItems={[
-        {
-          icon: 'register-bitfield',
-          text: `${activeRow.name} (${activeRow.addressHex})`,
-          onClick: () => setActiveTab('bitfields'),
-        },
-      ]}
+      statusRightItems={[{ icon: 'register-bitfield', text: `${activeRow.name} (${activeRow.addressHex})`, onClick: () => setActiveTab('bitfields') }]}
       law009Summary={[
-        '@gui3/table (N10): 1,024 virtualized CSR rows with 0px-reflow 40px single-row control bar.',
-        'Supports Local 60fps windowed scroll & Server cursor pagination, Browse & Inline Hex Edit, Single & Bulk actions.',
-        'Interactive [31:0] 32-bit lane slicer synced live with table state & UVM RAL / APB bus log.',
+        'Table atlas: 1,024 register rows drawn in a window, local or paged from a server, sortable and filterable.',
+        'Browse or edit hex values inline, act on one row or on checked rows, and toggle single bits on the Bit fields page.',
       ]}
       bottomTabs={[
         {
           id: 'ral-bus-log',
-          label: `UVM RAL / APB BUS TRANSACTION LOG (${busLog.length})`,
+          label: `Bus log (${busLog.length})`,
           render: () => (
-            <div className="monaco-monospace" style={{ fontSize: 11, display: 'flex', flexDirection: 'column', gap: 3 }}>
-              {busLog.slice(0, 8).map((entry, idx) => (
-                <div key={idx} style={{ whiteSpace: 'nowrap' }}>
-                  <Icon name="terminal" size={12} tone="accent" /> {entry}
-                </div>
+            <ul className="ip-list ip-mono ip-small" aria-label="Bus log">
+              {busLog.map((entry, idx) => (
+                <li key={idx}>{entry}</li>
               ))}
-            </div>
+            </ul>
           ),
         },
       ]}
-      inspectorTitle="CSR INSPECTOR"
+      inspectorTitle="Register"
       renderInspector={(notify) => (
         <>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-              <strong className="monaco-monospace" style={{ fontSize: 13 }}>
-                {activeRow.name}
-              </strong>
-              <span
-                className="monaco-monospace"
-                style={{
-                  fontSize: 10,
-                  padding: '2px 6px',
-                  borderRadius: 999,
-                  background: 'rgba(0,120,212,0.2)',
-                }}
-              >
-                {activeRow.access}
-              </span>
-            </div>
-            <div className="monaco-monospace" style={{ fontSize: 11.5, opacity: 0.78, marginTop: 2 }}>
-              {activeRow.bank} @ {activeRow.addressHex}
-            </div>
-          </div>
-
-          <div
-            className="monaco-monospace"
-            style={{
-              padding: 8,
-              borderRadius: 6,
-              border: '1px solid rgba(128,128,128,0.26)',
-              background: 'var(--gui3-wb-editor-background)',
-              fontSize: 11.5,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 4,
-            }}
-          >
-            <div>Current: <strong>{fmtHex32(activeVal)}</strong></div>
-            <div>Reset:   <span style={{ opacity: 0.78 }}>{fmtHex32(activeRow.resetVal)}</span></div>
-            <div style={{ fontSize: 10, wordBreak: 'break-all', opacity: 0.82 }}>
-              Bin: {(activeVal >>> 0).toString(2).padStart(32, '0').replace(/(.{8})/g, '$1 ').trim()}
-            </div>
-          </div>
-
-          {/* 4 Slice Readouts */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-            <div style={{ fontSize: 11, fontWeight: 700 }}>Bitfield Slices ([31:0])</div>
-            {activeRow.slices.map((sl) => {
-              const width = sl.hi - sl.lo + 1;
-              const mask = width === 32 ? 0xffffffff : (1 << width) - 1;
-              const sliceVal = (activeVal >>> sl.lo) & mask;
-              return (
-                <div
-                  key={sl.name}
-                  style={{
-                    padding: '6px 8px',
-                    borderRadius: 5,
-                    border: '1px solid rgba(128,128,128,0.22)',
-                    fontSize: 11,
-                  }}
-                >
-                  <div className="monaco-monospace" style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600 }}>
-                    <span>[{sl.hi}:{sl.lo}] {sl.name}</span>
-                    <span>0x{sliceVal.toString(16).toUpperCase().padStart(2, '0')}</span>
-                  </div>
-                  <div style={{ opacity: 0.88, marginTop: 2 }}>{sl.desc}</div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 5 }}>
-            <button
-              type="button"
-              className="gui3-icon-btn"
-              style={{ border: '1px solid rgba(128,128,128,0.3)', padding: '5px 6px', fontSize: 11 }}
-              onClick={() => setActiveTab('bitfields')}
-            >
-              <Icon name="register-bitfield" size={13} />
-              <span>Toggle Bits</span>
-            </button>
-            <button
-              type="button"
-              className="gui3-icon-btn"
-              style={{ border: '1px solid rgba(128,128,128,0.3)', padding: '5px 6px', fontSize: 11 }}
+          <Section title={activeRow.name}>
+            <Fact label="Bank" value={activeRow.bank} />
+            <Fact label="Address" value={activeRow.addressHex} />
+            <Fact label="Access" value={activeRow.access} />
+            <Fact label="Value" value={fmtHex32(activeVal)} />
+            <Fact label="Reset" value={fmtHex32(activeRow.resetVal)} />
+            <Fact label="State" value={activeVal === activeRow.resetVal ? 'At reset' : 'Modified'} />
+            <Fact label="Row" value={rowPos >= 0 ? `${rowPos + 1} of ${filteredRows.length}` : 'Filtered out'} />
+          </Section>
+          <Section title="Fields">
+            {activeRow.slices.map((sl) => (
+              <Fact key={sl.name} label={`${sl.name} ${sl.hi}:${sl.lo}`} value={`0x${hex2(sliceVal(activeVal, sl))}`} />
+            ))}
+          </Section>
+          <span className="ip-row" style={{ flexWrap: 'wrap' }}>
+            <Button onClick={() => setActiveTab('bitfields')}>Edit bits</Button>
+            <Button
+              disabled={activeVal === activeRow.resetVal}
               onClick={() => {
                 writeRegister(activeRow, activeRow.resetVal, 'CSR_RESET');
-                notify(`Reset ${activeRow.name} to ${fmtHex32(activeRow.resetVal)}`);
+                notify(`Restored ${activeRow.name} to ${fmtHex32(activeRow.resetVal)}`);
               }}
             >
-              <Icon name="discard" size={13} />
-              <span>Reset Row</span>
-            </button>
-            <button
-              type="button"
-              className="gui3-icon-btn"
-              style={{ border: '1px solid rgba(128,128,128,0.3)', padding: '5px 6px', fontSize: 11 }}
+              Restore reset
+            </Button>
+            <Button
               onClick={() => {
                 copyTextSafe(`${activeRow.id} @ ${activeRow.addressHex} = ${fmtHex32(activeVal)}`);
-                notify('Copied CSR descriptor');
+                notify('Copied the register and its value');
               }}
             >
-              <Icon name="copy" size={13} />
-              <span>Copy CSR</span>
-            </button>
-            <button
-              type="button"
-              className="gui3-icon-btn"
-              style={{ border: '1px solid rgba(128,128,128,0.3)', padding: '5px 6px', fontSize: 11 }}
+              Copy
+            </Button>
+            <Button
               onClick={() => {
-                const csv = [
-                  'id,register,address,bank,access,value,reset',
-                  ...filteredRows
-                    .slice(0, 256)
-                    .map(
-                      (r) =>
-                        `${r.id},${r.name},${r.addressHex},${r.bank},${r.access},${fmtHex32(
-                          getVal(r)
-                        )},${fmtHex32(r.resetVal)}`
-                    ),
-                ].join('\n');
-                downloadTextFile('gui3-csr-regmap.csv', csv, 'text/csv;charset=utf-8');
+                exportCsv();
                 notify('Downloaded gui3-csr-regmap.csv');
               }}
             >
-              <Icon name="table-export" size={13} />
-              <span>Export CSV</span>
-            </button>
-          </div>
+              Export CSV
+            </Button>
+          </span>
         </>
       )}
-      renderTabContent={(tabId) => {
-        if (tabId === 'bitfields') {
-          return (
-            <div style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <div
-                style={{
-                  padding: '10px 12px',
-                  borderRadius: 6,
-                  border: '1px solid rgba(128,128,128,0.24)',
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 10,
-                }}
-              >
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: 14 }}>
-                    <Icon name="register-bitfield" tone="accent" /> [31:0] Interactive Bitfield Editor —{' '}
-                    <code className="monaco-monospace">{activeRow.id}</code> ({activeRow.addressHex})
-                  </div>
-                  <div style={{ fontSize: 12, opacity: 0.78, marginTop: 2 }}>
-                    Click any bit cell (31 down to 0) to toggle `0 ↔ 1` and live-commit an APB/RAL transaction to the 1,024-row grid.
-                  </div>
-                </div>
-                <div className="monaco-monospace" style={{ fontSize: 14, fontWeight: 700 }}>
-                  {fmtHex32(activeVal)}
-                </div>
-              </div>
-
-              {/* 32-Bit Interactive Grid (2 rows of 16 bits: [31:16] and [15:0]) */}
-              {[
-                { label: 'Upper Halfword [31:16]', startBit: 31 },
-                { label: 'Lower Halfword [15:0]', startBit: 15 },
-              ].map((half) => (
-                <div key={half.label} style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-                  <div style={{ fontSize: 11.5, fontWeight: 600, opacity: 0.82 }}>{half.label}</div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(16, minmax(34px, 1fr))', gap: 4 }}>
-                    {Array.from({ length: 16 }, (_, offset) => {
-                      const bit = half.startBit - offset;
-                      const isOne = ((activeVal >>> bit) & 1) === 1;
-                      return (
-                        <button
-                          key={bit}
-                          type="button"
-                          onClick={() => {
-                            const next = (activeVal ^ (1 << bit)) >>> 0;
-                            writeRegister(activeRow, next, `BIT_TOGGLE[${bit}]`);
-                          }}
-                          className="monaco-monospace"
-                          style={{
-                            padding: '6px 2px',
-                            borderRadius: 5,
-                            border: isOne
-                              ? '1px solid var(--gui3-wb-focusBorder, #005fb8)'
-                              : '1px solid rgba(128,128,128,0.26)',
-                            background: isOne ? 'rgba(0,120,212,0.24)' : 'rgba(128,128,128,0.07)',
-                            color: 'inherit',
-                            cursor: 'pointer',
-                            textAlign: 'center',
-                          }}
-                        >
-                          <div style={{ fontSize: 9.5, opacity: 0.88 }}>b{bit}</div>
-                          <div style={{ fontSize: 13, fontWeight: 700, marginTop: 2 }}>{isOne ? '1' : '0'}</div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          );
-        }
-
-        if (tabId === 'scenarios') {
-          return (
-            <div style={{ padding: 14, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 10 }}>
-              {N10_SCENARIOS.map((sc) => (
-                <div
-                  key={sc.id}
-                  style={{
-                    padding: 12,
-                    borderRadius: 8,
-                    border:
-                      selectedScenario === sc.id
-                        ? '1px solid var(--gui3-wb-focusBorder)'
-                        : '1px solid rgba(128,128,128,0.24)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: 10,
-                  }}
-                >
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13 }}>
-                      <Icon name={sc.icon} tone="accent" />
-                      <span>{sc.label}</span>
-                    </div>
-                    <code className="monaco-monospace" style={{ fontSize: 10.5, opacity: 0.88 }}>
-                      scenario:{sc.id}
-                    </code>
-                  </div>
-                  <button
-                    type="button"
-                    className="gui3-icon-btn"
-                    style={{
-                      alignSelf: 'flex-start',
-                      border: '1px solid var(--gui3-wb-focusBorder)',
-                      padding: '4px 10px',
-                      fontSize: 12,
-                    }}
-                    onClick={() => applyScenarioPreset(sc.id)}
-                  >
-                    <Icon name="play" size={13} tone="success" />
-                    <span>Launch Scenario in Table</span>
-                  </button>
-                </div>
-              ))}
-            </div>
-          );
-        }
-
-        if (tabId === 'source') {
-          const rdlSnippet = `addrmap gui3_soc_csr_map {\n  reg ${activeRow.name.toLowerCase()}_r {\n    field { sw=rw; hw=r; } ENABLE_MASK[7:0] = 8'h${(
-            activeVal & 0xff
-          )
-            .toString(16)
-            .padStart(2, '0')};\n    field { sw=rw; hw=r; } THRESH_CFG[15:8] = 8'h${(
-            (activeVal >>> 8) &
-            0xff
-          )
-            .toString(16)
-            .padStart(2, '0')};\n    field { sw=rw; hw=r; } GAIN_TAPS[23:16] = 8'h${(
-            (activeVal >>> 16) &
-            0xff
-          )
-            .toString(16)
-            .padStart(2, '0')};\n    field { sw=rw; hw=r; } MODE_SEL[31:24]  = 8'h${(
-            (activeVal >>> 24) &
-            0xff
-          )
-            .toString(16)
-            .padStart(2, '0')};\n  } ${activeRow.name} @ ${activeRow.addressHex};\n};`;
-          return (
-            <div style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ fontWeight: 700, fontSize: 13.5 }}>
-                @gui3/table React Integration &amp; Live SystemRDL 2.0 Output ({activeRow.id})
-              </div>
-              <pre
-                className="monaco-monospace"
-                style={{
-                  margin: 0,
-                  padding: 12,
-                  borderRadius: 6,
-                  border: '1px solid rgba(128,128,128,0.25)',
-                  fontSize: 11.5,
-                  overflowX: 'auto',
-                  userSelect: 'text',
-                }}
-              >
-                {`<Gui3Table\n  rows={csrRows1024}\n  dataSource="${dataSource}"\n  interaction="${interaction}"\n  actionScope="${actionScope}"\n  rowHeightPx={${rowDensityPx}}\n  freezeColumns={${freezeLeft ? "['name', 'addressHex']" : '[]'}}\n  compactToolbarHeightPx={40}\n/>`}
-              </pre>
-              <pre
-                className="monaco-monospace"
-                style={{
-                  margin: 0,
-                  padding: 12,
-                  borderRadius: 6,
-                  border: '1px solid rgba(128,128,128,0.25)',
-                  fontSize: 11.5,
-                  overflowX: 'auto',
-                  userSelect: 'text',
-                }}
-              >
-                {rdlSnippet}
-              </pre>
-            </div>
-          );
-        }
-
-        // Main Tab: 1,024-Row CSR Register Grid + 40px 0px-Reflow Control Bar
-        const activeRuleCount =
-          Object.values(accessFilters).filter((v) => !v).length +
-          (dirtyOnly ? 1 : 0) +
-          (selectedBank !== 'ALL' ? 1 : 0);
-
-        return (
-          <div style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {/* Mode Switch Strip (Local/Server · Browse/Edit · Single/Bulk · Density) */}
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 8,
-                fontSize: 11.5,
-              }}
-            >
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                <span style={{ display: 'inline-flex', border: '1px solid rgba(128,128,128,0.28)', borderRadius: 5, overflow: 'hidden' }}>
-                  {(['local', 'server'] as const).map((ds) => (
-                    <button
-                      key={ds}
-                      type="button"
-                      onClick={() => setDataSource(ds)}
-                      style={{
-                        padding: '3px 8px',
-                        border: 0,
-                        fontSize: 11,
-                        cursor: 'pointer',
-                        background: dataSource === ds ? 'rgba(0,120,212,0.24)' : 'transparent',
-                        color: 'inherit',
-                      }}
-                    >
-                      {ds === 'local' ? 'Local (Windowed 1,024)' : 'Server (Paged 32)'}
-                    </button>
-                  ))}
-                </span>
-
-                <span style={{ display: 'inline-flex', border: '1px solid rgba(128,128,128,0.28)', borderRadius: 5, overflow: 'hidden' }}>
-                  {(['browse', 'edit'] as const).map((im) => (
-                    <button
-                      key={im}
-                      type="button"
-                      onClick={() => setInteraction(im)}
-                      style={{
-                        padding: '3px 8px',
-                        border: 0,
-                        fontSize: 11,
-                        cursor: 'pointer',
-                        background: interaction === im ? 'rgba(0,120,212,0.24)' : 'transparent',
-                        color: 'inherit',
-                      }}
-                    >
-                      {im === 'browse' ? 'Browse' : 'Inline Hex Edit'}
-                    </button>
-                  ))}
-                </span>
-
-                <span style={{ display: 'inline-flex', border: '1px solid rgba(128,128,128,0.28)', borderRadius: 5, overflow: 'hidden' }}>
-                  {(['single', 'bulk'] as const).map((sc) => (
-                    <button
-                      key={sc}
-                      type="button"
-                      onClick={() => setActionScope(sc)}
-                      style={{
-                        padding: '3px 8px',
-                        border: 0,
-                        fontSize: 11,
-                        cursor: 'pointer',
-                        background: actionScope === sc ? 'rgba(0,120,212,0.24)' : 'transparent',
-                        color: 'inherit',
-                      }}
-                    >
-                      {sc === 'single' ? 'Single Row' : `Bulk (${checkedIndices.length})`}
-                    </button>
-                  ))}
-                </span>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
-                  <input
-                    type="checkbox"
-                    checked={freezeLeft}
-                    onChange={(e) => setFreezeLeft(e.target.checked)}
-                  />
-                  <span>Freeze Cols</span>
-                </label>
-                <select
-                  aria-label="Row density"
-                  value={rowDensityPx}
-                  onChange={(e) => setRowDensityPx(Number(e.target.value) as 24 | 28 | 34)}
-                  style={{
-                    padding: '2px 6px',
-                    borderRadius: 4,
-                    border: '1px solid rgba(128,128,128,0.3)',
-                    background: 'var(--gui3-wb-dropdown-background, var(--gui3-wb-input-background))',
-                    color: 'inherit',
-                    fontSize: 11,
-                  }}
-                >
-                  <option value={24}>Compact 24px</option>
-                  <option value={28}>Default 28px</option>
-                  <option value={34}>Comfort 34px</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Code-OSS Compact 40px Single-Row Control Bar (0px Vertical Reflow Popover) */}
-            <div style={{ position: 'relative' }}>
-              <div
-                style={{
-                  height: 40,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  padding: '0 8px',
-                  borderRadius: 6,
-                  border: '1px solid rgba(128,128,128,0.26)',
-                  background: 'var(--gui3-wb-sideBar-background)',
-                }}
-              >
-                <div
-                  style={{
-                    flex: 1,
-                    height: 28,
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    padding: '0 8px',
-                    borderRadius: 4,
-                    border: '1px solid var(--gui3-wb-input-border, rgba(128,128,128,0.3))',
-                    background: 'var(--gui3-wb-input-background)',
-                  }}
-                >
-                  <Icon name="search" size={14} />
-                  <input
-                    type="search"
-                    value={query}
-                    onChange={(e) => {
-                      setQuery(e.target.value);
-                      setScrollTop(0);
-                      setServerPage(1);
-                    }}
-                    placeholder="Filter 1,024 CSR rows by register name, 0x400... address, bank, RW/RO/W1C…"
-                    aria-label="Filter CSR registers"
-                    style={{
-                      flex: 1,
-                      border: 0,
-                      outline: 'none',
-                      background: 'transparent',
-                      color: 'var(--gui3-wb-input-foreground)',
-                      fontSize: 12,
-                    }}
-                  />
-                </div>
-
-                <button
-                  type="button"
-                  className="gui3-icon-btn"
-                  onClick={() => setFilterOpen((v) => !v)}
-                  style={{
-                    height: 28,
-                    border: '1px solid rgba(128,128,128,0.28)',
-                    background: filterOpen ? 'rgba(0,120,212,0.22)' : 'transparent',
-                    fontSize: 11.5,
-                  }}
-                >
-                  <Icon name="filter" size={14} />
-                  <span>Filter</span>
-                  <span
-                    className="monaco-monospace"
-                    style={{
-                      padding: '0 5px',
-                      borderRadius: 999,
-                      fontSize: 10,
-                      background: 'var(--gui3-wb-badge-background, #005fb8)',
-                      color: 'var(--gui3-wb-badge-foreground, #fff)',
-                    }}
-                  >
-                    {activeRuleCount}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  className="gui3-icon-btn"
-                  onClick={() => setDirtyOnly((v) => !v)}
-                  style={{
-                    height: 28,
-                    border: '1px solid rgba(128,128,128,0.28)',
-                    background: dirtyOnly ? 'rgba(245,158,11,0.2)' : 'transparent',
-                    fontSize: 11.5,
-                  }}
-                >
-                  <Icon name="diff-modified" size={14} tone="warning" />
-                  <span>Dirty ({dirtyCount})</span>
-                </button>
-
-                <button
-                  type="button"
-                  className="gui3-icon-btn"
-                  onClick={() => setShowSparklineCol((v) => !v)}
-                  style={{ height: 28, border: '1px solid rgba(128,128,128,0.28)', fontSize: 11.5 }}
-                >
-                  <Icon name="graph-line" size={14} />
-                  <span>History</span>
-                </button>
-              </div>
-
-              {/* Absolute Overlay Filter Popover — 0px Vertical Table Reflow! */}
-              {filterOpen && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    right: 0,
-                    top: 44,
-                    zIndex: 45,
-                    minWidth: 320,
-                    padding: 10,
-                    borderRadius: 8,
-                    border: '1px solid var(--gui3-wb-widget-border, rgba(128,128,128,0.35))',
-                    background: 'var(--gui3-wb-editorWidget-background)',
-                    boxShadow: '0 10px 28px rgba(0,0,0,0.35)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 8,
-                    fontSize: 11.5,
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700 }}>
-                    <span>0px-Reflow CSR Filter Rules</span>
-                    <button
-                      type="button"
-                      className="gui3-icon-btn"
-                      onClick={() => setFilterOpen(false)}
-                    >
-                      <Icon name="close-compact" slot="compact" />
-                    </button>
-                  </div>
-                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                    {(['RW', 'RO', 'W1C', 'WO'] as AccessKind[]).map((ak) => (
-                      <label key={ak} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
-                        <input
-                          type="checkbox"
-                          checked={accessFilters[ak]}
-                          onChange={() =>
-                            setAccessFilters((p) => ({ ...p, [ak]: !p[ak] }))
-                          }
-                        />
-                        <span className="monaco-monospace">{ak}</span>
-                      </label>
-                    ))}
-                  </div>
-                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5, cursor: 'pointer' }}>
-                    <input
-                      type="checkbox"
-                      checked={showResetCol}
-                      onChange={(e) => setShowResetCol(e.target.checked)}
-                    />
-                    <span>Show Reset Column</span>
-                  </label>
-                </div>
-              )}
-            </div>
-
-            {/* Bulk Action Strip when actionScope === 'bulk' */}
-            {actionScope === 'bulk' && (
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '5px 10px',
-                  borderRadius: 6,
-                  border: '1px solid var(--gui3-wb-focusBorder)',
-                  background: 'rgba(0,120,212,0.12)',
-                  fontSize: 11.5,
-                }}
-              >
-                <span>
-                  <strong>{checkedIndices.length}</strong> registers checked for bulk bus operation
-                </span>
-                <div style={{ display: 'flex', gap: 6 }}>
-                  <button
-                    type="button"
-                    className="gui3-icon-btn"
-                    style={{ border: '1px solid rgba(128,128,128,0.3)', padding: '2px 8px' }}
-                    onClick={() => {
-                      for (const idx of checkedIndices) {
-                        const r = CSR_ROWS_1024[idx];
-                        if (r) writeRegister(r, (getVal(r) | 1) >>> 0, 'BULK_LSB_ENABLE');
-                      }
-                    }}
-                  >
-                    <Icon name="wand" size={13} /> Set Bit[0]=1
-                  </button>
-                  <button
-                    type="button"
-                    className="gui3-icon-btn"
-                    style={{ border: '1px solid rgba(128,128,128,0.3)', padding: '2px 8px' }}
-                    onClick={() => {
-                      for (const idx of checkedIndices) {
-                        const r = CSR_ROWS_1024[idx];
-                        if (r) writeRegister(r, r.resetVal, 'BULK_RESET');
-                      }
-                    }}
-                  >
-                    <Icon name="discard" size={13} /> Reset Checked
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {editError && (
-              <div style={{ fontSize: 11.5, color: '#f87171', padding: '4px 8px' }}>
-                <Icon name="error" size={13} /> {editError}
-              </div>
-            )}
-
-            {/* Virtualized Scroll Container */}
-            <div
-              onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
-              style={{
-                height: VIEWPORT_H,
-                overflow: 'auto',
-                borderRadius: 6,
-                border: '1px solid rgba(128,128,128,0.24)',
-              }}
-            >
-              <table style={{ width: '100%', minWidth: 760, borderCollapse: 'collapse', fontSize: 12 }}>
-                <thead
-                  style={{
-                    position: 'sticky',
-                    top: 0,
-                    zIndex: 10,
-                    background: 'var(--gui3-wb-sideBar-background)',
-                    borderBottom: '1px solid rgba(128,128,128,0.3)',
-                  }}
-                >
-                  <tr style={{ textAlign: 'left', height: 30 }}>
-                    {actionScope === 'bulk' && <th style={{ width: 32, padding: '0 8px' }}>Sel</th>}
-                    <th
-                      onClick={() => toggleSort('name')}
-                      style={{
-                        padding: '0 8px',
-                        cursor: 'pointer',
-                        position: freezeLeft ? 'sticky' : undefined,
-                        left: freezeLeft ? 0 : undefined,
-                        background: 'var(--gui3-wb-sideBar-background)',
-                      }}
-                    >
-                      Register {sortBy === 'name' ? (sortAsc ? '↑' : '↓') : ''}
-                    </th>
-                    <th onClick={() => toggleSort('address')} style={{ padding: '0 8px', cursor: 'pointer' }}>
-                      Address {sortBy === 'address' ? (sortAsc ? '↑' : '↓') : ''}
-                    </th>
-                    <th onClick={() => toggleSort('bank')} style={{ padding: '0 8px', cursor: 'pointer' }}>
-                      Bank {sortBy === 'bank' ? (sortAsc ? '↑' : '↓') : ''}
-                    </th>
-                    <th onClick={() => toggleSort('access')} style={{ padding: '0 8px', cursor: 'pointer' }}>
-                      Access
-                    </th>
-                    <th style={{ padding: '0 8px' }}>Value (32-bit)</th>
-                    {showResetCol && <th style={{ padding: '0 8px' }}>Reset</th>}
-                    {showSparklineCol && <th style={{ padding: '0 8px' }}>History</th>}
-                  </tr>
-                </thead>
-                <tbody>
-                  {visibleSlice.topPad > 0 && (
-                    <tr style={{ height: visibleSlice.topPad }}>
-                      <td colSpan={8} />
-                    </tr>
-                  )}
-                  {visibleSlice.rows.map((row) => {
-                    const curVal = getVal(row);
-                    const isDirty = curVal !== row.resetVal;
-                    const isSelected = row.idx === selectedRowIdx;
-                    const isEditing = editingRowIdx === row.idx;
-                    const pts = row.samples
-                      .map((v, si) => `${si * 7},${18 - Math.round((v / 85) * 15)}`)
-                      .join(' ');
-
-                    return (
-                      <tr
-                        key={row.idx}
-                        onClick={() => setSelectedRowIdx(row.idx)}
-                        style={{
-                          height: rowDensityPx,
-                          cursor: 'pointer',
-                          background: isSelected
-                            ? 'var(--gui3-wb-list-activeSelectionBackground, rgba(0,120,212,0.22))'
-                            : 'transparent',
-                          borderBottom: '1px solid rgba(128,128,128,0.12)',
-                        }}
-                      >
-                        {actionScope === 'bulk' && (
-                          <td style={{ padding: '0 8px' }} onClick={(e) => e.stopPropagation()}>
-                            <input
-                              type="checkbox"
-                              checked={Boolean(checkedSet[row.idx])}
-                              onChange={() =>
-                                setCheckedSet((p) => ({ ...p, [row.idx]: !p[row.idx] }))
-                              }
-                            />
-                          </td>
-                        )}
-                        <td
-                          className="monaco-monospace"
-                          style={{
-                            padding: '0 8px',
-                            fontWeight: 600,
-                            whiteSpace: 'nowrap',
-                            position: freezeLeft ? 'sticky' : undefined,
-                            left: freezeLeft ? 0 : undefined,
-                            background: isSelected
-                              ? 'var(--gui3-wb-list-activeSelectionBackground, #04395e)'
-                              : 'var(--gui3-wb-editor-background)',
-                          }}
-                        >
-                          {isDirty && (
-                            <span style={{ color: '#f59e0b', marginRight: 5 }} title="Modified from reset">
-                              ●
-                            </span>
-                          )}
-                          {row.name}
-                        </td>
-                        <td className="monaco-monospace" style={{ padding: '0 8px', opacity: 0.86 }}>
-                          {row.addressHex}
-                        </td>
-                        <td className="monaco-monospace" style={{ padding: '0 8px', fontSize: 11, opacity: 0.8 }}>
-                          {row.bank}
-                        </td>
-                        <td className="monaco-monospace" style={{ padding: '0 8px', fontSize: 11 }}>
-                          {row.access}
-                        </td>
-                        <td
-                          className="monaco-monospace"
-                          style={{ padding: '0 8px', whiteSpace: 'nowrap' }}
-                          onDoubleClick={() => {
-                            setEditingRowIdx(row.idx);
-                            setEditDraft(fmtHex32(curVal));
-                            setEditError(null);
-                          }}
-                        >
-                          {isEditing ? (
-                            <span style={{ display: 'inline-flex', gap: 4 }}>
-                              <input
-                                type="text"
-                                value={editDraft}
-                                autoFocus
-                                onChange={(e) => setEditDraft(e.target.value)}
-                                onKeyDown={(e) => {
-                                  if (e.key === 'Enter') commitInlineHex(row);
-                                  if (e.key === 'Escape') {
-                                    setEditingRowIdx(null);
-                                    setEditError(null);
-                                  }
-                                }}
-                                style={{
-                                  width: 96,
-                                  padding: '1px 4px',
-                                  borderRadius: 3,
-                                  border: '1px solid var(--gui3-wb-focusBorder)',
-                                  background: 'var(--gui3-wb-input-background)',
-                                  color: 'inherit',
-                                  fontFamily: 'inherit',
-                                  fontSize: 11.5,
-                                }}
-                              />
-                              <button
-                                type="button"
-                                className="gui3-icon-btn"
-                                onClick={() => commitInlineHex(row)}
-                              >
-                                <Icon name="check" size={12} tone="success" />
-                              </button>
-                            </span>
-                          ) : (
-                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                              <strong style={{ color: isDirty ? '#fbbf24' : undefined }}>
-                                {fmtHex32(curVal)}
-                              </strong>
-                              {interaction === 'edit' && row.access !== 'RO' && (
-                                <button
-                                  type="button"
-                                  className="gui3-icon-btn"
-                                  title="Edit 32-bit hex value"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setEditingRowIdx(row.idx);
-                                    setEditDraft(fmtHex32(curVal));
-                                    setEditError(null);
-                                  }}
-                                >
-                                  <Icon name="edit-compact" slot="compact" />
-                                </button>
-                              )}
-                            </span>
-                          )}
-                        </td>
-                        {showResetCol && (
-                          <td className="monaco-monospace" style={{ padding: '0 8px', opacity: 0.88, fontSize: 11 }}>
-                            {fmtHex32(row.resetVal)}
-                          </td>
-                        )}
-                        {showSparklineCol && (
-                          <td style={{ padding: '0 8px' }}>
-                            <svg width={66} height={18} viewBox="0 0 66 18" aria-hidden="true">
-                              <polyline
-                                fill="none"
-                                stroke="var(--gui3-link-fg, #3794ff)"
-                                strokeWidth={1.4}
-                                points={pts}
-                              />
-                            </svg>
-                          </td>
-                        )}
-                      </tr>
-                    );
-                  })}
-                  {visibleSlice.bottomPad > 0 && (
-                    <tr style={{ height: visibleSlice.bottomPad }}>
-                      <td colSpan={8} />
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-
-            {dataSource === 'server' && (
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8, fontSize: 11.5 }}>
-                <button
-                  type="button"
-                  className="gui3-icon-btn"
-                  disabled={safeServerPage <= 1}
-                  onClick={() => setServerPage((p) => Math.max(1, p - 1))}
-                >
-                  <Icon name="chevron-left" />
-                </button>
-                <span className="monaco-monospace">
-                  Cursor Page {safeServerPage} / {totalServerPages}
-                </span>
-                <button
-                  type="button"
-                  className="gui3-icon-btn"
-                  disabled={safeServerPage >= totalServerPages}
-                  onClick={() => setServerPage((p) => Math.min(totalServerPages, p + 1))}
-                >
-                  <Icon name="chevron-right" />
-                </button>
-              </div>
-            )}
-          </div>
-        );
-      }}
+      renderTabContent={(tabId) => pages[tabId as Tab] ?? gridPage}
     />
   );
 }

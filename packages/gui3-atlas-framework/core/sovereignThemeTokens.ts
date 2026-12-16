@@ -19,4 +19,4 @@ const unpack = (pairs: number[]): Record<string, string> => {
 };
 export const WB_THEMES: Record<ThemeId, WorkbenchColorTheme> = Object.fromEntries(
   (Object.keys(RAW) as ThemeId[]).map((id) => [id, { ...RAW[id], tokens: unpack(RAW[id].pairs) }])
-) as Record<ThemeId, WorkbenchColorTheme>;
+) as unknown as Record<ThemeId, WorkbenchColorTheme>;
