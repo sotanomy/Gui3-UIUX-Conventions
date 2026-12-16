@@ -47,6 +47,11 @@ export const PAGE_CSS = `
   border-bottom: var(--ip-layout-border-width) solid var(--ip-border);
   min-width: 0;
 }
+.ip-titem { display: flex; align-items: center; gap: var(--ip-layout-space-2); flex: 0 0 auto; position: relative; }
+.ip-tmore { right: 0; top: calc(100% + var(--ip-layout-space-2)); display: flex; flex-direction: column; align-items: flex-start; gap: var(--ip-layout-space-3); padding: var(--ip-layout-space-4); }
+.ip-tmore .ip-tsep { display: none; }
+.ip-section > .ip-row > .ip-section-head { min-width: 0; }
+.ip-section-actions { display: flex; align-items: center; flex: 0 0 auto; padding-right: var(--ip-layout-space-2); }
 .ip-tgroup { display: flex; align-items: center; gap: var(--ip-layout-space-2); flex: 0 0 auto; }
 .ip-tsep { width: var(--ip-layout-border-width); align-self: center; height: var(--ip-icon-icon-size); background: var(--ip-border); margin: 0 calc(var(--ip-layout-space-4) / 2); flex: 0 0 auto; }
 
