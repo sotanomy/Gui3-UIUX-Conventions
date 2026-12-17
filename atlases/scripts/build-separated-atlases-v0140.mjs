@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { resolveWorkspace } from '../../packages/gui3-gallery/workbench/resolve-workspace.mjs';
 
 const localReq = createRequire(import.meta.url);
 let esbuild;
@@ -41,6 +43,33 @@ const atlas01Css = fs.existsSync(atlas01CssPath) ? fs.readFileSync(atlas01CssPat
 const a11yCss = `header[id="workbench.parts.titlebar"] button,header[id="workbench.parts.titlebar"] [role="button"]{min-width:24px;min-height:24px;flex:none}footer[id="workbench.parts.statusbar"] .opacity-85{opacity:1}@media (max-width:1100px){header[id="workbench.parts.titlebar"] button[title^="Switch Desktop OS Frame"]{display:none}}@media (max-width:480px){header[id="workbench.parts.titlebar"] button[title^="Search"],header[id="workbench.parts.titlebar"] button[title^="Application Menu"]{display:none}}`;
 const combinedBaseCss = `${wb1150Css}\n${coreCss}\n${a11yCss}`;
 
+// The Workbench Base atlas's IDE layout (`?layout=ide&view=nested`) mounts the shipped @gui3/containers
+// NestedActivityBar. Its stylesheet and the @gui3/tokens roles it reads are scoped to `.gui3-ide-nested`, so
+// they reach only that view, and every host color resolves through the workbench theme's `--gui3-wb-*` roles.
+// tokens.css is generated (not committed), as the gallery build does.
+if (!fs.existsSync(path.join(repoRoot, 'packages/gui3-tokens/dist/tokens.css'))) {
+  execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: path.join(repoRoot, 'packages/gui3-tokens'), stdio: 'ignore' });
+}
+const scopeToIdeNested = (css) => css.replaceAll('.gui3-root', '.gui3-ide-nested').replaceAll('--vscode-', '--gui3-wb-');
+const ideNestedCss = scopeToIdeNested(
+  [
+    path.join(repoRoot, 'packages/gui3-tokens/dist/tokens.css'),
+    path.join(repoRoot, 'packages/gui3-containers/src/styles.css'),
+  ]
+    .map((file) => fs.readFileSync(file, 'utf8'))
+    .join('\n')
+);
+// `@gui3/*` imports bundle from this checkout's package source.
+const workspaceSource = {
+  name: 'gui3-workspace-source',
+  setup(b) {
+    b.onResolve({ filter: /^@gui3\// }, (args) => {
+      const hit = resolveWorkspace(args.path);
+      return hit ? { path: hit } : { errors: [{ text: `no workspace source for ${args.path}` }] };
+    });
+  },
+};
+
 // atlases/catalog.json is the one list of atlases: number, name, route, file and package.
 const catalog = JSON.parse(fs.readFileSync(path.join(atlasesRoot, 'catalog.json'), 'utf8'));
 const targets = catalog.atlases.map((a) => ({
@@ -50,7 +79,12 @@ const targets = catalog.atlases.map((a) => ({
   previewOut: a.slug ? a.file : 'Atlas-Gui3-Suite-Directory.html',
   route: a.slug ? `atlases/${a.slug}/` : '',
   pkg: a.package.replace('@gui3/', 'gui3-'),
-  css: a.id === 'atlas-01' ? `${combinedBaseCss}\n${atlas01Css}` : combinedBaseCss,
+  css:
+    a.id === 'atlas-01'
+      ? `${combinedBaseCss}\n${atlas01Css}`
+      : a.id === 'atlas-00-shell'
+        ? `${combinedBaseCss}\n${ideNestedCss}`
+        : combinedBaseCss,
   title: `${a.title} \u00b7 GUI3 v${catalog.suiteVersion}`,
 }));
 
@@ -71,6 +105,7 @@ for (const t of selected) {
     target: ['es2020'],
     jsx: 'automatic',
     loader: { '.css': 'empty' },
+    plugins: [workspaceSource],
     nodePaths: ['/opt/react-compiler/node_modules'],
     define: { 'process.env.NODE_ENV': '"production"' },
   });

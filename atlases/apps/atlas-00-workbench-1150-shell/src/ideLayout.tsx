@@ -1,5 +1,6 @@
 import React from 'react';
 import { Section } from '../../../../packages/gui3-atlas-framework/core/inside-page';
+import { nestedSidebarContainers } from './nestedActivity';
 import type { WorkbenchAtlasExtensionProps } from '../../../../packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench';
 import { INITIAL_STATUS_ENTRIES } from '../../../../packages/gui3-atlas-framework/workbench-1150/data/editorAndStatusData';
 import type {
@@ -17,14 +18,16 @@ import type {
  * - `panel-split`: Terminal and Problems side by side in the Panel
  * - `groups`: two editor groups
  * - `collapsed`: the Primary Side Bar hidden, the Activity Bar kept
+ * - `nested`: the two-level Activity Bar (N07 NestedActivityBar), a view strip at the top of the Side Bar
  * Light mode is the shared `&theme=light-2026`. Every color is a `--gui3-wb-*` theme role.
  */
-export type IdeView = 'default' | 'panel-split' | 'groups' | 'collapsed';
+export type IdeView = 'default' | 'panel-split' | 'groups' | 'collapsed' | 'nested';
 export const IDE_VIEWS: readonly { view: IdeView; label: string }[] = [
   { view: 'default', label: 'Default' },
   { view: 'panel-split', label: 'Split Panel (Terminal and Problems)' },
   { view: 'groups', label: 'Two Editor Groups' },
   { view: 'collapsed', label: 'Collapsed Primary Side Bar' },
+  { view: 'nested', label: 'Nested Activity Bar (View Strip)' },
 ];
 
 export function readIdeParams(): { ide: boolean; view: IdeView } {
@@ -427,5 +430,7 @@ export function ideWorkbenchProps(view: IdeView, themeId: string, labels: boolea
       <CodeView resourceId={t.resourceId} title={t.title} cursorLine={t.resourceId === 'file-auth-service' ? 12 : 0} />
     ),
     extraQuickPickEntries: quickEntries,
+    customSidebarContainers:
+      view === 'nested' ? nestedSidebarContainers(TREE, [TAB_AUTH, TAB_FSM, TAB_ARCH], themeId.startsWith('light')) : undefined,
   };
 }

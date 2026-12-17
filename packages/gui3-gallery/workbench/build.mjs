@@ -8,34 +8,15 @@ import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { resolveWorkspace } from "./resolve-workspace.mjs";
+
+export { resolveWorkspace };
 
 const here = dirname(fileURLToPath(import.meta.url));
 const packages = resolve(here, "../..");
 const repoRoot = resolve(packages, "..");
 export const defaultOut = resolve(here, "dist");
 const readJson = file => JSON.parse(readFileSync(file, "utf8"));
-
-const OVERRIDES = {
-  "@gui3/atlas-framework/specimen-pane": "gui3-atlas-framework/atlas/SpecimenPane.tsx",
-  "@gui3/icons/icon.css": "gui3-icons/src/components/icon.css",
-  "@gui3/tokens/tokens.css": "gui3-tokens/dist/tokens.css",
-  "@gui3/ux-core/dom": "gui3-ux-core/src/dom/index.js",
-  "@gui3/ux-core/icons": "gui3-ux-core/src/Icon.js",
-  "@gui3/echarts-offline-bridge": "gui3-echarts-offline-bridge/index.js",
-};
-const EXT = [".tsx", ".ts", ".js", ".mjs"];
-/** `@gui3/<name>[/sub]` -> workspace source file, or null. */
-export function resolveWorkspace(spec) {
-  if (OVERRIDES[spec]) return join(packages, OVERRIDES[spec]);
-  const m = /^@gui3\/([a-z0-9-]+)(\/.*)?$/.exec(spec);
-  if (!m) return null;
-  const dir = join(packages, `gui3-${m[1]}`), sub = m[2] ?? "";
-  const candidates = sub === "" ? EXT.map(e => `src/index${e}`) : [
-    ...(/\.(css|json)$/.test(sub) ? [`src${sub}`, sub.slice(1)] : []),
-    ...EXT.map(e => `src${sub}${e}`), ...EXT.map(e => `src${sub}/index${e}`), ...EXT.map(e => `src/components${sub}${e}`),
-  ];
-  return candidates.map(c => join(dir, c)).find(existsSync) ?? null;
-}
 
 const sourcePlugin = { name: "gui3-workspace-source", setup(b) {
   b.onResolve({ filter: /^echarts$/ }, () => ({ path: join(packages, "gui3-echarts-offline-bridge/index.js") }));

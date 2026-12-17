@@ -12,13 +12,14 @@ Add the query to the atlas address. Every view also takes `&theme=light-2026`, a
 | Split Panel | `?layout=ide&view=panel-split` | Terminal and Problems side by side in the Panel, with a sash between them |
 | Two editor groups | `?layout=ide&view=groups` | `auth_service.sv` and `state_machine.sv` in two groups |
 | Collapsed Side Bar | `?layout=ide&view=collapsed` | The Primary Side Bar hidden; the Activity Bar stays |
+| Nested Activity Bar | `?layout=ide&view=nested` | The screenshot's second icon row, as the view strip of the shipped `@gui3/containers` NestedActivityBar under each Side Bar title |
 | Light | `?layout=ide&theme=light-2026` | Any view in Light 2026 |
 
 ## What changed from the screenshot
 
 The screenshot mixes three products' chrome. The layout keeps its content and follows the GUI3 conventions where they differ:
 
-- **One view switcher:** the labeled Activity Bar stays; the second icon row above the Explorer is dropped.
+- **One vertical rail:** the labeled Activity Bar is the only rail. The default view drops the second icon row above the Explorer; the Nested view keeps it as the N07 view strip under the Side Bar title, with the Activity Bar as its primary rail (workbench standard, "Nest views under an Activity Bar item").
 - **Activity Bar items:** the logo tile, Agents and More are not added (workbench standard, "Label the Activity Bar"). Graph lives in Source Control's Graph view, and the avatar is the Accounts icon.
 - **Selected item:** only the 32 px icon chip fills, not the whole 56 px tile.
 - **Explorer header:** the "Project ▾" button becomes the standard EXPLORER title with the workspace folder pane under it.
@@ -33,6 +34,7 @@ The screenshot mixes three products' chrome. The layout keeps its content and fo
 | Title Bar, editor tabs, Panel tab strip | 35 px high | `layout.title-bar-height`, `layout.view-title-height` |
 | Activity Bar, labeled | 64 px rail; 56 × 56 px item; 32 px icon chip; 20 px icon; 12 px label on a 16 px line | workbench standard |
 | Primary Side Bar (Explorer) | 320 px wide | `layout.sidebar-width` |
+| View strip (Nested view) | 35 px row; 28 × 28 px buttons; 16 px icons; 2 px gap and inset | `layout.view-title-height`, `density.control-height`, `icon.icon-size`, `layout.space-1` |
 | Secondary Side Bar (Inspector) | 280 px wide | `layout.inspector-width` |
 | Inspector label column | 112 px | `layout.label-column-width` |
 | Pane headers, tree rows, breadcrumbs, code lines | 22 px high | `layout.pane-header-height` |

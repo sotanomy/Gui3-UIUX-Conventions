@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { resolveWorkspace } from "../../packages/gui3-gallery/workbench/resolve-workspace.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const require = createRequire(join(root, "package.json"));
@@ -17,6 +18,8 @@ const SHELL_ONLY = new Set(["atlas-00-shell"]);
 const only = (process.env.GUI3_ATLAS_ONLY ?? "").split(",").filter(Boolean);
 const picked = () => catalog.atlases.filter((a) => !only.length || only.includes(a.id) || only.includes(a.dir));
 
+// `@gui3/*` imports bundle from package source, as the atlas build resolves them.
+const workspaceSource = { name: "gui3-workspace-source", setup(b) { b.onResolve({ filter: /^@gui3\// }, (args) => ({ path: resolveWorkspace(args.path) ?? args.path })); } };
 const work = mkdtempSync(join(tmpdir(), "gui3-atlas-render-"));
 after(() => rmSync(work, { recursive: true, force: true }));
 const SHELL_STUB = `import React from 'react';
@@ -55,7 +58,7 @@ test("every atlas tab renders as an inside page with at most one primary button"
     try {
       await esbuild.build({
         entryPoints: [entry], bundle: true, platform: "node", format: "cjs", outfile: out, jsx: "automatic",
-        loader: { ".css": "empty" }, nodePaths: [join(root, "node_modules")], logLevel: "silent", plugins: [swapShell],
+        loader: { ".css": "empty" }, nodePaths: [join(root, "node_modules")], logLevel: "silent", plugins: [swapShell, workspaceSource],
         define: { "process.env.NODE_ENV": '"production"' },
       });
       const html = require(out).html();
@@ -80,7 +83,7 @@ test("the workbench shell atlas renders", async () => {
     const entry = join(work, `${a.dir}.entry.tsx`);
     const out = join(work, `${a.dir}.cjs`);
     writeFileSync(entry, `import React from 'react';\nimport { renderToString } from 'react-dom/server';\nimport App from ${JSON.stringify(join(root, "atlases/apps", a.dir, "src/App.tsx"))};\nexport const html = () => renderToString(<App />);\n`);
-    await esbuild.build({ entryPoints: [entry], bundle: true, platform: "node", format: "cjs", outfile: out, jsx: "automatic", loader: { ".css": "empty" }, nodePaths: [join(root, "node_modules")], logLevel: "silent", define: { "process.env.NODE_ENV": '"production"' } });
+    await esbuild.build({ entryPoints: [entry], bundle: true, platform: "node", format: "cjs", outfile: out, jsx: "automatic", loader: { ".css": "empty" }, nodePaths: [join(root, "node_modules")], logLevel: "silent", plugins: [workspaceSource], define: { "process.env.NODE_ENV": '"production"' } });
     assert.ok(require(out).html().length > 0);
   }
 });
@@ -114,7 +117,7 @@ test("every atlas rail shows its own items, labeled with ?labels=1 and plain wit
     try {
       await esbuild.build({
         entryPoints: [entry], bundle: true, platform: "node", format: "cjs", outfile: out, jsx: "automatic",
-        loader: { ".css": "empty" }, nodePaths: [join(root, "node_modules")], logLevel: "silent",
+        loader: { ".css": "empty" }, nodePaths: [join(root, "node_modules")], logLevel: "silent", plugins: [workspaceSource],
         define: { "process.env.NODE_ENV": '"production"' },
       });
       const plain = render(out, "?labels=0");
