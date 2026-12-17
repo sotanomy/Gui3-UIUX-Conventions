@@ -17,11 +17,14 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { idZeroFalsy } from "../../packages/gui3-design-governance/src/rules.js";
+import { RADIUS_RAMP, SPACING_RAMP } from "./aesthetics.mjs";
+import { NOT_CHECKABLE, SOURCE_SEVERITY, VISUAL_RUBRIC } from "./review-rules.mjs";
 
 export const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const readJson = (p) => JSON.parse(read(p));
 const CLI = "node tools/conventions/gui3-conventions.mjs";
+const REVIEW_CLI = "node tools/conventions/ui-review.mjs";
 const REPO_URL = "https://github.com/sotanomy/Gui3-UIUX-Conventions";
 const PAGES_URL = "https://sotanomy.github.io/Gui3-UIUX-Conventions";
 
@@ -299,6 +302,8 @@ function tokensForPx(px, registry, prop = "", line = "") {
   const rank = (t) => (spacing ? (/space|inset|gap|padding/.test(t.name) ? 0 : 2) : field && /control-height/.test(t.name) ? 0 : /icon/.test(t.name) ? 2 : 1);
   return [...registry.tokens].sort((a, b) => rank(a) - rank(b))
     .filter((t) => t.type === "dimension" && (t.fallback === value || Object.values(t.modes ?? {}).includes(value)))
+    // A gap is never a component size: offer only spacing roles for padding, margin, gap and inset.
+    .filter((t) => !spacing || /space|inset|gap|padding/.test(t.name))
     .map((t) => {
       const modes = Object.entries(t.modes ?? {}).filter(([, v]) => v === value).map(([m]) => m);
       return t.fallback === value ? t.css : `${t.css} (${modes.join(", ")})`;
@@ -884,6 +889,7 @@ const GLEAN_SOURCES = [
   `${REPO_URL}/blob/main/docs/atlas-development.md`,
   `${REPO_URL}/blob/main/atlases/catalog.json`,
   `${REPO_URL}/tree/main/catalogs/uiux-containers`,
+  `${REPO_URL}/blob/main/tools/conventions/review-rules.mjs`,
 ];
 
 const GLEAN_SKILLS = {
@@ -912,17 +918,62 @@ The same lookup runs offline in the repository: \`${CLI} find "<words>"\` and \`
 The repository command that gathers the same passages is \`${CLI} ask "<question>"\`.
 `,
   },
-  "suggest-convention-fixes": {
-    description: "Review HTML, CSS or React code, or a description of a planned page, against the GUI3 conventions and list each problem with its fix and the rule it breaks. Use when someone pastes UI code or asks how to make a page follow GUI3.",
-    body: () => `# Suggest fixes against the GUI3 conventions
+  "review-ui": {
+    description: "Evaluate and validate a UI against the GUI3 conventions and recommend what to fix first: pasted HTML, CSS or React code, a screenshot or image of a page, or a planned page. Use when someone asks to review, check, validate, rate, critique or improve a UI, or asks whether it follows GUI3.",
+    body: () => `# Review a UI against the GUI3 conventions
 
-For pasted code, check each item below. Report every finding as: line, what is wrong, the fix, the rule ID. Order by impact. If nothing is wrong, say it passes these checks and name what still needs a person (keyboard walk, 320 px pane, high contrast).
+Follow these steps in order. Cite only the rule IDs and paths written here or found in the GUI3 sources; never invent a rule or a value.
 
-${LINT_RULES.map((r) => `- **${r.id}** (${r.refs.join(", ")}): ${r.fix}`).join("\n")}
+## 1. Name the input
 
-For a planned page with no code yet, give the page anatomy (toolbar, data plane, inspector, readout line), the density to use (Dense) and the five to eight checklist items that matter most for that page, each with its "prefer" text.
+- **Code** (HTML, CSS, TSX or TS pasted or attached): do step 2.
+- **A screenshot or image** of a UI: do step 3.
+- **Both**: do steps 2 and 3.
+- **A link to a page**: you can't render it. If company search finds the page's HTML or source file (for a GUI3 atlas, under atlases/ in the repository), do step 2 on it and say you reviewed the source, not the rendered page. Otherwise ask for a screenshot of the page in a pane about 960 px wide, or its HTML. A GUI3 atlas page is itself a reference example; say so.
+- **A page not built yet**: give the page anatomy (toolbar, data plane, inspector, readout line), Dense density and the five to eight checklist items that matter most for it, each with its "prefer" text. Then stop.
 
-The repository runs these checks with \`${CLI} suggest <file>\` and plans a page with \`${CLI} suggest --describe "<page>"\`.
+## 2. Check code line by line
+
+Check every item. Record each finding as: severity, line, what is wrong, the fix, the rule ID. Also report anything else that breaks a rule in the GUI3 sources (for example a label not tied to its control), citing that rule; mark it minor unless the rule says otherwise.
+
+${LINT_RULES.map((r) => `- **${r.id}** [${SOURCE_SEVERITY[r.id] ?? "minor"}] (${r.refs.join(", ")}): ${r.fix}`).join("\n")}
+- **aesthetic ramps** [minor; a literal drop shadow is major] (aesthetics-spacing-rhythm, aesthetics-corner-radius, aesthetics-type, aesthetics-elevation): literal spacing is one of ${SPACING_RAMP.join(", ")} px; radius one of ${RADIUS_RAMP.join(", ")} px or a circle; font weight 400 or 600; no letter spacing; drop shadows only from an elevation token on overlays.
+
+These are the only token roles that exist. Write fixes with these names, and report any other \`--gui3-*\` name as unknown-token:
+
+${tokenRoleList()}
+
+## 3. Check a screenshot by eye
+
+Answer every item PASS, FAIL or CAN'T TELL; the severity in brackets is what a FAIL costs. For each FAIL, quote what you see.
+
+- Judge only the page inside the editor or view. The workbench chrome around it (title bar, tabs, breadcrumbs, Activity Bar, side bar, status bar) is not the page.
+- Judge sizes against the text: a 12 px label sets the scale, and a Dense control or row is about twice its height. Name the reference you used ("status bar about 22 px, so 1x"). If labels look about 24 px tall, the image is at 2x; halve what you read. Say "about" for any size you estimated.
+- A page that ships at Compact may keep 28 px controls and 32 px rows (the exception in page-density); call it out, don't fail it.
+- In a high-contrast theme every control has an outline: don't fail V8, V11 or V12 for borders.
+- Put a visible defect that no item covers (clipped text, overlapping panels) in Findings with the closest rule.
+
+${VISUAL_RUBRIC.map((r) => `- **${r.id}** [${r.severity}] (${r.refs.join(", ")}). Look at: ${r.look} Pass when: ${r.pass}`).join("\n")}
+
+## 4. Decide the verdict
+
+- Any blocker finding: **FAIL**.
+- Any major finding, or a major rubric item that is FAIL: **NEEDS WORK**.
+- Only minor findings or minor rubric FAILs: **PASS WITH NOTES**.
+- Nothing failed: **PASS**. This means the checks found nothing, not that the page is right.
+- CAN'T TELL never counts as a FAIL.
+
+## 5. Write the report in this shape
+
+1. \`Verdict: <verdict>.\` and one sentence with the main reason.
+2. **Fix first**: at most five changes, blockers first, then majors, then minors if slots are left. Each is the change written with its token role (\`var(--gui3-control-height)\`, "24 px in Dense"), the rule ID and where. One change may fix several findings (for example "rebuild as rows with one label column" fixes cards, the heading and the centred column). For code, show the corrected code for the most important change when it fits in about 25 lines.
+3. **Findings**: a table with Severity, Where, Problem, Rule. One row per check, with every line it hit. The Rule column holds the checklist, law or doc IDs in parentheses above, not the check name. Leave the table out when there are no findings.
+4. **Visual rubric** (screenshots only): all fifteen items, one line each.
+5. **Not checked**: ${NOT_CHECKABLE.map((n) => n.replace(/, unless --render ran at 320 px/, "")).join("; ")}. Drop what the input already shows (a 320 px screenshot shows the narrow pane).
+
+Recommend the desktop direction only: dense rows, small exact controls, a label column, commands in the toolbar. Never recommend bigger buttons, cards, hero headings, a centred column or more whitespace.
+
+Someone with the repository checked out can measure a page in Chromium with \`${REVIEW_CLI} <file|url> --render\`; mention it only when they ask how to check it themselves.
 `,
   },
   "example-html-page": {
@@ -939,6 +990,13 @@ ${example("table", { tokens: "link" }).trim()}
 `,
   },
 };
+
+/** Every @gui3/tokens role name, grouped, for agents that can't run `tokens`. */
+function tokenRoleList() {
+  const groups = new Map();
+  for (const t of loadTokens().registry.tokens) groups.set(t.group, [...(groups.get(t.group) ?? []), t.css]);
+  return [...groups].map(([g, list]) => `- ${g}: ${list.map((c) => `\`${c}\``).join(", ")}`).join("\n");
+}
 
 function digest() {
   const sections = markdownSections(`${STANDARDS_DOCS}/inside-pages.md`)
@@ -963,7 +1021,7 @@ You answer questions about the GUI3 UIUX Conventions ${suite} (${REPO_URL}): how
 - Cite each rule by checklist item ID, law ID or source path. Quote the rule when the wording matters.
 - Use the rule digest below first, then search the GUI3 sources for the exact passage. If the sources do not cover a question, say so; never invent a value, token or rule.
 - GUI3 pages are desktop applications, not web pages: dense rows, small exact controls, a label column, menus and keys. Never suggest big padded buttons, hero headings, cards, a centred maximum-width column or utility-CSS spacing.
-- For code review use the Suggest Convention Fixes skill; for a starting page use the Example HTML Page skill.
+- To review, validate or improve a UI (code, a screenshot or a planned page) use the Review UI skill and its report shape; for a starting page use the Example HTML Page skill.
 
 ## Where the rules live
 
@@ -989,7 +1047,7 @@ ${laws}
 `;
 }
 
-function gleanSpec() {
+function gleanSpec({ model } = {}) {
   const skills = Object.keys(GLEAN_SKILLS).map((s) => `  - skills/${s}/`).join("\n");
   return `# Glean agent for the GUI3 UIUX Conventions.
 # Written by: ${CLI} glean --write (edit the generator, not this file).
@@ -997,12 +1055,15 @@ function gleanSpec() {
 id: ${GLEAN_AGENT_ID}
 name: GUI3 UIUX Conventions
 description: >-
-  Finds GUI3 UIUX convention rules, answers questions about them with sources, reviews UI code against them and gives
-  example HTML pages that follow the GUI3 desktop inside-page standard.
+  Finds GUI3 UIUX convention rules, answers questions about them with sources, reviews UI code and screenshots
+  against them with a verdict and the fixes to make first, and gives example HTML pages that follow the GUI3 desktop
+  inside-page standard.
 instructionFile: instructions.md
 
+# The model is set per Glean: leave name out for your Glean's default, or pin the agentic model set ID that runs
+# Claude Sonnet with \`${CLI} glean --out <dir> --model <set id>\` (see tools/glean/README.md).
 model:
-  mode: ADVANCED
+  mode: ADVANCED${model ? `\n  name: ${model}` : ""}
 
 trigger:
   type: CHAT_MESSAGE
@@ -1018,8 +1079,8 @@ ${GLEAN_SOURCES.map((u) => `    - ${u}`).join("\n")}
 }
 
 /** Every file of the Glean agent folder, as path -> content. */
-export function gleanFiles() {
-  const files = { "spec.yaml": gleanSpec(), "instructions.md": gleanInstructions() };
+export function gleanFiles({ model } = {}) {
+  const files = { "spec.yaml": gleanSpec({ model }), "instructions.md": gleanInstructions() };
   for (const [name, s] of Object.entries(GLEAN_SKILLS)) {
     files[`skills/${name}/SKILL.md`] = `---\nname: ${name}\ndescription: ${s.description}\n---\n\n${s.body()}`;
   }
@@ -1054,6 +1115,8 @@ const HELP = `GUI3 UIUX conventions: query, ask, suggest and example commands.
           [--out file.html] [--link-tokens]                   a standalone page that follows the conventions
   tokens [filter] [--group density|layout|type|palette|...]   token roles with their values
   glean --write | --check       write or check the Glean agent folder (${GLEAN_DIR})
+  glean --out <dir> [--model <set id>]   write a copy to import, with the Glean model pinned (e.g. Claude Sonnet)
+  (review a page, a URL or a screenshot: ${REVIEW_CLI} --help)
 
 Add --json to any command for machine-readable output.`;
 
@@ -1171,14 +1234,17 @@ export function run(argv, { stdin = "" } = {}) {
       break;
     }
     case "glean": {
-      const files = gleanFiles();
-      const dir = join(ROOT, GLEAN_DIR);
-      if (args.write) {
+      const model = typeof args.model === "string" ? args.model : undefined;
+      if (model && !/^[\w.:-]+$/.test(model)) return { code: 2, out: `--model takes a Glean model set ID, not "${model}".` };
+      if (model && typeof args.out !== "string") return { code: 2, out: "--model writes a copy for import: add --out <dir>, so the committed folder keeps Glean's default model." };
+      const files = gleanFiles({ model });
+      const dir = typeof args.out === "string" ? resolve(args.out) : join(ROOT, GLEAN_DIR);
+      if (args.write || typeof args.out === "string") {
         for (const [p, c] of Object.entries(files)) {
           mkdirSync(dirname(join(dir, p)), { recursive: true });
           writeFileSync(join(dir, p), c);
         }
-        return { code, out: `Wrote ${Object.keys(files).length} files to ${GLEAN_DIR}.` };
+        return { code, out: `Wrote ${Object.keys(files).length} files to ${typeof args.out === "string" ? dir : GLEAN_DIR}.` };
       }
       const stale = Object.entries(files).filter(([p, c]) => !existsSync(join(dir, p)) || readFileSync(join(dir, p), "utf8") !== c).map(([p]) => p);
       if (stale.length) return { code: 1, out: `Stale Glean agent files: ${stale.join(", ")}. Run: ${CLI} glean --write` };

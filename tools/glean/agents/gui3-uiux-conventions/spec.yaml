@@ -4,10 +4,13 @@
 id: 6f3c2a9e8d4b4f1a9c7e5b3d1f0a2c4e
 name: GUI3 UIUX Conventions
 description: >-
-  Finds GUI3 UIUX convention rules, answers questions about them with sources, reviews UI code against them and gives
-  example HTML pages that follow the GUI3 desktop inside-page standard.
+  Finds GUI3 UIUX convention rules, answers questions about them with sources, reviews UI code and screenshots
+  against them with a verdict and the fixes to make first, and gives example HTML pages that follow the GUI3 desktop
+  inside-page standard.
 instructionFile: instructions.md
 
+# The model is set per Glean: leave name out for your Glean's default, or pin the agentic model set ID that runs
+# Claude Sonnet with `node tools/conventions/gui3-conventions.mjs glean --out <dir> --model <set id>` (see tools/glean/README.md).
 model:
   mode: ADVANCED
 
@@ -17,7 +20,7 @@ trigger:
 skills:
   - skills/query-conventions/
   - skills/answer-convention-question/
-  - skills/suggest-convention-fixes/
+  - skills/review-ui/
   - skills/example-html-page/
 
 # Restricts company search to the GUI3 sources. Needs the GitHub datasource to index this repository.
@@ -29,3 +32,4 @@ gleanSearchConfig:
     - https://github.com/sotanomy/Gui3-UIUX-Conventions/blob/main/docs/atlas-development.md
     - https://github.com/sotanomy/Gui3-UIUX-Conventions/blob/main/atlases/catalog.json
     - https://github.com/sotanomy/Gui3-UIUX-Conventions/tree/main/catalogs/uiux-containers
+    - https://github.com/sotanomy/Gui3-UIUX-Conventions/blob/main/tools/conventions/review-rules.mjs
