@@ -21,7 +21,21 @@ const BASE = "/Gui3-UIUX-Conventions/";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".txt": "text/plain", ".svg": "image/svg+xml", ".png": "image/png" };
 const ENGINES = (process.env.GUI3_ATLAS_ENGINES || "chromium,firefox").split(",").map(s => s.trim()).filter(Boolean);
 const VERSION = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
-const ROUTES = [{ route: "", name: "hub" }, { route: "atlases/", name: "atlases-index" }, ...SEPARATED_ATLASES.map(a => ({ route: `atlases/${a.slug}/`, name: a.slug }))];
+// The Workbench Base atlas also carries the IDE layout (?layout=ide): each of its views, dark and light, gets the same checks
+// plus the shape the view promises (Panel views side by side, two editor groups, the Side Bar hidden).
+const IDE_ROUTES = [
+  { view: "", theme: "dark-2026" },
+  { view: "panel-split", theme: "dark-2026" },
+  { view: "groups", theme: "dark-2026" },
+  { view: "collapsed", theme: "dark-2026" },
+  { view: "", theme: "light-2026" },
+  { view: "panel-split", theme: "light-2026" },
+].map(({ view, theme }) => ({
+  route: `atlases/workbench-1150/?layout=ide${view ? `&view=${view}` : ""}&theme=${theme}`,
+  name: `workbench-1150-ide-${view || "default"}-${theme}`,
+  ide: view || "default",
+}));
+const ROUTES = [{ route: "", name: "hub" }, { route: "atlases/", name: "atlases-index" }, ...SEPARATED_ATLASES.map(a => ({ route: `atlases/${a.slug}/`, name: a.slug })), ...IDE_ROUTES];
 const WIDTHS = [320, 960, 1440];
 
 let tmp, out, server, origin;
@@ -68,11 +82,11 @@ test("primary / is the v0.17.0 Suite Directory; the legacy reviewer workbench an
 });
 
 for (const engine of ENGINES) {
-  test(`Suite Directory + 20 atlases (${engine}): offline, Ctrl+K quick open, 0 axe violations`, { timeout: 300000 }, async () => {
+  test(`Suite Directory + 20 atlases + IDE layout views (${engine}): offline, Ctrl+K quick open, 0 axe violations`, { timeout: 480000 }, async () => {
     const browser = await playwright[engine].launch();
     const rows = [];
     try {
-      for (const { route, name } of ROUTES) {
+      for (const { route, name, ide } of ROUTES) {
         for (const width of WIDTHS) {
           const page = await browser.newPage({ viewport: { width, height: 900 } });
           const problems = [];
@@ -96,6 +110,19 @@ for (const engine of ENGINES) {
             if (dom.top !== undefined && Math.round(dom.top) !== 0) problems.push(`title bar top ${dom.top}`);
             if (dom.bottom !== undefined && Math.round(dom.bottom) !== dom.vh) problems.push(`status bar bottom ${dom.bottom} vs ${dom.vh}`);
           }
+          if (ide) {
+            const shape = await page.evaluate(() => ({
+              sidebar: Boolean(document.getElementById("workbench.parts.sidebar")),
+              groups: document.querySelectorAll(".editor-group-container").length,
+              panelPanes: [...document.querySelectorAll('[id="workbench.parts.panel"] .monaco-pane-view > .pane')].map(p => Math.round(p.getBoundingClientRect().top)),
+              code: document.body.innerText.includes("always_ff"),
+              terminal: document.body.innerText.includes("validate_tokens.sh"),
+            }));
+            if (shape.sidebar !== (ide !== "collapsed")) problems.push(`IDE ${ide}: Side Bar shown is ${shape.sidebar}`);
+            if (shape.groups !== (ide === "groups" ? 2 : 1)) problems.push(`IDE ${ide}: ${shape.groups} editor groups`);
+            if (ide === "panel-split" && (shape.panelPanes.length !== 2 || shape.panelPanes[0] !== shape.panelPanes[1])) problems.push(`IDE split Panel: panes at tops ${shape.panelPanes.join(", ")}`);
+            if (!shape.code || !shape.terminal) problems.push(`IDE ${ide}: code ${shape.code}, terminal ${shape.terminal}`);
+          }
           const frames = await page.locator(".gui3-root.g3af-frame").count();
           if (frames !== 1) problems.push(`${frames} .gui3-root.g3af-frame mounts`);
           if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) problems.push("horizontal overflow");
@@ -113,7 +140,7 @@ for (const engine of ENGINES) {
           }))));
           const rules = violations.map(v => v.id);
           violations.forEach(v => problems.push(`axe violation ${v.id} x${v.nodes}: ${v.where.join(" | ")}`));
-          if (route.startsWith("atlases/") && route !== "atlases/" && width === WIDTHS[WIDTHS.length - 1]) {
+          if (route.startsWith("atlases/") && route !== "atlases/" && !ide && width === WIDTHS[WIDTHS.length - 1]) {
             // Every labeled Activity Bar item shows its whole word: none is cut off with an ellipsis in the 56 px tile.
             await page.goto(`${origin}${BASE}${route}?labels=1`);
             await page.waitForSelector(".activity-label", { timeout: 15000 }).catch(() => problems.push("no Activity Bar labels with ?labels=1"));

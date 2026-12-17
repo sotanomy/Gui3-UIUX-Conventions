@@ -49,6 +49,8 @@ export interface PaneCompositePartProps {
   customPanelSlot?: React.ReactNode;
   /** Opt-in: body for each atlas-supplied sidebar container, keyed by container id. */
   customContainerSlots?: Record<string, React.ReactNode>;
+  /** Opt-in: body for stock view panes, keyed by pane id. */
+  customPaneSlots?: Record<string, React.ReactNode>;
   region: HostRegion;
   layout: ShellLayoutState;
   containers: ViewContainerDescriptor[];
@@ -200,6 +202,11 @@ export const PaneCompositePart: React.FC<PaneCompositePartProps> = (allProps) =>
   const activeContainer =
     pinnedContainers.find((c) => c.id === activeContainerId) || pinnedContainers[0] || containers[0];
   const containerPanes = panes.filter((p) => p.containerId === activeContainer?.id);
+  // Code-OSS lays out several views of a bottom or top Panel side by side, with a vertical sash between them.
+  const horizontalPanes =
+    region === 'panel' &&
+    containerPanes.length > 1 &&
+    (layout.panelPosition === 'bottom' || layout.panelPosition === 'top');
 
   const triggerRefreshPulse = () => {
     setScopedProgress(true);
@@ -302,6 +309,10 @@ export const PaneCompositePart: React.FC<PaneCompositePartProps> = (allProps) =>
   );
 
   const renderPaneBody = (pane: ViewPaneDescriptor) => {
+    const paneSlot = props.customPaneSlots?.[pane.id];
+    if (paneSlot !== undefined) {
+      return <div className="flex-1 min-h-0 overflow-auto select-text" tabIndex={0}>{paneSlot}</div>;
+    }
     switch (pane.kind) {
       case 'open-editors':
         return (
@@ -900,7 +911,7 @@ export const PaneCompositePart: React.FC<PaneCompositePartProps> = (allProps) =>
               onMoveViewPane(paneId, activeContainer.id);
             }
           }}
-          className={`monaco-pane-view flex-1 flex flex-col min-h-0 overflow-hidden ${
+          className={`monaco-pane-view flex-1 flex ${horizontalPanes ? 'flex-row' : 'flex-col'} min-h-0 min-w-0 overflow-hidden ${
             isCompactDensity ? 'pb-[1px]' : 'pb-[5px]'
           }`}
         >
@@ -919,7 +930,7 @@ export const PaneCompositePart: React.FC<PaneCompositePartProps> = (allProps) =>
               <React.Fragment key={pane.id}>
                 {hasResizableSashAbove && prevExpanded && (
                   <Sash
-                    orientation="horizontal"
+                    orientation={horizontalPanes ? 'vertical' : 'horizontal'}
                     onDragStart={() => {
                       lastPaneDeltaRef.current = 0;
                     }}
@@ -939,8 +950,11 @@ export const PaneCompositePart: React.FC<PaneCompositePartProps> = (allProps) =>
                   onMouseLeave={() => setHoveredPaneId((prev) => (prev === pane.id ? null : prev))}
                   style={{
                     flex: pane.expanded ? `${Math.max(10, pane.sizeWeight)} 1 0%` : '0 0 auto',
+                    ...(horizontalPanes && idx > 0
+                      ? { borderLeft: '1px solid var(--gui3-wb-panel-border, var(--gui3-wb-surface-border))' }
+                      : {}),
                   }}
-                  className="pane flex flex-col min-h-0 overflow-hidden"
+                  className="pane flex flex-col min-h-0 min-w-0 overflow-hidden"
                 >
                   {showPaneHeader && (
                     <div
@@ -1022,7 +1036,7 @@ export const PaneCompositePart: React.FC<PaneCompositePartProps> = (allProps) =>
                       }}
                       className="pane-header group monaco-focus-outline relative flex items-center justify-between mx-[4px] pl-[4px] pr-[4px] h-[28px] rounded-[var(--gui3-wb-cornerRadius-small,4px)] shrink-0 cursor-pointer text-[12px] font-semibold hover:bg-[var(--gui3-wb-list-hoverBackground)]"
                     >
-                      {idx > 0 && (
+                      {idx > 0 && !horizontalPanes && (
                         <span
                           aria-hidden="true"
                           className="pointer-events-none absolute top-0 left-[4px] right-[4px] h-px"
