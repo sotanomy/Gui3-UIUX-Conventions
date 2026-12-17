@@ -17,7 +17,7 @@ Follow these steps in order. Cite only the rule IDs and paths written here or fo
 
 ## 2. Check code line by line
 
-Check every item. Record each finding as: severity, line, what is wrong, the fix, the rule ID. Also report anything else that breaks a rule in the GUI3 sources (for example a label not tied to its control), citing that rule; mark it minor unless the rule says otherwise.
+Check every item. Record each finding as: severity, where (a line, or "whole file" for something missing), what is wrong, the fix, the rule ID. Also report anything else that breaks a GUI3 rule (for example a label not tied to its control), citing the closest checklist item or law ID named here; mark it minor unless the rule says otherwise.
 
 - **literal-font-size** [major] (page-type-scale, GUI3-LAW-004): Use var(--gui3-font-size-small) (12 px) for labels, cells and toolbars, var(--gui3-font-size) (13 px) for paragraphs. Never below 12 px.
 - **raw-color** [major] (GUI3-LAW-004, packages/gui3-standards/docs/appearance.md): Use a palette role such as var(--gui3-editor-fg), var(--gui3-border), var(--gui3-focus-ring) or var(--gui3-error-fg).

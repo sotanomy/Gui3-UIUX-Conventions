@@ -11,7 +11,7 @@
     "doctor": "node tools/repository/doctor.mjs",
     "packages": "node tools/repository/package-workflow.mjs list",
     "check": "node tools/repository/package-workflow.mjs check",
-    "test": "node tools/repository/package-workflow.mjs check && node --test tools/repository/package-workflow.test.mjs tools/repository/doctor.test.mjs tests/functional/repository-layout.test.mjs tests/functional/inside-pages-atlas.test.mjs tests/functional/atlas-conventions.test.mjs tests/functional/atlas-cowork.test.mjs tests/functional/gui3-conventions.test.mjs tests/functional/aesthetics.test.mjs tests/functional/ui-review.test.mjs",
+    "test": "node tools/repository/package-workflow.mjs check && node --test tools/repository/package-workflow.test.mjs tools/repository/doctor.test.mjs tests/functional/repository-layout.test.mjs tests/functional/inside-pages-atlas.test.mjs tests/functional/atlas-conventions.test.mjs tests/functional/atlas-cowork.test.mjs tests/functional/gui3-conventions.test.mjs tests/functional/aesthetics.test.mjs tests/functional/ui-review.test.mjs tests/functional/plugins.test.mjs",
     "cowork:receipt": "node tools/cowork/cloud-verify-receipt.mjs",
     "cowork:gate": "node tools/cowork/atlas-gate.mjs",
     "verify:release": "node tools/repository/run-python.mjs tools/repository/verify-release.py",

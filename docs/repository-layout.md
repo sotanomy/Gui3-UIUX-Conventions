@@ -21,6 +21,8 @@ As of `v0.14.0`, `Gui3-UIUX-Conventions` enforces a strict **10-directory top-le
 
 - `.agent/CONSTITUTION.md` — Ten binding constitutional laws (`GUI3-LAW-001..010`, `GOV-COV-001`).
 - `.claude/` — Claude Code `/solo` skills and `github-multiagent-plugin` runtime.
+- `.claude-plugin/` — Claude Code and Copilot plugin marketplace (`marketplace.json`) for `tools/plugins/gui3/`.
 - `.codex/` — Codex agent configuration.
+- `.cursor-plugin/` — Cursor plugin marketplace (`marketplace.json`) for `tools/plugins/gui3/`.
 - `.devcontainer/` — Reproducible container environment.
 - `.github/` — GitHub Actions CI/Pages/Autoland workflows and `.github/gdrive-sync.json` zero-POST `PATCH` Drive slot map.
