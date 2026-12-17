@@ -22,14 +22,16 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 const ENGINES = (process.env.GUI3_ATLAS_ENGINES || "chromium,firefox").split(",").map(s => s.trim()).filter(Boolean);
 const VERSION = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
 // The Workbench Base atlas also carries the IDE layout (?layout=ide): each of its views, dark and light, gets the same checks
-// plus the shape the view promises (Panel views side by side, two editor groups, the Side Bar hidden).
+// plus the shape the view promises (Panel views side by side, two editor groups, the Side Bar hidden, one rail with a view strip).
 const IDE_ROUTES = [
   { view: "", theme: "dark-2026" },
   { view: "panel-split", theme: "dark-2026" },
   { view: "groups", theme: "dark-2026" },
   { view: "collapsed", theme: "dark-2026" },
+  { view: "nested", theme: "dark-2026" },
   { view: "", theme: "light-2026" },
   { view: "panel-split", theme: "light-2026" },
+  { view: "nested", theme: "light-2026" },
 ].map(({ view, theme }) => ({
   route: `atlases/workbench-1150/?layout=ide${view ? `&view=${view}` : ""}&theme=${theme}`,
   name: `workbench-1150-ide-${view || "default"}-${theme}`,
@@ -122,6 +124,30 @@ for (const engine of ENGINES) {
             if (shape.groups !== (ide === "groups" ? 2 : 1)) problems.push(`IDE ${ide}: ${shape.groups} editor groups`);
             if (ide === "panel-split" && (shape.panelPanes.length !== 2 || shape.panelPanes[0] !== shape.panelPanes[1])) problems.push(`IDE split Panel: panes at tops ${shape.panelPanes.join(", ")}`);
             if (!shape.code || !shape.terminal) problems.push(`IDE ${ide}: code ${shape.code}, terminal ${shape.terminal}`);
+            if (ide === "nested") {
+              // N07 under the host rail: no second vertical rail, one view strip of 28 px buttons, and the
+              // Activity Bar picks the family the strip belongs to.
+              const strip = () => page.evaluate(() => {
+                const row = document.querySelector(".gui3-ide-nested .gui3-nested-strip");
+                return {
+                  rails: document.querySelectorAll(".gui3-nested-primary").length,
+                  strips: document.querySelectorAll(".gui3-nested-strip").length,
+                  label: row?.getAttribute("aria-label") ?? "",
+                  sizes: [...(row?.querySelectorAll(".gui3-nested-action") ?? [])].map(b => Math.round(b.getBoundingClientRect().height)),
+                };
+              });
+              const first = await strip();
+              if (first.rails !== 0) problems.push(`IDE nested: ${first.rails} extra vertical rails`);
+              if (first.strips !== 1 || first.label !== "Explorer views") problems.push(`IDE nested: ${first.strips} strips, "${first.label}"`);
+              if (!first.sizes.length || first.sizes.some(h => h !== 28)) problems.push(`IDE nested: strip buttons ${first.sizes.join(", ")} px high`);
+              const run = page.locator('[id="workbench.parts.activitybar"] [aria-label^="Run and Debug"]').first();
+              if (await run.count()) {
+                await run.click();
+                const after = await strip();
+                if (after.label !== "Run and Debug views") problems.push(`IDE nested: Run and Debug opened "${after.label}"`);
+                await page.locator('[id="workbench.parts.activitybar"] [aria-label^="Explorer"]').first().click();
+              }
+            }
           }
           const frames = await page.locator(".gui3-root.g3af-frame").count();
           if (frames !== 1) problems.push(`${frames} .gui3-root.g3af-frame mounts`);

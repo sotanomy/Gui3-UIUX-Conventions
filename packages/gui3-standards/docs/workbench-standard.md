@@ -9,6 +9,7 @@ Review an implemented view using the [professional desktop checklist](pro-deskto
 | User needs to… | Put it here | Ownership and behavior |
 | --- | --- | --- |
 | Switch to a family of views | Activity Bar | One recognizable icon and accessible container name. Activating it reveals its sidebar. A frequently used command belongs in its view toolbar. |
+| Switch between the views of one family | View strip at the top of its sidebar | Only through the N07 `NestedActivityBar`, and only for a family with two or more views. See [Nest views under an Activity Bar item](#nest-views-under-an-activity-bar-item). |
 | Find a resource or move within hierarchy | Primary sidebar | Container title, collapsible groups, then rows. The parent controls width; the list owns its scroll. Keep the active row visible when restoring the pane. |
 | Read, compare or edit a working set | Editor or editor group | Keep the data plane as wide as possible. Allocate the tab strip once at shell level. A local toolbar acts on the active dataset. A split can show the same resource with different view state. |
 | Inspect the current selection while working | Secondary sidebar or editor-local inspector | Bind the header and fields to the same selection ID as the central view. Preserve that selection on resize or dock changes. Give a pinned selection a visible identity and an unpin command. |
@@ -38,6 +39,24 @@ A labeled Activity Bar shows one short word under each icon, the way ClickUp, Po
 - **Stock containers:** in the bare workbench (atlas 00 shell) Source Control, Run and Debug and Remote Explorer read Source, Run and Remote.
 - **Kept icon-only:** Accounts and Manage at the bottom of the rail, and the rail when it moves to the top or bottom of the window.
 - **Not adopted:** a "More apps" overflow (Teams), AI and Docs entries (ClickUp), a workspace switcher above the rail (Slack) and wide labels beside the icon, which would take width from the 320 px Side Bar.
+
+## Nest views under an Activity Bar item
+
+A family can show its views one at a time instead of stacking them as collapsible panes. The `@gui3/containers` `NestedActivityBar` (N07) draws them as a horizontal view strip at the top of the family's sidebar: one icon button per pinned view, the selected view below it, and a chooser that lists every view with its shortcut and a pin. The IDE layout's Nested view (`?layout=ide&view=nested` in the Workbench Base atlas) shows it.
+
+| Part | Size | Token |
+| --- | --- | --- |
+| Strip row | 35 px high, under the sidebar title | `--gui3-view-title-height` |
+| View button | 28 × 28 px, the whole button is the hit area | `--gui3-control-height` |
+| Icon | 16 px | `--gui3-icon-size` |
+| Gap and inset | 2 px | `--gui3-space-1` |
+| Selected view | inactive-selection fill and a 2 px line under the button | `--gui3-selection-inactive-bg`, `--gui3-activity-indicator-width` |
+
+- **One vertical rail:** the window keeps a single Activity Bar. In a workbench, set `primaryRail="host"` and feed the active Activity Bar item to `state.activeGroupId`, so the host's rail picks the family and the strip picks the view. A standalone page with no host rail renders the component's own rail (`primaryRail="render"`) and then shows no other Activity Bar.
+- **When to use it:** the family has two or more views that each need the sidebar's full height and that users switch between rather than read together, such as Files, Open Editors, Outline and Timeline, or Variables, Watch, Call Stack and Breakpoints.
+- **When not to:** a family with one view opens that view directly, with no strip (Search and Plugins in the Nested view). Views that users read side by side stay stacked panes. Commands go in the view toolbar, never in the strip.
+- **Use the component:** draw the strip only with `NestedActivityBar`, never a hand-made second icon row, so roving focus, the overflow chooser, pins and the saved per-family view come with it.
+- **Not adopted:** a second vertical rail beside the Activity Bar, a view strip above the editor or in the Panel, and labels in the strip; each button's name is its tooltip and accessible name.
 
 ## Size the owned content
 
