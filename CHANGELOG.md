@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.17.0 · Review a UI from HTML, a URL, source or a screenshot, and one GUI3 plugin for Claude Code, Cursor and Copilot
+
+- **UI review** (#248). `npm run -s ui-review` reviews a UI against the GUI3 conventions and gives a verdict, a short fix list and findings with rule ids. Source and HTML get the `suggest` rules with severities plus the aesthetic ramps; `--render` measures control, row and toolbar heights, accent buttons, cards, shadows, type, sideways scroll at 320 px, focus and axe in Playwright; an image gets its size and a fifteen-item visual rubric for the model to answer. `.claude/skills/gui3-ui-review/` tells Claude how to use it, the Glean agent's generated **Review UI** skill replaces `suggest-convention-fixes`, and `glean --out <dir> --model <id>` pins the Glean agent to a model. `npm run verify:ui-review` runs the render path in the browser suites.
+- **GUI3 plugin for Claude Code, Cursor and GitHub Copilot** (#249). `tools/plugins/gui3/` is one plugin folder that Claude Code (`.claude-plugin`), Cursor (`.cursor-plugin`) and GitHub Copilot (Claude layout, `.github/plugin`) load, with four skills that are also slash commands: `/gui3-review`, `/gui3-rules`, `/gui3-tokens` and `/gui3-example`. Each carries its rules, so it works in any project; with a GUI3 checkout (the workspace or `GUI3_CONVENTIONS_HOME`) it runs the measured checks too. `conventions plugins --write|--check` generates the plugin and its marketplaces from the same rules as the CLI and the Glean agent, and a test keeps them current.
+- Root `package.json`, `atlases/catalog.json` and the atlas suite are 0.17.0; the `@gui3/*` packages keep their versions.
+
 ## v0.16.1 · Activity Bar labels that fit, square labeled tiles and aesthetic rules on VS Code values
 
 - **Every Activity Bar label fits its tile** (#244). Labels are one short word that fits the 56 px tile, so none is cut off with an ellipsis; the full title stays in each item's accessible name and tooltip. Atlas 19 reads Menus, Popups and Status, set per family in the catalog, and eleven labels in atlases 02, 03, 05, 06, 09, 10, 12, 15 and 17 and the stock Extensions item (now Plugins) are shorter. The browser suite opens every atlas with `?labels=1` and fails when a label is wider than its box; the static check allows 8 characters.

@@ -1,11 +1,16 @@
-# GUI3 UI/UX Conventions — `v0.16.1`
+# GUI3 UI/UX Conventions — `v0.17.0`
 
-[![Release v0.16.1](https://img.shields.io/badge/release-v0.16.1-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.16.1)
+[![Release v0.17.0](https://img.shields.io/badge/release-v0.17.0-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.17.0)
 [![Live GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-21%20atlases-16825d)](https://sotanomy.github.io/Gui3-UIUX-Conventions/)
 [![Monorepo Layout](https://img.shields.io/badge/Root%20Layout-10%20directories-0969da)](./docs/repository-layout.md)
 [![Inside pages](https://img.shields.io/badge/Inside%20pages-one%20standard-6f42c1)](./packages/gui3-standards/docs/inside-pages.md)
 
 GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 `@gui3/*` packages and 21 separate atlases. Each atlas is its own Vite + React + TypeScript app under `atlases/apps/*`, built into one offline HTML file under `atlases/dist/`, and mounted in the same VS Code 1.150.0 workbench (`@gui3/atlas-framework/workbench-1150`).
+
+## What changed in v0.17.0
+
+- **Review a UI.** `npm run -s ui-review -- <file|image>` reviews HTML, CSS or TSX source or a screenshot against the GUI3 conventions and gives a verdict, a short fix list and findings with rule ids. `--render` also opens a file or URL in Chromium at 960 and 320 px and measures control and row heights, accent buttons, type, sideways scroll, focus and axe. Claude uses it through `.claude/skills/gui3-ui-review/`, and the Glean agent has a Review UI skill.
+- **One plugin for Claude Code, Cursor and GitHub Copilot.** `tools/plugins/gui3/` packs the rules with the slash commands `/gui3-review`, `/gui3-rules`, `/gui3-tokens` and `/gui3-example`. It works in any project and runs the measured checks when a GUI3 checkout is present. `npm run -s conventions -- plugins --check` keeps it in step with the rules.
 
 ## What changed in v0.16.1
 
@@ -18,7 +23,7 @@ GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 
 - **One atlas list.** `atlases/catalog.json` names every atlas once: number, title, route, bundle file, package and version. The shell, the build script, the Pages bundle and the Suite Directory all read it, so titles, numbers and versions match everywhere.
 - **One page standard.** Every atlas page now follows the [inside-page standard](./packages/gui3-standards/docs/inside-pages.md): a toolbar, a data plane that fills the editor, an optional readout, at most one primary button, token sizes and theme colours only. The page kit moved from the Inside Pages atlas into `packages/gui3-atlas-framework/core/inside-page/` so every atlas uses the same components.
 - **Labeled Activity Bar.** Each atlas's activity items are its Activity Bar and swap the Side Bar to their own list. Labels under the icons switch on from the rail menu, View > Appearance or `?labels=1`; atlases 03 and 19 show them by default.
-- **Conventions command.** `npm run -s conventions -- find|rule|ask|suggest|example|tokens` answers from the repository's own rules with `path:line`. Claude uses it through `.claude/skills/gui3-conventions/`, and `tools/glean/` holds a Glean agent built on it. `tools/plugins/gui3/` packs the same rules as a plugin for Claude Code, Cursor and GitHub Copilot, with the slash commands `/gui3-review`, `/gui3-rules`, `/gui3-tokens` and `/gui3-example`.
+- **Conventions command.** `npm run -s conventions -- find|rule|ask|suggest|example|tokens` answers from the repository's own rules with `path:line`. Claude uses it through `.claude/skills/gui3-conventions/`, and `tools/glean/` holds a Glean agent built on it.
 - **Checks that hold it.** `npm test` runs `tests/functional/atlas-conventions.test.mjs` (catalog, no literal font sizes, pixel classes or hex colours, every atlas on the kit). `npm run verify:atlas-render` renders every tab of every atlas in Node. Repository checks also runs the Chromium and Firefox suites on every pull request.
 
 ## Repository layout (`npm run verify:layout`)
