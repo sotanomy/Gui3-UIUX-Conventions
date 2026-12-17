@@ -920,7 +920,35 @@ The repository command that gathers the same passages is \`${CLI} ask "<question
   },
   "review-ui": {
     description: "Evaluate and validate a UI against the GUI3 conventions and recommend what to fix first: pasted HTML, CSS or React code, a screenshot or image of a page, or a planned page. Use when someone asks to review, check, validate, rate, critique or improve a UI, or asks whether it follows GUI3.",
-    body: () => `# Review a UI against the GUI3 conventions
+    body: () => reviewBody("glean"),
+  },
+  "example-html-page": {
+    description: "Give a working example HTML page that follows the GUI3 inside-page standard: a dense register table with toolbar, inspector, readout line and an export dialog. Use when someone asks for a GUI3 example, template or starting page.",
+    body: () => `# Give a GUI3 example HTML page
+
+Start from the page below and change only the content (names, columns, fields) to fit the request. Keep the structure, the classes and every \`var(--gui3-*)\` role. Do not add literal pixel sizes, hex colors, cards, a page heading, a centred column or a second primary button.
+
+The page needs the @gui3/tokens stylesheet: tell the user to inline \`packages/gui3-tokens/dist/tokens.css\` where the comment says (or run \`${CLI} example table\` in the repository, which writes the page with the stylesheet already inlined and runs offline).
+
+\`\`\`html
+${example("table", { tokens: "link" }).trim()}
+\`\`\`
+`,
+  },
+};
+
+/**
+ * The Review UI steps, shared by the Glean agent (no shell, company search) and the coding-agent plugin (a shell, and
+ * the GUI3 tools when a checkout is at hand).
+ */
+function reviewBody(host) {
+  const link = host === "glean"
+    ? "- **A link to a page**: you can't render it. If company search finds the page's HTML or source file (for a GUI3 atlas, under atlases/ in the repository), do step 2 on it and say you reviewed the source, not the rendered page. Otherwise ask for a screenshot of the page in a pane about 960 px wide, or its HTML. A GUI3 atlas page is itself a reference example; say so."
+    : "- **A link to a page**: with the tools, run the review with `--render`. Without them, fetch the page's HTML if you can and do step 2 on it, saying you reviewed the source, not the rendered page; ask for a screenshot of the page in a pane about 960 px wide for step 3.";
+  const tail = host === "glean"
+    ? `Someone with the repository checked out can measure a page in Chromium with \`${REVIEW_CLI} <file|url> --render\`; mention it only when they ask how to check it themselves.\n`
+    : "";
+  return `# Review a UI against the GUI3 conventions
 
 Follow these steps in order. Cite only the rule IDs and paths written here or found in the GUI3 sources; never invent a rule or a value.
 
@@ -929,12 +957,12 @@ Follow these steps in order. Cite only the rule IDs and paths written here or fo
 - **Code** (HTML, CSS, TSX or TS pasted or attached): do step 2.
 - **A screenshot or image** of a UI: do step 3.
 - **Both**: do steps 2 and 3.
-- **A link to a page**: you can't render it. If company search finds the page's HTML or source file (for a GUI3 atlas, under atlases/ in the repository), do step 2 on it and say you reviewed the source, not the rendered page. Otherwise ask for a screenshot of the page in a pane about 960 px wide, or its HTML. A GUI3 atlas page is itself a reference example; say so.
+${link}
 - **A page not built yet**: give the page anatomy (toolbar, data plane, inspector, readout line), Dense density and the five to eight checklist items that matter most for it, each with its "prefer" text. Then stop.
 
 ## 2. Check code line by line
 
-Check every item. Record each finding as: severity, line, what is wrong, the fix, the rule ID. Also report anything else that breaks a rule in the GUI3 sources (for example a label not tied to its control), citing that rule; mark it minor unless the rule says otherwise.
+Check every item. Record each finding as: severity, where (a line, or "whole file" for something missing), what is wrong, the fix, the rule ID. Also report anything else that breaks a GUI3 rule (for example a label not tied to its control), citing the closest checklist item or law ID named here; mark it minor unless the rule says otherwise.
 
 ${LINT_RULES.map((r) => `- **${r.id}** [${SOURCE_SEVERITY[r.id] ?? "minor"}] (${r.refs.join(", ")}): ${r.fix}`).join("\n")}
 - **aesthetic ramps** [minor; a literal drop shadow is major] (aesthetics-spacing-rhythm, aesthetics-corner-radius, aesthetics-type, aesthetics-elevation): literal spacing is one of ${SPACING_RAMP.join(", ")} px; radius one of ${RADIUS_RAMP.join(", ")} px or a circle; font weight 400 or 600; no letter spacing; drop shadows only from an elevation token on overlays.
@@ -973,23 +1001,8 @@ ${VISUAL_RUBRIC.map((r) => `- **${r.id}** [${r.severity}] (${r.refs.join(", ")})
 
 Recommend the desktop direction only: dense rows, small exact controls, a label column, commands in the toolbar. Never recommend bigger buttons, cards, hero headings, a centred column or more whitespace.
 
-Someone with the repository checked out can measure a page in Chromium with \`${REVIEW_CLI} <file|url> --render\`; mention it only when they ask how to check it themselves.
-`,
-  },
-  "example-html-page": {
-    description: "Give a working example HTML page that follows the GUI3 inside-page standard: a dense register table with toolbar, inspector, readout line and an export dialog. Use when someone asks for a GUI3 example, template or starting page.",
-    body: () => `# Give a GUI3 example HTML page
-
-Start from the page below and change only the content (names, columns, fields) to fit the request. Keep the structure, the classes and every \`var(--gui3-*)\` role. Do not add literal pixel sizes, hex colors, cards, a page heading, a centred column or a second primary button.
-
-The page needs the @gui3/tokens stylesheet: tell the user to inline \`packages/gui3-tokens/dist/tokens.css\` where the comment says (or run \`${CLI} example table\` in the repository, which writes the page with the stylesheet already inlined and runs offline).
-
-\`\`\`html
-${example("table", { tokens: "link" }).trim()}
-\`\`\`
-`,
-  },
-};
+${tail}`;
+}
 
 /** Every @gui3/tokens role name, grouped, for agents that can't run `tokens`. */
 function tokenRoleList() {
@@ -1087,6 +1100,185 @@ export function gleanFiles({ model } = {}) {
   return files;
 }
 
+// ---------------------------------------------------------------------------------------------- plugins
+
+// One plugin folder serves Claude Code (.claude-plugin), Cursor (.cursor-plugin) and GitHub Copilot, which reads the
+// Claude Code layout. Each skill is also a slash command, so the plugin needs no commands/ folder.
+export const PLUGIN_DIR = "tools/plugins/gui3";
+const PLUGIN = "gui3";
+const PLUGIN_MARKETPLACE = "gui3-uiux-conventions";
+const PLUGIN_DESCRIPTION =
+  "GUI3 desktop UI conventions: review a page, file or screenshot with a verdict and fixes, look up rules and token roles, and start from an example page.";
+
+/** How a plugin skill finds the GUI3 command line tools, which live in a checkout of this repository. */
+const PLUGIN_TOOLS = `## The GUI3 tools
+
+The measured checks run from a checkout of the GUI3 repository (${REPO_URL}). They need Node 22.13 or newer and nothing installed. Check these two folders in order; the first that exists is called TOOLS below:
+
+1. \`tools/conventions\` in the workspace, when you are in the GUI3 repository
+2. \`$GUI3_CONVENTIONS_HOME/tools/conventions\`, when the user set that variable to a checkout
+
+If neither exists, or you can't run commands, work from the rules in this skill and say under "Not checked" that the measured checks did not run. Don't clone or install anything unless the user asks. Tell them once that a checkout and \`GUI3_CONVENTIONS_HOME\` turn the measured checks on.`;
+
+/** Where the user's request sits: Claude Code substitutes $ARGUMENTS, other hosts pass the text after the command. */
+const pluginRequest = (what) => `The ${what} is: $ARGUMENTS
+
+If that line is empty or still reads \`$ARGUMENTS\`, take the ${what} from what the user wrote after the command or in their message.`;
+
+const PLUGIN_SKILLS = {
+  "gui3-review": {
+    description:
+      "Review a UI against the GUI3 desktop conventions and say what to fix first, with a verdict. Use for an HTML file, a page URL, TSX or CSS code, a screenshot or image of a UI, or a planned page, when someone asks to review, check, validate, rate, critique or improve it, or asks whether it follows GUI3.",
+    hint: "<file.html|url|file.tsx|image.png>",
+    body: () => `# GUI3 UI review
+
+${pluginRequest("UI to review")}
+
+${PLUGIN_TOOLS}
+
+With TOOLS, run \`node TOOLS/ui-review.mjs <target>\` and add \`--render\` for an HTML file or a URL. It prints findings with severities, a machine verdict and, for a screenshot or a rendered page, the screenshots and the visual rubric. Use its findings for step 2 and open every screenshot it lists for step 3. If \`--render\` stops with "needs Playwright", run it again without \`--render\` and say the rendered checks did not run. Pasted code goes to a file first (\`/tmp/review.html\`, \`.tsx\` or \`.css\`).
+
+Without TOOLS, do every step below by hand.
+
+${reviewBody("agent").replace(/^# .*\n\n/, "")}`,
+  },
+  "gui3-rules": {
+    description:
+      "Find and quote the GUI3 rule, checklist item, law, token or atlas that answers a desktop UI question, with its source. Use when someone asks what the GUI3 convention is for a control, size, spacing, color, layout, density, keyboard or focus behavior, or asks how or why GUI3 does something.",
+    hint: "<question, rule id or words>",
+    body: () => {
+      const { sections, checklist, laws } = digest();
+      return `# GUI3 rules
+
+${pluginRequest("question or rule")}
+
+${PLUGIN_TOOLS}
+
+With TOOLS, answer from the command's output, never from memory:
+
+| The user wants | Run |
+| --- | --- |
+| the rule for a topic ("toolbar height", "empty state") | \`node TOOLS/gui3-conventions.mjs find <words>\` |
+| one rule in full (\`page-density\`, \`LAW-4\`, \`control-height\`, atlas \`19\`) | \`node TOOLS/gui3-conventions.mjs rule <id>\` |
+| an answer that needs several passages | \`node TOOLS/gui3-conventions.mjs ask "<question>"\` |
+| the rules for a page not built yet | \`node TOOLS/gui3-conventions.mjs suggest --describe "<page>"\` |
+
+Without TOOLS, answer from the digest below and the sources it names (in ${REPO_URL}).
+
+## How to answer
+
+- Lead with the answer, then the reason from the rule. Give exact values with their token role ("24 px in Dense, \`var(--gui3-control-height)\`").
+- Cite each rule by checklist item ID, law ID or source path. Mark anything you inferred rather than read. If the rules don't cover it, say so and name the closest rule; never invent a value, token or rule.
+- GUI3 pages are desktop applications, not web pages: dense rows, small exact controls, a label column, menus and keys. Never suggest big padded buttons, hero headings, cards, a centred maximum-width column or utility-CSS spacing.
+- For token roles and their values use the gui3-tokens skill; to review a UI use gui3-review.
+
+## Inside pages
+
+${sections}
+
+## Checklist items (prefer)
+
+${checklist}
+
+## The ten laws
+
+${laws}
+`;
+    },
+  },
+  "gui3-tokens": {
+    description:
+      "List GUI3 @gui3/tokens roles with their values at each density, so code uses var(--gui3-*) roles instead of literal sizes and colors. Use when someone asks which token to use, how tall or wide something is, or what a --gui3-* role is worth.",
+    hint: "[filter, e.g. row, toolbar, focus]",
+    body: () => {
+      const { registry, version } = loadTokens();
+      const rows = registry.tokens.map((t) => `| \`${t.css}\` | ${t.group} | ${tokenValues(t).replace(/\|/g, "\\|")} | ${(t.description ?? "").replace(/\|/g, "\\|")} |`);
+      return `# GUI3 token roles
+
+${pluginRequest("filter")}
+
+${PLUGIN_TOOLS}
+
+With TOOLS, run \`node TOOLS/gui3-conventions.mjs tokens <filter>\` (add \`--group density\`, \`layout\`, \`type\` or \`palette\` to narrow it). Without TOOLS, use the table below.
+
+In the table, the first value is the default (Compact for sizes, the light theme for colors), and the bracket holds the other densities or themes. Answer with the role and its value at each density ("\`--gui3-table-row-height\`: 24 px in Dense, 32 in Compact, 36 in Comfortable, 44 in Touch"). In code, write the role (\`var(--gui3-table-row-height)\`), never the number. If no role fits, say so; never invent a \`--gui3-*\` name.
+
+## @gui3/tokens ${version}
+
+| Role | Group | Value (by density or theme) | Use |
+| --- | --- | --- | --- |
+${rows.join("\n")}
+`;
+    },
+  },
+  "gui3-example": {
+    description:
+      "Give a working example HTML page that follows the GUI3 inside-page standard: a dense register table with toolbar, inspector, readout line and an export dialog, or a form. Use when someone asks for a GUI3 example, template or starting page.",
+    hint: "[what the page is for]",
+    body: () => `# GUI3 example page
+
+${pluginRequest("page to start")}
+
+${PLUGIN_TOOLS}
+
+With TOOLS, run \`node TOOLS/gui3-conventions.mjs example table --out <file>.html\` (or \`example form\`; add \`--density compact\` or \`--theme dark\` when asked). It writes a standalone page with the token stylesheet inlined. Then change only the content to fit the request.
+
+Without TOOLS, start from the page below; it is the table page, and its inspector rows are the pattern for a form. Change only the content (names, columns, fields); keep the structure, the classes and every \`var(--gui3-*)\` role. Do not add literal pixel sizes, hex colors, cards, a page heading, a centred column or a second primary button. The page links \`tokens.css\`: the user copies \`packages/gui3-tokens/dist/tokens.css\` from a checkout, or their own @gui3/tokens, beside it.
+
+\`\`\`html
+${example("table", { tokens: "link" }).trim()}
+\`\`\`
+`,
+  },
+};
+
+const pluginInstall = () => `# GUI3 plugin for Claude Code, Cursor and GitHub Copilot
+
+Written by \`${CLI} plugins --write\` (edit the generator, not these files).
+
+The plugin adds four slash commands. Each is a skill, so the agent also uses it on its own when a request fits.
+
+| Command | What it does |
+| --- | --- |
+${Object.entries(PLUGIN_SKILLS).map(([n, s]) => `| \`/${n} ${s.hint}\` | ${s.description.split(". ")[0]}. |`).join("\n")}
+
+In Claude Code the commands carry the plugin name: \`/${PLUGIN}:gui3-review\`.
+
+## Install
+
+| Host | Steps |
+| --- | --- |
+| Claude Code | \`/plugin marketplace add sotanomy/Gui3-UIUX-Conventions\`, then \`/plugin install ${PLUGIN}@${PLUGIN_MARKETPLACE}\` |
+| GitHub Copilot CLI | \`copilot plugin marketplace add sotanomy/Gui3-UIUX-Conventions\`, then \`copilot plugin install ${PLUGIN}@${PLUGIN_MARKETPLACE}\` |
+| VS Code (Copilot) | Add \`"chat.plugins.marketplaces": ["sotanomy/Gui3-UIUX-Conventions"]\` to your settings, then install **${PLUGIN}** from the plugins list |
+| Cursor | An admin imports this repository as a team marketplace (Dashboard, Plugins, New marketplace, Import from a repository); or copy this folder to \`~/.cursor/plugins/local/${PLUGIN}\` and reload the window |
+
+The marketplace files are \`.claude-plugin/marketplace.json\` (Claude Code, and Copilot), \`.github/plugin/marketplace.json\` (Copilot) and \`.cursor-plugin/marketplace.json\` (Cursor) at the repository root.
+
+## Measured checks
+
+The skills carry the rules, so they work in any project. The measured checks (source rules, browser measurements, token lookups) run from a checkout of this repository: inside it they run as they are; elsewhere, set \`GUI3_CONVENTIONS_HOME\` to the checkout. They need Node 22.13 or newer; \`--render\` also needs \`npm ci\` and \`npx playwright install chromium\` in the checkout.
+`;
+
+/** Every file of the plugin and its marketplaces, as repository path -> content. */
+export function pluginFiles() {
+  const json = (o) => `${JSON.stringify(o, null, 2)}\n`;
+  const meta = { name: PLUGIN, description: PLUGIN_DESCRIPTION, author: { name: "sotanomy" }, homepage: PAGES_URL, repository: REPO_URL, keywords: ["gui3", "ui-review", "desktop-ui", "design-system", "vscode"] };
+  const marketplace = (source) => json({ name: PLUGIN_MARKETPLACE, owner: { name: "sotanomy" }, metadata: { description: "GUI3 UIUX Conventions plugins" }, plugins: [{ name: PLUGIN, source, description: PLUGIN_DESCRIPTION }] });
+  const files = {
+    [`${PLUGIN_DIR}/.claude-plugin/plugin.json`]: json({ ...meta, displayName: "GUI3 UIUX Conventions" }),
+    [`${PLUGIN_DIR}/.cursor-plugin/plugin.json`]: json(meta),
+    [`${PLUGIN_DIR}/README.md`]: pluginInstall(),
+    ".claude-plugin/marketplace.json": marketplace(`./${PLUGIN_DIR}`),
+    ".github/plugin/marketplace.json": marketplace(`./${PLUGIN_DIR}`),
+    ".cursor-plugin/marketplace.json": marketplace(PLUGIN_DIR),
+  };
+  for (const [name, s] of Object.entries(PLUGIN_SKILLS)) {
+    files[`${PLUGIN_DIR}/skills/${name}/SKILL.md`] = `---\nname: ${name}\ndescription: ${s.description}\nargument-hint: "${s.hint}"\n---\n\n${s.body()}`;
+  }
+  return files;
+}
+
 // ---------------------------------------------------------------------------------------------- CLI
 
 const BOOLEAN_FLAGS = new Set(["json", "strict", "link-tokens", "write", "check", "help", "rules"]);
@@ -1116,6 +1308,7 @@ const HELP = `GUI3 UIUX conventions: query, ask, suggest and example commands.
   tokens [filter] [--group density|layout|type|palette|...]   token roles with their values
   glean --write | --check       write or check the Glean agent folder (${GLEAN_DIR})
   glean --out <dir> [--model <set id>]   write a copy to import, with the Glean model pinned (e.g. Claude Sonnet)
+  plugins --write | --check     write or check the Claude Code, Cursor and Copilot plugin (tools/plugins/gui3)
   (review a page, a URL or a screenshot: ${REVIEW_CLI} --help)
 
 Add --json to any command for machine-readable output.`;
@@ -1249,6 +1442,19 @@ export function run(argv, { stdin = "" } = {}) {
       const stale = Object.entries(files).filter(([p, c]) => !existsSync(join(dir, p)) || readFileSync(join(dir, p), "utf8") !== c).map(([p]) => p);
       if (stale.length) return { code: 1, out: `Stale Glean agent files: ${stale.join(", ")}. Run: ${CLI} glean --write` };
       return { code, out: `${GLEAN_DIR} is current (${Object.keys(files).length} files).` };
+    }
+    case "plugins": {
+      const files = pluginFiles();
+      if (args.write) {
+        for (const [p, c] of Object.entries(files)) {
+          mkdirSync(dirname(join(ROOT, p)), { recursive: true });
+          writeFileSync(join(ROOT, p), c);
+        }
+        return { code, out: `Wrote ${Object.keys(files).length} plugin files (${PLUGIN_DIR} and the marketplaces).` };
+      }
+      const stale = Object.entries(files).filter(([p, c]) => !existsSync(join(ROOT, p)) || readFileSync(join(ROOT, p), "utf8") !== c).map(([p]) => p);
+      if (stale.length) return { code: 1, out: `Stale plugin files: ${stale.join(", ")}. Run: ${CLI} plugins --write` };
+      return { code, out: `${PLUGIN_DIR} and its marketplaces are current (${Object.keys(files).length} files).` };
     }
     case undefined:
     case "help":
