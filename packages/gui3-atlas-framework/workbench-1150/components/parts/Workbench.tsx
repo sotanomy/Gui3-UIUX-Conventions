@@ -131,7 +131,41 @@ export interface WorkbenchAtlasExtensionProps {
   tabOpenRequest?: number;
   /** Opt-in: reports the active editor tab whenever it changes, closes included. */
   onActiveEditorTabChange?: (tabId: string | null) => void;
+  /** Opt-in: starting layout, merged over the 1.150 default (for example a hidden Side Bar or an open Panel). */
+  initialLayout?: Partial<ShellLayoutState>;
+  /** Opt-in: the Explorer's workspace tree. */
+  initialTreeData?: TreeNodeItem[];
+  /** Opt-in: the Explorer's workspace folder name. */
+  workspaceTitle?: string;
+  /** Opt-in: starting editor grid, for atlases that open with several editor groups. */
+  initialEditorGrid?: EditorGridNode;
+  /** Opt-in: the group that starts active; defaults to the first group of the grid. */
+  initialActiveGroupId?: string;
+  /** Opt-in: starting Status Bar entries. */
+  initialStatusEntries?: StatusBarEntry[];
+  /** Opt-in: body for stock view panes, keyed by pane id. The pane keeps its header, actions and place. */
+  customPaneSlots?: Record<string, React.ReactNode>;
+  /** Opt-in: the Panel view container that starts active. */
+  initialPanelContainerId?: string;
+  /** Opt-in: views that start in another container, in order, as if the user had dragged them there. */
+  initialPaneMoves?: Array<{ paneId: string; containerId: string }>;
 }
+
+const applyInitialPanes = (
+  panes: ViewPaneDescriptor[],
+  workspaceTitle: string | undefined,
+  moves: Array<{ paneId: string; containerId: string }> | undefined
+): ViewPaneDescriptor[] => {
+  let next = workspaceTitle
+    ? panes.map((p) => (p.id === 'vp-workspace-tree' ? { ...p, title: workspaceTitle } : p))
+    : panes;
+  for (const move of moves ?? []) {
+    const pane = next.find((p) => p.id === move.paneId);
+    if (!pane) continue;
+    next = [...next.filter((p) => p.id !== move.paneId), { ...pane, containerId: move.containerId, expanded: true }];
+  }
+  return next;
+};
 
 const buildCustomSidebarState = (
   custom: CustomSidebarContainer[] | undefined,
@@ -178,18 +212,28 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
     ...(extProps.initialTheme ? { theme: extProps.initialTheme } : {}),
     ...(extProps.customAuxSlot ? { auxBarVisible: true } : {}),
     ...(extProps.initialActivityBarLabels ? { activityBarLabels: true, activityBarCompact: false } : {}),
+    ...(extProps.initialLayout ?? {}),
   }));
   const [previewTheme, setPreviewTheme] = useState<ThemeId | null>(null);
 
-  const [initialSidebarState] = useState(() =>
-    buildCustomSidebarState(
+  const [initialSidebarState] = useState(() => {
+    const built = buildCustomSidebarState(
       extProps.customSidebarContainers,
       extProps.auxTitle
         ? INITIAL_VIEW_CONTAINERS.map((vc) => (vc.id === 'aux-chat' ? { ...vc, title: extProps.auxTitle! } : vc))
         : INITIAL_VIEW_CONTAINERS,
-      INITIAL_VIEW_PANES
-    )
-  );
+      applyInitialPanes(INITIAL_VIEW_PANES, extProps.workspaceTitle, extProps.initialPaneMoves)
+    );
+    // Like Code-OSS, a container whose only view moved away leaves the tab strip.
+    const emptied = new Set(
+      (extProps.initialPaneMoves ?? [])
+        .map((m) => INITIAL_VIEW_PANES.find((p) => p.id === m.paneId)?.containerId)
+        .filter((id): id is string => Boolean(id) && !built.panes.some((p) => p.containerId === id))
+    );
+    return emptied.size === 0
+      ? built
+      : { ...built, containers: built.containers.map((vc) => (emptied.has(vc.id) ? { ...vc, pinned: false } : vc)) };
+  });
   const [containers, setContainers] = useState<ViewContainerDescriptor[]>(initialSidebarState.containers);
   const [panes, setPanes] = useState<ViewPaneDescriptor[]>(initialSidebarState.panes);
   const [activeSidebarVc, setActiveSidebarVcRaw] = useState<string>(
@@ -236,17 +280,19 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
   useEffect(() => {
     onActiveSidebarContainerChange?.(activeSidebarVc);
   }, [activeSidebarVc, onActiveSidebarContainerChange]);
-  const [activePanelVc, setActivePanelVc] = useState<string>('panel-terminal');
+  const [activePanelVc, setActivePanelVc] = useState<string>(extProps.initialPanelContainerId || 'panel-terminal');
   const [activeAuxVc, setActiveAuxVc] = useState<string>('aux-chat');
 
   const [extSearchQuery, setExtSearchQuery] = useState<string>('');
   const [floatingDebugBar, setFloatingDebugBar] = useState<boolean>(false);
 
-  const [treeNodes, setTreeNodes] = useState<TreeNodeItem[]>(INITIAL_TREE_DATA);
+  const [treeNodes, setTreeNodes] = useState<TreeNodeItem[]>(extProps.initialTreeData ?? INITIAL_TREE_DATA);
   const [treeFindOpen, setTreeFindOpen] = useState<boolean>(false);
 
   const [editorGrid, setEditorGrid] = useState<EditorGridNode>(() =>
-    extProps.initialTabs && extProps.initialTabs.length > 0
+    extProps.initialEditorGrid
+      ? extProps.initialEditorGrid
+      : extProps.initialTabs && extProps.initialTabs.length > 0
       ? {
           type: 'leaf',
           id: 'group-1',
@@ -255,16 +301,25 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
         }
       : INITIAL_EDITOR_GRID
   );
-  const [activeGroupId, setActiveGroupId] = useState<string>('group-1');
+  const [initialFocus] = useState(() => {
+    if (!extProps.initialEditorGrid) return { groupId: 'group-1', tabId: 'tab-workbench' };
+    const leaves = collectLeaves(extProps.initialEditorGrid);
+    const leaf = leaves.find((l) => l.id === extProps.initialActiveGroupId) ?? leaves[0];
+    return { groupId: leaf?.id ?? 'group-1', tabId: leaf?.activeTabId ?? '' };
+  });
+  const [activeGroupId, setActiveGroupId] = useState<string>(initialFocus.groupId);
   const [closedTabsStack, setClosedTabsStack] = useState<EditorTab[]>([]);
   const [auxWindows, setAuxWindows] = useState<AuxiliaryEditorWindowDescriptor[]>([]);
-  const groupCounterRef = useRef<number>(2);
+  // New groups take the next free number, so a starting grid with several groups keeps unique ids.
+  const groupCounterRef = useRef<number>(
+    extProps.initialEditorGrid
+      ? Math.max(1, ...collectLeaves(extProps.initialEditorGrid).map((l) => Number(l.id.replace(/\D/g, '')) || 0)) + 1
+      : 2
+  );
   const untitledCounterRef = useRef<number>(1);
   const auxWindowCounterRef = useRef<number>(1);
 
-  const [navHistory, setNavHistory] = useState<Array<{ groupId: string; tabId: string }>>([
-    { groupId: 'group-1', tabId: 'tab-workbench' },
-  ]);
+  const [navHistory, setNavHistory] = useState<Array<{ groupId: string; tabId: string }>>([initialFocus]);
   const [navIndex, setNavIndex] = useState<number>(0);
 
   const [focusedPart, setFocusedPart] = useState<WorkbenchPartId | null>(null);
@@ -280,7 +335,7 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
   const [quickPrefix, setQuickPrefix] = useState<QuickInputPrefix>((extProps.initialQuickQuery as QuickInputPrefix) || '');
   const [customizeOpen, setCustomizeOpen] = useState<boolean>(false);
   const [dialog, setDialog] = useState<DialogRequest | null>(null);
-  const [statusEntries, setStatusEntries] = useState<StatusBarEntry[]>(INITIAL_STATUS_ENTRIES);
+  const [statusEntries, setStatusEntries] = useState<StatusBarEntry[]>(extProps.initialStatusEntries ?? INITIAL_STATUS_ENTRIES);
   const [syncSpinning, setSyncSpinning] = useState<boolean>(false);
   const [notifications, setNotifications] = useState<NotificationEntry[]>(INITIAL_NOTIFICATIONS);
   const [notifCenterOpen, setNotifCenterOpen] = useState<boolean>(false);
@@ -1965,6 +2020,7 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
     customAuxSlot: extProps.customAuxSlot,
     customPanelSlot: extProps.customPanelSlot,
     customContainerSlots: customContainerSlots,
+    customPaneSlots: extProps.customPaneSlots,
     layout: { ...layout, theme: effectiveThemeId },
     panes,
     showUicIds: layout.showUicIds,
