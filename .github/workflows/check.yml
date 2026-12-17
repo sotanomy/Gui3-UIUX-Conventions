@@ -66,6 +66,8 @@ jobs:
         run: npm run verify:workbench
       - if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         run: npm run verify:dom-journeys
+      - if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: npm run verify:ui-review
 
   build:
     name: Build and pack Tokens

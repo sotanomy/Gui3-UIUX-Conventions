@@ -27,6 +27,7 @@ For a question, start with `find`: its token hits carry the values at every dens
 | one rule in full (`page-density`, `LAW-4`, `control-height`, atlas `19`) | `rule <id>` | Give its prefer / avoid / verify text or value. Exit 1 means not found; it prints the closest ids. |
 | an answer to a question | `ask "<question>"` | Answer **only** from the printed passages and cite each `path:line`. If they do not answer it, say so. |
 | a review of a file or a snippet | `suggest <file>` or `echo '<html>' \| … suggest -` | List each finding with its line, fix and rule. `--strict` exits 1 when anything is found. `suggest --rules` lists what it checks. Add `--as page.tsx` for a piped TSX or CSS snippet. |
+| a verdict on a rendered page, a URL or a screenshot, or "how can this look better" | the `gui3-ui-review` skill | It measures the page in a browser and applies the visual rubric. |
 | advice before building a page | `suggest --describe "<what the page shows and does>"` | Give the anatomy, density and checklist items it prints, then offer `example`. |
 | an example HTML page | `example table` or `example form` | Add `--out <file>.html`. Options: `--density dense\|compact\|comfortable\|touch`, `--theme light\|dark\|hc-dark\|hc-light\|auto`, `--link-tokens`. |
 | token roles and values | `tokens [filter] [--group shell\|layout\|icon\|type\|density\|motion\|layer\|palette]` | Use the role name, never the value. |

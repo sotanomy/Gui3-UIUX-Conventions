@@ -16,7 +16,7 @@ Start cross-repository code discovery with `PYTHONPATH=. python3 tools/rag/rag_s
 
 With authenticated `gh`, the CLI can use the private search workflow when local service credentials are absent. The index and search workflows both read `GEMINI_API_KEY`, `ZILLIZ_TOKEN` and `ZILLIZ_URI` from **Settings → Secrets and variables → Actions → Secrets**. Record credential names and verification results only. Use targeted local searches for unindexed changes or when the service is unavailable. [Repository Actions secrets](https://github.com/duongtu-codex/Gui3-UIUX-Conventions/settings/secrets/actions) · [Search and credential setup](docs/code-search.md)
 
-For a GUI3 UI rule, a token value, a review of a page or a starting example page, run `npm run -s conventions -- find|rule|ask|suggest|example|tokens`. It answers from the standards, checklist, laws and tokens with `path:line` sources. [Conventions skill](.claude/skills/gui3-conventions/SKILL.md) · [Glean agent](tools/glean/README.md)
+For a GUI3 UI rule, a token value, a review of a page or a starting example page, run `npm run -s conventions -- find|rule|ask|suggest|example|tokens`. It answers from the standards, checklist, laws and tokens with `path:line` sources. To review an HTML file, a page URL or a screenshot and get a verdict with the fixes to make first, run `npm run -s ui-review -- <target> [--render]`. [Conventions skill](.claude/skills/gui3-conventions/SKILL.md) · [UI review skill](.claude/skills/gui3-ui-review/SKILL.md) · [Glean agent](tools/glean/README.md)
 
 ## Work on a package
 
