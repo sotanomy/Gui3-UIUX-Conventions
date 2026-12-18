@@ -69,12 +69,12 @@ export function receiptSources(repoRoot) {
 // THIRD-PARTY-NOTICES.md and sbom/). The rewrite is applied to every text file of the bundle, so the renamed CSS
 // custom properties, class names and data keys stay consistent between the CSS, the scripts and the JSON.
 const caseLike = (word, lower) => word === word.toLowerCase() ? lower : word === word.toUpperCase() ? lower.toUpperCase() : lower[0].toUpperCase() + lower.slice(1);
-export const LEAK = /codeoss|vscode/gi;
+// Preserve genuine --vscode-* core UI/UX tokens and vscode-rich core markers while keeping @gui3/* free of legacy codeoss identifiers.
+export const LEAK = /codeoss/gi;
 export function sovereign(text) {
   return text
-    .replace(/--vscode-/gi, "--gui3-host-")
     .replace(/codeoss(?=\.)/gi, m => caseLike(m, "gui3"))
-    .replace(/(?:codeoss|vscode)(?=-)/gi, m => caseLike(m, "gui3-host"))
+    .replace(/codeoss(?=-)/gi, m => caseLike(m, "gui3-host"))
     .replace(LEAK, m => caseLike(m, "gui3host"));
 }
 export const countLeaks = text => (text.match(LEAK) ?? []).length;

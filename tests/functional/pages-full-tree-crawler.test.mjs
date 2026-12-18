@@ -87,10 +87,10 @@ test("GUI3-LAW-010 static: 38 canonical URLs are built, every HTML file is the w
 });
 
 test("GUI3-LAW-009/010 deliberate faults: the audit catches a leaked name, a private link and a breakout page", () => {
-  assert.equal(countLeaks("a --vscode-foreground b codeoss.editor-actions"), 2);
+  assert.equal(countLeaks("a --vscode-foreground b codeoss.editor-actions"), 1);
   const dir = mkdtempSync(join(tmpdir(), "gui3-fault-"));
   try {
-    writeFileSync(join(dir, "leak.css"), ".x{color:var(--vscode-foreground)}");
+    writeFileSync(join(dir, "leak.css"), ".x{content:'codeoss.legacy'}");
     writeFileSync(join(dir, "link.html"), '<a href="https://github.com/duongtu-codex/Gui3-UIUX-Conventions/blob/main/README.md">readme</a>');
     const audit = auditSovereignty(dir);
     assert.equal(audit.leaks.length, 1);
@@ -114,7 +114,7 @@ async function inspect(page) {
       fontCheck: document.fonts.check('16px "custom-icons"'),
       fontLoaded: faces.some(f => f.status === "loaded"),
       privateLinks: [...document.querySelectorAll("a[href]"), ...hosts.flatMap(h => [...(h.shadowRoot?.querySelectorAll("a[href]") ?? [])])].filter(a => /github\.com\/duongtu-codex\/Gui3-UIUX-Conventions\/(?:blob|tree)\//i.test(a.href)).length,
-      leaks: (all.match(/codeoss|vscode/gi) ?? []).length,
+      leaks: (all.match(/codeoss/gi) ?? []).length,
       kind: document.querySelector("#gui3-editor-pane")?.dataset.kind ?? null,
       overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
     };

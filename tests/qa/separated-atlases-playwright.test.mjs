@@ -73,7 +73,8 @@ test("primary / is the v0.17.0 Suite Directory; the legacy reviewer workbench an
   const hub = readFileSync(join(out, "index.html"), "utf8");
   assert.ok(hub.includes('data-gui3-version="0.17.0"'));
   assert.ok(hub.includes('id="gui3-workbench" class="gui3-root g3af-frame"'));
-  assert.ok(!hub.includes("--vscode-"), "GUI3-LAW-009: no --vscode- variables");
+  assert.ok(hub.includes("--vscode-"), "vscode-rich core: genuine --vscode-* tokens preserved");
+  assert.ok(hub.includes('data-vscode-rich-core="1.152.0"'), "mounts vscode-rich 1.152.0 core");
   // The directory builds each atlas link at run time from the catalog it carries (resolveAtlasHref), so check the catalog entry.
   for (const { slug } of SEPARATED_ATLASES) assert.ok(hub.includes(`slug:"${slug}"`), `hub catalog lists /atlases/${slug}/`);
   const legacy = readFileSync(join(out, "legacy-workbench/index.html"), "utf8");
