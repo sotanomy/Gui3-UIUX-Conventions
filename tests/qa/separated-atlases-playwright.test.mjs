@@ -1,6 +1,6 @@
-// v0.14.0 · Suite Hub at / + 20 separated Atlas-Gui3-* demos (Track 06 promotion) in the Pages bundle, served at the GitHub Pages sub-path.
+// v0.18.2 · Suite Hub at / + 20 separated Atlas-Gui3-* demos (Track 06 promotion) in the Pages bundle, served at the GitHub Pages sub-path.
 // Per route (/ and /atlases/*) in Chromium and Firefox at 320/960/1440 CSS px: HTTP 200, 0 external requests, 0 console/page errors,
-// one #gui3-workbench.gui3-root.g3af-frame (data-gui3-version 0.14.0), no horizontal overflow, capture-phase Ctrl+K opens the Quick Open
+// one #gui3-workbench.gui3-root.g3af-frame (data-gui3-version 0.18.2), no horizontal overflow, capture-phase Ctrl+K opens the Quick Open
 // dialog (Escape closes it) and axe WCAG 2.2 A/AA reports ZERO violations (no ratchet). /legacy-workbench/ must still mount the reviewer workbench.
 // GUI3_WRITE_RECEIPT=1 writes receipts/separated-atlases-v<version>.json.
 import assert from "node:assert/strict";
@@ -69,9 +69,9 @@ after(async () => {
     writeFileSync(join(root, `receipts/separated-atlases-v${VERSION}.json`), JSON.stringify({ schema: "gui3/separated-atlases-receipt/v2", release: `v${VERSION}`, mount: BASE, widths: WIDTHS, axe_violations_allowed: 0, engines: receipt }, null, 2) + "\n");
 });
 
-test("primary / is the v0.18.1 Suite Directory; the legacy reviewer workbench and its 66 docs live at /legacy-workbench/", () => {
+test("primary / is the v0.18.2 Suite Directory; the legacy reviewer workbench and its 66 docs live at /legacy-workbench/", () => {
   const hub = readFileSync(join(out, "index.html"), "utf8");
-  assert.ok(hub.includes('data-gui3-version="0.18.1"'));
+  assert.ok(hub.includes('data-gui3-version="0.18.2"'));
   assert.ok(hub.includes('id="gui3-workbench" class="gui3-root g3af-frame"'));
   assert.ok(hub.includes("--vscode-"), "vscode-rich core: genuine --vscode-* tokens preserved");
   assert.ok(hub.includes('data-vscode-rich-core="1.152.0"'), "mounts vscode-rich 1.152.0 core");
@@ -191,5 +191,84 @@ for (const engine of ENGINES) {
     receipt[engine] = { browser_version: playwright[engine].name(), checks: rows.length, passed: rows.filter(r => !r.problems.length).length, rows };
     const failed = rows.filter(r => r.problems.length);
     assert.deepEqual(failed, [], JSON.stringify(failed.slice(0, 3)));
+  });
+
+  test(`Atlas 03 Table (${engine}): fixed-cell bit manipulation across page resizes, inline dock toggle, slice ops, and RO protection`, { timeout: 120000 }, async () => {
+    const browser = await playwright[engine].launch();
+    try {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      const res = await page.goto(`${origin}${BASE}atlases/table/`);
+      assert.equal(res.status(), 200);
+      await page.waitForSelector(".ip-bitdock .ip-bitbtn", { timeout: 15000 });
+
+      // 0. Verify sticky header does not subpixel-obscure row 0's 24x24 bit-manipulation trigger (WCAG 2.5.8 target-size).
+      const row0Hit = await page.evaluate(() => {
+        const th = document.querySelector('.ip-page[aria-label="Registers"] .ip-table thead th:nth-child(5)');
+        const btn = document.querySelector('[aria-label="Toggle bit manipulation for LINK_CTRL_L0"]');
+        const thRect = th.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+        return { thBottom: thRect.bottom, btnTop: btnRect.top, btnW: btnRect.width, btnH: btnRect.height };
+      });
+      assert.ok(row0Hit.btnW >= 24 && row0Hit.btnH >= 24, `row 0 bit button >= 24x24 (got ${row0Hit.btnW}x${row0Hit.btnH})`);
+      assert.ok(row0Hit.thBottom <= row0Hit.btnTop + 0.01, `sticky th bottom (${row0Hit.thBottom}) must not overlap row 0 button top (${row0Hit.btnTop})`);
+
+      // 1. Verify fixed square bit-cell geometry and power-of-two byte wrapping across wide, medium, and narrow page resizes.
+      for (const [w, h] of [[1440, 900], [960, 720], [640, 600], [320, 900], [1440, 900]]) {
+        await page.setViewportSize({ width: w, height: h });
+        await page.waitForTimeout(80);
+        const metrics = await page.evaluate(() => {
+          const btns = [...document.querySelectorAll(".ip-bitdock .ip-bitbtn")];
+          const bytes = [...document.querySelectorAll(".ip-bitdock .ip-bitbyte")];
+          const sizes = btns.map(b => {
+            const r = b.getBoundingClientRect();
+            return [Math.round(r.width), Math.round(r.height)];
+          });
+          const byteRowTops = new Set(bytes.map(b => Math.round(b.getBoundingClientRect().top / 4) * 4));
+          return {
+            btnCount: btns.length,
+            byteCount: bytes.length,
+            byteRows: byteRowTops.size,
+            nonSquare: sizes.filter(([bw, bh]) => bw !== bh || bw < 24 || bw > 36),
+            overflow: document.documentElement.scrollWidth > innerWidth + 1,
+          };
+        });
+        assert.equal(metrics.btnCount, 32, `32 bit buttons at ${w}x${h}`);
+        assert.equal(metrics.byteCount, 4, `4 byte slices at ${w}x${h}`);
+        assert.deepEqual(metrics.nonSquare, [], `bit cells stay fixed square (no stretch/clip) at ${w}x${h}`);
+        assert.ok([1, 2, 4].includes(metrics.byteRows), `power-of-two byte rows (1, 2 or 4, got ${metrics.byteRows}) at ${w}x${h}`);
+        assert.equal(metrics.overflow, false, `no horizontal overflow at ${w}x${h}`);
+      }
+
+      // 2. Verify collapsing and re-opening bit manipulation updates table scroll viewport height via ResizeObserver.
+      const scrollHeightWithDock = await page.evaluate(() => document.querySelector('.ip-page[aria-label="Registers"] > .ip-scroll')?.clientHeight ?? 0);
+      await page.locator('[aria-label="Toggle bit manipulation panel (B)"]').click();
+      assert.equal(await page.locator(".ip-bitdock").count(), 0, "toolbar Bits toggle collapses inline bit dock");
+      const scrollHeightWithoutDock = await page.evaluate(() => document.querySelector('.ip-page[aria-label="Registers"] > .ip-scroll')?.clientHeight ?? 0);
+      assert.ok(scrollHeightWithoutDock > scrollHeightWithDock, `table scroll viewport expands when dock closes (${scrollHeightWithoutDock} > ${scrollHeightWithDock})`);
+
+      // Re-open via per-row bit manipulation trigger on FFE_TAP_CFG_L0 (row 1, RW, 0x041400AA).
+      await page.locator('[aria-label="Toggle bit manipulation for FFE_TAP_CFG_L0"]').click();
+      await page.waitForSelector(".ip-bitdock", { timeout: 5000 });
+      assert.ok(await page.locator(".ip-bitdock").innerText().then(t => t.includes("FFE_TAP_CFG_L0") && t.includes("0x041400AA")));
+
+      // 3. Toggle bit 0 (0 -> 1: 0x041400AA -> 0x041400AB) and invert ENABLE_MASK slice (0xAB -> 0x54: 0x04140054).
+      await page.locator('.ip-bitdock .ip-bitbtn[data-bit="0"]').click();
+      assert.ok(await page.locator(".ip-bitdock").innerText().then(t => t.includes("0x041400AB")), "toggling bit 0 updates register value to 0x041400AB");
+      await page.locator('.ip-bitdock [aria-label^="Invert ENABLE_MASK"]').click();
+      assert.ok(await page.locator(".ip-bitdock").innerText().then(t => t.includes("0x04140054")), "inverting ENABLE_MASK slice updates register value to 0x04140054");
+
+      // 4. Selecting RO register DFE_LOOP_GAIN_L0 disables bit toggles and shows Read-only indicator.
+      await page.locator('[aria-label="Toggle bit manipulation for DFE_LOOP_GAIN_L0"]').click();
+      const roState = await page.evaluate(() => ({
+        text: document.querySelector(".ip-bitdock")?.textContent ?? "",
+        disabledCount: document.querySelectorAll(".ip-bitdock .ip-bitbtn:disabled").length,
+      }));
+      assert.ok(roState.text.includes("Read-only"), "RO register displays Read-only indicator");
+      assert.equal(roState.disabledCount, 32, "all 32 bit toggles disabled on RO register");
+
+      await page.close();
+    } finally {
+      await browser.close();
+    }
   });
 }
