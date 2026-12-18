@@ -17,9 +17,9 @@ const EXPECTED_SHOTS = [
   { file: 'v0130-atlas-01-quick-open-ctrl-k.png', route: '/atlases/icons/?quickopen=1&q=pam6', pressCtrlK: false },
   { file: 'v0130-atlas-02-table-csr-1024-dark-2026.png', route: '/atlases/table/', pressCtrlK: false },
   { file: 'v0130-atlas-03-containers-727-dark-2026.png', route: '/atlases/ui-containers/', pressCtrlK: false },
-  { file: 'v0130-atlas-04-primitives-forms-dark-2026.png', route: '/atlases/primitives-forms/', pressCtrlK: false },
+  { file: 'v0130-atlas-04-primitives-forms-dark-2026.png', route: '/atlases/primitives/', pressCtrlK: false },
   { file: 'v0130-atlas-05-charts-50k-lttb-dark-2026.png', route: '/atlases/charts/', pressCtrlK: false },
-  { file: 'v0130-atlas-06-tree-10k-dag-dark-2026.png', route: '/atlases/tree-patterns-graph/', pressCtrlK: false },
+  { file: 'v0130-atlas-06-tree-10k-dag-dark-2026.png', route: '/atlases/tree/', pressCtrlK: false },
 ];
 
 if (!verifyOnly) {
@@ -44,7 +44,8 @@ if (!verifyOnly) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   for (const s of EXPECTED_SHOTS) {
     const page = await ctx.newPage();
-    await page.goto(`http://127.0.0.1:${port}${s.route}`, { waitUntil: 'networkidle' });
+    const resp = await page.goto(`http://127.0.0.1:${port}${s.route}`, { waitUntil: 'networkidle' });
+    assert.equal(resp?.status(), 200, `Expected HTTP 200 for ${s.route}, got ${resp?.status()}`);
     if (s.pressCtrlK) await page.keyboard.press('Control+k');
     await page.waitForTimeout(250);
     await page.screenshot({ path: path.join(shotsDir, s.file), fullPage: false });
