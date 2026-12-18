@@ -55,7 +55,7 @@ export default function App() {
   const allTokens = themeObj.tokens;
   const tokenEntries = useMemo(() => {
     const q = tokenFilter.trim().toLowerCase();
-    return Object.entries(allTokens).filter(([k, v]) => !q || k.toLowerCase().includes(q) || v.toLowerCase().includes(q));
+    return Object.entries(allTokens).map(([k, v]) => [k.replace(/^--gui3-wb-/, '--vscode-'), v] as const).filter(([k, v]) => !q || k.toLowerCase().includes(q) || v.toLowerCase().includes(q));
   }, [allTokens, tokenFilter]);
 
   const sizeEntries = useMemo(() => {
@@ -77,7 +77,7 @@ export default function App() {
 
   const themeCss = () =>
     `:root[data-gui3-theme="${selectedTheme}"] {\n${Object.entries(allTokens)
-      .map(([k, v]) => `  ${k}: ${v};`)
+      .map(([k, v]) => `  ${k.replace(/^--gui3-wb-/, '--vscode-')}: ${v};`)
       .join('\n')}\n}`;
 
   const pickTheme = (id: string) => setSelectedTheme(id as ThemeId);
@@ -291,7 +291,7 @@ export default function App() {
           <Fact label="Id" value={selectedTheme} />
           <Fact label="Kind" value={themeObj.isHighContrast ? 'High contrast' : themeObj.isLight ? 'Light' : 'Dark'} />
           <Fact label="Color tokens" value={Object.keys(allTokens).length} />
-          <Fact label="Namespace" value="--gui3-wb-*" />
+          <Fact label="Namespace" value="--vscode-*" />
           <span className="ip-row">
             <Button
               onClick={() => {

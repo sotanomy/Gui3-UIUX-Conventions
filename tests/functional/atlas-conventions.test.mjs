@@ -84,9 +84,6 @@ test("every atlas page fills the editor and builds on the inside-page kit", () =
   }
 });
 
-// Labeled Activity Bar (packages/gui3-standards/docs/workbench-standard.md#label-the-activity-bar):
-// a label is one short word from the item's own title, and an atlas that labels its rail by default
-// gives every item its own Side Bar list, as ClickUp, Postman, Slack, Teams and Zoho do.
 test("activity bar labels are short words from the item title, and a labeled rail swaps the Side Bar", () => {
   const shell = readFileSync(join(root, "packages/gui3-atlas-framework/core/AtlasWorkbenchShell.tsx"), "utf8");
   assert.match(shell, /customSidebarContainers=\{railFamilies\}/, "the shell turns activity items into Side Bar families");
@@ -102,10 +99,9 @@ test("activity bar labels are short words from the item title, and a labeled rai
   }
 });
 
-// A label is text, so it needs 4.5:1 in every theme even where the inactive icon colour does not reach it.
 test("inactive Activity Bar labels reach 4.5:1 in every workbench theme", () => {
   const behaviors = readFileSync(join(root, "packages/gui3-atlas-framework/workbench-1150/behaviors/workbenchBehaviors.ts"), "utf8");
-  const mix = Number(behaviors.match(/activityBar-foreground\) (\d+)%, var\(--gui3-wb-activityBar-background\)/)?.[1]);
+  const mix = Number(behaviors.match(/activityBar-foreground\)+ (\d+)%, var\(--(?:vscode|gui3-wb)-activityBar-background/)?.[1]);
   assert.ok(mix > 0 && mix <= 100, "the inactive label mixes the rail foreground into its background");
   const themes = readFileSync(join(root, "packages/gui3-atlas-framework/workbench-1150/tokens/themeTokens1150.ts"), "utf8").split(/\n  "([a-z0-9-]+)": \{/);
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -121,4 +117,56 @@ test("inactive Activity Bar labels reach 4.5:1 in every workbench theme", () => 
     checked++;
   }
   assert.ok(checked >= 8, `${checked} themes checked`);
+});
+
+test("every Atlas uses native vscode-rich 1.152.0 outer DOM chrome, React inside-pages, and genuine --vscode-* UI tokens", () => {
+  const nativeCore = readFileSync(join(root, "packages/gui3-atlas-framework/core/richNativeShell.ts"), "utf8");
+  assert.match(nativeCore, /export class VscodeRichNativeWorkbench/, "native TypeScript DOM workbench class exists");
+  assert.match(nativeCore, /--vscode-activityBar-background/, "binds core --vscode-* Activity Bar tokens");
+  assert.match(nativeCore, /--vscode-sideBar-background/, "binds core --vscode-* Side Bar tokens");
+  assert.match(nativeCore, /--vscode-tree-indentGuidesStroke/, "binds core --vscode-tree-indentGuidesStroke File Explorer guides");
+  assert.match(nativeCore, /workbench\.activityBar\.visible/, "supports hiding Activity Bar for pure File Explorer mode");
+  assert.match(nativeCore, /rich-react-surface-body/, "exposes native RichReactEditorPane mount slot");
+
+  const coreCss = readFileSync(join(root, "packages/gui3-atlas-framework/core/workbench.css"), "utf8");
+  assert.match(coreCss, /\.codicon\[class\*="codicon-"\]\.gui3-icon/, "beats compiled.css .codicon[class*=codicon-] (0,2,0) so 12px..36px & 100cqi loupe scale accurately");
+  assert.match(coreCss, /\.monaco-workbench\.vscode-rich-core/, "binds semantic tone variables on .vscode-rich-core");
+
+  const insideCss = readFileSync(join(root, "packages/gui3-atlas-framework/core/inside-page/styles.ts"), "utf8");
+  assert.match(insideCss, /var\(--vscode-editor-background\)/, "React inside-pages bind directly to --vscode-editor-background");
+  assert.match(insideCss, /var\(--vscode-focusBorder\)/, "React inside-pages bind directly to --vscode-focusBorder");
+
+  const seams = JSON.parse(readFileSync(join(root, "packages/gui3-workbench/fork/core-seams.json"), "utf8"));
+  assert.equal(seams.upstreamBaseline, "1.152.0");
+  assert.equal(seams.coreEngine, "vscode-rich");
+});
+
+test("Atlas 01 is a vscode-rich Icon Explorer using symbol-color on Activity Bar (never files) and real 12px..36px VS Code host slots", () => {
+  const iconsApp = readFileSync(join(root, "atlases/apps/atlas-01-icons-and-product-icons/src/App.tsx"), "utf8");
+  assert.match(iconsApp, /sidebarTitle="ICON EXPLORER"/, "mounts as ICON EXPLORER like VS Code File Explorer");
+  assert.match(iconsApp, /icon:\s*'symbol-color'/, "uses Atlas 01 catalog symbol-color icon on the Activity Bar");
+  assert.doesNotMatch(iconsApp, /icon:\s*'files'/, "never uses File Explorer document icon on Atlas 01 Activity Bar");
+  assert.match(iconsApp, /\$\{g\.n\}\.icon/, "renders every icon as a <slug>.icon leaf node inside collection folders");
+  assert.match(iconsApp, /activeTab, setActiveTab\] = useState<AtlasEditorTabId>\('icon-info'\)/, "opens the React 19 Icon Info editor tab for the selected .icon node");
+  assert.match(iconsApp, /12 px · Compact Badge/, "demonstrates 12px optical size inside a real VS Code Compact Badge host slot");
+  assert.match(iconsApp, /24 px · Activity Bar/, "demonstrates 24px optical size inside a real 48px VS Code Activity Bar host slot");
+  assert.match(iconsApp, /1200 UPM/, "renders the interactive 16x16 1200 UPM SVG vector pixel-grid loupe");
+  assert.doesNotMatch(iconsApp, /activityItems=\{EDITOR_TABS/, "does not categorize icons or editor tabs on the Activity Bar");
+});
+
+test("Atlases build from richCoreContract (sotanomy/vscode-rich 1.152.0) and expose all 4 canonical Activity Bar Label conventions", () => {
+  const contract = readFileSync(join(root, "packages/gui3-atlas-framework/core/richCoreContract.ts"), "utf8");
+  assert.match(contract, /hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1/, "pins vscode-rich chrome Hardpoint seam");
+  assert.match(contract, /9c758c32e8ff3647fde57bd33f98c93e941119ea99d171b7e6adb84137105ece/, "pins patch 0001 SHA-256");
+  assert.match(contract, /434f3053e7ba424449a6fbe6d60dfc59de9face65cf63ef5e668435bcd4d5afa/, "pins patch 0002 SHA-256");
+  assert.match(contract, /ACTIVITY_BAR_SHOW_LABELS:\s*'workbench\.activityBar\.showLabels'/, "exports LayoutSettings.ACTIVITY_BAR_SHOW_LABELS");
+
+  const shell = readFileSync(join(root, "packages/gui3-atlas-framework/core/richNativeShell.ts"), "utf8");
+  assert.match(shell, /from '\.\/richCoreContract'/, "richNativeShell builds from richCoreContract");
+  assert.match(shell, /addEventListener\('contextmenu'/, "1) Right-click Activity Bar context menu");
+  assert.match(shell, /label:\s*'Show Activity Bar Labels'/, "exposes Show Activity Bar Labels in context, View > Appearance, and Manage menus");
+  assert.match(shell, /View › Appearance/, "2) Application Menu (≡) -> View > Appearance");
+  assert.match(shell, /Customize Layout\.\.\./, "3) Stock Title Bar Customize Layout... dialog");
+  assert.match(shell, /View: Toggle Activity Bar Labels/, "4) Command Palette (F1 / Ctrl+K) command");
+  assert.doesNotMatch(shell, /makeIconBtn\('tag'/, "0 non-standard tag icon buttons in Title Bar");
 });
