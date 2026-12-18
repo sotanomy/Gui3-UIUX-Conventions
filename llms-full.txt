@@ -1,0 +1,1616 @@
+# GUI3 UI/UX Conventions · llms-full.txt (gallery 0.13.0)
+
+23 packages, 240 registry items.
+
+## @gui3/atlas-framework 0.13.0 (C01)
+
+GUI3 Atlas Framework powered by vscode-rich (1.152.0): native TypeScript DOM workbench chrome + File Explorer tree + dual React 19 / Native TS inside surfaces.
+
+### README.md
+
+# GUI3 Atlas Framework
+
+Build a compact, self-contained React workbench for reviewing a UI convention in a working case. The reusable package provides a case catalog and an independently composable six-region frame. The UI Container Atlas supplies interaction examples. GUI3 Latest Standard controls implementation.
+
+## Install
+
+Use the versioned Dev tarball together with the private @gui3/tokens 0.4.0 and @gui3/ux-core 0.1.0 tarballs and React 19. The host provides React DOM.
+
+```sh
+npm install ./gui3-atlas-framework-0.1.0-alpha.1.tgz ./gui3-ux-core-0.1.0.tgz ./gui3-tokens-0.4.0.tgz react@19 react-dom@19
+```
+
+## Register a case
+
+```tsx
+import { useState } from "react";
+import { ConventionAtlas, type AtlasCase } from "@gui3/atlas-framework";
+import "@gui3/tokens/tokens.css";
+import "@gui3/atlas-framework/styles.css";
+
+function Pin() {
+  const [pinned, setPinned] = useState(false);
+  return <button aria-pressed={pinned} onClick={() => setPinned(!pinned)}>Pin</button>;
+}
+
+const pin: AtlasCase = {
+  id: "pin", group: "Selection", title: "Pin the selection",
+  convention: "A toggle announces its current pressed state.",
+  action: "Focus Pin and press Space twice.",
+  expected: "The pressed state cycles on and off. Focus stays on Pin.",
+  keyboard: "Tab reaches Pin. Space or Enter toggles it.",
+  source: Pin.toString(), render: () => <Pin/>
+};
+
+export function Review() {
+  return <ConventionAtlas title="Selection Atlas" cases={[pin]}/>;
+}
+```
+
+Use a unique, stable case ID. Link directly with `#case=pin`. Supply human-readable source text from the authored file for a distributed build. A case’s React component owns its interactions. Theme, density and switching to the source tab preserve the mounted live example. Selecting a different case starts that case fresh. Use the `references` field for case-specific links. The inspector always links to the [binding standard](https://drive.google.com/drive/folders/1s97RD0pDoPURMr7JSxC_NrBhMBsBHNbK) and the [design reference](https://ui-container-atlas.duongtu.chatgpt.site).
+
+## Compose a custom Atlas
+
+Pass `titlebar`, `activitybar`, `explorer`, `editor`, `inspector` and `statusbar` React nodes to `AtlasFrame`. Native DOM elements retain their semantics and receive the region class. Other node types render within a region wrapper. Omit either side panel to reclaim its track, or use `explorerOpen` and `inspectorOpen` to hide regions while preserving their component state. The slot consumer controls navigation, narrow-screen policy and overlay behavior. Supply a standard theme and density through the frame props.
+
+## Author reviewable states
+
+Pass a case’s ordered `states: AtlasState[]` to enable the **States** editor tab. Each record supplies its stable ID, title, transition action, observable result, initial and ending focus, and `staticUrl` for the script-free specimen. The live view stays mounted while the reviewer inspects states or source. A URL such as `#case=register-draft&state=pending` supplies the selected stable state ID to `render(stateId)`. Seed your real specimen from this ID. Reset specimen remounts the current state. Preserve the same stable case and state IDs in static-page links.
+
+Use the [case authoring guide](casebook/AUTHORING.md) and [static state catalog](casebook/index.html) to connect stable state IDs, carrier, placement, input, visible outcome and focus return. The `casebook` export provides the authored state registry.
+
+The `registry` export identifies both components and their source of authority. Dev evidence covers the tested standalone browser workflows. Native Code-OSS verification is a separate host check.
+
+### AGENTS.md
+
+# C01 Atlas Framework development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns AtlasFrame chrome, ConventionAtlas and the Component Atlas specimens.
+
+Keep `AtlasFrame` slot names and the `.g3af-*` region classes stable: the unified workbench, README screenshot gates and QA geometry checks measure them (35/48/320/280/22 px). `atlas/SpecimenPane.tsx` is the shared EditorPane body for the component packages; specimens render real `@gui3/*` exports and keep entity ID 0 selectable.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test test/*.test.mjs` from this directory, then `npm run check` at the root.
+
+### Registry items
+
+- AtlasFrame (component): import { AtlasFrame } from "@gui3/atlas-framework";
+- ConventionAtlas (component): import { ConventionAtlas } from "@gui3/atlas-framework";
+
+## @gui3/charts 0.13.0 (N11)
+
+Themed high-density Apache ECharts wrappers (LineChart, BarChart, AreaChart, ScatterChart, Heatmap, Sparkline) for the GUI3 engineering workbench
+
+### README.md
+
+# `@gui3/charts` (`0.1.0-alpha.1`) — Node `N11`
+
+Themed high-density **Apache ECharts (`echarts`)** React wrappers for the GUI3 engineering workbench (`Wave 4`, gate `M6-Charts`).
+
+## Exported Components
+- `LineChart` (`@gui3/charts`, `@gui3/charts/LineChart`) — LTTB-enabled telemetry trends (`50,000+` samples), `0` vs `null` gap fidelity, pan/zoom/brush/crosshair.
+- `BarChart` (`@gui3/charts`, `@gui3/charts/BarChart`) — Grouped and stacked category comparisons with ARIA decal patterns.
+- `AreaChart` (`@gui3/charts`, `@gui3/charts/AreaChart`) — Stacked and layered magnitude envelopes with non-color cues.
+- `ScatterChart` (`@gui3/charts`, `@gui3/charts/ScatterChart`) — Multi-cluster XY correlation plots with distinct geometric symbols and rectangular brush selection.
+- `Heatmap` (`@gui3/charts`, `@gui3/charts/Heatmap`) — Continuous `visualMap` matrix intensity grids with contrast-checked cell labels.
+- `Sparkline` (`@gui3/charts`, `@gui3/charts/Sparkline`) — Zero-chrome inline ECharts micro-trends sized for `32/36/44px` N10 register cells.
+
+## Peer Dependencies
+- `echarts`: `^5.5.0 || ^6.0.0`
+- `@gui3/tokens`: `0.4.0`
+- `@gui3/ux-core`: `0.1.0`
+- `@gui3/primitives`: `0.1.0-alpha.2`
+- `@gui3/containers`: `0.1.0-alpha.3`
+- `react` / `react-dom`: `^18.2.0 || ^19.0.0`
+
+### AGENTS.md
+
+# AGENTS.md — `@gui3/charts` (`N11`)
+
+- **Engine**: Wrap Apache ECharts (`echarts`) through `EChartsHost` and `echarts-options.ts`. Do not build custom chart renderers from scratch or import `@gui3/table`.
+- **Layout & Geometry (`0.4.1`)**: Keep layout sizing in the parent container. Enforce `40/44/52px` toolbars, `28/32/44px` controls, `<=735px` shortened identity, `<=530px` glyph-only toolbar commands, and a single-row `320x40px` compact header with `0px` popover shift.
+- **Tokens & Themes**: Read semantic `--gui3-*` custom properties (honoring Code-OSS `--vscode-*` overrides) from the mounted `.gui3-root` in `ownerDocument`, cache resolved styles by theme signature, and exercise both `canvas` and `svg` renderers across GitHub Light Default, One Dark Pro, High Contrast Light, and High Contrast Dark.
+- **Identity & Overlays**: Preserve numeric ID `0` (`id !== null && id !== undefined`). Anchor hover/keyboard tooltips via `@gui3/ux-core` `<Portal>` in `trigger.ownerDocument.body`. Restore focus to the invoking control on `Escape`.
+
+### Registry items
+
+- LineChart (component): import { LineChart } from "@gui3/charts/LineChart";
+- BarChart (component): import { BarChart } from "@gui3/charts/BarChart";
+- AreaChart (component): import { AreaChart } from "@gui3/charts/AreaChart";
+- ScatterChart (component): import { ScatterChart } from "@gui3/charts/ScatterChart";
+- Heatmap (component): import { Heatmap } from "@gui3/charts/Heatmap";
+- Sparkline (component): import { Sparkline } from "@gui3/charts/Sparkline";
+
+## @gui3/containers 0.13.0 (N07)
+
+GUI3 feature-owned frames, tabbed panes, previews, dialogs and command surfaces
+
+### README.md
+
+# GUI3 Containers 0.2.0
+
+N07 supplies the frame, pane layout, grouped content and overlay surfaces inside a GUI3 workbench. The consuming feature owns the selected subject, its data and its commands. The host supplies the available space, theme and density.
+
+Version 0.13.0 adds eight Tier-2 specialized workspace frames (29 registered runtime containers). Version 0.2.0 added the eight Tier-1 Core Workbench containers (`WorkbenchShell`, `TitleBar`, `StatusBar`, `ActivityBar`, `DockPanel`, `EditorGroupContainer`, `ContextMenu`/`MenuBar` and `QuickPick`), for 21 registered runtime containers. Version 0.1.0 shipped the standalone React workbench package, including independent `CollapsibleSection` disclosures and `NestedActivityBar`. Alpha.3 added eight containers to the three available in alpha.2; shared workbenches combining Charts, Tree, Table or Forms continue to use `0.1.0-alpha.3`. Existing sidebar, sash and toolbar consumers can keep their imports and callbacks.
+
+## Install and use
+
+Download the four tarballs first. Install them together in a React application so npm can resolve the private package graph.
+
+```sh
+npm install ./gui3-tokens-0.4.0.tgz ./gui3-ux-core-0.1.0.tgz ./gui3-primitives-0.1.0-alpha.2.tgz ./gui3-containers-0.2.0.tgz react@19 react-dom@19
+```
+
+```tsx
+import {useState} from 'react';
+import {SidebarViewFrame, SplitPane, Toolbar} from '@gui3/containers';
+import '@gui3/tokens/tokens.css';
+import '@gui3/primitives/styles.css';
+import '@gui3/containers/styles.css';
+
+export function SignalWorkspace() {
+  const [signal, select] = useState(0);
+  const names = ['Capture clock', 'Stream ready'];
+  return <section className="gui3-root" data-gui3-theme="light" data-gui3-density="compact">
+    <Toolbar label="Signal actions"
+      actions={[{id: 'next', label: 'Inspect next signal', shortLabel: 'Next', icon: 'inspect'}]}
+      onCommand={command => { if (command.id === 'next') select(i => 1 - i); }}/>
+    <SplitPane primaryLabel="Signals pane width" defaultSize={240} storageKey="signals.explorer"
+      minSecondarySize={120}
+      primary={<SidebarViewFrame title="Signals">{names[signal]}</SidebarViewFrame>}>
+      <article aria-label="Signal inspector">{names[signal]}</article>
+    </SplitPane>
+  </section>;
+}
+```
+
+### NestedActivityBar
+
+Alpha.5 adds a feature-owned sidebar with a vertical activity rail and a horizontal child-view row. A sibling editor slot stays mounted while users switch tools. Supply stable group and view IDs and descriptive labels. The example uses host-supplied icons and shortcut hints.
+
+```tsx
+import {useState} from 'react';
+import {NestedActivityBar, type ActivityGroup, type NestedActivityState} from '@gui3/containers';
+import {Icon} from '@gui3/ux-core/icons';
+
+const groups: ActivityGroup[] = [
+  {id: 'workspace', label: 'Workspace', icon: <Icon name="inspect"/>, views: [
+    {id: 'files', label: 'Files', icon: <Icon name="inspect"/>},
+    {id: 'search', label: 'Search', icon: <Icon name="search"/>, shortcut: 'Ctrl+Shift+F'}
+  ]},
+  {id: 'analysis', label: 'Analysis', icon: <Icon name="filter"/>, views: [
+    {id: 'signals', label: 'Signals', icon: <Icon name="filter"/>}
+  ]}
+];
+
+export function EngineeringWorkspace() {
+  const [state, setState] = useState<NestedActivityState>();
+  return <section className="gui3-root" style={{height: 420}}>
+    <NestedActivityBar groups={groups} state={state} onStateChange={setState}
+      renderPanel={(group, view) => <h2>{view?.label ?? group.label}</h2>}
+      editor={<textarea aria-label="Editor draft"/>}/>
+  </section>;
+}
+```
+
+The state contains the current group, last selected child per group and pinned view IDs per group. Supply `defaultState` to seed uncontrolled use, or `state` and `onStateChange` for controlled use. Save the returned state per workspace when cross-session persistence is desired. Duplicate IDs within a scope are invalid. A removed selection falls back to the first registered item. An empty group passes an undefined view to the panel renderer. Set `defaultPinned: false` to register a child in the chooser only. Selecting it temporarily reveals its icon without changing its pin.
+
+Arrow keys move focus in each toolbar's orientation. Home and End move to its ends. Enter or Space activates the focused item. The chooser lists every registered child, its optional shortcut hint and a separate pin control. Up/Down move within the choice or pin column. Escape returns to the chooser trigger. Resizing the sidebar preserves state and reserves room for that trigger. The active child takes priority over excess pins. N01 horizontal-strip targets use the compact 28 px control metric in the 35 px header. N03 controls larger content density profiles independently from primary chrome geometry.
+
+Set `--gui3-sidebar-width` on the host to size the sidebar when an editor slot is present. Set `primaryRail="host"` when the Code-OSS host already owns the primary rail, feed its current activity through controlled `state.activeGroupId` and place the existing primary rail outside this container. The host owns actual commands and shortcuts, durable storage, and feature drafts. Slot content can manage several mounted child panels when their local state should survive switching. Code-OSS extension or fork integration requires separate native QA.
+
+### SplitPane
+
+The first slot occupies the logical inline-start edge. The separator points to that pane through `aria-controls`, announces its current width in CSS pixels and accepts pointer, touch and keyboard input. Left and Right arrows move 8 px. Shift increases the step to 32 px. Home and End select the current bounds. In a right-to-left workbench the arrows still move the sash in the direction pressed. Escape or loss of pointer capture cancels a drag. The parent retains selection and inspector state while the layout changes.
+
+Set `defaultSize` for an uncontrolled pane. An optional, workspace-specific `storageKey` remembers the last committed size in the owning window's local storage
+
+### AGENTS.md
+
+# Working on @gui3/containers
+
+N07 owns the layout and sizing of a feature's child slots, including its sidebar, split pane and action toolbar. Keep selection, application commands and host chrome in the consuming feature.
+
+- Start with the affected component in `src/`. Keep sash geometry and gesture handling in `pane-model.ts` and `split-controller.ts`.
+- Use N03 tokens in scoped CSS, N05 for shared interaction mechanics and N06 for buttons. The canonical graph edges are recorded in `node.graph.json`.
+- When a public export changes, update its declaration source, `registry/containers.registry.json`, the README's consumer example and the focused regression test together.
+- Install the local GUI3 tarballs as described in the README. Run `npm run check` before packing. Browser and host evidence belong to the relevant M5 acceptance record.
+
+### Registry items
+
+- SidebarViewFrame (component): import { SidebarViewFrame } from "@gui3/containers";
+- SplitPane (component): import { SplitPane } from "@gui3/containers";
+- Toolbar (component): import { Toolbar } from "@gui3/containers";
+- ActionBar (alias): import { ActionBar } from "@gui3/containers";
+- CollapsibleSection (component): import { CollapsibleSection } from "@gui3/containers";
+- Tabs (component): import { Tabs } from "@gui3/containers";
+- Card (component): import { Card } from "@gui3/containers";
+- ScrollArea (component): import { ScrollArea } from "@gui3/containers";
+- Modal (component): import { Modal } from "@gui3/containers";
+- Drawer (component): import { Drawer } from "@gui3/containers";
+- PreviewModal (component): import { PreviewModal } from "@gui3/containers";
+- CommandPalette (component): import { CommandPalette } from "@gui3/containers";
+- NestedActivityBar (component): import { NestedActivityBar } from "@gui3/containers";
+- WorkbenchShell (component): import { WorkbenchShell } from "@gui3/containers";
+- TitleBar (component): import { TitleBar } from "@gui3/containers";
+- StatusBar (component): import { StatusBar } from "@gui3/containers";
+- ActivityBar (component): import { ActivityBar } from "@gui3/containers";
+- DockPanel (component): import { DockPanel } from "@gui3/containers";
+- EditorGroupContainer (component): import { EditorGroupContainer } from "@gui3/containers";
+- ContextMenu (component): import { ContextMenu } from "@gui3/containers";
+- QuickPick (component): import { QuickPick } from "@gui3/containers";
+- BreadcrumbsBar (component): import { BreadcrumbsBar } from "@gui3/containers";
+- FloatingPalette (component): import { FloatingPalette } from "@gui3/containers";
+- FindWidget (component): import { FindWidget } from "@gui3/containers";
+- NotificationCenter (component): import { NotificationCenter } from "@gui3/containers";
+- CanvasViewportFrame (component): import { CanvasViewportFrame } from "@gui3/containers";
+- TimelineViewportFrame (component): import { TimelineViewportFrame } from "@gui3/containers";
+- TerminalOutputFrame (component): import { TerminalOutputFrame } from "@gui3/containers";
+- ConversationThreadFrame (component): import { ConversationThreadFrame } from "@gui3/containers";
+
+## @gui3/conventions-coverage 0.13.0 (C05)
+
+GOV-COV-001 rule-to-case coverage runner and incremental diff checker for the GUI3 constitution (GUI3-LAW-001..008)
+
+### README.md
+
+# @gui3/conventions-coverage 0.1.0
+
+GOV-COV-001 rule-to-case coverage runner and incremental diff checker for the GUI3 constitution (GUI3-LAW-001..008)
+
+- DAG node: `C05` (see `node.graph.json` and `@gui3/graph`)
+- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
+- Tests: `node --test tests/*.test.mjs && node bin/gui3-coverage.mjs check`
+
+Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
+
+### AGENTS.md
+
+# C05 Conventions Coverage development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns the GOV-COV-001 rule-to-case runner and incremental diff checker.
+
+Every GUI3-LAW rule in `src/rules.json` needs at least one positive case and one deliberate-fault case with a runnable command, plus owned path globs. A changed convention-bearing path that no rule owns is a HOLD: add or extend a rule instead of widening the governed filter.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs && node bin/gui3-coverage.mjs check` from this directory, then `npm run check` at the root.
+
+### Registry items
+
+- checkCoverage (mechanic): import { checkCoverage } from "@gui3/conventions-coverage";
+- incrementalCheck (mechanic): import { incrementalCheck } from "@gui3/conventions-coverage";
+- rules (rules): import { rules } from "@gui3/conventions-coverage/rules.json";
+- gui3-coverage (cli): import { … } from "@gui3/conventions-coverage";
+
+## @gui3/design-governance 0.13.0 (C06)
+
+GUI3 design-system governance: six-layer verifier (tokens, styles, architecture, routing, browser, debt), 48-profile matrix and suppression-debt gate, with the rules the verify:negative deliberate-fault suite exercises
+
+### README.md
+
+# @gui3/design-governance 0.1.0
+
+GUI3 design-system governance: six-layer verifier (tokens, styles, architecture, routing, browser, debt), 48-profile matrix and suppression-debt gate, with the rules the verify:negative deliberate-fault suite exercises
+
+- DAG node: `C06` (see `node.graph.json` and `@gui3/graph`)
+- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
+- Tests: `node --test tests/*.test.mjs && node bin/gui3-govern.mjs run`
+
+Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
+
+### AGENTS.md
+
+# C06 Design Governance development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns the six-layer governance verifier, 48-profile matrix and suppression-debt gate.
+
+Rules in `src/rules.js` are pure `(path, text) -> findings` functions shared by `gui3-govern run` and `npm run verify:negative`; a rule change needs a matching deliberate-fault fixture. Suppressions need an exception in `policy/debt.json`.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs && node bin/gui3-govern.mjs run` from this directory, then `npm run check` at the root.
+
+### Registry items
+
+- verifyWorkspace (mechanic): import { verifyWorkspace } from "@gui3/design-governance";
+- profileMatrix (mechanic): import { profileMatrix } from "@gui3/design-governance";
+- rules (rules): import { rules } from "@gui3/design-governance/rules";
+- gui3-govern (cli): import { … } from "@gui3/design-governance";
+
+## @gui3/echarts-offline-bridge 5.6.2 (C02)
+
+Air-gapped offline test & preview adapter for the Apache ECharts (echarts) init/instance API (Canvas + SVG), delegating to globalThis.echarts when upstream Apache ECharts is loaded.
+
+### README.md
+
+# @gui3/echarts-offline-bridge 5.6.1
+
+Air-gapped offline test & preview adapter for the Apache ECharts (echarts) init/instance API (Canvas + SVG), delegating to globalThis.echarts when upstream Apache ECharts is loaded.
+
+- DAG node: `C02` (see `node.graph.json` and `@gui3/graph`)
+- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
+- Tests: `node --input-type=module -e "import('@gui3/echarts-offline-bridge')"`
+
+Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
+
+### AGENTS.md
+
+# C02 ECharts Offline Bridge development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns air-gapped Apache ECharts 5.6.1 runtime (canvas and SVG).
+
+This is a vendored runtime: never fetch from a CDN and keep the `init/getInstanceByDom/use` surface that `@gui3/charts` and the browser bundles alias `echarts` to. `src/index.js` re-exports the root module for the uniform package blueprint.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --input-type=module -e "import('@gui3/echarts-offline-bridge')"` from this directory, then `npm run check` at the root.
+
+## @gui3/forms 0.13.0 (N09)
+
+GUI3 dense two-column property inspectors, draft-retaining numeric/hex controls, accessible validation summaries and progressive JSON-Schema forms
+
+### README.md
+
+# GUI3 Forms 0.1.0-alpha.2 (`@gui3/forms`)
+
+Node `N09` (`@gui3/forms`) provides dense two-column property inspectors (`280px` `--gui3-inspector-width` baseline), tabular numeric and monospace hexadecimal register fields that retain invalid drafts without mutating committed values, `aria-live="polite"` validation summaries with one-step focus jumps, dynamic array editors, and declarative JSON-Schema forms built on `@gui3/ux-core` (`0.1.0`), `@gui3/primitives` (`0.1.0-alpha.2`), and `@gui3/containers` (`0.1.0-alpha.3`).
+
+## Install and use
+
+Install the Latest-Standard foundation and Wave 2/3 tarballs together in a React 18 or 19 host:
+
+```sh
+npm install ./gui3-tokens-0.4.0.tgz ./gui3-ux-core-0.1.0.tgz ./gui3-primitives-0.1.0-alpha.2.tgz ./gui3-containers-0.1.0-alpha.3.tgz ./gui3-forms-0.1.0-alpha.2.tgz react@19 react-dom@19
+```
+
+```tsx
+import {useState} from 'react';
+import {SchemaForm, type Gui3JsonSchema} from '@gui3/forms';
+import '@gui3/tokens/tokens.css';
+import '@gui3/primitives/styles.css';
+import '@gui3/containers/styles.css';
+import '@gui3/forms/styles.css';
+
+const registerSchema: Gui3JsonSchema = {
+  type: 'object',
+  title: 'Lane RX0 Equalizer',
+  required: ['baseAddress', 'thresholdMv'],
+  properties: {
+    baseAddress: {
+      type: 'string',
+      format: 'hex-address',
+      title: 'CSR Register Base Address Offset',
+      bitWidth: 32,
+      alignBytes: 4
+    },
+    thresholdMv: {
+      type: 'integer',
+      title: 'Slicer Decision Threshold Voltage',
+      minimum: 16,
+      maximum: 4096,
+      multipleOf: 16,
+      unit: 'mV'
+    }
+  }
+};
+
+export function LaneInspector() {
+  const [committed, setCommitted] = useState<Readonly<Record<string, unknown>>>({
+    baseAddress: '0x4000_0010',
+    thresholdMv: 128
+  });
+
+  return (
+    <section className="gui3-root" data-gui3-theme="dark" data-gui3-density="compact">
+      <SchemaForm
+        subjectId="LANE-RX0"
+        subjectBadge="RX0"
+        schema={registerSchema}
+        value={committed}
+        onCommand={cmd => {
+          if (cmd.type === 'changeValue') setCommitted(cmd.value);
+        }}
+      />
+    </section>
+  );
+}
+```
+
+## Public exports and normative contracts
+
+| Export | Normative Coverage | Summary |
+| --- | --- | --- |
+| `PropertyInspector` | `FRM-REQ-001`, `FRM-REQ-003` | `280px` (`--gui3-inspector-width`) or fluid 2-column form frame composing N07 `CollapsibleSection` and `ValidationSummary`. |
+| `InspectorRow` | `FRM-REQ-001`, `FRM-REQ-003` | Bounded label column with clean ellipsis truncation, hover + keyboard focus full-label tooltip portal (`0px` layout shift), unit suffix, action slot, and `aria-describedby` error wiring. |
+| `NumericField` | `FRM-REQ-002` | `tabular-nums` numeric draft input (`min`, `max`, `step`, `integer`) that validates at trust boundaries, retains invalid drafts for editing, preserves committed values, and reverts draft on `Escape`. |
+| `HexAddressField` | `FRM-REQ-002` | `--gui3-font-mono` + `tabular-nums` hexadecimal register input (`8`/`16`/`32`/`64`-bit width, byte alignment, nibble grouping). |
+| `ValidationSummary` | `FRM-REQ-003` | `aria-live="polite"` aggregated error banner where activating any issue focuses and selects its target control in `ownerDocument`. |
+| `ArrayField` | Wave 3 Dynamic Arrays | Ordered multi-item editor with stable IDs, `minItems`/`maxItems` bounds, reorder/remove commands, and deterministic focus recovery on deletion. |
+| `SchemaForm` | `FRM-REQ-004` | Progressive JSON Schema draft renderer (`string`, `number`, `integer`, `boolean`, `enum`, `array`, `object`) with zero heavy expression runtime. |
+
+## Build and check
+
+```sh
+npm install --no-save ../gui3-tokens-0.4.0.tgz ../gui3-lint-0.1.0.tgz ../gui3-ux-core-0.1.0.tgz ../gui3-primitives-0.1.0-alpha.2.tgz ../gui3-containers-0.1.0-alpha.3.tgz react@19 react-dom@19
+npm run check
+npm pack
+```
+
+## M5 status
+
+`@gui3/forms@0.1.0-alpha.2` is a developer candidate built strictly against Latest-Standard (`@gui3/standards@0.4.1`, `@gui3/tokens@0.4.0`, `@gui3/lint@0.1.0`, `@gui3/ux-core@0.1.0`, `@gui3/primitives@0.1.0-alpha.2`, and `@gui3/containers@0.1.0-alpha.3`). Integrated `N08` Tree + `N09` Forms `M5` harness runs in `@gui3/qa` (`N13`) and native Code-OSS Electron primary/AuxiliaryWindow certification (`N15`/`N16`) remain open for Gate `M5` sign-off.
+
+## Alpha.2 keyboard correction
+
+Activating a validation-summary issue opens its owning collapsed inspector section and moves focus to the invalid control in the form’s owner document. The callback retains the field and entity identity, including numeric ID 0.
+
+### AGENTS.md
+
+# Working on @gui3/forms
+
+N09 (`@gui3/forms`) supplies dense two-column property inspectors (`--gui3-inspector-width`: `280px`), draft-retaining numeric and hexadecimal register fields, `aria-live="polite"` validation summary banners with direct field focus jumps, dynamic array handlers, and progressive JSON-Schema layout rendering.
+
+- Scope every CSS selector inside `.gui3-root` (`src/inspector.css`, `src/fields.css`) and regenerate `src/styles.css` via `node scripts/build-styles.mjs`. Never introduce raw `px` or `#hex` values.
+- Use N05 (`@gui3/ux-core`) for AuxiliaryWindow-safe `ownerDocument` portals and hover-intent bridges, N06 (`@gui3/primitives`) for interactive buttons/inputs/selects/comboboxes/toggles, and N07 (`@gui3/containers`) for collapsible sections and scroll regions.
+- Validate numeric and hexadecimal drafts at the trust boundary (`src/validation.ts`). Retain invalid user drafts without overwriting the previous committed value.
+- Keep JSON Schema runtime scope to progressive draft primitives (`string`, `number`, `integer`, `boolean`, `enum`, `array`, `object`) per Ponytail (`FRM-REQ-004`), marking deferred schema composition features with `shortcut: <limit>, <when to upgrade>`.
+- Run `npm run check` before `npm pack` so manifest parity, unit tests, TypeScript declarations, and `gui3-lint --max-warnings 0 src` stay green.
+
+### Registry items
+
+- PropertyInspector (component): import { PropertyInspector } from "@gui3/forms/PropertyInspector";
+- InspectorRow (component): import { InspectorRow } from "@gui3/forms/InspectorRow";
+- NumericField (component): import { NumericField } from "@gui3/forms/NumericField";
+- HexAddressField (component): import { HexAddressField } from "@gui3/forms/HexAddressField";
+- ValidationSummary (component): import { ValidationSummary } from "@gui3/forms/ValidationSummary";
+- ArrayField (component): import { ArrayField } from "@gui3/forms/ArrayField";
+- SchemaForm (component): import { SchemaForm } from "@gui3/forms/SchemaForm";
+
+## @gui3/gallery 0.13.0 (N14)
+
+N14 federated GUI3 gallery: registry index across all 23 packages, `npx gui3 add` copy-code CLI, MCP server, llms-full.txt, Figma DTCG exporter and the single unified Code-OSS workbench host app
+
+### README.md
+
+# @gui3/gallery 0.1.0
+
+N14 federated GUI3 gallery: registry index across all 23 packages, `npx gui3 add` copy-code CLI, MCP server, llms-full.txt, Figma DTCG exporter and the single unified Code-OSS workbench host app
+
+- DAG node: `N14` (see `node.graph.json` and `@gui3/graph`)
+- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
+- Tests: `node --test tests/*.test.mjs && node scripts/build-registry.mjs --check`
+
+Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
+
+### AGENTS.md
+
+# N14 Gallery development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns the federated registry, `npx gui3 add`, the MCP server, `llms-full.txt`, the Figma DTCG export and the single unified workbench.
+
+GUI3-LAW-001: `workbench/` is the only shell. Every package contributes `atlas/pane.tsx`; add new packages to `workbench/routes.mjs` and `workbench/panes.ts`. Regenerate `registry/index.registry.json`, `llms-full.txt` and `tokens.figma.dtcg.json` with `node scripts/build-registry.mjs` after any package or README change.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs && node scripts/build-registry.mjs --check` from this directory, then `npm run check` at the root.
+
+## @gui3/graph 1.1.0 (N00)
+
+GUI3 N00 package DAG: graph.json over N00-N16 and companion packages, JSON schemas, validate-graph --strict and the gui3-link CLI
+
+### README.md
+
+# @gui3/graph 1.0.0
+
+GUI3 N00 package DAG: graph.json over N00-N16 and companion packages, JSON schemas, validate-graph --strict and the gui3-link CLI
+
+- DAG node: `N00` (see `node.graph.json` and `@gui3/graph`)
+- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
+- Tests: `node --test tests/*.test.mjs && node scripts/validate-graph.mjs --strict`
+
+Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
+
+### AGENTS.md
+
+# N00 Graph development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns the 17-node GUI3 DAG, its schemas and the link tooling.
+
+`graph.json` and every package's `node.graph.json` must agree: run `node scripts/validate-graph.mjs --strict` after adding a package or a link. Companion packages use C01..C06 ids. `bin/gui3-link.mjs order|impact|check` answers build order and change impact.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs && node scripts/validate-graph.mjs --strict` from this directory, then `npm run check` at the root.
+
+### Registry items
+
+- validateGraph (mechanic): import { validateGraph } from "@gui3/graph";
+- validateNode (mechanic): import { validateNode } from "@gui3/graph";
+- topoOrder (mechanic): import { topoOrder } from "@gui3/graph";
+- dependants (mechanic): import { dependants } from "@gui3/graph";
+- validate-graph (cli): import { … } from "@gui3/graph/validate-graph";
+- gui3-link (cli): import { … } from "@gui3/graph";
+
+## @gui3/host-bridge 0.13.0 (N15)
+
+GUI3 N15 Code-OSS bridge: mountReactRoot(): IDisposable, use*Service hooks, IContextKeyService keybinding firewall, ViewPane/EditorPane/AuxiliaryWindow adapters, .gui3-root CSS scoper and a web mock Code-OSS host
+
+### README.md
+
+# @gui3/host-bridge 0.1.0
+
+GUI3 N15 Code-OSS bridge: mountReactRoot(): IDisposable, use*Service hooks, IContextKeyService keybinding firewall, ViewPane/EditorPane/AuxiliaryWindow adapters, .gui3-root CSS scoper and a web mock Code-OSS host
+
+- DAG node: `N15` (see `node.graph.json` and `@gui3/graph`)
+- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
+- Tests: `node --test tests/*.test.mjs`
+
+Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
+
+### AGENTS.md
+
+# N15 Code-OSS Bridge development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns the React-in-Code-OSS host seam: `mountReactRoot(): IDisposable`, service hooks, keybinding firewall and pane adapters.
+
+Only this package may import Code-OSS service shapes; panes reach the host through `useService`/`useCommandService`/`useThemeService`/`useStorageService`. Every mount returns an IDisposable that unmounts the root and removes listeners. Width classes follow the 735/530/320 breakpoints.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs` from this directory, then `npm run check` at the root.
+
+### Registry items
+
+- mountReactRoot (mechanic): import { mountReactRoot } from "@gui3/host-bridge";
+- useService (hook): import { useService } from "@gui3/host-bridge";
+- useCommandService (hook): import { useCommandService } from "@gui3/host-bridge";
+- useThemeService (hook): import { useThemeService } from "@gui3/host-bridge";
+- useStorageService (hook): import { useStorageService } from "@gui3/host-bridge";
+- installKeybindingFirewall (mechanic): import { installKeybindingFirewall } from "@gui3/host-bridge";
+- ViewPaneAdapter (adapter): import { ViewPaneAdapter } from "@gui3/host-bridge";
+- EditorPaneAdapter (adapter): import { EditorPaneAdapter } from "@gui3/host-bridge";
+- AuxiliaryWindowAdapter (adapter): import { AuxiliaryWindowAdapter } from "@gui3/host-bridge";
+- scopeCss (mechanic): import { scopeCss } from "@gui3/host-bridge/scope-css";
+- createMockHost (fixture): import { createMockHost } from "@gui3/host-bridge/mock-host";
+
+## @gui3/icons 6.6.0 (N02)
+
+GUI3 N02 single icon authority: 1,300 Codicon-harmonized 16x16 glyphs (1,228 commercial OSS + 72 authorized Marvell U+F600-U+F647), custom-icons font kit, <Gui3Icon />, <Icon />, branded u32 ICON_ID table and SVG paths
+
+### README.md
+
+# @gui3/icons 6.5.2
+
+GUI3 N02 single icon authority: 1,300 Codicon-harmonized 16x16 glyphs (1,228 commercial OSS + 72 authorized Marvell U+F600-U+F647), custom-icons font kit, <Gui3Icon />, <Icon />, branded u32 ICON_ID table and SVG paths
+
+- DAG node: `N02` (see `node.graph.json` and `@gui3/graph`)
+- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
+- Tests: `node --test tests/*.test.mjs && node scripts/write-registry.mjs --check`
+
+Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
+
+### AGENTS.md
+
+# N02 Icons development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns the single icon authority: 1,300 glyphs, the custom-icons font kit and React components.
+
+GUI3-LAW-003: this is the only package that may ship an icon font (`fonts/`). Other packages derive vectors from `@gui3/icons/svg` and metadata from `@gui3/icons/meta`. `ICON_ID.ADD === 0`: never test an icon ID for truthiness. Regenerate `registry/icons.registry.json` with `node scripts/write-registry.mjs` after catalog changes.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs && node scripts/write-registry.mjs --check` from this directory, then `npm run check` at the root.
+
+### Registry items
+
+- Gui3Icon (component): import { Gui3Icon } from "@gui3/icons";
+- Icon (component): import { Icon } from "@gui3/icons";
+- ICON_ID (table): import { ICON_ID } from "@gui3/icons/icon-ids";
+- svgPaths (data): import { svgPaths } from "@gui3/icons/svg";
+
+## @gui3/lint 0.13.0 (N04)
+
+ESLint and Stylelint rules for GUI3 workbench packages
+
+### README.md
+
+# @gui3/lint 0.1.0
+
+Run one command against a GUI3 package to check its CSS scope, token usage, icon names, button ownership and host boundaries. Diagnostics include a file, line, column, rule ID and a repair instruction. N04 serves N05 through N16 as a development dependency.
+
+## Install and run
+
+From a consuming project, install the release archive with npm. Node 20.19.x, 22.13+ on the 22 line, or 24+ is required by the parser engines. The first dependency installation needs a configured npm registry or populated npm cache. Every subsequent lint pass runs locally.
+
+```sh
+npm install --save-dev /path/to/gui3-lint-0.1.0.tgz
+npx --no-install gui3-lint src
+npx --no-install gui3-lint --format json --max-warnings 0 src
+```
+
+From the source checkout run `npm ci`, `npm run check` and `npm run bench`. To check a sibling package use `node bin/gui3-lint.mjs --cwd ../gui3-ux-core src`. Omitted paths select the current directory. The CLI takes literal file or directory arguments, walks CSS and JS/JSX/TS/TSX sources including CJS/ESM suffixes, and skips generated, dependency and symlink directories. An explicitly named file inside a generated directory is checked.
+
+| Exit | Meaning |
+|---|---|
+| 0 | No errors. Deprecated tokens produce warnings by default. |
+| 1 | Rule or parse errors, or a warning count above the requested ceiling. |
+| 2 | Invalid arguments, unreadable paths, empty input or configuration failure. |
+
+## Editor and build integration
+
+Use the bundled flat configuration to enable JSX and TypeScript parsing. These exports load the same plugin implementations that the CLI uses.
+
+```js
+// eslint.config.mjs
+import gui3 from '@gui3/lint/eslint-config';
+export default [...gui3];
+```
+
+```js
+// stylelint.config.mjs
+export { default } from '@gui3/lint/stylelint-config';
+```
+
+For an existing ESLint flat config the JS-only plugin is also available from `@gui3/lint/eslint`. Its `configs.recommended` supplies the rules and JSX parser settings. An existing TS config can provide its own parser and project service. For Stylelint the rule array is available at `@gui3/lint/stylelint`.
+
+## Enforcement
+
+| Requirement / rule | Behavior and repair |
+|---|---|
+| LNT-REQ-001 · `gui3/no-raw-values`, `gui3/known-token` | CSS declaration values and nested fallbacks reject literal hex/rgb(a) colors and px lengths. Use the semantic dimension or color in N03. Geometric media and container query conditions reject raw px. Use the documented em breakpoint or a custom-media alias processed by the build. Comments, strings and URLs retain their CSS meanings. Any referenced or declared `--gui3-*` name must exist. |
+| LNT-REQ-002 · `gui3/valid-icon` | Check canonical slugs in explicit JSX Icon names, ThemeIcon constructors, fromId/fromString and N05 toThemeIcon calls. String literals, constant aliases and conditionals are checked. Unknown and deprecated IDs are errors. |
+| LNT-REQ-003 · `gui3/primitive-button`, `gui3/root-scope` | Use N06 buttons. The native button is allowed in N06 itself and in the N05 implementation at `src/BasePressable.js`. Scope every selector list branch to a GUI3 mounting root. Keyframe selectors describe animation steps. Unscoped body, universal and :root rules, substring lookalikes, negated anchors and siblings outside a root fail. |
+| LNT-REQ-004 · `gui3/owner-document-portal`, `gui3/public-host-imports` | Provide the origin's portal container. Direct and constant-aliased global document body targets in createPortal fail. Static private Code-OSS imports, re-exports, require and literal dynamic imports fail. Use the public host adapter. |
+| LNT-REQ-005 · `gui3/deprecated-token` | A registry deprecation emits a warning with the replacement when supplied. Set `--max-warnings 0` in migration-complete build jobs. |
+| LNT-REQ-006 | The included cold-process benchmark checks 12 TSX and 12 CSS files three times. It includes startup, discovery, parsing, rule execution and serialization. Median budget is 2,000 ms. |
+
+N03's generated `dist/tokens.css` contains the token definitions themselves. This exception and the native button boundaries require a matching nearest package.json and node.graph.json. The package applies no automatic rewrites. Selecting the correct role or host container requires the consumer's context.
+
+For a dynamic icon, narrow it at the call site. This also validates externally supplied names at runtime.
+
+```tsx
+import { Icon, isIconName } from '@gui3/ux-core';
+
+export function ToolbarGlyph({ input }: { input: unknown }) {
+  if (isIconName(input)) {
+    if (input === 'search' || input === 'filter') return <Icon name={input} />;
+  }
+  return <Icon name="inspect" />;
+}
+```
+
+The explicit `<Icon name={candidate} />` check recognizes a positive `isIconName(candidate)` branch from N05. A fully typed ESLint pass can also prove a union of registered literal names. Static rules cover visible source constructs. Runtime-generated module names, arbitrary wrapper calls, implicit JSX prop spreads, CSS-in-JS and interprocedural dataflow require consumer typing or runtime checks. The CSS scope rule recognizes explicit .gui3-root anchors, positive :is/:where branches and native nested selectors. Use explicit anchors in stylesheets using alternative scoping syntaxes.
+
+## Registry inputs
+
+Resolution uses the selected project, with explicit registry paths taking precedence. The CLI accepts `--tokens path/to/tokens.registry.json` and `--icons path/to/icons.registry.json`. For editor overrides set ESLint `settings.gui3` to `{cwd, tokens, icons}`; use `styleConfig({cwd,tokens,icons})` from the Stylelint configuration export.
+
+| Source | Contract used |
+|---|---|
+| [N01 standards 0.4.1](https://drive.google.com/drive/folders/17GJvgd2-68h99d-ElGO4umbTFqNGlIop) | The installed `@gui3/standards/workbench.json` or a projection of eight toolbar glyphs and three engineering placements. |
+| [N02 Icon Atlas 6.5.1](https://drive.google.com/drive/folders/1PBe2bincLFDJEe80E9D_2MdPHHWLn85R) | Installed `@gui3/icons-meta/r
+
+### AGENTS.md
+
+# GUI3 lint (N04)
+
+Preserve the N00 manifest. N01 owns standards, N02 owns icon names, and N03 owns tokens. Changes to detection logic belong in the corresponding ESLint visitor or Stylelint rule. Reproduce a downstream example with the actual host engine. Run `npm ci`, `npm run check`, and `npm run bench`. For contract upgrades run the documented snapshot check against the actual upstream files.
+
+## @gui3/patterns 0.13.0 (N12)
+
+GUI3 N12 patterns: the 8 canonical workbench patterns (FilterBarLayout, MasterDetail, DiffViewerShell, LogStreamViewer, SettingsShell, EmptyState, ErrorBoundary, ToastCenter) on @gui3/* primitives with numeric IDs where 0 is valid
+
+### README.md
+
+# @gui3/patterns 0.1.0-alpha.2
+
+`MasterDetail` pairs a register tree and grid (master) with an inspector and a three-rail chart (detail). Alpha 2 graduates the N12 alpha 1 holds.
+
+| Hold | Contract | How it is met |
+| --- | --- | --- |
+| H-1 | The tree is keyboard navigable | `onTreeCommand` handles N08 `focus` commands and feeds `activeId`, so ArrowDown, Home and End move `aria-activedescendant`. |
+| H-2 | Tree and grid scroll offsets, tree expansion and ID 0 survive layout changes | Master and detail never remount. Layout is `data-layout="split" \| "stacked"` on one element. `useScrollMemory` re-applies offsets after a switch. IDs are compared with `!== null`, never by truthiness. |
+| H-3 | The pattern inherits the host theme | The root sets `data-gui3-theme` and `data-gui3-density` only when `theme` or `density` is passed. |
+
+Escape in the detail pane first lets a field revert its draft. A second Escape returns focus to the master element that opened the detail: the exact row `Inspect` button or the tree.
+
+```tsx
+import '@gui3/tokens/tokens.css';
+import '@gui3/primitives/styles.css'; // and containers, tree, forms, table, charts
+import '@gui3/patterns/styles.css';
+import { MasterDetail } from '@gui3/patterns';
+
+<main className="gui3-root" data-gui3-theme="dark" style={{ blockSize: '36rem' }}>
+  <MasterDetail />
+</main>
+```
+
+Compose the parts yourself with `useMasterDetailState`, `MasterDetailShell`, `RegisterTree`, `RegisterGrid`, `RegisterChartDetail` and `RegisterInspector`. `./fixtures` exports synthetic register data and `./state` the layout mechanics. The registry recipe lists the source files to copy; `scripts/check-manifest.mjs` keeps their digests current.
+
+## Offline flagship
+
+`node packages/gui3-patterns/flagship/build.mjs [--out DIR]` writes one self-contained `index.html` (default `flagship/dist/`): an Atlas frame with a 48 px activity bar, a 320 px explorer tree, a MasterDetail editor (compact table master, three-rail SVG chart detail), a 280 px inspector and a 22 px status bar. Choose the theme with `?theme=dark|light|hc-dark|hc-light` or the hash. `document.documentElement.dataset.flagshipReady` becomes `"true"` after the first render.
+
+Peers: `@gui3/tokens`, `ux-core`, `primitives`, `tree`, `forms`, `table`, `charts` and React. The test and build commands run from the repository root staging described in `tools/repository/functional-suite.mjs`.
+
+### AGENTS.md
+
+# N12 Patterns development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns the eight canonical workbench patterns.
+
+Every pattern is token-only CSS and a numeric-ID model (ID 0 is valid). After any `src/` edit refresh the registry recipe digests with `node scripts/check-manifest.mjs --write`, or `verify:functional` fails. Keep the 735/530/320 pane breakpoints from `FilterBarLayout`.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs` from this directory, then `npm run check` at the root.
+
+### Registry items
+
+- MasterDetail (component): import { MasterDetail } from "@gui3/patterns/MasterDetail";
+- createSyntheticRegisters (fixture): import { createSyntheticRegisters } from "@gui3/patterns/fixtures";
+- resolveEffectiveLayout (mechanic): import { resolveEffectiveLayout } from "@gui3/patterns/state";
+- FilterBarLayout (component): import { FilterBarLayout } from "@gui3/patterns/FilterBarLayout";
+- DiffViewerShell (component): import { DiffViewerShell } from "@gui3/patterns/DiffViewerShell";
+- LogStreamViewer (component): import { LogStreamViewer } from "@gui3/patterns/LogStreamViewer";
+- SettingsShell (component): import { SettingsShell } from "@gui3/patterns/SettingsShell";
+- EmptyState (component): import { EmptyState } from "@gui3/patterns/EmptyState";
+- ErrorBoundary (component): import { ErrorBoundary } from "@gui3/patterns/ErrorBoundary";
+- ToastCenter (component): import { ToastCenter } from "@gui3/patterns/ToastCenter";
+
+## @gui3/primitives 0.13.0 (N06)
+
+GUI3 accessible, host-themed atomic controls for workbench surfaces
+
+### README.md
+
+# GUI3 Primitives 0.1.0-alpha.2
+
+N06 supplies all 18 Wave 2 primitives for feature-owned workbench surfaces. The [control standard](docs/control-standard.md) specifies how to choose a primitive, who owns each state, how keyboard and pointer interactions commit, and how host layout and color reach the same component. The [application reference](docs/application-reference.md) connects those decisions to 39 documented tools.
+
+This is a development candidate for N07 integration and N13 verification. The registry at `@gui3/primitives/registry` records each control’s intent, role, keyboard model, value owner and command boundary.
+
+## Install and render
+
+Use Node 20.19+ with a React 18.2+ or 19 host. Download the three local tarballs from GUI3. Install them together so npm can resolve the private peers.
+
+```sh
+npm install ./gui3-tokens-0.4.0.tgz ./gui3-ux-core-0.1.0.tgz ./gui3-primitives-0.1.0-alpha.2.tgz react@19 react-dom@19
+```
+
+```tsx
+import {useState} from "react";
+import {ButtonGroup, IconButton, Input, ToggleButton} from "@gui3/primitives";
+import "@gui3/tokens/tokens.css";
+import "@gui3/primitives/styles.css";
+
+export function InspectorTools({inspect}: {inspect: () => void}) {
+  const [query, setQuery] = useState("");
+  const [pinned, setPinned] = useState(false);
+  return (
+    <section className="gui3-root" data-gui3-theme="light" data-gui3-density="compact">
+      <label htmlFor="filter">Filter registers</label>
+      <Input id="filter" value={query} onCommand={c => setQuery(c.value)} />
+      <ButtonGroup aria-label="Inspector actions">
+        <IconButton icon="inspect" aria-label="Inspect selected register" onCommand={inspect} />
+        <ToggleButton pressed={pinned} onCommand={() => setPinned(!pinned)}>Pin</ToggleButton>
+      </ButtonGroup>
+    </section>
+  );
+}
+```
+
+Use the package root or one ESM subpath per control, such as `@gui3/primitives/IconButton`. The caller imports CSS once under the N03 root. Density and theme come from N03 and accept host overrides. The control stylesheet defines no fallback palette or global selectors.
+
+## Controls and ownership
+
+| Controls | Public behavior |
+| --- | --- |
+| Button, IconButton, CloseButton | N05 BasePressable owns native activation, disabled and pending suppression, forwarded native ref and typed `onCommand({type:"press", entityId?})`. Set `variant="primary"` to use N03 primary styling. Name an icon-only button with a nonblank `aria-label`. CloseButton draws the compact close glyph. |
+| ToggleButton, ButtonGroup | The parent controls `pressed`; keyboard focus and pressed state can vary independently. Group adjacent controls using a named `role="group"`. Their native Tab order is preserved. |
+| Input, Select | Associate each input with a native label, aria-label or aria-labelledby. Use controlled `value` and `onCommand({type:"change", value, entityId?})`, or use `defaultValue` and submit a native form. Use Input for text, search, URL, password, telephone, email or number entry. Its value remains a string so the parent can validate a partial edit. Select takes native option children and one value. |
+| Badge, Kbd, Skeleton | Badge exposes its content in normal reading order. Kbd marks up keyboard terms. Skeleton is a motion-free decorative placeholder. The region that is loading owns its busy state and status message. |
+
+The decision matrix and exact input/output types for **CopyButton, SegmentedButton, DropdownButton, SplitButton, Combobox, Tooltip, HoverCard and Popover** are in the [control standard](docs/control-standard.md). Use one value or action identity across presentations. Keep a search candidate, a draft edit, a committed selection and the latest application readback distinct.
+
+Only the eight workbench glyphs available on N05's default adapter are accepted by IconButton. CloseButton binds one existing N02 close path using N05's subset adapter. The original Codicons license and attribution are in `notices/`. App-specific artwork can use N05's own adapters inside a labeled Button. The package includes no icon catalog, font binary, or private glyph set.
+
+## Rebuild from source
+
+Unzip the source. From its package directory, install N03, N04 and N05 using the downloaded files (replace each path with its real location). npm resolves the public dependencies from a configured registry or populated cache.
+
+```sh
+npm install --no-save ../gui3-tokens-0.4.0.tgz ../gui3-lint-0.1.0.tgz ../gui3-ux-core-0.1.0.tgz react@19 react-dom@19
+npm run check
+npm pack
+```
+
+The check validates all 18 registry entries and CSS token references, compiles positive and negative TypeScript consumer cases, runs the package’s Node tests and invokes N04. The developer kit adds two independent, packed React consumers. See its verification report for browser coverage and versions.
+
+## Integration and M3
+
+The original N07 alpha.1 pins N06 alpha.1 exactly. Use the companion N07 alpha.2 when both nodes are installed together. Its peer declaration accepts either N06 release and its runtime and declarations match N07 alpha.1 byte-for-byte.
+
+M3 remains open for the disabled-contrast policy, target Code-OSS review, and visual approval against the target renderer. N02 adapter/distribution parity remains a separate upstream dependency. Browser automation and screen-reader usability require distinct evidence.
+
+### Contrast evidence for PRM-REQ-004
+
+N01 specifies `--gui3-disabled-fg` for disabled controls. N03 0.4.0 resolves this foreground over `--gui3-editor-bg` as follows. Values use the shipped standalone sRGB colors and WCAG relative luminance.
+
+| Theme | Foreground | Background | Contrast |
+| --- | --- | --- | ---: |
+| GitHub Light Default | #b0b0b0 | #ffffff | 2.17:1 |
+| One Dark Pro | #7a7c80 | #282c34 | 3.35:1 |
+| High Contrast Light | #767676 | #ffffff | 4.54:1 |
+| High Contrast Dark | #a5a5a5 | #000000 | 8.53:1 |
+
+The Wave spec sets 4.5:1 for all states. The light and dark disabled pairs fall below that target. M3 stays open pending a token or policy decision
+
+### AGENTS.md
+
+# N06 primitives
+
+Implement atomic React controls under src/. Keep one public ESM entry per control. N05 owns press, focus, icon and overlay mechanics. N03 owns colors and geometry. Use N04 as a development check. Changes to child controls must work inside both the N06 fixture and an independently sized N07 parent.
+
+Keep command payloads typed, numeric entity IDs stable and selected state controlled by the caller. A button that only renders a glyph owns its accessible name. Include the source and attribution for each additional icon subset.
+
+When adding an export, update package.json, src/index.ts, registry/primitives.registry.json, the consumer type fixture and behavioral tests together. Run npm run check from the package root with the released foundation tarballs installed as described in README.md. Pack the result and exercise the imported public entry from a clean consumer.
+
+The candidate implements all 18 Wave 2 controls. Review docs/control-standard.md before changing a public interaction or adding an export. Re-run the independent consumer fixtures on the packed archive. The measured disabled-color conflict and native host review remain open.
+
+### Registry items
+
+- Button (component): import { Button } from "@gui3/primitives/Button";
+- IconButton (component): import { IconButton } from "@gui3/primitives/IconButton";
+- CloseButton (component): import { CloseButton } from "@gui3/primitives/CloseButton";
+- ToggleButton (component): import { ToggleButton } from "@gui3/primitives/ToggleButton";
+- ButtonGroup (component): import { ButtonGroup } from "@gui3/primitives/ButtonGroup";
+- Input (component): import { Input } from "@gui3/primitives/Input";
+- Select (component): import { Select } from "@gui3/primitives/Select";
+- Badge (component): import { Badge } from "@gui3/primitives/Badge";
+- Kbd (component): import { Kbd } from "@gui3/primitives/Kbd";
+- Skeleton (component): import { Skeleton } from "@gui3/primitives/Skeleton";
+- CopyButton (component): import { CopyButton } from "@gui3/primitives/CopyButton";
+- SegmentedButton (component): import { SegmentedButton } from "@gui3/primitives/SegmentedButton";
+- DropdownButton (component): import { DropdownButton } from "@gui3/primitives/DropdownButton";
+- SplitButton (component): import { SplitButton } from "@gui3/primitives/SplitButton";
+- Combobox (component): import { Combobox } from "@gui3/primitives/Combobox";
+- Tooltip (component): import { Tooltip } from "@gui3/primitives/Tooltip";
+- HoverCard (component): import { HoverCard } from "@gui3/primitives/HoverCard";
+- Popover (component): import { Popover } from "@gui3/primitives/Popover";
+
+## @gui3/product-icons 6.6.0 (C03)
+
+Code-OSS product icon theme and contributes.icons for the GUI3 N02 icon atlas; the font comes from @gui3/icons at build time (GUI3-LAW-003).
+
+### README.md
+
+# @gui3/product-icons 6.5.2
+
+Code-OSS product icon theme and contributes.icons for the GUI3 N02 icon atlas; the font comes from @gui3/icons at build time (GUI3-LAW-003).
+
+- DAG node: `C03` (see `node.graph.json` and `@gui3/graph`)
+- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
+- Tests: `npm test`
+
+Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
+
+### AGENTS.md
+
+# C03 VS Code product icons development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns the Code-OSS product icon theme and `contributes.icons` for the GUI3 glyph set.
+
+The font comes from `@gui3/icons` at build time (`npm run build` copies it into `dist/`); never commit a second copy. Keep icon ids in `product-icon-theme.json` aligned with the N02 catalog slugs.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `npm test` from this directory, then `npm run check` at the root.
+
+### Registry items
+
+- gui3-product-icons (product-icon-theme): import { … } from "@gui3/product-icons/product-icon-theme.json";
+- contributes.icons (gui3-host-contribution): import { … } from "@gui3/product-icons/package.json";
+- gui3-product-icons-commercial (gui3-host-contribution): import { … } from "@gui3/product-icons/icons-commercial.json";
+
+## @gui3/qa 0.13.0 (N13)
+
+Dual-mode Playwright + Code-OSS ICommandService conformance harness, 48-profile token verifier, WCAG 2.2 AA contrast/ARIA checks, and offline visual diffing for GUI3
+
+### README.md
+
+# @gui3/qa (`N13 · gui3-qa`)
+
+Dual-mode conformance harness, 48-profile token verifier, WCAG 2.2 AA contrast and ARIA validator, zero-shift geometry checker, offline `.woff2` visual diff engine, and Honest Scope reporter for the GUI3 workbench ecosystem.
+
+## Architecture & Exports
+
+| Subpath | Responsibility | Normative Gate |
+| --- | --- | --- |
+| `@gui3/qa` | Barrel export of all verification modules and types | `M4` |
+| `@gui3/qa/matrix` | 48 N03 token combinations (`4 themes × 3 densities × 2 rail × 2 tab`), axis decoupling & `0ms` reduced motion | `STD-REQ-004`, `TOK-REQ-006`, `TOK-REQ-008` |
+| `@gui3/qa/contrast` | WCAG 2.2 AA `>= 4.5:1` text & `>= 3.0:1` indicator contrast engine + `PRM-REQ-004` policy tracking | `QA-REQ-001` |
+| `@gui3/qa/geometry` | `0px` popover header shift, `320×40px` compact ribbon, `736/735` & `531/530` toolbar breakpoints, M5 split bounds | `QA-REQ-002` |
+| `@gui3/qa/a11y` | Accessible name & ARIA parent-child role auditor + browser DOM collector | `QA-REQ-001` |
+| `@gui3/qa/visual` | Pure-Node PNG decoder & pixel-diff verifier (`< 0.1%` drift threshold) with offline N02 `.woff2` assets | `QA-REQ-003` |
+| `@gui3/qa/host` | Code-OSS `ICommandService` bridge (`ui.inspect`, `engine.execute`), Escape focus restoration, `gui3InputFocus` firewall | `M4`, `BRG-REQ-003` |
+| `@gui3/qa/browser` | Playwright + `axe-core` WCAG 2.2 AA (`wcag2a..wcag22aa`) page driver | `QA-REQ-001`, `QA-REQ-003` |
+| `@gui3/qa/report` | Honest Scope JSON & Markdown conformance reporter (`< 30s` smoke budget) | `QA-REQ-004`, `QA-REQ-005` |
+| `@gui3/qa/fixtures` | Portable React conformance subject consuming `@gui3/ux-core` (N05) and `@gui3/primitives` (N06) | `R1–R10` |
+
+## CLI Usage
+
+```sh
+npx gui3-qa matrix
+npx gui3-qa contrast --registry ../gui3-tokens/registry/tokens.registry.json
+npx gui3-qa visual-diff --baseline evidence/light-plus-baseline.png --candidate evidence/light-plus-run2.png
+npx gui3-qa report --input evidence/summary-input.json --markdown evidence/RESULTS.md
+```
+
+## Licensing & Font Restriction Notice
+
+Since GUI3 v0.10.0 the QA font is `@gui3/icons/fonts/custom-icons.woff2` (N02 6.5.2, GUI3-LAW-003: this package keeps no copy), used for deterministic offline visual regression testing (`QA-REQ-003`). It includes all 1,300 codepoints (1,228 commercial-tier OSS records and 72 internal Marvell records). Keep internal artwork scoped to internal QA and authorized builds; use `@gui3/ux-core/icons/commercial` for external commercial redistribution. See `THIRD-PARTY-NOTICES.md` and `notices/`.
+
+### AGENTS.md
+
+# AGENTS.md — N13: gui3-qa (`@gui3/qa`)
+
+- **Node Identity**: `N13` (`gui3-qa` / `@gui3/qa`), Wave 2, Gate `M4`, `deliveryIndependent: true`.
+- **Graph Links**: `runtime: ["N05", "N06"]`, `peer: []`, `dev: ["N04"]`, `registry: null`.
+- **Ponytail Standard**: Zero speculative abstractions, zero external runtime dependencies in core Node verifiers, strict `.gui3-root` CSS scoping, zero raw hex/px literals in `src/styles.css`, and only canonical N02 icon slugs via `@gui3/ux-core` and controls via `@gui3/primitives`.
+- **Normative Requirements**:
+  - `QA-REQ-001`: Fail CI on any WCAG 2.2 AA violation (`>= 4.5:1` text contrast, `>= 3.0:1` non-text/focus indicator contrast, zero accessible-name or ARIA role errors). Surface N06 `PRM-REQ-004` (`disabled-fg` on `editor-bg`: `2.17:1` light / `3.35:1` dark) explicitly as an open Wave M3 policy item.
+  - `QA-REQ-002`: Verify `0px` popover header shift (`--gui3-popover-header-shift: 0px`), `320x40px` compact single-row ribbon, `736/735px` and `531/530px` toolbar breakpoints, and host chrome invariance across density transitions.
+  - `QA-REQ-003`: Execute deterministic Light+ and Dark+ visual regression checks with the offline N02 `.woff2` font from `@gui3/icons` (`< 0.1%` pixel area drift).
+  - `QA-REQ-004`: Honest Scope Reporting — strictly separate standalone browser runs, secondary browser `Window` (`window.open`) document-isolation runs, and native Code-OSS Electron (`ICommandService` / `AuxiliaryWindow`) host runs.
+  - `QA-REQ-005`: Local smoke conformance suite must complete in `< 30s` wall-clock time.
+- **Distribution Notice**: `@gui3/icons/fonts/custom-icons.woff2` (the single N02 authority) carries the full atlas (1,228 commercial-OSS + 72 internal-marvell glyphs) for deterministic offline QA visual rendering; commercial redistribution must restrict to `@gui3/ux-core/icons/commercial` or commercial-tier subsets per `THIRD-PARTY-NOTICES.md`.
+
+## @gui3/standards 0.5.0 (N01)
+
+Workbench view standards and conformance contract for GUI3 N01
+
+### README.md
+
+# @gui3/standards · 0.5.0
+
+GUI3 N01 defines how a dense engineering view occupies a Code-OSS workbench. Use it when designing a sidebar, editor, panel, table, inspector or toolbar. Start with the host slot, choose an interaction density, then bind colors and sizes to the N03 token package.
+
+| Start here | Use it for |
+| --- | --- |
+| [Workbench view standard](docs/workbench-standard.md) | Choose a region, size tree and table rows, fit commands into a split and verify the result. |
+| [Inside-page desktop standard](docs/inside-pages.md) | Build the content of an editor, view or studio as a dense desktop page: page anatomy, the Dense density, controls, the inspector label column, lists, keys and dialogs, after the storytold Craft apps. |
+| [Professional desktop checklist](docs/pro-desktop-checklist.md) | Review 45 concrete desktop anti-patterns. Each includes a preferred pattern and a test for the actual pane, input and workflow. |
+| [Aesthetic rules](docs/aesthetics.md) | Keep spacing, corners, type, icon and label pairs, proportion, alignment, colour and depth on Code-OSS values, with the outside sources that agree and an automated audit. |
+| [IDE layout tokens](docs/ide-layout-tokens.md) | See every size, corner, color and type role of the IDE layout in the Workbench Base atlas, in Dark 2026 and Light 2026, and what it changed from the reviewed screenshot. |
+| [Code-OSS baseline](docs/host-baseline.md) | Check exact shell measurements against commit-pinned implementation lines. |
+| [GUI3 icon atlas contract](docs/icon-atlas.md) | Match glyph and target sizes, find real N02 artwork, preserve offline use and attribution. |
+| [Named themes and precedence](docs/appearance.md) | Resolve a named standalone preset, system preference, high contrast and host colors. |
+| [Control-state matrix](docs/control-states.md) | Separate keyboard focus, draft selection, applied configuration, disabled commands and four engineering message severities. |
+| [Studio references](docs/studio-references.md) | See which decisions draw on Adobe Spectrum, PhotoCraft, the Craft framework, Claude Code and Ponytail. |
+| [Portable React prop grammar](docs/portable-react-props.md) | Review IDs, readonly inputs, commands, ownership and slots in a portable component. |
+| [Host and graph boundaries](docs/host-boundary.md) | Mount in a split or auxiliary window, dispose resources and locate the relevant gate. |
+| [Machine-readable geometry and command map](contracts/workbench.json) | Compare a downstream implementation with the agreed shell, density and icon roles. |
+| [Conformance and change review](docs/conformance.md) | Trace STD-REQ-001–013 to automated checks, consumer review or a native owner. Review extensions and breaking changes. |
+| [Release verification](docs/verification.md) | See the measured browser, package, graph and atlas results and the remaining native-host check. |
+
+The editable source archive also contains the print guide in `guide/` and the standalone specimen in `examples/`. Open `examples/GUI3-Workbench-Reference.html` locally to try the compiled specimen. Its source is in `examples/workbench-reference/`. The guide and the specimen are supplied separately on Drive for review.
+
+## Use the package
+
+Node.js 20 or later is sufficient. Run these commands from the extracted `gui3-standards` folder.
+
+```sh
+npm run check
+npm pack
+```
+
+Install the resulting `gui3-standards-0.4.1.tgz` in a consumer or use the JSON by path. For example, in CommonJS, `require('@gui3/standards/workbench.json').metrics['activity-icon-size'].default` returns the default rail glyph size. A themeable React view imports its styles from `@gui3/tokens/tokens.css`. N01 has no runtime, peer, development or optional dependencies.
+
+With the two source folders extracted side by side, check that N03 implements the N01 contract and regenerate the reference page:
+
+```sh
+node scripts/check.mjs ../gui3-tokens/tokens/geometry.dtcg.json
+node examples/workbench-reference/build.mjs
+```
+
+With the GUI3 App Icon Atlas 6.5.0 source extracted, pass its root as the second argument. The checker reads three DTCG dimensions, checks four placement dimensions against the source fixtures, resolves the eight command glyphs and compares the IDs, PUA characters and exact vector paths of three engineering placements. Exercise the negative cases against the same extracted source.
+
+```sh
+node scripts/check.mjs ../gui3-tokens/tokens/geometry.dtcg.json ../gui3-app-icon-atlas ../gui3-tokens/registry/tokens.registry.json
+node scripts/check-atlas-regressions.mjs ../gui3-app-icon-atlas
+```
+
+To reuse the workflow in `.github/workflows/verify-node.yml`, reference its path from the consuming job’s `uses` key at a pinned commit of your N01 repository. It checks out the calling repository, installs Node 22 and runs its `npm run check`; the included packages require no dependency installation for that check. A caller that needs installed dependencies should provide its own setup.
+
+The graph starter supplies the N01 manifest and M0 gate. This delivery provides reviewable development sources and verification commands. Product gate acceptance and native-fork qualification are tracked by their respective owners.
+
+Version 0.4.0 adds `appearance` and `interactionStates` to the public workbench contract. The base standalone light and dark keys now display **GitHub Light Default** and **One Dark Pro**. Review any golden screenshots that depended on the earlier palettes. The `iconAtlas`, 20 geometry roles, 36 measurement cases and eight table-command mappings retain their 0.3.0 definitions. Open the compiled specimen’s **Control states** view to exercise pending, blocked and applied edits.
+
+Version 0.4.1 adds the [desktop checklist data](contracts/pro-desktop-checklist.json) under the public export `@gui3/standards/pro-desktop-checklist.json`. Its stable group and item IDs support search, deep links and review notes. To edit it, update the JSON, run `node scripts/checklist.mjs --write`, the
+
+### AGENTS.md
+
+# Working in gui3-standards
+
+N01 defines GUI3 view contracts. Read `contracts/workbench.json`, the affected consumer and its current fixture before proposing a change.
+
+1. Locate the owner. The host owns chrome, N02 owns glyphs and font binaries, N03 emits tokens, and component packages own behavior. A standard should identify an actual consumer and the behavior it must preserve.
+2. Follow the pinned native source for host measurements, and the project atlas and component requirements for GUI3 placements. Label any new value with its source and affected profile. Keep shell compactness, tab height and content density independently selectable.
+3. Prefer an existing role or host contribution. Use a native platform feature for an uncovered case before adding a wrapper or dependency. Measure the integrated result through the same entry point the downstream consumer uses. [Ponytail](https://github.com/DietrichGebert/ponytail)
+4. For portable React, follow `docs/portable-react-props.md`. Parent layout owns allocation, collapse and overflow. Keep child internals independent. Preserve source glyph shapes, attribution, theme inheritance and keyboard access.
+5. Run `npm run check`. For a changed metric, run the cross-package check in the README against the N03 sources and rebuild any affected previews. Distinguish technical verification from product approval. Keep all N01 dependency sections empty.
+6. Follow [conformance and change review](docs/conformance.md) for source provenance, named consumers, deprecations and the checks that remain with N04, N15 or N16. When a deliberate shortcut has a known ceiling, place `shortcut: <the limit>, <when to upgrade>` beside the implementation.
+
+## @gui3/table 0.13.0 (N10)
+
+Virtualized engineering register grid for GUI3 workbenches
+
+### README.md
+
+# @gui3/table
+
+N10 brings a keyboard-operable, two-axis virtualized register grid into a GUI3 pane. This developer candidate is `0.1.0-alpha.2`. The peer contract includes N03 Tokens, N05 UX Core, N06 Primitives and N07 Containers. A host can add a chart through the `chartDetail` slot. The table and its Atlas run independently of N11.
+
+## Table engine
+
+N10 uses TanStack Table 9.3.1 for local filtering, faceting, multi-column sorting, pagination, and column sizing and pinning. TanStack Virtual handles both viewport axes. The GUI3 adapter defines the search rule (each word may match a different column), exact facet labels and missing-value ordering. Server sources receive the query and return the requested page and total. The host owns edits and chart content. Selection across unloaded pages uses the active search, filters and excluded row IDs.
+
+## Try it offline
+
+Open `artifacts/GUI3-N10-Table-Atlas-0.1.0-alpha.2.html` in a browser. Choose a data source, browse or edit, and single-row or bulk actions. Open the example. The React source tab contains the matching component. The header lets you compare four themes, three densities and a 320 px pane. The server examples use an in-process asynchronous adapter over synthetic register data.
+
+## Install the packed candidate
+
+The npm tarball contains the compiled module, declarations, stylesheet, registry, schemas and icon attribution. The locked developer ZIP also includes the source, offline Atlas, npm tarball, dependency archives, tests and verification tools. From the extracted developer kit, use an empty destination directory.
+
+```sh
+node scripts/install-consumer.mjs ../table-consumer artifacts/gui3-table-0.1.0-alpha.2.tgz
+```
+
+This builds a private consumer lock and performs a fresh offline npm install with an empty cache. No registry account or registry service is required. To bring the tarball into a host with an existing dependency lock, install the four GUI3 peer archives and its compatible React pair, then add the N10 tarball. The tested GUI3 peer versions are Tokens 0.4.0, UX Core 0.1.0, Primitives 0.1.0-alpha.2 and Containers 0.1.0-alpha.3. The test host uses React and React DOM 19.2.0. The source lock pins TanStack React Table 9.3.1 and TanStack React Virtual 3.14.28.
+
+## Mount a table
+
+The host provides a bounded parent region and chooses the density and theme. The first numeric ID in this example is valid.
+
+```tsx
+import { Button } from '@gui3/primitives';
+import { DataGrid, type TableColumn } from '@gui3/table';
+import '@gui3/tokens/tokens.css';
+import '@gui3/table/styles.css';
+
+type Register = { id: number; name: string; value: number };
+const rows: Register[] = [
+  { id: 0, name: 'CONTROL', value: 1 },
+  { id: 1, name: 'STATUS', value: 0 }
+];
+const columns: TableColumn<Register>[] = [
+  { id: 'name', label: 'Register', value: r => r.name, pin: 'start' },
+  { id: 'value', label: 'Value', kind: 'number', value: r => r.value },
+  { id: 'history', label: 'History', kind: 'chart', value: r => r.value }
+];
+const source = { mode: 'client', rows } as const;
+const rowId = (row: Register) => row.id;
+
+export function RegisterPane() {
+  return <section className="gui3-root" data-gui3-theme="light"
+    data-gui3-density="compact" style={{height: 400, minWidth: 0}}>
+    <DataGrid label="Device registers" columns={columns} source={source}
+      getRowId={rowId} selectionMode="bulk"
+      slots={{chartDetail: ({row, close}) => <section>
+        <h2>{row.name} history</h2>
+        <p>Current sample {row.value}</p>
+        <Button onCommand={close}>Close</Button>
+      </section>}} />
+  </section>;
+}
+```
+
+For editable columns, set `editable: true` and implement `onEdit(row, column, value)`. Apply edits to your own data. Keep unchanged column and data references stable between host renders. To bring a production server, provide `{ mode: 'server', load(query, signal) }`. Resolve with the current page of rows, the total matching count before pagination and optional facet counts. Use the AbortSignal to cancel obsolete work. Reject on failure to expose the Retry control.
+
+## Host actions and state
+
+| Surface | Host contract |
+| --- | --- |
+| Row keys | `getRowId` returns a unique, immutable string or number. Use the data identity across reload, sort, filter and paging. |
+| Explicit bulk selection | The selection descriptor carries selected IDs. |
+| Select all matching | The descriptor carries search, filters and excluded IDs. Execute a bulk operation against that predicate on the server, including matching rows on pages that have never been loaded. |
+| UI composition | Named slots include `savedViews`, `toolbarActions`, `bulkActions`, `inspector` and `chartDetail`. |
+| Chart detail | The host supplies detail content and receives `row`, `column` and `close`. Escape dismisses the dialog and focus returns to the trigger. |
+| Registry | Import `@gui3/table/registry/table.registry.json` for eight copyable recipes. Its schema and `node.graph.json` ship alongside it. |
+| Extension contracts | Tier 2 defines grouping, aggregation, tree data and faceted-sidebar seams. Tier 3 defines range selection, batch editing and async-cell seams. The declarations describe extension points. |
+
+## Rebuild and verify
+
+Use Node.js 22.13 or later. The recorded build used Node 24.22.3 and npm 11.19.1. The developer kit vendors the original tarballs and uses a portable WebAssembly esbuild binary. Each transitive dependency has a local path and integrity in `package-lock.json`.
+
+```sh
+npm ci --offline --no-audit --no-fund
+npm run check
+npm run build:atlas
+npm run pack:candidate
+npm run verify:rebuild
+npm run verify:packed
+```
+
+The rebuild check starts from an empty directory and cache, compares both artifacts byte for byte and installs the rebuilt tarball in a second, independent consumer. The last command needs local Chromium and Playwright-compatible Firefox binaries. Set `CHROMIUM_EXECUTABLE` and `FIREFOX_EXECUTABLE` to supply them, or use browsers already in Playwright’s cach
+
+### AGENTS.md
+
+# N10 Table
+
+N10 follows UI-UX-React-Convention. Its package contract is in node.graph.json. Use the exact peers in the lock and keep the table independently installable. The parent controls page geometry and supplies integration content through named slots.
+
+Use the Table Atlas 2.7.3 as the interaction fixture. Keep checkbox selection anchored to the supplied stable ID, including zero. A server-wide selection includes a filter scope and exclusions. Exercise both query modes when changing query semantics.
+
+Keep the offline playground and N14 copy-code registry derived from the same recipes. Rebuild the npm archive before checking it in a fresh consumer, then cite the digest of the tested archive in release evidence. Preserve released versions.
+
+The independent M6-Table gate requires measured scroll, query, render isolation and distribution budgets, plus accessible keyboard behavior, visual QA, registry validation and a network-independent playground. Record a failed or missing observation as such. A Dev candidate can be reviewed with a gate open.
+
+### Registry items
+
+- DataGrid (component): import { DataGrid } from "@gui3/table";
+- createSelectionStore (mechanic): import { createSelectionStore } from "@gui3/table";
+- queryRows (query): import { queryRows } from "@gui3/table";
+
+## @gui3/tokens 0.13.0 (N03)
+
+Host-aware CSS tokens for GUI3 engineering workbenches
+
+### README.md
+
+# @gui3/tokens 0.4.0
+
+Use these CSS custom properties to build an engineering view that follows its Code-OSS host theme and keeps dense rows readable. The package supplies scoped styles, a JSON registry and typed token names. The generated CSS runs offline in plain HTML, React, a Code-OSS webview or a fork-owned React root.
+
+## Use in a feature
+
+Import the CSS once at the entry point. Put each feature, and each portal rendered in another document, inside a GUI3 root. Native Activity Bar, sidebar titles, tabs and status items remain under workbench control. The corresponding geometry tokens let a standalone preview reproduce those parts.
+
+```tsx
+import '@gui3/tokens/tokens.css';
+import './registers.css';
+
+export function RegisterPanel() {
+  return (
+    <section className="gui3-root registers" aria-label="Register explorer">
+      <header className="registers__toolbar">
+        <label>Find register <input type="search" /></label>
+      </header>
+      <table>
+        <thead><tr><th scope="col">Register</th><th scope="col">Access</th></tr></thead>
+        <tbody><tr><th scope="row">Channel status</th><td>Read only</td></tr></tbody>
+      </table>
+    </section>
+  );
+}
+```
+
+```css
+.gui3-root.registers {
+  background: var(--gui3-editor-bg);
+  color: var(--gui3-editor-fg);
+  font: var(--gui3-font-size) / var(--gui3-line-height) var(--gui3-font-ui);
+}
+.gui3-root .registers__toolbar {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--gui3-toolbar-height);
+  padding-inline: var(--gui3-space-4);
+}
+.gui3-root.registers input {
+  box-sizing: border-box;
+  min-block-size: var(--gui3-control-height);
+  color: var(--gui3-input-fg);
+  background: var(--gui3-input-bg);
+  border: var(--gui3-border-width) solid var(--gui3-input-border);
+  border-radius: var(--gui3-radius-control);
+  font: inherit;
+}
+.gui3-root.registers :focus-visible {
+  outline: var(--gui3-focus-width) solid var(--gui3-focus-ring);
+  outline-offset: calc(-1 * var(--gui3-focus-width));
+}
+.gui3-root.registers table { border-collapse: collapse; }
+.gui3-root.registers thead tr { height: var(--gui3-table-header-height); }
+.gui3-root.registers tbody tr { height: var(--gui3-table-row-height); }
+```
+
+For a standalone page, link directly to `dist/tokens.css`. In a Code-OSS webview, resolve the local stylesheet with the host webview resource API and its existing content security policy. For an auxiliary window, load the same stylesheet in the destination document. Put the current root configuration on the portal wrapper and use that window’s host theme provider.
+
+## Choose the density
+
+| CSS px at 100% | Compact (default) | Comfortable | Touch |
+| --- | ---: | ---: | ---: |
+| Feature tree row | 22 | 32 | 44 |
+| Interactive table body row | 32 | 36 | 44 |
+| Table header | 28 | 36 | 44 |
+| Toolbar control | 28 | 32 | 44 |
+| Square action target | 24 | 32 | 44 |
+| Resting feature toolbar | 40 | 44 | 52 |
+
+Set `data-gui3-density="dense"`, `"comfortable"` or `"touch"` on the root for feature content. `dense` gives desktop inside pages 24 px controls, table rows and headers and a 32 px toolbar, after the storytold Craft compact size set. The 32 px default table row comes from the project’s Compact React Table v2.6.0. A read-only telemetry line can use `--gui3-data-line-height` at 24 px. The compact toolbar keeps its 40 px resting band as popovers open. Prefer minimum block sizes for interactive controls. Permit a row to grow when wrapping text or changing text size requires it. Use the touch density for a touch-oriented layout. The package leaves hybrid-device density selection to the application preference.
+
+Inside pages read six more fixed roles: `--gui3-label-column-width` (112 px, the inspector and form label column), `--gui3-dialog-button-min-width` (84 px), `--gui3-menu-min-width` (200 px), `--gui3-tooltip-max-width` (320 px), `--gui3-ruler-size` (18 px, canvas rulers) and `--gui3-tooltip-delay` (500 ms before a tooltip shows). They do not change with density.
+
+The classic vertical Activity Bar is 48 px wide with a 48 px high hit area and a 24 px glyph. A standalone shell can set `data-gui3-chrome="compact"` for a 36 px rail, 28 px item and 16 px glyph. Use `data-gui3-tabs="compact"` independently for 22 px editor tabs. Normal editor tabs and container titles are 35 px. The native sidebar minimum is 170 px. GUI3 starts its resizable sidebar at 320 px. Use the 22 px native tree as a reference for dense desktop navigation, with keyboard and alternate command access to item actions.
+
+## Theme and accessibility
+
+| Context | Configuration |
+| --- | --- |
+| Hosted view | Leave the theme attribute unset. Host colors are read through ordered `--vscode-*` chains. Standard workbench or webview theme classes supply the matching fallback palette when a host variable is missing. |
+| Standalone review | Set `data-gui3-theme` on the GUI3 root to `light`, `dark`, `hc-dark` or `hc-light`. GitHub Light Default is the default. |
+| Windows forced colors | The user’s system colors take priority in forced-colors mode. Keep a visible border and focus outline that work without shadow. |
+| Reduced motion | The motion duration tokens resolve to zero under `prefers-reduced-motion: reduce`. Keyboard navigation and feedback should complete immediately. |
+
+For example, sidebar text resolves through `--vscode-sideBar-foreground`, then `--vscode-foreground`, then its local palette color. The theme switch changes the *fallback*. Host-provided variables still win. Pair selected text with the selected background, draw focus separately and use the status-specific focus token on the status bar. The contrast tests cover the package’s four fallback palettes. User-authored host themes and final component states need their own rendered checks.
+
+All 47 color roles have a host-first chain in regular display modes. Five type roles have verified host bindings: UI font size and family, editor font family, and the two 12 px roles through the standard label-size token. The 18 px 
+
+### AGENTS.md
+
+# Working in gui3-tokens
+
+Change semantic definitions in `tokens/*.dtcg.json`. Rebuild the package with `npm run build` and run `npm run check` before packing. The CSS, registry and TypeScript exports derive from the same inputs.
+
+Trace a changed role from its source through its consumer. Prefer existing roles and host theme properties. Preserve the distinction between shell, feature density and icon artwork. Source a new fallback or geometry from the specified GUI3 atlas, Code-OSS commit or an explicit GUI3 decision. Keep output scoped to `.gui3-root`, and keep N02 artwork and font binaries under their original ownership. The CSS works without a JavaScript framework or a private registry.
+
+For a workbench geometry change, compare N03 with the sibling N01 contract as described in the standards README. Review a host override and each affected standalone profile using the normal public stylesheet import.
+
+### Registry items
+
+- activity-bar-width (token): --gui3-activity-bar-width
+- activity-item-size (token): --gui3-activity-item-size
+- activity-icon-size (token): --gui3-activity-icon-size
+- tab-height (token): --gui3-tab-height
+- activity-indicator-width (token): --gui3-activity-indicator-width
+- sidebar-width (token): --gui3-sidebar-width
+- sidebar-min-width (token): --gui3-sidebar-min-width
+- view-title-height (token): --gui3-view-title-height
+- pane-header-height (token): --gui3-pane-header-height
+- status-bar-height (token): --gui3-status-bar-height
+- title-bar-height (token): --gui3-title-bar-height
+- data-line-height (token): --gui3-data-line-height
+- indent-size (token): --gui3-indent-size
+- border-width (token): --gui3-border-width
+- focus-width (token): --gui3-focus-width
+- radius-control (token): --gui3-radius-control
+- radius-widget (token): --gui3-radius-widget
+- popover-header-shift (token): --gui3-popover-header-shift
+- inspector-width (token): --gui3-inspector-width
+- splitter-hit-size (token): --gui3-splitter-hit-size
+- space-1 (token): --gui3-space-1
+- space-2 (token): --gui3-space-2
+- space-3 (token): --gui3-space-3
+- space-4 (token): --gui3-space-4
+- space-5 (token): --gui3-space-5
+- space-6 (token): --gui3-space-6
+- space-8 (token): --gui3-space-8
+- label-column-width (token): --gui3-label-column-width
+- dialog-button-min-width (token): --gui3-dialog-button-min-width
+- menu-min-width (token): --gui3-menu-min-width
+- tooltip-max-width (token): --gui3-tooltip-max-width
+- ruler-size (token): --gui3-ruler-size
+- icon-size (token): --gui3-icon-size
+- icon-compact-size (token): --gui3-icon-compact-size
+- icon-status-size (token): --gui3-icon-status-size
+- font-size (token): --gui3-font-size
+- font-size-small (token): --gui3-font-size-small
+- font-size-status (token): --gui3-font-size-status
+- line-height (token): --gui3-line-height
+- font-ui (token): --gui3-font-ui
+- font-mono (token): --gui3-font-mono
+- font-icon (token): --gui3-font-icon
+- row-height (token): --gui3-row-height
+- table-row-height (token): --gui3-table-row-height
+- control-height (token): --gui3-control-height
+- action-target-size (token): --gui3-action-target-size
+- toolbar-height (token): --gui3-toolbar-height
+- table-header-height (token): --gui3-table-header-height
+- motion-fast (token): --gui3-motion-fast
+- motion-enter (token): --gui3-motion-enter
+- motion-exit (token): --gui3-motion-exit
+- tooltip-delay (token): --gui3-tooltip-delay
+- z-content (token): --gui3-z-content
+- z-sticky (token): --gui3-z-sticky
+- z-popover (token): --gui3-z-popover
+- z-dialog (token): --gui3-z-dialog
+- z-tooltip (token): --gui3-z-tooltip
+- elevation-popover (token): --gui3-elevation-popover
+- elevation-dialog (token): --gui3-elevation-dialog
+- editor-bg (token): --gui3-editor-bg
+- editor-fg (token): --gui3-editor-fg
+- sidebar-bg (token): --gui3-sidebar-bg
+- sidebar-fg (token): --gui3-sidebar-fg
+- activity-bg (token): --gui3-activity-bg
+- activity-fg (token): --gui3-activity-fg
+- activity-inactive-fg (token): --gui3-activity-inactive-fg
+- activity-active-border (token): --gui3-activity-active-border
+- status-bg (token): --gui3-status-bg
+- status-fg (token): --gui3-status-fg
+- status-focus-ring (token): --gui3-status-focus-ring
+- tab-active-bg (token): --gui3-tab-active-bg
+- tab-active-fg (token): --gui3-tab-active-fg
+- tab-inactive-bg (token): --gui3-tab-inactive-bg
+- tab-inactive-fg (token): --gui3-tab-inactive-fg
+- title-bg (token): --gui3-title-bg
+- title-fg (token): --gui3-title-fg
+- border (token): --gui3-border
+- muted-fg (token): --gui3-muted-fg
+- hover-bg (token): --gui3-hover-bg
+- hover-fg (token): --gui3-hover-fg
+- selection-bg (token): --gui3-selection-bg
+- selection-fg (token): --gui3-selection-fg
+- selection-inactive-bg (token): --gui3-selection-inactive-bg
+- selection-inactive-fg (token): --gui3-selection-inactive-fg
+- focus-ring (token): --gui3-focus-ring
+- input-bg (token): --gui3-input-bg
+- input-fg (token): --gui3-input-fg
+- input-border (token): --gui3-input-border
+- button-bg (token): --gui3-button-bg
+- button-fg (token): --gui3-button-fg
+- button-hover-bg (token): --gui3-button-hover-bg
+- link-fg (token): --gui3-link-fg
+- widget-bg (token): --gui3-widget-bg
+- widget-fg (token): --gui3-widget-fg
+- widget-border (token): --gui3-widget-border
+- shadow-color (token): --gui3-shadow-color
+- error-fg (token): --gui3-error-fg
+- warning-fg (token): --gui3-warning-fg
+- info-fg (token): --gui3-info-fg
+- badge-bg (token): --gui3-badge-bg
+- badge-fg (token): --gui3-badge-fg
+- success-fg (token): --gui3-success-fg
+- disabled-fg (token): --gui3-disabled-fg
+- syntax-keyword-fg (token): --gui3-syntax-keyword-fg
+- syntax-string-fg (token): --gui3-syntax-string-fg
+- syntax-comment-fg (token): --gui3-syntax-comment-fg
+
+## @gui3/tree 0.13.0 (N08)
+
+Virtualized, keyboard-accessible hierarchical explorer for the GUI3 workbench
+
+### README.md
+
+# @gui3/tree
+
+N08 is a virtualized React explorer for flat, immutable hierarchies. It renders files, register maps and state trees with the same component. Import `Tree` and its TypeScript types from `@gui3/tree`, and load `@gui3/tree/styles.css` after the GUI3 token, primitive and container styles.
+
+Use it inside a `.gui3-root` surface. Give the host a definite block size and allow it to shrink in a split pane. The parent owns the pane, committed selection, expansion, filtering and application actions. Stable numeric IDs identify rows. ID zero is valid. A null parent denotes a root. Input order defines sibling order. Duplicate IDs, missing parents, cycles and blank labels are rejected when indexing the snapshot.
+
+## Controlled React integration
+
+```tsx
+import {useState} from 'react';
+import {Tree} from '@gui3/tree';
+import type {TreeCommand, TreeNode} from '@gui3/tree';
+import '@gui3/tokens/tokens.css';
+import '@gui3/primitives/styles.css';
+import '@gui3/containers/styles.css';
+import '@gui3/tree/styles.css';
+
+const nodes: readonly TreeNode[] = [
+  {id: 700, parentId: null, label: 'Clock control'},
+  {id: 0, parentId: 700, label: 'CONTROL'},
+  {id: 1, parentId: 700, label: 'STATUS'}
+];
+
+export function RegisterTree() {
+  const [expanded, setExpanded] = useState<readonly number[]>([700]);
+  const [selected, setSelected] = useState<readonly number[]>([0]);
+  const [active, setActive] = useState<number | null>(0);
+  function apply(command: TreeCommand) {
+    switch (command.type) {
+      case 'focus': setActive(command.id); break;
+      case 'select': setSelected(command.selectedIds); break;
+      case 'expand':
+        setExpanded(ids => command.expanded
+          ? [...new Set([...ids, command.id])]
+          : ids.filter(id => id !== command.id));
+        break;
+    }
+  }
+  return <Tree label="Registers" nodes={nodes} expandedIds={expanded}
+    selectedIds={selected} activeId={active} onCommand={apply}/>;
+}
+```
+
+Use `query` for an externally controlled literal label filter. Matching paths keep their ancestors. Use `contextActions` to supply numerical action IDs and accessible labels. A `context` command carries the invoked node and action IDs. An `activate` command identifies the node to open. Type declarations in the package document the exact public API.
+
+## Keyboard and identity
+
+Arrow keys, Home, End and typeahead navigate visible rows. Space selects and Enter activates. Shift selects a visible range. Ctrl/Cmd interactions toggle individual selections. Invoke available node actions by right-click or Shift+F10. Escape closes the menu. A hidden selected descendant retains its ID when a branch collapses. Keyboard focus moves to a visible row. Reopening a pane reveals its active target.
+
+To connect N09, keep the inspector’s entity ID and field drafts in the consuming controller. Selection of register 0 is distinct from an empty selection. A focus-only command or a change in the rendered row window must preserve the inspector’s selected entity and draft. Resolve multi-selection explicitly in the consumer. The Dev Atlas includes a read-only inspector to exercise this boundary.
+
+## Packaging
+
+Install from the version-pinned N08 developer kit. It includes the local foundation tarballs, lockfiles and packed browser consumer. The N01 workbench governs visual placement. N03 governs the row pitch and theme tokens. N05 supplies icons and overlay mechanics, N06 supplies primitive actions and N07 supplies the feature’s parent layout. The canonical graph and M5 registry are exported from the package.
+
+### AGENTS.md
+
+# N08 Tree development
+
+Read the N08 section of the GUI3 small-repository specification and the N01 portable prop grammar before changing the public API. The numerical identity of a domain node is independent of position or DOM lifetime.
+
+Keep immutable snapshot indexing separate from rendering. The tree owns navigation, temporary focus, menu and viewport measurement. The consumer owns domain selection, expansion and commands. Layout belongs to the parent N07 surface. Theme and geometry bind to published N03 tokens. Keep action and glyph adapters compatible with the pinned foundation.
+
+Use the kit root lockfile to install development dependencies. Run source checks, build the npm tarball, install that artifact into the Atlas, and run packed-consumer checks before recording browser evidence. Record visual baseline provenance and the actual native host used. N09 maintains a separate package.
+
+### Registry items
+
+- Tree (component): import { Tree } from "@gui3/tree";
+- createTreeIndex (mechanic): import { createTreeIndex } from "@gui3/tree";
+- flattenTree (mechanic): import { flattenTree } from "@gui3/tree";
+- nearestVisibleId (query): import { nearestVisibleId } from "@gui3/tree";
+- selectTreeRange (mechanic): import { selectTreeRange } from "@gui3/tree";
+- typeaheadTree (query): import { typeaheadTree } from "@gui3/tree";
+
+## @gui3/ux-core 0.13.0 (N05)
+
+Headless input, overlay and focus mechanics for GUI3 workbenches
+
+### README.md
+
+# @gui3/ux-core · 0.1.0
+
+Use N05 when a GUI3 feature needs input, hover, overlays or icons. The React entry supplies three leaves. The DOM entry runs without importing React or any CSS. Feature controllers retain ownership of selection, current values, validation and command execution.
+
+## Install and use
+
+From the directory containing the npm tarball, install it in your React 18.2+ or 19 project:
+
+```sh
+npm install ./gui3-ux-core-0.1.0.tgz
+```
+
+Install the GUI3 N03 0.4.0 token tarball from your project distribution, then import `@gui3/tokens/tokens.css` once in each document or shadow root. If the host already installs that sheet, the DOM entry needs no package import. For a newly opened window with its own document, `tokensHref` accepts a URL for the same locally served stylesheet.
+
+```tsx
+import '@gui3/tokens/tokens.css';
+import { BasePressable, Icon } from '@gui3/ux-core';
+
+export function InspectAction({rowId, pending, inspect}: {
+  readonly rowId: number;
+  readonly pending: boolean;
+  readonly inspect: (id: number) => void;
+}) {
+  return <BasePressable entityId={rowId} pending={pending} aria-label="Inspect row"
+    onCommand={command => { if (command.entityId !== undefined) inspect(command.entityId); }}>
+    <Icon name="inspect" size="standard" />
+  </BasePressable>;
+}
+```
+
+Mount the application inside a `.gui3-root` with the host's theme and density. The parent supplies control size, focus ring, content, accessible labels and placement. The button uses its native pointer, Enter and Space activation. A disabled button uses native disabled semantics. A pending button retains keyboard focus, sets `aria-busy` and `aria-disabled`, and blocks duplicate commands and submission. Use the feature controller to coalesce concurrent application work.
+
+| Entry point | Use |
+| --- | --- |
+| `@gui3/ux-core` | `BasePressable`, `Portal`, `Icon` and the public DOM mechanics |
+| `@gui3/ux-core/dom` | Hover intent, safe-triangle geometry, roving focus, portal hosts and dismiss stack |
+| `@gui3/ux-core/icons` | Eight N01 toolbar glyphs, the canonical ID bridge and a host-vector adapter |
+| `@gui3/ux-core/icons/commercial` | Opt in to 1,228 publicly redistributable atlas vectors |
+| `@gui3/ux-core/registry` | Federated entry-point inventory for N14 |
+
+See [Icon adapters](docs/icons.md) for examples, numeric handles, size slots and catalog provenance.
+
+## Open and dismiss an inspector
+
+```ts
+import {createPortalHost, registerOverlay} from '@gui3/ux-core/dom';
+
+export function inspect(trigger: HTMLElement, content: HTMLElement, tokensHref: string) {
+  const host = createPortalHost(trigger, {tokensHref});
+  const dialog = trigger.ownerDocument.createElement('dialog');
+  dialog.setAttribute('aria-label', 'Inspector');
+  dialog.append(content);
+  host.element.append(dialog);
+  const overlay = registerOverlay({trigger, element: dialog, modal: true,
+    onDismiss() { host.dispose(); }
+  });
+  return {
+    close: () => overlay.dismiss(),
+    dispose() { overlay.dispose(); host.dispose(); }
+  };
+}
+```
+
+The modal must be a connected, closed `<dialog>`. Registration calls `showModal()`; the platform manages initial focus, modal focus containment and background inertness. Supply an `autofocus` control when a specific initial target is appropriate. For a non-modal menu or card use an ordinary element, set the applicable ARIA relationships, and choose initial focus in its consumer. Browser Escape, outside primary pointer and `dismiss()` call `onDismiss(reason)`. The controller clears its stack entry and restores a still-connected, enabled trigger synchronously with `preventScroll`. Ordinary outside clicks can then focus the clicked control. During teardown, dispose nested overlays from inside out. Disposing removes the registration without calling the user's dismissal callback.
+
+`createPortalHost` mounts a structural `.gui3-root` in the trigger's document body. Inside an open native dialog it mounts inside that dialog so child actions stay in the interactive top layer. It follows theme, density, tabs, chrome, direction, language, workbench theme classes, computed host `--vscode-*` colors and inline `--gui3-*` overrides on the trigger’s ancestor path. Attribute changes update the host. Recreate the host when moving the trigger to a different parent or document. Host-specific stylesheet rules for custom themes must also target the portal root/context. The optional token link is shared across portals for the document's lifetime. React's `<Portal trigger={element} tokensHref={url}>` owns this lifecycle and renders empty when its trigger is null.
+
+## Hover and keyboard navigation
+
+```ts
+import {attachHoverIntent, attachRovingFocus} from '@gui3/ux-core/dom';
+
+const group = attachRovingFocus(toolbar, {orientation:'horizontal'});
+const preview = attachHoverIntent(button, {
+  getPanel: () => currentCard,
+  onOpen: showCard, onClose: hideCard,
+  openDelay: 180, closeDelay: 140, transitDelay: 650
+});
+// An explicit keyboard action can open immediately. Give the trigger a visible name
+// and expose aria-expanded / aria-controls when implementing a disclosure.
+button.addEventListener('click', preview.open);
+// On unmount:
+button.removeEventListener('click', preview.open);
+preview.dispose();
+group.dispose();
+```
+
+Mark roving items with `data-gui3-roving-item`, or supply a selector. One eligible item receives a tab stop. Home/End and directional keys move focus, skip hidden, inert and disabled items, and respect RTL. A vertical group uses Up/Down. The caller chooses when focus changes selection. Roving groups can nest and may be refreshed after a controller changes its collection. Editable descendants keep their native arrow keys.
+
+Render the hover panel synchronously in `onOpen` when possible. Its rectangle is cached at opening. Resizing the owning window and scrolling the document or its containers refresh the cache. A continuous pointer-move sequence uses constant-time geometry and performs zero synchronous layout reads. Touch 
+
+### AGENTS.md
+
+# N05 · GUI3 UX Core
+Expose headless mechanics through the documented entry points. Keep document ownership on the trigger and render domain state in the consumer. Prefer the native button and modal dialog. Never add pointer-move layout reads. Keep N02 glyph IDs stable and use N03 context on every portal. Match the registry when public exports change. Run npm ci, npm run check and npm run test:browser. Use a registry or sibling checkout of N04 for the cross-package lint gate.
+
+### Registry items
+
+- Icon (component): import { Icon } from "@gui3/ux-core";
+- toThemeIcon (adapter): import { toThemeIcon } from "@gui3/ux-core/icons";
+- fromThemeIcon (adapter): import { fromThemeIcon } from "@gui3/ux-core/icons";
+- isIconName (query): import { isIconName } from "@gui3/ux-core/icons";
+- iconNameById (query): import { iconNameById } from "@gui3/ux-core/icons";
+- createIconAdapter (adapter): import { createIconAdapter } from "@gui3/ux-core/icons";
+- CommercialIcon (component): import { CommercialIcon } from "@gui3/ux-core/icons/commercial";
+- BasePressable (component): import { BasePressable } from "@gui3/ux-core";
+- Portal (component): import { Portal } from "@gui3/ux-core";
+- createPortalHost (mechanic): import { createPortalHost } from "@gui3/ux-core/dom";
+- registerOverlay (mechanic): import { registerOverlay } from "@gui3/ux-core/dom";
+- attachHoverIntent (mechanic): import { attachHoverIntent } from "@gui3/ux-core/dom";
+- inSafeTriangle (geometry): import { inSafeTriangle } from "@gui3/ux-core/dom";
+- attachRovingFocus (mechanic): import { attachRovingFocus } from "@gui3/ux-core/dom";
+
+## @gui3/workbench 0.13.0 (N16)
+
+GUI3 N16 Code-OSS 1.140.0 fork contribution: src/vs/workbench/contrib/gui3/ harness (view container, explorer view, EditorPane, commands) and the 95/5 core-seam diff auditor
+
+### README.md
+
+# @gui3/workbench 0.1.0
+
+GUI3 N16 Code-OSS 1.140.0 fork contribution: src/vs/workbench/contrib/gui3/ harness (view container, explorer view, EditorPane, commands) and the 95/5 core-seam diff auditor
+
+- DAG node: `N16` (see `node.graph.json` and `@gui3/graph`)
+- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
+- Tests: `node --test tests/*.test.mjs && node scripts/seam-audit.mjs`
+
+Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
+
+### AGENTS.md
+
+# N16 Code-OSS App development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns the `src/vs/workbench/contrib/gui3/` contribution and the 95/5 fork seam audit.
+
+GUI3-LAW-008: at least 95% of the fork diff lives in `src/vs/workbench/contrib/gui3/`; only the files in `fork/core-seams.json` may change in Code-OSS core. Run `node scripts/seam-audit.mjs` before changing the contribution or the core patch.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs && node scripts/seam-audit.mjs` from this directory, then `npm run check` at the root.
+
+### Registry items
+
+- registerGui3Contribution (mechanic): import { registerGui3Contribution } from "@gui3/workbench";
+- Gui3EditorInput (editor-input): import { Gui3EditorInput } from "@gui3/workbench";
+- GUI3_CONFIGURATION (configuration): import { GUI3_CONFIGURATION } from "@gui3/workbench";
+- seam-audit (cli): import { … } from "@gui3/workbench/seam-audit";
+
+## @gui3/workbench-reviewer 0.5.0 (C04)
+
+GUI3 Workbench Reviewer 0.4.3 as a package: mountable EditorPane review suite (geometry contract, 256-pair WCAG contrast matrix over N03 tokens, --gui3-*/--vscode-* token map, reference guides)
+
+### README.md
+
+# @gui3/workbench-reviewer 0.4.3
+
+GUI3 Workbench Reviewer 0.4.3 as a package: mountable EditorPane review suite (geometry contract, 256-pair WCAG contrast matrix over N03 tokens, --gui3-*/--vscode-* token map, reference guides)
+
+- DAG node: `C04` (see `node.graph.json` and `@gui3/graph`)
+- Workbench editor: `atlas/pane.tsx`, opened from the GUI3 workbench explorer and the Command Palette
+- Tests: `node --test tests/*.test.mjs`
+
+Part of [GUI3 UI/UX Conventions](../../README.md). Install the packed tarball listed in `package-catalog-index-v0.10.0.json` or copy single items with `npx gui3 add <item> --dry-run`.
+
+### AGENTS.md
+
+# C04 Workbench Reviewer development
+
+Read the root [AGENTS.md](../../AGENTS.md) and the [GUI3 constitution](../../.agent/CONSTITUTION.md) (GUI3-LAW-001..010) first. This package owns the 0.4.3 gold-standard geometry, contrast, token and guide review suite as a mountable EditorPane.
+
+`evaluateContrast()` must report 256 pairs (64 per mode) with 0 below minimum; geometry rows mirror the N01 contract. Data under `src/data/` is the offline 0.4.3 export: update it as a whole, never by hand-editing single values.
+
+The package follows the uniform blueprint: `package.json`, `node.graph.json`, `tsconfig.json`, `src/`, `registry/` where it has entries, `atlas/pane.tsx` (its EditorPane in the unified workbench), this file and `README.md`. Verify with `node --test tests/*.test.mjs` from this directory, then `npm run check` at the root.
+
+### Registry items
+
+- WorkbenchReviewerPane (editor-pane): import { WorkbenchReviewerPane } from "@gui3/workbench-reviewer";
+- evaluateContrast (mechanic): import { evaluateContrast } from "@gui3/workbench-reviewer/contrast";
+- checkGeometry (mechanic): import { checkGeometry } from "@gui3/workbench-reviewer/geometry";
+

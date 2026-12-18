@@ -1,0 +1,439 @@
+{
+  "schema": "gui3/pages-atlas/v1",
+  "records": [
+    {
+      "id": "icon-button",
+      "title": "IconButton",
+      "package": "@gui3/primitives",
+      "exportName": "IconButton",
+      "region": "gui3.editor-actions",
+      "source": "packages/gui3-primitives/src/IconButton.tsx",
+      "tsx": "import {IconButton} from \"@gui3/primitives\";\n\n<IconButton icon=\"save\" aria-label=\"Save file\" entityId={0} onCommand={command => run(\"gui3.editor.save\", command)} />",
+      "states": [
+        {
+          "id": "ready",
+          "action": "Enter",
+          "expected": "Named button \"Save file\" emits gui3.editor.save once"
+        },
+        {
+          "id": "focused",
+          "action": "Tab",
+          "expected": "Button receives focus and exposes accessible name \"Save file\"; no command is emitted"
+        },
+        {
+          "id": "disabled",
+          "action": "Enter",
+          "expected": "Disabled button is skipped by Tab and suppresses the command (zero emitted)"
+        }
+      ]
+    },
+    {
+      "id": "toggle-button",
+      "title": "ToggleButton",
+      "package": "@gui3/primitives",
+      "exportName": "ToggleButton",
+      "region": "gui3.view-actions",
+      "source": "packages/gui3-primitives/src/ToggleButton.tsx",
+      "tsx": "import {ToggleButton} from \"@gui3/primitives\";\n\n<ToggleButton pressed={wordWrap} entityId={0} onCommand={() => setWordWrap(!wordWrap)}>Word wrap</ToggleButton>",
+      "states": [
+        {
+          "id": "off",
+          "action": "Tab",
+          "expected": "aria-pressed is false and the value is false; no command is emitted"
+        },
+        {
+          "id": "on",
+          "action": "Space",
+          "expected": "aria-pressed becomes true, the value is true and one command is emitted"
+        },
+        {
+          "id": "restored",
+          "action": "Space",
+          "expected": "aria-pressed and the value return to false; two commands total"
+        }
+      ]
+    },
+    {
+      "id": "split-button",
+      "title": "SplitButton",
+      "package": "@gui3/primitives",
+      "exportName": "SplitButton",
+      "region": "gui3.title-bar",
+      "source": "packages/gui3-primitives/src/SplitButton.tsx",
+      "tsx": "import {SplitButton} from \"@gui3/primitives\";\n\n<SplitButton label=\"Run\" menuLabel=\"Run options\" entityId={0}\n  items={[{id: 0, label: \"Run active file\"}, {id: 1, label: \"Run without debugging\"}]}\n  onCommand={command => run(command.type === \"press\" ? \"gui3.titlebar.run\" : menuIds[command.itemId], command)} />",
+      "states": [
+        {
+          "id": "ready",
+          "action": "Enter",
+          "expected": "Primary \"Run\" emits gui3.titlebar.run once as a press command; the menu stays closed"
+        },
+        {
+          "id": "menu-open",
+          "action": "ArrowDown",
+          "expected": "Trigger \"Run options\" (aria-haspopup=menu) expands and role=menu shows; no command is emitted"
+        },
+        {
+          "id": "chosen",
+          "action": "ArrowDown then Enter",
+          "expected": "Menu item 1 emits gui3.titlebar.runWithoutDebugging as a menu command, distinct from the primary id; menu closes"
+        }
+      ]
+    },
+    {
+      "id": "combobox",
+      "title": "Combobox",
+      "package": "@gui3/primitives",
+      "exportName": "Combobox",
+      "region": "gui3.quick-pick",
+      "source": "packages/gui3-primitives/src/Combobox.tsx",
+      "tsx": "import {Combobox} from \"@gui3/primitives\";\n\n<Combobox aria-label=\"Select language\" entityId={0} options={languages} emptyText=\"No matches\"\n  onCommand={command => run(\"gui3.quickpick.accept\", command)} />",
+      "states": [
+        {
+          "id": "closed",
+          "action": "Tab",
+          "expected": "Input role=combobox is focused, collapsed, no listbox and no command"
+        },
+        {
+          "id": "filtered",
+          "action": "type \"j\"",
+          "expected": "Listbox shows only matching options; the first match is the active descendant; nothing is committed"
+        },
+        {
+          "id": "empty",
+          "action": "type \"zzz\"",
+          "expected": "Listbox shows a disabled \"No matches\" row; Enter commits nothing"
+        },
+        {
+          "id": "committed",
+          "action": "type \"j\", ArrowDown, Enter",
+          "expected": "Only the accepted option commits: one change command, value updates, list closes"
+        }
+      ]
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "package": "@gui3/primitives",
+      "exportName": "Tooltip",
+      "region": "gui3.status-bar",
+      "source": "packages/gui3-primitives/src/Tooltip.tsx",
+      "tsx": "import {Tooltip} from \"@gui3/primitives\";\n\n<Tooltip triggerLabel=\"Problems\" entityId={0} onCommand={command => run(\"gui3.statusbar.showProblems\", command)}>Show the Problems panel</Tooltip>",
+      "states": [
+        {
+          "id": "hidden",
+          "action": "none",
+          "expected": "No role=tooltip is shown; the description stays in a hidden span referenced by aria-describedby"
+        },
+        {
+          "id": "focused-visible",
+          "action": "Tab",
+          "expected": "Trigger \"Problems\" is focused and role=tooltip shows the description; the tooltip is not focusable"
+        },
+        {
+          "id": "dismissed",
+          "action": "Escape",
+          "expected": "Tooltip is removed, focus stays on the status action and Enter still emits its command once"
+        }
+      ]
+    },
+    {
+      "id": "popover",
+      "title": "Popover",
+      "package": "@gui3/primitives",
+      "exportName": "Popover",
+      "region": "gui3.context-view",
+      "source": "packages/gui3-primitives/src/Popover.tsx",
+      "tsx": "import {Popover} from \"@gui3/primitives\";\n\n<Popover triggerLabel=\"Editor settings\" label=\"Editor settings\"><Input aria-label=\"Font size\" value={size} onCommand={({value}) => setSize(value)} /></Popover>",
+      "states": [
+        {
+          "id": "closed",
+          "action": "Tab",
+          "expected": "Trigger \"Editor settings\" (aria-haspopup=dialog) is focused and collapsed; no dialog"
+        },
+        {
+          "id": "open",
+          "action": "Enter",
+          "expected": "Dialog \"Editor settings\" opens and aria-expanded is true; focus moves to the first control inside"
+        },
+        {
+          "id": "returned",
+          "action": "Escape",
+          "expected": "Escape dismisses the dialog, the edited value is kept and focus returns to the trigger"
+        }
+      ]
+    },
+    {
+      "id": "tabs",
+      "title": "Tabs",
+      "package": "@gui3/containers",
+      "exportName": "Tabs",
+      "region": "gui3.editor-tabs",
+      "source": "packages/gui3-containers/src/Tabs.tsx",
+      "tsx": "import {Tabs} from \"@gui3/containers\";\n\n<Tabs label=\"Open editors\" items={editors} value={active} onValueChange={id => run(\"gui3.editor.activateTab\", id)} />",
+      "states": [
+        {
+          "id": "first-active",
+          "action": "Tab",
+          "expected": "First tab is selected with tabindex 0 and its tabpanel is visible; focus enters on the selected tab"
+        },
+        {
+          "id": "second-focused",
+          "action": "ArrowRight",
+          "expected": "Roving focus moves to the second tab; manual activation keeps the first tab selected and its panel visible"
+        },
+        {
+          "id": "second-active",
+          "action": "Enter",
+          "expected": "Second tab becomes selected, its panel is shown and onValueChange fires once"
+        }
+      ]
+    },
+    {
+      "id": "command-palette",
+      "title": "CommandPalette",
+      "package": "@gui3/containers",
+      "exportName": "CommandPalette",
+      "region": "gui3.command-palette",
+      "source": "packages/gui3-containers/src/CommandPalette.tsx",
+      "tsx": "import {CommandPalette} from \"@gui3/containers\";\n\n<CommandPalette open={open} triggerRef={invoker} returnFocusRef={invoker} onClose={() => setOpen(false)} commands={commands} />",
+      "states": [
+        {
+          "id": "open",
+          "action": "Enter",
+          "expected": "Palette opens with the \"Search commands\" combobox expanded and every command listed"
+        },
+        {
+          "id": "filtered",
+          "action": "type \"side\"",
+          "expected": "Only matching commands are listed; the first enabled one is selected; nothing runs"
+        },
+        {
+          "id": "invoked",
+          "action": "Enter",
+          "expected": "Palette closes and the chosen command runs once; the invoker regains focus"
+        },
+        {
+          "id": "cancelled",
+          "action": "Escape",
+          "expected": "Reopened palette closes without running a command and the invoker regains focus"
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "title": "Tree · ArtCraft layer stack",
+      "package": "@gui3/tree",
+      "version": "0.13.0",
+      "exportName": "Tree",
+      "region": "artcraft.layer-stack",
+      "source": "packages/gui3-tree/src/Tree.tsx",
+      "tsx": "import { Tree, type TreeCommand } from '@gui3/tree';\n\n<Tree\n  label=\"Layer stack\"\n  nodes={layers}\n  expandedIds={expandedIds}\n  selectedIds={selectedIds}\n  onCommand={(command: TreeCommand) => {\n    if (command.type === 'expand') setExpanded(command.id, command.expanded);\n    if (command.type === 'select') setSelectedIds(command.selectedIds);\n  }}\n/>",
+      "states": [
+        {
+          "id": "collapsed",
+          "action": "Tab into the Layer stack tree. Return path from child-selected: press ArrowLeft twice.",
+          "expected": "Characters (id 10) has aria-expanded=\"false\", its layers are hidden and it is the active descendant. On the return path Tree emits focus {id: 10} and expand {id: 10, expanded: false}, and Hero (id 0) stays selected."
+        },
+        {
+          "id": "expanded",
+          "action": "Press ArrowRight on Characters.",
+          "expected": "Tree emits expand {id: 10, expanded: true}. Hero (id 0) and Crowd (id 11) appear at aria-level 2. Characters stays the active descendant."
+        },
+        {
+          "id": "child-selected",
+          "action": "Press ArrowDown, then Enter.",
+          "expected": "Tree emits focus {id: 0}, select {id: 0, selectedIds: [0]} and activate {id: 0}. Hero (id 0) is aria-selected and the active descendant."
+        }
+      ]
+    },
+    {
+      "id": "numeric-field",
+      "title": "NumericField · decision threshold",
+      "package": "@gui3/forms",
+      "version": "0.13.0",
+      "exportName": "NumericField",
+      "region": "gui3.decision-inspector",
+      "source": "packages/gui3-forms/src/NumericField.tsx",
+      "tsx": "import { InspectorRow, NumericField, fieldErrorId, fieldHintId, mergeDescribedBy } from '@gui3/forms';\n\n<InspectorRow controlId=\"decision-threshold\" label=\"Confidence threshold\" unit=\"%\" error={error}>\n  <NumericField id=\"decision-threshold\" fieldId=\"threshold\" label=\"Confidence threshold\"\n    value={threshold} min={0} max={100} step={0.5} unit=\"%\" entityId={decisionId}\n    aria-describedby={mergeDescribedBy(fieldHintId('decision-threshold'), error && fieldErrorId('decision-threshold'))}\n    onCommand={command => {\n      if (command.type === 'draftNumber') setError(command.error);\n      if (command.type === 'commitNumber') setThreshold(command.value);\n    }} />\n</InspectorRow>",
+      "states": [
+        {
+          "id": "valid",
+          "action": "Tab to Confidence threshold.",
+          "expected": "The field shows the committed value 42.5 with no aria-invalid and is described by its unit hint."
+        },
+        {
+          "id": "invalid-draft",
+          "action": "Replace the value with 150 and press Enter.",
+          "expected": "NumericField emits draftNumber {raw: \"150\", valid: false, error: \"Use 0–100 %.\", entityId: 0} and no commitNumber. The committed value stays 42.5. The draft stays visible with aria-invalid=\"true\" and aria-describedby names #decision-threshold-error."
+        },
+        {
+          "id": "corrected",
+          "action": "Replace the value with 87.5 and press Enter.",
+          "expected": "NumericField emits draftNumber {valid: true} and commitNumber {value: 87.5, raw: \"87.5\", entityId: 0}. The committed value is 87.5 and the error is removed."
+        }
+      ]
+    },
+    {
+      "id": "hex-address-field",
+      "title": "HexAddressField · source base address",
+      "package": "@gui3/forms",
+      "version": "0.13.0",
+      "exportName": "HexAddressField",
+      "region": "gui3.source-browser",
+      "source": "packages/gui3-forms/src/HexAddressField.tsx",
+      "tsx": "import { HexAddressField, InspectorRow, fieldErrorId } from '@gui3/forms';\n\n<InspectorRow controlId=\"source-base-address\" label=\"Base address\" error={error}>\n  <HexAddressField id=\"source-base-address\" fieldId=\"baseAddress\" label=\"Base address\"\n    value={baseAddress} bitWidth={32} alignBytes={4}\n    aria-describedby={error ? fieldErrorId('source-base-address') : undefined}\n    onCommand={command => {\n      if (command.type === 'draftHex') setError(command.error);\n      if (command.type === 'commitHex') setBaseAddress(command.address);\n    }} />\n</InspectorRow>",
+      "states": [
+        {
+          "id": "initial",
+          "action": "Tab to Base address.",
+          "expected": "The field shows the committed address formatted by formatHexAddress as 0x4000_0000."
+        },
+        {
+          "id": "invalid-draft",
+          "action": "Replace the value with 0x4000_00G0 and press Enter.",
+          "expected": "HexAddressField emits draftHex {valid: false} and no commitHex. #source-base-address-error reads \"Use hexadecimal digits 0–9 and A–F for Base address.\" and is named by aria-describedby. The committed address is unchanged."
+        },
+        {
+          "id": "committed",
+          "action": "Replace the value with 0x4000_1000 and press Enter.",
+          "expected": "HexAddressField emits commitHex {address: 0x40001000n, formatted: \"0x4000_1000\"}. The field shows 0x4000_1000 and the feedback is removed."
+        }
+      ]
+    },
+    {
+      "id": "array-field",
+      "title": "ArrayField · layer masks",
+      "package": "@gui3/forms",
+      "version": "0.13.0",
+      "exportName": "ArrayField",
+      "region": "artcraft.layer-stack",
+      "source": "packages/gui3-forms/src/ArrayField.tsx",
+      "tsx": "import { ArrayField } from '@gui3/forms';\n\n<ArrayField fieldId=\"masks\" label=\"Layer masks\" itemLabel=\"Mask\" addLabel=\"Add mask\" items={masks}\n  onCommand={command => {\n    if (command.type === 'addItem') setMasks(items => [...items, { id: nextMaskId(), value: 'Matte' }]);\n    if (command.type === 'removeItem') setMasks(items => items.filter(item => item.id !== command.itemId));\n  }} />",
+      "states": [
+        {
+          "id": "initial",
+          "action": "Tab to Add mask.",
+          "expected": "Three masks m-0 Alpha, m-1 Luma and m-2 Depth are named Mask 1 to Mask 3. The count badge reads 3."
+        },
+        {
+          "id": "added",
+          "action": "Press Enter on Add mask.",
+          "expected": "ArrayField emits addItem {fieldId: \"masks\"}. The consumer appends m-3 Matte as Mask 4. Existing identities and values are unchanged and focus stays on Add mask."
+        },
+        {
+          "id": "removed",
+          "action": "Tab to Remove Mask 2 and press Enter.",
+          "expected": "ArrayField emits removeItem {itemId: \"m-1\", index: 1}. m-0 Alpha, m-2 Depth and m-3 Matte remain as Mask 1 to Mask 3, and focus moves to the input of m-2, now at index 1."
+        }
+      ]
+    },
+    {
+      "id": "property-inspector",
+      "title": "PropertyInspector · shot framer",
+      "package": "@gui3/forms",
+      "version": "0.13.0",
+      "exportName": "PropertyInspector",
+      "region": "artcraft.shot-framer",
+      "source": "packages/gui3-forms/src/PropertyInspector.tsx",
+      "tsx": "import { InspectorRow, NumericField, PropertyInspector, fieldErrorId } from '@gui3/forms';\n\n<PropertyInspector title=\"Shot 12\" subjectId=\"shot-12\" issues={issues} fluid={narrow}\n  sections={[{ id: 'lens', title: 'Lens', children: (\n    <InspectorRow controlId=\"shot-focal-length\" label=\"Focal length\" unit=\"mm\" error={draftError}>\n      <NumericField id=\"shot-focal-length\" fieldId=\"focalLength\" label=\"Focal length\"\n        value={focalLength} draft={draft} min={8} max={1200} unit=\"mm\"\n        aria-invalid={Boolean(draftError)}\n        aria-describedby={draftError ? fieldErrorId('shot-focal-length') : undefined}\n        onCommand={onFocalLengthCommand} />\n    </InspectorRow>\n  ) }]}\n  onCommand={command => { if (command.type === 'focusField') setFocusTarget(command.controlId); }} />",
+      "states": [
+        {
+          "id": "clean",
+          "action": "Tab to Focal length.",
+          "expected": "Focal length shows 35 with no draft. The validation summary is empty."
+        },
+        {
+          "id": "invalid",
+          "action": "Type 4 in Focal length and press Enter. Shift+Tab to the summary link \"Focal length: Use 8–1200 mm.\" and press Enter. Then narrow the pane so the inspector moves below the editor.",
+          "expected": "The summary lists one issue. Activating it emits focusField {fieldId: \"focalLength\", controlId: \"shot-focal-length\"} and focuses the field. After the layout change the same form keeps the draft 4, the committed value 35 and focus on the field."
+        },
+        {
+          "id": "corrected",
+          "action": "Replace the draft with 50 and press Enter.",
+          "expected": "NumericField emits commitNumber {value: 50}. The draft and the summary are cleared in the narrow layout."
+        }
+      ]
+    },
+    {
+      "id": "data-grid",
+      "title": "DataGrid · signal routing matrix",
+      "package": "@gui3/table",
+      "version": "0.13.0",
+      "exportName": "DataGrid",
+      "region": "gui3.routing-matrix",
+      "source": "packages/gui3-table/src/DataGrid.tsx",
+      "tsx": "import { DataGrid, createSelectionStore } from '@gui3/table';\n\nconst selection = createSelectionStore();\n\n<DataGrid label=\"Signal routes\" columns={signalColumns} source={{ mode: 'client', rows: signals }}\n  getRowId={row => row.id} selectionMode=\"bulk\" selectionStore={selection} />\n{/* App-level SelectionInspector reads the same store and lists the selected rows in display order. */}\n<SelectionInspector store={selection} rows={signals} />",
+      "states": [
+        {
+          "id": "initial",
+          "action": "Tab into the Signal routes grid.",
+          "expected": "Rows 0 to 3 are in source order with none selected. The selection bar reads \"0 selected\"."
+        },
+        {
+          "id": "multiselected",
+          "action": "Press Space on row 0, ArrowDown twice, then Space on row 2.",
+          "expected": "The selection store holds row IDs 0 and 2 (compared with ===). Both rows are aria-selected, the bar reads \"2 selected\" and the inspector lists 0 and 2."
+        },
+        {
+          "id": "sorted",
+          "action": "Move focus to the Signal column header button and press Enter.",
+          "expected": "Rows reorder to 1, 3, 2, 0 by Signal ascending. IDs 0 and 2 stay selected, the bar reads \"2 selected\" and the inspector lists 2 then 0 in display order."
+        }
+      ]
+    },
+    {
+      "id": "line-chart",
+      "title": "LineChart · sequence lane voltage",
+      "package": "@gui3/charts",
+      "version": "0.13.0",
+      "exportName": "LineChart",
+      "region": "gui3.sequence-lanes",
+      "source": "packages/gui3-charts/src/LineChart.tsx",
+      "tsx": "import * as offlineECharts from '@gui3/echarts-offline-bridge';\nimport { ChartsEngineProvider, LineChart } from '@gui3/charts';\n\n<ChartsEngineProvider engine={offlineECharts}>\n  <LineChart key={trace.id} title=\"Lane A voltage\" summary={summarizeTrace(trace)}\n    x={trace.x} pointIds={trace.pointIds} xUnit=\"ms\"\n    series={[{ id: 'lane-a', label: 'Lane A', values: trace.values, unit: 'V' }]}\n    onCommand={onChartCommand} />\n</ChartsEngineProvider>",
+      "states": [
+        {
+          "id": "populated",
+          "action": "Tab to the Lane A voltage plot area.",
+          "expected": "Six samples render with one missing sample. The summary reads \"Lane A voltage: 6 samples, 5 valid, range 0.00 V to 3.30 V.\""
+        },
+        {
+          "id": "inspected",
+          "action": "Press ArrowRight twice.",
+          "expected": "LineChart emits focusPoint for index 1 and then index 2. The live region reads \"Lane A, point 2, domain 2.00 ms, 3.30 V\", matching the fixture sample."
+        },
+        {
+          "id": "empty",
+          "action": "Load the no-data trace (route state=empty).",
+          "expected": "Status is empty. A role=\"status\" box reads \"No data points available for the active filter or window.\" and the plot area is removed. The summary reads \"Lane A voltage: no samples.\" and the live region holds no stale sample."
+        }
+      ]
+    },
+    {
+      "id": "heatmap",
+      "title": "Heatmap · topology link latency",
+      "package": "@gui3/charts",
+      "version": "0.13.0",
+      "exportName": "Heatmap",
+      "region": "gui3.topology-canvas",
+      "source": "packages/gui3-charts/src/Heatmap.tsx",
+      "tsx": "import * as offlineECharts from '@gui3/echarts-offline-bridge';\nimport { ChartsEngineProvider, Heatmap } from '@gui3/charts';\n\n<ChartsEngineProvider engine={offlineECharts}>\n  <Heatmap title=\"Link latency\" summary={summarizeMatrix(matrix)} rows={cores} columns={links}\n    values={matrix.values} cellIds={cellIds} valueUnit=\"ms\" onCommand={onChartCommand} />\n</ChartsEngineProvider>",
+      "states": [
+        {
+          "id": "populated",
+          "action": "Tab to the Link latency matrix area and press ArrowRight.",
+          "expected": "The live region reads \"Core A Link 2, cell a2, 12.00 ms\". The summary reads \"Link latency: 9 of 9 cells sampled, range 2.00 ms to 15.00 ms.\""
+        },
+        {
+          "id": "sparse",
+          "action": "With the matrix focused, load the sparse fixture and press ArrowRight.",
+          "expected": "The live region reads \"Core A Link 3, cell a3, Missing sample\". The summary reads \"Link latency: 4 of 9 cells sampled, range 2.00 ms to 12.00 ms.\""
+        },
+        {
+          "id": "restored",
+          "action": "Load the populated fixture again and press ArrowLeft.",
+          "expected": "The matrix and summary equal the populated state. The live region reads \"Core A Link 2, cell a2, 12.00 ms\" again."
+        }
+      ]
+    }
+  ]
+}
