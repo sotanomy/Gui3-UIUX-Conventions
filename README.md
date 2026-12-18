@@ -78,9 +78,9 @@ Live at [https://sotanomy.github.io/Gui3-UIUX-Conventions/](https://sotanomy.git
 | 19 | [Inside Pages](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/inside-pages/) | `@gui3/standards` 0.5.0 | `Atlas-Gui3-Inside-Pages.html` | 23 reference inside pages that every other atlas follows |
 | | [Legacy reviewer workbench](https://sotanomy.github.io/Gui3-UIUX-Conventions/legacy-workbench/) | | (generated) | 66 reviewer docs, 38 GUI3-LAW-010 routes |
 
-## Earlier captures
+## `vscode-rich` (`1.152.0`) atlas captures (`v0.18.0`)
 
-These captures are of the v0.13.0 builds and still show the older page layout; the laptop screenshot job (`node tools/docs/update-v0130-screenshots.mjs`) refreshes them.
+Captured from the live `v0.18.0` `_site/` build powered by `sotanomy/vscode-rich` (`1.152.0`) via `node tools/docs/update-v0130-screenshots.mjs` (`1440×900`, Chromium).
 
 ![Suite Directory, Dark 2026](./docs/assets/screenshots/v0130-atlas-00-suite-hub-dark-2026.png)
 
@@ -91,10 +91,10 @@ These captures are of the v0.13.0 builds and still show the older page layout; t
 | Icons | Table |
 | :---: | :---: |
 | ![Icons](./docs/assets/screenshots/v0130-atlas-01-icons-1300-dark-2026.png) | ![Table](./docs/assets/screenshots/v0130-atlas-02-table-csr-1024-dark-2026.png) |
-| **UI Containers** | **Primitives and Forms** |
-| ![UI Containers](./docs/assets/screenshots/v0130-atlas-03-containers-727-dark-2026.png) | ![Primitives and Forms](./docs/assets/screenshots/v0130-atlas-04-primitives-forms-dark-2026.png) |
-| **Charts** | **Tree and Graph** |
-| ![Charts](./docs/assets/screenshots/v0130-atlas-05-charts-50k-lttb-dark-2026.png) | ![Tree and Graph](./docs/assets/screenshots/v0130-atlas-06-tree-10k-dag-dark-2026.png) |
+| **UI Containers** | **Primitives** |
+| ![UI Containers](./docs/assets/screenshots/v0130-atlas-03-containers-727-dark-2026.png) | ![Primitives](./docs/assets/screenshots/v0130-atlas-04-primitives-forms-dark-2026.png) |
+| **Charts** | **Tree** |
+| ![Charts](./docs/assets/screenshots/v0130-atlas-05-charts-50k-lttb-dark-2026.png) | ![Tree](./docs/assets/screenshots/v0130-atlas-06-tree-10k-dag-dark-2026.png) |
 
 ## 727 Adopted `UIC-*` UI Containers Across 7 Tiers (`0` Orphans · `29/29` N07 Shells)
 
