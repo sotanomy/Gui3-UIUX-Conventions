@@ -1,0 +1,376 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index f4277f2..f946f18 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,2 +2,9 @@
+ 
++## v0.18.2 · Responsive table `ResizeObserver` viewport, fixed-cell power-of-two bit manipulation matrix & inline bit dock toggle
++
++- **Fixed-cell power-of-two hardware bit manipulation matrix (`Atlas 03 · Table`, `inside-page/styles.ts`)**. Replaced the 16-column `width: 100%; table-layout: fixed` bit table (which stretched bit cells across wide viewports and clipped two-digit bit headers on narrow viewports) with a strictly fixed-square bit-cell matrix (`.ip-bitgrid` -> `.ip-bithalf` -> `.ip-bitbyte` -> `.ip-bitnibble` -> `.ip-bitcell` at `--ip-density-action-target-size`, `>= 24×24` CSS px WCAG 2.5.8). Wraps cleanly along binary power-of-two boundaries (`1×32` -> `2×16` half-words -> `4×8` byte slices -> `8×4` nibbles) across all page sizes (`320 px` to `1440+ px`) without stretching or clipping.
++- **Inline collapsible bit manipulation toggle & slice operations (`atlases/apps/atlas-02-table-and-csr-regmap`)**. Added a collapsible inline `Bit manipulation` dock right inside the `Registers` table page—toggled via the toolbar `Bits` button, keyboard shortcut `B`, per-row `register-bitfield` toggle buttons, or the Inspector—alongside synchronized `Bit fields` tab editing, named byte-slice quick operations (`00` clear, `FF` set, `~` invert), modified-from-reset bit underline markers, `0`/`1`/arrow-key navigation, `W1C` clear action, and `RO` read-only write protection.
++- **Responsive table `ResizeObserver` windowing & sticky frozen column sync**. Attached `ResizeObserver` + filtered scroll clamping to the virtualized `Registers` scroll container so window, panel, density, and bit-dock resizes recalculate visible rows immediately without requiring a scroll event; synchronized `.ip-sticky-col` background states across hover, selection, and focus; and scaled table `minWidth` dynamically from active columns.
++- **Version alignment to `0.18.2`** across `package.json`, `atlases/catalog.json`, `atlases/package.json`, `Workbench.tsx`, `build-pages-bundle.mjs`, the 21 separated atlas bundles (`atlases/dist/*`), Playwright & SSR regression tests, and generated Glean/plugin manifests.
++
+ ## v0.18.1 · `vscode-rich` (`1.152.0`) screenshot refresh, hardened capture routes & suite version alignment
+diff --git a/README.md b/README.md
+index e238697..c322d93 100644
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,4 @@
+-# GUI3 UI/UX Conventions — `v0.18.1`
++# GUI3 UI/UX Conventions — `v0.18.2`
+ 
+-[![Release v0.18.1](https://img.shields.io/badge/release-v0.18.1-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.18.1)
++[![Release v0.18.2](https://img.shields.io/badge/release-v0.18.2-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.18.2)
+ [![Source of Truth: vscode-rich 1.152.0](https://img.shields.io/badge/Source%20of%20Truth-sotanomy%2Fvscode--rich%201.152.0-0078d4)](https://github.com/sotanomy/vscode-rich)
+@@ -10,2 +10,8 @@ GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23
+ 
++## What changed in v0.18.2
++
++- **Fixed-cell responsive hardware bit manipulation (`Atlas 03 · Table`, `core/inside-page/styles.ts`).** Replaced the stretching/clipping 16-column fluid bit table with a fixed-cell power-of-two bitfield matrix (`32` -> `2×16` half-words -> `4×8` named byte slices -> `8×4` nibbles) where every bit toggle stays locked to `--ip-density-action-target-size` (`>= 24×24 px`) across all page sizes (`320 px` to `1440+ px`).
++- **Inline bit manipulation dock & better toggle UX.** Toggle bit manipulation directly inside the `Registers` table via the toolbar `Bits` toggle button, keyboard shortcut `B`, or any row's bitfield button without leaving the grid—complete with per-slice `00` / `FF` / `~` byte toggles, modified-from-reset bit markers, `W1C` clear, and `RO` read-only protection.
++- **Table `ResizeObserver` viewport & sticky column sync.** Virtualized register windowing now tracks container resizes live via `ResizeObserver` (no stale viewport height on window or panel resize), scales table minimum width from visible columns, and syncs sticky frozen column backgrounds across hover, selection, and focus.
++
+ ## What changed in v0.18.1
+@@ -67,3 +73,3 @@ Live at [https://sotanomy.github.io/Gui3-UIUX-Conventions/](https://sotanomy.git
+ | 02 | [Product Icons](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/product-icons/) | `@gui3/product-icons` 6.6.0 | `Atlas-Gui3-Product-Icons.html` | Product-icon theme slots and the generated theme JSON |
+-| 03 | [Table](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/table/) | `@gui3/table` 0.13.0 | `Atlas-Gui3-Table.html` | 1,024-row virtualized CSR register map, bit fields and inline hex edit |
++| 03 | [Table](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/table/) | `@gui3/table` 0.13.0 | `Atlas-Gui3-Table.html` | 1,024-row `ResizeObserver` CSR register map, inline collapsible fixed-cell 32-bit manipulation dock and hex edit |
+ | 04 | [UI Containers](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/ui-containers/) | `@gui3/containers` 0.13.0 | `Atlas-Gui3-UI-Containers.html` | 727 adopted UIC-* containers, the workbench structure map and 29 N07 shells |
+@@ -86,5 +92,5 @@ Live at [https://sotanomy.github.io/Gui3-UIUX-Conventions/](https://sotanomy.git
+ 
+-## `vscode-rich` (`1.152.0`) atlas captures (`v0.18.1`)
++## `vscode-rich` (`1.152.0`) atlas captures (`v0.18.2`)
+ 
+-Captured from the live `v0.18.1` `_site/` build powered by `sotanomy/vscode-rich` (`1.152.0`) via `node tools/docs/update-v0130-screenshots.mjs` (`1440×900`, Chromium).
++Captured from the live `v0.18.2` `_site/` build powered by `sotanomy/vscode-rich` (`1.152.0`) via `node tools/docs/update-v0130-screenshots.mjs` (`1440×900`, Chromium).
+ 
+diff --git a/atlases/apps/atlas-00-workbench-1150-shell/package.json b/atlases/apps/atlas-00-workbench-1150-shell/package.json
+index 151c368..43689a5 100644
+--- a/atlases/apps/atlas-00-workbench-1150-shell/package.json
++++ b/atlases/apps/atlas-00-workbench-1150-shell/package.json
+@@ -3,3 +3,3 @@
+   "private": true,
+-  "version": "0.18.1",
++  "version": "0.18.2",
+   "type": "module"
+diff --git a/atlases/apps/atlas-00-workbench-1150-shell/src/App.tsx b/atlases/apps/atlas-00-workbench-1150-shell/src/App.tsx
+index eac7070..2595c77 100644
+--- a/atlases/apps/atlas-00-workbench-1150-shell/src/App.tsx
++++ b/atlases/apps/atlas-00-workbench-1150-shell/src/App.tsx
+@@ -155,3 +155,3 @@ export default function App() {
+               items: [
+-                { id: 'dual-mode', label: '21 Separated React Atlases', icon: 'extensions', badge: 'v0.18.1' },
++                { id: 'dual-mode', label: '21 Separated React Atlases', icon: 'extensions', badge: 'v0.18.2' },
+               ],
+diff --git a/atlases/catalog.json b/atlases/catalog.json
+index 1e126ff..8134504 100644
+--- a/atlases/catalog.json
++++ b/atlases/catalog.json
+@@ -1,3 +1,3 @@
+ {
+-  "suiteVersion": "0.18.1",
++  "suiteVersion": "0.18.2",
+   "atlases": [
+diff --git a/atlases/package.json b/atlases/package.json
+index b6de453..6a266a1 100644
+--- a/atlases/package.json
++++ b/atlases/package.json
+@@ -2,6 +2,6 @@
+   "name": "@gui3/separated-atlases",
+-  "version": "0.18.1",
++  "version": "0.18.2",
+   "private": true,
+   "type": "module",
+-  "description": "GUI3 v0.18.1 21 separated standalone Atlas-Gui3-* demos running on vscode-rich (1.152.0) via @gui3/atlas-framework",
++  "description": "GUI3 v0.18.2 21 separated standalone Atlas-Gui3-* demos running on vscode-rich (1.152.0) via @gui3/atlas-framework",
+   "workspaces": [
+diff --git a/package.json b/package.json
+index 67a5af0..6c532bb 100644
+--- a/package.json
++++ b/package.json
+@@ -3,3 +3,3 @@
+   "private": true,
+-  "version": "0.18.1",
++  "version": "0.18.2",
+   "description": "Developer commands for the GUI3 package source repository",
+diff --git a/packages/gui3-atlas-framework/core/inside-page/styles.ts b/packages/gui3-atlas-framework/core/inside-page/styles.ts
+index 6f2c24e..be43ded 100644
+--- a/packages/gui3-atlas-framework/core/inside-page/styles.ts
++++ b/packages/gui3-atlas-framework/core/inside-page/styles.ts
+@@ -81,2 +81,7 @@ export const PAGE_CSS = `
+ .ip-btn.ip-primary { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
++.ip-btn.ip-toggle[aria-pressed="true"] {
++  background: var(--vscode-inputOption-activeBackground);
++  border-color: var(--vscode-inputOption-activeBorder);
++  color: var(--vscode-inputOption-activeForeground, var(--vscode-foreground));
++}
+ .ip-btn:disabled { opacity: 0.5; cursor: default; }
+@@ -142,2 +147,3 @@ export const PAGE_CSS = `
+ .ip-table td { height: var(--ip-density-table-row-height); padding: 0 var(--ip-layout-space-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
++.ip-table td > .ip-row { height: 100%; }
+ .ip-table tbody tr { cursor: default; }
+@@ -147,2 +153,7 @@ export const PAGE_CSS = `
+ .ip-table tbody tr.ip-active { outline: var(--ip-layout-border-width) solid var(--vscode-list-focusOutline, var(--ip-focus)); outline-offset: -1px; }
++.ip-table .ip-sticky-col { position: sticky; left: 0; z-index: var(--ip-layer-z-sticky); background: var(--vscode-editor-background); }
++.ip-table thead .ip-sticky-col { z-index: calc(var(--ip-layer-z-sticky) + 1); }
++.ip-table tbody tr:hover .ip-sticky-col { background: var(--vscode-list-hoverBackground); }
++.ip-table tbody tr[aria-selected="true"] .ip-sticky-col { background: var(--vscode-list-inactiveSelectionBackground); }
++.ip-table:focus-within tbody tr[aria-selected="true"] .ip-sticky-col, .ip-table:focus tbody tr[aria-selected="true"] .ip-sticky-col { background: var(--vscode-list-activeSelectionBackground); }
+ .ip-unit { color: var(--ip-muted); margin-left: var(--ip-layout-space-2); }
+@@ -154,2 +165,79 @@ export const PAGE_CSS = `
+ 
++/* Fixed-cell hardware bit manipulation matrix (32 -> 2x16 -> 4x8 -> 8x4 binary wrap, never stretching cells). */
++.ip-bitdock {
++  flex: 0 0 auto; display: flex; flex-direction: column; min-width: 0; max-height: 45%;
++  border-top: var(--ip-layout-border-width) solid var(--ip-border);
++  background: var(--vscode-sideBar-background, var(--vscode-editor-background));
++}
++.ip-bitdock-head {
++  display: flex; align-items: center; flex-wrap: wrap; gap: var(--ip-layout-space-2);
++  min-height: var(--ip-density-control-height);
++  padding: var(--ip-layout-space-2) var(--ip-layout-space-4);
++  border-bottom: var(--ip-layout-border-width) solid var(--ip-border);
++}
++.ip-bitdock-body { padding: var(--ip-layout-space-3) var(--ip-layout-space-4); overflow: auto; min-height: 0; }
++.ip-bitgrid { display: flex; flex-wrap: wrap; gap: var(--ip-layout-space-3); align-items: flex-start; min-width: 0; }
++.ip-bithalf { display: flex; flex-wrap: wrap; gap: var(--ip-layout-space-3); align-items: flex-start; flex: 0 0 auto; max-width: 100%; min-width: 0; }
++.ip-bitbyte {
++  flex: 0 0 auto; max-width: 100%; min-width: 0;
++  display: flex; flex-direction: column; gap: var(--ip-layout-space-2);
++  padding: var(--ip-layout-space-2) var(--ip-layout-space-3);
++  border: var(--ip-layout-border-width) solid var(--ip-widget-border);
++  border-radius: var(--ip-layout-radius-control);
++  background: var(--vscode-editor-background);
++}
++.ip-bitbyte-head {
++  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--ip-layout-space-2);
++  font-size: var(--ip-type-font-size-small);
++}
++.ip-bitbyte-title { font-weight: 600; font-family: var(--ip-type-font-mono); white-space: nowrap; }
++.ip-bitlanes { display: flex; flex-wrap: wrap; gap: var(--ip-layout-space-2); align-items: flex-end; min-width: 0; }
++.ip-bitnibble { display: inline-flex; align-items: flex-end; gap: var(--ip-layout-space-1); flex: 0 0 auto; }
++.ip-bitcell {
++  display: flex; flex-direction: column; align-items: center; gap: var(--ip-layout-space-1);
++  flex: 0 0 var(--ip-density-action-target-size); width: var(--ip-density-action-target-size);
++}
++.ip-bitidx {
++  font-family: var(--ip-type-font-mono); font-size: var(--ip-type-font-size-small);
++  line-height: 1; color: var(--ip-muted); font-variant-numeric: tabular-nums; user-select: none;
++}
++.ip-bitbtn {
++  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
++  width: var(--ip-density-action-target-size); height: var(--ip-density-action-target-size);
++  padding: 0; border: var(--ip-layout-border-width) solid var(--ip-widget-border);
++  border-radius: var(--ip-layout-radius-control);
++  background: transparent; color: var(--vscode-foreground);
++  font-family: var(--ip-type-font-mono); font-size: var(--ip-type-font-size-small); font-weight: 400;
++  font-variant-numeric: tabular-nums; cursor: pointer;
++}
++.ip-bitbtn:hover:not(:disabled) { background: var(--vscode-toolbar-hoverBackground); }
++.ip-bitbtn[aria-pressed="true"] {
++  background: var(--vscode-inputOption-activeBackground);
++  border-color: var(--vscode-inputOption-activeBorder);
++  color: var(--vscode-inputOption-activeForeground, var(--vscode-foreground));
++  font-weight: 600;
++}
++.ip-bitbtn[data-dirty="true"] {
++  box-shadow: inset 0 -2px 0 var(--vscode-notificationsWarningIcon-foreground);
++}
++.ip-bitbtn:disabled { opacity: 0.45; cursor: default; }
++.ip-bitchip {
++  display: inline-flex; align-items: center; justify-content: center; gap: var(--ip-layout-space-1); flex: 0 0 auto;
++  min-width: var(--ip-density-action-target-size); height: var(--ip-density-action-target-size);
++  padding: 0 var(--ip-layout-space-2);
++  border: var(--ip-layout-border-width) solid var(--ip-widget-border);
++  border-radius: var(--ip-layout-radius-control);
++  background: transparent; color: var(--vscode-foreground);
++  font-family: var(--ip-type-font-mono); font-size: var(--ip-type-font-size-small); font-weight: 400;
++  cursor: pointer; white-space: nowrap;
++}
++.ip-bitchip:hover:not(:disabled) { background: var(--vscode-toolbar-hoverBackground); }
++.ip-bitchip[aria-pressed="true"] {
++  background: var(--vscode-inputOption-activeBackground);
++  border-color: var(--vscode-inputOption-activeBorder);
++  color: var(--vscode-inputOption-activeForeground, var(--vscode-foreground));
++  font-weight: 600;
++}
++.ip-bitchip:disabled { opacity: 0.45; cursor: default; }
++
+ /* Lists and trees. */
+diff --git a/packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench.tsx b/packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench.tsx
+index 2e42939..1c61a41 100644
+--- a/packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench.tsx
++++ b/packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench.tsx
+@@ -2402,3 +2402,3 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
+     host.setAttribute('data-gui3-theme', effectiveThemeId);
+-    host.setAttribute('data-gui3-version', '0.18.1');
++    host.setAttribute('data-gui3-version', '0.18.2');
+     host.setAttribute('data-gui3-host-baseline', '1.152.0');
+@@ -2701,3 +2701,3 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
+       data-gui3-theme={effectiveThemeId}
+-      data-gui3-version="0.18.1"
++      data-gui3-version="0.18.2"
+       data-gui3-host-baseline="1.152.0"
+diff --git a/tests/functional/atlas-conventions.test.mjs b/tests/functional/atlas-conventions.test.mjs
+index d6576da..c6f8ab7 100644
+--- a/tests/functional/atlas-conventions.test.mjs
++++ b/tests/functional/atlas-conventions.test.mjs
+@@ -156,2 +156,19 @@ test("Atlas 01 is a vscode-rich Icon Explorer using symbol-color on Activity Bar
+ 
++test("Atlas 03 Table (atlas-02) uses ResizeObserver viewport sizing, fixed-cell power-of-two bit matrix, and inline + tab bit toggles", () => {
++  const tableApp = readFileSync(join(root, "atlases/apps/atlas-02-table-and-csr-regmap/src/App.tsx"), "utf8");
++  const insideCss = readFileSync(join(root, "packages/gui3-atlas-framework/core/inside-page/styles.ts"), "utf8");
++
++  assert.match(tableApp, /new ResizeObserver\(/, "tracks table scroll viewport resizes via ResizeObserver");
++  assert.doesNotMatch(tableApp, /aria-label=\{`Bits \$\{startBit\}/, "never stretches 16 bit cells across a 100%-width fixed table");
++  assert.match(tableApp, /className="ip-bitdock"/, "renders collapsible inline bit manipulation dock inside the Registers table view");
++  assert.match(tableApp, /aria-label="Toggle bit manipulation panel \(B\)"/, "provides toolbar toggle button and keyboard shortcut B for bit manipulation");
++  assert.match(tableApp, /Toggle bit manipulation for \$\{row\.name\}/, "provides per-row bit manipulation toggle button in the register table");
++  assert.match(tableApp, /if \(row\.access === 'RO'\) return;/, "guards RO registers against bit and hex writes");
++  assert.match(tableApp, /applySliceOp\(sl, 'invert'\)/, "supports named byte-slice clear/set/invert operations");
++
++  assert.match(insideCss, /\.ip-bitcell\s*\{[\s\S]*?flex:\s*0 0 var\(--ip-density-action-target-size\)/, "locks bit cells to fixed action-target width so resizing never expands them");
++  assert.match(insideCss, /\.ip-bithalf\s*\{/, "wraps 32 bits cleanly along power-of-two half-word boundaries");
++  assert.match(insideCss, /\.ip-table \.ip-sticky-col\s*\{/, "synchronizes sticky frozen column background across hover, selection, and focus");
++});
++
+ test("Atlases build from richCoreContract (sotanomy/vscode-rich 1.152.0) and expose all 4 canonical Activity Bar Label conventions", () => {
+diff --git a/tests/functional/atlas-render.test.mjs b/tests/functional/atlas-render.test.mjs
+index fc2011b..b043072 100644
+--- a/tests/functional/atlas-render.test.mjs
++++ b/tests/functional/atlas-render.test.mjs
+@@ -52,2 +52,3 @@ test("every atlas tab renders as an inside page with at most one primary button"
+   const failures = [];
++  let atlas02Html = "";
+   for (const a of picked().filter((x) => !SHELL_ONLY.has(x.id))) {
+@@ -66,2 +67,3 @@ test("every atlas tab renders as an inside page with at most one primary button"
+       const html = require(out).html();
++      if (a.id === "atlas-02") atlas02Html = html;
+       const tabs = html.split("<section data-tab=").slice(1);
+@@ -79,2 +81,26 @@ test("every atlas tab renders as an inside page with at most one primary button"
+   assert.deepEqual(failures, []);
++
++  if (atlas02Html) {
++    const tabs = Object.fromEntries(
++      atlas02Html.split("<section data-tab=").slice(1).map((t) => [t.slice(1, t.indexOf('"', 1)), t]),
++    );
++    const grid = tabs.grid ?? "";
++    const bitfields = tabs.bitfields ?? "";
++    assert.match(grid, /class="ip-bitdock"/, "Atlas 03 grid page mounts inline collapsible bit manipulation dock");
++    assert.match(grid, /aria-label="Toggle bit manipulation panel \(B\)"/, "Atlas 03 grid toolbar renders Bits toggle");
++    assert.match(grid, /aria-label="Toggle bit manipulation for LINK_CTRL_L0"/, "Atlas 03 grid rows render inline bit toggle triggers");
++
++    for (const [surfaceName, surfaceHtml] of [["grid dock", grid], ["bitfields tab", bitfields]]) {
++      assert.equal((surfaceHtml.match(/class="ip-bithalf"/g) || []).length, 2, `${surfaceName} groups 32 bits into 2 16-bit half-words`);
++      assert.equal((surfaceHtml.match(/class="ip-bitbyte"/g) || []).length, 4, `${surfaceName} groups 32 bits into 4 named 8-bit slices`);
++      assert.equal((surfaceHtml.match(/class="ip-bitnibble"/g) || []).length, 8, `${surfaceName} groups 32 bits into 8 4-bit nibbles`);
++      const bits = [...surfaceHtml.matchAll(/class="ip-bitbtn" data-bit="(\d+)"[^>]*aria-pressed="(true|false)"/g)];
++      assert.equal(bits.length, 32, `${surfaceName} renders all 32 fixed-cell bit toggle buttons`);
++      for (const [, bitStr, pressedStr] of bits) {
++        const bit = Number(bitStr);
++        const expected = ((0x061801ff >>> bit) & 1) === 1;
++        assert.equal(pressedStr === "true", expected, `${surfaceName} bit ${bit} matches 0x061801FF`);
++      }
++    }
++  }
+ });
+diff --git a/tests/qa/separated-atlases-playwright.test.mjs b/tests/qa/separated-atlases-playwright.test.mjs
+index c9ec78d..82f2679 100644
+--- a/tests/qa/separated-atlases-playwright.test.mjs
++++ b/tests/qa/separated-atlases-playwright.test.mjs
+@@ -1,4 +1,4 @@
+-// v0.14.0 · Suite Hub at / + 20 separated Atlas-Gui3-* demos (Track 06 promotion) in the Pages bundle, served at the GitHub Pages sub-path.
++// v0.18.2 · Suite Hub at / + 20 separated Atlas-Gui3-* demos (Track 06 promotion) in the Pages bundle, served at the GitHub Pages sub-path.
+ // Per route (/ and /atlases/*) in Chromium and Firefox at 320/960/1440 CSS px: HTTP 200, 0 external requests, 0 console/page errors,
+-// one #gui3-workbench.gui3-root.g3af-frame (data-gui3-version 0.14.0), no horizontal overflow, capture-phase Ctrl+K opens the Quick Open
++// one #gui3-workbench.gui3-root.g3af-frame (data-gui3-version 0.18.2), no horizontal overflow, capture-phase Ctrl+K opens the Quick Open
+ // dialog (Escape closes it) and axe WCAG 2.2 A/AA reports ZERO violations (no ratchet). /legacy-workbench/ must still mount the reviewer workbench.
+@@ -71,5 +71,5 @@ after(async () => {
+ 
+-test("primary / is the v0.18.1 Suite Directory; the legacy reviewer workbench and its 66 docs live at /legacy-workbench/", () => {
++test("primary / is the v0.18.2 Suite Directory; the legacy reviewer workbench and its 66 docs live at /legacy-workbench/", () => {
+   const hub = readFileSync(join(out, "index.html"), "utf8");
+-  assert.ok(hub.includes('data-gui3-version="0.18.1"'));
++  assert.ok(hub.includes('data-gui3-version="0.18.2"'));
+   assert.ok(hub.includes('id="gui3-workbench" class="gui3-root g3af-frame"'));
+@@ -194,2 +194,70 @@ for (const engine of ENGINES) {
+   });
++
++  test(`Atlas 03 Table (${engine}): fixed-cell bit manipulation across page resizes, inline dock toggle, slice ops, and RO protection`, { timeout: 120000 }, async () => {
++    const browser = await playwright[engine].launch();
++    try {
++      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
++      const res = await page.goto(`${origin}${BASE}atlases/table/`);
++      assert.equal(res.status(), 200);
++      await page.waitForSelector(".ip-bitdock .ip-bitbtn", { timeout: 15000 });
++
++      // 1. Verify fixed square bit-cell geometry and power-of-two byte wrapping across wide, medium, and narrow page resizes.
++      for (const [w, h] of [[1440, 900], [960, 720], [640, 600], [320, 900], [1440, 900]]) {
++        await page.setViewportSize({ width: w, height: h });
++        await page.waitForTimeout(80);
++        const metrics = await page.evaluate(() => {
++          const btns = [...document.querySelectorAll(".ip-bitdock .ip-bitbtn")];
++          const bytes = [...document.querySelectorAll(".ip-bitdock .ip-bitbyte")];
++          const sizes = btns.map(b => {
++            const r = b.getBoundingClientRect();
++            return [Math.round(r.width), Math.round(r.height)];
++          });
++          const byteRowTops = new Set(bytes.map(b => Math.round(b.getBoundingClientRect().top / 4) * 4));
++          return {
++            btnCount: btns.length,
++            byteCount: bytes.length,
++            byteRows: byteRowTops.size,
++            nonSquare: sizes.filter(([bw, bh]) => bw !== bh || bw < 24 || bw > 36),
++            overflow: document.documentElement.scrollWidth > innerWidth + 1,
++          };
++        });
++        assert.equal(metrics.btnCount, 32, `32 bit buttons at ${w}x${h}`);
++        assert.equal(metrics.byteCount, 4, `4 byte slices at ${w}x${h}`);
++        assert.deepEqual(metrics.nonSquare, [], `bit cells stay fixed square (no stretch/clip) at ${w}x${h}`);
++        assert.ok([1, 2, 4].includes(metrics.byteRows), `power-of-two byte rows (1, 2 or 4, got ${metrics.byteRows}) at ${w}x${h}`);
++        assert.equal(metrics.overflow, false, `no horizontal overflow at ${w}x${h}`);
++      }
++
++      // 2. Verify collapsing and re-opening bit manipulation updates table scroll viewport height via ResizeObserver.
++      const scrollHeightWithDock = await page.evaluate(() => document.querySelector('.ip-page[aria-label="Registers"] > .ip-scroll')?.clientHeight ?? 0);
++      await page.locator('[aria-label="Toggle bit manipulation panel (B)"]').click();
++      assert.equal(await page.locator(".ip-bitdock").count(), 0, "toolbar Bits toggle collapses inline bit dock");
++      const scrollHeightWithoutDock = await page.evaluate(() => document.querySelector('.ip-page[aria-label="Registers"] > .ip-scroll')?.clientHeight ?? 0);
++      assert.ok(scrollHeightWithoutDock > scrollHeightWithDock, `table scroll viewport expands when dock closes (${scrollHeightWithoutDock} > ${scrollHeightWithDock})`);
++
++      // Re-open via per-row bit manipulation trigger on FFE_TAP_CFG_L0 (row 1, RW, 0x041400AA).
++      await page.locator('[aria-label="Toggle bit manipulation for FFE_TAP_CFG_L0"]').click();
++      await page.waitForSelector(".ip-bitdock", { timeout: 5000 });
++      assert.ok(await page.locator(".ip-bitdock").innerText().then(t => t.includes("FFE_TAP_CFG_L0") && t.includes("0x041400AA")));
++
++      // 3. Toggle bit 0 (0 -> 1: 0x041400AA -> 0x041400AB) and invert ENABLE_MASK slice (0xAB -> 0x54: 0x04140054).
++      await page.locator('.ip-bitdock .ip-bitbtn[data-bit="0"]').click();
++      assert.ok(await page.locator(".ip-bitdock").innerText().then(t => t.includes("0x041400AB")), "toggling bit 0 updates register value to 0x041400AB");
++      await page.locator('.ip-bitdock [aria-label^="Invert ENABLE_MASK"]').click();
++      assert.ok(await page.locator(".ip-bitdock").innerText().then(t => t.includes("0x04140054")), "inverting ENABLE_MASK slice updates register value to 0x04140054");
++
++      // 4. Selecting RO register DFE_LOOP_GAIN_L0 disables bit toggles and shows Read-only indicator.
++      await page.locator('[aria-label="Toggle bit manipulation for DFE_LOOP_GAIN_L0"]').click();
++      const roState = await page.evaluate(() => ({
++        text: document.querySelector(".ip-bitdock")?.textContent ?? "",
++        disabledCount: document.querySelectorAll(".ip-bitdock .ip-bitbtn:disabled").length,
++      }));
++      assert.ok(roState.text.includes("Read-only"), "RO register displays Read-only indicator");
++      assert.equal(roState.disabledCount, 32, "all 32 bit toggles disabled on RO register");
++
++      await page.close();
++    } finally {
++      await browser.close();
++    }
++  });
+ }
+diff --git a/tools/pages/build-pages-bundle.mjs b/tools/pages/build-pages-bundle.mjs
+index 90f7dcb..1a8b6ed 100644
+--- a/tools/pages/build-pages-bundle.mjs
++++ b/tools/pages/build-pages-bundle.mjs
+@@ -321,3 +321,3 @@ export const ATLAS_SOURCE_DIR = "atlases/dist";
+ const LEGACY_ROOT = "legacy-workbench/";
+-const SUITE_BAR = (prefix) => `<div data-v0130-bridge="1" style="height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#181818;color:#e6edf3;font:600 11px/1 system-ui,sans-serif;border-bottom:1px solid #30363d"><span>GUI3 v0.18.1 SUITE (vscode-rich 1.152.0 Native Core):</span><a href="${prefix}" style="color:#58a6ff">Suite Hub</a>${SEPARATED_ATLASES.map(a => `<a href="${prefix}atlases/${a.slug}/" style="color:#58a6ff">${esc(a.title)}</a>`).join("")}</div>`;
++const SUITE_BAR = (prefix) => `<div data-v0130-bridge="1" style="height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#181818;color:#e6edf3;font:600 11px/1 system-ui,sans-serif;border-bottom:1px solid #30363d"><span>GUI3 v0.18.2 SUITE (vscode-rich 1.152.0 Native Core):</span><a href="${prefix}" style="color:#58a6ff">Suite Hub</a>${SEPARATED_ATLASES.map(a => `<a href="${prefix}atlases/${a.slug}/" style="color:#58a6ff">${esc(a.title)}</a>`).join("")}</div>`;
+ function buildSeparatedAtlases(out, template, index) {
