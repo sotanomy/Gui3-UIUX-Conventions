@@ -5,7 +5,7 @@
  * is read directly from the pinned Code-OSS source.
  */
 export const HOST_PINNED_COMMIT = '9093b81998e7a119b6a11ce7293ec20936f0eb32';
-export const HOST_RELEASE_TAG = '1.150.0';
+export const HOST_RELEASE_TAG = '1.152.0';
 export const VSCODE_RELEASE_COMMIT = 'c1c08d4bc39acf595a956a93846b9cd257d466af';
 
 export const CODEOSS_MECHANICS = {

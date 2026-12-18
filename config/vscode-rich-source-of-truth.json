@@ -1,0 +1,122 @@
+{
+  "schema": "gui3/vscode-rich-source-of-truth/v1",
+  "sourceOfTruthRepo": "https://github.com/sotanomy/vscode-rich",
+  "holonId": "c2e:root/vscode-rich",
+  "spineRepo": "https://github.com/sotanomy/vscode-rich-C2E",
+  "docsRepo": "https://github.com/sotanomy/vscode-rich-docs",
+  "githubProjectUrl": "https://github.com/users/sotanomy/projects/23",
+  "upstreamVscodeRepository": "https://github.com/microsoft/vscode",
+  "upstreamVscodeVersion": "1.152.0",
+  "hardpoints": {
+    "workbenchChrome": {
+      "seamId": "hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1",
+      "holonUrn": "c2e:root/vscode-web-fork/workbench-chrome",
+      "seamPath": "hardpoints/hp-vscode-workbench-chrome.seam.json",
+      "seamSha256": "cb014d1b3a165c525dc5508e6b4116666c9ddbf2d52d0c76004cf0a85899ce44",
+      "patchPath": "patches/0001-labeled-activitybar-and-rich-sidebar.patch",
+      "patchSha256": "9c758c32e8ff3647fde57bd33f98c93e941119ea99d171b7e6adb84137105ece",
+      "forbiddenChromeFiles": [
+        "titlebarPart.ts",
+        "viewPaneContainer.ts",
+        "paneview.ts",
+        "vscodeRichColors.ts"
+      ],
+      "configurationSeams": [
+        {
+          "key": "workbench.activityBar.showLabels",
+          "enum_constant": "LayoutSettings.ACTIVITY_BAR_SHOW_LABELS",
+          "command_id": "workbench.action.toggleActivityBarLabels",
+          "type": "boolean",
+          "default": true,
+          "disabled_fallback": "100% unmodified stock VS Code layout (48px / 36px compact, no .labeled class, no .activity-item-label DOM node)",
+          "geometry": {
+            "default_width_px": 68,
+            "compact_width_px": 56,
+            "default_item_height_px": 58,
+            "compact_item_height_px": 44,
+            "icon_pill_px": "36x34 (radius 8px)",
+            "icon_to_label_gap_px": 2
+          }
+        },
+        {
+          "key": "workbench.sideBar.richTitle",
+          "enum_constant": "LayoutSettings.SIDE_BAR_RICH_TITLE",
+          "command_id": "workbench.action.toggleSideBarRichTitle",
+          "type": "boolean",
+          "default": true,
+          "disabled_fallback": "100% unmodified stock VS Code 35px uppercase viewlet title header",
+          "geometry": {
+            "title_height_px": 44,
+            "progress_bar_top_px": 42,
+            "global_action_pill_px": "28x28 (radius 6px)"
+          },
+          "menus": [
+            "MenuId.SidebarTitle"
+          ]
+        }
+      ],
+      "writeConeFiles": [
+        "src/vs/workbench/services/layout/browser/layoutService.ts",
+        "src/vs/workbench/browser/workbench.contribution.ts",
+        "src/vs/workbench/browser/parts/compositeBarActions.ts",
+        "src/vs/workbench/browser/parts/compositeBar.ts",
+        "src/vs/workbench/browser/parts/paneCompositeBar.ts",
+        "src/vs/workbench/browser/parts/globalCompositeBar.ts",
+        "src/vs/workbench/browser/parts/activitybar/activitybarPart.ts",
+        "src/vs/workbench/browser/parts/activitybar/media/activityaction.css",
+        "src/vs/workbench/browser/parts/sidebar/sidebarPart.ts",
+        "src/vs/workbench/browser/parts/sidebar/sidebarActions.ts",
+        "src/vs/workbench/browser/parts/sidebar/media/sidebarpart.css"
+      ]
+    },
+    "reactSurfaces": {
+      "seamId": "hp:vscode-enterprise-react-tiers-and-diagnostics@v2",
+      "holonUrn": "c2e:root/vscode-rich/enterprise-react",
+      "seamPath": "hardpoints/hp-vscode-react-surfaces.seam.json",
+      "seamSha256": "24e7f3d0ed66ad17944803436d752705724a9b56852d48268e95e0affc4bd1f7",
+      "patchPath": "patches/0002-enterprise-react-tiers-and-diagnostics.patch",
+      "patchSha256": "717dfb336d876d892b87b1876a9afaeef484eb5c7415c5eb3ce9dea7d1965208",
+      "writeConeFiles": [
+        "src/vs/dts/vscode.proposed.reactSlot.d.ts",
+        "src/vs/workbench/browser/workbench.contribution.ts",
+        "src/vs/workbench/contrib/vscodeRich/browser/media/vscodeRich.css",
+        "src/vs/workbench/contrib/vscodeRich/browser/richReactService.ts",
+        "src/vs/workbench/contrib/vscodeRich/browser/vscodeRich.contribution.ts",
+        "src/vs/workbench/contrib/vscodeRich/browser/vscodeRichDiagnostics.ts",
+        "src/vs/workbench/services/layout/browser/layoutService.ts",
+        "src/vs/workbench/workbench.common.main.ts"
+      ]
+    }
+  },
+  "tokenContract": {
+    "sourcePath": "packages/react-ui/src/tokens.manifest.json",
+    "localMirrorPath": "packages/gui3-atlas-framework/core/richTokenManifest.json",
+    "manifestSha256": "b927641002ded2d2f19805403eeb4c9a391c75a323630f8509de59fd2bc53f73",
+    "upstreamVersion": "1.152.0",
+    "pureUpstreamColorTokens": 462,
+    "customColorTokens": 0
+  },
+  "reactUiContract": {
+    "packageName": "@vscode-rich/react-ui",
+    "sourcePath": "packages/react-ui/src/primitives.tsx",
+    "localMirrorPath": "packages/gui3-atlas-framework/core/richReactUi.tsx",
+    "exports": [
+      "Codicon",
+      "HostBridgeContext",
+      "useHostBridge",
+      "useThemeTokens",
+      "useVSEvent",
+      "NativeWidgetSlot",
+      "NativeMonacoEditor",
+      "WorkbenchErrorBoundary",
+      "WorkbenchButton",
+      "WorkbenchBadge",
+      "WorkbenchInput",
+      "DataGrid"
+    ]
+  },
+  "rulesLock": {
+    "sourcePath": "rules/rules.lock.json",
+    "bundleSha256": "0093e3f239eebbd48a5236f952394128f23bc585b864f7c963fc9f8643af3eca"
+  }
+}

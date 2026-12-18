@@ -69,9 +69,9 @@ after(async () => {
     writeFileSync(join(root, `receipts/separated-atlases-v${VERSION}.json`), JSON.stringify({ schema: "gui3/separated-atlases-receipt/v2", release: `v${VERSION}`, mount: BASE, widths: WIDTHS, axe_violations_allowed: 0, engines: receipt }, null, 2) + "\n");
 });
 
-test("primary / is the v0.17.0 Suite Directory; the legacy reviewer workbench and its 66 docs live at /legacy-workbench/", () => {
+test("primary / is the v0.18.0 Suite Directory; the legacy reviewer workbench and its 66 docs live at /legacy-workbench/", () => {
   const hub = readFileSync(join(out, "index.html"), "utf8");
-  assert.ok(hub.includes('data-gui3-version="0.17.0"'));
+  assert.ok(hub.includes('data-gui3-version="0.18.0"'));
   assert.ok(hub.includes('id="gui3-workbench" class="gui3-root g3af-frame"'));
   assert.ok(hub.includes("--vscode-"), "vscode-rich core: genuine --vscode-* tokens preserved");
   assert.ok(hub.includes('data-vscode-rich-core="1.152.0"'), "mounts vscode-rich 1.152.0 core");

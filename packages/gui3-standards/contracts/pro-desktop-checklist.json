@@ -341,7 +341,7 @@
           "id": "aesthetics-source-order",
           "title": "Another design system's taste over VS Code's",
           "avoid": "A view borrows Material's 80 px rail and pill indicator, Fluent's 12 px popover corners or Radix's 12-step palette, so it looks polished on its own and foreign beside the Explorer.",
-          "prefer": "Take every size, corner, weight and colour role from Code-OSS 1.140 first: its size registry (baseSizes.ts), its component CSS and its theme colours. Use Fluent 2, Material 3, Apple HIG and Radix only for what VS Code leaves open, and translate them onto VS Code's values. Each rule in Aesthetics names the VS Code value it follows.",
+          "prefer": "Take every workbench seam, size, corner, weight and colour role from sotanomy/vscode-rich (1.152.0) first: its 462 pure --vscode-* colour tokens (tokens.manifest.json), its size registry (baseSizes.ts) and its component CSS. Use Fluent 2, Material 3, Apple HIG and Radix only for what VS Code leaves open, translated onto VS Code's values.",
           "verify": "Put the view beside the Explorer and the Settings editor in Dark Modern and High Contrast. Every radius, gap, weight and colour you measure maps to a Code-OSS value or a --gui3-* role; none comes from another system unchanged.",
           "exception": "A rule VS Code does not state, such as optical icon balance, can come from Fluent 2 or Apple HIG. Record the source next to the rule."
         },
@@ -407,6 +407,10 @@
     }
   ],
   "references": [
+    {
+      "title": "sotanomy/vscode-rich 1.152.0 workbench seams and 462-token manifest (Source of Truth)",
+      "url": "https://github.com/sotanomy/vscode-rich"
+    },
     {
       "title": "VS Code extension UX · Views",
       "url": "https://code.visualstudio.com/api/ux-guidelines/views"
