@@ -1,12 +1,18 @@
-# GUI3 UI/UX Conventions — `v0.18.0`
+# GUI3 UI/UX Conventions — `v0.18.1`
 
-[![Release v0.18.0](https://img.shields.io/badge/release-v0.18.0-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.18.0)
+[![Release v0.18.1](https://img.shields.io/badge/release-v0.18.1-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.18.1)
 [![Source of Truth: vscode-rich 1.152.0](https://img.shields.io/badge/Source%20of%20Truth-sotanomy%2Fvscode--rich%201.152.0-0078d4)](https://github.com/sotanomy/vscode-rich)
 [![Live GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-21%20atlases-16825d)](https://sotanomy.github.io/Gui3-UIUX-Conventions/)
 [![Monorepo Layout](https://img.shields.io/badge/Root%20Layout-10%20directories-0969da)](./docs/repository-layout.md)
 [![Inside pages](https://img.shields.io/badge/Inside%20pages-one%20standard-6f42c1)](./packages/gui3-standards/docs/inside-pages.md)
 
 GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 `@gui3/*` packages and 21 separate atlases. **[`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich) (`1.152.0`) is the single source of truth** for GUI3's workbench chrome, Hardpoint seams (`0001` & `0002`), the `462` pure upstream `--vscode-*` colour tokens (`0` custom tokens), `@vscode/codicons` and `@vscode-rich/react-ui`'s `IHostBridge`, mechanically synchronized and enforced via [`config/vscode-rich-source-of-truth.json`](./config/vscode-rich-source-of-truth.json) (`npm run verify:vscode-rich`). Each atlas is its own Vite + React 19 + TypeScript app under `atlases/apps/*`, built into one offline HTML file under `atlases/dist/`, and supports both React 19 portals and imperative VS Code TypeScript `Disposable` widgets inside every view and editor page.
+
+## What changed in v0.18.1
+
+- **Refreshed all README & atlas screenshots from live `sotanomy/vscode-rich` (`1.152.0`) builds.** Replaced the legacy v0.13.0 `v0130-atlas-*.png` captures and refreshed the legacy workbench captures (`docs/assets/screenshots/*.png` + `manifest.json`) on the self-hosted runner.
+- **Hardened `tools/docs/update-v0130-screenshots.mjs`.** Updated split atlas routes (`/atlases/primitives-forms/` -> `/atlases/primitives/` and `/atlases/tree-patterns-graph/` -> `/atlases/tree/`) and added an explicit HTTP `200` assertion before every screenshot capture.
+- **Aligned suite version metadata to `0.18.1`** across `package.json`, `atlases/catalog.json`, `atlases/package.json`, `Workbench.tsx`, `build-pages-bundle.mjs`, the 21 separated atlas bundles, Playwright assertions, and generated Glean/plugin manifests, keeping `sotanomy/vscode-rich` (`1.152.0`) as the single source of truth.
 
 ## What changed in v0.18.0
 
@@ -78,9 +84,9 @@ Live at [https://sotanomy.github.io/Gui3-UIUX-Conventions/](https://sotanomy.git
 | 19 | [Inside Pages](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/inside-pages/) | `@gui3/standards` 0.5.0 | `Atlas-Gui3-Inside-Pages.html` | 23 reference inside pages that every other atlas follows |
 | | [Legacy reviewer workbench](https://sotanomy.github.io/Gui3-UIUX-Conventions/legacy-workbench/) | | (generated) | 66 reviewer docs, 38 GUI3-LAW-010 routes |
 
-## `vscode-rich` (`1.152.0`) atlas captures (`v0.18.0`)
+## `vscode-rich` (`1.152.0`) atlas captures (`v0.18.1`)
 
-Captured from the live `v0.18.0` `_site/` build powered by `sotanomy/vscode-rich` (`1.152.0`) via `node tools/docs/update-v0130-screenshots.mjs` (`1440×900`, Chromium).
+Captured from the live `v0.18.1` `_site/` build powered by `sotanomy/vscode-rich` (`1.152.0`) via `node tools/docs/update-v0130-screenshots.mjs` (`1440×900`, Chromium).
 
 ![Suite Directory, Dark 2026](./docs/assets/screenshots/v0130-atlas-00-suite-hub-dark-2026.png)
 
