@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.1 · `vscode-rich` (`1.152.0`) screenshot refresh, hardened capture routes & suite version alignment
+
+- **Refreshed `v0130-atlas-*.png` captures from `sotanomy/vscode-rich` (`1.152.0`)** (#257, #258). Updated `tools/docs/update-v0130-screenshots.mjs` for split routes (`/atlases/primitives/`, `/atlases/tree/`) and added explicit HTTP `200` assertions before `page.screenshot(...)`.
+- **Refreshed legacy workbench screenshots** (`docs/assets/screenshots/*.png` + `manifest.json`) via `node tools/docs/update-readme-screenshots.mjs` on the self-hosted runner.
+- **Version alignment to `0.18.1`** across root `package.json`, `atlases/catalog.json`, `atlases/package.json`, `atlases/apps/atlas-00-workbench-1150-shell/`, `Workbench.tsx`, `tools/pages/build-pages-bundle.mjs`, `tests/qa/separated-atlases-playwright.test.mjs`, the 21 separated atlas bundles (`atlases/dist/*`), and generated Glean/plugin manifests.
+
 ## v0.18.0 · `sotanomy/vscode-rich` (1.152.0) as Single Source of Truth, dual React 19 & TypeScript inside surfaces, canonical Activity Bar label controls and the React 19 Icon Explorer
 
 - **`sotanomy/vscode-rich` (`1.152.0`) locked as Single Source of Truth** (`config/vscode-rich-source-of-truth.json`, `tools/repository/sync-vscode-rich.mjs`). `npm run sync:vscode-rich` and `npm run verify:vscode-rich` (wired into `npm test`) mechanically synchronize and verify `@gui3/atlas-framework`, `@gui3/workbench`, `@gui3/host-bridge` and `@gui3/standards` against `https://github.com/sotanomy/vscode-rich`: Hardpoint `0001` (`hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1`), Hardpoint `0002` (`hp:vscode-enterprise-react-tiers-and-diagnostics@v2`), `richTokenManifest.json` (`462` pure upstream `--vscode-*` tokens, `0` custom `--vscode-vscodeRich-*` tokens) and `richReactUi.tsx` (`HostBridgeContext`, `useHostBridge`, `useThemeTokens`, `useVSEvent`, `NativeWidgetSlot`, `NativeMonacoEditor`, `WorkbenchErrorBoundary`, `WorkbenchButton`, `WorkbenchBadge`, `WorkbenchInput`, `DataGrid`, `Codicon`).
