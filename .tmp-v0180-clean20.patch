@@ -1,0 +1,463 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 769c594..f3f0deb 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,2 +2,11 @@
+ 
++## v0.18.0 · `sotanomy/vscode-rich` (1.152.0) as Single Source of Truth, dual React 19 & TypeScript inside surfaces, canonical Activity Bar label controls and the React 19 Icon Explorer
++
++- **`sotanomy/vscode-rich` (`1.152.0`) locked as Single Source of Truth** (`config/vscode-rich-source-of-truth.json`, `tools/repository/sync-vscode-rich.mjs`). `npm run sync:vscode-rich` and `npm run verify:vscode-rich` (wired into `npm test`) mechanically synchronize and verify `@gui3/atlas-framework`, `@gui3/workbench`, `@gui3/host-bridge` and `@gui3/standards` against `https://github.com/sotanomy/vscode-rich`: Hardpoint `0001` (`hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1`), Hardpoint `0002` (`hp:vscode-enterprise-react-tiers-and-diagnostics@v2`), `richTokenManifest.json` (`462` pure upstream `--vscode-*` tokens, `0` custom `--vscode-vscodeRich-*` tokens) and `richReactUi.tsx` (`HostBridgeContext`, `useHostBridge`, `useThemeTokens`, `useVSEvent`, `NativeWidgetSlot`, `NativeMonacoEditor`, `WorkbenchErrorBoundary`, `WorkbenchButton`, `WorkbenchBadge`, `WorkbenchInput`, `DataGrid`, `Codicon`).
++- **`vscode-rich` 1.152.0 native core across all 21 separated atlases** (#253, #254). `@gui3/atlas-framework` mounts the native `sotanomy/vscode-rich` TypeScript outer workbench chrome (`Title Bar`, `Activity Bar`, `Primary Side Bar`, `Tabs`, `Breadcrumbs`, `Bottom Panel`, `Auxiliary Bar` and `Status Bar`) with zero React virtual DOM on the outer frame and automatic `<HostBridgeContext.Provider>` across every React 19 inside portal, while supporting imperative VS Code TypeScript `(container, bridge) => IDisposable` surfaces (`Atlas 00b · Workbench Base`).
++- **Canonical VS Code Activity Bar label controls and stock `vscode.dev` Title Bar** (#254). Zero non-standard buttons on the Title Bar; `workbench.activityBar.showLabels` toggles from all four standard VS Code entry points (right-click Activity Bar, Application Menu `≡` > `View > Appearance`, `Customize Layout...`, and Command Palette `F1` / `Ctrl+Shift+P` / `Ctrl+K` > `View: Toggle Activity Bar Labels`, plus `?labels=1|0`).
++- **React 19 `vscode-rich` Icon Explorer (`Atlas 01 · Icons`)** (#254). `symbol-color`, `search` and `icon-subset-bag` on the Activity Bar, expandable category folders with `<slug>.icon` leaf nodes in the Primary Side Bar tree, and a split `16 × 16` (`1200 UPM`) vector grid loupe paired with six authentic `12 px`–`36 px` VS Code host context cards.
++- **IDE layout views and nested Activity Bar strip in `Atlas 00b · Workbench Base`** (#251, #252). `?layout=ide` serves `default`, `panel-split`, `groups`, `collapsed` and `nested` (`@gui3/containers` `NestedActivityBar`), verified across Chromium and Firefox in `verify:separated-atlases`.
++- Root `package.json`, `atlases/catalog.json` and the 21 separated atlas bundles are 0.18.0; the `@gui3/*` packages keep their versions.
++
+ ## v0.17.0 · Review a UI from HTML, a URL, source or a screenshot, and one GUI3 plugin for Claude Code, Cursor and Copilot
+diff --git a/README.md b/README.md
+index 24d1970..e16a202 100644
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,5 @@
+-# GUI3 UI/UX Conventions — `v0.17.0`
++# GUI3 UI/UX Conventions — `v0.18.0`
+ 
+-[![Release v0.17.0](https://img.shields.io/badge/release-v0.17.0-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.17.0)
++[![Release v0.18.0](https://img.shields.io/badge/release-v0.18.0-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.18.0)
++[![Source of Truth: vscode-rich 1.152.0](https://img.shields.io/badge/Source%20of%20Truth-sotanomy%2Fvscode--rich%201.152.0-0078d4)](https://github.com/sotanomy/vscode-rich)
+ [![Live GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-21%20atlases-16825d)](https://sotanomy.github.io/Gui3-UIUX-Conventions/)
+@@ -7,3 +8,10 @@
+ 
+-GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 `@gui3/*` packages and 21 separate atlases. Each atlas is its own Vite + React + TypeScript app under `atlases/apps/*`, built into one offline HTML file under `atlases/dist/`, and mounted in the same VS Code 1.150.0 workbench (`@gui3/atlas-framework/workbench-1150`).
++GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 `@gui3/*` packages and 21 separate atlases. **[`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich) (`1.152.0`) is the single source of truth** for GUI3's workbench chrome, Hardpoint seams (`0001` & `0002`), the `462` pure upstream `--vscode-*` colour tokens (`0` custom tokens), `@vscode/codicons` and `@vscode-rich/react-ui`'s `IHostBridge`, mechanically synchronized and enforced via [`config/vscode-rich-source-of-truth.json`](./config/vscode-rich-source-of-truth.json) (`npm run verify:vscode-rich`). Each atlas is its own Vite + React 19 + TypeScript app under `atlases/apps/*`, built into one offline HTML file under `atlases/dist/`, and supports both React 19 portals and imperative VS Code TypeScript `Disposable` widgets inside every view and editor page.
++
++## What changed in v0.18.0
++
++- **`sotanomy/vscode-rich` (`1.152.0`) locked as the single source of truth.** [`config/vscode-rich-source-of-truth.json`](./config/vscode-rich-source-of-truth.json) and `npm run sync:vscode-rich` / `npm run verify:vscode-rich` bind `@gui3/atlas-framework`, `@gui3/workbench`, `@gui3/host-bridge` and `@gui3/standards` directly to [`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich): Hardpoint `0001` (`hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1`), Hardpoint `0002` (`hp:vscode-enterprise-react-tiers-and-diagnostics@v2`), `richTokenManifest.json` (`462` pure upstream `--vscode-*` tokens, `0` custom `--vscode-vscodeRich-*` tokens) and `richReactUi.tsx` (`HostBridgeContext`, `useHostBridge`, `useThemeTokens`, `NativeWidgetSlot`, `NativeMonacoEditor`, `WorkbenchErrorBoundary`). Every `var(--vscode-*)` reference across `@gui3/atlas-framework/core` and all 21 `atlases/apps/*` is audited against the 462-token manifest in `npm test`.
++- **Native `vscode-rich` outer DOM chrome + dual React 19 / TypeScript inside surfaces across all 21 atlases.** Every separated atlas mounts the native `sotanomy/vscode-rich` TypeScript outer workbench chrome (`Title Bar`, `Activity Bar`, `Primary Side Bar`, `Tabs`, `Breadcrumbs`, `Bottom Panel`, `Auxiliary Bar` and `Status Bar`) with zero React virtual DOM on the outer frame, while every inside view (`.pane-body`) and editor page (`.rich-react-surface-body`) mounts either a React 19 tree or an original VS Code TypeScript `(container, bridge) => IDisposable` surface (`Atlas 00b · Workbench Base` switches live between both modes and also serves the `?layout=ide` views, including `?layout=ide&view=nested`).
++- **Canonical VS Code Activity Bar label controls and stock `vscode.dev` Title Bar.** `workbench.activityBar.showLabels` toggles from all four canonical VS Code entry points: right-clicking the Activity Bar (`Show Activity Bar Labels`), Application Menu (`≡`) > `View > Appearance`, the top-right `Customize Layout...` dialog, and Command Palette (`F1` / `Ctrl+Shift+P` / `Ctrl+K` > `View: Toggle Activity Bar Labels`, plus `?labels=1|0`), with zero custom non-standard buttons added to the Title Bar.
++- **`vscode-rich` Icon Explorer (`Atlas 01 · Icons`).** Rebuilt as a dedicated React 19 Icon Explorer modeled after VS Code's File Explorer, with `symbol-color`, `search` and `icon-subset-bag` on the Activity Bar, expandable category folders containing `<slug>.icon` leaf nodes in the Primary Side Bar tree, and a split `16 × 16` (`1200 UPM`) vector grid loupe paired with six authentic `12 px`–`36 px` VS Code host context cards.
+ 
+@@ -33,8 +41,8 @@ GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23
+ | `atlases/` | 21 separate atlases | `atlases/catalog.json`, `atlases/apps/*`, `atlases/dist/*.html`, `atlases/scripts/`, `atlases/site/` |
+-| `packages/` | 23 `@gui3/*` packages | `@gui3/atlas-framework` (workbench base and inside-page kit), `@gui3/icons`, `@gui3/table`, `@gui3/containers`, `@gui3/charts`, ... |
++| `packages/` | 23 `@gui3/*` packages | `@gui3/atlas-framework` (`vscode-rich` core, `richReactUi` and inside-page kit), `@gui3/icons`, `@gui3/table`, `@gui3/containers`, `@gui3/charts`, ... |
+ | `catalogs/` | UI container catalog | `catalogs/uiux-containers/` (727 adopted containers, 29 N07 shells) |
+-| `tools/` | Build, layout, Pages, governance and RAG tools | `tools/build/`, `tools/repository/`, `tools/pages/`, `tools/governance/`, `tools/rag/` |
++| `tools/` | Build, layout, Pages, governance and RAG tools | `tools/build/`, `tools/repository/sync-vscode-rich.mjs`, `tools/pages/`, `tools/governance/`, `tools/rag/` |
+ | `tests/` | Functional, multi-agent, QA and tooling tests | `tests/functional/`, `tests/qa/`, `tests/multiagent/`, `tests/tooling/` |
+ | `docs/` | Architecture docs, specs and captures | `docs/repository-layout.md`, `docs/specs/`, `docs/assets/screenshots/` |
+-| `config/` | Manifests and catalog index | `config/package-catalog.json`, `config/release-manifest.json` |
++| `config/` | Manifests, SSOT lock and catalog index | `config/vscode-rich-source-of-truth.json`, `config/atlas-cowork.json`, `config/package-catalog.json` |
+ | `plans/` | `github-multiagent-plugin` plans | `plans/*.plan.json` |
+@@ -50,4 +58,4 @@ Live at [https://sotanomy.github.io/Gui3-UIUX-Conventions/](https://sotanomy.git
+ | 00 | [Suite Directory](https://sotanomy.github.io/Gui3-UIUX-Conventions/) | `@gui3/gallery` 0.13.0 | `index.html` | Lists and opens every atlas, read from `atlases/catalog.json` |
+-| 00b | [Workbench Base](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/workbench-1150/) | `@gui3/atlas-framework` 0.13.0 | `Atlas-Gui3-Workbench-1150-Base.html` | The bare VS Code 1.150.0 workbench every atlas is mounted in |
+-| 01 | [Icons](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/icons/) | `@gui3/icons` 6.6.0 | `Atlas-Gui3-Icons.html` | 1,300 Codicons with search, optical sizes, 10 Silicon/EDA fixtures and subset export |
++| 00b | [Workbench Base](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/workbench-1150/) | `@gui3/atlas-framework` 0.13.0 | `Atlas-Gui3-Workbench-1150-Base.html` | Dual React 19 & original TypeScript `vscode-rich` 1.152.0 core shell, plus `?layout=ide` views |
++| 01 | [Icons](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/icons/) | `@gui3/icons` 6.6.0 | `Atlas-Gui3-Icons.html` | 1,300-glyph React 19 `vscode-rich` Icon Explorer tree, `16×16` vector loupe, 6 `12px–36px` host context cards and subset export |
+ | 02 | [Product Icons](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/product-icons/) | `@gui3/product-icons` 6.6.0 | `Atlas-Gui3-Product-Icons.html` | Product-icon theme slots and the generated theme JSON |
+@@ -107,4 +115,6 @@ These captures are of the v0.13.0 builds and still show the older page layout; t
+ npm ci
++npm run verify:vscode-rich                                   # Enforce sotanomy/vscode-rich@1.152.0 SSOT seams & 462-token purity
++npm run sync:vscode-rich -- --from ../vscode-rich            # Re-sync lockfile, token manifest & seam digests from sotanomy/vscode-rich
+ npm run verify:layout                                        # Enforce the 10-directory root layout
+-npm test                                                     # Source checks, including the atlas conventions test
++npm test                                                     # Source checks, SSOT check and atlas conventions tests
+ npm run verify:atlas-render                                  # Render every tab of every atlas in Node
+@@ -112,3 +122,3 @@ npm run check                                                # Lint + Typecheck
+ npm run build:pages                                          # Builds unified _site/ (/ = Suite Directory + /atlases/* + /legacy-workbench/)
+-npm run verify:separated-atlases                               # Chromium + Firefox + axe-core WCAG 2.2 AA (0 violations, 0 ratchets)
++npm run verify:separated-atlases                             # Chromium + Firefox + axe-core WCAG 2.2 AA (0 violations, 0 ratchets)
+ node tools/docs/update-v0130-screenshots.mjs --verify       # Verifies the 9 committed atlas captures above
+diff --git a/atlases/apps/atlas-00-workbench-1150-shell/package.json b/atlases/apps/atlas-00-workbench-1150-shell/package.json
+index 8315b4a..c13c49f 100644
+--- a/atlases/apps/atlas-00-workbench-1150-shell/package.json
++++ b/atlases/apps/atlas-00-workbench-1150-shell/package.json
+@@ -3,3 +3,3 @@
+   "private": true,
+-  "version": "0.17.0",
++  "version": "0.18.0",
+   "type": "module"
+diff --git a/atlases/apps/atlas-00-workbench-1150-shell/src/App.tsx b/atlases/apps/atlas-00-workbench-1150-shell/src/App.tsx
+index 9a47b54..87a0a95 100644
+--- a/atlases/apps/atlas-00-workbench-1150-shell/src/App.tsx
++++ b/atlases/apps/atlas-00-workbench-1150-shell/src/App.tsx
+@@ -155,3 +155,3 @@ export default function App() {
+               items: [
+-                { id: 'dual-mode', label: '21 Separated React Atlases', icon: 'extensions', badge: 'v0.17.0' },
++                { id: 'dual-mode', label: '21 Separated React Atlases', icon: 'extensions', badge: 'v0.18.0' },
+               ],
+diff --git a/atlases/catalog.json b/atlases/catalog.json
+index e1c73a4..801c071 100644
+--- a/atlases/catalog.json
++++ b/atlases/catalog.json
+@@ -1,3 +1,3 @@
+ {
+-  "suiteVersion": "0.17.0",
++  "suiteVersion": "0.18.0",
+   "atlases": [
+diff --git a/atlases/package.json b/atlases/package.json
+index a337133..30f87c7 100644
+--- a/atlases/package.json
++++ b/atlases/package.json
+@@ -2,6 +2,6 @@
+   "name": "@gui3/separated-atlases",
+-  "version": "0.17.0",
++  "version": "0.18.0",
+   "private": true,
+   "type": "module",
+-  "description": "GUI3 v0.17.0 21 separated standalone Atlas-Gui3-* demos running on vscode-rich (1.152.0) via @gui3/atlas-framework",
++  "description": "GUI3 v0.18.0 21 separated standalone Atlas-Gui3-* demos running on vscode-rich (1.152.0) via @gui3/atlas-framework",
+   "workspaces": [
+diff --git a/package.json b/package.json
+index f8bf3ef..a2908b1 100644
+--- a/package.json
++++ b/package.json
+@@ -3,3 +3,3 @@
+   "private": true,
+-  "version": "0.17.0",
++  "version": "0.18.0",
+   "description": "Developer commands for the GUI3 package source repository",
+@@ -13,3 +13,3 @@
+     "check": "node tools/repository/package-workflow.mjs check",
+-    "test": "node tools/repository/package-workflow.mjs check && node --test tools/repository/package-workflow.test.mjs tools/repository/doctor.test.mjs tests/functional/repository-layout.test.mjs tests/functional/inside-pages-atlas.test.mjs tests/functional/atlas-conventions.test.mjs tests/functional/atlas-cowork.test.mjs tests/functional/gui3-conventions.test.mjs tests/functional/aesthetics.test.mjs tests/functional/ui-review.test.mjs tests/functional/plugins.test.mjs",
++    "test": "node tools/repository/package-workflow.mjs check && node --test tools/repository/package-workflow.test.mjs tools/repository/doctor.test.mjs tests/functional/repository-layout.test.mjs tests/functional/inside-pages-atlas.test.mjs tests/functional/atlas-conventions.test.mjs tests/functional/atlas-cowork.test.mjs tests/functional/gui3-conventions.test.mjs tests/functional/aesthetics.test.mjs tests/functional/ui-review.test.mjs tests/functional/plugins.test.mjs tests/functional/vscode-rich-source-of-truth.test.mjs",
+     "cowork:receipt": "node tools/cowork/cloud-verify-receipt.mjs",
+@@ -46,3 +46,5 @@
+     "ui-review": "node tools/conventions/ui-review.mjs",
+-    "verify:ui-review": "node --test tests/qa/ui-review-render.test.mjs"
++    "verify:ui-review": "node --test tests/qa/ui-review-render.test.mjs",
++    "sync:vscode-rich": "node tools/repository/sync-vscode-rich.mjs --write",
++    "verify:vscode-rich": "node tools/repository/sync-vscode-rich.mjs --check"
+   },
+diff --git a/packages/gui3-atlas-framework/core/AtlasWorkbenchShell.tsx b/packages/gui3-atlas-framework/core/AtlasWorkbenchShell.tsx
+index dc0f35e..bf7cada 100644
+--- a/packages/gui3-atlas-framework/core/AtlasWorkbenchShell.tsx
++++ b/packages/gui3-atlas-framework/core/AtlasWorkbenchShell.tsx
+@@ -8,2 +8,3 @@ import { CoreIconStylesheet } from './CoreIcon';
+ import { INSIDE_PAGE_CSS } from './inside-page';
++import { HostBridgeContext } from './richReactUi';
+ import { useScrollableRegionFocus } from './scrollableRegions';
+@@ -17,2 +18,3 @@ import type {
+ import {
++  type IVscodeRichHostBridge,
+   type NativeTypeScriptSurfaceMount,
+@@ -89,2 +91,3 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
+   const [slots, setSlots] = useState<VscodeRichMountSlots | null>(null);
++  const [hostBridge, setHostBridge] = useState<IVscodeRichHostBridge | undefined>(undefined);
+ 
+@@ -155,2 +158,3 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
+     setSlots(instance.slots);
++    setHostBridge(instance.getBridge());
+     return () => {
+@@ -158,2 +162,3 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
+       setSlots(null);
++      setHostBridge(undefined);
+       instance.dispose();
+@@ -170,31 +175,52 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
+   if (typeof document === 'undefined') {
++    const ssrBridge = {
++      surfaceId: props.atlasId,
++      targetTier: 'core-dom' as const,
++      isDevHmr: false,
++      isMotionReduced: false,
++      runCommand: async () => undefined,
++      showQuickPick: async (items: readonly string[]) => items[0],
++      getConfiguration: <T,>(_k: string, fallback: T) => fallback,
++      onDidChangeConfiguration: () => ({ dispose: () => {} }),
++      getThemeKind: () => 'dark' as const,
++      onDidChangeTheme: () => ({ dispose: () => {} }),
++      getState: (_k: string, fb?: string) => fb,
++      setState: () => {},
++      setDirty: () => {},
++      setAppMode: () => {},
++      mountCodeEditor: () => ({ getValue: () => '', setValue: () => {}, focus: () => {}, dispose: () => {} }),
++      announceAria: () => {},
++      logError: () => {},
++    };
+     return (
+-      <div
+-        className="monaco-workbench vscode-rich-core"
+-        data-vscode-rich-core="1.152.0"
+-        data-shell-architecture="native-dom-chrome+react-editor-page"
+-        data-custom-containers={railFamilies ? 'customSidebarContainers={railFamilies}' : undefined}
+-      >
+-        <CoreIconStylesheet />
+-        <style id="gui3-inside-page">{INSIDE_PAGE_CSS}</style>
+-        <aside
+-          id="workbench.parts.activitybar"
+-          className={`part activitybar left${showLabels ? ' labeled' : ''}`}
+-          hidden={!showActivityBar}
++      <HostBridgeContext.Provider value={ssrBridge}>
++        <div
++          className="monaco-workbench vscode-rich-core"
++          data-vscode-rich-core="1.152.0"
++          data-shell-architecture="native-dom-chrome+react-editor-page"
++          data-custom-containers={railFamilies ? 'customSidebarContainers={railFamilies}' : undefined}
+         >
+-          {props.activityItems.map((it) => {
+-            const rail = resolveActivityRailLabel(it.title ?? it.label ?? it.id, it.railLabel);
+-            return (
+-              <button key={it.id} type="button" data-activity-id={it.id} aria-label={rail.accessibleName}>
+-                {showLabels && <span className="activity-label">{rail.label}</span>}
+-              </button>
+-            );
+-          })}
+-        </aside>
+-        <main id="workbench.parts.editor" className="part editor">
+-          <div className="rich-react-page-editor">
+-            <div className="rich-react-surface-body">{props.renderTabContent(props.activeTabId)}</div>
+-          </div>
+-        </main>
+-      </div>
++          <CoreIconStylesheet />
++          <style id="gui3-inside-page">{INSIDE_PAGE_CSS}</style>
++          <aside
++            id="workbench.parts.activitybar"
++            className={`part activitybar left${showLabels ? ' labeled' : ''}`}
++            hidden={!showActivityBar}
++          >
++            {props.activityItems.map((it) => {
++              const rail = resolveActivityRailLabel(it.title ?? it.label ?? it.id, it.railLabel);
++              return (
++                <button key={it.id} type="button" data-activity-id={it.id} aria-label={rail.accessibleName}>
++                  {showLabels && <span className="activity-label">{rail.label}</span>}
++                </button>
++              );
++            })}
++          </aside>
++          <main id="workbench.parts.editor" className="part editor">
++            <div className="rich-react-page-editor">
++              <div className="rich-react-surface-body">{props.renderTabContent(props.activeTabId)}</div>
++            </div>
++          </main>
++        </div>
++      </HostBridgeContext.Provider>
+     );
+@@ -206,3 +232,3 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
+   return (
+-    <>
++    <HostBridgeContext.Provider value={hostBridge}>
+       <CoreIconStylesheet />
+@@ -223,3 +249,3 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
+       {slots && activeBottom && createPortal(<div className="ip-side ip-tokens" data-gui3-density="dense">{activeBottom.render()}</div>, slots.panelBody)}
+-    </>
++    </HostBridgeContext.Provider>
+   );
+diff --git a/packages/gui3-atlas-framework/core/richCoreContract.ts b/packages/gui3-atlas-framework/core/richCoreContract.ts
+index 2a6653b..53568bd 100644
+--- a/packages/gui3-atlas-framework/core/richCoreContract.ts
++++ b/packages/gui3-atlas-framework/core/richCoreContract.ts
+@@ -1,6 +1,7 @@
+ // Canonical `sotanomy/vscode-rich` (1.152.0) Hardpoint Seam & `@vscode-rich/react-ui` Host Bridge Contract.
+-// Shared across all 21 separated GUI3 Atlases (`@gui3/atlas-framework`) and `@gui3/workbench` (`N16`).
++// SINGLE SOURCE OF TRUTH: https://github.com/sotanomy/vscode-rich (locked in `config/vscode-rich-source-of-truth.json`).
++// Generated/verified by `node tools/repository/sync-vscode-rich.mjs`.
+ // Upstream patches against `microsoft/vscode@1.152.0`:
+-//   - 0001-labeled-activitybar-and-rich-sidebar.patch (hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1)
+-//   - 0002-enterprise-react-tiers-and-diagnostics.patch (hp:vscode-react-surfaces@v1)
++//   - patches/0001-labeled-activitybar-and-rich-sidebar.patch (hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1)
++//   - patches/0002-enterprise-react-tiers-and-diagnostics.patch (hp:vscode-enterprise-react-tiers-and-diagnostics@v2)
+ 
+@@ -8,10 +9,18 @@ export const VSCODE_RICH_VERSION = '1.152.0' as const;
+ export const VSCODE_RICH_UPSTREAM_REPO = 'https://github.com/sotanomy/vscode-rich' as const;
++export const VSCODE_RICH_HOLON_ID = 'c2e:root/vscode-rich' as const;
+ 
+ export const VSCODE_RICH_SEAM_LOCK = Object.freeze({
++  sourceOfTruthRepo: 'https://github.com/sotanomy/vscode-rich',
++  sourceOfTruthLockPath: 'config/vscode-rich-source-of-truth.json',
+   chromeSeamId: 'hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1',
+-  reactSurfacesSeamId: 'hp:vscode-react-surfaces@v1',
++  chromeSeamSha256: 'cb014d1b3a165c525dc5508e6b4116666c9ddbf2d52d0c76004cf0a85899ce44',
++  reactSurfacesSeamId: 'hp:vscode-enterprise-react-tiers-and-diagnostics@v2',
++  reactSurfacesSeamSha256: '24e7f3d0ed66ad17944803436d752705724a9b56852d48268e95e0affc4bd1f7',
+   patch0001Sha256: '9c758c32e8ff3647fde57bd33f98c93e941119ea99d171b7e6adb84137105ece',
+-  patch0002Sha256: '434f3053e7ba424449a6fbe6d60dfc59de9face65cf63ef5e668435bcd4d5afa',
++  patch0002Sha256: '717dfb336d876d892b87b1876a9afaeef484eb5c7415c5eb3ce9dea7d1965208',
++  tokenManifestSha256: 'b927641002ded2d2f19805403eeb4c9a391c75a323630f8509de59fd2bc53f73',
++  rulesLockSha256: '0093e3f239eebbd48a5236f952394128f23bc585b864f7c963fc9f8643af3eca',
+   titlebarEdits: 0,
+   coreTokensCount: 462,
++  customTokensCount: 0,
+ } as const);
+@@ -86,3 +95,3 @@ export interface IHostBridge {
+   mountCodeEditor(container: HTMLElement, options: INativeCodeEditorMountOptions): INativeCodeEditorHandle;
+-  announceAria(message: string): void;
++  announceAria(message: string, polite?: boolean): void;
+   logError(context: string, error: unknown): void;
+diff --git a/packages/gui3-atlas-framework/core/workbenchMechanics.ts b/packages/gui3-atlas-framework/core/workbenchMechanics.ts
+index d07d23b..f660cbc 100644
+--- a/packages/gui3-atlas-framework/core/workbenchMechanics.ts
++++ b/packages/gui3-atlas-framework/core/workbenchMechanics.ts
+@@ -7,3 +7,3 @@
+ export const HOST_PINNED_COMMIT = '9093b81998e7a119b6a11ce7293ec20936f0eb32';
+-export const HOST_RELEASE_TAG = '1.150.0';
++export const HOST_RELEASE_TAG = '1.152.0';
+ export const VSCODE_RELEASE_COMMIT = 'c1c08d4bc39acf595a956a93846b9cd257d466af';
+diff --git a/packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench.tsx b/packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench.tsx
+index ccd575e..a84773e 100644
+--- a/packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench.tsx
++++ b/packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench.tsx
+@@ -2402,4 +2402,4 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
+     host.setAttribute('data-gui3-theme', effectiveThemeId);
+-    host.setAttribute('data-gui3-version', '0.17.0');
+-    host.setAttribute('data-gui3-host-baseline', '1.150.0');
++    host.setAttribute('data-gui3-version', '0.18.0');
++    host.setAttribute('data-gui3-host-baseline', '1.152.0');
+     host.setAttribute('data-gui3-base', 'workbench-1150');
+@@ -2701,4 +2701,4 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
+       data-gui3-theme={effectiveThemeId}
+-      data-gui3-version="0.17.0"
+-      data-gui3-host-baseline="1.150.0"
++      data-gui3-version="0.18.0"
++      data-gui3-host-baseline="1.152.0"
+       data-gui3-base="workbench-1150"
+diff --git a/packages/gui3-host-bridge/registry/host-bridge.registry.json b/packages/gui3-host-bridge/registry/host-bridge.registry.json
+index 2edcfab..befd9f2 100644
+--- a/packages/gui3-host-bridge/registry/host-bridge.registry.json
++++ b/packages/gui3-host-bridge/registry/host-bridge.registry.json
+@@ -5,3 +5,3 @@
+   "version": "0.13.0",
+-  "upstreamBaseline": "1.140.0",
++  "upstreamBaseline": "1.152.0",
+   "stage": "developer-candidate",
+diff --git a/packages/gui3-host-bridge/src/index.ts b/packages/gui3-host-bridge/src/index.ts
+index 319283b..6805993 100644
+--- a/packages/gui3-host-bridge/src/index.ts
++++ b/packages/gui3-host-bridge/src/index.ts
+@@ -13,2 +13,2 @@ export { createMockHost } from "./mock-host.js";
+ export type { MockHost } from "./mock-host.js";
+-export const CODE_OSS_BASELINE = "1.140.0" as const;
++export const CODE_OSS_BASELINE = "1.152.0" as const;
+diff --git a/packages/gui3-standards/contracts/pro-desktop-checklist.json b/packages/gui3-standards/contracts/pro-desktop-checklist.json
+index f88456c..a4e9f1f 100644
+--- a/packages/gui3-standards/contracts/pro-desktop-checklist.json
++++ b/packages/gui3-standards/contracts/pro-desktop-checklist.json
+@@ -343,3 +343,3 @@
+           "avoid": "A view borrows Material's 80 px rail and pill indicator, Fluent's 12 px popover corners or Radix's 12-step palette, so it looks polished on its own and foreign beside the Explorer.",
+-          "prefer": "Take every size, corner, weight and colour role from Code-OSS 1.140 first: its size registry (baseSizes.ts), its component CSS and its theme colours. Use Fluent 2, Material 3, Apple HIG and Radix only for what VS Code leaves open, and translate them onto VS Code's values. Each rule in Aesthetics names the VS Code value it follows.",
++          "prefer": "Take every workbench seam, size, corner, weight and colour role from sotanomy/vscode-rich (1.152.0) first: its 462 pure --vscode-* colour tokens (tokens.manifest.json), its size registry (baseSizes.ts) and its component CSS. Use Fluent 2, Material 3, Apple HIG and Radix only for what VS Code leaves open, translated onto VS Code's values.",
+           "verify": "Put the view beside the Explorer and the Settings editor in Dark Modern and High Contrast. Every radius, gap, weight and colour you measure maps to a Code-OSS value or a --gui3-* role; none comes from another system unchanged.",
+@@ -409,2 +409,6 @@
+   "references": [
++    {
++      "title": "sotanomy/vscode-rich 1.152.0 workbench seams and 462-token manifest (Source of Truth)",
++      "url": "https://github.com/sotanomy/vscode-rich"
++    },
+     {
+diff --git a/packages/gui3-standards/docs/aesthetics.md b/packages/gui3-standards/docs/aesthetics.md
+index e7a473e..36d3a06 100644
+--- a/packages/gui3-standards/docs/aesthetics.md
++++ b/packages/gui3-standards/docs/aesthetics.md
+@@ -2,3 +2,3 @@
+ 
+-A GUI3 view should look as if it shipped with VS Code. Code-OSS 1.140 is the source of truth for every size, corner, weight and colour role. Other design systems fill only what VS Code leaves open, and their values are translated onto VS Code's before use. Each rule below names the VS Code value it follows, the outside source that agrees or adds to it, and how to check it.
++A GUI3 view should look as if it shipped with VS Code. [`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich) (`1.152.0`) is the single source of truth for the workbench chrome, Hardpoint seams, the 462 pure upstream `--vscode-*` colour tokens (`tokens.manifest.json`, zero custom tokens), `@vscode/codicons` and VS Code's size registry (`baseSizes.ts`). Other design systems fill only what VS Code leaves open, and their values are translated onto VS Code's before use. Each rule below names the VS Code value it follows, the outside source that agrees or adds to it, and how to check it.
+ 
+@@ -84,2 +84,3 @@ The Code-OSS shell replica (`packages/gui3-atlas-framework/core/workbench.css` a
+ 
++- [sotanomy/vscode-rich 1.152.0 · Workbench Hardpoint seams and 462-token manifest (Source of Truth)](https://github.com/sotanomy/vscode-rich)
+ - [Code-OSS 1.140 size registry (baseSizes.ts)](https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/platform/theme/common/sizes/baseSizes.ts)
+diff --git a/packages/gui3-standards/docs/host-baseline.md b/packages/gui3-standards/docs/host-baseline.md
+index 0dffecc..00dca8e 100644
+--- a/packages/gui3-standards/docs/host-baseline.md
++++ b/packages/gui3-standards/docs/host-baseline.md
+@@ -2,3 +2,3 @@
+ 
+-GUI3 uses Microsoft’s **1.140.0 classic workbench** as its desktop shell reference. All measurements below are CSS pixels at 100% zoom. A 24 px glyph is the icon’s rendering box. A 48 px action is the selectable region surrounding it. Keep these as separate values when checking a screenshot or measuring a rendered component. [Pinned upstream commit](https://github.com/microsoft/vscode/commit/07f806f999227108933c2e30515b26eecc1fda74)
++GUI3 uses **[`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich) (`1.152.0`)** (`microsoft/vscode@1.152.0` + Hardpoint patches `0001` and `0002`, locked in `config/vscode-rich-source-of-truth.json`) as its authoritative workbench source of truth, preserving classic vertical Code-OSS geometry when reversible rich options are off. All measurements below are CSS pixels at 100% zoom. A 24 px glyph is the icon’s rendering box. A 48 px action is the selectable region surrounding it. Keep these as separate values when checking a screenshot or measuring a rendered component. [Pinned upstream commit](https://github.com/microsoft/vscode/commit/07f806f999227108933c2e30515b26eecc1fda74)
+ 
+diff --git a/packages/gui3-standards/docs/pro-desktop-checklist.md b/packages/gui3-standards/docs/pro-desktop-checklist.md
+index 0467690..a54e31b 100644
+--- a/packages/gui3-standards/docs/pro-desktop-checklist.md
++++ b/packages/gui3-standards/docs/pro-desktop-checklist.md
+@@ -98,3 +98,3 @@ Values are CSS pixels. Triplets are Compact / Comfortable / Touch; the Inside pa
+ | --- | --- | --- |
+-| <a id="aesthetics-source-order"></a>**[Another design system's taste over VS Code's](#aesthetics-source-order)**<br>A view borrows Material's 80 px rail and pill indicator, Fluent's 12 px popover corners or Radix's 12-step palette, so it looks polished on its own and foreign beside the Explorer. | Take every size, corner, weight and colour role from Code-OSS 1.140 first: its size registry (baseSizes.ts), its component CSS and its theme colours. Use Fluent 2, Material 3, Apple HIG and Radix only for what VS Code leaves open, and translate them onto VS Code's values. Each rule in Aesthetics names the VS Code value it follows.<br><br>**Exception** · A rule VS Code does not state, such as optical icon balance, can come from Fluent 2 or Apple HIG. Record the source next to the rule. | Put the view beside the Explorer and the Settings editor in Dark Modern and High Contrast. Every radius, gap, weight and colour you measure maps to a Code-OSS value or a --gui3-* role; none comes from another system unchanged. |
++| <a id="aesthetics-source-order"></a>**[Another design system's taste over VS Code's](#aesthetics-source-order)**<br>A view borrows Material's 80 px rail and pill indicator, Fluent's 12 px popover corners or Radix's 12-step palette, so it looks polished on its own and foreign beside the Explorer. | Take every workbench seam, size, corner, weight and colour role from sotanomy/vscode-rich (1.152.0) first: its 462 pure --vscode-* colour tokens (tokens.manifest.json), its size registry (baseSizes.ts) and its component CSS. Use Fluent 2, Material 3, Apple HIG and Radix only for what VS Code leaves open, translated onto VS Code's values.<br><br>**Exception** · A rule VS Code does not state, such as optical icon balance, can come from Fluent 2 or Apple HIG. Record the source next to the rule. | Put the view beside the Explorer and the Settings editor in Dark Modern and High Contrast. Every radius, gap, weight and colour you measure maps to a Code-OSS value or a --gui3-* role; none comes from another system unchanged. |
+ | <a id="aesthetics-spacing-rhythm"></a>**[Spacing off the VS Code ramp](#aesthetics-spacing-rhythm)**<br>Gaps of 3, 5, 7, 11 and 18 px sit side by side, and the space inside a group is as wide as the space between groups, so nothing reads as belonging together. | Use the Code-OSS spacing ramp only: 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 36 and 40 px, through --gui3-space-* or --gui3-wb-spacing-*. Keep gaps inside a group smaller than gaps between groups: 4–6 px within a control group, 8 px to the next field, 12–16 px between sections. A 1 px offset may only compensate for a border. | Run npm run aesthetics. It reports any literal padding, margin or gap off the ramp in atlas sources. Then measure one toolbar and one form: the gap within each group is smaller than the gap between them. |
+@@ -112,2 +112,3 @@ For the compact table breakpoints and Atlas placements, use the GUI3 contract. T
+ 
++- [sotanomy/vscode-rich 1.152.0 workbench seams and 462-token manifest (Source of Truth)](https://github.com/sotanomy/vscode-rich)
+ - [VS Code extension UX · Views](https://code.visualstudio.com/api/ux-guidelines/views)
+diff --git a/packages/gui3-standards/docs/workbench-standard.md b/packages/gui3-standards/docs/workbench-standard.md
+index 6b202f8..22d7617 100644
+--- a/packages/gui3-standards/docs/workbench-standard.md
++++ b/packages/gui3-standards/docs/workbench-standard.md
+@@ -2,3 +2,3 @@
+ 
+-The classic vertical Code-OSS shell anchors a GUI3 engineering studio. A user can move from a file tree to a register table or a waveform inspector without relearning navigation or losing the current selection. The editor owns the engineering task. Chrome gives the user a place to switch tasks, recover context and act on the selected object.
++The [`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich) (`1.152.0`) native TypeScript workbench anchors every GUI3 engineering studio and serves as the single source of truth for outer workbench chrome, `workbench.activityBar.showLabels`, `workbench.sideBar.richTitle`, dual React 19 / TypeScript `IHostBridge` surfaces and the 462 pure `--vscode-*` theme tokens. A user can move from a file tree to a register table or a waveform inspector without relearning navigation or losing the current selection. The editor owns the engineering task. Chrome gives the user a place to switch tasks, recover context and act on the selected object.
+ 
+diff --git a/packages/gui3-workbench/fork/core-seams.json b/packages/gui3-workbench/fork/core-seams.json
+index 1d9e261..c9a752a 100644
+--- a/packages/gui3-workbench/fork/core-seams.json
++++ b/packages/gui3-workbench/fork/core-seams.json
+@@ -7,5 +7,10 @@
+     "chromeSeamId": "hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1",
+-    "reactSurfacesSeamId": "hp:vscode-react-surfaces@v1",
++    "chromeSeamSha256": "cb014d1b3a165c525dc5508e6b4116666c9ddbf2d52d0c76004cf0a85899ce44",
++    "reactSurfacesSeamId": "hp:vscode-enterprise-react-tiers-and-diagnostics@v2",
++    "reactSurfacesSeamSha256": "24e7f3d0ed66ad17944803436d752705724a9b56852d48268e95e0affc4bd1f7",
+     "patch0001Sha256": "9c758c32e8ff3647fde57bd33f98c93e941119ea99d171b7e6adb84137105ece",
+-    "patch0002Sha256": "434f3053e7ba424449a6fbe6d60dfc59de9face65cf63ef5e668435bcd4d5afa"
++    "patch0002Sha256": "717dfb336d876d892b87b1876a9afaeef484eb5c7415c5eb3ce9dea7d1965208",
++    "tokenManifestSha256": "b927641002ded2d2f19805403eeb4c9a391c75a323630f8509de59fd2bc53f73",
++    "pureUpstreamColorTokens": 462,
++    "customColorTokens": 0
+   },
+@@ -29,3 +34,4 @@
+     }
+-  ]
++  ],
++  "sourceOfTruthLock": "config/vscode-rich-source-of-truth.json"
+ }
+diff --git a/packages/gui3-workbench/registry/workbench.registry.json b/packages/gui3-workbench/registry/workbench.registry.json
+index e42373e..ef91492 100644
+--- a/packages/gui3-workbench/registry/workbench.registry.json
++++ b/packages/gui3-workbench/registry/workbench.registry.json
+@@ -5,3 +5,3 @@
+   "version": "0.13.0",
+-  "upstreamBaseline": "1.140.0",
++  "upstreamBaseline": "1.152.0",
+   "stage": "developer-candidate",
+diff --git a/packages/gui3-workbench/src/index.ts b/packages/gui3-workbench/src/index.ts
+index d791b70..5c28eda 100644
+--- a/packages/gui3-workbench/src/index.ts
++++ b/packages/gui3-workbench/src/index.ts
+@@ -4,3 +4,3 @@ export { createMemoryRegistrar, registerGui3Contribution } from "./vs/workbench/
+ export type { CommandDescriptor, EditorDescriptor, Gui3Panes, ViewContainerDescriptor, ViewDescriptor, WorkbenchRegistrar } from "./vs/workbench/contrib/gui3/browser/gui3.contribution.js";
+-export const CODE_OSS_BASELINE = "1.140.0" as const;
++export const CODE_OSS_BASELINE = "1.152.0" as const;
+ export const CONTRIBUTION_ROOT = "src/vs/workbench/contrib/gui3/" as const;
+diff --git a/tests/functional/atlas-conventions.test.mjs b/tests/functional/atlas-conventions.test.mjs
+index 7a6aed2..d6576da 100644
+--- a/tests/functional/atlas-conventions.test.mjs
++++ b/tests/functional/atlas-conventions.test.mjs
+@@ -160,3 +160,3 @@ test("Atlases build from richCoreContract (sotanomy/vscode-rich 1.152.0) and exp
+   assert.match(contract, /9c758c32e8ff3647fde57bd33f98c93e941119ea99d171b7e6adb84137105ece/, "pins patch 0001 SHA-256");
+-  assert.match(contract, /434f3053e7ba424449a6fbe6d60dfc59de9face65cf63ef5e668435bcd4d5afa/, "pins patch 0002 SHA-256");
++  assert.match(contract, /717dfb336d876d892b87b1876a9afaeef484eb5c7415c5eb3ce9dea7d1965208/, "pins patch 0002 SHA-256");
+   assert.match(contract, /ACTIVITY_BAR_SHOW_LABELS:\s*'workbench\.activityBar\.showLabels'/, "exports LayoutSettings.ACTIVITY_BAR_SHOW_LABELS");
+diff --git a/tests/qa/separated-atlases-playwright.test.mjs b/tests/qa/separated-atlases-playwright.test.mjs
+index 26b096f..2f439e5 100644
+--- a/tests/qa/separated-atlases-playwright.test.mjs
++++ b/tests/qa/separated-atlases-playwright.test.mjs
+@@ -71,5 +71,5 @@ after(async () => {
+ 
+-test("primary / is the v0.17.0 Suite Directory; the legacy reviewer workbench and its 66 docs live at /legacy-workbench/", () => {
++test("primary / is the v0.18.0 Suite Directory; the legacy reviewer workbench and its 66 docs live at /legacy-workbench/", () => {
+   const hub = readFileSync(join(out, "index.html"), "utf8");
+-  assert.ok(hub.includes('data-gui3-version="0.17.0"'));
++  assert.ok(hub.includes('data-gui3-version="0.18.0"'));
+   assert.ok(hub.includes('id="gui3-workbench" class="gui3-root g3af-frame"'));
+diff --git a/tools/pages/build-pages-bundle.mjs b/tools/pages/build-pages-bundle.mjs
+index 8186e31..b6e1a3f 100644
+--- a/tools/pages/build-pages-bundle.mjs
++++ b/tools/pages/build-pages-bundle.mjs
+@@ -321,3 +321,3 @@ export const ATLAS_SOURCE_DIR = "atlases/dist";
+ const LEGACY_ROOT = "legacy-workbench/";
+-const SUITE_BAR = (prefix) => `<div data-v0130-bridge="1" style="height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#181818;color:#e6edf3;font:600 11px/1 system-ui,sans-serif;border-bottom:1px solid #30363d"><span>GUI3 v0.17.0 SUITE (vscode-rich 1.152.0 Native Core):</span><a href="${prefix}" style="color:#58a6ff">Suite Hub</a>${SEPARATED_ATLASES.map(a => `<a href="${prefix}atlases/${a.slug}/" style="color:#58a6ff">${esc(a.title)}</a>`).join("")}</div>`;
++const SUITE_BAR = (prefix) => `<div data-v0130-bridge="1" style="height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#181818;color:#e6edf3;font:600 11px/1 system-ui,sans-serif;border-bottom:1px solid #30363d"><span>GUI3 v0.18.0 SUITE (vscode-rich 1.152.0 Native Core):</span><a href="${prefix}" style="color:#58a6ff">Suite Hub</a>${SEPARATED_ATLASES.map(a => `<a href="${prefix}atlases/${a.slug}/" style="color:#58a6ff">${esc(a.title)}</a>`).join("")}</div>`;
+ function buildSeparatedAtlases(out, template, index) {
