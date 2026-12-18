@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AtlasWorkbenchShell } from '../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell';
 import { copyTextSafe, downloadTextFile } from '../../../../packages/gui3-atlas-framework/core/CoreIcon';
 import {
@@ -100,7 +100,7 @@ const CSR_ROWS: readonly CsrRegisterRow[] = Array.from({ length: 1024 }, (_, i) 
 const SCENARIOS = [
   { id: 'all-1024', label: 'All registers', icon: 'address-map-table' },
   { id: 'dirty-only', label: 'Modified from reset', icon: 'diff-modified' },
-  { id: 'inline-edit', label: 'Inline hex editing', icon: 'edit-code' },
+  { id: 'inline-edit', label: 'Inline hex and bit editing', icon: 'edit-code' },
   { id: 'bulk-ops', label: 'Bulk selection and reset', icon: 'checklist' },
   { id: 'server-paged', label: 'Server paging', icon: 'server-process' },
   { id: 'frozen-cols', label: 'Frozen register column, dense rows', icon: 'freeze-column' },
@@ -109,6 +109,11 @@ const SCENARIOS = [
 ] as const;
 
 const SERVER_PAGE_SIZE = 32;
+const sliceMask = (sl: BitSliceSpec): number => {
+  const width = sl.hi - sl.lo + 1;
+  if (width >= 32) return 0xffffffff;
+  return (((1 << width) - 1) << sl.lo) >>> 0;
+};
 const sliceVal = (val: number, sl: BitSliceSpec) => {
   const width = sl.hi - sl.lo + 1;
   const mask = width === 32 ? 0xffffffff : (1 << width) - 1;
@@ -123,7 +128,7 @@ export default function App() {
   const [selectedScenario, setSelectedScenario] = useState<string>('all-1024');
   const [pickedScenario, setPickedScenario] = useState<string>('all-1024');
 
-  // Table modes
+  // Table modes and inline bit manipulation dock
   const [dataSource, setDataSource] = useState<'local' | 'server'>('local');
   const [interaction, setInteraction] = useState<'browse' | 'edit'>('browse');
   const [actionScope, setActionScope] = useState<'single' | 'bulk'>('single');
@@ -131,6 +136,7 @@ export default function App() {
   const [freezeLeft, setFreezeLeft] = useState(true);
   const [showSparklineCol, setShowSparklineCol] = useState(true);
   const [showResetCol, setShowResetCol] = useState(true);
+  const [bitDockOpen, setBitDockOpen] = useState(true);
 
   // Filter, sort and window
   const [query, setQuery] = useState('');
@@ -159,12 +165,15 @@ export default function App() {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const tableRef = useRef<HTMLTableElement | null>(null);
   const filterRef = useRef<HTMLSpanElement | null>(null);
+  const dockBitRefs = useRef<Record<number, HTMLButtonElement | null>>({});
+  const pageBitRefs = useRef<Record<number, HTMLButtonElement | null>>({});
   const closeFilter = React.useCallback(() => setFilterOpen(false), []);
   const filterPop = usePopover(closeFilter, filterOpen, filterRef);
 
   const getVal = (row: CsrRegisterRow): number => (overrides[row.idx] !== undefined ? overrides[row.idx] : row.resetVal);
 
   const writeRegister = (row: CsrRegisterRow, nextVal: number, reason: string) => {
+    if (row.access === 'RO') return;
     const clean = nextVal >>> 0;
     setOverrides((prev) => ({ ...prev, [row.idx]: clean }));
     setBusLog((prev) => [`[${new Date().toISOString().slice(11, 19)}] ${reason}: ${row.id} @ ${row.addressHex} <= ${fmtHex32(clean)}`, ...prev.slice(0, 39)]);
@@ -183,6 +192,7 @@ export default function App() {
     } else if (scId === 'dirty-only') setDirtyOnly(true);
     else if (scId === 'inline-edit') {
       setInteraction('edit');
+      setBitDockOpen(true);
       setDirtyOnly(false);
     } else if (scId === 'bulk-ops') {
       setActionScope('bulk');
@@ -222,6 +232,34 @@ export default function App() {
   // Row and header heights come from the density tokens, so the window math matches the drawn rows.
   const rowH = px('--ip-density-table-row-height', density);
   const headH = px('--ip-density-table-header-height', density);
+
+  // Track page, workbench pane, density, and docked bit-panel resizes so virtualization stays exact without requiring a scroll event.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const measure = () => {
+      const h = el.clientHeight;
+      if (h > 0) setViewportH((prev) => (prev === h ? prev : h));
+      setScrollTop(el.scrollTop);
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [activeTab, density, bitDockOpen, actionScope, editError]);
+
+  // Clamp scrollTop whenever filtered row count shrinks so the virtualized slice never points past the end of the table.
+  useEffect(() => {
+    if (dataSource !== 'local') return;
+    const el = scrollRef.current;
+    const maxScroll = Math.max(0, filteredRows.length * rowH + headH - viewportH);
+    if (scrollTop > maxScroll) {
+      if (el) el.scrollTop = maxScroll;
+      setScrollTop(maxScroll);
+    }
+  }, [dataSource, filteredRows.length, rowH, headH, viewportH, scrollTop]);
+
   const totalServerPages = Math.max(1, Math.ceil(filteredRows.length / SERVER_PAGE_SIZE));
   const safeServerPage = Math.min(serverPage, totalServerPages);
   const pageRows = dataSource === 'server' ? filteredRows.slice((safeServerPage - 1) * SERVER_PAGE_SIZE, safeServerPage * SERVER_PAGE_SIZE) : filteredRows;
@@ -239,6 +277,7 @@ export default function App() {
 
   const activeRow = CSR_ROWS[selectedRowIdx] ?? CSR_ROWS[0];
   const activeVal = getVal(activeRow);
+  const activeReadOnly = activeRow.access === 'RO';
   const dirtyCount = Object.entries(overrides).filter(([i, v]) => CSR_ROWS[Number(i)]?.resetVal !== v).length;
   const checkedIndices = Object.entries(checkedSet)
     .filter(([, v]) => v)
@@ -270,6 +309,15 @@ export default function App() {
     setSelectedRowIdx(idx);
     setEditingRowIdx(null);
     setEditError(null);
+  };
+
+  const toggleRowBitDock = (idx: number) => {
+    if (selectedRowIdx === idx) {
+      setBitDockOpen((v) => !v);
+    } else {
+      selectRow(idx);
+      setBitDockOpen(true);
+    }
   };
 
   const quickOpenItems = useMemo<AtlasQuickOpenItem[]>(() => {
@@ -355,8 +403,9 @@ export default function App() {
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   };
 
-  // Keyboard: the table is one Tab stop; arrows move the selection and keep it in view.
+  // Keyboard: the table is one Tab stop; arrows move the selection, B toggles bit manipulation, Enter/F2 edits hex.
   const onTableKey = (e: React.KeyboardEvent) => {
+    if ((e.target as HTMLElement).matches('input,button')) return;
     const i = pageRows.findIndex((r) => r.idx === selectedRowIdx);
     let n = i;
     if (e.key === 'ArrowDown') n = Math.min(pageRows.length - 1, i + 1);
@@ -365,7 +414,11 @@ export default function App() {
     else if (e.key === 'End') n = pageRows.length - 1;
     else if (e.key === 'PageDown') n = Math.min(pageRows.length - 1, i + Math.max(1, Math.floor((viewportH - headH) / rowH)));
     else if (e.key === 'PageUp') n = Math.max(0, i - Math.max(1, Math.floor((viewportH - headH) / rowH)));
-    else if ((e.key === 'Enter' || e.key === 'F2') && interaction === 'edit' && pageRows[i]) {
+    else if ((e.key === 'b' || e.key === 'B') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      setBitDockOpen((v) => !v);
+      return;
+    } else if ((e.key === 'Enter' || e.key === 'F2') && interaction === 'edit' && pageRows[i]) {
       e.preventDefault();
       startEdit(pageRows[i]);
       return;
@@ -385,31 +438,192 @@ export default function App() {
     }
   };
 
-  const head = (key: SortKey | null, label: string, num?: boolean, style?: React.CSSProperties) => (
-    <th
-      scope="col"
-      className={num ? 'ip-num' : undefined}
-      style={style}
-      aria-sort={key ? (sortBy === key ? (sortAsc ? 'ascending' : 'descending') : 'none') : undefined}
-    >
-      {key ? (
-        <button type="button" onClick={() => toggleSort(key)}>
-          {label}
-          {sortBy === key && <Icon name={sortAsc ? 'arrow-up' : 'arrow-down'} />}
-        </button>
-      ) : (
-        label
-      )}
-    </th>
-  );
-
-  // The frozen header cell sits above the frozen body cells that scroll under it.
-  const frozen = (bg: string, inHead = false): React.CSSProperties | undefined =>
-    freezeLeft
-      ? { position: 'sticky', left: 0, background: bg, zIndex: inHead ? 'calc(var(--ip-layer-z-sticky) + 1)' : 'var(--ip-layer-z-sticky)' }
-      : undefined;
+  const head = (key: SortKey | null, label: string, num?: boolean, sticky?: boolean) => {
+    const cls = [num ? 'ip-num' : '', sticky && freezeLeft ? 'ip-sticky-col' : ''].filter(Boolean).join(' ') || undefined;
+    return (
+      <th
+        scope="col"
+        className={cls}
+        aria-sort={key ? (sortBy === key ? (sortAsc ? 'ascending' : 'descending') : 'none') : undefined}
+      >
+        {key ? (
+          <button type="button" onClick={() => toggleSort(key)}>
+            {label}
+            {sortBy === key && <Icon name={sortAsc ? 'arrow-up' : 'arrow-down'} />}
+          </button>
+        ) : (
+          label
+        )}
+      </th>
+    );
+  };
 
   const colCount = 5 + (actionScope === 'bulk' ? 1 : 0) + (showResetCol ? 1 : 0) + (showSparklineCol ? 1 : 0);
+  const valueColCh = interaction === 'edit' ? 24 : 20;
+  const tableMinCh = 22 + (actionScope === 'bulk' ? 5 : 0) + 13 + 20 + 8 + valueColCh + (showResetCol ? 13 : 0) + (showSparklineCol ? 11 : 0);
+
+  const rowPos = filteredRows.findIndex((r) => r.idx === selectedRowIdx);
+  const stepRow = (d: number) => {
+    const list = filteredRows.length ? filteredRows : CSR_ROWS;
+    const i = list.findIndex((r) => r.idx === selectedRowIdx);
+    selectRow(list[(Math.max(0, i) + d + list.length) % list.length].idx);
+  };
+
+  const toggleSingleBit = (bit: number) => {
+    if (activeReadOnly) return;
+    writeRegister(activeRow, (activeVal ^ (1 << bit)) >>> 0, `BIT_TOGGLE[${bit}]`);
+  };
+
+  const setSingleBit = (bit: number, one: boolean) => {
+    if (activeReadOnly) return;
+    const mask = (1 << bit) >>> 0;
+    const next = one ? ((activeVal | mask) >>> 0) : ((activeVal & ~mask) >>> 0);
+    if (next !== (activeVal >>> 0)) {
+      writeRegister(activeRow, next, one ? `BIT_SET[${bit}]` : `BIT_CLR[${bit}]`);
+    }
+  };
+
+  const applySliceOp = (sl: BitSliceSpec, op: 'clear' | 'set' | 'invert') => {
+    if (activeReadOnly) return;
+    const mask = sliceMask(sl);
+    const next =
+      op === 'clear'
+        ? ((activeVal & ~mask) >>> 0)
+        : op === 'set'
+          ? ((activeVal | mask) >>> 0)
+          : ((activeVal ^ mask) >>> 0);
+    writeRegister(activeRow, next, `SLICE_${op.toUpperCase()}[${sl.name}]`);
+  };
+
+  // Power-of-two responsive hardware bit matrix:
+  // 32-bit word -> 2x16-bit half-words -> 4x8-bit named byte slices -> 8x4-bit nibbles -> fixed-square bit toggle cells.
+  const renderBitMatrix = (refsMap: React.MutableRefObject<Record<number, HTMLButtonElement | null>>, labelPrefix: string) => {
+    const halves: readonly [string, readonly BitSliceSpec[]][] = [
+      ['Upper half-word, bits 31 to 16', activeRow.slices.slice(0, 2)],
+      ['Lower half-word, bits 15 to 0', activeRow.slices.slice(2, 4)],
+    ];
+
+    const onBitKey = (e: React.KeyboardEvent, bit: number) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        refsMap.current[Math.min(31, bit + 1)]?.focus();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        refsMap.current[Math.max(0, bit - 1)]?.focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        refsMap.current[31]?.focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        refsMap.current[0]?.focus();
+      } else if (e.key === '0' && !activeReadOnly) {
+        e.preventDefault();
+        setSingleBit(bit, false);
+      } else if (e.key === '1' && !activeReadOnly) {
+        e.preventDefault();
+        setSingleBit(bit, true);
+      }
+    };
+
+    const renderNibble = (sl: BitSliceSpec, startBit: number) => (
+      <div className="ip-bitnibble" key={startBit}>
+        {Array.from({ length: 4 }, (_, o) => {
+          const bit = startBit - o;
+          const isOne = ((activeVal >>> bit) & 1) === 1;
+          const resetOne = ((activeRow.resetVal >>> bit) & 1) === 1;
+          const isBitDirty = isOne !== resetOne;
+          return (
+            <div key={bit} className="ip-bitcell">
+              <span className="ip-bitidx" aria-hidden="true">
+                {bit}
+              </span>
+              <button
+                ref={(el) => {
+                  refsMap.current[bit] = el;
+                }}
+                type="button"
+                className="ip-bitbtn"
+                data-bit={bit}
+                data-dirty={isBitDirty ? 'true' : undefined}
+                aria-pressed={isOne}
+                aria-label={`${labelPrefix} bit ${bit} (${sl.name}), ${isOne ? '1' : '0'}${isBitDirty ? ', modified' : ''}`}
+                title={`Bit ${bit} (${sl.name}) = ${isOne ? '1' : '0'}, reset ${resetOne ? '1' : '0'}`}
+                disabled={activeReadOnly}
+                onClick={() => toggleSingleBit(bit)}
+                onKeyDown={(e) => onBitKey(e, bit)}
+              >
+                {isOne ? '1' : '0'}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    );
+
+    return (
+      <div className="ip-bitgrid" role="group" aria-label={`${labelPrefix} for ${activeRow.name}`}>
+        {halves.map(([halfLabel, slices]) => (
+          <div key={halfLabel} className="ip-bithalf" role="group" aria-label={halfLabel}>
+            {slices.map((sl) => {
+              const curByte = sliceVal(activeVal, sl);
+              const rstByte = sliceVal(activeRow.resetVal, sl);
+              return (
+                <div key={sl.name} className="ip-bitbyte" role="group" aria-label={`${sl.name} bits ${sl.hi} to ${sl.lo}`}>
+                  <div className="ip-bitbyte-head">
+                    <span className="ip-bitbyte-title" title={sl.desc}>
+                      {sl.name}{' '}
+                      <span className="ip-muted">
+                        [{sl.hi}:{sl.lo}]
+                      </span>
+                    </span>
+                    <span className="ip-row" style={{ gap: 'var(--ip-layout-space-1)' }}>
+                      <span className="ip-mono" title={`Reset 0x${hex2(rstByte)}`}>
+                        0x{hex2(curByte)}
+                      </span>
+                      <button
+                        type="button"
+                        className="ip-bitchip"
+                        disabled={activeReadOnly || curByte === 0x00}
+                        aria-label={`Clear ${sl.name} (${sl.hi}:${sl.lo}) to 0x00`}
+                        title={`Clear ${sl.name} to 0x00`}
+                        onClick={() => applySliceOp(sl, 'clear')}
+                      >
+                        00
+                      </button>
+                      <button
+                        type="button"
+                        className="ip-bitchip"
+                        disabled={activeReadOnly || curByte === 0xff}
+                        aria-label={`Set ${sl.name} (${sl.hi}:${sl.lo}) to 0xFF`}
+                        title={`Set ${sl.name} to 0xFF`}
+                        onClick={() => applySliceOp(sl, 'set')}
+                      >
+                        FF
+                      </button>
+                      <button
+                        type="button"
+                        className="ip-bitchip"
+                        disabled={activeReadOnly}
+                        aria-label={`Invert ${sl.name} (${sl.hi}:${sl.lo})`}
+                        title={`Invert ${sl.name} bits`}
+                        onClick={() => applySliceOp(sl, 'invert')}
+                      >
+                        ~
+                      </button>
+                    </span>
+                  </div>
+                  <div className="ip-bitlanes">
+                    {renderNibble(sl, sl.hi)}
+                    {renderNibble(sl, sl.lo + 3)}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    );
+  };
 
   const gridPage = (
     <DensityContext.Provider value={density}>
@@ -437,7 +651,7 @@ export default function App() {
             label="Filter registers"
             placeholder="Name, address, bank or access"
             value={query}
-            width="28ch"
+            width="26ch"
             onChange={(v) => {
               setQuery(v);
               setServerPage(1);
@@ -515,6 +729,18 @@ export default function App() {
               { value: 'edit', label: 'Edit' },
             ]}
           />
+          <button
+            type="button"
+            className="ip-btn ip-toggle"
+            aria-pressed={bitDockOpen}
+            aria-keyshortcuts="B"
+            aria-label="Toggle bit manipulation panel (B)"
+            title="Toggle bit manipulation panel (B)"
+            onClick={() => setBitDockOpen((v) => !v)}
+          >
+            <Icon name="register-bitfield" />
+            <span>Bits</span>
+          </button>
           <Segmented
             label="Action scope"
             value={actionScope}
@@ -539,7 +765,7 @@ export default function App() {
               onClick={() => {
                 for (const idx of checkedIndices) {
                   const r = CSR_ROWS[idx];
-                  if (r) writeRegister(r, (getVal(r) | 1) >>> 0, 'BULK_LSB_ENABLE');
+                  if (r && r.access !== 'RO') writeRegister(r, (getVal(r) | 1) >>> 0, 'BULK_LSB_ENABLE');
                 }
               }}
             >
@@ -550,7 +776,7 @@ export default function App() {
               onClick={() => {
                 for (const idx of checkedIndices) {
                   const r = CSR_ROWS[idx];
-                  if (r) writeRegister(r, r.resetVal, 'BULK_RESET');
+                  if (r && r.access !== 'RO') writeRegister(r, r.resetVal, 'BULK_RESET');
                 }
               }}
             >
@@ -583,17 +809,17 @@ export default function App() {
             aria-rowcount={filteredRows.length + 1}
             tabIndex={0}
             onKeyDown={onTableKey}
-            style={{ minWidth: '110ch' }}
+            style={{ minWidth: `${tableMinCh}ch` }}
           >
             <colgroup>
               {actionScope === 'bulk' && <col style={{ width: '5ch' }} />}
               <col />
-              <col style={{ width: '14ch' }} />
-              <col style={{ width: '22ch' }} />
-              <col style={{ width: '9ch' }} />
+              <col style={{ width: '13ch' }} />
               <col style={{ width: '20ch' }} />
-              {showResetCol && <col style={{ width: '14ch' }} />}
-              {showSparklineCol && <col style={{ width: '12ch' }} />}
+              <col style={{ width: '8ch' }} />
+              <col style={{ width: `${valueColCh}ch` }} />
+              {showResetCol && <col style={{ width: '13ch' }} />}
+              {showSparklineCol && <col style={{ width: '11ch' }} />}
             </colgroup>
             <thead>
               <tr>
@@ -602,7 +828,7 @@ export default function App() {
                     <span className="ip-sr">Checked</span>
                   </th>
                 )}
-                {head('name', 'Register', false, frozen('var(--gui3-wb-editor-background)', true))}
+                {head('name', 'Register', false, true)}
                 {head('address', 'Address', true)}
                 {head('bank', 'Bank')}
                 {head('access', 'Access')}
@@ -642,10 +868,7 @@ export default function App() {
                         />
                       </td>
                     )}
-                    <td
-                      className="ip-mono"
-                      style={frozen(isSelected ? 'var(--gui3-wb-list-inactiveSelectionBackground, var(--gui3-wb-editor-background))' : 'var(--gui3-wb-editor-background)')}
-                    >
+                    <td className={`ip-mono${freezeLeft ? ' ip-sticky-col' : ''}`}>
                       {isDirty && <Icon name="circle-filled" className="ip-sev-warning" title="Modified from reset" />} {row.name}
                     </td>
                     <td className="ip-num">{row.addressHex}</td>
@@ -653,14 +876,14 @@ export default function App() {
                     <td className="ip-mono">{row.access}</td>
                     <td className="ip-num">
                       {isEditing ? (
-                        <span className="ip-row" style={{ gap: 'var(--ip-layout-space-2)', justifyContent: 'flex-end' }}>
+                        <span className="ip-row" style={{ gap: 'var(--ip-layout-space-1)', justifyContent: 'flex-end' }} onClick={(e) => e.stopPropagation()}>
                           <input
-                            className="ip-input ip-mono ip-w-short"
+                            className="ip-input ip-mono"
+                            style={{ width: '12ch' }}
                             aria-label={`New value for ${row.name}`}
                             aria-invalid={editError ? true : undefined}
                             value={editDraft}
                             autoFocus
-                            onClick={(e) => e.stopPropagation()}
                             onChange={(e) => setEditDraft(e.target.value)}
                             onKeyDown={(e) => {
                               e.stopPropagation();
@@ -672,14 +895,59 @@ export default function App() {
                               }
                             }}
                           />
-                          <IconButton icon="check" label="Write the value (Enter)" onClick={() => commitInlineHex(row)} />
+                          <button
+                            type="button"
+                            className="ip-ibtn"
+                            aria-label="Write the value (Enter)"
+                            title="Write the value (Enter)"
+                            onClick={() => commitInlineHex(row)}
+                          >
+                            <Icon name="check" />
+                          </button>
+                          <button
+                            type="button"
+                            className="ip-ibtn"
+                            aria-label="Cancel hex edit (Escape)"
+                            title="Cancel hex edit (Escape)"
+                            onClick={() => {
+                              setEditingRowIdx(null);
+                              setEditError(null);
+                              tableRef.current?.focus();
+                            }}
+                          >
+                            <Icon name="close" />
+                          </button>
                         </span>
                       ) : (
-                        <span className="ip-row" style={{ gap: 'var(--ip-layout-space-2)', justifyContent: 'flex-end' }}>
-                          {fmtHex32(curVal)}
+                        <span className="ip-row" style={{ gap: 'var(--ip-layout-space-1)', justifyContent: 'flex-end' }}>
+                          <span>{fmtHex32(curVal)}</span>
                           {interaction === 'edit' && row.access !== 'RO' && (
-                            <IconButton icon="edit" label={`Edit ${row.name} (F2)`} onClick={() => startEdit(row)} />
+                            <button
+                              type="button"
+                              className="ip-ibtn"
+                              aria-label={`Edit ${row.name} hex (F2)`}
+                              title={`Edit ${row.name} hex (F2)`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                startEdit(row);
+                              }}
+                            >
+                              <Icon name="edit" />
+                            </button>
                           )}
+                          <button
+                            type="button"
+                            className="ip-ibtn"
+                            aria-pressed={bitDockOpen && isSelected}
+                            aria-label={`Toggle bit manipulation for ${row.name}`}
+                            title={`Toggle bit manipulation for ${row.name} (B)`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleRowBitDock(row.idx);
+                            }}
+                          >
+                            <Icon name="register-bitfield" />
+                          </button>
                         </span>
                       )}
                     </td>
@@ -687,7 +955,7 @@ export default function App() {
                     {showSparklineCol && (
                       <td>
                         <svg width="100%" height="1.2em" viewBox="0 0 66 18" preserveAspectRatio="none" aria-hidden="true">
-                          <polyline fill="none" stroke="var(--gui3-wb-textLink-foreground)" strokeWidth={1.4} vectorEffect="non-scaling-stroke" points={pts} />
+                          <polyline fill="none" stroke="var(--vscode-textLink-foreground)" strokeWidth={1.4} vectorEffect="non-scaling-stroke" points={pts} />
                         </svg>
                       </td>
                     )}
@@ -717,6 +985,56 @@ export default function App() {
             </div>
           )}
         </div>
+
+        {bitDockOpen && (
+          <section className="ip-bitdock" aria-label="Bit manipulation">
+            <div className="ip-bitdock-head">
+              <IconButton icon="chevron-left" label="Previous register" onClick={() => stepRow(-1)} />
+              <IconButton icon="chevron-right" label="Next register" onClick={() => stepRow(1)} />
+              <span className="ip-mono ip-ellipsis">
+                <b>{activeRow.name}</b>
+                <span className="ip-unit">{activeRow.addressHex}</span>
+                <span className="ip-unit">{activeRow.access}</span>
+              </span>
+              {activeReadOnly && (
+                <span className="ip-small ip-muted ip-row" style={{ gap: 'var(--ip-layout-space-1)' }}>
+                  <Icon name="lock" />
+                  <span>Read-only</span>
+                </span>
+              )}
+              <span className="ip-grow" />
+              <span className="ip-mono">{fmtHex32(activeVal)}</span>
+              {activeRow.access === 'W1C' && (
+                <button
+                  type="button"
+                  className="ip-bitchip"
+                  disabled={activeVal === 0}
+                  aria-label="Write 1 to clear set bits (W1C)"
+                  title="Write 1 to clear set bits (W1C)"
+                  onClick={() => writeRegister(activeRow, 0, 'W1C_CLEAR_ALL')}
+                >
+                  W1C clear
+                </button>
+              )}
+              <IconButton
+                icon="arrow-swap"
+                label="Invert all 32 bits"
+                disabled={activeReadOnly}
+                onClick={() => writeRegister(activeRow, (~activeVal) >>> 0, 'BIT_INVERT_ALL')}
+              />
+              <IconButton
+                icon="discard"
+                label="Restore the reset value"
+                disabled={activeReadOnly || activeVal === activeRow.resetVal}
+                onClick={() => writeRegister(activeRow, activeRow.resetVal, 'CSR_RESET')}
+              />
+              <IconButton icon="open-preview" label="Open full Bit fields tab" onClick={() => setActiveTab('bitfields')} />
+              <IconButton icon="close" label="Close bit manipulation panel" onClick={() => setBitDockOpen(false)} />
+            </div>
+            <div className="ip-bitdock-body">{renderBitMatrix(dockBitRefs, 'Inline')}</div>
+          </section>
+        )}
+
         <Readout
           label="Register table readout"
           items={[
@@ -730,49 +1048,6 @@ export default function App() {
     </DensityContext.Provider>
   );
 
-  const rowPos = filteredRows.findIndex((r) => r.idx === selectedRowIdx);
-  const stepRow = (d: number) => {
-    const list = filteredRows.length ? filteredRows : CSR_ROWS;
-    const i = list.findIndex((r) => r.idx === selectedRowIdx);
-    selectRow(list[(Math.max(0, i) + d + list.length) % list.length].idx);
-  };
-
-  const bitTable = (startBit: number) => (
-    <table className="ip-table" aria-label={`Bits ${startBit} to ${startBit - 15}`}>
-      <thead>
-        <tr>
-          {Array.from({ length: 16 }, (_, o) => (
-            <th key={o} scope="col" className="ip-num" style={{ textAlign: 'center' }}>
-              {startBit - o}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          {Array.from({ length: 16 }, (_, o) => {
-            const bit = startBit - o;
-            const isOne = ((activeVal >>> bit) & 1) === 1;
-            return (
-              <td key={bit} style={{ textAlign: 'center' }}>
-                <button
-                  type="button"
-                  className="ip-ibtn ip-mono"
-                  aria-pressed={isOne}
-                  aria-label={`Bit ${bit}`}
-                  title={`Bit ${bit}`}
-                  onClick={() => writeRegister(activeRow, (activeVal ^ (1 << bit)) >>> 0, `BIT_TOGGLE[${bit}]`)}
-                >
-                  {isOne ? '1' : '0'}
-                </button>
-              </td>
-            );
-          })}
-        </tr>
-      </tbody>
-    </table>
-  );
-
   const bitPage = (
     <Page label="Bit fields">
       <Toolbar label="Bit field actions" trailing={<span className="ip-mono">{fmtHex32(activeVal)}</span>}>
@@ -781,19 +1056,36 @@ export default function App() {
         <span className="ip-mono ip-ellipsis">
           {activeRow.id}
           <span className="ip-unit">{activeRow.addressHex}</span>
+          <span className="ip-unit">{activeRow.access}</span>
         </span>
+        {activeReadOnly && (
+          <span className="ip-small ip-muted ip-row" style={{ gap: 'var(--ip-layout-space-1)' }}>
+            <Icon name="lock" />
+            <span>Read-only</span>
+          </span>
+        )}
         <Sep />
-        <IconButton icon="discard" label="Restore the reset value" disabled={activeVal === activeRow.resetVal} onClick={() => writeRegister(activeRow, activeRow.resetVal, 'CSR_RESET')} />
+        <IconButton
+          icon="arrow-swap"
+          label="Invert all 32 bits"
+          disabled={activeReadOnly}
+          onClick={() => writeRegister(activeRow, (~activeVal) >>> 0, 'BIT_INVERT_ALL')}
+        />
+        <IconButton
+          icon="discard"
+          label="Restore the reset value"
+          disabled={activeReadOnly || activeVal === activeRow.resetVal}
+          onClick={() => writeRegister(activeRow, activeRow.resetVal, 'CSR_RESET')}
+        />
         <IconButton icon="copy" label="Copy register and value" onClick={() => copyTextSafe(`${activeRow.id} @ ${activeRow.addressHex} = ${fmtHex32(activeVal)}`)} />
       </Toolbar>
       <div className="ip-scroll ip-grow">
-        <Section title="Bits 31 to 16">{bitTable(31)}</Section>
-        <Section title="Bits 15 to 0">{bitTable(15)}</Section>
+        <Section title="32-bit manipulation">{renderBitMatrix(pageBitRefs, 'Register')}</Section>
         <Section title={`Fields (${activeRow.slices.length})`}>
-          <table className="ip-table" aria-label="Fields">
+          <table className="ip-table" aria-label="Fields" style={{ minWidth: '58ch' }}>
             <colgroup>
-              <col style={{ width: '18ch' }} />
-              <col style={{ width: '9ch' }} />
+              <col style={{ width: '16ch' }} />
+              <col style={{ width: '8ch' }} />
               <col style={{ width: '8ch' }} />
               <col style={{ width: '8ch' }} />
               <col />
@@ -906,7 +1198,7 @@ export default function App() {
     </Page>
   );
 
-  const reactSnippet = `<Gui3Table\n  rows={csrRows}\n  dataSource="${dataSource}"\n  interaction="${interaction}"\n  actionScope="${actionScope}"\n  density="${density}"\n  freezeColumns={${freezeLeft ? "['name']" : '[]'}}\n/>`;
+  const reactSnippet = `<Gui3Table\n  rows={csrRows}\n  dataSource="${dataSource}"\n  interaction="${interaction}"\n  actionScope="${actionScope}"\n  density="${density}"\n  bitDockOpen={${bitDockOpen}}\n  freezeColumns={${freezeLeft ? "['name']" : '[]'}}\n/>`;
   const rdlSnippet = [
     'addrmap gui3_soc_csr_map {',
     `  reg ${activeRow.name.toLowerCase()}_r {`,
@@ -1001,8 +1293,8 @@ export default function App() {
       ]}
       statusRightItems={[{ icon: 'register-bitfield', text: `${activeRow.name} (${activeRow.addressHex})`, onClick: () => setActiveTab('bitfields') }]}
       law009Summary={[
-        'Table atlas: 1,024 register rows drawn in a window, local or paged from a server, sortable and filterable.',
-        'Browse or edit hex values inline, act on one row or on checked rows, and toggle single bits on the Bit fields page.',
+        'Table atlas: 1,024 register rows drawn in a ResizeObserver window, local or server-paged, sortable and filterable.',
+        'Toggle fixed-cell 32-bit manipulation inline in the Registers table (B) or on the Bit fields tab without cell stretching on page resize.',
       ]}
       bottomTabs={[
         {
@@ -1035,9 +1327,20 @@ export default function App() {
             ))}
           </Section>
           <span className="ip-row" style={{ flexWrap: 'wrap' }}>
-            <Button onClick={() => setActiveTab('bitfields')}>Edit bits</Button>
             <Button
-              disabled={activeVal === activeRow.resetVal}
+              onClick={() => {
+                if (activeTab === 'grid') setBitDockOpen((v) => !v);
+                else {
+                  setActiveTab('grid');
+                  setBitDockOpen(true);
+                }
+              }}
+            >
+              {activeTab === 'grid' && bitDockOpen ? 'Hide bit bar' : 'Toggle bit bar'}
+            </Button>
+            <Button onClick={() => setActiveTab('bitfields')}>Bit fields</Button>
+            <Button
+              disabled={activeReadOnly || activeVal === activeRow.resetVal}
               onClick={() => {
                 writeRegister(activeRow, activeRow.resetVal, 'CSR_RESET');
                 notify(`Restored ${activeRow.name} to ${fmtHex32(activeRow.resetVal)}`);

@@ -1,12 +1,18 @@
-# GUI3 UI/UX Conventions — `v0.18.1`
+# GUI3 UI/UX Conventions — `v0.18.2`
 
-[![Release v0.18.1](https://img.shields.io/badge/release-v0.18.1-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.18.1)
+[![Release v0.18.2](https://img.shields.io/badge/release-v0.18.2-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.18.2)
 [![Source of Truth: vscode-rich 1.152.0](https://img.shields.io/badge/Source%20of%20Truth-sotanomy%2Fvscode--rich%201.152.0-0078d4)](https://github.com/sotanomy/vscode-rich)
 [![Live GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-21%20atlases-16825d)](https://sotanomy.github.io/Gui3-UIUX-Conventions/)
 [![Monorepo Layout](https://img.shields.io/badge/Root%20Layout-10%20directories-0969da)](./docs/repository-layout.md)
 [![Inside pages](https://img.shields.io/badge/Inside%20pages-one%20standard-6f42c1)](./packages/gui3-standards/docs/inside-pages.md)
 
 GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 `@gui3/*` packages and 21 separate atlases. **[`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich) (`1.152.0`) is the single source of truth** for GUI3's workbench chrome, Hardpoint seams (`0001` & `0002`), the `462` pure upstream `--vscode-*` colour tokens (`0` custom tokens), `@vscode/codicons` and `@vscode-rich/react-ui`'s `IHostBridge`, mechanically synchronized and enforced via [`config/vscode-rich-source-of-truth.json`](./config/vscode-rich-source-of-truth.json) (`npm run verify:vscode-rich`). Each atlas is its own Vite + React 19 + TypeScript app under `atlases/apps/*`, built into one offline HTML file under `atlases/dist/`, and supports both React 19 portals and imperative VS Code TypeScript `Disposable` widgets inside every view and editor page.
+
+## What changed in v0.18.2
+
+- **Fixed-cell responsive hardware bit manipulation (`Atlas 03 · Table`, `core/inside-page/styles.ts`).** Replaced the stretching/clipping 16-column fluid bit table with a fixed-cell power-of-two bitfield matrix (`32` -> `2×16` half-words -> `4×8` named byte slices -> `8×4` nibbles) where every bit toggle stays locked to `--ip-density-action-target-size` (`>= 24×24 px`) across all page sizes (`320 px` to `1440+ px`).
+- **Inline bit manipulation dock & better toggle UX.** Toggle bit manipulation directly inside the `Registers` table via the toolbar `Bits` toggle button, keyboard shortcut `B`, or any row's bitfield button without leaving the grid—complete with per-slice `00` / `FF` / `~` byte toggles, modified-from-reset bit markers, `W1C` clear, and `RO` read-only protection.
+- **Table `ResizeObserver` viewport & sticky column sync.** Virtualized register windowing now tracks container resizes live via `ResizeObserver` (no stale viewport height on window or panel resize), scales table minimum width from visible columns, and syncs sticky frozen column backgrounds across hover, selection, and focus.
 
 ## What changed in v0.18.1
 
@@ -65,7 +71,7 @@ Live at [https://sotanomy.github.io/Gui3-UIUX-Conventions/](https://sotanomy.git
 | 00b | [Workbench Base](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/workbench-1150/) | `@gui3/atlas-framework` 0.13.0 | `Atlas-Gui3-Workbench-1150-Base.html` | Dual React 19 & original TypeScript `vscode-rich` 1.152.0 core shell, plus `?layout=ide` views |
 | 01 | [Icons](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/icons/) | `@gui3/icons` 6.6.0 | `Atlas-Gui3-Icons.html` | 1,300-glyph React 19 `vscode-rich` Icon Explorer tree, `16×16` vector loupe, 6 `12px–36px` host context cards and subset export |
 | 02 | [Product Icons](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/product-icons/) | `@gui3/product-icons` 6.6.0 | `Atlas-Gui3-Product-Icons.html` | Product-icon theme slots and the generated theme JSON |
-| 03 | [Table](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/table/) | `@gui3/table` 0.13.0 | `Atlas-Gui3-Table.html` | 1,024-row virtualized CSR register map, bit fields and inline hex edit |
+| 03 | [Table](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/table/) | `@gui3/table` 0.13.0 | `Atlas-Gui3-Table.html` | 1,024-row `ResizeObserver` CSR register map, inline collapsible fixed-cell 32-bit manipulation dock and hex edit |
 | 04 | [UI Containers](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/ui-containers/) | `@gui3/containers` 0.13.0 | `Atlas-Gui3-UI-Containers.html` | 727 adopted UIC-* containers, the workbench structure map and 29 N07 shells |
 | 05 | [Primitives](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/primitives/) | `@gui3/primitives` 0.13.0 | `Atlas-Gui3-Primitives.html` | 18 primitive families, roles and exports, live variant and density preview |
 | 06 | [Charts](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/charts/) | `@gui3/charts` 0.13.0 | `Atlas-Gui3-Charts.html` | Six chart families and a 50,000-sample telemetry trace with brush zoom |
@@ -84,9 +90,9 @@ Live at [https://sotanomy.github.io/Gui3-UIUX-Conventions/](https://sotanomy.git
 | 19 | [Inside Pages](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/inside-pages/) | `@gui3/standards` 0.5.0 | `Atlas-Gui3-Inside-Pages.html` | 23 reference inside pages that every other atlas follows |
 | | [Legacy reviewer workbench](https://sotanomy.github.io/Gui3-UIUX-Conventions/legacy-workbench/) | | (generated) | 66 reviewer docs, 38 GUI3-LAW-010 routes |
 
-## `vscode-rich` (`1.152.0`) atlas captures (`v0.18.1`)
+## `vscode-rich` (`1.152.0`) atlas captures (`v0.18.2`)
 
-Captured from the live `v0.18.1` `_site/` build powered by `sotanomy/vscode-rich` (`1.152.0`) via `node tools/docs/update-v0130-screenshots.mjs` (`1440×900`, Chromium).
+Captured from the live `v0.18.2` `_site/` build powered by `sotanomy/vscode-rich` (`1.152.0`) via `node tools/docs/update-v0130-screenshots.mjs` (`1440×900`, Chromium).
 
 ![Suite Directory, Dark 2026](./docs/assets/screenshots/v0130-atlas-00-suite-hub-dark-2026.png)
 

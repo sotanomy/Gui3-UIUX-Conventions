@@ -50,6 +50,7 @@ test("every atlas tab renders as an inside page with at most one primary button"
     },
   };
   const failures = [];
+  let atlas02Html = "";
   for (const a of picked().filter((x) => !SHELL_ONLY.has(x.id))) {
     const entry = join(work, `${a.dir}.entry.tsx`);
     const out = join(work, `${a.dir}.cjs`);
@@ -64,6 +65,7 @@ test("every atlas tab renders as an inside page with at most one primary button"
         define: { "process.env.NODE_ENV": '"production"' },
       });
       const html = require(out).html();
+      if (a.id === "atlas-02") atlas02Html = html;
       const tabs = html.split("<section data-tab=").slice(1);
       if (!tabs.length) failures.push(`${a.id}: no editor tabs rendered`);
       for (const t of tabs) {
@@ -77,6 +79,30 @@ test("every atlas tab renders as an inside page with at most one primary button"
     }
   }
   assert.deepEqual(failures, []);
+
+  if (atlas02Html) {
+    const tabs = Object.fromEntries(
+      atlas02Html.split("<section data-tab=").slice(1).map((t) => [t.slice(1, t.indexOf('"', 1)), t]),
+    );
+    const grid = tabs.grid ?? "";
+    const bitfields = tabs.bitfields ?? "";
+    assert.match(grid, /class="ip-bitdock"/, "Atlas 03 grid page mounts inline collapsible bit manipulation dock");
+    assert.match(grid, /aria-label="Toggle bit manipulation panel \(B\)"/, "Atlas 03 grid toolbar renders Bits toggle");
+    assert.match(grid, /aria-label="Toggle bit manipulation for LINK_CTRL_L0"/, "Atlas 03 grid rows render inline bit toggle triggers");
+
+    for (const [surfaceName, surfaceHtml] of [["grid dock", grid], ["bitfields tab", bitfields]]) {
+      assert.equal((surfaceHtml.match(/class="ip-bithalf"/g) || []).length, 2, `${surfaceName} groups 32 bits into 2 16-bit half-words`);
+      assert.equal((surfaceHtml.match(/class="ip-bitbyte"/g) || []).length, 4, `${surfaceName} groups 32 bits into 4 named 8-bit slices`);
+      assert.equal((surfaceHtml.match(/class="ip-bitnibble"/g) || []).length, 8, `${surfaceName} groups 32 bits into 8 4-bit nibbles`);
+      const bits = [...surfaceHtml.matchAll(/class="ip-bitbtn" data-bit="(\d+)"[^>]*aria-pressed="(true|false)"/g)];
+      assert.equal(bits.length, 32, `${surfaceName} renders all 32 fixed-cell bit toggle buttons`);
+      for (const [, bitStr, pressedStr] of bits) {
+        const bit = Number(bitStr);
+        const expected = ((0x061801ff >>> bit) & 1) === 1;
+        assert.equal(pressedStr === "true", expected, `${surfaceName} bit ${bit} matches 0x061801FF`);
+      }
+    }
+  }
 });
 
 test("the workbench shell atlas renders", async () => {

@@ -31,7 +31,7 @@ Without TOOLS, start from the page below; it is the table page, and its inspecto
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Registers · GUI3 inside page example</title>
 <!--
-  GUI3 UIUX Conventions 0.18.1: example "table" inside page, density dense, theme light.
+  GUI3 UIUX Conventions 0.18.2: example "table" inside page, density dense, theme light.
   Written by: node tools/conventions/gui3-conventions.mjs example table
   Rules it shows: page-density, page-anatomy, page-label-column, page-type-scale, page-states, command-emphasis, density-badges, access-focus, GUI3-LAW-004, GUI3-LAW-005
   Sizes and colors come only from --gui3-* roles of @gui3/tokens 0.13.0; glyphs are @gui3/icons paths.
