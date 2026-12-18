@@ -69,7 +69,7 @@ export const LABELED_ACTIVITY_BAR = Object.freeze({
  */
 /** Inactive label text: the rail foreground mixed 78% into the rail background, at least 6:1 in every 1150 theme. */
 export const LABELED_ACTIVITY_BAR_INACTIVE_LABEL =
-  'var(--gui3-activity-label-inactive-foreground, color-mix(in srgb, var(--gui3-wb-activityBar-foreground) 78%, var(--gui3-wb-activityBar-background)))';
+  'var(--gui3-activity-label-inactive-foreground, color-mix(in srgb, var(--vscode-activityBar-foreground, var(--gui3-wb-activityBar-foreground)) 78%, var(--vscode-activityBar-background, var(--gui3-wb-activityBar-background))))';
 export const resolveActivityRailLabel = (
   title: string,
   railLabel?: string
