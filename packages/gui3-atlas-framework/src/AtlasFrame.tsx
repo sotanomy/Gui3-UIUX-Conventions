@@ -2,7 +2,9 @@ import { cloneElement, isValidElement, type ReactNode } from "react";
 
 export interface AtlasFrameProps {
   titlebar: ReactNode;
-  activitybar: ReactNode;
+  /** Optional Activity Bar slot — omit or set `activityBarVisible={false}` for pure VS Code File Explorer mode. */
+  activitybar?: ReactNode;
+  activityBarVisible?: boolean;
   explorer?: ReactNode;
   editor: ReactNode;
   inspector?: ReactNode;
@@ -40,6 +42,7 @@ function region(name: string, content: ReactNode, hidden = false) {
 export function AtlasFrame(props: AtlasFrameProps) {
   const explorerOpen = props.explorerOpen ?? Boolean(props.explorer);
   const inspectorOpen = props.inspectorOpen ?? Boolean(props.inspector);
+  const activityOpen = (props.activityBarVisible ?? true) && Boolean(props.activitybar);
   return (
     <main
       className={["gui3-root", "g3af-frame", props.className]
@@ -47,14 +50,16 @@ export function AtlasFrame(props: AtlasFrameProps) {
         .join(" ")}
       data-gui3-theme={props.theme ?? "light"}
       data-gui3-density={props.density ?? "compact"}
+      data-vscode-rich-core="1.152.0"
     >
       {region("titlebar", props.titlebar)}
       <div
         className={["g3af-body", props.bodyClassName].filter(Boolean).join(" ")}
+        data-activitybar={activityOpen}
         data-explorer={explorerOpen}
         data-details={inspectorOpen}
       >
-        {region("activitybar", props.activitybar)}
+        {region("activitybar", props.activitybar, !activityOpen)}
         {region("explorer", props.explorer, !explorerOpen)}
         {region("editor", props.editor)}
         {region("inspector", props.inspector, !inspectorOpen)}

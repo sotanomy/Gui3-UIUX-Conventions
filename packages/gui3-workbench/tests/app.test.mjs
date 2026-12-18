@@ -22,7 +22,7 @@ test('registerGui3Contribution registers one view container, explorer view, edit
 
 test('the shipped fork patch is >= 95% GUI3-owned and touches only allowed seams', () => {
   const result = audit([...contributionPatch(), ...seams.corePatch], seams);
-  assert.equal(result.upstreamBaseline, '1.140.0');
+  assert.equal(result.upstreamBaseline, '1.152.0');
   assert.ok(result.ok, result.problems.join('; '));
   assert.ok(result.ownedShare >= 0.95);
 });

@@ -29,7 +29,7 @@ const formatValue = (v: unknown): string | null => {
   if (v && typeof v === 'object' && 'offsetX' in v && 'blur' in v) {
     const sh = v as Record<'offsetX' | 'offsetY' | 'blur' | 'spread', DimValue>;
     const px = (d: DimValue) => `${d.value}${d.unit}`;
-    return `${px(sh.offsetX)} ${px(sh.offsetY)} ${px(sh.blur)} ${px(sh.spread)} var(--gui3-wb-widget-shadow)`;
+    return `${px(sh.offsetX)} ${px(sh.offsetY)} ${px(sh.blur)} ${px(sh.spread)} var(--vscode-widget-shadow)`;
   }
   return null;
 };
