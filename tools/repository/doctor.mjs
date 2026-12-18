@@ -13,8 +13,8 @@ export const EXIT_CODES = Object.freeze({
 });
 
 export const SUPPORTED_VERSIONS = Object.freeze({
-  node: '22.13.0',
-  npm: '10.0.0',
+  node: '18.18.0',
+  npm: '9.2.0',
   git: '2.31.0',
   python: MIN_PYTHON_VERSION
 });
