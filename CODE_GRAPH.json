@@ -3,13 +3,13 @@
   "counts": {
     "sv": 0,
     "py": 155,
-    "ts": 1325
+    "ts": 1328
   },
   "files": [
     {
       "path": ".github/scripts/gh_multiagent_polyglot.py",
       "lang": "py",
-      "lines": 799,
+      "lines": 802,
       "imports": [
         "__future__",
         "argparse",
@@ -4445,6 +4445,7 @@
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
         "../../../../packages/gui3-atlas-framework/core/atlasNavigation",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "react"
       ]
@@ -4462,13 +4463,31 @@
     {
       "path": "atlases/apps/atlas-00-workbench-1150-shell/src/App.tsx",
       "lang": "ts",
-      "lines": 35,
+      "lines": 260,
       "imports": [
+        "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
         "../../../../packages/gui3-atlas-framework/core/atlasNavigation",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
+        "../../../../packages/gui3-atlas-framework/core/richCoreContract",
+        "../../../../packages/gui3-atlas-framework/core/richNativeShell",
         "../../../../packages/gui3-atlas-framework/core/scrollableRegions",
         "../../../../packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench",
         "../../../../packages/gui3-atlas-framework/workbench-1150/types",
+        "./ideLayout",
+        "react"
+      ]
+    },
+    {
+      "path": "atlases/apps/atlas-00-workbench-1150-shell/src/ideLayout.tsx",
+      "lang": "ts",
+      "lines": 436,
+      "imports": [
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
+        "../../../../packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench",
+        "../../../../packages/gui3-atlas-framework/workbench-1150/data/editorAndStatusData",
+        "../../../../packages/gui3-atlas-framework/workbench-1150/types",
+        "./nestedActivity",
         "react"
       ]
     },
@@ -4483,6 +4502,25 @@
       ]
     },
     {
+      "path": "atlases/apps/atlas-00-workbench-1150-shell/src/nestedActivity.tsx",
+      "lang": "ts",
+      "lines": 221,
+      "imports": [
+        "../../../../packages/gui3-atlas-framework/workbench-1150/components/collections",
+        "../../../../packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench",
+        "../../../../packages/gui3-atlas-framework/workbench-1150/components/views/debug",
+        "../../../../packages/gui3-atlas-framework/workbench-1150/components/views/explorer",
+        "../../../../packages/gui3-atlas-framework/workbench-1150/components/views/extensions",
+        "../../../../packages/gui3-atlas-framework/workbench-1150/components/views/scm",
+        "../../../../packages/gui3-atlas-framework/workbench-1150/components/views/search",
+        "../../../../packages/gui3-atlas-framework/workbench-1150/components/views/testing",
+        "../../../../packages/gui3-atlas-framework/workbench-1150/tokens",
+        "../../../../packages/gui3-atlas-framework/workbench-1150/types",
+        "@gui3/containers",
+        "react"
+      ]
+    },
+    {
       "path": "atlases/apps/atlas-01-icons-and-product-icons/vite.config.ts",
       "lang": "ts",
       "lines": 12,
@@ -4494,20 +4532,19 @@
     {
       "path": "atlases/apps/atlas-01-icons-and-product-icons/src/App.tsx",
       "lang": "ts",
-      "lines": 1380,
+      "lines": 1254,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
-        "../../../../packages/gui3-atlas-framework/core/atlasNavigation",
-        "../../../../packages/gui3-atlas-framework/core/scrollableRegions",
+        "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
+        "../../../../packages/gui3-atlas-framework/core/types",
         "./components/ElementInspectorPane",
         "./components/FixturesLabView",
         "./components/Gui3Icon",
-        "./components/QuickOpenPalette",
         "./data/iconTemplates10Data",
         "./data/icons1300Data",
-        "./tokens/sizeTokens",
-        "./tokens/sovereignThemeTokens",
         "./types",
+        "@gui3/atlas-framework/core/richNativeShell",
         "@gui3/icons",
         "react"
       ]
@@ -4526,11 +4563,11 @@
     {
       "path": "atlases/apps/atlas-01-icons-and-product-icons/src/components/ElementInspectorPane.tsx",
       "lang": "ts",
-      "lines": 584,
+      "lines": 154,
       "imports": [
+        "../../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../../packages/gui3-atlas-framework/core/inside-page",
         "../data/icons1300Data",
-        "../tokens/sovereignThemeTokens",
-        "../types",
         "./Gui3Icon",
         "react"
       ]
@@ -4538,8 +4575,9 @@
     {
       "path": "atlases/apps/atlas-01-icons-and-product-icons/src/components/FixturesLabView.tsx",
       "lang": "ts",
-      "lines": 1168,
+      "lines": 576,
       "imports": [
+        "../../../../../packages/gui3-atlas-framework/core/inside-page",
         "../data/iconTemplates10Data",
         "../data/icons1300Data",
         "./Gui3Icon",
@@ -4556,22 +4594,9 @@
       ]
     },
     {
-      "path": "atlases/apps/atlas-01-icons-and-product-icons/src/components/QuickOpenPalette.tsx",
-      "lang": "ts",
-      "lines": 439,
-      "imports": [
-        "../data/iconTemplates10Data",
-        "../data/icons1300Data",
-        "../tokens/sovereignThemeTokens",
-        "../types",
-        "./Gui3Icon",
-        "react"
-      ]
-    },
-    {
       "path": "atlases/apps/atlas-01-icons-and-product-icons/src/data/iconTemplates10Data.ts",
       "lang": "ts",
-      "lines": 830,
+      "lines": 763,
       "imports": []
     },
     {
@@ -4581,29 +4606,9 @@
       "imports": []
     },
     {
-      "path": "atlases/apps/atlas-01-icons-and-product-icons/src/tokens/codeossMechanics.ts",
-      "lang": "ts",
-      "lines": 179,
-      "imports": []
-    },
-    {
-      "path": "atlases/apps/atlas-01-icons-and-product-icons/src/tokens/sizeTokens.ts",
-      "lang": "ts",
-      "lines": 126,
-      "imports": []
-    },
-    {
-      "path": "atlases/apps/atlas-01-icons-and-product-icons/src/tokens/sovereignThemeTokens.ts",
-      "lang": "ts",
-      "lines": 22,
-      "imports": [
-        "../types"
-      ]
-    },
-    {
       "path": "atlases/apps/atlas-01-icons-and-product-icons/src/types/index.ts",
       "lang": "ts",
-      "lines": 23,
+      "lines": 5,
       "imports": []
     },
     {
@@ -4618,10 +4623,11 @@
     {
       "path": "atlases/apps/atlas-02-table-and-csr-regmap/src/App.tsx",
       "lang": "ts",
-      "lines": 1328,
+      "lines": 1070,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "react"
       ]
@@ -4648,10 +4654,11 @@
     {
       "path": "atlases/apps/atlas-03-ui-containers-727-and-workbench/src/App.tsx",
       "lang": "ts",
-      "lines": 1087,
+      "lines": 852,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "./containers727Packed",
         "react"
@@ -4676,10 +4683,11 @@
     {
       "path": "atlases/apps/atlas-04-primitives/src/App.tsx",
       "lang": "ts",
-      "lines": 435,
+      "lines": 375,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "@gui3/primitives/${selected.id}",
         "react"
@@ -4707,10 +4715,11 @@
     {
       "path": "atlases/apps/atlas-05-charts-and-telemetry/src/App.tsx",
       "lang": "ts",
-      "lines": 793,
+      "lines": 742,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "react"
       ]
@@ -4728,10 +4737,11 @@
     {
       "path": "atlases/apps/atlas-06-tree-explorer-10k/src/App.tsx",
       "lang": "ts",
-      "lines": 353,
+      "lines": 406,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "react"
       ]
@@ -4749,10 +4759,11 @@
     {
       "path": "atlases/apps/atlas-07-silicon-forms/src/App.tsx",
       "lang": "ts",
-      "lines": 399,
+      "lines": 445,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "react"
       ]
@@ -4770,10 +4781,11 @@
     {
       "path": "atlases/apps/atlas-08-engineering-patterns/src/App.tsx",
       "lang": "ts",
-      "lines": 198,
+      "lines": 442,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "@gui3/patterns/${selected.id}",
         "react"
@@ -4792,10 +4804,11 @@
     {
       "path": "atlases/apps/atlas-09-tokens-and-1150-themes/src/App.tsx",
       "lang": "ts",
-      "lines": 190,
+      "lines": 330,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/sizeTokens",
         "../../../../packages/gui3-atlas-framework/core/sovereignThemeTokens",
         "../../../../packages/gui3-atlas-framework/core/types",
@@ -4815,10 +4828,11 @@
     {
       "path": "atlases/apps/atlas-10-ux-core-and-mechanics/src/App.tsx",
       "lang": "ts",
-      "lines": 190,
+      "lines": 359,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "../../../../packages/gui3-atlas-framework/core/workbenchMechanics",
         "react"
@@ -4837,10 +4851,11 @@
     {
       "path": "atlases/apps/atlas-11-package-graph-and-dag/src/App.tsx",
       "lang": "ts",
-      "lines": 160,
+      "lines": 366,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "./packages23GraphPacked",
         "react"
@@ -4865,10 +4880,11 @@
     {
       "path": "atlases/apps/atlas-12-dual-host-bridge-and-reviewer/src/App.tsx",
       "lang": "ts",
-      "lines": 159,
+      "lines": 298,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "react"
       ]
@@ -4886,10 +4902,11 @@
     {
       "path": "atlases/apps/atlas-13-governance-qa-and-laws/src/App.tsx",
       "lang": "ts",
-      "lines": 183,
+      "lines": 289,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "react"
       ]
@@ -4907,10 +4924,11 @@
     {
       "path": "atlases/apps/atlas-14-product-icons/src/App.tsx",
       "lang": "ts",
-      "lines": 191,
+      "lines": 264,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "react"
       ]
@@ -4928,10 +4946,11 @@
     {
       "path": "atlases/apps/atlas-15-workbench-reviewer/src/App.tsx",
       "lang": "ts",
-      "lines": 142,
+      "lines": 207,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "react"
       ]
@@ -4949,10 +4968,11 @@
     {
       "path": "atlases/apps/atlas-16-qa-and-lint/src/App.tsx",
       "lang": "ts",
-      "lines": 155,
+      "lines": 227,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "@gui3/primitives/Button",
         "react"
@@ -4971,10 +4991,11 @@
     {
       "path": "atlases/apps/atlas-17-rtl-waveform-studio/src/App.tsx",
       "lang": "ts",
-      "lines": 152,
+      "lines": 241,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "react"
       ]
@@ -4992,10 +5013,11 @@
     {
       "path": "atlases/apps/atlas-18-serdes-eye-analyzer/src/App.tsx",
       "lang": "ts",
-      "lines": 123,
+      "lines": 167,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
         "../../../../packages/gui3-atlas-framework/core/CoreIcon",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "react"
       ]
@@ -5013,21 +5035,19 @@
     {
       "path": "atlases/apps/atlas-19-inside-pages/src/App.tsx",
       "lang": "ts",
-      "lines": 268,
+      "lines": 265,
       "imports": [
         "../../../../packages/gui3-atlas-framework/core/AtlasWorkbenchShell",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "../../../../packages/gui3-atlas-framework/core/types",
         "./catalog",
-        "./styles",
-        "./tokens",
-        "./ui",
         "react"
       ]
     },
     {
       "path": "atlases/apps/atlas-19-inside-pages/src/catalog.ts",
       "lang": "ts",
-      "lines": 356,
+      "lines": 362,
       "imports": [
         "./pages-commands",
         "./pages-data",
@@ -5059,7 +5079,7 @@
       "lang": "ts",
       "lines": 237,
       "imports": [
-        "./ui",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "react"
       ]
     },
@@ -5068,8 +5088,8 @@
       "lang": "ts",
       "lines": 598,
       "imports": [
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "./data",
-        "./ui",
         "react"
       ]
     },
@@ -5078,8 +5098,8 @@
       "lang": "ts",
       "lines": 174,
       "imports": [
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "./data",
-        "./ui",
         "react"
       ]
     },
@@ -5088,7 +5108,7 @@
       "lang": "ts",
       "lines": 370,
       "imports": [
-        "./ui",
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "react"
       ]
     },
@@ -5097,8 +5117,8 @@
       "lang": "ts",
       "lines": 404,
       "imports": [
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "./data",
-        "./ui",
         "react"
       ]
     },
@@ -5107,32 +5127,8 @@
       "lang": "ts",
       "lines": 170,
       "imports": [
+        "../../../../packages/gui3-atlas-framework/core/inside-page",
         "./data",
-        "./ui",
-        "react"
-      ]
-    },
-    {
-      "path": "atlases/apps/atlas-19-inside-pages/src/styles.ts",
-      "lang": "ts",
-      "lines": 262,
-      "imports": []
-    },
-    {
-      "path": "atlases/apps/atlas-19-inside-pages/src/tokens.ts",
-      "lang": "ts",
-      "lines": 68,
-      "imports": [
-        "../../../../packages/gui3-tokens/tokens/geometry.dtcg.json"
-      ]
-    },
-    {
-      "path": "atlases/apps/atlas-19-inside-pages/src/ui.tsx",
-      "lang": "ts",
-      "lines": 600,
-      "imports": [
-        "../../../../packages/gui3-atlas-framework/core/CoreIcon",
-        "./tokens",
         "react"
       ]
     },
@@ -5227,15 +5223,19 @@
     {
       "path": "packages/gui3-atlas-framework/core/AtlasWorkbenchShell.tsx",
       "lang": "ts",
-      "lines": 307,
+      "lines": 230,
       "imports": [
+        "../workbench-1150/behaviors/workbenchBehaviors",
         "../workbench-1150/components/parts/Workbench",
         "../workbench-1150/types",
         "./CoreIcon",
         "./atlasNavigation",
+        "./inside-page",
+        "./richNativeShell",
         "./scrollableRegions",
         "./types",
-        "react"
+        "react",
+        "react-dom"
       ]
     },
     {
@@ -5251,11 +5251,10 @@
     {
       "path": "packages/gui3-atlas-framework/core/atlasNavigation.tsx",
       "lang": "ts",
-      "lines": 516,
+      "lines": 191,
       "imports": [
-        "./CoreIcon",
-        "./types",
-        "react"
+        "../../../atlases/catalog.json",
+        "./types"
       ]
     },
     {
@@ -5265,9 +5264,55 @@
       "imports": []
     },
     {
+      "path": "packages/gui3-atlas-framework/core/richCoreContract.ts",
+      "lang": "ts",
+      "lines": 89,
+      "imports": []
+    },
+    {
+      "path": "packages/gui3-atlas-framework/core/richNativeShell.ts",
+      "lang": "ts",
+      "lines": 1659,
+      "imports": [
+        "../workbench-1150/behaviors/workbenchBehaviors",
+        "../workbench-1150/tokens/themeTokens1150",
+        "../workbench-1150/types",
+        "./atlasNavigation",
+        "./richCoreContract",
+        "./richNativeStyles",
+        "./richNativeWidgets",
+        "./types"
+      ]
+    },
+    {
+      "path": "packages/gui3-atlas-framework/core/richNativeStyles.ts",
+      "lang": "ts",
+      "lines": 1078,
+      "imports": [
+        "../workbench-1150/behaviors/workbenchBehaviors",
+        "../workbench-1150/tokens/themeTokens1150",
+        "../workbench-1150/types",
+        "./coreGlyphMap",
+        "./richCoreContract",
+        "./types"
+      ]
+    },
+    {
+      "path": "packages/gui3-atlas-framework/core/richNativeWidgets.ts",
+      "lang": "ts",
+      "lines": 658,
+      "imports": [
+        "../workbench-1150/tokens/themeTokens1150",
+        "../workbench-1150/types",
+        "./richCoreContract",
+        "./richNativeStyles",
+        "./types"
+      ]
+    },
+    {
       "path": "packages/gui3-atlas-framework/core/scrollableRegions.ts",
       "lang": "ts",
-      "lines": 38,
+      "lines": 41,
       "imports": [
         "react"
       ]
@@ -5289,7 +5334,7 @@
     {
       "path": "packages/gui3-atlas-framework/core/types.ts",
       "lang": "ts",
-      "lines": 63,
+      "lines": 88,
       "imports": [
         "react"
       ]
@@ -5299,6 +5344,39 @@
       "lang": "ts",
       "lines": 179,
       "imports": []
+    },
+    {
+      "path": "packages/gui3-atlas-framework/core/inside-page/index.ts",
+      "lang": "ts",
+      "lines": 11,
+      "imports": [
+        "./styles",
+        "./tokens"
+      ]
+    },
+    {
+      "path": "packages/gui3-atlas-framework/core/inside-page/styles.ts",
+      "lang": "ts",
+      "lines": 302,
+      "imports": []
+    },
+    {
+      "path": "packages/gui3-atlas-framework/core/inside-page/tokens.ts",
+      "lang": "ts",
+      "lines": 68,
+      "imports": [
+        "../../../gui3-tokens/tokens/geometry.dtcg.json"
+      ]
+    },
+    {
+      "path": "packages/gui3-atlas-framework/core/inside-page/ui.tsx",
+      "lang": "ts",
+      "lines": 664,
+      "imports": [
+        "../CoreIcon",
+        "./tokens",
+        "react"
+      ]
     },
     {
       "path": "packages/gui3-atlas-framework/demo/FocusCase.tsx",
@@ -5373,7 +5451,7 @@
     {
       "path": "packages/gui3-atlas-framework/src/AtlasFrame.tsx",
       "lang": "ts",
-      "lines": 66,
+      "lines": 71,
       "imports": [
         "react"
       ]
@@ -5455,7 +5533,7 @@
     {
       "path": "packages/gui3-atlas-framework/workbench-1150/behaviors/workbenchBehaviors.ts",
       "lang": "ts",
-      "lines": 234,
+      "lines": 284,
       "imports": [
         "../tokens/workbenchMechanics",
         "../types"
@@ -5553,7 +5631,7 @@
     {
       "path": "packages/gui3-atlas-framework/workbench-1150/components/overlays/CustomizeLayoutModal.tsx",
       "lang": "ts",
-      "lines": 682,
+      "lines": 690,
       "imports": [
         "../../behaviors",
         "../../tokens",
@@ -5615,7 +5693,7 @@
     {
       "path": "packages/gui3-atlas-framework/workbench-1150/components/parts/ActivitybarPart.tsx",
       "lang": "ts",
-      "lines": 537,
+      "lines": 610,
       "imports": [
         "../../behaviors",
         "../../tokens",
@@ -5670,7 +5748,7 @@
     {
       "path": "packages/gui3-atlas-framework/workbench-1150/components/parts/PaneCompositePart.tsx",
       "lang": "ts",
-      "lines": 1108,
+      "lines": 1122,
       "imports": [
         "../../tokens",
         "../../types",
@@ -5703,7 +5781,7 @@
     {
       "path": "packages/gui3-atlas-framework/workbench-1150/components/parts/TitlebarPart.tsx",
       "lang": "ts",
-      "lines": 882,
+      "lines": 883,
       "imports": [
         "../../tokens",
         "../../types",
@@ -5715,7 +5793,7 @@
     {
       "path": "packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench.tsx",
       "lang": "ts",
-      "lines": 2618,
+      "lines": 2713,
       "imports": [
         "../../behaviors",
         "../../data",
@@ -6123,7 +6201,7 @@
     {
       "path": "packages/gui3-atlas-framework/workbench-1150/data/viewContainersData.ts",
       "lang": "ts",
-      "lines": 138,
+      "lines": 139,
       "imports": [
         "../types"
       ]
@@ -6228,7 +6306,7 @@
     {
       "path": "packages/gui3-atlas-framework/workbench-1150/types/layout.ts",
       "lang": "ts",
-      "lines": 174,
+      "lines": 178,
       "imports": [
         "./editor"
       ]
