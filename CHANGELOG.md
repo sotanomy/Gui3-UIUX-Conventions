@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.18.2 · Responsive table `ResizeObserver` viewport, fixed-cell power-of-two bit manipulation matrix & inline bit dock toggle
+
+- **Fixed-cell power-of-two hardware bit manipulation matrix (`Atlas 03 · Table`, `inside-page/styles.ts`)**. Replaced the 16-column `width: 100%; table-layout: fixed` bit table (which stretched bit cells across wide viewports and clipped two-digit bit headers on narrow viewports) with a strictly fixed-square bit-cell matrix (`.ip-bitgrid` -> `.ip-bithalf` -> `.ip-bitbyte` -> `.ip-bitnibble` -> `.ip-bitcell` at `--ip-density-action-target-size`, `>= 24×24` CSS px WCAG 2.5.8). Wraps cleanly along binary power-of-two boundaries (`1×32` -> `2×16` half-words -> `4×8` byte slices -> `8×4` nibbles) across all page sizes (`320 px` to `1440+ px`) without stretching or clipping.
+- **Inline collapsible bit manipulation toggle & slice operations (`atlases/apps/atlas-02-table-and-csr-regmap`)**. Added a collapsible inline `Bit manipulation` dock right inside the `Registers` table page—toggled via the toolbar `Bits` button, keyboard shortcut `B`, per-row `register-bitfield` toggle buttons, or the Inspector—alongside synchronized `Bit fields` tab editing, named byte-slice quick operations (`00` clear, `FF` set, `~` invert), modified-from-reset bit underline markers, `0`/`1`/arrow-key navigation, `W1C` clear action, and `RO` read-only write protection.
+- **Responsive table `ResizeObserver` windowing & sticky frozen column sync**. Attached `ResizeObserver` + filtered scroll clamping to the virtualized `Registers` scroll container so window, panel, density, and bit-dock resizes recalculate visible rows immediately without requiring a scroll event; synchronized `.ip-sticky-col` background states across hover, selection, and focus; and scaled table `minWidth` dynamically from active columns.
+- **Version alignment to `0.18.2`** across `package.json`, `atlases/catalog.json`, `atlases/package.json`, `Workbench.tsx`, `build-pages-bundle.mjs`, the 21 separated atlas bundles (`atlases/dist/*`), Playwright & SSR regression tests, and generated Glean/plugin manifests.
+
 ## v0.18.1 · `vscode-rich` (`1.152.0`) screenshot refresh, hardened capture routes & suite version alignment
 
 - **Refreshed `v0130-atlas-*.png` captures from `sotanomy/vscode-rich` (`1.152.0`)** (#257, #258). Updated `tools/docs/update-v0130-screenshots.mjs` for split routes (`/atlases/primitives/`, `/atlases/tree/`) and added explicit HTTP `200` assertions before `page.screenshot(...)`.

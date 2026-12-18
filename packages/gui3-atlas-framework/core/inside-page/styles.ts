@@ -79,6 +79,11 @@ export const PAGE_CSS = `
   font: inherit; white-space: nowrap; cursor: pointer; flex: 0 0 auto;
 }
 .ip-btn.ip-primary { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+.ip-btn.ip-toggle[aria-pressed="true"] {
+  background: var(--vscode-inputOption-activeBackground);
+  border-color: var(--vscode-inputOption-activeBorder);
+  color: var(--vscode-inputOption-activeForeground, var(--vscode-foreground));
+}
 .ip-btn:disabled { opacity: 0.5; cursor: default; }
 .ip-btn.ip-dialog-btn { min-width: var(--ip-layout-dialog-button-min-width); }
 
@@ -129,28 +134,111 @@ export const PAGE_CSS = `
 .ip-error { font-size: var(--ip-type-font-size-small); color: var(--vscode-errorForeground); grid-column: 2; display: flex; gap: var(--ip-layout-space-2); align-items: center; }
 
 /* Data grid. */
-.ip-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ip-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
 .ip-table th {
   position: sticky; top: 0; z-index: var(--ip-layer-z-sticky);
-  height: var(--ip-density-table-header-height); padding: 0 var(--ip-layout-space-4);
-  background: var(--vscode-editor-background); border-bottom: var(--ip-layout-border-width) solid var(--ip-border);
+  height: var(--ip-density-table-header-height); padding: 0 var(--ip-layout-space-4); vertical-align: middle; line-height: 1;
+  background: var(--vscode-editor-background); border-bottom: 0;
+  box-shadow: inset 0 calc(-1 * var(--ip-layout-border-width)) 0 var(--ip-border);
   font-weight: 600; font-size: var(--ip-type-font-size-small); text-align: left; white-space: nowrap;
 }
 .ip-table th.ip-num { text-align: right; }
-.ip-table th button { all: unset; display: inline-flex; gap: var(--ip-layout-space-2); align-items: center; cursor: pointer; }
+.ip-table th button { all: unset; display: inline-flex; gap: var(--ip-layout-space-2); align-items: center; vertical-align: middle; line-height: 1; cursor: pointer; }
 .ip-table th button:focus-visible { outline: var(--ip-layout-focus-width) solid var(--ip-focus); }
-.ip-table td { height: var(--ip-density-table-row-height); padding: 0 var(--ip-layout-space-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ip-table td { height: var(--ip-density-table-row-height); padding: 0 var(--ip-layout-space-4); vertical-align: middle; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ip-table tbody tr { cursor: default; }
 .ip-table tbody tr:hover { background: var(--vscode-list-hoverBackground); }
 .ip-table tbody tr[aria-selected="true"] { background: var(--vscode-list-inactiveSelectionBackground); }
 .ip-table:focus-within tbody tr[aria-selected="true"], .ip-table:focus tbody tr[aria-selected="true"] { background: var(--vscode-list-activeSelectionBackground); color: var(--vscode-list-activeSelectionForeground); }
 .ip-table tbody tr.ip-active { outline: var(--ip-layout-border-width) solid var(--vscode-list-focusOutline, var(--ip-focus)); outline-offset: -1px; }
+.ip-table .ip-sticky-col { position: sticky; left: 0; z-index: var(--ip-layer-z-sticky); background: var(--vscode-editor-background); }
+.ip-table thead .ip-sticky-col { z-index: calc(var(--ip-layer-z-sticky) + 1); }
+.ip-table tbody tr:hover .ip-sticky-col { background: var(--vscode-list-hoverBackground); }
+.ip-table tbody tr[aria-selected="true"] .ip-sticky-col { background: var(--vscode-list-inactiveSelectionBackground); }
+.ip-table:focus-within tbody tr[aria-selected="true"] .ip-sticky-col, .ip-table:focus tbody tr[aria-selected="true"] .ip-sticky-col { background: var(--vscode-list-activeSelectionBackground); }
 .ip-unit { color: var(--ip-muted); margin-left: var(--ip-layout-space-2); }
 /* A link that is a row's action keeps the 24 px pointer target (WCAG 2.5.8), even when its column is narrow. */
 .ip-table td > a { display: block; overflow: hidden; text-overflow: ellipsis; line-height: var(--ip-density-table-row-height); }
 .ip-row > a { display: inline-flex; align-items: center; min-height: var(--ip-density-action-target-size); }
 /* Secondary text on a selected row takes the row's own colour: description grey is under 4.5:1 on a selection background. */
 :is(.ip-page, .ip-tokens) [aria-selected="true"] :is(.ip-count, .ip-muted, .ip-unit) { color: inherit; }
+
+/* Fixed-cell hardware bit manipulation matrix (32 -> 2x16 -> 4x8 -> 8x4 binary wrap, never stretching cells). */
+.ip-bitdock {
+  flex: 0 0 auto; display: flex; flex-direction: column; min-width: 0; max-height: 45%;
+  border-top: var(--ip-layout-border-width) solid var(--ip-border);
+  background: var(--vscode-sideBar-background, var(--vscode-editor-background));
+}
+.ip-bitdock-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--ip-layout-space-2);
+  min-height: var(--ip-density-control-height);
+  padding: var(--ip-layout-space-2) var(--ip-layout-space-4);
+  border-bottom: var(--ip-layout-border-width) solid var(--ip-border);
+}
+.ip-bitdock-body { padding: var(--ip-layout-space-3) var(--ip-layout-space-4); overflow: auto; min-height: 0; }
+.ip-bitgrid { display: flex; flex-wrap: wrap; gap: var(--ip-layout-space-3); align-items: flex-start; min-width: 0; }
+.ip-bithalf { display: flex; flex-wrap: wrap; gap: var(--ip-layout-space-3); align-items: flex-start; flex: 0 0 auto; max-width: 100%; min-width: 0; }
+.ip-bitbyte {
+  flex: 0 0 auto; max-width: 100%; min-width: 0;
+  display: flex; flex-direction: column; gap: var(--ip-layout-space-2);
+  padding: var(--ip-layout-space-2) var(--ip-layout-space-3);
+  border: var(--ip-layout-border-width) solid var(--ip-widget-border);
+  border-radius: var(--ip-layout-radius-control);
+  background: var(--vscode-editor-background);
+}
+.ip-bitbyte-head {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--ip-layout-space-2);
+  font-size: var(--ip-type-font-size-small);
+}
+.ip-bitbyte-title { font-weight: 600; font-family: var(--ip-type-font-mono); white-space: nowrap; }
+.ip-bitlanes { display: flex; flex-wrap: wrap; gap: var(--ip-layout-space-2); align-items: flex-end; min-width: 0; }
+.ip-bitnibble { display: inline-flex; align-items: flex-end; gap: var(--ip-layout-space-1); flex: 0 0 auto; }
+.ip-bitcell {
+  display: flex; flex-direction: column; align-items: center; gap: var(--ip-layout-space-1);
+  flex: 0 0 var(--ip-density-action-target-size); width: var(--ip-density-action-target-size);
+}
+.ip-bitidx {
+  font-family: var(--ip-type-font-mono); font-size: var(--ip-type-font-size-small);
+  line-height: 1; color: var(--ip-muted); font-variant-numeric: tabular-nums; user-select: none;
+}
+.ip-bitbtn {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: var(--ip-density-action-target-size); height: var(--ip-density-action-target-size);
+  padding: 0; border: var(--ip-layout-border-width) solid var(--ip-widget-border);
+  border-radius: var(--ip-layout-radius-control);
+  background: transparent; color: var(--vscode-foreground);
+  font-family: var(--ip-type-font-mono); font-size: var(--ip-type-font-size-small); font-weight: 400;
+  font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.ip-bitbtn:hover:not(:disabled) { background: var(--vscode-toolbar-hoverBackground); }
+.ip-bitbtn[aria-pressed="true"] {
+  background: var(--vscode-inputOption-activeBackground);
+  border-color: var(--vscode-inputOption-activeBorder);
+  color: var(--vscode-inputOption-activeForeground, var(--vscode-foreground));
+  font-weight: 600;
+}
+.ip-bitbtn[data-dirty="true"] {
+  box-shadow: inset 0 -2px 0 var(--vscode-notificationsWarningIcon-foreground);
+}
+.ip-bitbtn:disabled { opacity: 0.45; cursor: default; }
+.ip-bitchip {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ip-layout-space-1); flex: 0 0 auto;
+  min-width: var(--ip-density-action-target-size); height: var(--ip-density-action-target-size);
+  padding: 0 var(--ip-layout-space-2);
+  border: var(--ip-layout-border-width) solid var(--ip-widget-border);
+  border-radius: var(--ip-layout-radius-control);
+  background: transparent; color: var(--vscode-foreground);
+  font-family: var(--ip-type-font-mono); font-size: var(--ip-type-font-size-small); font-weight: 400;
+  cursor: pointer; white-space: nowrap;
+}
+.ip-bitchip:hover:not(:disabled) { background: var(--vscode-toolbar-hoverBackground); }
+.ip-bitchip[aria-pressed="true"] {
+  background: var(--vscode-inputOption-activeBackground);
+  border-color: var(--vscode-inputOption-activeBorder);
+  color: var(--vscode-inputOption-activeForeground, var(--vscode-foreground));
+  font-weight: 600;
+}
+.ip-bitchip:disabled { opacity: 0.45; cursor: default; }
 
 /* Lists and trees. */
 .ip-list { list-style: none; margin: 0; padding: 0; outline: none; }

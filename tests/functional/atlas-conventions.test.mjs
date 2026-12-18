@@ -154,6 +154,23 @@ test("Atlas 01 is a vscode-rich Icon Explorer using symbol-color on Activity Bar
   assert.doesNotMatch(iconsApp, /activityItems=\{EDITOR_TABS/, "does not categorize icons or editor tabs on the Activity Bar");
 });
 
+test("Atlas 03 Table (atlas-02) uses ResizeObserver viewport sizing, fixed-cell power-of-two bit matrix, and inline + tab bit toggles", () => {
+  const tableApp = readFileSync(join(root, "atlases/apps/atlas-02-table-and-csr-regmap/src/App.tsx"), "utf8");
+  const insideCss = readFileSync(join(root, "packages/gui3-atlas-framework/core/inside-page/styles.ts"), "utf8");
+
+  assert.match(tableApp, /new ResizeObserver\(/, "tracks table scroll viewport resizes via ResizeObserver");
+  assert.doesNotMatch(tableApp, /aria-label=\{`Bits \$\{startBit\}/, "never stretches 16 bit cells across a 100%-width fixed table");
+  assert.match(tableApp, /className="ip-bitdock"/, "renders collapsible inline bit manipulation dock inside the Registers table view");
+  assert.match(tableApp, /aria-label="Toggle bit manipulation panel \(B\)"/, "provides toolbar toggle button and keyboard shortcut B for bit manipulation");
+  assert.match(tableApp, /Toggle bit manipulation for \$\{row\.name\}/, "provides per-row bit manipulation toggle button in the register table");
+  assert.match(tableApp, /if \(row\.access === 'RO'\) return;/, "guards RO registers against bit and hex writes");
+  assert.match(tableApp, /applySliceOp\(sl, 'invert'\)/, "supports named byte-slice clear/set/invert operations");
+
+  assert.match(insideCss, /\.ip-bitcell\s*\{[\s\S]*?flex:\s*0 0 var\(--ip-density-action-target-size\)/, "locks bit cells to fixed action-target width so resizing never expands them");
+  assert.match(insideCss, /\.ip-bithalf\s*\{/, "wraps 32 bits cleanly along power-of-two half-word boundaries");
+  assert.match(insideCss, /\.ip-table \.ip-sticky-col\s*\{/, "synchronizes sticky frozen column background across hover, selection, and focus");
+});
+
 test("Atlases build from richCoreContract (sotanomy/vscode-rich 1.152.0) and expose all 4 canonical Activity Bar Label conventions", () => {
   const contract = readFileSync(join(root, "packages/gui3-atlas-framework/core/richCoreContract.ts"), "utf8");
   assert.match(contract, /hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1/, "pins vscode-rich chrome Hardpoint seam");

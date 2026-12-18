@@ -153,7 +153,7 @@ export default function App() {
               label: 'GUI3 React Atlases on vscode-rich',
               badge: 21,
               items: [
-                { id: 'dual-mode', label: '21 Separated React Atlases', icon: 'extensions', badge: 'v0.18.1' },
+                { id: 'dual-mode', label: '21 Separated React Atlases', icon: 'extensions', badge: 'v0.18.2' },
               ],
             },
           ],
