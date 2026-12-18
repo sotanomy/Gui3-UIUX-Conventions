@@ -1,6 +1,6 @@
 # Aesthetic rules
 
-A GUI3 view should look as if it shipped with VS Code. Code-OSS 1.140 is the source of truth for every size, corner, weight and colour role. Other design systems fill only what VS Code leaves open, and their values are translated onto VS Code's before use. Each rule below names the VS Code value it follows, the outside source that agrees or adds to it, and how to check it.
+A GUI3 view should look as if it shipped with VS Code. [`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich) (`1.152.0`) is the single source of truth for the workbench chrome, Hardpoint seams, the 462 pure upstream `--vscode-*` colour tokens (`tokens.manifest.json`, zero custom tokens), `@vscode/codicons` and VS Code's size registry (`baseSizes.ts`). Other design systems fill only what VS Code leaves open, and their values are translated onto VS Code's before use. Each rule below names the VS Code value it follows, the outside source that agrees or adds to it, and how to check it.
 
 The review items are the [Aesthetics group of the desktop checklist](pro-desktop-checklist.md#aesthetics-source-order). `npm run aesthetics` checks the literal values in atlas sources, and the browser suite checks the labeled Activity Bar's shape.
 
@@ -82,6 +82,7 @@ The Code-OSS shell replica (`packages/gui3-atlas-framework/core/workbench.css` a
 
 ## Sources
 
+- [sotanomy/vscode-rich 1.152.0 · Workbench Hardpoint seams and 462-token manifest (Source of Truth)](https://github.com/sotanomy/vscode-rich)
 - [Code-OSS 1.140 size registry (baseSizes.ts)](https://github.com/microsoft/vscode/blob/07f806f999227108933c2e30515b26eecc1fda74/src/vs/platform/theme/common/sizes/baseSizes.ts)
 - [VS Code extension UX · Activity Bar](https://code.visualstudio.com/api/ux-guidelines/activity-bar)
 - [VS Code extension UX · Webviews](https://code.visualstudio.com/api/ux-guidelines/webviews)

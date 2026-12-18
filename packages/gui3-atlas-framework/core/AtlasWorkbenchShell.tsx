@@ -6,6 +6,7 @@ import type { ThemeId as WbThemeId } from '../workbench-1150/types';
 import { atlasCatalogEntry, GUI3_SUITE_VERSION, readBootParams } from './atlasNavigation';
 import { CoreIconStylesheet } from './CoreIcon';
 import { INSIDE_PAGE_CSS } from './inside-page';
+import { HostBridgeContext } from './richReactUi';
 import { useScrollableRegionFocus } from './scrollableRegions';
 import type {
   AtlasActivityItem,
@@ -15,6 +16,7 @@ import type {
   AtlasTreeGroup,
 } from './types';
 import {
+  type IVscodeRichHostBridge,
   type NativeTypeScriptSurfaceMount,
   VscodeRichNativeWorkbench,
   type VscodeRichMountSlots,
@@ -87,6 +89,7 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const shellRef = useRef<VscodeRichNativeWorkbench | null>(null);
   const [slots, setSlots] = useState<VscodeRichMountSlots | null>(null);
+  const [hostBridge, setHostBridge] = useState<IVscodeRichHostBridge | undefined>(undefined);
 
   // Preserve railFamilies contract for customSidebarContainers callers (ClickUp/Slack Side Bar family swapping)
   const ownFamilies = Boolean(props.sidebarContainers);
@@ -153,9 +156,11 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
     const instance = new VscodeRichNativeWorkbench(hostRef.current, descriptor);
     shellRef.current = instance;
     setSlots(instance.slots);
+    setHostBridge(instance.getBridge());
     return () => {
       shellRef.current = null;
       setSlots(null);
+      setHostBridge(undefined);
       instance.dispose();
     };
     // Mount native vscode-rich DOM shell once; subsequent prop updates mutate DOM imperatively via updateDescriptor
@@ -168,35 +173,56 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
 
   // Node SSR fallback for `npm run verify:atlas-render` (`typeof document === 'undefined'`)
   if (typeof document === 'undefined') {
+    const ssrBridge = {
+      surfaceId: props.atlasId,
+      targetTier: 'core-dom' as const,
+      isDevHmr: false,
+      isMotionReduced: false,
+      runCommand: async () => undefined,
+      showQuickPick: async (items: readonly string[]) => items[0],
+      getConfiguration: <T,>(_k: string, fallback: T) => fallback,
+      onDidChangeConfiguration: () => ({ dispose: () => {} }),
+      getThemeKind: () => 'dark' as const,
+      onDidChangeTheme: () => ({ dispose: () => {} }),
+      getState: (_k: string, fb?: string) => fb,
+      setState: () => {},
+      setDirty: () => {},
+      setAppMode: () => {},
+      mountCodeEditor: () => ({ getValue: () => '', setValue: () => {}, focus: () => {}, dispose: () => {} }),
+      announceAria: () => {},
+      logError: () => {},
+    };
     return (
-      <div
-        className="monaco-workbench vscode-rich-core"
-        data-vscode-rich-core="1.152.0"
-        data-shell-architecture="native-dom-chrome+react-editor-page"
-        data-custom-containers={railFamilies ? 'customSidebarContainers={railFamilies}' : undefined}
-      >
-        <CoreIconStylesheet />
-        <style id="gui3-inside-page">{INSIDE_PAGE_CSS}</style>
-        <aside
-          id="workbench.parts.activitybar"
-          className={`part activitybar left${showLabels ? ' labeled' : ''}`}
-          hidden={!showActivityBar}
+      <HostBridgeContext.Provider value={ssrBridge}>
+        <div
+          className="monaco-workbench vscode-rich-core"
+          data-vscode-rich-core="1.152.0"
+          data-shell-architecture="native-dom-chrome+react-editor-page"
+          data-custom-containers={railFamilies ? 'customSidebarContainers={railFamilies}' : undefined}
         >
-          {props.activityItems.map((it) => {
-            const rail = resolveActivityRailLabel(it.title ?? it.label ?? it.id, it.railLabel);
-            return (
-              <button key={it.id} type="button" data-activity-id={it.id} aria-label={rail.accessibleName}>
-                {showLabels && <span className="activity-label">{rail.label}</span>}
-              </button>
-            );
-          })}
-        </aside>
-        <main id="workbench.parts.editor" className="part editor">
-          <div className="rich-react-page-editor">
-            <div className="rich-react-surface-body">{props.renderTabContent(props.activeTabId)}</div>
-          </div>
-        </main>
-      </div>
+          <CoreIconStylesheet />
+          <style id="gui3-inside-page">{INSIDE_PAGE_CSS}</style>
+          <aside
+            id="workbench.parts.activitybar"
+            className={`part activitybar left${showLabels ? ' labeled' : ''}`}
+            hidden={!showActivityBar}
+          >
+            {props.activityItems.map((it) => {
+              const rail = resolveActivityRailLabel(it.title ?? it.label ?? it.id, it.railLabel);
+              return (
+                <button key={it.id} type="button" data-activity-id={it.id} aria-label={rail.accessibleName}>
+                  {showLabels && <span className="activity-label">{rail.label}</span>}
+                </button>
+              );
+            })}
+          </aside>
+          <main id="workbench.parts.editor" className="part editor">
+            <div className="rich-react-page-editor">
+              <div className="rich-react-surface-body">{props.renderTabContent(props.activeTabId)}</div>
+            </div>
+          </main>
+        </div>
+      </HostBridgeContext.Provider>
     );
   }
 
@@ -204,7 +230,7 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
   const notify = (msg: string) => shellRef.current?.notify(msg);
 
   return (
-    <>
+    <HostBridgeContext.Provider value={hostBridge}>
       <CoreIconStylesheet />
       <style id="gui3-inside-page">{INSIDE_PAGE_CSS}</style>
       {/* Native vscode-rich Vanilla TS/DOM Workbench Container (zero React VDOM on outer chrome) */}
@@ -221,7 +247,7 @@ export function AtlasWorkbenchShell(props: AtlasWorkbenchShellProps) {
       {slots && customSidebarContainerNode && createPortal(customSidebarContainerNode, slots.customSidebarBodySlot)}
       {slots && createPortal(<div className="ip-side ip-tokens" data-gui3-density="dense">{props.renderInspector(notify)}</div>, slots.inspectorBody)}
       {slots && activeBottom && createPortal(<div className="ip-side ip-tokens" data-gui3-density="dense">{activeBottom.render()}</div>, slots.panelBody)}
-    </>
+    </HostBridgeContext.Provider>
   );
 }
 

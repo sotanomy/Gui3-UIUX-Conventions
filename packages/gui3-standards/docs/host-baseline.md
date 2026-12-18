@@ -1,6 +1,6 @@
 # Code-OSS workbench baseline
 
-GUI3 uses Microsoft’s **1.140.0 classic workbench** as its desktop shell reference. All measurements below are CSS pixels at 100% zoom. A 24 px glyph is the icon’s rendering box. A 48 px action is the selectable region surrounding it. Keep these as separate values when checking a screenshot or measuring a rendered component. [Pinned upstream commit](https://github.com/microsoft/vscode/commit/07f806f999227108933c2e30515b26eecc1fda74)
+GUI3 uses **[`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich) (`1.152.0`)** (`microsoft/vscode@1.152.0` + Hardpoint patches `0001` and `0002`, locked in `config/vscode-rich-source-of-truth.json`) as its authoritative workbench source of truth, preserving classic vertical Code-OSS geometry when reversible rich options are off. All measurements below are CSS pixels at 100% zoom. A 24 px glyph is the icon’s rendering box. A 48 px action is the selectable region surrounding it. Keep these as separate values when checking a screenshot or measuring a rendered component. [Pinned upstream commit](https://github.com/microsoft/vscode/commit/07f806f999227108933c2e30515b26eecc1fda74)
 
 ## Geometry
 
