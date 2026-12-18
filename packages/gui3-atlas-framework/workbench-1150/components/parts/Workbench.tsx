@@ -2400,8 +2400,8 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
     host.setAttribute('role', 'application');
     host.setAttribute('aria-label', appAriaLabel);
     host.setAttribute('data-gui3-theme', effectiveThemeId);
-    host.setAttribute('data-gui3-version', '0.17.0');
-    host.setAttribute('data-gui3-host-baseline', '1.150.0');
+    host.setAttribute('data-gui3-version', '0.18.0');
+    host.setAttribute('data-gui3-host-baseline', '1.152.0');
     host.setAttribute('data-gui3-base', 'workbench-1150');
     // Apply all sovereign --gui3-wb-* size & theme variables directly onto #gui3-workbench
     for (const [k, v] of Object.entries(combinedRootStyle)) {
@@ -2699,8 +2699,8 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
     <div
       id="gui3-workbench"
       data-gui3-theme={effectiveThemeId}
-      data-gui3-version="0.17.0"
-      data-gui3-host-baseline="1.150.0"
+      data-gui3-version="0.18.0"
+      data-gui3-host-baseline="1.152.0"
       data-gui3-base="workbench-1150"
       role="application"
       aria-label={appAriaLabel}

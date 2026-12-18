@@ -1,6 +1,6 @@
 # GUI3 workbench view standard
 
-The classic vertical Code-OSS shell anchors a GUI3 engineering studio. A user can move from a file tree to a register table or a waveform inspector without relearning navigation or losing the current selection. The editor owns the engineering task. Chrome gives the user a place to switch tasks, recover context and act on the selected object.
+The [`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich) (`1.152.0`) native TypeScript workbench anchors every GUI3 engineering studio and serves as the single source of truth for outer workbench chrome, `workbench.activityBar.showLabels`, `workbench.sideBar.richTitle`, dual React 19 / TypeScript `IHostBridge` surfaces and the 462 pure `--vscode-*` theme tokens. A user can move from a file tree to a register table or a waveform inspector without relearning navigation or losing the current selection. The editor owns the engineering task. Chrome gives the user a place to switch tasks, recover context and act on the selected object.
 
 Review an implemented view using the [professional desktop checklist](pro-desktop-checklist.md). It includes concrete checks for button hierarchy, data density, split panes, focus, touch input and recovery from failed writes.
 

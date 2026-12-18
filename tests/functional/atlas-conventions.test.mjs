@@ -158,7 +158,7 @@ test("Atlases build from richCoreContract (sotanomy/vscode-rich 1.152.0) and exp
   const contract = readFileSync(join(root, "packages/gui3-atlas-framework/core/richCoreContract.ts"), "utf8");
   assert.match(contract, /hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1/, "pins vscode-rich chrome Hardpoint seam");
   assert.match(contract, /9c758c32e8ff3647fde57bd33f98c93e941119ea99d171b7e6adb84137105ece/, "pins patch 0001 SHA-256");
-  assert.match(contract, /434f3053e7ba424449a6fbe6d60dfc59de9face65cf63ef5e668435bcd4d5afa/, "pins patch 0002 SHA-256");
+  assert.match(contract, /717dfb336d876d892b87b1876a9afaeef484eb5c7415c5eb3ce9dea7d1965208/, "pins patch 0002 SHA-256");
   assert.match(contract, /ACTIVITY_BAR_SHOW_LABELS:\s*'workbench\.activityBar\.showLabels'/, "exports LayoutSettings.ACTIVITY_BAR_SHOW_LABELS");
 
   const shell = readFileSync(join(root, "packages/gui3-atlas-framework/core/richNativeShell.ts"), "utf8");

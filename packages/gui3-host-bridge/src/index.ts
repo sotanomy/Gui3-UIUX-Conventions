@@ -11,4 +11,4 @@ export type { PaneProps, PaneWidthClass } from "./adapters.js";
 export { gui3Scope, scopeCss } from "./scope-css.js";
 export { createMockHost } from "./mock-host.js";
 export type { MockHost } from "./mock-host.js";
-export const CODE_OSS_BASELINE = "1.140.0" as const;
+export const CODE_OSS_BASELINE = "1.152.0" as const;

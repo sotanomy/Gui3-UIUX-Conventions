@@ -1,11 +1,19 @@
-# GUI3 UI/UX Conventions — `v0.17.0`
+# GUI3 UI/UX Conventions — `v0.18.0`
 
-[![Release v0.17.0](https://img.shields.io/badge/release-v0.17.0-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.17.0)
+[![Release v0.18.0](https://img.shields.io/badge/release-v0.18.0-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.18.0)
+[![Source of Truth: vscode-rich 1.152.0](https://img.shields.io/badge/Source%20of%20Truth-sotanomy%2Fvscode--rich%201.152.0-0078d4)](https://github.com/sotanomy/vscode-rich)
 [![Live GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-21%20atlases-16825d)](https://sotanomy.github.io/Gui3-UIUX-Conventions/)
 [![Monorepo Layout](https://img.shields.io/badge/Root%20Layout-10%20directories-0969da)](./docs/repository-layout.md)
 [![Inside pages](https://img.shields.io/badge/Inside%20pages-one%20standard-6f42c1)](./packages/gui3-standards/docs/inside-pages.md)
 
-GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 `@gui3/*` packages and 21 separate atlases. Each atlas is its own Vite + React + TypeScript app under `atlases/apps/*`, built into one offline HTML file under `atlases/dist/`, and mounted in the same VS Code 1.150.0 workbench (`@gui3/atlas-framework/workbench-1150`).
+GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 `@gui3/*` packages and 21 separate atlases. **[`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich) (`1.152.0`) is the single source of truth** for GUI3's workbench chrome, Hardpoint seams (`0001` & `0002`), the `462` pure upstream `--vscode-*` colour tokens (`0` custom tokens), `@vscode/codicons` and `@vscode-rich/react-ui`'s `IHostBridge`, mechanically synchronized and enforced via [`config/vscode-rich-source-of-truth.json`](./config/vscode-rich-source-of-truth.json) (`npm run verify:vscode-rich`). Each atlas is its own Vite + React 19 + TypeScript app under `atlases/apps/*`, built into one offline HTML file under `atlases/dist/`, and supports both React 19 portals and imperative VS Code TypeScript `Disposable` widgets inside every view and editor page.
+
+## What changed in v0.18.0
+
+- **`sotanomy/vscode-rich` (`1.152.0`) locked as the single source of truth.** [`config/vscode-rich-source-of-truth.json`](./config/vscode-rich-source-of-truth.json) and `npm run sync:vscode-rich` / `npm run verify:vscode-rich` bind `@gui3/atlas-framework`, `@gui3/workbench`, `@gui3/host-bridge` and `@gui3/standards` directly to [`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich): Hardpoint `0001` (`hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1`), Hardpoint `0002` (`hp:vscode-enterprise-react-tiers-and-diagnostics@v2`), `richTokenManifest.json` (`462` pure upstream `--vscode-*` tokens, `0` custom `--vscode-vscodeRich-*` tokens) and `richReactUi.tsx` (`HostBridgeContext`, `useHostBridge`, `useThemeTokens`, `NativeWidgetSlot`, `NativeMonacoEditor`, `WorkbenchErrorBoundary`). Every `var(--vscode-*)` reference across `@gui3/atlas-framework/core` and all 21 `atlases/apps/*` is audited against the 462-token manifest in `npm test`.
+- **Native `vscode-rich` outer DOM chrome + dual React 19 / TypeScript inside surfaces across all 21 atlases.** Every separated atlas mounts the native `sotanomy/vscode-rich` TypeScript outer workbench chrome (`Title Bar`, `Activity Bar`, `Primary Side Bar`, `Tabs`, `Breadcrumbs`, `Bottom Panel`, `Auxiliary Bar` and `Status Bar`) with zero React virtual DOM on the outer frame, while every inside view (`.pane-body`) and editor page (`.rich-react-surface-body`) mounts either a React 19 tree or an original VS Code TypeScript `(container, bridge) => IDisposable` surface (`Atlas 00b · Workbench Base` switches live between both modes and also serves the `?layout=ide` views, including `?layout=ide&view=nested`).
+- **Canonical VS Code Activity Bar label controls and stock `vscode.dev` Title Bar.** `workbench.activityBar.showLabels` toggles from all four canonical VS Code entry points: right-clicking the Activity Bar (`Show Activity Bar Labels`), Application Menu (`≡`) > `View > Appearance`, the top-right `Customize Layout...` dialog, and Command Palette (`F1` / `Ctrl+Shift+P` / `Ctrl+K` > `View: Toggle Activity Bar Labels`, plus `?labels=1|0`), with zero custom non-standard buttons added to the Title Bar.
+- **`vscode-rich` Icon Explorer (`Atlas 01 · Icons`).** Rebuilt as a dedicated React 19 Icon Explorer modeled after VS Code's File Explorer, with `symbol-color`, `search` and `icon-subset-bag` on the Activity Bar, expandable category folders containing `<slug>.icon` leaf nodes in the Primary Side Bar tree, and a split `16 × 16` (`1200 UPM`) vector grid loupe paired with six authentic `12 px`–`36 px` VS Code host context cards.
 
 ## What changed in v0.17.0
 
@@ -31,12 +39,12 @@ GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 
 | Directory | Responsibility | Key contents |
 | :--- | :--- | :--- |
 | `atlases/` | 21 separate atlases | `atlases/catalog.json`, `atlases/apps/*`, `atlases/dist/*.html`, `atlases/scripts/`, `atlases/site/` |
-| `packages/` | 23 `@gui3/*` packages | `@gui3/atlas-framework` (workbench base and inside-page kit), `@gui3/icons`, `@gui3/table`, `@gui3/containers`, `@gui3/charts`, ... |
+| `packages/` | 23 `@gui3/*` packages | `@gui3/atlas-framework` (`vscode-rich` core, `richReactUi` and inside-page kit), `@gui3/icons`, `@gui3/table`, `@gui3/containers`, `@gui3/charts`, ... |
 | `catalogs/` | UI container catalog | `catalogs/uiux-containers/` (727 adopted containers, 29 N07 shells) |
-| `tools/` | Build, layout, Pages, governance and RAG tools | `tools/build/`, `tools/repository/`, `tools/pages/`, `tools/governance/`, `tools/rag/` |
+| `tools/` | Build, layout, Pages, governance and RAG tools | `tools/build/`, `tools/repository/sync-vscode-rich.mjs`, `tools/pages/`, `tools/governance/`, `tools/rag/` |
 | `tests/` | Functional, multi-agent, QA and tooling tests | `tests/functional/`, `tests/qa/`, `tests/multiagent/`, `tests/tooling/` |
 | `docs/` | Architecture docs, specs and captures | `docs/repository-layout.md`, `docs/specs/`, `docs/assets/screenshots/` |
-| `config/` | Manifests and catalog index | `config/package-catalog.json`, `config/release-manifest.json` |
+| `config/` | Manifests, SSOT lock and catalog index | `config/vscode-rich-source-of-truth.json`, `config/atlas-cowork.json`, `config/package-catalog.json` |
 | `plans/` | `github-multiagent-plugin` plans | `plans/*.plan.json` |
 | `receipts/` | Release and QA verification records | `receipts/*.json` |
 | `archive/` | Quarantined heritage trees | `archive/compatibility/`, historical `r1..r5` folders |
@@ -48,8 +56,8 @@ Live at [https://sotanomy.github.io/Gui3-UIUX-Conventions/](https://sotanomy.git
 | No. | Atlas | Package | Bundle (`atlases/dist/`) | What it shows |
 | :--- | :--- | :--- | :--- | :--- |
 | 00 | [Suite Directory](https://sotanomy.github.io/Gui3-UIUX-Conventions/) | `@gui3/gallery` 0.13.0 | `index.html` | Lists and opens every atlas, read from `atlases/catalog.json` |
-| 00b | [Workbench Base](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/workbench-1150/) | `@gui3/atlas-framework` 0.13.0 | `Atlas-Gui3-Workbench-1150-Base.html` | The bare VS Code 1.150.0 workbench every atlas is mounted in |
-| 01 | [Icons](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/icons/) | `@gui3/icons` 6.6.0 | `Atlas-Gui3-Icons.html` | 1,300 Codicons with search, optical sizes, 10 Silicon/EDA fixtures and subset export |
+| 00b | [Workbench Base](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/workbench-1150/) | `@gui3/atlas-framework` 0.13.0 | `Atlas-Gui3-Workbench-1150-Base.html` | Dual React 19 & original TypeScript `vscode-rich` 1.152.0 core shell, plus `?layout=ide` views |
+| 01 | [Icons](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/icons/) | `@gui3/icons` 6.6.0 | `Atlas-Gui3-Icons.html` | 1,300-glyph React 19 `vscode-rich` Icon Explorer tree, `16×16` vector loupe, 6 `12px–36px` host context cards and subset export |
 | 02 | [Product Icons](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/product-icons/) | `@gui3/product-icons` 6.6.0 | `Atlas-Gui3-Product-Icons.html` | Product-icon theme slots and the generated theme JSON |
 | 03 | [Table](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/table/) | `@gui3/table` 0.13.0 | `Atlas-Gui3-Table.html` | 1,024-row virtualized CSR register map, bit fields and inline hex edit |
 | 04 | [UI Containers](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/ui-containers/) | `@gui3/containers` 0.13.0 | `Atlas-Gui3-UI-Containers.html` | 727 adopted UIC-* containers, the workbench structure map and 29 N07 shells |
@@ -105,12 +113,14 @@ These captures are of the v0.13.0 builds and still show the older page layout; t
 
 ```bash
 npm ci
+npm run verify:vscode-rich                                   # Enforce sotanomy/vscode-rich@1.152.0 SSOT seams & 462-token purity
+npm run sync:vscode-rich -- --from ../vscode-rich            # Re-sync lockfile, token manifest & seam digests from sotanomy/vscode-rich
 npm run verify:layout                                        # Enforce the 10-directory root layout
-npm test                                                     # Source checks, including the atlas conventions test
+npm test                                                     # Source checks, SSOT check and atlas conventions tests
 npm run verify:atlas-render                                  # Render every tab of every atlas in Node
 npm run check                                                # Lint + Typecheck + GUI3-LAW-001..010 check-laws
 npm run build:pages                                          # Builds unified _site/ (/ = Suite Directory + /atlases/* + /legacy-workbench/)
-npm run verify:separated-atlases                               # Chromium + Firefox + axe-core WCAG 2.2 AA (0 violations, 0 ratchets)
+npm run verify:separated-atlases                             # Chromium + Firefox + axe-core WCAG 2.2 AA (0 violations, 0 ratchets)
 node tools/docs/update-v0130-screenshots.mjs --verify       # Verifies the 9 committed atlas captures above
 python3 -m tools.build --verify-reproducible                 # 2x bit-identical SHA-256 across all 23 @gui3/* package tarballs
 ```
