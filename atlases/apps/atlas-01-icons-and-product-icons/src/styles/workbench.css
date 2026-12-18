@@ -1,5 +1,5 @@
 /* Atlas 01 only. The shared workbench and glyph rules come from packages/gui3-atlas-framework/core/workbench.css;
-   page classes and tokens from the inside-page kit. Colors here are theme variables only. */
+   page classes and tokens from the inside-page kit. Colors here are theme variables only (--vscode-* / --gui3-wb-*). */
 
 /* Glyph grid: one cell per glyph, ruled like a font viewer. */
 .a01-grid {
@@ -25,21 +25,145 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  cursor: default;
+  cursor: pointer;
 }
-.a01-tile:hover { background: var(--gui3-wb-list-hoverBackground); }
+.a01-tile:hover { background: var(--vscode-list-hoverBackground, var(--gui3-wb-list-hoverBackground)); }
 .a01-tile[aria-pressed="true"] {
-  background: var(--gui3-wb-list-activeSelectionBackground);
-  color: var(--gui3-wb-list-activeSelectionForeground);
+  background: var(--vscode-list-activeSelectionBackground, var(--gui3-wb-list-activeSelectionBackground));
+  color: var(--vscode-list-activeSelectionForeground, var(--gui3-wb-list-activeSelectionForeground));
 }
 .a01-tile > .ip-small { max-width: 100%; }
 .a01-mark { position: absolute; top: var(--ip-layout-space-1); left: var(--ip-layout-space-2); }
 .a01-star { position: absolute; top: var(--ip-layout-space-1); right: var(--ip-layout-space-2); }
-.a01-pixels .a01-tile {
+.a01-pixels .a01-tile,
+.a01-pixel-bg {
   background-image:
     linear-gradient(to right, var(--ip-border) var(--ip-layout-border-width), transparent var(--ip-layout-border-width)),
     linear-gradient(to bottom, var(--ip-border) var(--ip-layout-border-width), transparent var(--ip-layout-border-width));
-  background-size: var(--ip-layout-space-4) var(--ip-layout-space-4);
+  background-size: var(--ip-layout-space-3) var(--ip-layout-space-3);
+}
+
+/* Optical scale table: unclipped row cells so 12px..36px glyphs render at true optical height */
+.a01-scale-table td,
+.a01-scale-table th.a01-scale-col {
+  text-align: center;
+  overflow: visible;
+}
+.a01-scale-table th.a01-scale-col {
+  height: auto;
+  padding: var(--ip-layout-space-1) var(--ip-layout-space-2);
+}
+.a01-scale-sub {
+  display: block;
+  font-weight: 400;
+}
+.a01-scale-table td {
+  height: auto;
+  padding-top: var(--ip-layout-space-2);
+  padding-bottom: var(--ip-layout-space-2);
+}
+
+/* Icon Info (<slug>.icon) Optical Workbench: Interactive 16x16 UPM Stage + 6 Authentic VS Code Host Slot Cards */
+.a01-workbench-split {
+  display: grid;
+  grid-template-columns: minmax(18ch, 24ch) minmax(0, 1fr);
+  gap: var(--ip-layout-space-4);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .a01-workbench-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.a01-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(24ch, 1fr));
+  gap: var(--ip-layout-space-3);
+}
+.a01-slot-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--ip-layout-space-2);
+  padding: var(--ip-layout-space-3);
+  border: var(--ip-layout-border-width) solid var(--ip-border);
+  border-radius: var(--ip-layout-radius-control);
+  background: var(--vscode-sideBar-background);
+  min-width: 0;
+}
+.a01-slot-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--ip-density-table-row-height) * 2);
+  padding: var(--ip-layout-space-2) var(--ip-layout-space-3);
+  border: var(--ip-layout-border-width) solid var(--ip-widget-border);
+  border-radius: var(--ip-layout-radius-control);
+  background: var(--vscode-editor-background);
+  gap: var(--ip-layout-space-3);
+}
+.a01-mock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ip-layout-space-1);
+  padding: var(--ip-layout-space-1) var(--ip-layout-space-2);
+  border-radius: var(--ip-layout-radius-control);
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+}
+.a01-mock-statusbar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ip-layout-space-2);
+  width: 100%;
+  padding: var(--ip-layout-space-1) var(--ip-layout-space-3);
+  border-radius: var(--ip-layout-radius-control);
+  background: var(--vscode-statusBar-background);
+  color: var(--vscode-statusBar-foreground);
+  border: var(--ip-layout-border-width) solid var(--vscode-statusBar-border, var(--ip-widget-border));
+}
+.a01-mock-treerow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ip-layout-space-2);
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--ip-layout-space-1) var(--ip-layout-space-2);
+  border-radius: var(--ip-layout-radius-control);
+  background: var(--vscode-list-inactiveSelectionBackground, var(--vscode-list-hoverBackground));
+  color: var(--vscode-foreground);
+  border: var(--ip-layout-border-width) solid var(--ip-widget-border);
+}
+.a01-mock-rail-labeled {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ip-layout-space-1);
+  padding: var(--ip-layout-space-2) var(--ip-layout-space-3);
+  border-radius: var(--ip-layout-radius-control);
+  background: var(--vscode-activityBar-background);
+  color: var(--vscode-activityBar-foreground);
+  border-left: var(--ip-layout-focus-width) solid var(--vscode-activityBar-activeBorder, var(--vscode-focusBorder));
+}
+.a01-mock-rail-stock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ip-layout-space-2) var(--ip-layout-space-3);
+  border-radius: var(--ip-layout-radius-control);
+  background: var(--vscode-activityBar-background);
+  color: var(--vscode-activityBar-foreground);
+  border-left: var(--ip-layout-focus-width) solid var(--vscode-activityBar-activeBorder, var(--vscode-focusBorder));
+}
+.a01-mock-hero-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ip-layout-space-1);
+  padding: var(--ip-layout-space-2);
+  border: var(--ip-layout-border-width) dashed var(--ip-widget-border);
+  border-radius: var(--ip-layout-radius-control);
 }
 
 /* Fixture specimens: a stage that hosts small working mock-ups. */
@@ -50,13 +174,13 @@
   padding: var(--ip-layout-space-5);
   border: var(--ip-layout-border-width) solid var(--ip-border);
   border-radius: var(--ip-layout-radius-control);
-  background: var(--gui3-wb-sideBar-background, var(--gui3-wb-editor-background));
+  background: var(--vscode-sideBar-background, var(--gui3-wb-sideBar-background));
 }
 .a01-stage .ip-btn[aria-pressed="true"],
 .a01-cell[aria-pressed="true"] {
-  background: var(--gui3-wb-inputOption-activeBackground);
-  border-color: var(--gui3-wb-inputOption-activeBorder);
-  color: var(--gui3-wb-inputOption-activeForeground, var(--gui3-wb-foreground));
+  background: var(--vscode-inputOption-activeBackground, var(--gui3-wb-inputOption-activeBackground));
+  border-color: var(--vscode-inputOption-activeBorder, var(--gui3-wb-inputOption-activeBorder));
+  color: var(--vscode-inputOption-activeForeground, var(--vscode-foreground));
 }
 .a01-cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(10ch, 1fr)); gap: var(--ip-layout-space-2); }
 .a01-cell {
@@ -70,18 +194,18 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  cursor: default;
+  cursor: pointer;
 }
 .a01-dark {
-  background: var(--gui3-wb-activityBar-background);
-  color: var(--gui3-wb-activityBar-foreground);
+  background: var(--vscode-activityBar-background, var(--gui3-wb-activityBar-background));
+  color: var(--vscode-activityBar-foreground, var(--gui3-wb-activityBar-foreground));
 }
 .a01-spine {
   writing-mode: vertical-rl;
   padding: var(--ip-layout-space-2) var(--ip-layout-space-1);
   border: var(--ip-layout-border-width) solid var(--ip-widget-border);
 }
-.a01-composing { text-decoration: underline wavy var(--gui3-wb-notificationsWarningIcon-foreground); }
+.a01-composing { text-decoration: underline wavy var(--vscode-notificationsWarningIcon-foreground, var(--gui3-wb-notificationsWarningIcon-foreground)); }
 
 /* Inspect Parts mode outlines every clickable part; the picked part is drawn in the warning color. */
 .a01-inspect [data-part] {
@@ -90,11 +214,11 @@
 }
 .a01-inspect [data-part].part-focused,
 .ip-table tbody tr.part-focused {
-  outline: var(--ip-layout-focus-width) solid var(--gui3-wb-notificationsWarningIcon-foreground);
+  outline: var(--ip-layout-focus-width) solid var(--vscode-notificationsWarningIcon-foreground, var(--gui3-wb-notificationsWarningIcon-foreground));
   outline-offset: calc(var(--ip-layout-border-width) * -1);
 }
 
-/* Pixel loupe in the inspector: square, as wide as the inspector allows. */
+/* Pixel loupe in the editor and inspector: 16x16 1200-UPM vector grid aligned 1-to-1 with 100cqi glyph em-box. */
 .a01-loupe {
   position: relative;
   width: 100%;
@@ -105,10 +229,12 @@
   justify-content: center;
   overflow: hidden;
   border: var(--ip-layout-border-width) solid var(--ip-border);
-  background: var(--gui3-wb-editor-background);
+  border-radius: var(--ip-layout-radius-control);
+  background: var(--vscode-editor-background);
   container-type: inline-size;
 }
 .a01-loupe > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.a01-loupe > .gui3-icon { --gui3-icon-px: 100cqi; }
-.a01-guide { stroke: var(--gui3-wb-textLink-foreground); }
-.a01-hover { fill: var(--gui3-wb-notificationsWarningIcon-foreground); stroke: var(--gui3-wb-notificationsWarningIcon-foreground); }
+.a01-loupe > .gui3-icon,
+.a01-loupe > .codicon.gui3-icon { --gui3-icon-px: 100cqi; }
+.a01-guide { stroke: var(--vscode-textLink-foreground, var(--gui3-wb-textLink-foreground)); }
+.a01-hover { fill: var(--vscode-notificationsWarningIcon-foreground); stroke: var(--vscode-notificationsWarningIcon-foreground); }

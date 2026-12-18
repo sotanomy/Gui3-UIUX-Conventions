@@ -36,10 +36,20 @@ export interface AtlasTreeLeaf {
   readonly id: string;
   readonly label: string;
   readonly icon: string;
+  /** Optional direct Unicode glyph character from @gui3/icons (1,300-glyph font) for File/Icon Explorer nodes. */
+  readonly glyphChar?: string;
   readonly tone?: IconTone;
   readonly badge?: string | number;
+  /** Optional right-aligned subtle metadata (e.g. codepoint `0xF6D0`) styled via `--vscode-descriptionForeground`. */
+  readonly detail?: string;
   readonly title?: string;
   readonly depth?: number;
+  /** Additional search terms matched when filtering the VS Code File Explorer tree. */
+  readonly searchText?: string;
+  /** Nested File Explorer children (renders expandable VS Code folder twistie + `--vscode-tree-indentGuidesStroke` guides). */
+  readonly children?: readonly AtlasTreeLeaf[];
+  /** Whether a folder node starts expanded on initial mount. */
+  readonly defaultExpanded?: boolean;
 }
 
 export interface AtlasTreeGroup {
@@ -47,6 +57,7 @@ export interface AtlasTreeGroup {
   readonly title?: string;
   readonly label?: string;
   readonly badge?: string | number;
+  readonly defaultCollapsed?: boolean;
   readonly items: readonly AtlasTreeLeaf[];
 }
 

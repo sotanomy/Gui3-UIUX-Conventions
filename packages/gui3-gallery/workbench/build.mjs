@@ -7,7 +7,9 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { build } from "esbuild";
+import { createRequire } from "node:module";
+const _req = createRequire(import.meta.url);
+const { build } = (() => { try { return _req("esbuild"); } catch { return createRequire("/opt/react-compiler/package.json")("esbuild"); } })();
 import { resolveWorkspace } from "./resolve-workspace.mjs";
 
 export { resolveWorkspace };
@@ -61,7 +63,7 @@ export async function buildGalleryWorkbench({ outDir = defaultOut } = {}) {
     entryPoints: [join(here, "main.tsx")], bundle: true, format: "iife", jsx: "automatic", platform: "browser", target: "es2022",
     minify: true, write: false, outdir: "out", legalComments: "none", plugins: [sourcePlugin], logLevel: "silent", absWorkingDir: packages,
     define: { "process.env.NODE_ENV": '"production"' }, loader: { ".woff2": "dataurl", ".ttf": "dataurl" },
-    nodePaths: [join(repoRoot, "node_modules")],
+    nodePaths: [join(repoRoot, "node_modules"), "/opt/react-compiler/node_modules"],
   });
   const js = result.outputFiles.find(f => f.path.endsWith(".js")).text;
   const css = result.outputFiles.find(f => f.path.endsWith(".css")).text + "\n" + iconCss();

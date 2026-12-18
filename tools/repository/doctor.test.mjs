@@ -234,14 +234,14 @@ test('never leaks credential values in text, JSON or CLI error output', () => {
 
 test('enforces version floors, supports archive checkouts without .git and probes Windows py -3 order', t => {
   assert.deepEqual(parseSemver('git version 2.47.1.windows.1'), [2, 47, 1]);
-  assert.equal(compareVersions('22.13.0', SUPPORTED_VERSIONS.node), 0);
-  assert.equal(compareVersions('22.12.9', SUPPORTED_VERSIONS.node), -1);
+  assert.equal(compareVersions('18.18.0', SUPPORTED_VERSIONS.node), 0);
+  assert.equal(compareVersions('18.17.9', SUPPORTED_VERSIONS.node), -1);
 
   const oldNode = runDoctor({
     repoRoot: root,
     env: {},
     platform: 'linux',
-    nodeVersion: '20.11.1',
+    nodeVersion: '16.20.2',
     spawn: mockHealthySpawn()
   });
   assert.equal(oldNode.ok, false);
@@ -263,7 +263,7 @@ test('enforces version floors, supports archive checkouts without .git and probe
     env: {},
     platform: 'linux',
     nodeVersion: '22.23.5',
-    spawn: mockHealthySpawn({ npmVersion: '9.9.4' })
+    spawn: mockHealthySpawn({ npmVersion: '8.19.4' })
   });
   assert.equal(oldNpm.ok, false);
   assert.equal(oldNpm.required.find(item => item.id === 'npm').ok, false);

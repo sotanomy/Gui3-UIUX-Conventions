@@ -394,6 +394,9 @@ def run_gate(root, *, which=shutil.which, runner=_run):
         if uses_pytest and which("pytest"):
             code, out = runner(["pytest", "-q"], root)
             results.append({"gate": "pytest", "status": "pass" if code in (0, 5) else "fail", "output": out})
+        elif (root / "tests/multiagent").is_dir():
+            code, out = runner([sys.executable, "-m", "unittest", "discover", "-s", "tests/multiagent"], root)
+            results.append({"gate": "unittest", "status": "pass" if code == 0 else "fail", "output": out})
         elif (root / "tests").is_dir():
             code, out = runner([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "."], root)
             results.append({"gate": "unittest", "status": "pass" if code == 0 else "fail", "output": out})

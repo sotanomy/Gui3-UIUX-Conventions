@@ -40,7 +40,11 @@ const ballot = (over = {}) => ({ item_id: "GUI3-ATLAS-19", seat: "SCH-ANTHROPIC-
 test("the contract names three seats, the CRE weights and a KPI for every gate", () => {
   assert.deepEqual(config.seats.map((s) => s.seat), ["SCH-ANTHROPIC-01", "SCH-OPENAI-01", "SCH-GOOGLE-01"]);
   assert.equal(config.review_axes.reduce((a, x) => a + x.weight, 0).toFixed(2), "1.00");
-  for (const gate of ["receipt", "ballot", "test", "journey", "laptop"]) assert.ok(config.kpis.some((k) => k.gate === gate), gate);
+  for (const gate of ["receipt", "ballot", "test", "journey", "cloud-ci", "cloud-browsers"]) assert.ok(config.kpis.some((k) => k.gate === gate), gate);
+  assert.equal(config.cloud_only, true);
+  assert.equal(config.local_laptop_allowed, false);
+  assert.equal(config.core_workbench, "sotanomy/vscode-rich@1.152.0");
+  assert.ok(!JSON.stringify(config).toLowerCase().includes("self-hosted laptop"));
   assert.match("GUI3-ATLAS-19", new RegExp(config.item_pattern));
   assert.doesNotMatch("atlas 19", new RegExp(config.item_pattern));
 });
@@ -118,4 +122,13 @@ test("the gate needs a complete PASS receipt for HEAD and ballots on that commit
   writeFileSync(join(ballots, "copilot.score.json"), "{}");
   assert.throws(() => evaluate(dir, "GUI3-ATLAS-19", config), /not the ballot file of a seat/);
   assert.throws(() => evaluate(dir, "atlas", config), /does not match/);
+});
+
+test("all GitHub Actions workflows default to ephemeral cloud runners (zero hardcoded self-hosted laptop bindings)", () => {
+  const wfDir = join(root, ".github/workflows");
+  for (const name of ["check.yml", "07-issue-uiux-test-and-screenshots.yml", "08-deploy-github-pages.yml", "release.yml"]) {
+    const yml = readFileSync(join(wfDir, name), "utf8");
+    assert.ok(/ubuntu-latest|matrix\.os/.test(yml), `${name} must default to ephemeral cloud runners`);
+    assert.ok(!/^\s*runs-on:\s*self-hosted\b/im.test(yml), `${name} must not hardcode self-hosted laptop runners`);
+  }
 });

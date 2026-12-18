@@ -17,7 +17,8 @@ body,
 }
 
 /* VS Code 1.150.0 Workbench Root + GUI3 Sovereign Token Aliasing (GUI3-LAW-009) */
-.monaco-workbench.gui3-root {
+.monaco-workbench.gui3-root,
+.monaco-workbench.vscode-rich-core {
   width: 100vw;
   height: 100vh;
   display: flex;
@@ -113,10 +114,12 @@ body,
   background: transparent;
 }
 
-/* @gui3/icons@6.5.2 Canonical Glyph Rules */
+/* @gui3/icons@6.6.0 Canonical Glyph Rules (specificity >= 0,3,0 to beat compiled.css .codicon[class*=codicon-]) */
 .codicon,
-.gui3-icon {
-  font-family: "AtlasCustomIcons", "codicon";
+.gui3-icon,
+.codicon.gui3-icon,
+.codicon[class*="codicon-"].gui3-icon {
+  font-family: "AtlasCustomIcons", "codicon" !important;
   font-style: normal;
   font-weight: normal;
   font-variant: normal;

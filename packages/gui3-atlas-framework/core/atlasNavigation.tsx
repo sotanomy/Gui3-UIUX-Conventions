@@ -75,6 +75,8 @@ export interface BootParams {
   readonly tab: string | null;
   /** `?labels=1` shows Activity Bar labels and `?labels=0` hides them; `null` keeps the atlas default. */
   readonly activityLabels: boolean | null;
+  /** `?activitybar=0` hides the Activity Bar for pure File Explorer mode; `?activitybar=1` shows it. */
+  readonly activityBarVisible: boolean | null;
 }
 
 export function readBootParams(defaultTheme: ThemeId = 'dark-2026'): BootParams {
@@ -86,6 +88,7 @@ export function readBootParams(defaultTheme: ThemeId = 'dark-2026'): BootParams 
       quickQuery: '',
       tab: null,
       activityLabels: null,
+      activityBarVisible: null,
     };
   }
   try {
@@ -103,7 +106,9 @@ export function readBootParams(defaultTheme: ThemeId = 'dark-2026'): BootParams 
     const tab = sp.get('tab');
     const rawLabels = sp.get('labels');
     const activityLabels = rawLabels === '1' ? true : rawLabels === '0' ? false : null;
-    return { themeId, uiStyle, quickOpen, quickQuery, tab, activityLabels };
+    const rawAb = sp.get('activitybar');
+    const activityBarVisible = rawAb === '1' ? true : rawAb === '0' ? false : null;
+    return { themeId, uiStyle, quickOpen, quickQuery, tab, activityLabels, activityBarVisible };
   } catch {
     return {
       themeId: defaultTheme,
@@ -112,6 +117,7 @@ export function readBootParams(defaultTheme: ThemeId = 'dark-2026'): BootParams 
       quickQuery: '',
       tab: null,
       activityLabels: null,
+      activityBarVisible: null,
     };
   }
 }
@@ -122,7 +128,7 @@ export function syncSovereignRootTheme(themeId: ThemeId) {
   if (el) {
     el.setAttribute('data-gui3-theme', themeId);
     el.setAttribute('data-gui3-version', GUI3_SUITE_VERSION);
-    el.setAttribute('data-gui3-host-baseline', '1.150.0');
+    el.setAttribute('data-gui3-host-baseline', '1.152.0');
   }
 }
 
@@ -162,7 +168,6 @@ export function resolveAtlasHref(
       baseHref = `./${target.subSlug}/`;
     }
   } else {
-    // Hosted at GitHub Pages Root `/` or `/Gui3-UIUX-Conventions/` or `/index.html`
     if (target.id === 'atlas-00') {
       baseHref = './';
     } else if (target.id === 'legacy-workbench') {
@@ -184,4 +189,3 @@ export function resolveAtlasHref(
   const qs = params.toString();
   return qs ? `${baseHref}?${qs}` : baseHref;
 }
-

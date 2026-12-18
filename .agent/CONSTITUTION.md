@@ -9,7 +9,7 @@ law is a HOLD: stop and record it in the slot output instead of weakening the ga
 
 GUI3 has exactly one shell: the React 19 workbench in `packages/gui3-gallery/workbench/`, built from
 `@gui3/atlas-framework` `AtlasFrame`, the `@gui3/containers` N07 two-level activity bar, the `@gui3/tree` explorer,
-`@gui3/icons` glyphs and `@gui3/host-bridge` editor hosting, inherited from Code-OSS 1.140.0. Every GitHub Pages route
+`@gui3/icons` glyphs and `@gui3/host-bridge` editor hosting, inherited from sotanomy/vscode-rich 1.152.0. Every GitHub Pages route
 (`/`, `/icons-atlas/`, `/patterns-atlas/`, `/workbench-reviewer/`, `/component-atlas/`, `/containers/`, `/forms-atlas/`,
 `/table-atlas/`, `/charts-atlas/`, `/tree-atlas/`, `/primitives-atlas/`, `/tokens-atlas/`, `/qa-conformance/`,
 `/standards/`) mounts `.gui3-root.g3af-frame` and only preselects an editor tab and explorer node. No breakout pages,
@@ -72,9 +72,8 @@ Gate: `node packages/gui3-workbench/scripts/seam-audit.mjs`, `node tools/governa
 Package names, package directory slugs, governed file names, `graph.json` keys, nodes and groups, `config/package-catalog.json`
 and everything under `atlases/site/` use GUI3 names only: zero `/(codeoss|vscode)/i` matches. N15 and N16 are `@gui3/host-bridge`
 and `@gui3/workbench`; the product icon theme is `@gui3/product-icons`. Upstream attribution lives only in
-`THIRD-PARTY-NOTICES.md` and `sbom/*.spdx.json`. The deployed Pages bundle is scrubbed at build time (CSS custom
-properties `--vscode-*` become `--gui3-host-*`, `codeoss.*` command ids become `gui3.*`) and the build fails on any
-remaining match. Vendored upstream atlas source kits listed in `tools/governance/sovereign-names.mjs` keep their internal
+`THIRD-PARTY-NOTICES.md` and `sbom/*.spdx.json`. Package and directory names stay under `@gui3/*` (no `codeoss` identifiers), while built Atlases and Pages preserve
+genuine core `--vscode-*` UI/UX CSS tokens and `vscode-rich` native workbench chrome hosting React 19 inside-pages. Vendored upstream atlas source kits listed in `tools/governance/sovereign-names.mjs` keep their internal
 file names and are never deployed as-is.
 Gate: `node tools/governance/check-laws.mjs --law 9`, `npm run build:pages`, `npm run verify:negative -- --fault leaked-namespace`.
 

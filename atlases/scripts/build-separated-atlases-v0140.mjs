@@ -50,7 +50,7 @@ const combinedBaseCss = `${wb1150Css}\n${coreCss}\n${a11yCss}`;
 if (!fs.existsSync(path.join(repoRoot, 'packages/gui3-tokens/dist/tokens.css'))) {
   execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: path.join(repoRoot, 'packages/gui3-tokens'), stdio: 'ignore' });
 }
-const scopeToIdeNested = (css) => css.replaceAll('.gui3-root', '.gui3-ide-nested').replaceAll('--vscode-', '--gui3-wb-');
+const scopeToIdeNested = (css) => css.replaceAll('.gui3-root', '.gui3-ide-nested');
 const ideNestedCss = scopeToIdeNested(
   [
     path.join(repoRoot, 'packages/gui3-tokens/dist/tokens.css'),
@@ -111,8 +111,7 @@ for (const t of selected) {
   });
 
   const jsCode = res.outputFiles[0].text
-    .replaceAll('</script', '<\\/script')
-    .replaceAll('--vscode-', '--gui3-wb-');
+    .replaceAll('</script', '<\\/script');
 
   const contentIndexJson = JSON.stringify([
     { id: t.id, kind: 'package', pkg: t.pkg, title: t.title, href: t.route },
@@ -128,7 +127,7 @@ for (const t of selected) {
 <style id="gui3-wb1150-styles">${t.css.replaceAll('</style', '<\\/style')}</style>
 </head>
 <body style="margin:0;padding:0;overflow:hidden">
-<div id="gui3-workbench" class="gui3-root g3af-frame" data-route="${t.route}" data-gui3-atlas="${t.id}" data-gui3-version="${catalog.suiteVersion}" data-gui3-host-baseline="1.150.0">Loading ${t.title}…</div>
+<div id="gui3-workbench" class="gui3-root g3af-frame" data-route="${t.route}" data-gui3-atlas="${t.id}" data-gui3-version="${catalog.suiteVersion}" data-gui3-host-baseline="1.152.0" data-vscode-rich-core="1.152.0" data-shell-architecture="native-dom-chrome+react-editor-page">Loading ${t.title}…</div>
 <script id="gui3-content-index" type="application/json">${contentIndexJson}</script>
 <script>${jsCode}</script>
 </body>
