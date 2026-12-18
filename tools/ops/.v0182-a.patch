@@ -2,7 +2,8 @@ diff --git a/CHANGELOG.md b/CHANGELOG.md
 index f4277f2..f946f18 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -2,2 +2,9 @@
+@@ -1,5 +1,12 @@
+ # Changelog
  
 +## v0.18.2 · Responsive table `ResizeObserver` viewport, fixed-cell power-of-two bit manipulation matrix & inline bit dock toggle
 +
@@ -12,18 +13,24 @@ index f4277f2..f946f18 100644
 +- **Version alignment to `0.18.2`** across `package.json`, `atlases/catalog.json`, `atlases/package.json`, `Workbench.tsx`, `build-pages-bundle.mjs`, the 21 separated atlas bundles (`atlases/dist/*`), Playwright & SSR regression tests, and generated Glean/plugin manifests.
 +
  ## v0.18.1 · `vscode-rich` (`1.152.0`) screenshot refresh, hardened capture routes & suite version alignment
+ 
+ - **Refreshed `v0130-atlas-*.png` captures from `sotanomy/vscode-rich` (`1.152.0`)** (#257, #258). Updated `tools/docs/update-v0130-screenshots.mjs` for split routes (`/atlases/primitives/`, `/atlases/tree/`) and added explicit HTTP `200` assertions before `page.screenshot(...)`.
 diff --git a/README.md b/README.md
 index e238697..c322d93 100644
 --- a/README.md
 +++ b/README.md
-@@ -1,4 +1,4 @@
+@@ -1,6 +1,6 @@
 -# GUI3 UI/UX Conventions — `v0.18.1`
 +# GUI3 UI/UX Conventions — `v0.18.2`
  
 -[![Release v0.18.1](https://img.shields.io/badge/release-v0.18.1-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.18.1)
 +[![Release v0.18.2](https://img.shields.io/badge/release-v0.18.2-005fb8)](https://github.com/sotanomy/Gui3-UIUX-Conventions/releases/tag/v0.18.2)
  [![Source of Truth: vscode-rich 1.152.0](https://img.shields.io/badge/Source%20of%20Truth-sotanomy%2Fvscode--rich%201.152.0-0078d4)](https://github.com/sotanomy/vscode-rich)
-@@ -10,2 +10,8 @@ GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23
+ [![Live GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-21%20atlases-16825d)](https://sotanomy.github.io/Gui3-UIUX-Conventions/)
+ [![Monorepo Layout](https://img.shields.io/badge/Root%20Layout-10%20directories-0969da)](./docs/repository-layout.md)
+@@ -8,6 +8,12 @@
+ 
+ GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 `@gui3/*` packages and 21 separate atlases. **[`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich) (`1.152.0`) is the single source of truth** for GUI3's workbench chrome, Hardpoint seams (`0001` & `0002`), the `462` pure upstream `--vscode-*` colour tokens (`0` custom tokens), `@vscode/codicons` and `@vscode-rich/react-ui`'s `IHostBridge`, mechanically synchronized and enforced via [`config/vscode-rich-source-of-truth.json`](./config/vscode-rich-source-of-truth.json) (`npm run verify:vscode-rich`). Each atlas is its own Vite + React 19 + TypeScript app under `atlases/apps/*`, built into one offline HTML file under `atlases/dist/`, and supports both React 19 portals and imperative VS Code TypeScript `Disposable` widgets inside every view and editor page.
  
 +## What changed in v0.18.2
 +
@@ -32,12 +39,20 @@ index e238697..c322d93 100644
 +- **Table `ResizeObserver` viewport & sticky column sync.** Virtualized register windowing now tracks container resizes live via `ResizeObserver` (no stale viewport height on window or panel resize), scales table minimum width from visible columns, and syncs sticky frozen column backgrounds across hover, selection, and focus.
 +
  ## What changed in v0.18.1
-@@ -67,3 +73,3 @@ Live at [https://sotanomy.github.io/Gui3-UIUX-Conventions/](https://sotanomy.git
+ 
+ - **Refreshed all README & atlas screenshots from live `sotanomy/vscode-rich` (`1.152.0`) builds.** Replaced the legacy v0.13.0 `v0130-atlas-*.png` captures and refreshed the legacy workbench captures (`docs/assets/screenshots/*.png` + `manifest.json`) on the self-hosted runner.
+@@ -65,7 +71,7 @@ Live at [https://sotanomy.github.io/Gui3-UIUX-Conventions/](https://sotanomy.git
+ | 00b | [Workbench Base](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/workbench-1150/) | `@gui3/atlas-framework` 0.13.0 | `Atlas-Gui3-Workbench-1150-Base.html` | Dual React 19 & original TypeScript `vscode-rich` 1.152.0 core shell, plus `?layout=ide` views |
+ | 01 | [Icons](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/icons/) | `@gui3/icons` 6.6.0 | `Atlas-Gui3-Icons.html` | 1,300-glyph React 19 `vscode-rich` Icon Explorer tree, `16×16` vector loupe, 6 `12px–36px` host context cards and subset export |
  | 02 | [Product Icons](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/product-icons/) | `@gui3/product-icons` 6.6.0 | `Atlas-Gui3-Product-Icons.html` | Product-icon theme slots and the generated theme JSON |
 -| 03 | [Table](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/table/) | `@gui3/table` 0.13.0 | `Atlas-Gui3-Table.html` | 1,024-row virtualized CSR register map, bit fields and inline hex edit |
 +| 03 | [Table](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/table/) | `@gui3/table` 0.13.0 | `Atlas-Gui3-Table.html` | 1,024-row `ResizeObserver` CSR register map, inline collapsible fixed-cell 32-bit manipulation dock and hex edit |
  | 04 | [UI Containers](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/ui-containers/) | `@gui3/containers` 0.13.0 | `Atlas-Gui3-UI-Containers.html` | 727 adopted UIC-* containers, the workbench structure map and 29 N07 shells |
-@@ -86,5 +92,5 @@ Live at [https://sotanomy.github.io/Gui3-UIUX-Conventions/](https://sotanomy.git
+ | 05 | [Primitives](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/primitives/) | `@gui3/primitives` 0.13.0 | `Atlas-Gui3-Primitives.html` | 18 primitive families, roles and exports, live variant and density preview |
+ | 06 | [Charts](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/charts/) | `@gui3/charts` 0.13.0 | `Atlas-Gui3-Charts.html` | Six chart families and a 50,000-sample telemetry trace with brush zoom |
+@@ -84,9 +90,9 @@ Live at [https://sotanomy.github.io/Gui3-UIUX-Conventions/](https://sotanomy.git
+ | 19 | [Inside Pages](https://sotanomy.github.io/Gui3-UIUX-Conventions/atlases/inside-pages/) | `@gui3/standards` 0.5.0 | `Atlas-Gui3-Inside-Pages.html` | 23 reference inside pages that every other atlas follows |
+ | | [Legacy reviewer workbench](https://sotanomy.github.io/Gui3-UIUX-Conventions/legacy-workbench/) | | (generated) | 66 reviewer docs, 38 GUI3-LAW-010 routes |
  
 -## `vscode-rich` (`1.152.0`) atlas captures (`v0.18.1`)
 +## `vscode-rich` (`1.152.0`) atlas captures (`v0.18.2`)
@@ -45,38 +60,50 @@ index e238697..c322d93 100644
 -Captured from the live `v0.18.1` `_site/` build powered by `sotanomy/vscode-rich` (`1.152.0`) via `node tools/docs/update-v0130-screenshots.mjs` (`1440×900`, Chromium).
 +Captured from the live `v0.18.2` `_site/` build powered by `sotanomy/vscode-rich` (`1.152.0`) via `node tools/docs/update-v0130-screenshots.mjs` (`1440×900`, Chromium).
  
+ ![Suite Directory, Dark 2026](./docs/assets/screenshots/v0130-atlas-00-suite-hub-dark-2026.png)
+ 
 diff --git a/atlases/apps/atlas-00-workbench-1150-shell/package.json b/atlases/apps/atlas-00-workbench-1150-shell/package.json
 index 151c368..43689a5 100644
 --- a/atlases/apps/atlas-00-workbench-1150-shell/package.json
 +++ b/atlases/apps/atlas-00-workbench-1150-shell/package.json
-@@ -3,3 +3,3 @@
+@@ -1,6 +1,6 @@
+ {
+   "name": "@gui3/atlas-00-workbench-1150-shell",
    "private": true,
 -  "version": "0.18.1",
 +  "version": "0.18.2",
    "type": "module"
+ }
 diff --git a/atlases/apps/atlas-00-workbench-1150-shell/src/App.tsx b/atlases/apps/atlas-00-workbench-1150-shell/src/App.tsx
 index eac7070..2595c77 100644
 --- a/atlases/apps/atlas-00-workbench-1150-shell/src/App.tsx
 +++ b/atlases/apps/atlas-00-workbench-1150-shell/src/App.tsx
-@@ -155,3 +155,3 @@ export default function App() {
+@@ -153,7 +153,7 @@ export default function App() {
+               label: 'GUI3 React Atlases on vscode-rich',
+               badge: 21,
                items: [
 -                { id: 'dual-mode', label: '21 Separated React Atlases', icon: 'extensions', badge: 'v0.18.1' },
 +                { id: 'dual-mode', label: '21 Separated React Atlases', icon: 'extensions', badge: 'v0.18.2' },
                ],
+             },
+           ],
 diff --git a/atlases/catalog.json b/atlases/catalog.json
 index 1e126ff..8134504 100644
 --- a/atlases/catalog.json
 +++ b/atlases/catalog.json
-@@ -1,3 +1,3 @@
+@@ -1,5 +1,5 @@
  {
 -  "suiteVersion": "0.18.1",
 +  "suiteVersion": "0.18.2",
    "atlases": [
+     {
+       "id": "atlas-00",
 diff --git a/atlases/package.json b/atlases/package.json
 index b6de453..6a266a1 100644
 --- a/atlases/package.json
 +++ b/atlases/package.json
-@@ -2,6 +2,6 @@
+@@ -1,9 +1,9 @@
+ {
    "name": "@gui3/separated-atlases",
 -  "version": "0.18.1",
 +  "version": "0.18.2",
@@ -85,20 +112,28 @@ index b6de453..6a266a1 100644
 -  "description": "GUI3 v0.18.1 21 separated standalone Atlas-Gui3-* demos running on vscode-rich (1.152.0) via @gui3/atlas-framework",
 +  "description": "GUI3 v0.18.2 21 separated standalone Atlas-Gui3-* demos running on vscode-rich (1.152.0) via @gui3/atlas-framework",
    "workspaces": [
+     "packages/*",
+     "atlases/*"
 diff --git a/package.json b/package.json
 index 67a5af0..6c532bb 100644
 --- a/package.json
 +++ b/package.json
-@@ -3,3 +3,3 @@
+@@ -1,7 +1,7 @@
+ {
+   "name": "gui3-uiux-conventions",
    "private": true,
 -  "version": "0.18.1",
 +  "version": "0.18.2",
    "description": "Developer commands for the GUI3 package source repository",
+   "engines": {
+     "node": ">=18.18.0"
 diff --git a/packages/gui3-atlas-framework/core/inside-page/styles.ts b/packages/gui3-atlas-framework/core/inside-page/styles.ts
-index 6f2c24e..be43ded 100644
+index 6f2c24e..d6a4dd4 100644
 --- a/packages/gui3-atlas-framework/core/inside-page/styles.ts
 +++ b/packages/gui3-atlas-framework/core/inside-page/styles.ts
-@@ -81,2 +81,7 @@ export const PAGE_CSS = `
+@@ -79,6 +79,11 @@ export const PAGE_CSS = `
+   font: inherit; white-space: nowrap; cursor: pointer; flex: 0 0 auto;
+ }
  .ip-btn.ip-primary { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
 +.ip-btn.ip-toggle[aria-pressed="true"] {
 +  background: var(--vscode-inputOption-activeBackground);
@@ -106,11 +141,33 @@ index 6f2c24e..be43ded 100644
 +  color: var(--vscode-inputOption-activeForeground, var(--vscode-foreground));
 +}
  .ip-btn:disabled { opacity: 0.5; cursor: default; }
-@@ -142,2 +147,3 @@ export const PAGE_CSS = `
- .ip-table td { height: var(--ip-density-table-row-height); padding: 0 var(--ip-layout-space-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-+.ip-table td > .ip-row { height: 100%; }
+ .ip-btn.ip-dialog-btn { min-width: var(--ip-layout-dialog-button-min-width); }
+ 
+@@ -129,22 +134,28 @@ export const PAGE_CSS = `
+ .ip-error { font-size: var(--ip-type-font-size-small); color: var(--vscode-errorForeground); grid-column: 2; display: flex; gap: var(--ip-layout-space-2); align-items: center; }
+ 
+ /* Data grid. */
+-.ip-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
++.ip-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+ .ip-table th {
+   position: sticky; top: 0; z-index: var(--ip-layer-z-sticky);
+-  height: var(--ip-density-table-header-height); padding: 0 var(--ip-layout-space-4);
+-  background: var(--vscode-editor-background); border-bottom: var(--ip-layout-border-width) solid var(--ip-border);
++  height: var(--ip-density-table-header-height); padding: 0 var(--ip-layout-space-4); vertical-align: middle; line-height: 1;
++  background: var(--vscode-editor-background); border-bottom: 0;
++  box-shadow: inset 0 calc(-1 * var(--ip-layout-border-width)) 0 var(--ip-border);
+   font-weight: 600; font-size: var(--ip-type-font-size-small); text-align: left; white-space: nowrap;
+ }
+ .ip-table th.ip-num { text-align: right; }
+-.ip-table th button { all: unset; display: inline-flex; gap: var(--ip-layout-space-2); align-items: center; cursor: pointer; }
++.ip-table th button { all: unset; display: inline-flex; gap: var(--ip-layout-space-2); align-items: center; vertical-align: middle; line-height: 1; cursor: pointer; }
+ .ip-table th button:focus-visible { outline: var(--ip-layout-focus-width) solid var(--ip-focus); }
+-.ip-table td { height: var(--ip-density-table-row-height); padding: 0 var(--ip-layout-space-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
++.ip-table td { height: var(--ip-density-table-row-height); padding: 0 var(--ip-layout-space-4); vertical-align: middle; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
  .ip-table tbody tr { cursor: default; }
-@@ -147,2 +153,7 @@ export const PAGE_CSS = `
+ .ip-table tbody tr:hover { background: var(--vscode-list-hoverBackground); }
+ .ip-table tbody tr[aria-selected="true"] { background: var(--vscode-list-inactiveSelectionBackground); }
+ .ip-table:focus-within tbody tr[aria-selected="true"], .ip-table:focus tbody tr[aria-selected="true"] { background: var(--vscode-list-activeSelectionBackground); color: var(--vscode-list-activeSelectionForeground); }
  .ip-table tbody tr.ip-active { outline: var(--ip-layout-border-width) solid var(--vscode-list-focusOutline, var(--ip-focus)); outline-offset: -1px; }
 +.ip-table .ip-sticky-col { position: sticky; left: 0; z-index: var(--ip-layer-z-sticky); background: var(--vscode-editor-background); }
 +.ip-table thead .ip-sticky-col { z-index: calc(var(--ip-layer-z-sticky) + 1); }
@@ -118,7 +175,11 @@ index 6f2c24e..be43ded 100644
 +.ip-table tbody tr[aria-selected="true"] .ip-sticky-col { background: var(--vscode-list-inactiveSelectionBackground); }
 +.ip-table:focus-within tbody tr[aria-selected="true"] .ip-sticky-col, .ip-table:focus tbody tr[aria-selected="true"] .ip-sticky-col { background: var(--vscode-list-activeSelectionBackground); }
  .ip-unit { color: var(--ip-muted); margin-left: var(--ip-layout-space-2); }
-@@ -154,2 +165,79 @@ export const PAGE_CSS = `
+ /* A link that is a row's action keeps the 24 px pointer target (WCAG 2.5.8), even when its column is narrow. */
+ .ip-table td > a { display: block; overflow: hidden; text-overflow: ellipsis; line-height: var(--ip-density-table-row-height); }
+@@ -152,6 +163,83 @@ export const PAGE_CSS = `
+ /* Secondary text on a selected row takes the row's own colour: description grey is under 4.5:1 on a selection background. */
+ :is(.ip-page, .ip-tokens) [aria-selected="true"] :is(.ip-count, .ip-muted, .ip-unit) { color: inherit; }
  
 +/* Fixed-cell hardware bit manipulation matrix (32 -> 2x16 -> 4x8 -> 8x4 binary wrap, never stretching cells). */
 +.ip-bitdock {
@@ -198,25 +259,37 @@ index 6f2c24e..be43ded 100644
 +.ip-bitchip:disabled { opacity: 0.45; cursor: default; }
 +
  /* Lists and trees. */
+ .ip-list { list-style: none; margin: 0; padding: 0; outline: none; }
+ .ip-list > li, .ip-treeitem > .ip-treerow {
 diff --git a/packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench.tsx b/packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench.tsx
 index 2e42939..1c61a41 100644
 --- a/packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench.tsx
 +++ b/packages/gui3-atlas-framework/workbench-1150/components/parts/Workbench.tsx
-@@ -2402,3 +2402,3 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
+@@ -2400,7 +2400,7 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
+     host.setAttribute('role', 'application');
+     host.setAttribute('aria-label', appAriaLabel);
      host.setAttribute('data-gui3-theme', effectiveThemeId);
 -    host.setAttribute('data-gui3-version', '0.18.1');
 +    host.setAttribute('data-gui3-version', '0.18.2');
      host.setAttribute('data-gui3-host-baseline', '1.152.0');
-@@ -2701,3 +2701,3 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
+     host.setAttribute('data-gui3-base', 'workbench-1150');
+     // Apply all sovereign --gui3-wb-* size & theme variables directly onto #gui3-workbench
+@@ -2699,7 +2699,7 @@ export const Workbench: React.FC<WorkbenchAtlasExtensionProps> = (extProps = {})
+     <div
+       id="gui3-workbench"
        data-gui3-theme={effectiveThemeId}
 -      data-gui3-version="0.18.1"
 +      data-gui3-version="0.18.2"
        data-gui3-host-baseline="1.152.0"
+       data-gui3-base="workbench-1150"
+       role="application"
 diff --git a/tests/functional/atlas-conventions.test.mjs b/tests/functional/atlas-conventions.test.mjs
 index d6576da..c6f8ab7 100644
 --- a/tests/functional/atlas-conventions.test.mjs
 +++ b/tests/functional/atlas-conventions.test.mjs
-@@ -156,2 +156,19 @@ test("Atlas 01 is a vscode-rich Icon Explorer using symbol-color on Activity Bar
+@@ -154,6 +154,23 @@ test("Atlas 01 is a vscode-rich Icon Explorer using symbol-color on Activity Bar
+   assert.doesNotMatch(iconsApp, /activityItems=\{EDITOR_TABS/, "does not categorize icons or editor tabs on the Activity Bar");
+ });
  
 +test("Atlas 03 Table (atlas-02) uses ResizeObserver viewport sizing, fixed-cell power-of-two bit matrix, and inline + tab bit toggles", () => {
 +  const tableApp = readFileSync(join(root, "atlases/apps/atlas-02-table-and-csr-regmap/src/App.tsx"), "utf8");
@@ -236,19 +309,31 @@ index d6576da..c6f8ab7 100644
 +});
 +
  test("Atlases build from richCoreContract (sotanomy/vscode-rich 1.152.0) and expose all 4 canonical Activity Bar Label conventions", () => {
+   const contract = readFileSync(join(root, "packages/gui3-atlas-framework/core/richCoreContract.ts"), "utf8");
+   assert.match(contract, /hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1/, "pins vscode-rich chrome Hardpoint seam");
 diff --git a/tests/functional/atlas-render.test.mjs b/tests/functional/atlas-render.test.mjs
 index fc2011b..b043072 100644
 --- a/tests/functional/atlas-render.test.mjs
 +++ b/tests/functional/atlas-render.test.mjs
-@@ -52,2 +52,3 @@ test("every atlas tab renders as an inside page with at most one primary button"
+@@ -50,6 +50,7 @@ test("every atlas tab renders as an inside page with at most one primary button"
+     },
+   };
    const failures = [];
 +  let atlas02Html = "";
    for (const a of picked().filter((x) => !SHELL_ONLY.has(x.id))) {
-@@ -66,2 +67,3 @@ test("every atlas tab renders as an inside page with at most one primary button"
+     const entry = join(work, `${a.dir}.entry.tsx`);
+     const out = join(work, `${a.dir}.cjs`);
+@@ -64,6 +65,7 @@ test("every atlas tab renders as an inside page with at most one primary button"
+         define: { "process.env.NODE_ENV": '"production"' },
+       });
        const html = require(out).html();
 +      if (a.id === "atlas-02") atlas02Html = html;
        const tabs = html.split("<section data-tab=").slice(1);
-@@ -79,2 +81,26 @@ test("every atlas tab renders as an inside page with at most one primary button"
+       if (!tabs.length) failures.push(`${a.id}: no editor tabs rendered`);
+       for (const t of tabs) {
+@@ -77,6 +79,30 @@ test("every atlas tab renders as an inside page with at most one primary button"
+     }
+   }
    assert.deepEqual(failures, []);
 +
 +  if (atlas02Html) {
@@ -275,18 +360,24 @@ index fc2011b..b043072 100644
 +    }
 +  }
  });
+ 
+ test("the workbench shell atlas renders", async () => {
 diff --git a/tests/qa/separated-atlases-playwright.test.mjs b/tests/qa/separated-atlases-playwright.test.mjs
-index c9ec78d..82f2679 100644
+index c9ec78d..d28de38 100644
 --- a/tests/qa/separated-atlases-playwright.test.mjs
 +++ b/tests/qa/separated-atlases-playwright.test.mjs
-@@ -1,4 +1,4 @@
+@@ -1,6 +1,6 @@
 -// v0.14.0 · Suite Hub at / + 20 separated Atlas-Gui3-* demos (Track 06 promotion) in the Pages bundle, served at the GitHub Pages sub-path.
 +// v0.18.2 · Suite Hub at / + 20 separated Atlas-Gui3-* demos (Track 06 promotion) in the Pages bundle, served at the GitHub Pages sub-path.
  // Per route (/ and /atlases/*) in Chromium and Firefox at 320/960/1440 CSS px: HTTP 200, 0 external requests, 0 console/page errors,
 -// one #gui3-workbench.gui3-root.g3af-frame (data-gui3-version 0.14.0), no horizontal overflow, capture-phase Ctrl+K opens the Quick Open
 +// one #gui3-workbench.gui3-root.g3af-frame (data-gui3-version 0.18.2), no horizontal overflow, capture-phase Ctrl+K opens the Quick Open
  // dialog (Escape closes it) and axe WCAG 2.2 A/AA reports ZERO violations (no ratchet). /legacy-workbench/ must still mount the reviewer workbench.
-@@ -71,5 +71,5 @@ after(async () => {
+ // GUI3_WRITE_RECEIPT=1 writes receipts/separated-atlases-v<version>.json.
+ import assert from "node:assert/strict";
+@@ -69,9 +69,9 @@ after(async () => {
+     writeFileSync(join(root, `receipts/separated-atlases-v${VERSION}.json`), JSON.stringify({ schema: "gui3/separated-atlases-receipt/v2", release: `v${VERSION}`, mount: BASE, widths: WIDTHS, axe_violations_allowed: 0, engines: receipt }, null, 2) + "\n");
+ });
  
 -test("primary / is the v0.18.1 Suite Directory; the legacy reviewer workbench and its 66 docs live at /legacy-workbench/", () => {
 +test("primary / is the v0.18.2 Suite Directory; the legacy reviewer workbench and its 66 docs live at /legacy-workbench/", () => {
@@ -294,7 +385,11 @@ index c9ec78d..82f2679 100644
 -  assert.ok(hub.includes('data-gui3-version="0.18.1"'));
 +  assert.ok(hub.includes('data-gui3-version="0.18.2"'));
    assert.ok(hub.includes('id="gui3-workbench" class="gui3-root g3af-frame"'));
-@@ -194,2 +194,70 @@ for (const engine of ENGINES) {
+   assert.ok(hub.includes("--vscode-"), "vscode-rich core: genuine --vscode-* tokens preserved");
+   assert.ok(hub.includes('data-vscode-rich-core="1.152.0"'), "mounts vscode-rich 1.152.0 core");
+@@ -192,4 +192,83 @@ for (const engine of ENGINES) {
+     const failed = rows.filter(r => r.problems.length);
+     assert.deepEqual(failed, [], JSON.stringify(failed.slice(0, 3)));
    });
 +
 +  test(`Atlas 03 Table (${engine}): fixed-cell bit manipulation across page resizes, inline dock toggle, slice ops, and RO protection`, { timeout: 120000 }, async () => {
@@ -304,6 +399,17 @@ index c9ec78d..82f2679 100644
 +      const res = await page.goto(`${origin}${BASE}atlases/table/`);
 +      assert.equal(res.status(), 200);
 +      await page.waitForSelector(".ip-bitdock .ip-bitbtn", { timeout: 15000 });
++
++      // 0. Verify sticky header does not subpixel-obscure row 0's 24x24 bit-manipulation trigger (WCAG 2.5.8 target-size).
++      const row0Hit = await page.evaluate(() => {
++        const th = document.querySelector('.ip-page[aria-label="Registers"] .ip-table thead th:nth-child(5)');
++        const btn = document.querySelector('[aria-label="Toggle bit manipulation for LINK_CTRL_L0"]');
++        const thRect = th.getBoundingClientRect();
++        const btnRect = btn.getBoundingClientRect();
++        return { thBottom: thRect.bottom, btnTop: btnRect.top, btnW: btnRect.width, btnH: btnRect.height };
++      });
++      assert.ok(row0Hit.btnW >= 24 && row0Hit.btnH >= 24, `row 0 bit button >= 24x24 (got ${row0Hit.btnW}x${row0Hit.btnH})`);
++      assert.ok(row0Hit.thBottom <= row0Hit.btnTop + 0.01, `sticky th bottom (${row0Hit.thBottom}) must not overlap row 0 button top (${row0Hit.btnTop})`);
 +
 +      // 1. Verify fixed square bit-cell geometry and power-of-two byte wrapping across wide, medium, and narrow page resizes.
 +      for (const [w, h] of [[1440, 900], [960, 720], [640, 600], [320, 900], [1440, 900]]) {
@@ -369,8 +475,12 @@ diff --git a/tools/pages/build-pages-bundle.mjs b/tools/pages/build-pages-bundle
 index 90f7dcb..1a8b6ed 100644
 --- a/tools/pages/build-pages-bundle.mjs
 +++ b/tools/pages/build-pages-bundle.mjs
-@@ -321,3 +321,3 @@ export const ATLAS_SOURCE_DIR = "atlases/dist";
+@@ -319,7 +319,7 @@ export const SEPARATED_ATLASES = Object.freeze(
+ export const ATLAS_SOURCE_DIR = "atlases/dist";
+ /** The legacy root: the same single workbench, route "", with its assets one level up (the page now lives at /legacy-workbench/). */
  const LEGACY_ROOT = "legacy-workbench/";
 -const SUITE_BAR = (prefix) => `<div data-v0130-bridge="1" style="height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#181818;color:#e6edf3;font:600 11px/1 system-ui,sans-serif;border-bottom:1px solid #30363d"><span>GUI3 v0.18.1 SUITE (vscode-rich 1.152.0 Native Core):</span><a href="${prefix}" style="color:#58a6ff">Suite Hub</a>${SEPARATED_ATLASES.map(a => `<a href="${prefix}atlases/${a.slug}/" style="color:#58a6ff">${esc(a.title)}</a>`).join("")}</div>`;
 +const SUITE_BAR = (prefix) => `<div data-v0130-bridge="1" style="height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#181818;color:#e6edf3;font:600 11px/1 system-ui,sans-serif;border-bottom:1px solid #30363d"><span>GUI3 v0.18.2 SUITE (vscode-rich 1.152.0 Native Core):</span><a href="${prefix}" style="color:#58a6ff">Suite Hub</a>${SEPARATED_ATLASES.map(a => `<a href="${prefix}atlases/${a.slug}/" style="color:#58a6ff">${esc(a.title)}</a>`).join("")}</div>`;
  function buildSeparatedAtlases(out, template, index) {
+   const src = join(repoRoot, ATLAS_SOURCE_DIR);
+   // 1. archive the legacy root workbench, then 2. install the hub at / and the atlases (the hub is also the /atlases/ index).
