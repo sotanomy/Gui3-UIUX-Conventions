@@ -7,14 +7,28 @@
   "githubProjectUrl": "https://github.com/users/sotanomy/projects/23",
   "upstreamVscodeRepository": "https://github.com/microsoft/vscode",
   "upstreamVscodeVersion": "1.152.0",
+  "product": {
+    "release": "v0.3.3",
+    "baselineSha256": "48a5d8820fdc7e1b4e8c374b6524e21707647c804c55c3984c778b58f6264061",
+    "contractSha256": "c4b2f8cfea997dd126ff4f520e57f0a6a6a570292265721b26fae43ca1e3f8c4",
+    "primitivesSha256": "c08b0e397ecbf660d17c0b9a5c5537a4d905552de71dcd045ea773b7a8fd6141",
+    "navigationSha256": "a5e8da18e59ee4cb1e15a24a5c1ab27b9b0cea40fbebc73b849529d1f661c286",
+    "navigation": {
+      "tier": "core-dom",
+      "page": "vscodeRich.openPage",
+      "view": "vscodeRich.openView",
+      "package": "vscodeRich.openContribution",
+      "return": "Promise<boolean>"
+    }
+  },
   "hardpoints": {
     "workbenchChrome": {
       "seamId": "hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1",
       "holonUrn": "c2e:root/vscode-web-fork/workbench-chrome",
       "seamPath": "hardpoints/hp-vscode-workbench-chrome.seam.json",
-      "seamSha256": "cb014d1b3a165c525dc5508e6b4116666c9ddbf2d52d0c76004cf0a85899ce44",
+      "seamSha256": "9fd8894a8908c86669128211e7c01c12f68506313f286e7c649c136baaa09452",
       "patchPath": "patches/0001-labeled-activitybar-and-rich-sidebar.patch",
-      "patchSha256": "9c758c32e8ff3647fde57bd33f98c93e941119ea99d171b7e6adb84137105ece",
+      "patchSha256": "4b96a0243c4217c47cd8086664f3d7b91f580e4fccf3ead1b60fa3542bc57d7d",
       "forbiddenChromeFiles": [
         "titlebarPart.ts",
         "viewPaneContainer.ts",
@@ -73,9 +87,9 @@
       "seamId": "hp:vscode-enterprise-react-tiers-and-diagnostics@v2",
       "holonUrn": "c2e:root/vscode-rich/enterprise-react",
       "seamPath": "hardpoints/hp-vscode-react-surfaces.seam.json",
-      "seamSha256": "24e7f3d0ed66ad17944803436d752705724a9b56852d48268e95e0affc4bd1f7",
+      "seamSha256": "063455a9e46c36c05f2fb9c8c6f423d5ab43f3de09a4bb200c791794089272c1",
       "patchPath": "patches/0002-enterprise-react-tiers-and-diagnostics.patch",
-      "patchSha256": "717dfb336d876d892b87b1876a9afaeef484eb5c7415c5eb3ce9dea7d1965208",
+      "patchSha256": "ff11ee58e05df200bd724de976a636974c15c93030ae4b4bdfaa7e6232fa687b",
       "writeConeFiles": [
         "src/vs/dts/vscode.proposed.reactSlot.d.ts",
         "src/vs/workbench/browser/workbench.contribution.ts",
@@ -117,6 +131,6 @@
   },
   "rulesLock": {
     "sourcePath": "rules/rules.lock.json",
-    "bundleSha256": "0093e3f239eebbd48a5236f952394128f23bc585b864f7c963fc9f8643af3eca"
+    "bundleSha256": "1052b04bc5448479428061ce05f2201aff65cfc16de365d922afb671527289a9"
   }
 }

@@ -174,8 +174,8 @@ test("Atlas 03 Table (atlas-02) uses ResizeObserver viewport sizing, fixed-cell 
 test("Atlases build from richCoreContract (sotanomy/vscode-rich 1.152.0) and expose all 4 canonical Activity Bar Label conventions", () => {
   const contract = readFileSync(join(root, "packages/gui3-atlas-framework/core/richCoreContract.ts"), "utf8");
   assert.match(contract, /hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1/, "pins vscode-rich chrome Hardpoint seam");
-  assert.match(contract, /9c758c32e8ff3647fde57bd33f98c93e941119ea99d171b7e6adb84137105ece/, "pins patch 0001 SHA-256");
-  assert.match(contract, /717dfb336d876d892b87b1876a9afaeef484eb5c7415c5eb3ce9dea7d1965208/, "pins patch 0002 SHA-256");
+  assert.match(contract, /patch0001Sha256: '4b96a0243c4217c47cd8086664f3d7b91f580e4fccf3ead1b60fa3542bc57d7d'/, "pins patch 0001 SHA-256");
+  assert.match(contract, /patch0002Sha256: 'ff11ee58e05df200bd724de976a636974c15c93030ae4b4bdfaa7e6232fa687b'/, "pins patch 0002 SHA-256");
   assert.match(contract, /ACTIVITY_BAR_SHOW_LABELS:\s*'workbench\.activityBar\.showLabels'/, "exports LayoutSettings.ACTIVITY_BAR_SHOW_LABELS");
 
   const shell = readFileSync(join(root, "packages/gui3-atlas-framework/core/richNativeShell.ts"), "utf8");

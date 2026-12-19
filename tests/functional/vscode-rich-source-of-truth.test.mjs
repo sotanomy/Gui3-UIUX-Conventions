@@ -3,14 +3,21 @@
 // @vscode-rich/react-ui exports, and cross-package 1.152.0 baseline) plus deliberate-fault detection.
 
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import test from 'node:test';
+import { pathToFileURL } from 'node:url';
 import {
   auditVscodeRichTokensInText,
+  CORE_CONTRACT_REL,
+  CORE_SEAMS_REL,
   LOCK_REL,
+  REACT_UI_REL,
   REPO_ROOT,
   REQUIRED_REACT_UI_EXPORTS,
+  sha256Text,
+  syncFromVscodeRichCheckout,
   TOKEN_MANIFEST_REL,
   verifyVscodeRichSourceOfTruth,
   VSCODE_RICH_REPO_URL,
@@ -21,11 +28,125 @@ test('sotanomy/vscode-rich is the verified single source of truth for Gui3-UIUX-
   assert.deepEqual(report.problems, [], report.problems.join('\n'));
   assert.equal(report.ok, true);
   assert.equal(report.sourceOfTruth, VSCODE_RICH_REPO_URL);
+  assert.equal(report.productRelease, 'v0.3.3');
   assert.equal(report.version, '1.152.0');
   assert.equal(report.chromeSeamId, 'hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1');
   assert.equal(report.reactSurfacesSeamId, 'hp:vscode-enterprise-react-tiers-and-diagnostics@v2');
   assert.equal(report.pureUpstreamColorTokens, 462);
   assert.equal(report.customColorTokens, 0);
+});
+
+// The repository's dependency-free source checks run on Node 22. Older CLI users can still run the lock checks.
+const typeScript = { skip: !process.features.typescript && 'Requires Node with TypeScript support' };
+async function loadNavigation() {
+  const root = join(REPO_ROOT, 'packages/gui3-atlas-framework');
+  const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  const path = join(root, pkg.exports['./core/navigation']);
+  assert.equal(path, join(REPO_ROOT, CORE_CONTRACT_REL));
+  return import(pathToFileURL(path).href);
+}
+
+test('native navigation calls exactly one host method and returns the host result', typeScript, async () => {
+  const api = await loadNavigation();
+  assert.equal(api.VSCODE_RICH_VERSION, '1.152.0');
+  assert.equal(api.VSCODE_RICH_PRODUCT_RELEASE, 'v0.3.3');
+  const calls = [];
+  const bridge = {
+    targetTier: 'core-dom',
+    runCommand: () => assert.fail('unexpected fallback'),
+    navigation: {
+      async openPage(id) { calls.push(['page', id]); return true; },
+      async openView(id) { calls.push(['view', id]); return true; },
+      async openContribution(id) { calls.push(['contribution', id]); return id === 'gui3.atlas-00'; },
+    },
+  };
+  const routes = [
+    ['page', 'workbench', 'OPEN_PAGE', 'vscodeRich.openPage'],
+    ['view', 'vscodeRich.quickTasks', 'OPEN_VIEW', 'vscodeRich.openView'],
+    ['contribution', 'gui3.atlas-00', 'OPEN_CONTRIBUTION', 'vscodeRich.openContribution'],
+  ];
+  for (const [kind, id, key, command] of routes) {
+    assert.equal(api.VscodeRichCommands[key], command);
+    assert.equal(await api.revealNativeSurface(bridge, kind, id), true);
+  }
+  assert.deepEqual(calls, routes.map(([kind, id]) => [kind, id]));
+  assert.equal(await api.revealNativeSurface(bridge, 'contribution', 'unknown'), false);
+  bridge.navigation.openPage = async () => { throw new Error('host failed'); };
+  await assert.rejects(api.revealNativeSurface(bridge, 'page', 'workbench'), /host failed/);
+});
+
+test('standalone, isolated and invalid routes never dispatch a command', typeScript, async () => {
+  const { revealNativeSurface } = await loadNavigation();
+  const unexpected = () => assert.fail('unexpected dispatch');
+  const standalone = { targetTier: 'core-dom', runCommand: unexpected };
+  const native = { ...standalone, navigation: { openPage: unexpected } };
+  assert.equal(await revealNativeSurface(standalone, 'page', 'workbench'), false);
+  assert.equal(await revealNativeSurface({ ...native, targetTier: 'extension-rpc' }, 'page', 'workbench'), false);
+  assert.equal(await revealNativeSurface(native, 'unknown', 'workbench'), false);
+  for (const invalid of ['', '  ', undefined, 0]) {
+    assert.equal(await revealNativeSurface(native, 'page', invalid), false);
+  }
+});
+
+test('source checks catch edited bridge bytes, mismatched commands and lock drift without modifying the lock', t => {
+  const root = mkdtempSync(join(tmpdir(), 'gui3-nav-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const source = join(root, 'product');
+  function put(base, path, data) {
+    const file = join(base, path);
+    mkdirSync(dirname(file), { recursive: true });
+    const raw = typeof data === 'string' ? data : JSON.stringify(data);
+    writeFileSync(file, raw);
+    return sha256Text(raw);
+  }
+  const mirror = path => readFileSync(join(REPO_ROOT, path), 'utf8');
+  const lock = JSON.parse(mirror(LOCK_REL));
+  const upstream = { repository: lock.upstreamVscodeRepository, version: lock.upstreamVscodeVersion, commit: 'a'.repeat(40) };
+  const navigation = lock.product.navigation;
+  const commands = { page: navigation.page, view: navigation.view, nativePackage: navigation.package };
+  const contractPath = 'packages/vsrix/contract.json';
+  const typesPath = 'packages/react-ui/src/navigation.ts';
+  const product = {
+    repository: lock.sourceOfTruthRepo, release: lock.product.release, upstream, commands,
+    vsrix: { contract: contractPath },
+    sourceSha256: {
+      [lock.tokenContract.sourcePath]: put(source, lock.tokenContract.sourcePath, mirror(TOKEN_MANIFEST_REL)),
+      [contractPath]: put(source, contractPath, { navigation, sourceSha256: {
+        [lock.reactUiContract.sourcePath]: put(source, lock.reactUiContract.sourcePath, 'fixture primitives'),
+        [typesPath]: put(source, typesPath, 'fixture navigation'),
+      } }),
+    },
+  };
+  for (const seam of Object.values(lock.hardpoints)) {
+    const sha = put(source, seam.patchPath, 'fixture patch');
+    product.sourceSha256[seam.patchPath] = sha;
+    put(source, seam.seamPath, {
+      seam_id: seam.seamId, holon_urn: seam.holonUrn, upstream_baseline: upstream,
+      patch_sha256: sha, write_cone_files: [], configuration_seams: [],
+    });
+  }
+  put(source, 'packages/react-ui/package.json', { name: lock.reactUiContract.packageName, version: '0.3.3' });
+  put(source, lock.rulesLock.sourcePath, '{}');
+  put(source, 'gui3-baseline.json', product);
+  put(root, CORE_SEAMS_REL, '{}');
+  put(root, REACT_UI_REL, mirror(REACT_UI_REL));
+  syncFromVscodeRichCheckout(source, root);
+  const lockedBytes = () => readFileSync(join(root, LOCK_REL), 'utf8');
+  const before = lockedBytes();
+  const check = () => verifyVscodeRichSourceOfTruth(root, source).problems.join('\n');
+  assert.equal(check(), '');
+  put(source, typesPath, 'changed navigation');
+  assert.match(check(), /SHA-256 mismatch.*navigation\.ts/);
+  put(source, typesPath, 'fixture navigation');
+  put(source, 'gui3-baseline.json', { ...product, commands: { ...commands, page: 'wrong' } });
+  assert.match(check(), /must agree on native navigation/);
+  put(source, 'gui3-baseline.json', { ...product, extra: 'changed' });
+  assert.match(check(), /lock differs/);
+  assert.equal(lockedBytes(), before);
+  const fault = JSON.parse(before);
+  fault.product.navigation.tier = 'extension-rpc';
+  put(root, LOCK_REL, fault);
+  assert.equal(verifyVscodeRichSourceOfTruth(root).ok, false);
 });
 
 test('richTokenManifest.json mirrors all 462 pure upstream --vscode-* tokens and @vscode-rich/react-ui exports', () => {

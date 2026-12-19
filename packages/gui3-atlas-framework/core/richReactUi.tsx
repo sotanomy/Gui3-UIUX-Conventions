@@ -7,6 +7,7 @@ import { Icon } from './CoreIcon';
 import type {
   IDisposableLike,
   IHostBridge,
+  IWorkbenchNavigation,
   INativeCodeEditorHandle,
   INativeCodeEditorMountOptions,
   VSCodeThemeKind,
@@ -15,6 +16,7 @@ import type {
 export type {
   IDisposableLike,
   IHostBridge,
+  IWorkbenchNavigation,
   INativeCodeEditorHandle,
   INativeCodeEditorMountOptions,
   VSCodeThemeKind,
@@ -87,7 +89,7 @@ export function NativeMonacoEditor(props: {
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el) return undefined;
+    if (!el || !bridge.mountCodeEditor) return undefined;
     const handle = bridge.mountCodeEditor(el, {
       initialValue: props.initialValue,
       languageId: props.languageId,
@@ -96,6 +98,10 @@ export function NativeMonacoEditor(props: {
     });
     return () => handle.dispose();
   }, [bridge, props.initialValue, props.languageId, props.readOnly]);
+
+  if (!bridge.mountCodeEditor) {
+    return <div role="status">The native editor is unavailable in this host.</div>;
+  }
 
   return (
     <div

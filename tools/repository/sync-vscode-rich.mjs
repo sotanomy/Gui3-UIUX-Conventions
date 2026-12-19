@@ -4,12 +4,13 @@
 //
 // Commands:
 //   node tools/repository/sync-vscode-rich.mjs --from <path-to-vscode-rich> --write
-//   node tools/repository/sync-vscode-rich.mjs --check [--json]
+//   node tools/repository/sync-vscode-rich.mjs --check [--from <path-to-vscode-rich>] [--json]
 
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 
 export const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export const LOCK_REL = 'config/vscode-rich-source-of-truth.json';
@@ -19,6 +20,14 @@ export const REACT_UI_REL = 'packages/gui3-atlas-framework/core/richReactUi.tsx'
 export const CORE_SEAMS_REL = 'packages/gui3-workbench/fork/core-seams.json';
 
 export const VSCODE_RICH_REPO_URL = 'https://github.com/sotanomy/vscode-rich';
+const PRODUCT_RELEASE = 'v0.3.3';
+const NAVIGATION = Object.freeze({
+  tier: 'core-dom',
+  page: 'vscodeRich.openPage',
+  view: 'vscodeRich.openView',
+  package: 'vscodeRich.openContribution',
+  return: 'Promise<boolean>',
+});
 export const REQUIRED_REACT_UI_EXPORTS = Object.freeze([
   'Codicon',
   'HostBridgeContext',
@@ -61,6 +70,7 @@ export function renderRichCoreContractTs(lock) {
   const wb = lock.hardpoints.workbenchChrome;
   const rs = lock.hardpoints.reactSurfaces;
   const tk = lock.tokenContract;
+  const { release, navigation } = lock.product;
   return `// Canonical \`sotanomy/vscode-rich\` (${lock.upstreamVscodeVersion}) Hardpoint Seam & \`@vscode-rich/react-ui\` Host Bridge Contract.
 // SINGLE SOURCE OF TRUTH: ${lock.sourceOfTruthRepo} (locked in \`${LOCK_REL}\`).
 // Generated/verified by \`node tools/repository/sync-vscode-rich.mjs\`.
@@ -68,13 +78,19 @@ export function renderRichCoreContractTs(lock) {
 //   - ${wb.patchPath} (${wb.seamId})
 //   - ${rs.patchPath} (${rs.seamId})
 
+export const VSCODE_RICH_PRODUCT_RELEASE = '${release}' as const;
+/** Code-OSS baseline retained for existing Atlas consumers. */
 export const VSCODE_RICH_VERSION = '${lock.upstreamVscodeVersion}' as const;
 export const VSCODE_RICH_UPSTREAM_REPO = '${lock.sourceOfTruthRepo}' as const;
 export const VSCODE_RICH_HOLON_ID = '${lock.holonId}' as const;
 
-export const VSCODE_RICH_SEAM_LOCK = Object.freeze({
+export const VSCODE_RICH_SEAM_LOCK = /* @__PURE__ */ Object.freeze({
   sourceOfTruthRepo: '${lock.sourceOfTruthRepo}',
   sourceOfTruthLockPath: '${LOCK_REL}',
+  productBaselineSha256: '${lock.product.baselineSha256}',
+  contractSha256: '${lock.product.contractSha256}',
+  primitivesSha256: '${lock.product.primitivesSha256}',
+  navigationSha256: '${lock.product.navigationSha256}',
   chromeSeamId: '${wb.seamId}',
   chromeSeamSha256: '${wb.seamSha256}',
   reactSurfacesSeamId: '${rs.seamId}',
@@ -89,7 +105,7 @@ export const VSCODE_RICH_SEAM_LOCK = Object.freeze({
 } as const);
 
 /** Exact \`LayoutSettings\` keys from \`src/vs/workbench/services/layout/browser/layoutService.ts\` in \`sotanomy/vscode-rich\`. */
-export const LayoutSettings = Object.freeze({
+export const LayoutSettings = /* @__PURE__ */ Object.freeze({
   ACTIVITY_BAR_LOCATION: 'workbench.activityBar.location',
   ACTIVITY_BAR_AUTO_HIDE: 'workbench.activityBar.autoHide',
   ACTIVITY_BAR_COMPACT: 'workbench.activityBar.compact',
@@ -99,8 +115,11 @@ export const LayoutSettings = Object.freeze({
   STATUS_BAR_VISIBLE: 'workbench.statusBar.visible',
 } as const);
 
-/** Exact \`Action2\` command IDs registered in \`activitybarPart.ts\` & \`sidebarActions.ts\` in \`sotanomy/vscode-rich\`. */
-export const VscodeRichCommands = Object.freeze({
+/** Workbench commands and native React navigation registered by the pinned product. */
+export const VscodeRichCommands = /* @__PURE__ */ Object.freeze({
+  OPEN_PAGE: '${navigation.page}',
+  OPEN_VIEW: '${navigation.view}',
+  OPEN_CONTRIBUTION: '${navigation.package}',
   TOGGLE_ACTIVITY_BAR_LABELS: 'workbench.action.toggleActivityBarLabels',
   CONTEXT_TOGGLE_ACTIVITY_BAR_LABELS: 'workbench.action.activityBar.toggleLabels',
   ACTIVITY_BAR_SIZE_DEFAULT: 'workbench.action.activityBar.size.default',
@@ -139,10 +158,17 @@ export interface INativeCodeEditorHandle extends IDisposableLike {
   focus(): void;
 }
 
-/** Exact \`@vscode-rich/react-ui\` \`IHostBridge\` contract for dual React 19 and Native TypeScript surfaces. */
+export interface IWorkbenchNavigation {
+  openPage(id: string): Promise<boolean>;
+  openView(id: string): Promise<boolean>;
+  openContribution(id: string): Promise<boolean>;
+}
+
+/** Portable React bridge. Native integrations supply capabilities explicitly. */
 export interface IHostBridge {
   readonly surfaceId: string;
   readonly targetTier: 'core-dom' | 'extension-rpc';
+  readonly navigation?: IWorkbenchNavigation;
   readonly isDevHmr: boolean;
   readonly isMotionReduced: boolean;
   runCommand<T = unknown>(id: string, ...args: unknown[]): Promise<T | undefined>;
@@ -155,14 +181,74 @@ export interface IHostBridge {
   setState(key: string, value: string): void;
   setDirty(dirty: boolean): void;
   setAppMode(fullScreenAppMode: boolean): void;
-  mountCodeEditor(container: HTMLElement, options: INativeCodeEditorMountOptions): INativeCodeEditorHandle;
+  /** Optional editor adapter supplied by the GUI3 Atlas shell. */
+  mountCodeEditor?(container: HTMLElement, options: INativeCodeEditorMountOptions): INativeCodeEditorHandle;
   announceAria(message: string, polite?: boolean): void;
   logError(context: string, error: unknown): void;
+}
+
+/** Reveal an existing host surface without creating a shell or falling back to an RPC command. */
+export async function revealNativeSurface(
+  bridge: Pick<IHostBridge, 'targetTier' | 'navigation'>,
+  kind: 'page' | 'view' | 'contribution',
+  id: string,
+): Promise<boolean> {
+  if (bridge.targetTier !== 'core-dom' || !bridge.navigation || typeof id !== 'string' || !id.trim()) {
+    return false;
+  }
+  switch (kind) {
+    case 'page': return bridge.navigation.openPage(id);
+    case 'view': return bridge.navigation.openView(id);
+    case 'contribution': return bridge.navigation.openContribution(id);
+    default: return false;
+  }
 }
 `;
 }
 
-export function syncFromVscodeRichCheckout(vscodeRichRoot, gui3Root = REPO_ROOT) {
+function checkSourceHash(path, text, manifest) {
+  const hash = sha256Text(text);
+  if (manifest.sourceSha256?.[path] !== hash) throw new Error(`Source SHA-256 mismatch for ${path}`);
+  return hash;
+}
+
+function readProduct(srcRoot, chromeSeam, reactSeam, pinnedFiles) {
+  const read = path => readFileSync(join(srcRoot, path), 'utf8');
+  const baselineRaw = read('gui3-baseline.json');
+  const baseline = JSON.parse(baselineRaw);
+  const reactUi = JSON.parse(read('packages/react-ui/package.json'));
+  if (baseline.repository !== VSCODE_RICH_REPO_URL || baseline.release !== PRODUCT_RELEASE ||
+      reactUi.name !== '@vscode-rich/react-ui' || `v${reactUi.version}` !== PRODUCT_RELEASE) {
+    throw new Error(`Expected ${VSCODE_RICH_REPO_URL} and React UI at ${PRODUCT_RELEASE}`);
+  }
+  for (const { upstream_baseline: seam } of [chromeSeam, reactSeam]) {
+    if (['repository', 'version', 'commit'].some(key => seam[key] !== baseline.upstream[key])) {
+      throw new Error('Product and hardpoints must share the same Code-OSS revision');
+    }
+  }
+  for (const [path, text] of Object.entries(pinnedFiles)) checkSourceHash(path, text, baseline);
+  const contractPath = 'packages/vsrix/contract.json';
+  const contractRaw = read(contractPath);
+  const contractSha256 = checkSourceHash(contractPath, contractRaw, baseline);
+  const contract = JSON.parse(contractRaw);
+  if (baseline.vsrix?.contract !== contractPath || !isDeepStrictEqual(contract.navigation, NAVIGATION) ||
+      baseline.commands?.page !== NAVIGATION.page || baseline.commands?.view !== NAVIGATION.view ||
+      baseline.commands?.nativePackage !== NAVIGATION.package) {
+    throw new Error('Product and VSRIX contract must agree on native navigation');
+  }
+  const primitives = 'packages/react-ui/src/primitives.tsx';
+  const navigation = 'packages/react-ui/src/navigation.ts';
+  return {
+    release: baseline.release,
+    baselineSha256: sha256Text(baselineRaw),
+    contractSha256,
+    primitivesSha256: checkSourceHash(primitives, read(primitives), contract),
+    navigationSha256: checkSourceHash(navigation, read(navigation), contract),
+    navigation: contract.navigation,
+  };
+}
+
+function readSource(vscodeRichRoot) {
   const srcRoot = resolve(vscodeRichRoot);
   const chromeSeamPath = join(srcRoot, 'hardpoints/hp-vscode-workbench-chrome.seam.json');
   const reactSeamPath = join(srcRoot, 'hardpoints/hp-vscode-react-surfaces.seam.json');
@@ -206,6 +292,11 @@ export function syncFromVscodeRichCheckout(vscodeRichRoot, gui3Root = REPO_ROOT)
     githubProjectUrl: 'https://github.com/users/sotanomy/projects/23',
     upstreamVscodeRepository: chromeSeam.upstream_baseline.repository,
     upstreamVscodeVersion: chromeSeam.upstream_baseline.version,
+    product: readProduct(srcRoot, chromeSeam, reactSeam, {
+      'patches/0001-labeled-activitybar-and-rich-sidebar.patch': patch0001Raw,
+      'patches/0002-enterprise-react-tiers-and-diagnostics.patch': patch0002Raw,
+      'packages/react-ui/src/tokens.manifest.json': tokenManifestRaw,
+    }),
     hardpoints: {
       workbenchChrome: {
         seamId: chromeSeam.seam_id,
@@ -248,6 +339,11 @@ export function syncFromVscodeRichCheckout(vscodeRichRoot, gui3Root = REPO_ROOT)
     },
   };
 
+  return { lock, tokenManifestRaw };
+}
+
+export function syncFromVscodeRichCheckout(vscodeRichRoot, gui3Root = REPO_ROOT) {
+  const { lock, tokenManifestRaw } = readSource(vscodeRichRoot);
   const lockFile = join(gui3Root, LOCK_REL);
   mkdirSync(dirname(lockFile), { recursive: true });
   writeFileSync(lockFile, `${JSON.stringify(lock, null, 2)}\n`, 'utf8');
@@ -263,6 +359,8 @@ export function syncFromVscodeRichCheckout(vscodeRichRoot, gui3Root = REPO_ROOT)
     sourceOfTruthLock: LOCK_REL,
     coreEngine: 'vscode-rich',
     vscodeRichSeams: {
+      productRelease: lock.product.release,
+      productBaselineSha256: lock.product.baselineSha256,
       chromeSeamId: lock.hardpoints.workbenchChrome.seamId,
       chromeSeamSha256: lock.hardpoints.workbenchChrome.seamSha256,
       reactSurfacesSeamId: lock.hardpoints.reactSurfaces.seamId,
@@ -294,7 +392,7 @@ export function auditVscodeRichTokensInText(relPath, text, validTokensSet) {
   return problems;
 }
 
-export function verifyVscodeRichSourceOfTruth(gui3Root = REPO_ROOT) {
+export function verifyVscodeRichSourceOfTruth(gui3Root = REPO_ROOT, sourceRoot) {
   const problems = [];
   const lockPath = join(gui3Root, LOCK_REL);
   const manifestPath = join(gui3Root, TOKEN_MANIFEST_REL);
@@ -314,6 +412,21 @@ export function verifyVscodeRichSourceOfTruth(gui3Root = REPO_ROOT) {
   if (problems.length) return { ok: false, problems };
 
   const lock = JSON.parse(readFileSync(lockPath, 'utf8'));
+  const product = lock.product;
+  if (product?.release !== PRODUCT_RELEASE || !isDeepStrictEqual(product.navigation, NAVIGATION) ||
+      !['baselineSha256', 'contractSha256', 'primitivesSha256', 'navigationSha256']
+        .every(key => /^[a-f0-9]{64}$/.test(product[key]))) {
+    return { ok: false, problems: [`${LOCK_REL}: invalid ${PRODUCT_RELEASE} native navigation contract or fingerprint`] };
+  }
+  if (sourceRoot) {
+    try {
+      if (!isDeepStrictEqual(lock, readSource(sourceRoot).lock)) {
+        problems.push(`${LOCK_REL}: lock differs from the supplied product checkout`);
+      }
+    } catch (error) {
+      problems.push(error.message);
+    }
+  }
   const manifestRaw = readFileSync(manifestPath, 'utf8');
   const manifest = JSON.parse(manifestRaw);
   const contractRaw = readFileSync(contractPath, 'utf8');
@@ -349,6 +462,10 @@ export function verifyVscodeRichSourceOfTruth(gui3Root = REPO_ROOT) {
   if (
     seams.upstream !== VSCODE_RICH_REPO_URL ||
     seams.upstreamBaseline !== lock.upstreamVscodeVersion ||
+    rs.productRelease !== product.release ||
+    rs.productBaselineSha256 !== product.baselineSha256 ||
+    rs.chromeSeamSha256 !== lock.hardpoints.workbenchChrome.seamSha256 ||
+    rs.reactSurfacesSeamSha256 !== lock.hardpoints.reactSurfaces.seamSha256 ||
     rs.chromeSeamId !== lock.hardpoints.workbenchChrome.seamId ||
     rs.reactSurfacesSeamId !== lock.hardpoints.reactSurfaces.seamId ||
     rs.patch0001Sha256 !== lock.hardpoints.workbenchChrome.patchSha256 ||
@@ -395,6 +512,7 @@ export function verifyVscodeRichSourceOfTruth(gui3Root = REPO_ROOT) {
     ok: problems.length === 0,
     sourceOfTruth: lock.sourceOfTruthRepo,
     version: lock.upstreamVscodeVersion,
+    productRelease: product.release,
     chromeSeamId: lock.hardpoints.workbenchChrome.seamId,
     reactSurfacesSeamId: lock.hardpoints.reactSurfaces.seamId,
     pureUpstreamColorTokens: manifest.count,
@@ -412,19 +530,25 @@ if (isMain) {
       ? argv[fromIdx + 1]
       : process.env.VSCODE_RICH_HOME || resolve(REPO_ROOT, '../holon_repos/vscode-rich');
 
+  if (fromIdx >= 0 && (!fromDir || fromDir.startsWith('--'))) {
+    throw new Error('--from requires a path to the product checkout');
+  }
+  if (argv.includes('--write') && argv.includes('--check')) {
+    throw new Error('Choose either --write or --check');
+  }
   if (argv.includes('--write')) {
     const lock = syncFromVscodeRichCheckout(fromDir, REPO_ROOT);
     console.log(
-      `Synced Gui3-UIUX-Conventions from ${lock.sourceOfTruthRepo}@${lock.upstreamVscodeVersion} (${lock.tokenContract.pureUpstreamColorTokens} pure --vscode-* tokens, seams ${lock.hardpoints.workbenchChrome.seamId} + ${lock.hardpoints.reactSurfaces.seamId}).`,
+      `Synced Gui3-UIUX-Conventions from ${lock.sourceOfTruthRepo}@${lock.product.release} (Code-OSS ${lock.upstreamVscodeVersion}, ${lock.tokenContract.pureUpstreamColorTokens} pure --vscode-* tokens).`,
     );
   }
 
-  const report = verifyVscodeRichSourceOfTruth(REPO_ROOT);
+  const report = verifyVscodeRichSourceOfTruth(REPO_ROOT, fromIdx >= 0 ? fromDir : undefined);
   if (argv.includes('--json')) {
     console.log(JSON.stringify(report, null, 2));
   } else if (report.ok) {
     console.log(
-      `vscode-rich source-of-truth check PASS: ${report.sourceOfTruth}@${report.version} · ${report.pureUpstreamColorTokens} pure --vscode-* tokens (0 custom) · seams ${report.chromeSeamId} & ${report.reactSurfacesSeamId}`,
+      `vscode-rich source-of-truth check PASS: ${report.sourceOfTruth}@${report.productRelease} · Code-OSS ${report.version} · ${report.pureUpstreamColorTokens} pure --vscode-* tokens (0 custom) · seams ${report.chromeSeamId} & ${report.reactSurfacesSeamId}`,
     );
   } else {
     console.error(`vscode-rich source-of-truth check FAILED (${report.problems.length} problem(s)):`);
