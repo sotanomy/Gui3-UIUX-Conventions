@@ -4,6 +4,7 @@ Open an iteration number to browse its files or choose its plan by topic. For a 
 
 | Iteration files | Execution plan |
 | --- | --- |
+| [0030](0030/) | [Native React navigation from GUI3](0030/plan.md) |
 | [0029](0029/) | [Iteration 0018 orchestrated wave · four-host onboarding and component cones](0029/plan.md) |
 | [0028](0028/) | [Publish GUI3 Containers 0.1.0 with UI Container Atlas 0.9.0](0028/plan.md) |
 | [0027](0027/) | [Consistent, expandable sections in the capture workbench and UI Container Atlas](0027/plan.md) |
