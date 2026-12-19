@@ -4,6 +4,7 @@ Open an iteration number to browse its files or choose its plan by topic. For a 
 
 | Iteration files | Execution plan |
 | --- | --- |
+| [0032](0032/) | [Build and open trusted personal VSRIX packages from GUI3](0032/plan.md) |
 | [0031](0031/) | [Bring Studio into the GUI3 development workflow](0031/plan.md) |
 | [0030](0030/) | [Native React navigation from GUI3](0030/plan.md) |
 | [0029](0029/) | [Iteration 0018 orchestrated wave · four-host onboarding and component cones](0029/plan.md) |
