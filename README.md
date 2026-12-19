@@ -8,6 +8,10 @@
 
 GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 `@gui3/*` packages and 21 separate atlases. **[`sotanomy/vscode-rich`](https://github.com/sotanomy/vscode-rich) (`1.152.0`) is the single source of truth** for GUI3's workbench chrome, Hardpoint seams (`0001` & `0002`), the `462` pure upstream `--vscode-*` colour tokens (`0` custom tokens), `@vscode/codicons` and `@vscode-rich/react-ui`'s `IHostBridge`, mechanically synchronized and enforced via [`config/vscode-rich-source-of-truth.json`](./config/vscode-rich-source-of-truth.json) (`npm run verify:vscode-rich`). Each atlas is its own Vite + React 19 + TypeScript app under `atlases/apps/*`, built into one offline HTML file under `atlases/dist/`, and supports both React 19 portals and imperative VS Code TypeScript `Disposable` widgets inside every view and editor page.
 
+## Build a native React surface
+
+Use the [native navigation guide](./docs/native-react-navigation.md) to open editor pages, sidebar views and reviewed Atlas contributions in VSCode Rich v0.3.3. The [source lock](./config/vscode-rich-source-of-truth.json) tracks this host separately from Code-OSS 1.152.0. The navigation export is in the current development sources. The v0.18.2 Atlas release below keeps its original files.
+
 ## What changed in v0.18.2
 
 - **Fixed-cell responsive hardware bit manipulation (`Atlas 03 · Table`, `core/inside-page/styles.ts`).** Replaced the stretching/clipping 16-column fluid bit table with a fixed-cell power-of-two bitfield matrix (`32` -> `2×16` half-words -> `4×8` named byte slices -> `8×4` nibbles) where every bit toggle stays locked to `--ip-density-action-target-size` (`>= 24×24 px`) across all page sizes (`320 px` to `1440+ px`).
@@ -126,6 +130,7 @@ Captured from the live `v0.18.2` `_site/` build powered by `sotanomy/vscode-rich
 ```bash
 npm ci
 npm run verify:vscode-rich                                   # Enforce sotanomy/vscode-rich@1.152.0 SSOT seams & 462-token purity
+npm run verify:vscode-rich -- --from ../vscode-rich          # Compare the v0.3.3 product checkout without modifying GUI3
 npm run sync:vscode-rich -- --from ../vscode-rich            # Re-sync lockfile, token manifest & seam digests from sotanomy/vscode-rich
 npm run verify:layout                                        # Enforce the 10-directory root layout
 npm test                                                     # Source checks, SSOT check and atlas conventions tests

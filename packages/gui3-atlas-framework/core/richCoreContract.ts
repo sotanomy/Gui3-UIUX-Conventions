@@ -5,28 +5,34 @@
 //   - patches/0001-labeled-activitybar-and-rich-sidebar.patch (hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1)
 //   - patches/0002-enterprise-react-tiers-and-diagnostics.patch (hp:vscode-enterprise-react-tiers-and-diagnostics@v2)
 
+export const VSCODE_RICH_PRODUCT_RELEASE = 'v0.3.3' as const;
+/** Code-OSS baseline retained for existing Atlas consumers. */
 export const VSCODE_RICH_VERSION = '1.152.0' as const;
 export const VSCODE_RICH_UPSTREAM_REPO = 'https://github.com/sotanomy/vscode-rich' as const;
 export const VSCODE_RICH_HOLON_ID = 'c2e:root/vscode-rich' as const;
 
-export const VSCODE_RICH_SEAM_LOCK = Object.freeze({
+export const VSCODE_RICH_SEAM_LOCK = /* @__PURE__ */ Object.freeze({
   sourceOfTruthRepo: 'https://github.com/sotanomy/vscode-rich',
   sourceOfTruthLockPath: 'config/vscode-rich-source-of-truth.json',
+  productBaselineSha256: '48a5d8820fdc7e1b4e8c374b6524e21707647c804c55c3984c778b58f6264061',
+  contractSha256: 'c4b2f8cfea997dd126ff4f520e57f0a6a6a570292265721b26fae43ca1e3f8c4',
+  primitivesSha256: 'c08b0e397ecbf660d17c0b9a5c5537a4d905552de71dcd045ea773b7a8fd6141',
+  navigationSha256: 'a5e8da18e59ee4cb1e15a24a5c1ab27b9b0cea40fbebc73b849529d1f661c286',
   chromeSeamId: 'hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1',
-  chromeSeamSha256: 'cb014d1b3a165c525dc5508e6b4116666c9ddbf2d52d0c76004cf0a85899ce44',
+  chromeSeamSha256: '9fd8894a8908c86669128211e7c01c12f68506313f286e7c649c136baaa09452',
   reactSurfacesSeamId: 'hp:vscode-enterprise-react-tiers-and-diagnostics@v2',
-  reactSurfacesSeamSha256: '24e7f3d0ed66ad17944803436d752705724a9b56852d48268e95e0affc4bd1f7',
-  patch0001Sha256: '9c758c32e8ff3647fde57bd33f98c93e941119ea99d171b7e6adb84137105ece',
-  patch0002Sha256: '717dfb336d876d892b87b1876a9afaeef484eb5c7415c5eb3ce9dea7d1965208',
+  reactSurfacesSeamSha256: '063455a9e46c36c05f2fb9c8c6f423d5ab43f3de09a4bb200c791794089272c1',
+  patch0001Sha256: '4b96a0243c4217c47cd8086664f3d7b91f580e4fccf3ead1b60fa3542bc57d7d',
+  patch0002Sha256: 'ff11ee58e05df200bd724de976a636974c15c93030ae4b4bdfaa7e6232fa687b',
   tokenManifestSha256: 'b927641002ded2d2f19805403eeb4c9a391c75a323630f8509de59fd2bc53f73',
-  rulesLockSha256: '0093e3f239eebbd48a5236f952394128f23bc585b864f7c963fc9f8643af3eca',
+  rulesLockSha256: '1052b04bc5448479428061ce05f2201aff65cfc16de365d922afb671527289a9',
   titlebarEdits: 0,
   coreTokensCount: 462,
   customTokensCount: 0,
 } as const);
 
 /** Exact `LayoutSettings` keys from `src/vs/workbench/services/layout/browser/layoutService.ts` in `sotanomy/vscode-rich`. */
-export const LayoutSettings = Object.freeze({
+export const LayoutSettings = /* @__PURE__ */ Object.freeze({
   ACTIVITY_BAR_LOCATION: 'workbench.activityBar.location',
   ACTIVITY_BAR_AUTO_HIDE: 'workbench.activityBar.autoHide',
   ACTIVITY_BAR_COMPACT: 'workbench.activityBar.compact',
@@ -36,8 +42,11 @@ export const LayoutSettings = Object.freeze({
   STATUS_BAR_VISIBLE: 'workbench.statusBar.visible',
 } as const);
 
-/** Exact `Action2` command IDs registered in `activitybarPart.ts` & `sidebarActions.ts` in `sotanomy/vscode-rich`. */
-export const VscodeRichCommands = Object.freeze({
+/** Workbench commands and native React navigation registered by the pinned product. */
+export const VscodeRichCommands = /* @__PURE__ */ Object.freeze({
+  OPEN_PAGE: 'vscodeRich.openPage',
+  OPEN_VIEW: 'vscodeRich.openView',
+  OPEN_CONTRIBUTION: 'vscodeRich.openContribution',
   TOGGLE_ACTIVITY_BAR_LABELS: 'workbench.action.toggleActivityBarLabels',
   CONTEXT_TOGGLE_ACTIVITY_BAR_LABELS: 'workbench.action.activityBar.toggleLabels',
   ACTIVITY_BAR_SIZE_DEFAULT: 'workbench.action.activityBar.size.default',
@@ -76,10 +85,17 @@ export interface INativeCodeEditorHandle extends IDisposableLike {
   focus(): void;
 }
 
-/** Exact `@vscode-rich/react-ui` `IHostBridge` contract for dual React 19 and Native TypeScript surfaces. */
+export interface IWorkbenchNavigation {
+  openPage(id: string): Promise<boolean>;
+  openView(id: string): Promise<boolean>;
+  openContribution(id: string): Promise<boolean>;
+}
+
+/** Portable React bridge. Native integrations supply capabilities explicitly. */
 export interface IHostBridge {
   readonly surfaceId: string;
   readonly targetTier: 'core-dom' | 'extension-rpc';
+  readonly navigation?: IWorkbenchNavigation;
   readonly isDevHmr: boolean;
   readonly isMotionReduced: boolean;
   runCommand<T = unknown>(id: string, ...args: unknown[]): Promise<T | undefined>;
@@ -92,7 +108,25 @@ export interface IHostBridge {
   setState(key: string, value: string): void;
   setDirty(dirty: boolean): void;
   setAppMode(fullScreenAppMode: boolean): void;
-  mountCodeEditor(container: HTMLElement, options: INativeCodeEditorMountOptions): INativeCodeEditorHandle;
+  /** Optional editor adapter supplied by the GUI3 Atlas shell. */
+  mountCodeEditor?(container: HTMLElement, options: INativeCodeEditorMountOptions): INativeCodeEditorHandle;
   announceAria(message: string, polite?: boolean): void;
   logError(context: string, error: unknown): void;
+}
+
+/** Reveal an existing host surface without creating a shell or falling back to an RPC command. */
+export async function revealNativeSurface(
+  bridge: Pick<IHostBridge, 'targetTier' | 'navigation'>,
+  kind: 'page' | 'view' | 'contribution',
+  id: string,
+): Promise<boolean> {
+  if (bridge.targetTier !== 'core-dom' || !bridge.navigation || typeof id !== 'string' || !id.trim()) {
+    return false;
+  }
+  switch (kind) {
+    case 'page': return bridge.navigation.openPage(id);
+    case 'view': return bridge.navigation.openView(id);
+    case 'contribution': return bridge.navigation.openContribution(id);
+    default: return false;
+  }
 }
