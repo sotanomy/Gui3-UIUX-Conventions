@@ -5,7 +5,7 @@
 //   - patches/0001-labeled-activitybar-and-rich-sidebar.patch (hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1)
 //   - patches/0002-enterprise-react-tiers-and-diagnostics.patch (hp:vscode-enterprise-react-tiers-and-diagnostics@v2)
 
-export const VSCODE_RICH_PRODUCT_RELEASE = 'v0.3.3' as const;
+export const VSCODE_RICH_PRODUCT_RELEASE = 'v0.3.4' as const;
 /** Code-OSS baseline retained for existing Atlas consumers. */
 export const VSCODE_RICH_VERSION = '1.152.0' as const;
 export const VSCODE_RICH_UPSTREAM_REPO = 'https://github.com/sotanomy/vscode-rich' as const;
@@ -14,7 +14,7 @@ export const VSCODE_RICH_HOLON_ID = 'c2e:root/vscode-rich' as const;
 export const VSCODE_RICH_SEAM_LOCK = /* @__PURE__ */ Object.freeze({
   sourceOfTruthRepo: 'https://github.com/sotanomy/vscode-rich',
   sourceOfTruthLockPath: 'config/vscode-rich-source-of-truth.json',
-  productBaselineSha256: '48a5d8820fdc7e1b4e8c374b6524e21707647c804c55c3984c778b58f6264061',
+  productBaselineSha256: '57083cb3fd6d17b06d8a9e5da357e3bb060d89a72900047fcc0f0cce76347455',
   contractSha256: 'c4b2f8cfea997dd126ff4f520e57f0a6a6a570292265721b26fae43ca1e3f8c4',
   primitivesSha256: 'c08b0e397ecbf660d17c0b9a5c5537a4d905552de71dcd045ea773b7a8fd6141',
   navigationSha256: 'a5e8da18e59ee4cb1e15a24a5c1ab27b9b0cea40fbebc73b849529d1f661c286',
