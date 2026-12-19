@@ -10,9 +10,11 @@ GUI3 is a set of desktop UI/UX conventions for engineering tools, shipped as 23 
 
 ## Build a native React surface
 
-Use the [native navigation guide](./docs/native-react-navigation.md) to open editor pages, sidebar views and reviewed contributions in VSCode Rich v0.3.4. The [development lock](./config/vscode-rich-source-of-truth.json) tracks this host separately from Code-OSS 1.152.0. The 21 GUI3 v0.18.2 Atlas archives keep their original bytes.
+Use the [native navigation guide](./docs/native-react-navigation.md) to open editor pages, sidebar views, reviewed contributions and approved personal packages in VSCode Rich v0.3.5. The [development lock](./config/vscode-rich-source-of-truth.json) tracks this host separately from Code-OSS 1.152.0. The 21 GUI3 v0.18.2 Atlas archives keep their original bytes.
 
 Start with [Layer Studio, Motion Desk or Color Room](https://github.com/sotanomy/vscode-rich-extension-examples/tree/v0.1.2/studio). Follow the [promotion walkthrough](./docs/native-react-navigation.md#promote-a-studio-example) to reuse a reviewed `.vsrix` as a desktop page, web contribution or shared library.
+
+Build a native React package with Vite using [Signal Desk from examples v0.1.3](https://github.com/sotanomy/vscode-rich-extension-examples/tree/v0.1.3/vite-signal-desk). The [GUI3 walkthrough](./docs/native-react-navigation.md#build-and-open-signal-desk) covers the archive pin, desktop approval and keyboard handoff from an Atlas.
 
 ## What changed in v0.18.2
 
@@ -132,7 +134,7 @@ Captured from the live `v0.18.2` `_site/` build powered by `sotanomy/vscode-rich
 ```bash
 npm ci
 npm run verify:vscode-rich                                   # Enforce sotanomy/vscode-rich@1.152.0 SSOT seams & 462-token purity
-npm run verify:vscode-rich -- --from ../vscode-rich          # Compare the v0.3.4 product checkout without modifying GUI3
+npm run verify:vscode-rich -- --from ../vscode-rich          # Compare the v0.3.5 product checkout without modifying GUI3
 npm run sync:vscode-rich -- --from ../vscode-rich            # Re-sync lockfile, token manifest & seam digests from sotanomy/vscode-rich
 npm run verify:layout                                        # Enforce the 10-directory root layout
 npm test                                                     # Source checks, SSOT check and atlas conventions tests

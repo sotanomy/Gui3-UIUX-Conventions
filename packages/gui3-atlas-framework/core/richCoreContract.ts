@@ -5,7 +5,7 @@
 //   - patches/0001-labeled-activitybar-and-rich-sidebar.patch (hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1)
 //   - patches/0002-enterprise-react-tiers-and-diagnostics.patch (hp:vscode-enterprise-react-tiers-and-diagnostics@v2)
 
-export const VSCODE_RICH_PRODUCT_RELEASE = 'v0.3.4' as const;
+export const VSCODE_RICH_PRODUCT_RELEASE = 'v0.3.5' as const;
 /** Code-OSS baseline retained for existing Atlas consumers. */
 export const VSCODE_RICH_VERSION = '1.152.0' as const;
 export const VSCODE_RICH_UPSTREAM_REPO = 'https://github.com/sotanomy/vscode-rich' as const;
@@ -14,16 +14,16 @@ export const VSCODE_RICH_HOLON_ID = 'c2e:root/vscode-rich' as const;
 export const VSCODE_RICH_SEAM_LOCK = /* @__PURE__ */ Object.freeze({
   sourceOfTruthRepo: 'https://github.com/sotanomy/vscode-rich',
   sourceOfTruthLockPath: 'config/vscode-rich-source-of-truth.json',
-  productBaselineSha256: '57083cb3fd6d17b06d8a9e5da357e3bb060d89a72900047fcc0f0cce76347455',
-  contractSha256: 'c4b2f8cfea997dd126ff4f520e57f0a6a6a570292265721b26fae43ca1e3f8c4',
+  productBaselineSha256: '86c30480cac175614cef647ce165b89b5c98f44a03db38365228ab84ec53a763',
+  contractSha256: '03ab238e80c2da8a6ae10a5198486298ba64397a2249992f46b1e413ed20c478',
   primitivesSha256: 'c08b0e397ecbf660d17c0b9a5c5537a4d905552de71dcd045ea773b7a8fd6141',
-  navigationSha256: 'a5e8da18e59ee4cb1e15a24a5c1ab27b9b0cea40fbebc73b849529d1f661c286',
+  navigationSha256: '57c6f561342727b0aceb91f32cc3ca13f12f252bc32d9495df263b7637cfc7f0',
   chromeSeamId: 'hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1',
   chromeSeamSha256: '9fd8894a8908c86669128211e7c01c12f68506313f286e7c649c136baaa09452',
   reactSurfacesSeamId: 'hp:vscode-enterprise-react-tiers-and-diagnostics@v2',
-  reactSurfacesSeamSha256: '063455a9e46c36c05f2fb9c8c6f423d5ab43f3de09a4bb200c791794089272c1',
+  reactSurfacesSeamSha256: '3985e52d4494afa05b6df0b2a912b7595603a8594307a86ce3353b0203fbf281',
   patch0001Sha256: '4b96a0243c4217c47cd8086664f3d7b91f580e4fccf3ead1b60fa3542bc57d7d',
-  patch0002Sha256: 'ff11ee58e05df200bd724de976a636974c15c93030ae4b4bdfaa7e6232fa687b',
+  patch0002Sha256: 'e92c408728f6b4f3fd6a536ff5528fe8eb07889c5d336968840213ee04c63f04',
   tokenManifestSha256: 'b927641002ded2d2f19805403eeb4c9a391c75a323630f8509de59fd2bc53f73',
   rulesLockSha256: '1052b04bc5448479428061ce05f2201aff65cfc16de365d922afb671527289a9',
   titlebarEdits: 0,
@@ -47,6 +47,7 @@ export const VscodeRichCommands = /* @__PURE__ */ Object.freeze({
   OPEN_PAGE: 'vscodeRich.openPage',
   OPEN_VIEW: 'vscodeRich.openView',
   OPEN_CONTRIBUTION: 'vscodeRich.openContribution',
+  OPEN_TRUSTED_PACKAGE: 'vscodeRich.openTrustedPackage',
   TOGGLE_ACTIVITY_BAR_LABELS: 'workbench.action.toggleActivityBarLabels',
   CONTEXT_TOGGLE_ACTIVITY_BAR_LABELS: 'workbench.action.activityBar.toggleLabels',
   ACTIVITY_BAR_SIZE_DEFAULT: 'workbench.action.activityBar.size.default',
@@ -89,6 +90,7 @@ export interface IWorkbenchNavigation {
   openPage(id: string): Promise<boolean>;
   openView(id: string): Promise<boolean>;
   openContribution(id: string): Promise<boolean>;
+  openTrustedPackage?(id: string, sha256?: string): Promise<boolean>;
 }
 
 /** Portable React bridge. Native integrations supply capabilities explicitly. */
@@ -117,9 +119,9 @@ export interface IHostBridge {
 /** Reveal an existing host surface without creating a shell or falling back to an RPC command. */
 export async function revealNativeSurface(
   bridge: Pick<IHostBridge, 'targetTier' | 'navigation'>,
-  kind: 'page' | 'view' | 'contribution',
-  id: string,
+  ...target: [kind: 'page' | 'view' | 'contribution', id: string] | [kind: 'trustedPackage', id: string, sha256?: string]
 ): Promise<boolean> {
+  const [kind, id, sha256] = target;
   if (bridge.targetTier !== 'core-dom' || !bridge.navigation || typeof id !== 'string' || !id.trim()) {
     return false;
   }
@@ -127,6 +129,9 @@ export async function revealNativeSurface(
     case 'page': return bridge.navigation.openPage(id);
     case 'view': return bridge.navigation.openView(id);
     case 'contribution': return bridge.navigation.openContribution(id);
+    case 'trustedPackage':
+      if (sha256 !== undefined && (typeof sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(sha256))) return false;
+      return bridge.navigation.openTrustedPackage?.(id, sha256) ?? false;
     default: return false;
   }
 }
