@@ -23,17 +23,26 @@ import {
   VSCODE_RICH_REPO_URL,
 } from '../../tools/repository/sync-vscode-rich.mjs';
 
+const studioIds = ['studio.layers', 'studio.motion', 'studio.color'];
+
 test('sotanomy/vscode-rich is the verified single source of truth for Gui3-UIUX-Conventions', () => {
   const report = verifyVscodeRichSourceOfTruth(REPO_ROOT);
   assert.deepEqual(report.problems, [], report.problems.join('\n'));
   assert.equal(report.ok, true);
   assert.equal(report.sourceOfTruth, VSCODE_RICH_REPO_URL);
-  assert.equal(report.productRelease, 'v0.3.3');
+  assert.equal(report.productRelease, 'v0.3.4');
   assert.equal(report.version, '1.152.0');
   assert.equal(report.chromeSeamId, 'hp:vscode-workbench-labeled-rail-and-rich-sidebar@v1');
   assert.equal(report.reactSurfacesSeamId, 'hp:vscode-enterprise-react-tiers-and-diagnostics@v2');
   assert.equal(report.pureUpstreamColorTokens, 462);
   assert.equal(report.customColorTokens, 0);
+});
+
+test('Studio destinations and the existing 21-app Atlas catalog are pinned independently', () => {
+  const { product } = JSON.parse(readFileSync(join(REPO_ROOT, LOCK_REL), 'utf8'));
+  assert.equal(product.atlasCatalogSha256, '92c2bfa2b23524fb1156d69e6756ea313ec71f11a175849054c8cf587f4a1aea');
+  assert.equal(product.studioCatalogSha256, 'c1809369165c47ee2964b14e5be3b7de2d1eff80731c034e54835053f8c5afe2');
+  assert.deepEqual(product.studio, { examples: 'v0.1.2', desktop: 'core-dom', web: 'contrib', apps: studioIds });
 });
 
 // The repository's dependency-free source checks run on Node 22. Older CLI users can still run the lock checks.
@@ -49,7 +58,7 @@ async function loadNavigation() {
 test('native navigation calls exactly one host method and returns the host result', typeScript, async () => {
   const api = await loadNavigation();
   assert.equal(api.VSCODE_RICH_VERSION, '1.152.0');
-  assert.equal(api.VSCODE_RICH_PRODUCT_RELEASE, 'v0.3.3');
+  assert.equal(api.VSCODE_RICH_PRODUCT_RELEASE, 'v0.3.4');
   const calls = [];
   const bridge = {
     targetTier: 'core-dom',
@@ -57,13 +66,15 @@ test('native navigation calls exactly one host method and returns the host resul
     navigation: {
       async openPage(id) { calls.push(['page', id]); return true; },
       async openView(id) { calls.push(['view', id]); return true; },
-      async openContribution(id) { calls.push(['contribution', id]); return id === 'gui3.atlas-00'; },
+      async openContribution(id) { calls.push(['contribution', id]); return id === 'gui3.atlas-00' || studioIds.includes(id); },
     },
   };
   const routes = [
     ['page', 'workbench', 'OPEN_PAGE', 'vscodeRich.openPage'],
     ['view', 'vscodeRich.quickTasks', 'OPEN_VIEW', 'vscodeRich.openView'],
     ['contribution', 'gui3.atlas-00', 'OPEN_CONTRIBUTION', 'vscodeRich.openContribution'],
+    ...studioIds.map(id => ['page', id, 'OPEN_PAGE', 'vscodeRich.openPage']),
+    ...studioIds.map(id => ['contribution', id, 'OPEN_CONTRIBUTION', 'vscodeRich.openContribution']),
   ];
   for (const [kind, id, key, command] of routes) {
     assert.equal(api.VscodeRichCommands[key], command);
@@ -79,7 +90,8 @@ test('standalone, isolated and invalid routes never dispatch a command', typeScr
   const { revealNativeSurface } = await loadNavigation();
   const unexpected = () => assert.fail('unexpected dispatch');
   const standalone = { targetTier: 'core-dom', runCommand: unexpected };
-  const native = { ...standalone, navigation: { openPage: unexpected } };
+  const native = { ...standalone, navigation: { openPage: unexpected, openContribution: unexpected } };
+  assert.equal(await revealNativeSurface({ ...native, targetTier: 'extension-rpc' }, 'contribution', studioIds[0]), false);
   assert.equal(await revealNativeSurface(standalone, 'page', 'workbench'), false);
   assert.equal(await revealNativeSurface({ ...native, targetTier: 'extension-rpc' }, 'page', 'workbench'), false);
   assert.equal(await revealNativeSurface(native, 'unknown', 'workbench'), false);
@@ -106,10 +118,16 @@ test('source checks catch edited bridge bytes, mismatched commands and lock drif
   const commands = { page: navigation.page, view: navigation.view, nativePackage: navigation.package };
   const contractPath = 'packages/vsrix/contract.json';
   const typesPath = 'packages/react-ui/src/navigation.ts';
+  const studioPath = 'studio.lock.json';
+  const studio = lock.product.studio;
+  const entries = studio.apps.map(id => ({ id, version: studio.examples.slice(1), sha256: sha256Text(id) }));
   const product = {
     repository: lock.sourceOfTruthRepo, release: lock.product.release, upstream, commands,
-    vsrix: { contract: contractPath },
+    vsrix: { contract: contractPath, apps: 21, catalogSha256: lock.product.atlasCatalogSha256 },
+    assets: { studioCatalog: studioPath },
+    studio,
     sourceSha256: {
+      [studioPath]: put(source, studioPath, entries),
       [lock.tokenContract.sourcePath]: put(source, lock.tokenContract.sourcePath, mirror(TOKEN_MANIFEST_REL)),
       [contractPath]: put(source, contractPath, { navigation, sourceSha256: {
         [lock.reactUiContract.sourcePath]: put(source, lock.reactUiContract.sourcePath, 'fixture primitives'),
@@ -125,7 +143,7 @@ test('source checks catch edited bridge bytes, mismatched commands and lock drif
       patch_sha256: sha, write_cone_files: [], configuration_seams: [],
     });
   }
-  put(source, 'packages/react-ui/package.json', { name: lock.reactUiContract.packageName, version: '0.3.3' });
+  put(source, 'packages/react-ui/package.json', { name: lock.reactUiContract.packageName, version: lock.product.release.slice(1) });
   put(source, lock.rulesLock.sourcePath, '{}');
   put(source, 'gui3-baseline.json', product);
   put(root, CORE_SEAMS_REL, '{}');
@@ -135,6 +153,14 @@ test('source checks catch edited bridge bytes, mismatched commands and lock drif
   const before = lockedBytes();
   const check = () => verifyVscodeRichSourceOfTruth(root, source).problems.join('\n');
   assert.equal(check(), '');
+  put(source, studioPath, entries.slice(1));
+  assert.match(check(), /SHA-256 mismatch.*studio\.lock\.json/);
+  put(source, studioPath, entries);
+  put(source, 'gui3-baseline.json', { ...product, studio: { ...studio, web: 'core-dom' } });
+  assert.match(check(), /Studio catalog/);
+  put(source, 'gui3-baseline.json', { ...product, vsrix: { ...product.vsrix, apps: 24 } });
+  assert.match(check(), /21-app GUI3 Atlas catalog/);
+  put(source, 'gui3-baseline.json', product);
   put(source, typesPath, 'changed navigation');
   assert.match(check(), /SHA-256 mismatch.*navigation\.ts/);
   put(source, typesPath, 'fixture navigation');

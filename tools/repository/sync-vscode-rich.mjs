@@ -20,7 +20,13 @@ export const REACT_UI_REL = 'packages/gui3-atlas-framework/core/richReactUi.tsx'
 export const CORE_SEAMS_REL = 'packages/gui3-workbench/fork/core-seams.json';
 
 export const VSCODE_RICH_REPO_URL = 'https://github.com/sotanomy/vscode-rich';
-const PRODUCT_RELEASE = 'v0.3.3';
+const PRODUCT_RELEASE = 'v0.3.4';
+const STUDIO = Object.freeze({
+  examples: 'v0.1.2',
+  desktop: 'core-dom',
+  web: 'contrib',
+  apps: ['studio.layers', 'studio.motion', 'studio.color'],
+});
 const NAVIGATION = Object.freeze({
   tier: 'core-dom',
   page: 'vscodeRich.openPage',
@@ -238,8 +244,23 @@ function readProduct(srcRoot, chromeSeam, reactSeam, pinnedFiles) {
   }
   const primitives = 'packages/react-ui/src/primitives.tsx';
   const navigation = 'packages/react-ui/src/navigation.ts';
+  const studioPath = 'studio.lock.json';
+  const studioRaw = read(studioPath);
+  const studioCatalogSha256 = checkSourceHash(studioPath, studioRaw, baseline);
+  const entries = JSON.parse(studioRaw);
+  if (baseline.assets?.studioCatalog !== studioPath || !isDeepStrictEqual(baseline.studio, STUDIO) ||
+      !Array.isArray(entries) || !isDeepStrictEqual(entries.map(entry => entry.id), STUDIO.apps) ||
+      entries.some(entry => `v${entry.version}` !== STUDIO.examples || !/^[a-f0-9]{64}$/.test(entry.sha256))) {
+    throw new Error('Studio catalog must match the reviewed apps, versions and native routes');
+  }
+  if (baseline.vsrix.apps !== 21 || !/^[a-f0-9]{64}$/.test(baseline.vsrix.catalogSha256)) {
+    throw new Error('Expected the separate 21-app GUI3 Atlas catalog');
+  }
   return {
     release: baseline.release,
+    atlasCatalogSha256: baseline.vsrix.catalogSha256,
+    studioCatalogSha256,
+    studio: baseline.studio,
     baselineSha256: sha256Text(baselineRaw),
     contractSha256,
     primitivesSha256: checkSourceHash(primitives, read(primitives), contract),
@@ -414,7 +435,8 @@ export function verifyVscodeRichSourceOfTruth(gui3Root = REPO_ROOT, sourceRoot) 
   const lock = JSON.parse(readFileSync(lockPath, 'utf8'));
   const product = lock.product;
   if (product?.release !== PRODUCT_RELEASE || !isDeepStrictEqual(product.navigation, NAVIGATION) ||
-      !['baselineSha256', 'contractSha256', 'primitivesSha256', 'navigationSha256']
+      !isDeepStrictEqual(product.studio, STUDIO) ||
+      !['baselineSha256', 'contractSha256', 'primitivesSha256', 'navigationSha256', 'atlasCatalogSha256', 'studioCatalogSha256']
         .every(key => /^[a-f0-9]{64}$/.test(product[key]))) {
     return { ok: false, problems: [`${LOCK_REL}: invalid ${PRODUCT_RELEASE} native navigation contract or fingerprint`] };
   }
