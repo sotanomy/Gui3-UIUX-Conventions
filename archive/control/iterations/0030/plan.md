@@ -18,4 +18,6 @@ One integration engineer plans and implements slot 01. The planner owns this pla
 
 ## Verification and return
 
+The [original assignment](https://github.com/sotanomy/Gui3-UIUX-Conventions/pull/264) now includes the two Atlas patch assertions identified by the first root test run. Slot 01 keeps the same owner and outcome. Use the amended prompt on main for final verification.
+
 Run the slot checks A1–A4, record the tested revision and any outstanding scope in the output and link the planning and work PRs. A failed check remains visible until the engineer resolves it or records the blocker. Confirm the exact work head before merging and record the result on the proposal.
