@@ -14,7 +14,7 @@ One integration engineer plans and implements slot 01. The planner owns this pla
 
 | Slot | Owned scope | Delivery | Records |
 | --- | --- | --- | --- |
-| 01 · Integration engineer | Synchronizer, generated lock and seam files, Atlas bridge, focused regression tests, developer guide and slot output | Typed capability, pinned source and executable checks for GUI3 consumers | [Prompt](prompts/01.md) · [Output](outputs/01.md) |
+| 01 · Integration engineer | Synchronizer, generated lock, changed package digests and seam files, Atlas bridge and export, focused regression tests, developer guide and slot output | Typed capability, pinned source and executable checks for GUI3 consumers | [Prompt](prompts/01.md) · [Output](outputs/01.md) |
 
 ## Verification and return
 
