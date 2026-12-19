@@ -24,6 +24,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
+      - name: Use job-local storage for temporary test files
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: printf 'TMPDIR=%s\nTMP=%s\nTEMP=%s\n' "$RUNNER_TEMP" "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -41,6 +45,10 @@ jobs:
     runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 60
     steps:
+      - name: Use job-local storage for temporary test files
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: printf 'TMPDIR=%s\nTMP=%s\nTEMP=%s\n' "$RUNNER_TEMP" "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -73,6 +81,10 @@ jobs:
     name: Build and pack Tokens
     runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     steps:
+      - name: Use job-local storage for temporary test files
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: printf 'TMPDIR=%s\nTMP=%s\nTEMP=%s\n' "$RUNNER_TEMP" "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -199,6 +211,10 @@ jobs:
       matrix:
         npm: ['11.19.1', '12.2.3']
     steps:
+      - name: Use job-local storage for temporary test files
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: printf 'TMPDIR=%s\nTMP=%s\nTEMP=%s\n' "$RUNNER_TEMP" "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -214,6 +230,10 @@ jobs:
     name: Release verifier and index tests
     runs-on: ${{ vars.GH_MULTIAGENT_RUNNER || 'ubuntu-latest' }}
     steps:
+      - name: Use job-local storage for temporary test files
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: printf 'TMPDIR=%s\nTMP=%s\nTEMP=%s\n' "$RUNNER_TEMP" "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
