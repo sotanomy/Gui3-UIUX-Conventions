@@ -8,7 +8,7 @@
   "upstreamVscodeRepository": "https://github.com/microsoft/vscode",
   "upstreamVscodeVersion": "1.152.0",
   "product": {
-    "release": "v0.3.4",
+    "release": "v0.3.5",
     "atlasCatalogSha256": "92c2bfa2b23524fb1156d69e6756ea313ec71f11a175849054c8cf587f4a1aea",
     "studioCatalogSha256": "c1809369165c47ee2964b14e5be3b7de2d1eff80731c034e54835053f8c5afe2",
     "studio": {
@@ -21,16 +21,37 @@
         "studio.color"
       ]
     },
-    "baselineSha256": "57083cb3fd6d17b06d8a9e5da357e3bb060d89a72900047fcc0f0cce76347455",
-    "contractSha256": "c4b2f8cfea997dd126ff4f520e57f0a6a6a570292265721b26fae43ca1e3f8c4",
+    "baselineSha256": "86c30480cac175614cef647ce165b89b5c98f44a03db38365228ab84ec53a763",
+    "contractSha256": "03ab238e80c2da8a6ae10a5198486298ba64397a2249992f46b1e413ed20c478",
     "primitivesSha256": "c08b0e397ecbf660d17c0b9a5c5537a4d905552de71dcd045ea773b7a8fd6141",
-    "navigationSha256": "a5e8da18e59ee4cb1e15a24a5c1ab27b9b0cea40fbebc73b849529d1f661c286",
+    "navigationSha256": "57c6f561342727b0aceb91f32cc3ca13f12f252bc32d9495df263b7637cfc7f0",
     "navigation": {
       "tier": "core-dom",
       "page": "vscodeRich.openPage",
       "view": "vscodeRich.openView",
       "package": "vscodeRich.openContribution",
-      "return": "Promise<boolean>"
+      "return": "Promise<boolean>",
+      "trustedPackage": "vscodeRich.openTrustedPackage"
+    },
+    "personal": {
+      "default": "extension-rpc",
+      "native": "desktop-only",
+      "scope": "window",
+      "trust": "vscodeRich.trustNative",
+      "revoke": "vscodeRich.revokeNative",
+      "binding": [
+        "id",
+        "sha256"
+      ],
+      "maxGrants": 12,
+      "maxModuleBytes": 33554432
+    },
+    "viteAuthoring": {
+      "examples": "v0.1.3",
+      "plugin": "@vscode-rich/vite-vsrix",
+      "pluginAsset": "vscode-rich-vite-vsrix-0.3.5.tgz",
+      "signalDeskAsset": "example.signal-desk.vsrix",
+      "signalDeskSha256": "bff309e98bbc9f564690bbd21df576d7148da6869b265dd97265a8f74125843c"
     }
   },
   "hardpoints": {
@@ -99,9 +120,9 @@
       "seamId": "hp:vscode-enterprise-react-tiers-and-diagnostics@v2",
       "holonUrn": "c2e:root/vscode-rich/enterprise-react",
       "seamPath": "hardpoints/hp-vscode-react-surfaces.seam.json",
-      "seamSha256": "063455a9e46c36c05f2fb9c8c6f423d5ab43f3de09a4bb200c791794089272c1",
+      "seamSha256": "3985e52d4494afa05b6df0b2a912b7595603a8594307a86ce3353b0203fbf281",
       "patchPath": "patches/0002-enterprise-react-tiers-and-diagnostics.patch",
-      "patchSha256": "ff11ee58e05df200bd724de976a636974c15c93030ae4b4bdfaa7e6232fa687b",
+      "patchSha256": "e92c408728f6b4f3fd6a536ff5528fe8eb07889c5d336968840213ee04c63f04",
       "writeConeFiles": [
         "src/vs/dts/vscode.proposed.reactSlot.d.ts",
         "src/vs/workbench/browser/workbench.contribution.ts",

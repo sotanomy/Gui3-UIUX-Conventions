@@ -20,18 +20,27 @@ export const REACT_UI_REL = 'packages/gui3-atlas-framework/core/richReactUi.tsx'
 export const CORE_SEAMS_REL = 'packages/gui3-workbench/fork/core-seams.json';
 
 export const VSCODE_RICH_REPO_URL = 'https://github.com/sotanomy/vscode-rich';
-const PRODUCT_RELEASE = 'v0.3.4';
+const PRODUCT_RELEASE = 'v0.3.5';
 const STUDIO = Object.freeze({
   examples: 'v0.1.2',
   desktop: 'core-dom',
   web: 'contrib',
   apps: ['studio.layers', 'studio.motion', 'studio.color'],
 });
+// Signal Desk is a separately reviewed release asset, outside the Studio and Atlas catalogs.
+const VITE_AUTHORING = Object.freeze({
+  examples: 'v0.1.3',
+  plugin: '@vscode-rich/vite-vsrix',
+  pluginAsset: 'vscode-rich-vite-vsrix-0.3.5.tgz',
+  signalDeskAsset: 'example.signal-desk.vsrix',
+  signalDeskSha256: 'bff309e98bbc9f564690bbd21df576d7148da6869b265dd97265a8f74125843c',
+});
 const NAVIGATION = Object.freeze({
   tier: 'core-dom',
   page: 'vscodeRich.openPage',
   view: 'vscodeRich.openView',
   package: 'vscodeRich.openContribution',
+  trustedPackage: 'vscodeRich.openTrustedPackage',
   return: 'Promise<boolean>',
 });
 export const REQUIRED_REACT_UI_EXPORTS = Object.freeze([
@@ -126,6 +135,7 @@ export const VscodeRichCommands = /* @__PURE__ */ Object.freeze({
   OPEN_PAGE: '${navigation.page}',
   OPEN_VIEW: '${navigation.view}',
   OPEN_CONTRIBUTION: '${navigation.package}',
+  OPEN_TRUSTED_PACKAGE: '${navigation.trustedPackage}',
   TOGGLE_ACTIVITY_BAR_LABELS: 'workbench.action.toggleActivityBarLabels',
   CONTEXT_TOGGLE_ACTIVITY_BAR_LABELS: 'workbench.action.activityBar.toggleLabels',
   ACTIVITY_BAR_SIZE_DEFAULT: 'workbench.action.activityBar.size.default',
@@ -168,6 +178,7 @@ export interface IWorkbenchNavigation {
   openPage(id: string): Promise<boolean>;
   openView(id: string): Promise<boolean>;
   openContribution(id: string): Promise<boolean>;
+  openTrustedPackage?(id: string, sha256?: string): Promise<boolean>;
 }
 
 /** Portable React bridge. Native integrations supply capabilities explicitly. */
@@ -196,9 +207,9 @@ export interface IHostBridge {
 /** Reveal an existing host surface without creating a shell or falling back to an RPC command. */
 export async function revealNativeSurface(
   bridge: Pick<IHostBridge, 'targetTier' | 'navigation'>,
-  kind: 'page' | 'view' | 'contribution',
-  id: string,
+  ...target: [kind: 'page' | 'view' | 'contribution', id: string] | [kind: 'trustedPackage', id: string, sha256?: string]
 ): Promise<boolean> {
+  const [kind, id, sha256] = target;
   if (bridge.targetTier !== 'core-dom' || !bridge.navigation || typeof id !== 'string' || !id.trim()) {
     return false;
   }
@@ -206,6 +217,9 @@ export async function revealNativeSurface(
     case 'page': return bridge.navigation.openPage(id);
     case 'view': return bridge.navigation.openView(id);
     case 'contribution': return bridge.navigation.openContribution(id);
+    case 'trustedPackage':
+      if (sha256 !== undefined && (typeof sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(sha256))) return false;
+      return bridge.navigation.openTrustedPackage?.(id, sha256) ?? false;
     default: return false;
   }
 }
@@ -216,6 +230,12 @@ function checkSourceHash(path, text, manifest) {
   const hash = sha256Text(text);
   if (manifest.sourceSha256?.[path] !== hash) throw new Error(`Source SHA-256 mismatch for ${path}`);
   return hash;
+}
+
+function validPersonalContract(personal) {
+  return personal?.default === 'extension-rpc' && personal.native === 'desktop-only' && personal.scope === 'window' &&
+    isDeepStrictEqual(personal.binding, ['id', 'sha256']) && personal.trust === 'vscodeRich.trustNative' &&
+    personal.revoke === 'vscodeRich.revokeNative';
 }
 
 function readProduct(srcRoot, chromeSeam, reactSeam, pinnedFiles) {
@@ -239,8 +259,20 @@ function readProduct(srcRoot, chromeSeam, reactSeam, pinnedFiles) {
   const contract = JSON.parse(contractRaw);
   if (baseline.vsrix?.contract !== contractPath || !isDeepStrictEqual(contract.navigation, NAVIGATION) ||
       baseline.commands?.page !== NAVIGATION.page || baseline.commands?.view !== NAVIGATION.view ||
-      baseline.commands?.nativePackage !== NAVIGATION.package) {
+      baseline.commands?.nativePackage !== NAVIGATION.package ||
+      baseline.commands?.openTrustedPackage !== NAVIGATION.trustedPackage) {
     throw new Error('Product and VSRIX contract must agree on native navigation');
+  }
+  const personal = contract.personal;
+  if (!validPersonalContract(personal) || baseline.commands.trustNative !== personal.trust ||
+      baseline.commands.revokeNative !== personal.revoke) {
+    throw new Error('Expected desktop window grants bound to the package ID and digest');
+  }
+  const vite = JSON.parse(read('packages/vite-vsrix/package.json'));
+  if (vite.name !== VITE_AUTHORING.plugin || `v${vite.version}` !== PRODUCT_RELEASE ||
+      baseline.vsrix.examples !== 'https://github.com/sotanomy/vscode-rich-extension-examples/releases/tag/' + VITE_AUTHORING.examples ||
+      baseline.assets?.vitePlugin !== VITE_AUTHORING.pluginAsset || baseline.assets?.signalDesk !== VITE_AUTHORING.signalDeskAsset) {
+    throw new Error('Host must identify the reviewed Vite plugin and Signal Desk release assets');
   }
   const primitives = 'packages/react-ui/src/primitives.tsx';
   const navigation = 'packages/react-ui/src/navigation.ts';
@@ -266,6 +298,8 @@ function readProduct(srcRoot, chromeSeam, reactSeam, pinnedFiles) {
     primitivesSha256: checkSourceHash(primitives, read(primitives), contract),
     navigationSha256: checkSourceHash(navigation, read(navigation), contract),
     navigation: contract.navigation,
+    personal,
+    viteAuthoring: VITE_AUTHORING,
   };
 }
 
@@ -435,7 +469,8 @@ export function verifyVscodeRichSourceOfTruth(gui3Root = REPO_ROOT, sourceRoot) 
   const lock = JSON.parse(readFileSync(lockPath, 'utf8'));
   const product = lock.product;
   if (product?.release !== PRODUCT_RELEASE || !isDeepStrictEqual(product.navigation, NAVIGATION) ||
-      !isDeepStrictEqual(product.studio, STUDIO) ||
+      !isDeepStrictEqual(product.studio, STUDIO) || !validPersonalContract(product.personal) ||
+      !isDeepStrictEqual(product.viteAuthoring, VITE_AUTHORING) ||
       !['baselineSha256', 'contractSha256', 'primitivesSha256', 'navigationSha256', 'atlasCatalogSha256', 'studioCatalogSha256']
         .every(key => /^[a-f0-9]{64}$/.test(product[key]))) {
     return { ok: false, problems: [`${LOCK_REL}: invalid ${PRODUCT_RELEASE} native navigation contract or fingerprint`] };
